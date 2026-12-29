@@ -11,11 +11,35 @@ Fabrikadaki PLC, HMI ve endüstriyel bilgisayarları tek yerden görmek, yedekle
 | | Durum |
 |---|---|
 | Cihaz envanteri, bölümler, kat planı üzerinde yerleşim | Çalışıyor |
-| Her model için ayrı çizim içeren kütüphane | Siemens PLC tamam, diğer markalar sırada |
-| Canlı sağlık denetimi, olay kaydı | S7, Modbus TCP ve port denetimi |
-| Program geçmişi (git), dışarıdan değişikliği fark etme | S7-300/400 cihazdan; diğer markalar proje klasörü izlenerek |
-| İmaj yedeği ve geri yükleme, NAS ve bulut kopyaları | Sırada |
-| VNC ile ekran izleme ve kontrol | Çalışıyor; panelde VNC açma adımları modele göre ekleniyor |
+| Her model için ayrı çizim içeren kütüphane | 227 ürün ailesi, 906 model |
+| Canlı sağlık denetimi, olay kaydı | Aşağıdaki sürücülerle |
+| Canlı giriş ve çıkışlar (PLC klemensi, ESP ve Raspberry Pi pini) | Aşağıdaki sürücülerle |
+| Program geçmişi (git), dışarıdan değişikliği fark etme | Cihazdan ya da proje klasörü izlenerek |
+| ESP kartına ağdan program yükleme | Sunucu tarafı hazır, ekranı yapılıyor |
+| Hafıza kartı imajı alma ve geri yazma | Çalışıyor, gerçek kartla denenmedi |
+| NAS ve bulut kopyaları, Windows kurulumu | Sırada |
+| VNC ile ekran izleme ve kontrol | Çalışıyor; panelde VNC açma adımları modele göre gösterilir |
+
+### Sürücüler
+
+| Bağlantı | Sağlık | Canlı G/Ç | Programı alma | Değişikliği fark etme |
+|---|---|---|---|---|
+| Siemens S7-300/400 | var | var | var | var |
+| Siemens S7-1500, S7-1200 G2 (Web API) | var | – | yalnızca CPU STOP'tayken | var |
+| Mitsubishi MELSEC (SLMP) | var | var | – | var |
+| Omron (FINS) | var | var | var | var |
+| FATEK | var | var | – | – |
+| LS ELECTRIC (FEnet) | var | var | – | var |
+| Rockwell (EtherNet/IP) | var | – | – | ipucu |
+| Schneider M340 (UMAS) | erişim | – | – | ipucu |
+| Modbus TCP | erişim | var | – | – |
+| ESP kartı (MQTT), ESPHome | var | var | – | var |
+| Tasmota | var | var | – | – |
+| Shelly | var | var | var | var |
+| Raspberry Pi ve Linux (SSH) | var | var | var | var |
+| Node-RED | var | – | akışlar | var |
+
+Programı ağdan alınamayan cihazlarda geçmiş, proje dosyası eklenerek veya mühendislik klasörü izlenerek tutulur.
 
 Her yetenek bir kanıt etiketi taşır: *doğrulanmadı*, *belgeli*, *simülatörde denendi* veya *sahada doğrulandı*. Şu anda hiçbir yetenek sahada doğrulanmış değildir.
 
@@ -31,7 +55,7 @@ cd ..
 cargo run --release -p otc-server
 ```
 
-Tarayıcıda <http://127.0.0.1:8470> adresini açın. İlk kurulum dört adımdır; sonunda "Demo fabrika" seçilirse gerçek cihaz olmadan altı sanal cihazla denenebilir.
+Tarayıcıda <http://127.0.0.1:8470> adresini açın. İlk kurulum dört adımdır; sonunda "Demo fabrika" seçilirse gerçek cihaz olmadan sanal cihazlarla denenebilir.
 
 Veriler `%ProgramData%\OTCenter` altında durur. Başka bir klasör için `--data <klasör>` kullanın. Yönetici parolası unutulduysa: `otcenter reset-password <kullanıcı>`.
 

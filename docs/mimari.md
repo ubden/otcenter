@@ -36,6 +36,10 @@ mühendislik bilgisayarı                                   ├─ otc-formats  
 
 **Bir cihazın iki geçmişi vardır.** `device` cihazın içinden alınanı, `project` mühendislik dosyalarını izler. "Dosya değişti" ile "mantık değişti" ayrı bilgidir; ikincisi yalnızca dosya okunabiliyorsa söylenir.
 
+**Okunamayan program da izlenir.** Bazı cihazlar programını ağdan vermez, ama değiştiğini gösteren bir değer verir (`Driver::fingerprint`). Sunucu bu değeri saklar ve belirli aralıklarla karşılaştırır (`schedule.rs`, `notice`). Değer programa bağlıysa (`Confidence::Exact`) olay "başka bir program yüklendi" der, yalnızca ipucuysa "değişmiş olabilir". Kayıtlı sürüm o andan sonra güncel sayılmaz; yeni bir sürüm eklenince ya da bir mühendis cihazdakinin o sürüm olduğunu bildirince uyarı kapanır. İlk bakış yalnızca başlangıç değerini alır: daha önce yapılmış bir değişikliği kimse göremez.
+
+**Makineyi OTCenter durdurmaz.** Yedeği yalnızca STOP'ta veren cihaz (`requires_stop`) zamanlanmış yedeğe girmez. Yedeği kullanıcı başlatır, CPU'yu kendisi durdurur; arayüz bunu sorar ve o anki kipi gösterir.
+
 **Köprüye sunucu değil, bilgisayarın sahibi izin verir.** Köprü yalnızca o bilgisayarda `otcenter-bridge allow` ile izin verilmiş klasörleri okur, sunucu başka bir yol istese de reddeder. Sunucuyu eşleme kodundaki sertifika parmak iziyle tanır.
 
 **Şifresiz bağlantı yalnızca aynı bilgisayardan.** 8470 portu yalnızca 127.0.0.1 üzerindedir. Ağa açmak yönetici ayarıdır, ayrı bir portta ve TLS ile çalışır.
