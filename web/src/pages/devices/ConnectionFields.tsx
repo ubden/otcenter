@@ -1,16 +1,17 @@
-import { PlugZap } from 'lucide-react'
+import { ArrowRight, PlugZap } from 'lucide-react'
 import { useDevices, useDrivers } from '../../api/queries'
-import type { Claim, Device, DeviceInput } from '../../api/types'
+import type { Claim, Device, DeviceInput, Family } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, Field, Input, Select } from '../../ui/base'
 import { PasswordInput } from '../../ui/PasswordInput'
 import { BoardSearch } from './BoardSearch'
-import { applies, type Options, withOption } from './connection'
+import { applies, type Options, otherWays, withOption } from './connection'
 import { Option } from './Option'
 
 /** How OTCenter reaches the device. */
 export function ConnectionFields({
   f,
+  family,
   device,
   keeper,
   password,
@@ -21,6 +22,8 @@ export function ConnectionFields({
   onBoard,
 }: {
   f: DeviceInput
+  /** What the library knows about the series of the device. */
+  family: Family | undefined
   device: Device | undefined
   /** The device whose stored password is used while none is typed. */
   keeper: Device | undefined
@@ -32,7 +35,7 @@ export function ConnectionFields({
   /** A board that was found at the broker. */
   onBoard: (settings: Partial<DeviceInput>, claim: Claim) => void
 }) {
-  const { t, has } = useI18n()
+  const { t, text, has } = useI18n()
   const drivers = useDrivers().data ?? []
   const driver = drivers.find((d) => d.id === f.driver)
   const options = f.options as Options
@@ -66,6 +69,10 @@ export function ConnectionFields({
     )
   }
   const ofWay = (key: string) => !broker || key.startsWith('tls')
+  const ways = (family ? otherWays(family, f.driver) : []).flatMap((way) => {
+    const name = drivers.find((d) => d.id === way.settings.driver)?.name
+    return name ? [{ ...way, name }] : []
+  })
   const loginHint = `login_hint_${driver?.id}`
   return (
     <>
@@ -82,6 +89,25 @@ export function ConnectionFields({
           ))}
         </Select>
       </Field>
+      {ways.length > 0 && (
+        <ul className="-mt-1 flex flex-col gap-2 text-[13px]" aria-label={t('other_ways')}>
+          {ways.map(({ settings, when, name }) => (
+            <li
+              key={settings.driver}
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 border-l-2 border-line pl-3"
+            >
+              <p className="min-w-52 flex-1">
+                <span className="font-medium">{name}</span>
+                <span className="block text-ink-2">{when ? text(when) : t('usual_way')}</span>
+              </p>
+              <Button small onClick={() => onChange(settings)}>
+                {t('take_way')}
+                <ArrowRight size={14} />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
       {driver && (
         <>
           <div className="grid items-start gap-4 sm:grid-cols-[1fr_110px]">

@@ -1,6 +1,28 @@
-import type { Claim, Device, DeviceInput, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
+import type { Claim, Device, DeviceInput, DeviceStatus, DriverInfo, Family, OptionSpec, Text } from '../../api/types'
 
 export type Options = Record<string, string>
+
+type Settings = Pick<DeviceInput, 'driver' | 'options' | 'port'>
+
+/** Connection settings as the library writes them, with the port among the options. */
+export function settingsOf({ driver, driver_options }: Pick<Family, 'driver' | 'driver_options'>): Settings {
+  const { port, ...options } = driver_options
+  return { driver, options, port: port ? Number(port) : null }
+}
+
+/**
+ * Other ways to reach a device than the chosen one. `when` is missing for the usual way, which
+ * is only news for somebody whose choice the library does not know.
+ */
+export function otherWays(
+  family: Pick<Family, 'driver' | 'driver_options' | 'other_drivers'>,
+  chosen: string | null,
+): { settings: Settings; when?: Text }[] {
+  const others = family.other_drivers.map((o) => ({ settings: settingsOf(o), when: o.when }))
+  const known = [family, ...family.other_drivers].some((o) => o.driver === chosen)
+  const ways = known ? others : [{ settings: settingsOf(family) }, ...others]
+  return ways.filter(({ settings: { driver } }) => driver && driver !== chosen)
+}
 
 /** What an option stands at while nothing was entered. */
 export const standing = (o: OptionSpec, options: Options) => options[o.key] ?? o.default

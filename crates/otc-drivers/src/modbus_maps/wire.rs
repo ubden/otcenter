@@ -13,7 +13,8 @@ use crate::modbus::{GATEWAY, ReadOnly, add_objects};
 /// What a device answered, by the kind of the request.
 #[derive(Debug)]
 pub enum Answer {
-    Coils(Vec<bool>),
+    /// Coils or inputs.
+    Bits(Vec<bool>),
     Registers(Vec<u16>),
     Identity(ReadDeviceIdentificationResponse),
 }
@@ -59,7 +60,8 @@ impl MapClient {
             .take()
             .ok_or_else(|| DriverError::protocol("connection was closed after a failure"))?;
         let answer = match ask {
-            Ask::Coils(b) => link.coils(b.first, b.count).await.map(Answer::Coils),
+            Ask::Coils(b) => link.coils(b.first, b.count).await.map(Answer::Bits),
+            Ask::Inputs(b) => link.discrete(b.first, b.count).await.map(Answer::Bits),
             Ask::Registers(b) => link.holding(b.first, b.count).await.map(Answer::Registers),
             Ask::Identity(object) => link
                 .identification(ReadCode::Basic, object)
@@ -73,18 +75,18 @@ impl MapClient {
         answer.map_err(no_server)
     }
 
-    pub async fn coils(&mut self, block: Block) -> DriverResult<Vec<bool>> {
+    pub async fn states(&mut self, block: Block) -> DriverResult<Vec<bool>> {
         match self.request(&block.request()).await? {
-            Answer::Coils(list) => Ok(list),
-            _ => Err(DriverError::protocol("no coils in the answer")),
+            Answer::Bits(list) => Ok(list),
+            _ => Err(DriverError::protocol("no bits in the answer")),
         }
     }
 
-    /// Up to 64 coils, the first in bit 0.
+    /// Up to 64 of them, the first in bit 0.
     pub async fn bits(&mut self, block: Block) -> DriverResult<u64> {
-        let coils = self.coils(block).await?;
+        let states = self.states(block).await?;
         Ok((0..)
-            .zip(coils)
+            .zip(states)
             .fold(0, |all, (i, on)| all | u64::from(on) << i))
     }
 

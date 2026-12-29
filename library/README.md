@@ -66,6 +66,11 @@ the model and must not be repeated.
 | `cip` | EtherNet/IP, TCP 44818 | `slot` |
 | `umas` | Schneider UMAS over Modbus TCP 502 | |
 | `modbus` | Modbus TCP, 502 | `unit` |
+| `schneider-m2x1` | System words of M241, M251 and M262 over Modbus TCP 502 | `unit` |
+| `schneider-m221` | System words of the M221 over Modbus TCP 502 | `unit` |
+| `delta-dvp` | Registers of the DVP ES2, EX2, SS2, SA2, SX2 and SE over Modbus TCP 502 | `unit` |
+| `weintek` | System registers of a panel whose project has a MODBUS Server, TCP 8000 or 502 | `unit` |
+| `fatek-fbs` | FBs whose Ethernet board is set to Modbus/TCP, 502 | `unit` |
 | `fatek` | FATEK communication protocol, TCP 500; the M series has no usual port | `series` (`fbs`, `b1`, `m`), `station` |
 | `xgt` | LS XGT FEnet, TCP 2004 | `family` (`xgk`, `xgi`, `xgr`, `xgb`, `xec`) |
 | `otc-node` | OTCenter node library on a board, over an MQTT broker, TCP 1883 | `device` |
@@ -77,6 +82,10 @@ the model and must not be repeated.
 | `tcp` | Only checks whether a TCP port is open | |
 
 Leave `driver` out for a device without any network interface.
+
+`other_drivers` lists further ways that need something which not every device has, such as a server in
+the project of a panel. Each has a `driver`, its `driver_options` and `when`: what it takes and what
+one gets for it. The device form offers them next to the usual one.
 
 ## Screen
 

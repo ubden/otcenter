@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Claim, Device, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
-import { applies, lenderOf, settingsFor, unconfirmedKey, withOption } from './connection'
+import { applies, lenderOf, otherWays, settingsFor, settingsOf, unconfirmedKey, withOption } from './connection'
 
 const text = { tr: '', en: '' }
 const spec = (key: string, more: Partial<OptionSpec> = {}): OptionSpec => ({
@@ -29,6 +29,26 @@ describe('options that depend on another one', () => {
     const before = { device: 'dolum-1', tls: 'on', tls_sha256: 'ab', io: 'I0.0:4' }
     expect(withOption(broker, before, 'tls', 'off')).toEqual({ device: 'dolum-1', tls: 'off', io: 'I0.0:4' })
     expect(withOption(broker, before, 'device', 'dolum-2')).toEqual({ ...before, device: 'dolum-2' })
+  })
+})
+
+describe('the ways that the library knows', () => {
+  const family = {
+    driver: 'ping',
+    driver_options: {},
+    other_drivers: [{ driver: 'map', driver_options: { port: '8000', unit: '2' }, when: text }],
+  }
+
+  it('have the port outside of the options', () => {
+    expect(settingsOf(family)).toEqual({ driver: 'ping', options: {}, port: null })
+    const [way] = otherWays(family, 'ping')
+    expect(way?.settings).toEqual({ driver: 'map', options: { unit: '2' }, port: 8000 })
+  })
+
+  it('are offered except for the chosen one, and never without a driver', () => {
+    const names = (chosen: string | null) => otherWays(family, chosen).map((w) => w.settings.driver)
+    expect([names('ping'), names('map'), names('modbus')]).toEqual([['map'], [], ['ping', 'map']])
+    expect(otherWays({ driver: null, driver_options: {}, other_drivers: [] }, 'modbus')).toEqual([])
   })
 })
 

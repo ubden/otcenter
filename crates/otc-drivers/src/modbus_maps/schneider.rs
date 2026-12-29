@@ -137,10 +137,12 @@ pub async fn m2x1_identify(ep: &Endpoint, profile: &'static Profile) -> Checked<
     let again = plc_words(&mut client).await?;
     if words[..8] == again[..8] {
         if ordered {
-            id.serial = Some(wide(words[2], words[3]))
-                .filter(|_| !is_blank(&words[2..4]))
-                .map(|n| n.to_string());
-            extra("boot_version", dotted(&words[6..8]));
+            if !is_blank(&words[2..4]) {
+                id.serial = Some(wide(words[2], words[3]).to_string());
+            }
+            if !is_blank(&words[6..8]) {
+                extra("boot_version", dotted(&words[6..8]));
+            }
         } else {
             extra("raw_60002", hex(&words[2..8]));
         }

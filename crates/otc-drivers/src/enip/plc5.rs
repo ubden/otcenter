@@ -9,10 +9,10 @@ use super::{
 };
 use crate::net::Bytes;
 
-/// Enhanced and Ethernet processors. The older ones have a shorter answer and a status
-/// file without the program checksum.
-const ENHANCED: [u8; 12] = [
-    0x15, 0x22, 0x23, 0x28, 0x29, 0x31, 0x32, 0x33, 0x4A, 0x4B, 0x55, 0x59,
+/// Enhanced and Ethernet processors. The older ones have a status file without the
+/// program checksum; that includes 22, the PLC-5/10, although its answer is as long.
+const ENHANCED: [u8; 11] = [
+    0x15, 0x23, 0x28, 0x29, 0x31, 0x32, 0x33, 0x4A, 0x4B, 0x55, 0x59,
 ];
 /// The answer of these processors up to the time of the last edit.
 const FULL: usize = 35;
@@ -28,8 +28,11 @@ pub struct Diagnosis {
 impl Diagnosis {
     pub fn parse(d: &[u8]) -> DriverResult<Self> {
         let state = d.u8_at(0)?;
+        let major_fault = state >> 3 & 1 == 1;
         let mode = match state & 7 {
             0 | 4 => RunMode::Program,
+            // The program does not go on before the fault is cleared.
+            2 | 6 if major_fault => RunMode::Unknown,
             2 => RunMode::Run,
             6 => RunMode::Monitor,
             _ => RunMode::Unknown,
@@ -77,7 +80,7 @@ impl Diagnosis {
         };
         Ok(Self {
             mode,
-            major_fault: state >> 3 & 1 == 1,
+            major_fault,
             edited,
             findings,
         })

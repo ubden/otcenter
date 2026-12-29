@@ -110,6 +110,29 @@ async fn a_device_says_why_there_is_nothing_to_show() {
     assert_eq!(s.get("/devices/none/io").await.status, 404);
 }
 
+/// The library names the terminals of a DVP for its own driver, which counts in octal.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn factory_addresses_belong_to_the_driver_of_the_library() {
+    let p = Plant::new().await;
+    let s = &p.server;
+    let read = async |driver: &str, io: &str| {
+        let device = json!({ "area_id": p.area, "model_id": "delta.dvp-es2.dvp32es200r",
+            "name": "Etiket", "driver": driver, "host": "127.0.0.1", "port": 9,
+            "poll_seconds": 3600, "options": { "io": io } });
+        let d = s.send("POST", "/devices", device).await;
+        assert_eq!(d.status, 200, "{}", d.body);
+        let r = s
+            .get(&format!("/devices/{}/io", d.body["id"].as_str().unwrap()))
+            .await;
+        (r.status, r.body["code"].as_str().unwrap().to_string())
+    };
+    assert_eq!(read("modbus", "").await, (409, "io_unknown".into()));
+    // What a person typed is wrong instead of missing.
+    assert_eq!(read("modbus", "X0:4").await.1, "device_precondition");
+    // Its own driver goes on to the device, where nobody answers.
+    assert_eq!(read("delta-dvp", "").await.0, 502);
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn looking_never_writes() {
     let p = Plant::new().await;

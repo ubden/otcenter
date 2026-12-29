@@ -8,6 +8,7 @@ pub mod enip;
 pub mod esphome;
 pub mod fatek;
 pub mod fins;
+pub mod ftp;
 pub mod modbus;
 pub mod modbus_maps;
 pub mod mqtt;
@@ -39,6 +40,9 @@ pub fn all() -> Vec<Arc<dyn Driver>> {
         Arc::new(xgt::XgtDriver),
         Arc::new(enip::EnipDriver),
         Arc::new(umas::UmasDriver),
+        Arc::new(ftp::FtpDriver::SCHNEIDER),
+        Arc::new(ftp::FtpDriver::OMRON),
+        Arc::new(ftp::FtpDriver::HMI),
         Arc::new(modbus::ModbusDriver),
         Arc::new(modbus_maps::MapDriver(&modbus_maps::M2X1)),
         Arc::new(modbus_maps::MapDriver(&modbus_maps::M221)),

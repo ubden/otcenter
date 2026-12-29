@@ -18,6 +18,10 @@ async fn logix_mode_comes_from_state_and_key() {
         (0x3450, RunMode::Unknown, Fault, vec!["Status/10"]),
         (0x3850, RunMode::Unknown, Fault, vec!["Status/11"]),
         (0x3050, RunMode::Unknown, Fault, vec!["Status=3050"]),
+        // RUN and a major fault exclude each other.
+        (0x1460, RunMode::Unknown, Fault, vec!["Status/10"]),
+        (0x3860, RunMode::Unknown, Fault, vec!["Status/11"]),
+        (0x3470, RunMode::Program, Fault, vec!["Status/10"]),
         (0x3040, RunMode::Unknown, Fault, vec!["Status=3040"]),
         (0x0010, RunMode::Unknown, Warning, vec!["Status=0010"]),
         // Running with the key in PROG contradicts itself, 3 is reserved.
@@ -52,7 +56,9 @@ async fn micro800_mode_comes_from_attribute_8() {
         (4, 0x0034, RunMode::Unknown, Condition::Fault),
         (5, 0x0034, RunMode::Unknown, Condition::Fault),
         (0, 0x0034, RunMode::Unknown, Condition::Unknown),
-        (3, 0x0434, RunMode::Run, Condition::Fault),
+        (3, 0x0134, RunMode::Run, Condition::Warning),
+        (3, 0x0834, RunMode::Unknown, Condition::Fault),
+        (3, 0x0434, RunMode::Unknown, Condition::Fault),
     ] {
         sim.device.state.lock().unwrap().port.state = state;
         sim.device.set_status(status);
@@ -141,6 +147,9 @@ async fn plc5_modes_faults_and_scan_times() {
         (7, RunMode::Unknown, Condition::Unknown),
         // Major fault that S:11 does not explain.
         (8, RunMode::Program, Condition::Fault),
+        // The program does not go on before the fault is cleared.
+        (8 | 2, RunMode::Unknown, Condition::Fault),
+        (8 | 6, RunMode::Unknown, Condition::Fault),
     ] {
         sim.device.legacy(|p| p.mode = state);
         let h = EnipDriver.health(&ep).await.unwrap();

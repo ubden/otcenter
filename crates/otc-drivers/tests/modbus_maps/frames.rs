@@ -15,7 +15,8 @@ fn named(texts: [&str; 3], per_answer: usize) -> Naming {
 #[test]
 fn the_simulator_answers_as_documented() {
     let m241 = MapDevice::m241();
-    m241.set(108, &[0x022B, 0x0000, 0x0064]);
+    // Registers 108 to 110 in the counting from 1.
+    m241.set(107, &[0x022B, 0x0000, 0x0064]);
     m241.set(60_016, &[0xFFFD]);
     let m580 = MapDevice::m241();
     m580.memory().naming = named(["Schneider Electric", "BMEP584020", "v02.10"], 3);
@@ -28,8 +29,7 @@ fn the_simulator_answers_as_documented() {
         (
             &m241,
             "000b00000006ff03006b0003",
-            // Registers 108 to 110 in the counting from 1, so 107 to 109 in the frame.
-            "000b00000009ff0306000002 2b0000",
+            "000b00000009ff0306022b00000064",
         ),
         (
             &m241,
@@ -88,11 +88,7 @@ fn the_simulator_answers_as_documented() {
             "000e0000000b010308001107e80005000e",
         ),
     ] {
-        assert_eq!(
-            answer(device, request),
-            expected.replace(' ', ""),
-            "{request}"
-        );
+        assert_eq!(answer(device, request), expected, "{request}");
     }
 }
 

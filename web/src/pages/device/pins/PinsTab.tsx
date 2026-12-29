@@ -8,7 +8,7 @@ import { useI18n } from '../../../i18n'
 import { Button, cx, Empty, ErrorNote, Heading, Loading, Tick } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
 import { AddressForm } from './AddressForm'
-import { frontOf, isOld } from './front'
+import { directed, frontOf, isOld } from './front'
 import { LiveBoard } from './LiveBoard'
 import { LiveFront } from './LiveFront'
 import { Rows } from './Rows'
@@ -75,7 +75,11 @@ export function PinsTab({ device, status, model }: { device: Device; status?: De
   // A board reports lines as well that end at one of its own chips.
   const hidden = names.size > 0 ? report.points.filter((p) => !names.has(p.address)) : []
   const front = model && lamps && frontOf(report.points, model, lamps, device.options.io)
-  const list = groups(hidden.length && !inner ? report.points.filter((p) => names.has(p.address)) : report.points)
+  const list = groups(
+    hidden.length && !inner
+      ? report.points.filter((p) => names.has(p.address))
+      : directed(report.points, model, device.options.io),
+  )
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

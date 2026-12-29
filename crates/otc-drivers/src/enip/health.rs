@@ -52,10 +52,16 @@ pub fn faults(status: u16) -> Vec<Diagnostic> {
     )
 }
 
+fn major_fault(status: u16) -> bool {
+    status & 0x0C00 != 0
+}
+
 /// The other bits have this meaning only in a Logix controller.
 pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
     let (state, key) = (status >> 4 & 0xF, status >> 12 & 3);
     let mode = match (state, key) {
+        // A major fault stops the program, whatever the other bits still say.
+        (6, _) if major_fault(status) => RunMode::Unknown,
         (6, 1) => RunMode::Run,
         // Key in REM: the program can be changed while it runs.
         (6, 3) => RunMode::Monitor,
@@ -77,7 +83,7 @@ pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
             "Flash bellek bozuk",
             "Flash memory is bad",
         )),
-        5 if status & 0x0C00 == 0 => found.push(finding(
+        5 if !major_fault(status) => found.push(finding(
             Fault,
             code,
             "Denetleyici hata durumunda (Faulted)",
@@ -112,12 +118,13 @@ pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
 /// meaning. The status word does not tell RUN from PROGRAM there.
 pub fn micro800(state: Option<u8>, status: u16) -> (RunMode, Vec<Diagnostic>) {
     let mode = match state {
+        Some(3) if major_fault(status) => RunMode::Unknown,
         Some(3) => RunMode::Run,
         Some(2) => RunMode::Program,
         _ => RunMode::Unknown,
     };
     let mut found = faults(status);
-    if matches!(state, Some(4 | 5)) && status & 0x0C00 == 0 {
+    if matches!(state, Some(4 | 5)) && !major_fault(status) {
         found.push(finding(
             Fault,
             format!("State={}", state.unwrap_or_default()),

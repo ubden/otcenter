@@ -69,6 +69,9 @@ pub struct Family {
     /// Pre-filled connection options, such as `slot` for a rack CPU.
     #[serde(default)]
     pub driver_options: BTreeMap<String, String>,
+    /// Further ways to connect, which need something that not every device has.
+    #[serde(default)]
+    pub other_drivers: Vec<OtherDriver>,
     pub capabilities: Vec<Capability>,
     /// File extensions of native projects, without the dot.
     #[serde(default)]
@@ -78,6 +81,16 @@ pub struct Family {
     #[serde(default)]
     pub sources: Vec<Source>,
     pub models: Vec<Model>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct OtherDriver {
+    pub driver: String,
+    #[serde(default)]
+    pub driver_options: BTreeMap<String, String>,
+    /// What it takes and what one gets for it.
+    pub when: Text,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]

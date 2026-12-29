@@ -19,7 +19,7 @@ const oneOf = {
   evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
   method: ['vnc', 'web', 'vendor_tool', 'none'],
   driver: ['s7', 'siemens-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp', 'otc-node',
-    'tasmota-mqtt', 'raspberry', 'node-red'],
+    'tasmota-mqtt', 'raspberry', 'node-red', 'schneider-m2x1', 'schneider-m221', 'delta-dvp', 'weintek', 'fatek-fbs'],
   place: ['panel', 'project', 'computer'],
   port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
     'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],
@@ -28,7 +28,8 @@ const keys = {
   file: ['vendor', 'families'],
   vendor: ['id', 'name', 'country', 'former_names'],
   family: ['id', 'name', 'class', 'lifecycle', 'summary', 'tools', 'languages', 'protocols', 'driver', 'driver_options',
-    'capabilities', 'project_files', 'screen', 'sources', 'models'],
+    'other_drivers', 'capabilities', 'project_files', 'screen', 'sources', 'models'],
+  other_driver: ['driver', 'driver_options', 'when'],
   screen: ['method', 'port', 'max_clients', 'evidence', 'setup', 'password', 'licence', 'note'],
   setup: ['place', 'title', 'steps', 'evidence', 'source'],
   model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'chip',
@@ -85,6 +86,13 @@ for (const file of files) {
     text(f.summary, `${w}.summary`, true)
     if (f.driver) pick(f.driver, 'driver', w)
     for (const [k, v] of Object.entries(f.driver_options ?? {})) typeof v === 'string' || at(w, `driver option ${k} must be text`)
+    for (const o of f.other_drivers ?? []) {
+      known(o, keys.other_driver, `${w}.other_drivers`)
+      pick(o.driver, 'driver', w)
+      if (o.driver === f.driver) at(w, `"${o.driver}" is already the first driver`)
+      text(o.when, `${w}.other_drivers`, true)
+      for (const [k, v] of Object.entries(o.driver_options ?? {})) typeof v === 'string' || at(w, `driver option ${k} must be text`)
+    }
     for (const list of ['tools', 'languages', 'protocols', 'capabilities', 'models']) Array.isArray(f[list]) || at(w, `${list} must be a list`)
     for (const p of f.protocols ?? []) {
       if (p.port != null) num(p.port, 1, 65535, `${w}.protocols`)

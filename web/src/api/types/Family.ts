@@ -3,6 +3,7 @@ import type { Capability } from "./Capability";
 import type { DeviceClass } from "./DeviceClass";
 import type { Lifecycle } from "./Lifecycle";
 import type { Model } from "./Model";
+import type { OtherDriver } from "./OtherDriver";
 import type { ProtocolUse } from "./ProtocolUse";
 import type { ScreenAccess } from "./ScreenAccess";
 import type { Source } from "./Source";
@@ -20,7 +21,11 @@ driver: string | null,
 /**
  * Pre-filled connection options, such as `slot` for a rack CPU.
  */
-driver_options: { [key in string]: string }, capabilities: Array<Capability>, 
+driver_options: { [key in string]: string }, 
+/**
+ * Further ways to connect, which need something that not every device has.
+ */
+other_drivers: Array<OtherDriver>, capabilities: Array<Capability>, 
 /**
  * File extensions of native projects, without the dot.
  */

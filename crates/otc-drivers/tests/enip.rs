@@ -223,10 +223,12 @@ async fn plc5_fingerprint_needs_a_finished_checksum() {
     sim.device.legacy(|p| p.status()[1] &= !(1 << 13));
     let e = EnipDriver.fingerprint(&ep).await;
     assert!(matches!(e, Err(DriverError::Precondition(_))), "{e:?}");
-    // A PLC-5/15 has neither the word nor the longer answer.
-    sim.device.legacy(|p| p.code = 0x03);
-    let e = EnipDriver.fingerprint(&ep).await;
-    assert!(matches!(e, Err(DriverError::Unsupported(_))), "{e:?}");
+    // A PLC-5/15 and a PLC-5/10 do not have the word.
+    for code in [0x03, 0x22] {
+        sim.device.legacy(|p| p.code = code);
+        let e = EnipDriver.fingerprint(&ep).await;
+        assert!(matches!(e, Err(DriverError::Unsupported(_))), "{e:?}");
+    }
 }
 
 #[tokio::test]

@@ -207,13 +207,22 @@ async fn the_demo_plant_is_monitored_live() {
     assert_eq!(first.as_array().map(Vec::len), Some(32));
     s.wait(&io, |v| v["report"]["points"] != first).await;
 
-    // So do those of the labelling machine, read with another protocol.
-    let mut all = devices.as_array().unwrap().iter();
-    let labeller = all.find(|d| d["host"] == "127.77.0.22").unwrap();
-    let io = format!("/devices/{}/io", labeller["id"].as_str().unwrap());
-    let first = s.get(&io).await.body["report"]["points"].clone();
-    assert_eq!(first.as_array().map(Vec::len), Some(32));
-    s.wait(&io, |v| v["report"]["points"] != first).await;
+    // So do those of the other brands, each read with its own protocol.
+    for (host, points) in [
+        ("127.77.0.14", 32),
+        ("127.77.0.22", 32),
+        ("127.77.0.25", 20),
+        ("127.77.0.33", 30),
+        ("127.77.0.34", 20),
+    ] {
+        let mut all = devices.as_array().unwrap().iter();
+        let device = all.find(|d| d["host"] == host).unwrap();
+        let io = format!("/devices/{}/io", device["id"].as_str().unwrap());
+        let first = s.get(&io).await.body;
+        let first = &first["report"]["points"];
+        assert_eq!(first.as_array().map(Vec::len), Some(points), "{host}");
+        s.wait(&io, |v| v["report"]["points"] != *first).await;
+    }
 
     s.send("POST", &format!("/demo/{host}"), json!("stop"))
         .await;
@@ -248,6 +257,64 @@ async fn the_demo_plant_is_monitored_live() {
         "{}",
         r.body
     );
+}
+
+/// What the demo page offers for a machine is what OTCenter then sees.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_machines_of_the_demo_plant_obey() {
+    let mut s = Server::start().await;
+    s.set_up(true).await;
+    let units = s.get("/demo").await.body;
+    let devices = s.get("/devices").await.body;
+    let mut driven = 0;
+    for unit in units.as_array().unwrap() {
+        let host = unit["host"].as_str().unwrap();
+        let can = |action: &str| unit["actions"].as_array().unwrap().contains(&json!(action));
+        let device = devices.as_array().unwrap().iter();
+        let device = device.clone().find(|d| d["host"] == host).unwrap();
+        let check = format!("/devices/{}/check", device["id"].as_str().unwrap());
+        let after = async |action: &str| {
+            let r = s
+                .send("POST", &format!("/demo/{host}"), json!(action))
+                .await;
+            assert_eq!(r.status, 204, "{host} {action}: {}", r.body);
+            let seen = s.send("POST", &check, Value::Null).await.body;
+            (
+                seen["condition"].as_str().unwrap_or_default().to_string(),
+                seen["mode"].as_str().unwrap_or_default().to_string(),
+            )
+        };
+        if !(can("stop") && can("fault")) {
+            let r = s
+                .send("POST", &format!("/demo/{host}"), json!("stop"))
+                .await;
+            assert_eq!(r.status, 422, "{host} takes what it does not offer");
+            continue;
+        }
+        driven += 1;
+        // A Logix with its key in REM runs, too, but its program can be changed meanwhile.
+        let works = |(condition, mode): (String, String)| {
+            assert_eq!(condition, "ok", "{host}");
+            assert!(
+                ["run", "monitor"].contains(&mode.as_str()),
+                "{host}: {mode}"
+            );
+        };
+        let stopped = after("stop").await;
+        assert!(
+            ["stop", "program"].contains(&stopped.1.as_str()),
+            "{host}: {stopped:?}"
+        );
+        works(after("run").await);
+        let failed = after("fault").await.0;
+        assert!(
+            ["fault", "warning"].contains(&failed.as_str()),
+            "{host}: {failed}"
+        );
+        after("clear").await;
+        works(after("run").await);
+    }
+    assert!(driven >= 9, "{driven} machines");
 }
 
 /// Every device must be heard on the port that is stored for it, and by its own plant only.

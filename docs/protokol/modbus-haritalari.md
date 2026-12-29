@@ -156,7 +156,7 @@ HMI adı (LW-10884, 16 word) ve proje sağlaması (LW-12752, 16 word) Modbus ara
 | 4055 | 0FD7 | istasyon no |
 | 3968 | 0F80 | `A55A` ise kullanıcı haritayı değiştirmiştir: **bu tablo geçersiz**, yalnız `Reachable` |
 
-Seri no, ad ve işletim sistemi sürümü yazmacı yoktur. 3968 her oturumda ilk okunur; özel haritada bu adres de yanlış olabilir, o yüzden 4167'nin geçerli bir kod vermesi ayrıca aranır [B].
+Seri no, ad ve işletim sistemi sürümü yazmacı yoktur. 3968 her oturumda ilk okunur; özel haritada bu adres de yanlış olabilir, o yüzden 4167'nin geçerli bir kod vermesi ayrıca aranır [B]. `0000` hem FBs-10MA'dır hem de tanımsız yazmaçların olağan değeridir: o durumda 4055'in düşük baytı da 0'dan farklı olmalıdır, istasyon numarası 0 olamaz [B].
 
 ### 3.7 Önce programda eşleme isteyenler (`user-map`)
 | Marka | Ulaşılan alan | Sabit kimlik ya da durum |
@@ -176,7 +176,7 @@ Seri no, ad ve işletim sistemi sürümü yazmacı yoktur. 3968 her oturumda ilk
 Profil yoksa ya da durum alanı yoksa: yanıt geldiyse `Reachable`, kip `Unknown`. İstisna yanıtı da "ulaşılıyor" kanıtıdır.
 
 ### 4.1 `schneider-m2x1` (FC03, unit 255) [Ü M241S s.15-16, 45-48; M251S s.13-14, 39-42; M262S s.17-18, 42-46]
-Üç ayrı istek: 60000/16 word, 60016/4 word, 60024/3 word. 60027 tabloda yoktur; aralığı boşluktan böl.
+Üç ayrı istek: 60000/16 word, 60016/4 word, 60024/3 word (M251'de 60025/2, çünkü 60024 yoktur). 60027 tabloda yoktur; aralığı boşluktan böl.
 
 | Adres | hex | Değer → sonuç |
 |---|---|---|
@@ -252,6 +252,22 @@ Eski SA/EH ailesinde D1010–D1012 ve M1000 aynı yerdedir [Ü DVPA]. Kip `Stop`
 Yok. Okunan hiçbir belgede Modbus işlev kodu ile program dosyası veren bir yol tanımlı değil; `capture` = `Unsupported`, açıklama: "Bu cihazın programı Modbus ile okunamaz; üreticinin yazılımı ya da SD kart yedeği gerekir" / "The program cannot be read over Modbus; use the vendor software or an SD card backup".
 - Delta DVP'de belgesiz özel kodlarla (0x64, 0x67) program okuyan bir açık kaynak proje var [K DPA]. Cihazın durumunu değiştirdiği için **kullanılmaz**.
 - Schneider UMAS (FC 0x5A) ayrı bir protokoldür, bu sürücüye girmez.
+
+## Giriş ve çıkışlar
+2026-12-29'da eklendi; gerçek cihazda denenmedi. Yalnız adresi belgede yazan aileler okunur.
+
+| Profil | Girişler | Çıkışlar | Sayım | Kaynak |
+|---|---|---|---|---|
+| `delta-dvp` | X0–X377 = `0400`–`04FF`, **yalnız FC02** | Y0–Y377 = `0500`–`05FF`, FC01 | **sekizlik**: Y7'den sonra Y10 | [Ü DVP s.4-11, 4-13, 4-14]; ikinci baskı s.4-15: https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-Manual_EN.pdf |
+| `fatek-fbs` | X0–X255 = bobin 1000–1255 (kılavuz yazımı 001001–001256), FC01 | Y0–Y255 = bobin 0–255 (000001–000256), FC01 | **onluk**: X9'dan sonra X10 | [Ü FBS13 s.13-48, 13-49]: https://www.esea.cz/support/fatek/FBs_Manual/Manual_2/Chapter_13.pdf |
+| `schneider-m2x1` | – | – | – | FC01 %Q'yu, FC02 %I'yı okur [Ü M241P s.98], ama hangi adresin hangi klemens olduğu yazmıyor → `Unsupported` |
+| `schneider-m221` | – | – | – | Ağdan yalnız %M ve %MW görünür [Ü M221P s.99-100] → `Unsupported` |
+| `weintek` | – | – | – | Panelin kendi giriş ve çıkışı yoktur → `Unsupported` |
+
+- **DVP girişleri:** kılavuz FC01 için "Input point X is not included" der; X yalnız FC02 ile okunur. Sürücü FC02'yi yalnız `0400`–`04FF` için gönderir.
+- İki ailede de bir istekte en çok 255 nokta okunur [Ü DVP s.4-13; FBS13 s.13-47, orada PLC istemciyken geçerli sınır olarak yazar]; daha uzun aralık bölünür. Aralık, bölüm 3'teki denetim değeri doğrulanmadan okunmaz.
+- Değerler PLC belleğindendir (`ProcessImage`). Zorlanmış (forced) nokta bilgisi okunan belgelerde yok: `forced` boş kalır.
+- Fatek kullanıcısı haritayı değiştirmişse (R3968 = `A55A`) bobin adresleri de geçersizdir.
 
 ## 7. Korumalı cihaz
 Modbus TCP'de parola ya da oturum yoktur; sürücü parola sormaz, göndermez.
@@ -333,7 +349,8 @@ Denetim işlev kodu **ve** biçim üzerinde yapılır.
 | Kod | Koşul | Yan etki |
 |---|---|---|
 | 01, 03 | adres ve adet profil tablosunda | yok (standart okuma [Ü MBAPP]) |
-| 02, 04 | yalnız `user-map` (LS, ABB) | yok |
+| 02 | `delta-dvp` için `0400`–`04FF` (X girişleri); `user-map` (LS, ABB) | yok |
+| 04 | yalnız `user-map` (LS, ABB) | yok |
 | 2B | ikinci bayt `0E`, kod `01`–`04` | yok |
 
 Her istek cihazın haberleşme payını ve bir bağlantısını kullanır; M580 istekleri çevrim başına sınırla sıraya koyar [Ü M580H]. Blokları birleştir, en sık 1 sn'de bir oku [B].

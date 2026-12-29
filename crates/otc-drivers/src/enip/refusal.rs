@@ -26,10 +26,10 @@ pub fn of_cip(status: u8, extended: u16) -> DriverError {
         }
         (0x02, _) => DriverError::Io(format!("the controller is too busy ({code})")),
         (0x04 | 0x05 | 0x08 | 0x14 | 0x16, _) => DriverError::Unsupported(code),
-        (0x0F, _) | (0xFF, 0x2100 | 0x2102) => {
+        (0x0F, _) | (0xFF, 0x2100 | 0x2102 | 0x2103) => {
             DriverError::Protected(format!("the controller refuses access ({code})"))
         }
-        (0x10, _) | (0xFF, 0x2101 | 0x2105 | 0x2108) => {
+        (0x10, _) | (0xFF, 0x2101 | 0x2108) => {
             DriverError::Precondition(format!("not possible at the moment ({code})"))
         }
         _ => DriverError::Protocol(code),

@@ -8,6 +8,7 @@ pub mod enip;
 pub mod esphome;
 pub mod fatek;
 pub mod fins;
+pub mod ftp;
 mod host;
 pub mod http;
 pub mod modbus;

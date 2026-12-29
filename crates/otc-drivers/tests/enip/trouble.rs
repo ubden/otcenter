@@ -66,6 +66,7 @@ async fn cip_errors_keep_their_meaning() {
         ("81001000", ErrorKind::Precondition),
         ("8100ff010021", ErrorKind::Protected),
         ("8100ff010221", ErrorKind::Protected),
+        ("8100ff010321", ErrorKind::Protected),
         ("8100ff010121", ErrorKind::Precondition),
         ("8100ff019999", ErrorKind::Protocol),
         ("81007700", ErrorKind::Protocol),
@@ -116,12 +117,36 @@ async fn a_tag_that_does_not_fit_is_explained() {
     sim.device.state.lock().unwrap().tags.clear();
     for next in [Some((0xC3, 8)), Some((DINT, 4)), Some((DINT, 8)), None] {
         let e = EnipDriver.fingerprint(&ep).await;
-        assert!(matches!(e, Err(DriverError::Precondition(_))), "{e:?}");
+        let Err(DriverError::Precondition(text)) = e else {
+            panic!("{e:?}");
+        };
+        assert!(!text.contains("CIP status"), "in plain words: {text}");
         if let Some((kind, len)) = next {
             set(kind, len);
         }
     }
     assert!(EnipDriver.health(&ep).await.is_ok());
+}
+
+/// An SLC 5/05 may insist on a connection, which this driver does not open, and behind a
+/// 1761-NET-ENI may stand something else. Who answers is known all the same.
+#[tokio::test]
+async fn a_device_without_pccc_is_still_identified() {
+    for answer in ["cb000800", "cb000500"] {
+        let (sim, ep) = tcp(EnipDevice::slc()).await;
+        let refuse = || {
+            sim.device.state.lock().unwrap().refusals = vec![(0x4B, bytes(answer))];
+        };
+        refuse();
+        let id = EnipDriver.identify(&ep).await.unwrap();
+        assert_eq!(id.order_code.as_deref(), Some("1747-L551"));
+        assert!(!id.extra.contains_key("processor"));
+        refuse();
+        let e = EnipDriver.health(&ep).await;
+        assert!(matches!(e, Err(DriverError::Unsupported(_))), "{e:?}");
+        assert_eq!(asked(&sim).len(), 2, "each function asks once");
+        assert_eq!(released(&sim).await, 2);
+    }
 }
 
 #[tokio::test]

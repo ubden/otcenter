@@ -893,7 +893,7 @@
           "name": "Modbus RTU"
         }
       ],
-      "driver": "modbus",
+      "driver": "schneider-m221",
       "capabilities": [
         {
           "function": "identify",
@@ -915,11 +915,11 @@
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
-            "en": "No way to detect a change over the network is confirmed."
+            "tr": "Üreticinin sağlama değeri okunur; program ya da ayar değişince değişir. Ethernet portu ve projede açılmış Modbus sunucusu gerekir.",
+            "en": "The checksum of the vendor is read; it changes with the program or its settings. Needs an Ethernet port and the Modbus server enabled in the project."
           }
         },
         {
@@ -1399,7 +1399,7 @@
         "SFC",
         "CFC"
       ],
-      "driver": "modbus",
+      "driver": "schneider-m2x1",
       "project_files": [
         "project",
         "projectarchive"
@@ -1445,10 +1445,10 @@
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
-            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+            "tr": "Çalışma durumu ve sistem hataları 60000 ile başlayan sistem kelimelerinden okunur. Modbus sunucusu açık olmalıdır.",
+            "en": "The run state and the system faults are read from the system words that start at 60000. The Modbus server must be switched on."
           }
         },
         {
@@ -1529,6 +1529,10 @@
         {
           "title": "TM241CE40T data sheet",
           "url": "https://iportal2.schneider-electric.com/Contents/docs/TM241CE40T_DATA%20SHEET.PDF"
+        },
+        {
+          "title": "M241 PLCSystem Library Guide EIO0000003065",
+          "url": "https://media.distributordatasolutions.com/228/schneider_synd_us_xlsx/944f88d7a982d97396fc161705784531ce1cf4c9.pdf"
         }
       ],
       "models": [
@@ -1763,7 +1767,7 @@
         "SFC",
         "CFC"
       ],
-      "driver": "modbus",
+      "driver": "schneider-m2x1",
       "project_files": [
         "project",
         "projectarchive"
@@ -1792,28 +1796,28 @@
         {
           "function": "identify",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "FC43/14 yanıtı M241 için belgelidir; bu ailede denenmelidir.",
-            "en": "The FC43/14 answer is documented for the M241; it must be tested on this family."
+            "tr": "Modbus TCP üzerinden FC43/14 üretici, ürün kodu ve sürüm verir.",
+            "en": "FC43/14 over Modbus TCP gives vendor, product code and revision."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
-            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+            "tr": "Çalışma durumu ve sistem hataları 60000 ile başlayan sistem kelimelerinden okunur. Modbus sunucusu açık olmalıdır.",
+            "en": "The run state and the system faults are read from the system words that start at 60000. The Modbus server must be switched on."
           }
         },
         {
           "function": "fingerprint",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "M241 dosya yapısının bu ailede de bulunduğu varsayılır, doğrulanmadı.",
-            "en": "The M241 file layout is assumed for this family, not confirmed."
+            "tr": "Uygulama imzası sistem kelimelerinden okunur. Aynı programın yeniden derlenmesi de imzayı değiştirebilir.",
+            "en": "The application signature is read from the system words. Compiling the same program again may change it too."
           }
         },
         {
@@ -1877,6 +1881,14 @@
         {
           "title": "TM251MESE data sheet",
           "url": "https://www.mouser.com/datasheet/2/357/Modicon_M251_TM251MESE-1782550.pdf"
+        },
+        {
+          "title": "M251 User Guide with the PLCSystem Library Guide EIO0000003095",
+          "url": "https://images.vanegmond.nl/b0f8dc02-c353-402c-91bc-d052e33f0097/1122338"
+        },
+        {
+          "title": "M251 Programming Guide EIO0000003089",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003089&p_enDocType=User+guide"
         }
       ],
       "models": [
@@ -1998,7 +2010,7 @@
         "SFC",
         "CFC"
       ],
-      "driver": "modbus",
+      "driver": "schneider-m2x1",
       "project_files": [
         "project",
         "projectarchive"
@@ -2027,28 +2039,28 @@
         {
           "function": "identify",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "FC43/14 yanıtı M241 için belgelidir; bu ailede denenmelidir.",
-            "en": "The FC43/14 answer is documented for the M241; it must be tested on this family."
+            "tr": "Modbus TCP üzerinden FC43/14 üretici, ürün kodu ve sürüm verir.",
+            "en": "FC43/14 over Modbus TCP gives vendor, product code and revision."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
-            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+            "tr": "Çalışma durumu ve sistem hataları 60000 ile başlayan sistem kelimelerinden okunur. Modbus sunucusu açık olmalıdır.",
+            "en": "The run state and the system faults are read from the system words that start at 60000. The Modbus server must be switched on."
           }
         },
         {
           "function": "fingerprint",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "M241 dosya yapısının bu ailede de bulunduğu varsayılır, doğrulanmadı.",
-            "en": "The M241 file layout is assumed for this family, not confirmed."
+            "tr": "Uygulama imzası sistem kelimelerinden okunur. Aynı programın yeniden derlenmesi de imzayı değiştirebilir.",
+            "en": "The application signature is read from the system words. Compiling the same program again may change it too."
           }
         },
         {
@@ -2116,6 +2128,14 @@
         {
           "title": "Machine Expert help: TM262M35MESS8T presentation",
           "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m262hw/m262hw/M262_References/M262_References-6.htm"
+        },
+        {
+          "title": "M262 System Library Guide EIO0000003667",
+          "url": "https://rexel-cdn.com/products/fc803f0dbc1811285cbfe4e7ebafec9efa7b371c.pdf"
+        },
+        {
+          "title": "M262 Programming Guide EIO0000003651",
+          "url": "https://daxautomacao.com.br/wp-content/uploads/2020/09/M262-Guia-de-Programacao_compressed.pdf"
         }
       ],
       "models": [

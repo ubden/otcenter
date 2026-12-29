@@ -11,6 +11,8 @@ use otc_core::{DriverError, DriverResult};
 use super::profile::Profile;
 
 pub const COILS: u8 = 1;
+/// Function 02 only reads. A DVP gives its X inputs to no other one.
+pub const INPUTS: u8 = 2;
 pub const REGISTERS: u8 = 3;
 /// Function 43 with type 14. Type 13 of the same function is CANopen, which can write.
 const IDENTITY: [u8; 2] = [0x2B, 0x0E];
@@ -20,7 +22,7 @@ pub const LAST_BASIC: u8 = 2;
 /// The smallest limit for one request in the manuals of the profiles, DVP and FBs.
 pub const MAX_POINTS: u16 = 255;
 
-/// Neighbouring coils or registers, by the address in the frame, which begins at 0.
+/// Neighbouring coils, inputs or registers, by the address in the frame, which begins at 0.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Block {
     pub function: u8,
@@ -66,6 +68,7 @@ pub fn identity(object: u8) -> [u8; 4] {
 /// A request that has passed. Nothing that writes can be expressed with it.
 pub enum Ask {
     Coils(Block),
+    Inputs(Block),
     Registers(Block),
     Identity(u8),
 }
@@ -94,6 +97,7 @@ fn allowed(profile: &Profile, request: &[u8]) -> Option<Ask> {
             let listed = profile.blocks.contains(&block);
             match function {
                 COILS if listed || of_terminals(profile, block) => Some(Ask::Coils(block)),
+                INPUTS if of_terminals(profile, block) => Some(Ask::Inputs(block)),
                 REGISTERS if listed => Some(Ask::Registers(block)),
                 _ => None,
             }
@@ -105,10 +109,11 @@ fn allowed(profile: &Profile, request: &[u8]) -> Option<Ask> {
 fn of_terminals(profile: &Profile, block: Block) -> bool {
     let end = u32::from(block.first) + u32::from(block.count);
     (1..=MAX_POINTS).contains(&block.count)
-        && profile
-            .terminals
-            .iter()
-            .any(|t| block.first >= t.base && end <= u32::from(t.base) + u32::from(t.count))
+        && profile.terminals.iter().any(|t| {
+            block.function == t.function
+                && block.first >= t.base
+                && end <= u32::from(t.base) + u32::from(t.count)
+        })
 }
 
 #[cfg(test)]
@@ -137,7 +142,7 @@ mod tests {
         for p in ALL {
             let mut passed = 0;
             for function in 0..=u8::MAX {
-                let step = if [COILS, REGISTERS].contains(&function) {
+                let step = if [COILS, INPUTS, REGISTERS].contains(&function) {
                     1
                 } else {
                     997
@@ -151,7 +156,7 @@ mod tests {
                         };
                         let ok = allowed(p, &block.request()).is_some();
                         let listed = p.blocks.contains(&block);
-                        let points = function == COILS && of_terminals(p, block);
+                        let points = [COILS, INPUTS].contains(&function) && of_terminals(p, block);
                         assert_eq!(ok, listed || points, "{} {block:?}", p.id);
                         passed += usize::from(listed);
                     }

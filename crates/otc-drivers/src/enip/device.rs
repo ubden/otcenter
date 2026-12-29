@@ -89,6 +89,8 @@ impl CipIdentity {
             _ if any(&["1761-", "1762-", "1763-", "1764-", "1765-", "1766-"]) => Family::Slc,
             _ if any(&["1785-L"]) => Family::Plc5,
             CONTROLLER if any(&["1756-L", "1769-L", "5069-L"]) => Family::Logix,
+            // An adapter for remote inputs and outputs; there is no controller behind it.
+            COMMUNICATION if name.contains("-AEN") => Family::Other,
             // An Ethernet module or port in front of the controller.
             COMMUNICATION if any(&["1756-", "1768-", "1769-", "5069-"]) => Family::Logix,
             _ => Family::Other,
@@ -152,6 +154,9 @@ mod tests {
             (1, 0x0E, "1785-L40E", Family::Plc5),
             // An adapter, an input module, a drive, a panel, and the same name elsewhere.
             (1, 0x0C, "1734-AENT", Family::Other),
+            (1, 0x0C, "1769-AENTR/A", Family::Other),
+            (1, 0x0C, "5069-AENTR/A", Family::Other),
+            (1, 0x0C, "1769-AEN", Family::Other),
             (1, 0x07, "1756-IB16", Family::Other),
             (1, 0x0C, "1747-AENTR", Family::Other),
             (1, 0x18, "PanelView Plus 7", Family::Other),

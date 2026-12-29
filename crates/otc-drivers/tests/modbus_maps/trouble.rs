@@ -3,6 +3,7 @@
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpListener,
+    task::JoinSet,
 };
 
 use otc_drivers::modbus_maps::MapClient;
@@ -23,9 +24,20 @@ async fn everything(id: &str, ep: &Endpoint) -> DriverResult<()> {
     Ok(())
 }
 
+/// Runs cases side by side, because many of them wait for a timeout.
+async fn together<F>(cases: impl IntoIterator<Item = F>)
+where
+    F: Future<Output = ()> + Send + 'static,
+{
+    let mut running: JoinSet<()> = cases.into_iter().collect();
+    while let Some(result) = running.join_next().await {
+        result.unwrap();
+    }
+}
+
 #[tokio::test]
 async fn a_misbehaving_device_is_an_error_of_the_right_kind() {
-    for (device, id) in PLANT {
+    together(PLANT.map(async |(device, id)| {
         let (sim, ep) = tcp(device()).await;
         let d = driver(id);
         for (behavior, kind) in [
@@ -41,7 +53,8 @@ async fn a_misbehaving_device_is_an_error_of_the_right_kind() {
         }
         sim.set_behavior(Behavior::Normal);
         everything(id, &ep).await.unwrap();
-    }
+    }))
+    .await;
 }
 
 #[tokio::test]
@@ -169,24 +182,23 @@ async fn scripted(replies: Vec<Vec<u8>>) -> Endpoint {
     endpoint(port)
 }
 
+/// Asks a DVP for D1001 to D1003 and gets this frame.
+async fn ask(reply: Vec<u8>) -> DriverResult<()> {
+    let ep = scripted(vec![reply]).await;
+    let mut c = MapClient::connect(&ep, driver("delta-dvp").0).await?;
+    c.request(&bytes("0313e90003")).await.map(|_| ())
+}
+
 #[tokio::test]
 async fn answers_that_do_not_keep_to_the_protocol_are_refused() {
-    let request = bytes("000000000006010313e90003");
-    let good = MapDevice::dvp().reply(&mut (), &request).concat();
+    let good = bytes("00000000000901030688401ef0e110");
     let changed = |at: usize, value: u8| {
         let mut frame = good.clone();
         frame[at] = value;
         frame
     };
-    let ask = async |reply: Vec<u8>| {
-        let ep = scripted(vec![reply]).await;
-        let mut c = MapClient::connect(&ep, driver("delta-dvp").0)
-            .await
-            .unwrap();
-        c.request(&request[7..]).await.map(|_| ())
-    };
     assert_eq!(ask(good.clone()).await, Ok(()));
-    for (what, reply) in [
+    let mut wrong = vec![
         ("another protocol", b"HTTP/1.1 400 Bad Request\r\n".to_vec()),
         ("another transaction", changed(1, 1)),
         ("another unit", changed(6, 2)),
@@ -202,17 +214,15 @@ async fn answers_that_do_not_keep_to_the_protocol_are_refused() {
             bytes("00000000000b01030888401ef0e1100000"),
         ),
         ("no register", bytes("000000000003010300")),
-    ] {
-        let e = ask(reply).await.unwrap_err();
-        let refused = [ErrorKind::Protocol, ErrorKind::Timeout].contains(&e.kind());
-        assert!(refused, "{what}: {e:?}");
-    }
+    ];
     // Every way to cut it ends in an error, never in a value.
-    for len in 0..good.len() {
-        let e = ask(good[..len].to_vec()).await.unwrap_err();
+    wrong.extend((0..good.len()).map(|n| ("cut", good[..n].to_vec())));
+    together(wrong.into_iter().map(async |(what, reply)| {
+        let e = ask(reply.clone()).await.unwrap_err();
         let refused = [ErrorKind::Protocol, ErrorKind::Timeout].contains(&e.kind());
-        assert!(refused, "{len}: {e:?}");
-    }
+        assert!(refused, "{what} {reply:02X?}: {e:?}");
+    }))
+    .await;
 }
 
 #[tokio::test]

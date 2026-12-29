@@ -7,7 +7,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use otc_core::{IoRange, IoReport};
+use otc_core::{DriverError, IoRange, IoReport};
 use otc_store::{Device, device, now_ms};
 use serde::Serialize;
 use tokio::sync::Mutex as AsyncMutex;
@@ -74,13 +74,11 @@ pub async fn read(app: &App, id: &str) -> ApiResult<LiveIo> {
 }
 
 async fn ask(app: &App, d: &Device) -> ApiResult<LiveIo> {
-    let ranges = match d.options.get(OPTION) {
-        Some(text) if !text.trim().is_empty() => parse(text)?,
-        _ => app
-            .library
-            .find(&d.model_id)
-            .map(|(_, _, m)| m.io.clone())
-            .unwrap_or_default(),
+    let typed = d.options.get(OPTION).filter(|text| !text.trim().is_empty());
+    let known = app.library.find(&d.model_id);
+    let ranges = match typed {
+        Some(text) => parse(text)?,
+        None => known.map(|(_, _, m)| m.io.clone()).unwrap_or_default(),
     };
     let (driver, ep) = app.endpoint(d).await?;
     let lock = app.monitor.lock(&d.id);
@@ -92,6 +90,13 @@ async fn ask(app: &App, d: &Device) -> ApiResult<LiveIo> {
         }),
         // Boards name their pins themselves; a controller has to be told which ones it has.
         Err(e) if IoRange::check(&[]).is_err_and(|none| none == e) => {
+            Err(ApiError::conflict("io_unknown"))
+        }
+        // The factory addresses are written for the driver that the library names; another one
+        // may call the same terminals differently, and then a person has to enter them.
+        Err(DriverError::Precondition(_))
+            if typed.is_none() && known.is_some_and(|(_, f, _)| f.driver != d.driver) =>
+        {
             Err(ApiError::conflict("io_unknown"))
         }
         Err(e) => Err(e.into()),

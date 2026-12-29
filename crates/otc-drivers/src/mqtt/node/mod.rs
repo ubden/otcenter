@@ -279,6 +279,12 @@ impl Driver for NodeDriver {
                     "Kartın kendi bildirdiği pinler; bakan biri oldukça her saniye yenilenir",
                     "The pins as the board reports them, renewed every second while somebody looks",
                 ),
+                // Not this driver but the loader sends it, after a person has agreed.
+                capability(
+                    Function::ProgramWrite,
+                    "OTCenter kütüphanesiyle derlenen program geçmişten ağ üzerinden yüklenir. ESP32 yeni programı onaylayamazsa eskisine döner, ESP8266 dönemez. Kart önceden kabloyla hazırlanmalıdır.",
+                    "A program built with the OTCenter library is loaded from the history over the network. An ESP32 goes back to the old one if it cannot confirm the new one, an ESP8266 cannot. The board has to be prepared by cable before.",
+                ),
             ],
         }
     }

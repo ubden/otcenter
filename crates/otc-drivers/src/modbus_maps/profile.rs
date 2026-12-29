@@ -2,7 +2,14 @@
 
 use otc_core::{Direction, Endpoint, Function, Identity};
 
-use super::{dvp, fbs, permit::Block, place::Terminals, schneider, state::Words, weintek};
+use super::{
+    dvp, fbs,
+    permit::{Block, COILS, INPUTS},
+    place::Terminals,
+    schneider,
+    state::Words,
+    weintek,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Map {
@@ -30,7 +37,7 @@ pub struct Profile {
     pub terminals: &'static [Terminals],
     /// Whether the terminals are counted in octal.
     pub octal: bool,
-    /// Why inputs and outputs, or some of them, cannot be read.
+    /// Why there are no terminals to read.
     pub not_read: Option<&'static str>,
     pub functions: &'static [(Function, Words)],
 }
@@ -153,16 +160,24 @@ pub static DVP: Profile = Profile {
     unit_help: STATION,
     products: &[],
     blocks: &dvp::BLOCKS,
-    terminals: &[Terminals {
-        letter: "Y",
-        direction: Direction::Output,
-        base: 0x0500,
-        count: 256,
-    }],
+    terminals: &[
+        Terminals {
+            letter: "X",
+            direction: Direction::Input,
+            function: INPUTS,
+            base: 0x0400,
+            count: 256,
+        },
+        Terminals {
+            letter: "Y",
+            direction: Direction::Output,
+            function: COILS,
+            base: 0x0500,
+            count: 256,
+        },
+    ],
     octal: true,
-    not_read: Some(
-        "a DVP gives its X inputs only to Modbus function 02, which this driver does not use",
-    ),
+    not_read: None,
     functions: &[
         (
             Function::Identify,
@@ -188,8 +203,8 @@ pub static DVP: Profile = Profile {
         (
             Function::Io,
             (
-                "Yalnızca Y çıkışları okunur, sayım sekizliktir (Y7'den sonra Y10).",
-                "Only the Y outputs are read, counted in octal (Y10 follows Y7).",
+                "Girişler X, çıkışlar Y'dir; sayım sekizliktir (X7'den sonra X10).",
+                "Inputs are X, outputs are Y, counted in octal (X10 follows X7).",
             ),
         ),
     ],
@@ -250,12 +265,14 @@ pub static FBS: Profile = Profile {
         Terminals {
             letter: "Y",
             direction: Direction::Output,
+            function: COILS,
             base: 0,
             count: 256,
         },
         Terminals {
             letter: "X",
             direction: Direction::Input,
+            function: COILS,
             base: 1000,
             count: 256,
         },

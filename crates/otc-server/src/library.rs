@@ -84,6 +84,9 @@ impl Library {
 
 /// Families whose protocol has no driver yet are watched by checking their port.
 fn use_available_driver(family: &mut Family) {
+    family
+        .other_drivers
+        .retain(|o| otc_drivers::by_id(&o.driver).is_some());
     let Some(wanted) = family.driver.as_deref() else {
         return;
     };
@@ -126,22 +129,25 @@ mod tests {
     fn families_give_their_driver_what_it_needs() {
         let lib = Library::load().unwrap();
         for f in lib.data.vendors.iter().flat_map(|v| &v.families) {
-            let Some(driver) = f.driver.as_deref().and_then(otc_drivers::by_id) else {
-                continue;
-            };
-            let options = driver.info().options;
-            for key in f.driver_options.keys() {
-                let known = key == "port" || options.iter().any(|o| o.key == *key);
-                assert!(known, "{}: {} has no option {key}", f.id, driver.info().id);
-            }
-            // Without these the driver cannot tell which protocol to speak.
-            for key in ["series", "family"] {
-                let asked = options.iter().any(|o| o.key == key);
-                assert!(
-                    !asked || f.driver_options.contains_key(key),
-                    "{}: {key}",
-                    f.id
-                );
+            let first = f.driver.as_ref().map(|d| (d, &f.driver_options));
+            let others = f
+                .other_drivers
+                .iter()
+                .map(|o| (&o.driver, &o.driver_options));
+            for (id, given) in first.into_iter().chain(others) {
+                let Some(driver) = otc_drivers::by_id(id) else {
+                    continue;
+                };
+                let options = driver.info().options;
+                for key in given.keys() {
+                    let known = key == "port" || options.iter().any(|o| o.key == *key);
+                    assert!(known, "{}: {id} has no option {key}", f.id);
+                }
+                // Without these the driver cannot tell which protocol to speak.
+                for key in ["series", "family"] {
+                    let asked = options.iter().any(|o| o.key == key);
+                    assert!(!asked || given.contains_key(key), "{}: {key}", f.id);
+                }
             }
         }
     }

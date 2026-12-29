@@ -8,10 +8,12 @@ import {
   Cpu,
   Download,
   Pencil,
+  Upload,
 } from 'lucide-react'
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { api } from '../../../api/client'
+import { ApiError, api } from '../../../api/client'
+import { useActiveLoad, useLook, useRunning, useTakesPrograms } from '../../../api/load'
 import { type Entry, useBackups, useCan, useChange } from '../../../api/queries'
 import type { Device, DeviceStatus, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
@@ -19,6 +21,8 @@ import { Button, cx, ErrorNote, Field, IconButton, Input, Modal, working } from 
 import { DeviceArt } from '../../../ui/device'
 import { pageOf } from '../../../ui/near'
 import { STAGE_ACTION, StageSurface } from '../../../ui/stage'
+import { LoadDialog } from '../load/LoadDialog'
+import { workOf } from '../load/state'
 import { BAR } from './steps'
 import { useAuthor } from './words'
 
@@ -35,10 +39,16 @@ interface HeadProps {
 
 /** What this version is. While the page scrolls, only its last line stays on top. */
 export function VersionHead({ device, entry, status, v, part, children }: HeadProps) {
-  const { t, when, text } = useI18n()
+  const { t, when, text, error } = useI18n()
   const engineer = useCan('engineer')
   const author = useAuthor()
-  const running = useBackups().get(v.device_id)?.device_version === v.number
+  const takes = useTakesPrograms(device)
+  const onBoard = useRunning(v.device_id, takes).data?.version === v.id
+  const running = useBackups().get(v.device_id)?.device_version === v.number || onBoard
+  const active = useActiveLoad(v.device_id)
+  const look = useLook(v.device_id, v.id, { on: takes && engineer && !active && !onBoard, watch: true }).data
+  const mine = active && workOf(active).version === v.id
+  const [loading, setLoading] = useState(false)
   const [noting, setNoting] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const story = useRef<HTMLDivElement>(null)
@@ -68,7 +78,12 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
   }, [])
 
   const facts = [v.identity?.order_code, v.identity?.firmware, v.identity?.serial].filter(Boolean)
-  const limits = [...(v.restorable ? [] : [t('not_restorable')]), ...v.missing.map((m) => text(m))]
+  const doubts = active || onBoard ? [] : (look?.doubts ?? [])
+  const limits = [
+    ...(v.restorable || takes ? [] : [t('not_restorable')]),
+    ...doubts.map((d) => error(new ApiError(409, d.code, d.detail))),
+    ...v.missing.map((m) => text(m)),
+  ]
   return (
     <div ref={box} className="sticky z-20" style={{ top: BAR - height }}>
       <StageSurface>
@@ -84,6 +99,12 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
             </Link>
             {engineer && (
               <span className="ml-auto flex flex-wrap gap-2">
+                {device && (mine || (look && !active && !onBoard && !doubts.length)) && (
+                  <button type="button" className={STAGE_ACTION} onClick={() => setLoading(true)}>
+                    <Upload size={16} />
+                    {t(mine ? 'load_open' : 'load_button')}
+                  </button>
+                )}
                 <button
                   type="button"
                   className={STAGE_ACTION}
@@ -152,6 +173,7 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
               {limits.length > 0 && (
                 <div className="self-end text-[13px] text-ink-2 lg:border-l lg:border-ink/12 lg:pl-6">
                   {v.restorable && <p className="font-medium text-ink">{t('version_missing')}</p>}
+                  {doubts.length > 0 && <p className="font-medium text-ink">{t('load_blocked_version')}</p>}
                   <ul className="flex flex-col gap-0.5">
                     {limits.map((x) => (
                       <li key={x}>{x}</li>
@@ -177,6 +199,9 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
         </div>
       </StageSurface>
       {noting && <NoteForm v={v} onClose={() => setNoting(false)} />}
+      {loading && device && (
+        <LoadDialog device={device} version={v} job={mine ? active : undefined} onClose={() => setLoading(false)} />
+      )}
     </div>
   )
 }

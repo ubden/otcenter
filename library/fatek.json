@@ -54,6 +54,15 @@
         "station": "1",
         "series": "fbs"
       },
+      "other_drivers": [
+        {
+          "driver": "fatek-fbs",
+          "when": {
+            "tr": "Ethernet kartının protokolü FATEK yerine Modbus/TCP olarak ayarlıysa.",
+            "en": "If the Ethernet board is set to Modbus/TCP instead of the FATEK protocol."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -241,6 +250,8 @@
               "label": "PORT0"
             }
           ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
           "io": [
             {
               "start": "X0",
@@ -278,6 +289,8 @@
               "label": "PORT0"
             }
           ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
           "io": [
             {
               "start": "X0",

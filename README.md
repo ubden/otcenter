@@ -32,6 +32,10 @@ Fabrikadaki PLC, HMI ve endüstriyel bilgisayarları tek yerden görmek, yedekle
 | LS ELECTRIC (FEnet) | var | var | – | var |
 | Rockwell (EtherNet/IP) | var | – | – | ipucu |
 | Schneider M340 (UMAS) | erişim | – | – | ipucu |
+| Schneider M221 (Modbus TCP) | var | – | – | var |
+| Schneider M241, M251, M262 (Modbus TCP) | var | – | – | ipucu |
+| Delta DVP ES2, EX2, SS2, SA2, SX2, SE (Modbus TCP) | var | var | – | ipucu |
+| Weintek panel (projede MODBUS Server varsa) | var | – | – | ipucu |
 | Modbus TCP | erişim | var | – | – |
 | ESP kartı (MQTT), ESPHome | var | var | – | var |
 | Tasmota | var | var | – | – |

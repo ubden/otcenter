@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { useCardOrder } from '../../../api/cards'
 import { ApiError, api } from '../../../api/client'
+import { useOrder } from '../../../api/queries'
 import type { CardImage, CardLook, CardWriteInput, Job, PresentContent } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, cx, Facts, Field, Input, Modal, Tick } from '../../../ui/base'
@@ -29,7 +29,7 @@ export function WriteCard({ subject, image, onClose }: { subject: Subject; image
   const line = useRef<AbortController>(undefined)
   /** Whoever closes the dialog while the server is still looking at the card has not agreed. */
   useEffect(() => () => line.current?.abort(), [])
-  const { start, job } = useCardOrder((input: CardWriteInput) => {
+  const { start, job } = useOrder((input: CardWriteInput) => {
     line.current = new AbortController()
     return api<Job>('POST', `/card-images/${image.id}/write`, input, line.current.signal)
   })

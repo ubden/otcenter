@@ -166,6 +166,18 @@ export function useChange<In, Out = void>(run: (input: In) => Promise<Out>, ...r
   })
 }
 
+/** Begins work that takes a while, and follows it. */
+export function useOrder<In>(order: (input: In) => Promise<Job>) {
+  const start = useMutation({
+    mutationFn: order,
+    onSuccess: (job) =>
+      // A live message may have been faster and knows more.
+      queryClient.setQueryData<Job[]>(['jobs'], (old = []) => (old.some((j) => j.id === job.id) ? old : [job, ...old])),
+  })
+  const job = useJobs().data?.find((j) => j.id === start.data?.id) ?? start.data
+  return { start, job }
+}
+
 /** Asks again for everything that could not be read. */
 export function useRetry() {
   const client = useQueryClient()

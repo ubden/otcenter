@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useCardImages, useCardOrder } from '../../../api/cards'
+import { useCardImages } from '../../../api/cards'
 import { api } from '../../../api/client'
+import { useOrder } from '../../../api/queries'
 import type { CardCopyInput, Job } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, Field, Input, Modal } from '../../../ui/base'
@@ -18,7 +19,7 @@ export function CopyCard({ subject, onClose, onAdd }: { subject: Subject; onClos
   const { device } = subject
   const [out, setOut] = useState(false)
   const [note, setNote] = useState('')
-  const { start, job } = useCardOrder((disk: number) =>
+  const { start, job } = useOrder((disk: number) =>
     api<Job>('POST', `/devices/${device.id}/card-images/copy`, { disk, note } satisfies CardCopyInput),
   )
   const phase = !job ? (out ? 'pick' : 'out') : job.finished_at ? 'end' : 'work'

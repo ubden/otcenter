@@ -39,29 +39,29 @@
       "capabilities": [
         {
           "function": "identify",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "health",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
@@ -117,6 +117,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -272,7 +276,8 @@
             "en": "Output letters: R relay, T NPN transistor, S PNP transistor."
           }
         }
-      ]
+      ],
+      "driver": "delta-dvp"
     },
     {
       "id": "delta.dvp-sa2",
@@ -304,29 +309,29 @@
       "capabilities": [
         {
           "function": "identify",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "health",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
@@ -382,6 +387,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -499,7 +508,8 @@
             "en": "Output letters: R relay, T NPN transistor, S PNP transistor."
           }
         }
-      ]
+      ],
+      "driver": "delta-dvp"
     },
     {
       "id": "delta.dvp-sx2",
@@ -531,29 +541,29 @@
       "capabilities": [
         {
           "function": "identify",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "health",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
@@ -609,6 +619,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -735,7 +749,8 @@
             "en": "Output letters: S PNP transistor."
           }
         }
-      ]
+      ],
+      "driver": "delta-dvp"
     },
     {
       "id": "delta.dvp-se",
@@ -776,27 +791,24 @@
           }
         }
       ],
-      "driver": "modbus",
-      "driver_options": {
-        "unit": "1"
-      },
+      "driver": "delta-dvp",
       "capabilities": [
         {
           "function": "identify",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent."
           }
         },
         {
@@ -810,11 +822,11 @@
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint."
           }
         },
         {
@@ -870,6 +882,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -905,11 +921,11 @@
           "supply": "24 VDC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 8
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 4
             }
           ],
@@ -957,11 +973,11 @@
           "supply": "24 VDC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 8
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 4
             }
           ],
@@ -2083,32 +2099,29 @@
           }
         }
       ],
-      "driver": "modbus",
-      "driver_options": {
-        "unit": "1"
-      },
+      "driver": "delta-dvp",
       "capabilities": [
         {
           "function": "identify",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "health",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "io",
-          "access": "bridge",
+          "access": "automatic",
           "evidence": "documented",
           "note": {
             "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
@@ -2117,11 +2130,11 @@
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
@@ -2173,6 +2186,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -2203,11 +2220,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 8
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 8
             }
           ],
@@ -2250,11 +2267,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 16
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 8
             }
           ],
@@ -2297,11 +2314,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 16
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 16
             }
           ],
@@ -2344,11 +2361,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 24
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 16
             }
           ],
@@ -2391,11 +2408,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 36
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 24
             }
           ],
@@ -2480,11 +2497,11 @@
           "supply": "100-240 VAC",
           "io": [
             {
-              "start": "DI1024",
+              "start": "X0",
               "count": 16
             },
             {
-              "start": "CO1280",
+              "start": "Y0",
               "count": 16
             }
           ],
@@ -2658,29 +2675,29 @@
       "capabilities": [
         {
           "function": "identify",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "D1001 firmware sürümünü tutar. Model kodunu veren kayıt bulunamadı ve Modbus adresi gerçek cihazda doğrulanmalıdır.",
-            "en": "D1001 holds the firmware version. No register with the model code was found, and the Modbus address must be checked on a real device."
+            "tr": "Donanım yazılımı sürümü D1001 ve program kapasitesi D1002 okunur. Cihaz modelini ve seri numarasını bildirmez. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The firmware version in D1001 and the program capacity in D1002 are read. The device does not tell its model or serial number. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "health",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "M1000 RUN durumunu, D1004 söz dizimi hatasını, D1010-D1012 tarama süresini verir. M1072 RUN/STOP komutudur ve yazılmamalıdır.",
-            "en": "M1000 gives the RUN state, D1004 the syntax error, D1010-D1012 the scan time. M1072 is the RUN/STOP command and must not be written."
+            "tr": "RUN durumu, hata bitleri ve tarama süresi okunur. Yalnızca okuma komutları gönderilir. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "The RUN state, the error bits and the scan time are read. Only read commands are sent. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Program sağlaması veren bir kayıt bulunamadı.",
-            "en": "No register with a program checksum was found."
+            "tr": "D1003 program belleğinin toplamını verir. Toplam aynı kalabileceği için bu yalnızca bir ipucudur. Dahili Ethernet portu yoksa EN01 modülü ya da RS-485 / Modbus TCP geçidi gerekir.",
+            "en": "D1003 gives the sum of the program memory. The sum can stay the same, so this is only a hint. Without a built-in Ethernet port it needs an EN01 module or an RS-485 to Modbus TCP gateway."
           }
         },
         {
@@ -2732,6 +2749,10 @@
         {
           "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE programming manual, special registers (mirror)",
           "url": "https://manualsdir.com/manuals/76412/delta-dvp-es2-dvp-ex2-dvp-ss2-dvp-sa2-dvp-sx2-dvp-se.html?page=71"
+        },
+        {
+          "title": "DVP-ES2/EX2/SS2/SA2/SX2/SE Operation Manual, Programming (archived copy)",
+          "url": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3"
         }
       ],
       "models": [
@@ -2883,7 +2904,8 @@
             "en": "Output letters: T NPN transistor. The height is the body; terminals and mounting ears bring it to 110 mm."
           }
         }
-      ]
+      ],
+      "driver": "delta-dvp"
     },
     {
       "id": "delta.dvp-ec5",

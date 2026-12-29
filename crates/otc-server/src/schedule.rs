@@ -14,11 +14,14 @@ use otc_store::{
     note_look, now_ms, statuses,
 };
 use serde_json::json;
+use tokio::sync::OwnedMutexGuard;
 
 use crate::{App, error::ApiResult, jobs, live::Live};
 
 const MINUTE_MS: i64 = 60 * 1000;
 const DAY_MS: i64 = 24 * 60 * MINUTE_MS;
+/// Shorter than a round, so that nobody waits twice.
+const TURN: Duration = Duration::from_secs(10);
 
 /// What a driver does while the machine runs and nobody is there. Reading a program that
 /// needs the controller in STOP is left to a person.
@@ -132,10 +135,15 @@ fn backup_is_due(s: &BackupState, slot: i64, now: i64) -> bool {
     now - tried >= pause.min(DAY_MS)
 }
 
+/// Waits for a health check, which often starts in the same second, but not for a backup.
+async fn turn(app: &App, device_id: &str) -> Option<OwnedMutexGuard<()>> {
+    let lock = app.monitor.lock(device_id).lock_owned();
+    tokio::time::timeout(TURN, lock).await.ok()
+}
+
 /// Compares the device with the last backup without reading the whole program.
 async fn look(app: App, driver: Arc<dyn Driver>, d: Device) {
-    let lock = app.monitor.lock(&d.id);
-    let Ok(guard) = lock.try_lock() else {
+    let Some(guard) = turn(&app, &d.id).await else {
         return;
     };
     let id = d.id.clone();
@@ -165,8 +173,7 @@ async fn look(app: App, driver: Arc<dyn Driver>, d: Device) {
 /// Looks at a device whose program OTCenter cannot read by itself and tells when it holds
 /// another one, for example after somebody loaded it with the software of the vendor.
 async fn notice(app: App, driver: Arc<dyn Driver>, d: Device, silent: Silent) {
-    let lock = app.monitor.lock(&d.id);
-    let Ok(guard) = lock.try_lock() else {
+    let Some(guard) = turn(&app, &d.id).await else {
         return;
     };
     let Ok((_, ep)) = app.endpoint(&d).await else {

@@ -73,8 +73,14 @@ async fn identify(c: &mut EnipClient, port: &CipIdentity) -> DriverResult<Identi
             c.register().await?;
             let mut id = port.identity();
             // Behind a 1761-NET-ENI the processor is not the one that ListIdentity names.
-            if let Some(name) = slc::Diagnosis::parse(&c.diagnosis().await?)?.processor {
-                id.extra.insert("processor".into(), name);
+            let answer = c.diagnosis().await;
+            match answer.and_then(|d| slc::Diagnosis::parse(&d)) {
+                Ok(diagnosis) => id
+                    .extra
+                    .extend(diagnosis.processor.map(|name| ("processor".into(), name))),
+                // The device itself is known all the same.
+                Err(DriverError::Unsupported(_)) => {}
+                Err(e) => return Err(e),
             }
             Ok(id)
         }
@@ -247,8 +253,8 @@ impl Driver for EnipDriver {
                 ),
                 cap(
                     Function::Health,
-                    "Logix ana hatanın kodunu vermez. Micro800'de RUN/PROGRAM bilgisi yalnızca bir Micro850'de görülmüştür. SLC 5/05 ve MicroLogix 1100, 1200, 1500 için durum bitleri üretici belgesinden doğrulanmadı. Panellerde ve başka cihazlarda yalnızca hata bildirilir.",
-                    "Logix does not give the code of a major fault. On Micro800, RUN/PROGRAM has only been seen on one Micro850. For SLC 5/05 and MicroLogix 1100, 1200 and 1500 the status bits are not confirmed by a manufacturer document. For panels and other devices only faults are reported.",
+                    "Logix ana hatanın kodunu vermez. Micro800'de RUN/PROGRAM bilgisi yalnızca bir Micro850'de görülmüştür. SLC 5/05 ve MicroLogix'in bağlantısız sorulara yanıt verdiği henüz gerçek cihazda görülmedi; 1400 dışındaki MicroLogix'lerin durum bitleri de üretici belgesinden doğrulanmadı. Panellerde ve başka cihazlarda yalnızca hata bildirilir.",
+                    "Logix does not give the code of a major fault. On Micro800, RUN/PROGRAM has only been seen on one Micro850. That SLC 5/05 and MicroLogix answer questions without a connection has not been seen on a real device yet; for MicroLogix other than the 1400 the status bits are not confirmed by a manufacturer document either. For panels and other devices only faults are reported.",
                 ),
                 cap(
                     Function::Fingerprint,

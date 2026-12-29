@@ -52,6 +52,36 @@ fn devices_round_trip_and_reject_unsafe_hosts() {
 }
 
 #[test]
+fn a_plain_model_and_driver_are_replaced_and_chosen_ones_stay() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let area = create_area(c, None, "Dolum")?;
+        let add = |name: &str, host: &str, model: &str| {
+            create_device(
+                c,
+                &DeviceInput {
+                    host: host.into(),
+                    model_id: model.into(),
+                    ..input(&area, name)
+                },
+            )
+        };
+        add("a", "127.77.0.12", "plain")?;
+        add("b", "127.77.0.12", "chosen")?;
+        add("c", "127.77.0.13", "plain")?;
+        replace_model(c, "127.77.0.12", "plain", "drawn")?;
+        let models: Vec<_> = devices(c)?.into_iter().map(|d| d.model_id).collect();
+        assert_eq!(models, ["drawn", "chosen", "plain"]);
+        replace_driver(c, "127.77.0.12", "modbus", "other")?;
+        replace_driver(c, "127.77.0.13", "s7", "other")?;
+        let drivers: Vec<_> = devices(c)?.into_iter().filter_map(|d| d.driver).collect();
+        assert_eq!(drivers, ["s7", "s7", "other"]);
+        Ok(())
+    })
+    .unwrap();
+}
+
+#[test]
 fn placing_is_all_or_nothing_and_follows_the_area_tree() {
     let db = Db::in_memory().unwrap();
     db.run_blocking(|c| {

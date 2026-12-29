@@ -8,11 +8,13 @@ use super::{
     profile::Profile,
 };
 
-/// All inputs or all outputs a device can have, as one area of coils.
+/// All inputs or all outputs a device can have, as one area of bits.
 pub struct Terminals {
     pub letter: &'static str,
     pub direction: Direction,
-    /// Coil of the first terminal.
+    /// The function that reads them, 01 or 02.
+    pub function: u8,
+    /// Address of the first terminal.
     pub base: u16,
     pub count: u16,
 }
@@ -29,11 +31,8 @@ impl Place {
         let (letter, number) = range.split()?;
         let Some(terminals) = profile.terminals.iter().find(|t| t.letter == letter) else {
             return Err(match profile.not_read {
-                // Any address, or the inputs where only the outputs can be read.
-                Some(why) if profile.terminals.is_empty() || letter == "X" => {
-                    DriverError::Unsupported(why.into())
-                }
-                _ => range.invalid(),
+                Some(why) => DriverError::Unsupported(why.into()),
+                None => range.invalid(),
             });
         };
         let radix = if profile.octal { 8 } else { 10 };
@@ -53,9 +52,14 @@ impl Place {
     /// The requests that cover all points.
     pub fn blocks(&self) -> impl Iterator<Item = Block> + use<> {
         let (first, count) = (self.terminals.base + self.first, self.count);
+        let function = self.terminals.function;
         (0..count)
             .step_by(MAX_POINTS.into())
-            .map(move |done| Block::coils(first + done, MAX_POINTS.min(count - done)))
+            .map(move |done| Block {
+                function,
+                first: first + done,
+                count: MAX_POINTS.min(count - done),
+            })
     }
 
     pub fn points(&self, states: &[bool]) -> Vec<IoPoint> {
@@ -109,7 +113,14 @@ mod tests {
                 "{start}"
             );
         }
-        for (profile, start) in [(&DVP, "X0"), (&M221, "I0"), (&WEINTEK, "Y0")] {
+        // The inputs of a DVP have a function of their own.
+        let input = Block {
+            function: 2,
+            first: 0x0408,
+            count: 8,
+        };
+        assert_eq!(first(&DVP, "X10", 8), Ok(Some(input)));
+        for (profile, start) in [(&M221, "I0"), (&WEINTEK, "Y0")] {
             let why = first(profile, start, 1);
             assert!(matches!(why, Err(DriverError::Unsupported(_))), "{start}");
         }

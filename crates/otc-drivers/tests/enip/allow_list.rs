@@ -385,3 +385,32 @@ fn the_simulator_carries_out_what_the_driver_must_not_send() {
     );
     assert_eq!(plc5.legacy(|p| p.status()[57]), 0xFFFF);
 }
+
+/// Numbers from 255 on take three bytes. Every form of the address allows its own word only.
+#[tokio::test]
+async fn long_addresses_are_checked_byte_by_byte_as_well() {
+    for (change, place) in [
+        ("N9:254", &[9, 0x89, 254, 0][..]),
+        ("N9:255", &[9, 0x89, 0xFF, 0xFF, 0, 0]),
+        ("N255:1", &[0xFF, 0xFF, 0, 0x89, 1, 0]),
+        ("N255:255", &[0xFF, 0xFF, 0, 0x89, 0xFF, 0xFF, 0, 0]),
+    ] {
+        let (sim, ep) = tcp(EnipDevice::micrologix()).await;
+        let ep = ep.with_option("change_value", change);
+        let (mut client, _) = EnipClient::connect(&ep).await.unwrap();
+        client.register().await.unwrap();
+        for at in 0..place.len() {
+            for value in (0..=u8::MAX).filter(|v| *v != place[at]) {
+                let mut other = place.to_vec();
+                other[at] = value;
+                let message = pccc(0x0F, 0xA2, &[&[2], &other[..]].concat());
+                blocked(&mut client, SEND, &send(&message)).await;
+            }
+            let cut = pccc(0x0F, 0xA2, &[&[2], &place[..at]].concat());
+            blocked(&mut client, SEND, &send(&cut)).await;
+        }
+        nothing_was_sent(&sim).await;
+        let good = pccc(0x0F, 0xA2, &[&[2], place].concat());
+        assert!(client.exchange(SEND, &send(&good)).await.is_ok());
+    }
+}

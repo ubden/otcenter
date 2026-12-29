@@ -51,6 +51,7 @@ const MARKS: Record<string, Shown> = {
   'way.back': 'ok',
   'device.fault': 'fault',
   'device.recovered': 'ok',
+  'load.done': 'ok',
 }
 
 /** Announces what just happened in the plant, and confirms the user's own actions. */
@@ -66,14 +67,14 @@ export function Toasts() {
       const state = MARKS[e.kind]
       if (e.severity === 'info' && !state) return
       const d = devices?.find((x) => x.id === e.device_id)
-      const program = e.kind.startsWith('program.') || e.kind.startsWith('backup.')
+      const program = /^(program|backup|load)\./.test(e.kind)
       show(
         {
           title: d?.name,
           text: event(e),
           to: d ? `/cihaz/${d.id}${program ? '?sekme=history' : ''}` : undefined,
           mark: state ?? 'warning',
-          about: state && d?.id,
+          about: state && !program ? d?.id : undefined,
         },
         8000,
       )

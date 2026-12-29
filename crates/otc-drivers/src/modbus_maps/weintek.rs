@@ -133,9 +133,10 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
         state.metric("load", LOAD, load.into(), "%");
     }
     if let Some(Some(space)) = optional(c.steady::<6>(SPACE).await)? {
-        for ((id, words), pair) in FREE_SPACE.into_iter().zip(space.chunks_exact(2)) {
+        let (pairs, _) = space.as_chunks::<2>();
+        for ((id, words), [low, high]) in FREE_SPACE.into_iter().zip(pairs) {
             // 0 may as well mean that the model has no such slot.
-            let kb = wide(pair[0], pair[1]);
+            let kb = wide(*low, *high);
             if kb != 0 {
                 state.metric(id, words, kb.into(), "KB");
             }

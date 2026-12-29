@@ -1,10 +1,11 @@
 import { BadgeCheck, Lock } from 'lucide-react'
 import { memo, useRef } from 'react'
 import { Link } from 'react-router'
-import type { Stream } from '../../../api/types'
+import type { Stream, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { cx } from '../../../ui/base'
 import { useNear } from '../../../ui/near'
+import { LoadHere } from '../load/LoadHere'
 import { type Moment, type Places, shortName } from './life'
 import { NatureMark } from './Node'
 import { PartMap } from './PartMap'
@@ -34,15 +35,19 @@ interface EntryProps {
   newest: boolean
   choice: Choice
   onChoose: (id: string) => void
+  /** Begins to load a version into the device, where that is possible at all. */
+  onLoad: ((v: Version) => void) | undefined
 }
 
 /** One version on the line: its point can be chosen for comparing, the rest opens it. */
-export const Entry = memo(function Entry({ m, places, both, dated, passing, newest, choice, onChoose }: EntryProps) {
+export const Entry = memo(function Entry(props: EntryProps) {
+  const { m, places, both, dated, passing, newest, choice, onChoose, onLoad } = props
   const { v, nature } = m
   const { t, locale, duration, text } = useI18n()
   const author = useAuthor()
   const box = useRef<HTMLLIElement>(null)
-  const touched = useTouched(m, places, useNear(box, 400, true))
+  const near = useNear(box, 400, true)
+  const touched = useTouched(m, places, near)
   const verdict =
     nature === 'first'
       ? t('nature_first', { n: v.files })
@@ -58,6 +63,7 @@ export const Entry = memo(function Entry({ m, places, both, dated, passing, newe
   const line = 'absolute w-0.5 -translate-x-1/2'
   // Above the newest version the device leads on to now; a project has nothing newer.
   const upper = newest && v.stream === 'project' ? NODE : 0
+  const mapped = !!places && places.keys.length > 1 && nature !== 'first'
   const chosen = choice === 'alone' || choice === 'newer' || choice === 'older'
 
   return (
@@ -113,68 +119,73 @@ export const Entry = memo(function Entry({ m, places, both, dated, passing, newe
           )}
         </button>
       </span>
-      <Link
-        to={`/cihaz/${v.device_id}/surum/${v.id}`}
-        viewTransition
-        className={cx(
-          'mb-1 grid min-w-0 flex-1 gap-x-8 gap-y-2 rounded-xl px-3 py-2.5 transition-colors hover:bg-raised focus-visible:-outline-offset-2 md:grid-cols-[minmax(0,1fr)_232px]',
-          choice === 'other' && 'opacity-55',
-        )}
-      >
-        <span className="min-w-0">
-          <span className="flex flex-wrap items-baseline gap-x-2.5">
-            <span className="text-base font-semibold tabular-nums">v{v.number}</span>
-            <span className="font-medium">{verdict}</span>
-            {names.length > 0 && (
-              <span className="min-w-0 break-words text-ink-2" title={v.changes.files.map((f) => f.path).join('\n')}>
-                {names.slice(0, NAMES).join(', ')}
-                {v.changes.total > v.changes.files.length || names.length > NAMES
-                  ? ` ${t('and_more', { n: Math.max(names.length, v.changes.total) - Math.min(NAMES, names.length) })}`
-                  : ''}
-              </span>
-            )}
-          </span>
-          {v.note && <span className="mt-0.5 block break-words">{v.note}</span>}
-          <span className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-ink-2">
-            <time dateTime={new Date(v.at).toISOString()} className="tabular-nums">
-              {time}
-            </time>
-            {both && <span>{t(`stream_${v.stream}`)}</span>}
-            <span>{t(`why_${v.reason}`)}</span>
-            <span className={v.actor ? '' : 'text-ink-3'}>{author(v)}</span>
-            {m.until && v.stream === 'device' && (
-              <span className="text-ink-3">{t('v_stayed', { t: duration(m.until - v.at) })}</span>
-            )}
-          </span>
-          {(v.approved_by || v.protected || m.same || (newest && v.missing.length > 0)) && (
-            <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px]">
-              {v.approved_by && (
-                <span className="inline-flex items-center gap-1 font-medium text-ok">
-                  <BadgeCheck size={14} />
-                  {t('approved_by', { who: v.approved_by })}
-                </span>
-              )}
-              {m.same && <span className="text-ink-2">{t('v_returned', { n: m.same.number })}</span>}
-              {v.protected && (
-                <span className="inline-flex items-center gap-1 text-ink-3">
-                  <Lock size={13} />
-                  {t('partly_protected')}
-                </span>
-              )}
-              {newest && v.missing.length > 0 && (
-                <span className="text-ink-3" title={v.missing.map((x) => text(x)).join('\n')}>
-                  {t('v_lacks', { n: v.missing.length })}
+      <div className="flex min-w-0 flex-1 flex-wrap items-start">
+        <Link
+          to={`/cihaz/${v.device_id}/surum/${v.id}`}
+          viewTransition
+          className={cx(
+            'mb-1 grid min-w-0 flex-1 basis-72 gap-x-8 gap-y-2 rounded-xl px-3 py-2.5 transition-colors hover:bg-raised focus-visible:-outline-offset-2',
+            // Beside the button for loading there is no room for an empty column.
+            (mapped || !onLoad) && 'md:grid-cols-[minmax(0,1fr)_232px]',
+            choice === 'other' && 'opacity-55',
+          )}
+        >
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-baseline gap-x-2.5">
+              <span className="text-base font-semibold tabular-nums">v{v.number}</span>
+              <span className="font-medium">{verdict}</span>
+              {names.length > 0 && (
+                <span className="min-w-0 break-words text-ink-2" title={v.changes.files.map((f) => f.path).join('\n')}>
+                  {names.slice(0, NAMES).join(', ')}
+                  {v.changes.total > v.changes.files.length || names.length > NAMES
+                    ? ` ${t('and_more', { n: Math.max(names.length, v.changes.total) - Math.min(NAMES, names.length) })}`
+                    : ''}
                 </span>
               )}
             </span>
-          )}
-        </span>
-        {places && places.keys.length > 1 && nature !== 'first' && (
-          <span className="flex items-start pt-1">
-            <PartMap places={places} touched={touched} />
+            {v.note && <span className="mt-0.5 block break-words">{v.note}</span>}
+            <span className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-ink-2">
+              <time dateTime={new Date(v.at).toISOString()} className="tabular-nums">
+                {time}
+              </time>
+              {both && <span>{t(`stream_${v.stream}`)}</span>}
+              <span>{t(`why_${v.reason}`)}</span>
+              <span className={v.actor ? '' : 'text-ink-3'}>{author(v)}</span>
+              {m.until && v.stream === 'device' && (
+                <span className="text-ink-3">{t('v_stayed', { t: duration(m.until - v.at) })}</span>
+              )}
+            </span>
+            {(v.approved_by || v.protected || m.same || (newest && v.missing.length > 0)) && (
+              <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px]">
+                {v.approved_by && (
+                  <span className="inline-flex items-center gap-1 font-medium text-ok">
+                    <BadgeCheck size={14} />
+                    {t('approved_by', { who: v.approved_by })}
+                  </span>
+                )}
+                {m.same && <span className="text-ink-2">{t('v_returned', { n: m.same.number })}</span>}
+                {v.protected && (
+                  <span className="inline-flex items-center gap-1 text-ink-3">
+                    <Lock size={13} />
+                    {t('partly_protected')}
+                  </span>
+                )}
+                {newest && v.missing.length > 0 && (
+                  <span className="text-ink-3" title={v.missing.map((x) => text(x)).join('\n')}>
+                    {t('v_lacks', { n: v.missing.length })}
+                  </span>
+                )}
+              </span>
+            )}
           </span>
-        )}
-      </Link>
+          {mapped && (
+            <span className="flex items-start pt-1">
+              <PartMap places={places} touched={touched} />
+            </span>
+          )}
+        </Link>
+        {onLoad && <LoadHere v={v} near={near} onLoad={onLoad} />}
+      </div>
     </li>
   )
 })

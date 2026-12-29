@@ -68,7 +68,7 @@ impl MapDriver {
         for place in places {
             let mut states = Vec::new();
             for block in place.blocks() {
-                states.extend(c.coils(block).await?);
+                states.extend(c.states(block).await?);
             }
             points.extend(place.points(&states));
         }

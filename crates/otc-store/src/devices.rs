@@ -195,6 +195,25 @@ pub fn set_port(c: &Connection, host: &str, port: u16) -> StoreResult<()> {
     Ok(())
 }
 
+/// Gives the devices of an address driver `to` when they still have `from`.
+pub fn replace_driver(c: &Connection, host: &str, from: &str, to: &str) -> StoreResult<()> {
+    c.execute(
+        "UPDATE device SET driver = ?3 WHERE host = ?1 AND driver = ?2",
+        params![host, from, to],
+    )?;
+    Ok(())
+}
+
+/// Gives the devices of an address model `to` when they still have `from`. For the virtual plant,
+/// whose older versions had to do with a plain box. Another model was somebody's choice.
+pub fn replace_model(c: &Connection, host: &str, from: &str, to: &str) -> StoreResult<()> {
+    c.execute(
+        "UPDATE device SET model_id = ?3 WHERE host = ?1 AND model_id = ?2",
+        params![host, from, to],
+    )?;
+    Ok(())
+}
+
 /// The area of device `?1` and every area above it.
 const LINEAGE: &str = "WITH RECURSIVE up (id) AS (
         SELECT area_id FROM device WHERE id = ?1

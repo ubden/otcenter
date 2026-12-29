@@ -18,7 +18,7 @@ const outdated = (m: Live): string[][] => {
     case 'event':
       return [['events']]
     case 'history':
-      return [['versions', m.data], ['version'], ['backups'], ['watches']]
+      return [['versions', m.data], ['version'], ['backups'], ['watches'], ['running', m.data], ['load', m.data]]
     case 'card_images':
       return [['card-images', m.data]]
     case 'screen':

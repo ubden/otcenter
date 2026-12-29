@@ -208,14 +208,99 @@ async fn peers_that_do_not_keep_to_the_protocol_are_left() {
     let e = EnipDriver.identify(&scripted(vec![twice]).await).await;
     assert!(matches!(e, Err(DriverError::Protocol(_))), "{e:?}");
     // Session 0, and another version of the protocol.
-    let mut register = bytes("65000400000000000000000000000000000000000100000001000000");
-    let e = EnipDriver
-        .identify(&scripted(vec![good.clone(), register.clone()]).await)
-        .await;
-    assert!(matches!(e, Err(DriverError::Protocol(_))), "{e:?}");
-    (register[4], register[24]) = (1, 2);
-    let e = EnipDriver
-        .identify(&scripted(vec![good, register]).await)
-        .await;
-    assert!(matches!(e, Err(DriverError::Protocol(_))), "{e:?}");
+    let mut register = bytes("65000400000000000000000000000000010000000000000001000000");
+    for (session, version) in [(0, 1), (1, 2)] {
+        (register[4], register[24]) = (session, version);
+        let ep = scripted(vec![good.clone(), register.clone()]).await;
+        let e = EnipDriver.identify(&ep).await;
+        let Err(DriverError::Protocol(text)) = e else {
+            panic!("{e:?}");
+        };
+        assert!(text.contains("no session"), "{text}");
+    }
+}
+
+/// Answers without any sense. Whatever comes back, the driver asks each question once
+/// and ends with a result.
+#[tokio::test]
+async fn random_answers_neither_panic_nor_cause_more_questions() {
+    let mut seed = 0x2545_F491_4F6C_DD1D_u64;
+    let mut random = move |below: usize| {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        (seed >> 33) as usize % below
+    };
+    for (device, slot, change) in every_device() {
+        let (sim, ep) = tcp(device).await;
+        let ep = ep
+            .with_option("slot", slot)
+            .with_option("change_value", change);
+        for round in 0..150 {
+            let script = [0x01u8, 0x03, 0x0E, 0x4B, 0x4B, 0x4C].map(|service| {
+                // Often with a correct beginning, so that the later checks are reached.
+                let mut cip = vec![service | 0x80, 0, 0, 0];
+                if service == 0x4B && random(3) > 0 {
+                    cip.extend([7, 9, 0x10, 9, 0x10, 0x19, 0x71]);
+                }
+                let known = random(cip.len() + 1);
+                cip.truncate(known.max(if round % 2 == 0 { 4 } else { 0 }));
+                cip.extend((0..random(60)).map(|_| random(256) as u8));
+                (service, cip)
+            });
+            sim.device.state.lock().unwrap().refusals = script.into();
+            let before = sim.requests();
+            let _ = match round % 3 {
+                0 => EnipDriver.identify(&ep).await.map(|_| ()),
+                1 => EnipDriver.health(&ep).await.map(|_| ()),
+                _ => EnipDriver.fingerprint(&ep).await.map(|_| ()),
+            };
+            let asked = sim.requests() - before;
+            assert!(asked <= 6, "{asked} frames in one call");
+        }
+    }
+}
+
+/// The answer carries its length three times, and two items in a fixed order.
+#[tokio::test]
+async fn the_envelope_around_a_message_must_fit() {
+    let plc = EnipDevice::micro850();
+    let register = bytes("65000400010000000000000000000000010000000000000001000000");
+    let cip = bytes("8e00000003");
+    let packet = |data: &[u8]| {
+        let mut out = vec![0x6F, 0, data.len() as u8, 0, 1, 0, 0, 0];
+        out.resize(24, 0);
+        out[16] = 2;
+        [&out[..], data].concat()
+    };
+    let good = [&bytes("00000000000002000000 0000b2000500")[..], &cip].concat();
+    let changed = |at: usize, value: u8| {
+        let mut data = good.clone();
+        data[at] = value;
+        data
+    };
+    let ask = |data: Vec<u8>| {
+        let replies = vec![listed(&plc), register.clone(), packet(&data)];
+        async move {
+            let (mut client, _) = EnipClient::connect(&scripted(replies).await).await?;
+            client.register().await?;
+            client.message(&bytes("0e03200124013008")).await
+        }
+    };
+    assert_eq!(ask(good.clone()).await.unwrap().data, [3]);
+    for (what, data) in [
+        ("another interface", changed(0, 1)),
+        ("three items", changed(6, 3)),
+        ("an address of a connection", changed(8, 0xA1)),
+        ("an address that is not empty", changed(10, 4)),
+        ("data of a connection", changed(12, 0xB1)),
+        ("a message that ends early", changed(14, 4)),
+        ("a message that is too long", changed(14, 6)),
+        ("something behind the message", [&good[..], &[0]].concat()),
+        ("no message", good[..16].to_vec()),
+        ("nothing", vec![]),
+    ] {
+        let e = ask(data).await.map(|r| r.data);
+        assert!(matches!(e, Err(DriverError::Protocol(_))), "{what}: {e:?}");
+    }
 }

@@ -1,7 +1,8 @@
 import { HardDriveDownload, Upload } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { useTakesPrograms } from '../../api/load'
 import { useBackups, useCan, useDrivers, useRetry, useVersion, useVersions } from '../../api/queries'
-import type { Device, Stream, Version } from '../../api/types'
+import type { Device, Job, Stream, Version } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, ErrorNote, Loading } from '../../ui/base'
 import { DropHere, ImportFiles, merged, useDrop } from './history/ImportFiles'
@@ -11,6 +12,9 @@ import { Progress } from './history/Reading'
 import { Schedule } from './history/Source'
 import { Story } from './history/Story'
 import { useBackupNow, useWay, type Way } from './history/way'
+import { LoadDialog } from './load/LoadDialog'
+import { LoadNow } from './load/LoadNow'
+import { Trust } from './load/Trust'
 import { Watches } from './Watches'
 
 /** The parts of the newest version of a stream, the columns of the maps of all its versions. */
@@ -30,6 +34,9 @@ export function HistoryTab({ device }: { device: Device }) {
   const places = { device: usePlaces(versions, 'device'), project: usePlaces(versions, 'project') }
   /** Files to be added; the dialog is open while there is a list. */
   const [files, setFiles] = useState<File[]>()
+  const takes = useTakesPrograms(device)
+  const [loading, setLoading] = useState<{ version: Version; job?: Job }>()
+  const load = useCallback((version: Version, job?: Job) => setLoading({ version, job }), [])
   const over = useDrop(engineer, (fresh) => setFiles((old) => merged(old ?? [], fresh)))
   if (!versions || !way) {
     const failed = error ?? driversError
@@ -42,7 +49,7 @@ export function HistoryTab({ device }: { device: Device }) {
         {versions.length ? (
           <>
             <div className="mb-6 flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
-              <Now device={device} versions={versions} places={places} way={way} onImport={add} />
+              <Now device={device} versions={versions} places={places} way={way} takes={takes} onImport={add} />
               {add && (
                 <Button onClick={add}>
                   <Upload size={15} />
@@ -50,7 +57,14 @@ export function HistoryTab({ device }: { device: Device }) {
                 </Button>
               )}
             </div>
-            <Story device={device} versions={versions} places={places} reads={way !== 'never'} />
+            {takes && <LoadNow device={device} versions={versions} onImport={add} onOpen={load} />}
+            <Story
+              device={device}
+              versions={versions}
+              places={places}
+              reads={way !== 'never'}
+              onLoad={takes ? load : undefined}
+            />
           </>
         ) : (
           <NoVersions device={device} way={way} onImport={add} />
@@ -59,7 +73,9 @@ export function HistoryTab({ device }: { device: Device }) {
       <aside className="flex min-w-0 flex-col gap-10">
         <Schedule device={device} way={way} />
         <Watches device={device} />
+        {takes && engineer && <Trust />}
       </aside>
+      {loading && <LoadDialog device={device} {...loading} onClose={() => setLoading(undefined)} />}
       {over && !files && <DropHere device={device} />}
       {files && (
         <ImportFiles device={device} files={files} over={over} onFiles={setFiles} onClose={() => setFiles(undefined)} />

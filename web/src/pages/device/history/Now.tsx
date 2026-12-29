@@ -2,8 +2,9 @@ import { ArrowRight, BadgeCheck, Check, HardDriveDownload, Upload } from 'lucide
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { api } from '../../../api/client'
+import { useRunning } from '../../../api/load'
 import { useBackups, useCan, useChange, useCompared } from '../../../api/queries'
-import type { Device, Stream, Version } from '../../../api/types'
+import type { Device, RunningProgram, Stream, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, ErrorNote } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
@@ -16,17 +17,21 @@ export function Now({
   versions,
   places,
   way,
+  takes,
   onImport,
 }: {
   device: Device
   versions: Version[]
   places: Record<Stream, Places | undefined>
   way: Way
+  /** The device says itself which program it runs. */
+  takes: boolean
   /** Opens the dialog for project files, for those who may add them. */
   onImport?: () => void
 }) {
   const { t, ago } = useI18n()
   const state = useBackups().get(device.id)
+  const running = useRunning(device.id, takes).data
   const inDevice = newestOf(versions, 'device')
   const project = newestOf(versions, 'project')
   const main = inDevice ?? project
@@ -34,6 +39,7 @@ export function Now({
   const { changed } = backupOf(state)
   // What the device held at the last backup is not what it holds now.
   const title = !inDevice ? 'now_project' : changed ? 'now_stored' : 'now_device'
+  if (takes) return <OnBoard device={device} running={running} project={main} />
   return (
     <div className="min-w-0 flex-1 basis-80">
       <h2 className="text-[26px] leading-tight font-[620] tracking-[-0.022em] [font-stretch:112%]">
@@ -57,6 +63,32 @@ export function Now({
       />
       <Failed device={device} />
       <Approval main={main} versions={versions} places={places[main.stream]} />
+    </div>
+  )
+}
+
+/** The same for a board, which says itself what it runs. */
+function OnBoard({
+  device,
+  running,
+  project,
+}: {
+  device: Device
+  running: RunningProgram | null | undefined
+  project: Version
+}) {
+  const { t, ago } = useI18n()
+  const title = !running?.elf ? 'now_board_unknown' : running.number ? 'now_board' : 'now_board_other'
+  return (
+    <div className="min-w-0 flex-1 basis-80">
+      <h2 className="text-[26px] leading-tight font-[620] tracking-[-0.022em] [font-stretch:112%]">
+        {running === undefined ? '…' : t(title, { n: running?.number ?? '' })}
+      </h2>
+      <p className="mt-1 max-w-prose text-ink-2">
+        {running?.elf && `${t('looked', { t: ago(running.at) })}. `}
+        {project.number !== running?.number && `${t('now_project', { n: project.number })}, ${ago(project.at)}.`}
+      </p>
+      <Failed device={device} />
     </div>
   )
 }

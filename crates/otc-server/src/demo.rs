@@ -1,6 +1,7 @@
 //! A small virtual plant to try OTCenter without hardware.
 
 mod board;
+mod station;
 
 use std::{collections::HashMap, io, net::SocketAddr, sync::Mutex, time::Duration};
 
@@ -22,10 +23,13 @@ use otc_sim::{
 };
 use otc_store::{
     Area, DeviceInput, Placement, ScreenInput, areas, create_area, create_device, devices,
-    place_devices, set_area_plan, set_device_secret, set_port, set_screen, set_setting, setting,
+    place_devices, replace_driver, replace_model, set_area_plan, set_device_secret, set_port,
+    set_screen, set_setting, setting,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
+
+use station::Station;
 
 use crate::{
     App,
@@ -37,6 +41,7 @@ use crate::{
 };
 
 enum Unit {
+    Station(Box<dyn Station>),
     S7(Sim<S7Cpu>),
     Modbus(Sim<ModbusDevice>),
     Logix(Sim<EnipDevice>),
@@ -113,6 +118,10 @@ const AREAS: [&str; 4] = [
 /// version gets the new ones once; devices that somebody removed do not come back.
 const CREATED: &str = "demo_devices";
 const FIRST_PLANT: usize = 7;
+/// Stands in for a model that the library does not have.
+const PLAIN_MODEL: &str = "generic.plc.compact";
+/// What older versions used for the brands that had no driver of their own.
+const PLAIN_DRIVER: &str = "modbus";
 
 /// The virtual panel is not a secret; real passwords are typed in by the user.
 const PANEL_PASSWORD: &str = "demo";
@@ -129,7 +138,7 @@ const SWITCH_NAME: &str = "pompa";
 /// Stands for the memory card of the virtual panel.
 const TRIAL_CARD: &str = "Deneme kartı (Dolum paneli)";
 
-const PLANT: [Spec; 13] = [
+const PLANT: [Spec; 18] = [
     Spec {
         host: "127.77.0.11",
         kind: "s7",
@@ -142,7 +151,7 @@ const PLANT: [Spec; 13] = [
     },
     Spec {
         host: "127.77.0.12",
-        kind: "modbus",
+        kind: "umas",
         model: "schneider.m340.bmxp342020",
         name: "Kapaklama PLC",
         tag: "PLC-102",
@@ -172,7 +181,7 @@ const PLANT: [Spec; 13] = [
     },
     Spec {
         host: "127.77.0.22",
-        kind: "modbus",
+        kind: "delta-dvp",
         model: "delta.dvp-es2.dvp32es200r",
         name: "Etiketleme PLC",
         tag: "PLC-202",
@@ -259,6 +268,56 @@ const PLANT: [Spec; 13] = [
         area: 1,
         at: (1160.0, 200.0),
         plan: (1700.0, 1000.0),
+    },
+    Spec {
+        host: "127.77.0.14",
+        kind: "slmp",
+        model: "mitsubishi.iq-f.fx5u-32m",
+        name: "Şişe yıkama PLC",
+        tag: "PLC-104",
+        area: 0,
+        at: (1160.0, 200.0),
+        plan: (900.0, 200.0),
+    },
+    Spec {
+        host: "127.77.0.25",
+        kind: "fins",
+        model: "omron.cp1l.el20dr-d",
+        name: "Film sarma PLC",
+        tag: "PLC-205",
+        area: 1,
+        at: (200.0, 440.0),
+        plan: (1600.0, 200.0),
+    },
+    Spec {
+        host: "127.77.0.26",
+        kind: "weintek",
+        model: "weintek.ie.mt8071ie",
+        name: "Paketleme paneli",
+        tag: "HMI-206",
+        area: 1,
+        at: (520.0, 440.0),
+        plan: (1300.0, 200.0),
+    },
+    Spec {
+        host: "127.77.0.33",
+        kind: "xgt",
+        model: "ls.xbc.xbc-dr30e",
+        name: "Kompresör PLC",
+        tag: "PLC-303",
+        area: 2,
+        at: (840.0, 200.0),
+        plan: (240.0, 1180.0),
+    },
+    Spec {
+        host: "127.77.0.34",
+        kind: "fatek",
+        model: "fatek.fbs.fbs-20ma",
+        name: "Su arıtma PLC",
+        tag: "PLC-304",
+        area: 2,
+        at: (1160.0, 200.0),
+        plan: (560.0, 1180.0),
     },
 ];
 
@@ -350,6 +409,9 @@ async fn launch(
     spec: &Spec,
     (certificate, key): &(Certificate, String),
 ) -> io::Result<(Unit, u16)> {
+    if let Some((station, port)) = station::launch(spec).await? {
+        return Ok((Unit::Station(station), port));
+    }
     let broker = || first(spec.host, 1883, |a| MqttBroker::start(a, Rules::default()));
     Ok(match spec.kind {
         "otc-node" => {
@@ -472,10 +534,14 @@ pub async fn resume(app: &App) {
     }
     let created = app.db.run(|c| setting::<usize>(c, CREATED)).await;
     let created = created.ok().flatten().unwrap_or(FIRST_PLANT);
-    if created < PLANT.len()
-        && let Err(e) = create(app, &started, created, None).await
-    {
-        tracing::warn!("cannot add the new virtual devices: {e:?}");
+    if created < PLANT.len() {
+        let grown = match renew(app).await {
+            Ok(()) => create(app, &started, created, None).await,
+            e => e,
+        };
+        if let Err(e) = grown {
+            tracing::warn!("cannot add the new virtual devices: {e:?}");
+        }
     }
     board::prepare(app).await;
 }
@@ -493,7 +559,24 @@ async fn follow(app: &App, ports: HashMap<&'static str, u16>) -> ApiResult<()> {
     Ok(())
 }
 
-const LABELLER: &str = "127.77.0.22";
+/// Gives the devices of an older version the model and the driver that came since. Only once,
+/// so that what a person chooses later stays.
+async fn renew(app: &App) -> ApiResult<()> {
+    let drawn: Vec<_> = PLANT
+        .iter()
+        .filter(|s| app.library.find(s.model).is_some())
+        .collect();
+    app.db
+        .run(move |c| {
+            for spec in drawn {
+                replace_model(c, spec.host, PLAIN_MODEL, spec.model)?;
+                replace_driver(c, spec.host, PLAIN_DRIVER, spec.kind)?;
+            }
+            Ok(())
+        })
+        .await?;
+    Ok(())
+}
 
 /// Moves the machines, so that the terminals of the controllers show something.
 async fn operate(app: App) {
@@ -502,8 +585,9 @@ async fn operate(app: App) {
     loop {
         tick.tick().await;
         step = step.wrapping_add(1);
-        for (host, unit) in app.demo.0.lock().unwrap().iter() {
+        for unit in app.demo.0.lock().unwrap().values() {
             match unit {
+                Unit::Station(station) => station.turn(step),
                 Unit::S7(sim) => {
                     let mut state = sim.device.state.lock().unwrap();
                     if state.mode == RunMode::Run {
@@ -513,14 +597,6 @@ async fn operate(app: App) {
                     } else {
                         // A stopped CPU switches its outputs off, and the belt no longer moves.
                         state.outputs.fill(0);
-                    }
-                }
-                Unit::Modbus(sim) if *host == LABELLER => {
-                    // The terminals of a DVP lie at these Modbus addresses.
-                    let (inputs, outputs) = labelling(step);
-                    for n in 0..16 {
-                        sim.device.set_coil(1024 + n, inputs >> n & 1 == 1);
-                        sim.device.set_coil(1280 + n, outputs >> n & 1 == 1);
                     }
                 }
                 Unit::Node(node, _) => node.set(|s| measure(s, step)),
@@ -578,28 +654,6 @@ fn filling(step: u32) -> ([u8; 2], [u8; 2]) {
     ([inputs, (step / 16 % 24) as u8], [outputs, 0])
 }
 
-/// A labelling machine in cycles of six seconds, with a second lane half a cycle later.
-fn labelling(step: u32) -> (u16, u16) {
-    let bit = |on: bool, n: u8| u16::from(on) << n;
-    let lane = |step: u32| {
-        let place = step % 12;
-        let inputs = bit((2..5).contains(&place), 0) // bottle in front of the station
-            | bit((5..9).contains(&place), 1) // bottle in the station
-            | bit(place == 7, 2) // mark on the label tape
-            | bit(place > 9, 3); // bottle behind the station
-        let outputs = bit(!(6..8).contains(&place), 0) // belt
-            | bit((5..8).contains(&place), 1) // label motor
-            | bit((7..9).contains(&place), 2); // pressing roller
-        (inputs, outputs)
-    };
-    let ((in_1, out_1), (in_2, out_2)) = (lane(step), lane(step.wrapping_add(6)));
-    let always = bit(true, 14) | bit(true, 15); // guard closed, main switch
-    (
-        in_1 | in_2 << 8 | always,
-        out_1 | out_2 << 8 | bit(true, 15),
-    ) // green lamp
-}
-
 /// Creates the demo areas and devices and starts them.
 pub async fn install(app: &App) -> ApiResult<()> {
     let exists = app
@@ -652,7 +706,7 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
             }
             for (spec, model) in PLANT[from..].iter().zip(known) {
                 let (model_id, defaults) =
-                    model.unwrap_or_else(|| ("generic.plc.compact".into(), Default::default()));
+                    model.unwrap_or_else(|| (PLAIN_MODEL.into(), Default::default()));
                 let login = account(spec);
                 let d = create_device(
                     &tx,
@@ -748,6 +802,7 @@ pub fn list(app: &App) -> Vec<DemoDevice> {
                     Disconnect,
                     Connect,
                 ],
+                Unit::Station(station) => station.actions().to_vec(),
                 Unit::Modbus(_) => vec![Disconnect, Connect],
                 Unit::Logix(_) | Unit::Web(..) => {
                     vec![Run, Stop, Fault, Clear, EditProgram, Disconnect, Connect]
@@ -774,6 +829,12 @@ pub fn act(app: &App, host: &str, action: DemoAction) -> ApiResult<()> {
         .get_mut(host)
         .ok_or_else(|| ApiError::not_found("virtual device"))?;
     match (unit, action) {
+        (Unit::Station(s), action) if !s.actions().contains(&action) => {
+            return Err(ApiError::invalid("invalid_action"));
+        }
+        (Unit::Station(s), Disconnect) => s.behave(Behavior::Silent),
+        (Unit::Station(s), Connect) => s.behave(Behavior::Normal),
+        (Unit::Station(s), action) => s.act(action),
         (Unit::S7(s), Disconnect) => s.set_behavior(Behavior::Silent),
         (Unit::S7(s), Connect) => s.set_behavior(Behavior::Normal),
         (Unit::Logix(s), Disconnect) => s.set_behavior(Behavior::Silent),

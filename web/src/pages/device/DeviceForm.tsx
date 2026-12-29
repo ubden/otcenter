@@ -9,7 +9,7 @@ import { Button, ErrorNote, Field, Input, Modal, Select } from '../../ui/base'
 import { STAGE_ACTION } from '../../ui/stage'
 import { useToasts } from '../../ui/Toasts'
 import { ConnectionFields } from '../devices/ConnectionFields'
-import { lenderOf, unconfirmedKey } from '../devices/connection'
+import { lenderOf, settingsOf, unconfirmedKey } from '../devices/connection'
 import { FormStage, statusOf, TestResult } from '../devices/FormStage'
 import { HostKey } from '../devices/HostKey'
 import { areaOptions } from '../factory/areas'
@@ -26,12 +26,6 @@ interface Props {
   /** Where to put the new device on the drawing of `areaId`. */
   at?: { x: number; y: number }
   onClose: () => void
-}
-
-/** Connection settings the library suggests for a model. */
-function suggest(e: Entry) {
-  const { port, ...options } = e.family.driver_options as Record<string, string>
-  return { driver: e.family.driver, options, port: port ? Number(port) : null }
 }
 
 const connectionOf = (d: DeviceInput) => JSON.stringify([d.driver, d.host, d.port, d.options, d.username])
@@ -58,7 +52,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           host: '',
           username: '',
           poll_seconds: 15,
-          ...(entry ? suggest(entry) : { driver: null, options: {}, port: null }),
+          ...(entry ? settingsOf(entry.family) : { driver: null, options: {}, port: null }),
         },
   )
   const input = { ...f, area_id: f.area_id || (areas.find((a) => a.parent_id) ?? areas[0])?.id || '' }
@@ -124,7 +118,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
             flow(e.model.id, () =>
               flushSync(() => {
                 // The same model again keeps the settings that were typed in.
-                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, ...suggest(e) })
+                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, ...settingsOf(e.family) })
                 setPicking(false)
               }),
             )
@@ -229,6 +223,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
         <h3 className="mt-2 border-t border-line pt-5 font-semibold">{t('connection')}</h3>
         <ConnectionFields
           f={f}
+          family={picked?.family}
           device={device}
           keeper={keeper}
           password={password}

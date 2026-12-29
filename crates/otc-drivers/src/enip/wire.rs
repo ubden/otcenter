@@ -233,11 +233,14 @@ impl EnipClient {
                 "tag {name} does not exist or is closed to external access"
             )));
         }
+        let other_type = || DriverError::Precondition(format!("tag {name} is not of type DINT[2]"));
+        // The tag ends before the second element.
+        if (reply.status, reply.extended) == (0xFF, 0x2105) {
+            return Err(other_type());
+        }
         let data = reply.accept()?;
         if data.slice(0, 2)? != DINT {
-            return Err(DriverError::Precondition(format!(
-                "tag {name} is not of type DINT[2]"
-            )));
+            return Err(other_type());
         }
         let data = exactly(data, 10)?;
         Ok([data.le32(2)?, data.le32(6)?])

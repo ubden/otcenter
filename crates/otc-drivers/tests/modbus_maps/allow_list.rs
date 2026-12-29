@@ -11,6 +11,7 @@ fn allowed(id: &str, pdu: &[u8]) -> bool {
         [f, a, b, n, m] => (f, u16::from_be_bytes([a, b]), u16::from_be_bytes([n, m])),
         _ => return false,
     };
+    // Terminals: function, first address and the one after the last.
     let (blocks, terminals): (&[_], &[_]) = match id {
         "schneider-m2x1" => (
             &[
@@ -38,7 +39,7 @@ fn allowed(id: &str, pdu: &[u8]) -> bool {
                 (3, 0x1474, 1),
                 (3, 0x1476, 2),
             ],
-            &[0x0500..0x0600],
+            &[(2, 0x0400, 0x0500), (1, 0x0500, 0x0600)],
         ),
         "weintek" => (
             &[
@@ -61,15 +62,15 @@ fn allowed(id: &str, pdu: &[u8]) -> bool {
                 (3, 4139, 1),
                 (3, 4167, 1),
             ],
-            &[0..256, 1000..1256],
+            &[(1, 0, 256), (1, 1000, 1256)],
         ),
         _ => panic!("{id}"),
     };
     let (start, end) = (u32::from(first), u32::from(first) + u32::from(count));
     blocks.contains(&(function, first, count))
-        || function == 1
-            && (1..=255).contains(&count)
-            && (terminals.iter()).any(|t: &std::ops::Range<u32>| t.start <= start && end <= t.end)
+        || (1..=255).contains(&count)
+            && (terminals.iter())
+                .any(|t: &(u8, u32, u32)| t.0 == function && t.1 <= start && end <= t.2)
 }
 
 async fn must_be_blocked(c: &mut MapClient, profile: &Profile, pdu: &[u8]) {
@@ -110,6 +111,7 @@ async fn every_function_outside_the_allow_list_is_blocked_before_the_wire() {
         "2349ff00",
         "10470001",
         "0fd1a55a",
+        "04000008",
         "05000008",
         "0fd1000102a55a",
         "0c3000010101",
@@ -140,6 +142,7 @@ async fn permitted_requests_are_blocked_in_any_other_form() {
         ("schneider-m221", "03ea6c0001"),
         ("delta-dvp", "010be8000a"),
         ("delta-dvp", "01050000ff"),
+        ("delta-dvp", "0204000010"),
         ("delta-dvp", "0313e90003"),
         ("weintek", "0323410004"),
         ("weintek", "0123490001"),
@@ -177,13 +180,13 @@ async fn frames_that_change_a_machine_work_on_the_simulator_and_never_leave_the_
     let dvp = MapDevice::dvp();
     dvp.memory().coils.insert(0x0C30, true);
     let stop = bytes("000100000006 01050c300000".replace(' ', "").as_str());
-    assert_eq!(dvp.reply(&mut (), &stop), [stop.clone()]);
+    assert_eq!(dvp.reply(&mut (), &stop), std::slice::from_ref(&stop));
     assert!(!dvp.memory().coils[&0x0BE8], "the program has stopped");
 
     let fbs = MapDevice::fbs();
     fbs.set(4139, &[0]);
     let run = bytes("00010000000601060fd1a55a");
-    assert_eq!(fbs.reply(&mut (), &run), [run.clone()]);
+    assert_eq!(fbs.reply(&mut (), &run), std::slice::from_ref(&run));
     assert_eq!(fbs.memory().registers[&4139], 1, "forced to RUN");
 
     for (device, id, frame) in [(dvp, "delta-dvp", stop), (fbs, "fatek-fbs", run)] {

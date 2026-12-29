@@ -3,7 +3,7 @@ import { DEVICES } from './devices'
 
 const { s7315, m340, tp900, s7317, dvp32, m580, gateway } = DEVICES
 
-/** What the server sets up as the demo plant; see `PLANT` in demo.rs. */
+/** The first devices of the demo plant, as many as find room here; see `PLANT` in demo.rs. */
 export const DEMO: Rail[] = [
   {
     key: 'demo-1',

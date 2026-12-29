@@ -19,7 +19,18 @@ test('of several answers of one device only the newest counts', () => {
 test('every event is told, but the list is asked for once', () => {
   const { events, stale } = gather([event(1), event(2), { type: 'history', data: 'a' }, { type: 'history', data: 'b' }])
   expect(events.length).toBe(2)
-  expect(stale).toEqual([['events'], ['versions', 'a'], ['version'], ['backups'], ['watches'], ['versions', 'b']])
+  expect(stale.map((key) => key.join('/'))).toEqual([
+    'events',
+    'versions/a',
+    'version',
+    'backups',
+    'watches',
+    'running/a',
+    'load/a',
+    'versions/b',
+    'running/b',
+    'load/b',
+  ])
 })
 
 test('a gap in the messages asks for everything again', () => {

@@ -223,6 +223,19 @@ FTP kökü `/`; SD kart `/MEMCARD1`. Kart yoksa ya da gücü kapalıysa bu dizin
 - İkisinde de tam yedek ProSave ya da TIA Portal ile alınır. Unified yedeğinden önce proje **kapatılır** [Ü UCP s.128]; panelin kendi menüsünden alınan yedek ise paneli başta ve sonda **yeniden başlatır** [Ü UCP s.107]. Sonuç `.brf` ile numaralı eşleridir: uzaktan başlatılmaz, dosya içe aktarılır.
 - **LS iXP2/iXP:** belgelenen FTP işlevi **istemcidir** [Ü XPB s.4-455]. Bir dipnot iXP2/eXP2 üzerinde çalışan FTP sunucusundan söz eder, ama ayar, port, hesap ve dizin yoktur [Ü s.4-456]. Proje portu 2143 (XGT) ve 2144'ün [Ü s.2-190] iletileri yayımlanmamıştır. `Unsupported`.
 
+### 3.9 Giriş ve çıkışlar
+2026-12-29'da eklendi. **Sürücü hiçbir ailede giriş ve çıkış okumaz** (`Unsupported`, cihaza bağlanmadan).
+
+FTP yalnız dosya taşır: komutları oturum, dizin ve dosya içindir, bir klemensin ya da değişkenin değerini soran komut yoktur [Ü RFC 959 böl. 4.1: https://www.rfc-editor.org/rfc/rfc959#section-4.1].
+
+| Cihaz | Dosyalarda ne var | Anlık değer için |
+|---|---|---|
+| M241, M251, M262 | `/usr/Log` içindeki günlükler programın yazdığı eski değerlerdir | `modbus-haritalari.md`, "Giriş ve çıkışlar" |
+| Omron NJ/NX | yedek ikilidir [Ü W501 s.9-71]; içinden değer okunmaz | `fins.md` bölüm 11, `ethernet-ip.md` bölüm 8 |
+| GOT2000, Weintek, DOP-100 | geçmiş ve alarm dosyaları | panelin bağlı olduğu PLC'nin kendi sürücüsü |
+
+Günlük dosyasındaki son satır şimdiki durum değildir; bu yüzden dosyalardan giriş ya da çıkış değeri üretilmez.
+
 ## 4. Örnek çerçeveler
 FTP satırları metindir ve CR LF ile biter. CIP iletileri PYMEU düzenine göre **elle kuruldu**, uzunlukları betikle üretildi; gerçek kayıt değildir.
 

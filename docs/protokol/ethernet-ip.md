@@ -1,6 +1,7 @@
 # EtherNet/IP, CIP ve PCCC (Rockwell Logix, Micro800, SLC 500, MicroLogix, PLC-5)
 
 Denetim: 2026-12-29, ikinci okuma. Kapsülleme, CIP durum ve hizmet kodları, PCCC komut adları Wireshark ve pycomm3 kaynağıyla; 0xAC, 4C, etiket ve şablon düzeni PM020 ile; Logix durum bitleri RM003 s.182 ile; PCCC komut tablosu, STS, 06/03 baytları, A2 ve 0F/01 düzeni DF1 ile; S dosyaları SLC, ML14, PLC5 (iki OCR kopyası) ile; MicroLogix tehlikesi makalenin metniyle karşılaştırıldı; bölüm 4'ün bütün uzunlukları yeniden hesaplandı. Yeniden açılmayanlar: ODVA kayıtları, Micro850 kaydı, pymeu, forum yazısı. Gerçek cihaz kullanılmadı.
+Sürücü denetimi: 2026-12-29. DF1 (06/03, A2, 0F/01, STS), SLC, ML14, RM003, EIP ve MicroLogix makalesi yeniden açıldı; düzeltilen yerler: 2.4 (2103), 2.5 (D2), 3.1 (AEN), 3.4, 3.6 ve 3.9 (ana hata varken kip), 7.8.
 
 Hedef: Rockwell denetleyicileri için yalnız okuyan sürücü (`cip`) ile benzeticisi; ayrıca başka markaların List Identity ile tanınması. Okuma tarihi: 2026-12-29. Gerçek cihazda hiçbir şey denenmedi; bu nota dayanan kanıt düzeyi en çok `documented` olabilir.
 
@@ -99,7 +100,7 @@ RegisterSession verisi `01 00 00 00` (sürüm 1, seçenek 0); yanıtın oturum a
 | 10 | aygıt durumu uygun değil | 0xAC'de `Protected` (bölüm 6); başka yerde `Precondition` |
 | 13, 15, 20, 26 | veri az, çok, parametre, yol boyu | `Protocol` |
 | 1E, 1F | içteki hizmet hatalı; bağlantı ya da üreticiye özel hata | `Protocol`; ek durum ham gösterilir |
-| FF | genel; ek 2100 ayrıcalık, 2101 anahtar konumu, 2102 parola, 2105 sınır dışı, 2108 yükleme/indirme kipi [K pycomm3] | 2100, 2102 `Protected`; ötekiler `Precondition` ya da `Protocol` |
+| FF | genel; ek 2100 ayrıcalık, 2101 anahtar konumu, 2102 parola, 2103 parola verilmemiş, 2105 sınır dışı (4C'de etiket istenenden kısa), 2108 yükleme/indirme kipi [Ü RM003 s.155; K pycomm3] | 2100, 2102, 2103 `Protected`; ötekiler `Precondition` ya da `Protocol` |
 
 ### 2.5 Arka panelden yönlendirme (Unconnected Send)
 Hizmet 52, sınıf 06, örnek 01 [K pycomm3; Ü EIP s.22, 34]:
@@ -111,7 +112,7 @@ Hizmet 52, sınıf 06, örnek 01 [K pycomm3; Ü EIP s.22, 34]:
 
 - Süre = 2^(ilk baytın düşük yarısı) ms × ikinci bayt; `0A 05` = 5,1 s [K Wireshark, pycomm3].
 - CompactLogix'te denetleyici yuva 0'dır [K pycomm3 varsayılanı]. ControlLogix'te yuva kullanıcıdan alınır (`Endpoint.options["slot"]`). GuardLogix 5570'te güvenlik ortağı ayrı yuvadadır; yön ana denetleyiciye verilir [B].
-- **Üç yanıt biçimi de kabul edilmelidir:** (a) doğrudan iç hizmetin yanıtı (`81 …`) [Ü EIP s.36]; (b) aynı düzende ama hizmet baytı `D2` [Ü EIP s.23 PCCC için iki kodu da sayar; Micro850'de görülmüş T]; (c) `D2 00 00 00` ardından gömülü `81 00 …` [K libplctag]. Ayırma [B]: yanıtın verisi `iç hizmet+80, 00` ile başlıyorsa (c)'dir; Identity'de veri üretici numarasıyla (`01 00`) başladığı için karışmaz.
+- **Üç yanıt biçimi de kabul edilmelidir:** (a) doğrudan iç hizmetin yanıtı (`81 …`) [Ü EIP s.36]; (b) aynı düzende ama hizmet baytı `D2` [Ü EIP s.23 PCCC için iki kodu da sayar; Micro850'de görülmüş T, ama o kitaplık bağlantısız istekleri 52 ile sarar (K st-ethernet-ip `write_cip`); 52'siz istekte D2 görülmedi, kabul edilmez]; (c) `D2 00 00 00` ardından gömülü `81 00 …` [K libplctag]. Ayırma [B]: yanıtın verisi `iç hizmet+80, 00` ile başlıyorsa (c)'dir; Identity'de veri üretici numarasıyla (`01 00`) başladığı için karışmaz.
 - Yönlendirme hatasında D2 yanıtının sonunda kalan yolun uzunluğunu veren 1 bayt daha bulunabilir [K Wireshark].
 - **Micro800, SLC 5/05, PLC-5E, MicroLogix: yön yok, Unconnected Send yok;** ileti doğrudan gönderilir [K pycomm3; Ü EIP s.35].
 
@@ -132,7 +133,7 @@ Hizmet 52, sınıf 06, örnek 01 [K pycomm3; Ü EIP s.22, 34]:
 ### 3.1 Sıra
 1. TCP 44818, ListIdentity (oturumsuz). Üretici ve türe göre aile seçilir. 2. RegisterSession. 3. Kimlik ve durum. 4. Kullanıcı istediyse değişiklik izi. 5. UnRegisterSession.
 
-Aile seçimi [K pycomm3 ad öneki; geri kalanı B]: üretici 1 ve ad `2080` ile başlıyorsa Micro800; `1747-L` SLC 5/05; `1785-L` PLC-5E; `1761`–`1766` MicroLogix; tür 0E ve `1756-L`, `1769-L`, `5069-L` Logix; tür 0C (iletişim modülü) ise ControlLogix'e giden kapıdır, yuva gerekir. Tanınmayan ad: yalnız kimlik verilir, PCCC **denenmez**.
+Aile seçimi [K pycomm3 ad öneki; geri kalanı B]: üretici 1 ve ad `2080` ile başlıyorsa Micro800; `1747-L` SLC 5/05; `1785-L` PLC-5E; `1761`–`1766` MicroLogix; tür 0E ve `1756-L`, `1769-L`, `5069-L` Logix; tür 0C (iletişim modülü) ise ControlLogix'e giden kapıdır, yuva gerekir; adında `-AEN` geçen (AENT, AENTR) uzak G/Ç bağdaştırıcısının arkasında denetleyici yoktur, yalnız kimliği verilir. Tanınmayan ad: yalnız kimlik verilir, PCCC **denenmez**.
 
 ### 3.2 Kimlik: Identity nesnesi (01)
 `01 02 20 01 24 01` (Get_Attributes_All) → üretici 2, tür 2, ürün kodu 2, sürüm 1+1, durum 2, seri 4, ad (uzunluk 1 + ASCII); ardında başka alan olabilir ya da olmayabilir [K; Ü EIP kaydı addan sonra biter]. Ad alanından sonrası yok sayılır.
@@ -158,7 +159,7 @@ Kaynak: [Ü RM003 s.182, CONTROLLERDEVICE nesnesinin Status özniteliği]; pycom
 | 13–12 | 1, 2, 3 | anahtar RUN, PROG, REM | — |
 | 15–14 | 1, 2 | kip değişiyor; Run içinde hata ayıklama | `Info` |
 
-- Kip: Run + anahtar RUN → `Run`; Run + anahtar REM → `Monitor` (REMOTE RUN); Program → `Program`. Örnekler: 1060 RUN, 3060 REMOTE RUN, 3160 REMOTE RUN ve küçük hata, 2070 PROG, 3070 REMOTE PROG [K pycomm3]. Tam değerle karşılaştırılmaz, bit maskelenir; pycomm3 tam bayt karşılaştırdığı için başka hata bitlerinde anahtarı bulamaz.
+- Kip: Run + anahtar RUN → `Run`; Run + anahtar REM → `Monitor` (REMOTE RUN); Program → `Program`. Bit 10 ya da 11 (ana hata) varken Run yazsa da "çalışıyor" denmez → `Unknown` [B]. Örnekler: 1060 RUN, 3060 REMOTE RUN, 3160 REMOTE RUN ve küçük hata, 2070 PROG, 3070 REMOTE PROG [K pycomm3]. Tam değerle karşılaştırılmaz, bit maskelenir; pycomm3 tam bayt karşılaştırdığı için başka hata bitlerinde anahtarı bulamaz.
 - **List Identity içindeki durum kullanılmaz.** Bir 1769-L24ER kaydında tür 0E olduğu halde durum 0030'dur [K cpppo; denetleyicinin o andaki kipi bilinmiyor]; 1769-L32E'nin Ethernet kapısı da 0030 verir [K nmap örneği]. Bit 7–4 = 3 yukarıdaki tabloda ayrılmıştır, genel CIP'te "G/Ç bağlantısı yok" demektir. Kip yalnız **arka panel yoluyla** okunan 0x01'den çıkar.
 - Bu tablo yalnız **üretici 1 ve tür 0E, Micro800 değil** ise uygulanır. Genel CIP'te bit 7–4 başka şey demektir: 0 bilinmiyor, 1 bellenim güncelleme, 2 hatalı G/Ç bağlantısı, 3 bağlantı yok, 4 ayar belleği bozuk, 5 ana hata, 6 en az bir bağlantı Run, 7 hepsi boşta [K Wireshark]. Öbür cihazlarda yalnız bit 8–11 yorumlanır.
 
@@ -167,7 +168,7 @@ Kaynak: [Ü RM003 s.182, CONTROLLERDEVICE nesnesinin Status özniteliği]; pycom
 - FAULTLOG ve MajorFaultRecord yalnız program içinden GSV ile belgelenmiştir [Ü RM003 s.187, PM014]. Ayrıntı isteniyorsa tesis bunları bir etikete kopyalar, sürücü etiketi okur (3.7). Aksi halde tanı "ana hata var, kodu Studio 5000 gösterir" der.
 
 ### 3.6 Sağlık: Micro800
-Durum sözcüğü Run ve Program'da aynı kalır (0034). Kip, **öznitelik 8 (State)** içindedir: 3 Run, 2 Program [T, bir Micro850 2080-L50E-24QBB, bellenim 23 üzerinde denenmiş]. İstek `0E 03 20 01 24 01 30 08`, yönsüz. 4 ve 5 genel CIP'te düzelebilir ve düzelemez ana hatadır [K Wireshark]; Micro800'de denenmemiştir. Başka değer → `Unknown`. Anahtar konumu bildirilmez.
+Durum sözcüğü Run ve Program'da aynı kalır (0034). Kip, **öznitelik 8 (State)** içindedir: 3 Run, 2 Program [T, bir Micro850 2080-L50E-24QBB, bellenim 23 üzerinde denenmiş]. İstek `0E 03 20 01 24 01 30 08`, yönsüz. 4 ve 5 genel CIP'te düzelebilir ve düzelemez ana hatadır [K Wireshark]; Micro800'de denenmemiştir. Başka değer → `Unknown`; State 3 ile birlikte bit 10 ya da 11 varsa yine `Unknown` [B]. Anahtar konumu bildirilmez.
 
 ### 3.7 Değişiklik izi: Logix
 **(a) 0xAC sorgusu** [Ü PM020 s.53-56]. İç ileti `03 03 20 AC 25 00 01 00` + `05 00` + `01 00 02 00 03 00 04 00 0A 00`. Yanıt: adet 2, sonra her öznitelik için no 2, durum 2, değer (1 ve 2: 2 bayt; 3, 4, 10: 4 bayt).
@@ -225,12 +226,13 @@ Kip karşılığı [B]: 30 → `Run`; 6 → `Monitor`; 1, 17 → `Program`; 3, 2
 | Bayt | İçerik |
 |---|---|
 | 1 | bit 0–2 kip: 0 Program, 2 Run, 4 uzak Program, 5 uzak Test, 6 uzak Run (1, 3, 7 kullanılmaz → `Unknown`); bit 3 **ana hata**; bit 4 indirme; bit 6 deneme düzenlemesi; bit 7: bu tabloda yanlışlıkla bit 6 ile aynı metin basılı, "işlemcide düzenleme" anlamı PLC-5/15 tablosundan (s.10-20) alındı |
-| 3 | tür: 15 L40B, 22 LT4, 23 L60B, 28 L40L, 29 L60L, 31 L11B, 32 L20B, 33 L30B, 4A L20E, 4B L40E, 55 L80B, 59 L80E |
+| 2 | `EB`: düşük yarı B = PLC-5, yüksek yarı E = 3. bayta bak |
+| 3 | tür: 15 L40B, 22 LT4 (PLC-5/10; Enhanced değildir, S:57 yoktur), 23 L60B, 28 L40L, 29 L60L, 31 L11B, 32 L20B, 33 L30B, 4A L20E, 4B L40E, 55 L80B, 59 L80E |
 | 4–16 | 4–7 bellek boyu, 8 sürüm ve seri, 12–13 veri dosyası sayısı, 14–15 dosya sayısı (belgede "data type files" basılı; program dosyası olduğu yorumdur [B]), 16 zorlamalar |
 | **17**, 18 | bellek koruması: 0 dışı = korumalı; 0 dışı = RAM bozuk |
 | **24–35** | son düzenleme zamanı: saniye, dakika, saat, gün, ay, yıl; ikişer bayt |
 
-PLC-5/12, /15, /25 düzeni daha kısadır (s.10-20, 10-21); 3. bayt tabloda yoksa yalnız bayt 1 kullanılır.
+PLC-5/12, /15, /25 düzeni daha kısadır (s.10-20, 10-21); 3. bayt tabloda yoksa yalnız bayt 1 kullanılır. Bayt 1'de bit 3 varken Run ya da uzak Run yazsa da kip `Unknown` olur: ana hata silinmeden program sürmez [Ü PLC5; eşleme B].
 
 **S dosyası, 0F/01 sözcük aralığı okuma** [Ü DF1 s.7-34; adres s.13-11, 13-12; K libplctag]: `01` · paket ofseti 2 · toplam sözcük 2 · adres · bayt sayısı 1 (çift). Yanıt ham sözcüklerdir.
 Mantıksal ikili adres: maske baytı (bit 0 = düzey 1 …), sonra yalnız işaretli düzeyler; 255 ve üstü `FF` + 2 bayt. S:57 = `06 02 39` (düzey 2 dosya 2, düzey 3 öğe 57). Belgedeki örnekler: N7:30 `07 00 07 1E`, B3:300 `06 03 FF 2C 01`.
@@ -371,7 +373,7 @@ Sürücü parola sormaz, denemez; `Protected` gelen isteği aynı turda yineleme
 5. **Micro800 State = kip** tek bir Micro850'de denenmiş [T]; Micro820, 830, 870 ve öbür bellenimler bilinmiyor. D2 ile dönen yanıtın (b) mi (c) mi olduğu da net değil.
 6. **SLC 5/05 ve MicroLogix 1100, 1200, 1400, 1500'ün 06/03 yanıtı** üretici belgesinden okunmadı; 24 baytlık düzen 5/03 ve 5/04'ündür. 1100, 1200, 1500 durum dosyası kılavuzları okunmadı; bunlarda S:1 ve S:5 çözümü ML1400'den ödünçtür ve `unverified` kalır.
 7. **S:57 (PLC-5)** tek satırlık bir tanıma dayanır; metin OCR'dır. S:12'nin 11 numaralı kodu "kullanıcı programı toplamı hatalı" dediği için işlemcinin bu toplamı kendi denetiminde kullandığı düşünülebilir [B]. Hesabın veri tablolarını içerip içermediği yazmıyor; içeriyorsa çalışırken değişir ve `Exact` olamaz. Sahada iki okuma karşılaştırılmadan `Hint` gösterilmesi daha güvenlidir.
-8. **PCCC'nin bağlantısız çalışması:** PLC-5E için gerçek kayıt var [Ü]; SLC 5/05 ve MicroLogix'te pycomm3 bağlantılı ileti kullanır [K]. Bağlantısız istek reddedilirse Forward Open gerekir.
+8. **PCCC'nin bağlantısız çalışması:** PLC-5E için gerçek kayıt var [Ü]; SLC 5/05 ve MicroLogix'te pycomm3 bağlantılı ileti kullanır [K]. 1761-NET-ENI için EIP s.6 "SLC 5/05 ile aynı hizmetleri kullanmaz" der ve nasıl erişileceğini yazmaz [Ü]. Bağlantısız istek reddedilirse Forward Open gerekir; sürücü o zaman kimliği yine verir, durumu `Unsupported` der.
 9. **SLC 5/05 Identity durumu 0060** (kayıt 3b): Rockwell tablosuna göre "Run" gibi okunur, ama bu cihaz için dayanak yok. SLC kipi yalnız S:1'den alınır.
 10. **Proje adı (0x64)** bağlantısız ve yeni bellenimlerde denenmedi. İstek sahibi kimliğine ne yazılacağı da açık: pycomm3 değerleri çalışan bir uygulamadan alındı, bize atanmış numara değildir.
 11. **Omron, Schneider, PanelView** satırları ürün kayıt sayfaları ve arama özetlerinden; gerçek List Identity kaydı görülmedi. Omron W506 kılavuzu açılamadı.

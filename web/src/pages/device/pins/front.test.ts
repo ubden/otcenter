@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import type { DeviceStatus, Direction, IoPoint, IoRange, Model, VendorFile } from '../../../api/types'
 import { frontLamps } from '../../../drawings/index'
-import { frontOf, isOld, litOn } from './front'
+import { directed, frontOf, isOld, litOn } from './front'
 import { EVERY, GAP } from './trace'
 
 const point = (address: string, direction: Direction, value: number | null = 0): IoPoint => ({
@@ -50,6 +50,11 @@ describe('points and lamps', () => {
     const points = [...row(16, (i) => `P000${i.toString(16)}`, 'other'), ...row(16, (i) => `P002${i}`, 'other')]
     const front = tie(points, [range('P0000', 16), range('P0020', 16)], { in: 16, out: 16 })!
     expect(front.out[0]).toBe('P0020')
+    const model = { io: [range('P0000', 16), range('P0020', 16)], digital_inputs: 16, digital_outputs: 16 }
+    const sorted = directed(points, model).map((p) => p.direction)
+    expect([sorted[15], sorted[16]]).toEqual(['input', 'output'])
+    expect(directed(points, model, 'P0100:32')).toBe(points)
+    expect(directed(points, { ...model, digital_inputs: null })).toBe(points)
   })
 
   it('are not guessed for addresses that a person entered', () => {
@@ -127,7 +132,6 @@ it('every model with factory addresses has its lamps, except the known ones', ()
     'omron.cp1h.y20dt-d',
     // Not proven either.
     'siemens.s7-200-smart.cpu-sr20',
-    // The library does not say how many inputs and outputs it has.
     'siemens.s7-200-smart.cpu-st60',
   ])
 })

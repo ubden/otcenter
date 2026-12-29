@@ -17,8 +17,10 @@ use otc_sim::{
     modbus_maps::{MapDevice, Naming},
 };
 
-/// Constructor of a virtual device and the driver that belongs to it.
-const PLANT: [(fn() -> MapDevice, &str); 7] = [
+/// Makes a virtual device.
+type Maker = fn() -> MapDevice;
+/// Each device with the driver that belongs to it.
+const PLANT: [(Maker, &str); 7] = [
     (MapDevice::m241, "schneider-m2x1"),
     (MapDevice::m251, "schneider-m2x1"),
     (MapDevice::m262, "schneider-m2x1"),
@@ -82,6 +84,7 @@ async fn schneider_controllers_name_themselves() {
         (MapDevice::m251(), "TM251MESE", "0702"),
         (MapDevice::m262(), "TM262L20MESE8T", "0810"),
     ] {
+        plc.set_bytes(60_006, &[5, 1, 8, 4]);
         let (sim, ep) = tcp(plc).await;
         let id = m2x1.identify(&ep).await.unwrap();
         assert_eq!(id.vendor.as_deref(), Some("Schneider Electric"));
@@ -92,7 +95,7 @@ async fn schneider_controllers_name_themselves() {
         assert_eq!(
             extra(&id),
             [
-                ("boot_version", "00.00.00.00"),
+                ("boot_version", "05.01.08.04"),
                 ("mac", "00:80:F4:0A:1B:2C"),
                 ("product_code", product),
             ]
@@ -257,9 +260,12 @@ async fn terminals_are_read_across_byte_borders() {
     };
     let (sim, ep) = tcp(MapDevice::dvp()).await;
     let dvp = driver("delta-dvp");
-    // Y7, Y10 and Y377 in octal are the outputs 7, 8 and 255.
+    // Y7, Y10 and Y377 in octal are the outputs 7, 8 and 255. X has an area of its own.
     for coil in [7, 8, 255] {
         sim.device.set_coil(0x0500 + coil, true);
+    }
+    for input in [0, 8, 255] {
+        (sim.device.memory().discrete).insert(0x0400 + input, true);
     }
     let r = dvp.read_io(&ep, &[IoRange::new("Y6", 4)]).await.unwrap();
     assert_eq!(r.source, IoSource::ProcessImage);
@@ -269,6 +275,11 @@ async fn terminals_are_read_across_byte_borders() {
     assert_eq!(names(&r), ["Y7", "Y10"]);
     let r = dvp.read_io(&ep, &[IoRange::new("Y0", 256)]).await.unwrap();
     assert_eq!(names(&r), ["Y7", "Y10", "Y377"]);
+    let both = [IoRange::new("x0", 256), IoRange::new("Y0", 8)];
+    let r = dvp.read_io(&ep, &both).await.unwrap();
+    assert_eq!(names(&r), ["X0", "X10", "X377", "Y7"]);
+    assert_eq!(r.points[8].direction, Direction::Input);
+    assert_eq!(r.points[256].direction, Direction::Output);
 
     let (sim, ep) = tcp(MapDevice::fbs()).await;
     for coil in [7, 10, 1000, 1008, 1255] {
@@ -296,13 +307,11 @@ async fn what_a_family_does_not_offer_is_said_without_a_request() {
         if id == "fatek-fbs" {
             unsupported(d.fingerprint(&ep).await.unwrap_err());
         } else {
-            for start in ["X0", "%I0.0"] {
-                let r = d.read_io(&ep, &[IoRange::new(start, 1)]).await;
-                if (id, start) == ("delta-dvp", "%I0.0") {
-                    assert_eq!(r.unwrap_err().kind(), ErrorKind::Precondition);
-                } else {
-                    unsupported(r.unwrap_err());
-                }
+            let e = d.read_io(&ep, &[IoRange::new("%I0.0", 1)]).await;
+            if id == "delta-dvp" {
+                assert_eq!(e.unwrap_err().kind(), ErrorKind::Precondition);
+            } else {
+                unsupported(e.unwrap_err());
             }
         }
         for ranges in [vec![], vec![IoRange::new("Y0", 2000)]] {
