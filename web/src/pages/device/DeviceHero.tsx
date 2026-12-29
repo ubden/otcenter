@@ -82,8 +82,8 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
     )
   }
   return (
-    <div className="grid flex-1 items-center gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className="relative grid min-h-80 place-items-center lg:min-h-[23rem]">
+    <div className="grid flex-1 grid-cols-1 items-center gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="relative grid min-h-72 grid-cols-1 items-center lg:min-h-[23rem]">
         {bad && <span aria-hidden="true" className={cx('stage-halo look-halo', STATE_COLOR[c])} />}
         <div className="look-device relative w-full" style={name}>
           {entry ? (

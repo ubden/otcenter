@@ -6,7 +6,7 @@ import { useI18n } from '../../i18n'
 const HOURS = 24
 const W = 720
 const PLOT = 110
-const LEFT = 44
+const LEFT = 52
 const RIBBON = 8
 
 /** Fewer points than pixels: keeps the slowest answer and the worst state of each step. */

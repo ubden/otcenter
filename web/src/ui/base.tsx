@@ -466,7 +466,11 @@ export function Tabs<T extends string>({
       if (on) setMark({ left: on.offsetLeft, width: on.offsetWidth })
     }
     measure()
-    list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    // Only the row of tabs moves, never the page.
+    const on = el.querySelector<HTMLElement>('[aria-selected=true]')
+    if (on && on.offsetLeft < el.scrollLeft) el.scrollLeft = on.offsetLeft
+    if (on && on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)
+      el.scrollLeft = on.offsetLeft + on.offsetWidth - el.clientWidth
     const watcher = new ResizeObserver(measure)
     watcher.observe(el)
     return () => watcher.disconnect()
