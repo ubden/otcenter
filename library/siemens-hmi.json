@@ -120,8 +120,8 @@
         "method": "none",
         "evidence": "unverified",
         "note": {
-          "tr": "Okunan belgede uzaktan ekran geçmez.",
-          "en": "The manual read does not mention remote viewing."
+          "tr": "Birinci nesil Basic Panel için uzaktan ekran özelliği bulunamadı. 04/2012 kılavuzunda ve TIA Portal V20 yardımındaki teknik özelliklerinde Sm@rtServer geçmiyor. Sm@rtServer yalnızca ikinci neslin PROFINET modellerinde belgelenmiştir.",
+          "en": "No remote screen function was found for the first generation Basic Panels. Neither the 04/2012 manual nor their technical data in the TIA Portal V20 help mention Sm@rtServer. It is documented only for the PROFINET models of the second generation."
         }
       },
       "sources": [
@@ -132,6 +132,10 @@
         {
           "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
           "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, Basic Panel",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/basic-panel-basic-panels"
         }
       ],
       "models": [
@@ -488,10 +492,91 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
+        "max_clients": 1,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Start Center'da \"Settings\" düğmesine dokunun.",
+                "en": "In the Start Center touch \"Settings\"."
+              },
+              {
+                "tr": "\"Internet Settings\" simgesine dokunun.",
+                "en": "Touch \"Internet Settings\"."
+              },
+              {
+                "tr": "\"Sm@rtServer\" düğmesine basın.",
+                "en": "Press \"Sm@rtServer\"."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Accept Socket connection\" ayarını \"ON\" yapın.",
+                "en": "Set \"Accept Socket connection\" to \"ON\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için güçlü parolalar girin.",
+                "en": "Enter strong passwords for \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Yalnızca izlemesi gereken parola için \"View only\" seçeneğini açın.",
+                "en": "Select \"View only\" for the password that may only watch."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/350/90114350/att_904652/v2/HWBasicPanels2GenUS_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında panelin \"Runtime settings\" bölümünü çift tıklayın.",
+                "en": "In the project tree double-click \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Remote control\" grubunda \"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In the group \"Remote control\" select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/350/90114350/att_904652/v2/HWBasicPanels2GenUS_en-US.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her biri için \"View only\" ayrı ayrı seçilir. Hazır parolalar mutlaka değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". \"View only\" is set separately for each. The preset passwords must always be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "WinCC V14–V16 panel sürümlerinde panelde bir Sm@rtServer lisansı gerekir; lisans Automation License Manager ile aktarılır. Panel kılavuzuna göre WinCC V17'den itibaren lisans gerekmez.",
+          "en": "With panel versions WinCC V14 to V16 the panel needs a Sm@rtServer licence, transferred with the Automation License Manager. According to the panel manual no licence is needed from WinCC V17."
+        },
         "note": {
-          "tr": "TIA Portal V14 ve sonrası gerekir. V14 ile V16 arasında lisans istediği, V17 ile dahil olduğu yalnızca arama alıntısında görüldü. DP modellerinde Ethernet yoktur. İstemci sınırı bilinmiyor.",
-          "en": "Needs TIA Portal V14 or later. That V14 to V16 need a licence and V17 includes it was only seen in a search excerpt. DP models have no Ethernet. The client limit is not known."
+          "tr": "Yalnızca PROFINET modellerinde vardır, DP modellerinde yoktur. Panel sürümü en az V14 olmalıdır. Yüklü proje \"Start Sm@rtServer\" seçeneğiyle derlenmiş olmalıdır; değilse önce proje adımlarını yapın. Aynı anda yalnızca 1 istemci bağlanabilir. Otomatik başlatma seçilmezse sunucu açılışta değil, projeyle birlikte başlar. Bağlantı sürekli kesiliyorsa kılavuz başka bir port önerir (örneğin 5850); bu yüzden port 5900'den farklı olabilir. V16 Update 3'ten eski sürümler parola denemelerine karşı zayıftır; güncelleyin.",
+          "en": "Only the PROFINET models have it, the DP models do not. The panel version must be V14 or later. The loaded project must have been compiled with \"Start Sm@rtServer\"; if not, do the project steps first. Only 1 client can be connected at a time. Without the automatic start option the server starts with the project and not at power-up. If the connection keeps breaking, the manual suggests another port (for example 5850), so the port may differ from 5900. Versions older than V16 Update 3 are weak against password guessing; update them."
         }
       },
       "sources": [
@@ -510,6 +595,22 @@
         {
           "title": "Remote access with Sm@rtServer, RT Advanced",
           "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_959406/v1/109476153_Remote_Panels_RTAdv_DOC_en.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer, configuration in WinCC",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "Siemens guide to Unified Basic Panels, 09/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/002/109768002/att_1305387/v2/109768002_Guide_to_Unified_Basic_V10_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-542525",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-542525.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -836,11 +937,94 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "max_clients": 3,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Start Center'da \"Settings\" düğmesiyle Control Panel'i açın.",
+                "en": "Open the Control Panel with \"Settings\" in the Start Center."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change Settings\" düğmesine basın.",
+                "en": "Press \"Change Settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için iki yeni parola girip \"Apply\" düğmesine basın.",
+                "en": "Enter two new passwords for \"Password 1\" and \"Password 2\" and press \"Apply\"."
+              },
+              {
+                "tr": "\"Start\" düğmesine basın.",
+                "en": "Press \"Start\"."
+              },
+              {
+                "tr": "Pencereyi \"OK\" ile kapatın.",
+                "en": "Close the window with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında panelin \"Runtime settings\" bölümünü çift tıklayın.",
+                "en": "In the project tree double-click \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Remote control\" grubunda \"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In the group \"Remote control\" select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır. \"Password 1\" kumanda içindir; \"Password 2\" için \"View only\" hazır olarak seçilidir. V13'ten itibaren hazır parola yoktur, siz atamalısınız. V12 cihazlarda hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords. \"Password 1\" is for control; \"Password 2\" has \"View only\" selected by default. From V13 no password is preset, so you must assign one. V12 devices have the preset password \"100\", which must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "V14 öncesi panel sürümlerinde panelde bir Sm@rtServer lisansı gerekir; lisans Automation License Manager ile aktarılır. V14'ten itibaren Comfort Panel'de lisans gerekmez.",
+          "en": "Panel versions before V14 need a Sm@rtServer licence on the panel, transferred with the Automation License Manager. From V14 it is licence-free on Comfort Panels."
+        },
         "note": {
-          "tr": "Panelde ayrıca açılır. Güvenlik düzeltmeleri V15.1 Upd 6 ve V16 Upd 4 ile gelir.",
-          "en": "Has to be enabled on the panel. Security fixes come with V15.1 Upd 6 and V16 Upd 4."
+          "tr": "\"Remote\" sekmesi yoksa yüklü proje \"Start Sm@rtServer\" seçeneği olmadan derlenmiştir; önce proje adımlarını yapın. Paneldeki ayar projedeki ayardan önceliklidir. Otomatik başlatma seçilmezse sunucu panel açılır açılmaz çalışmaz; elle veya projeyle başlatılması gerekir. \"Server\" sekmesinde \"Accept socket connections\" açık olmalıdır. Aynı sekmede \"Encrypt communication\" açıksa bu işlevi desteklemeyen istemciler bağlanamaz; sıradan bir VNC istemcisi için kapalı olmalıdır. En çok istemci sayısı (servis istemcisi dahil): 4 inç 2, 7–12 inç 3, 15 inç 3 (Siemens geçiş kılavuzuna göre 2), 19 inç 2, 22 inç 1. Sıradan bir VNC istemcisiyle paneldeki fiziksel tuşlar kullanılamaz. V15.1 Update 6'dan veya V16 Update 4'ten eski sürümlerde güvenlik açıkları vardır; güncelleyin ve 5900 portunu yalnızca güvenilir adreslere açın.",
+          "en": "If there is no \"Remote\" tab, the loaded project was compiled without \"Start Sm@rtServer\"; do the project steps first. The setting on the panel has priority over the project. Without the automatic start option the server does not run right after power-up; it has to be started by hand or by the project. In the \"Server\" tab \"Accept socket connections\" must be on. If \"Encrypt communication\" in the same tab is on, clients that do not support it cannot connect; it must be off for a normal VNC client. Most clients at a time, including a service client: 4 inch 2, 7 to 12 inch 3, 15 inch 3 (2 according to the Siemens migration guide), 19 inch 2, 22 inch 1. A normal VNC client cannot operate the physical keys of the panel. Versions older than V15.1 Update 6 or V16 Update 4 have security holes; update them and open port 5900 only to trusted addresses."
         }
       },
       "sources": [
@@ -855,6 +1039,34 @@
         {
           "title": "Remote access with Sm@rtServer, overview V16",
           "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016756/v3/109476153_Remote_Panels_General_V16_DOC_en.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer, configuration in WinCC",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer settings, Server tab",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configurations-on-the-hmi-device-panels-comfort-panels-rt-advanced/sm-rtserver-settings-dialog-panels-comfort-panels-rt-advanced/server-tab-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: configure Sm@rtClient for remote control",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-remote-control-panels-comfort-panels-rt-advanced/configure-sm-rtclient-for-remote-control-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, Comfort Panel",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/comfort-panel-panels-comfort-panels"
+        },
+        {
+          "title": "Siemens guide to Unified Comfort Panels, 09/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/002/109768002/att_1305388/v3/109768002_Guide_to_Unified_Comfort_V10_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-538778.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -1670,10 +1882,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Comfort panellerle aynı Sm@rtServer beklenir; bu ailenin okunan belgesinde geçmez.",
-            "en": "The same Sm@rtServer as in Comfort Panels is expected; the manual read for this family does not mention it."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -1685,10 +1897,94 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Start Center'da \"Settings\" düğmesiyle Control Panel'i açın.",
+                "en": "Open the Control Panel with \"Settings\" in the Start Center."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change Settings\" düğmesine basın.",
+                "en": "Press \"Change Settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için iki yeni parola girip \"Apply\" düğmesine basın.",
+                "en": "Enter two new passwords for \"Password 1\" and \"Password 2\" and press \"Apply\"."
+              },
+              {
+                "tr": "\"Start\" düğmesine basın.",
+                "en": "Press \"Start\"."
+              },
+              {
+                "tr": "Pencereyi \"OK\" ile kapatın.",
+                "en": "Close the window with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında panelin \"Runtime settings\" bölümünü çift tıklayın.",
+                "en": "In the project tree double-click \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Remote control\" grubunda \"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In the group \"Remote control\" select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır. \"Password 1\" kumanda içindir; \"Password 2\" için \"View only\" hazır olarak seçilidir. V13'ten itibaren hazır parola yoktur, siz atamalısınız. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords. \"Password 1\" is for control; \"Password 2\" has \"View only\" selected by default. From V13 no password is preset, so you must assign one. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Comfort Panel kılavuzuna göre V14'ten itibaren lisans gerekmez. Daha eski panel sürümlerinde bir Sm@rtServer lisansı gerekir.",
+          "en": "According to the Comfort Panels manual it is licence-free from V14. Older panel versions need a Sm@rtServer licence."
+        },
         "note": {
-          "tr": "Okunan kısa kılavuzda geçmez. Üreticinin SSA-538778 güvenlik duyurusu bu aileyi de sayar.",
-          "en": "Not in the compact manual that was read. The maker's security advisory SSA-538778 lists this family too."
+          "tr": "Outdoor kılavuzu bu konularda Comfort Panel kılavuzuna yönlendirir; adımlar oradan alınmıştır. \"Remote\" sekmesi yoksa yüklü proje \"Start Sm@rtServer\" seçeneği olmadan derlenmiştir; önce proje adımlarını yapın. Otomatik başlatma seçilmezse sunucu panel açılır açılmaz çalışmaz; elle veya projeyle başlatılması gerekir. \"Server\" sekmesinde \"Encrypt communication\" açıksa bu işlevi desteklemeyen istemciler bağlanamaz; sıradan bir VNC istemcisi için kapalı olmalıdır. TIA Portal V20 yardımına göre 7 inç ve 15 inç modeller servis istemcisi dahil en çok 3 istemci kabul eder; geçiş kılavuzu 15 inç Comfort için 2 yazar. V15.1 Update 6'dan veya V16 Update 4'ten eski sürümlerde güvenlik açıkları vardır; güncelleyin ve 5900 portunu yalnızca güvenilir adreslere açın.",
+          "en": "The Outdoor manual refers to the Comfort Panels manual for these topics; the steps come from there. If there is no \"Remote\" tab, the loaded project was compiled without \"Start Sm@rtServer\"; do the project steps first. Without the automatic start option the server does not run right after power-up; it has to be started by hand or by the project. If \"Encrypt communication\" in the \"Server\" tab is on, clients that do not support it cannot connect; it must be off for a normal VNC client. According to the TIA Portal V20 help the 7 inch and 15 inch models accept at most 3 clients including a service client; the migration guide says 2 for 15 inch Comfort Panels. Versions older than V15.1 Update 6 or V16 Update 4 have security holes; update them and open port 5900 only to trusted addresses."
         }
       },
       "sources": [
@@ -1703,6 +1999,30 @@
         {
           "title": "SSA-538778",
           "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-538778.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer, configuration in WinCC",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: configure Sm@rtClient for remote control",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-remote-control-panels-comfort-panels-rt-advanced/configure-sm-rtclient-for-remote-control-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, Comfort Panel",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/comfort-panel-panels-comfort-panels"
+        },
+        {
+          "title": "Siemens guide to Unified Comfort Panels, 09/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/002/109768002/att_1305388/v3/109768002_Guide_to_Unified_Comfort_V10_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-538778.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -1918,10 +2238,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Comfort panellerle aynı Sm@rtServer beklenir; bu ailenin okunan belgesinde geçmez.",
-            "en": "The same Sm@rtServer as in Comfort Panels is expected; the manual read for this family does not mention it."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -1933,10 +2253,94 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Start Center'da \"Settings\" düğmesiyle Control Panel'i açın.",
+                "en": "Open the Control Panel with \"Settings\" in the Start Center."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change Settings\" düğmesine basın.",
+                "en": "Press \"Change Settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için iki yeni parola girip \"Apply\" düğmesine basın.",
+                "en": "Enter two new passwords for \"Password 1\" and \"Password 2\" and press \"Apply\"."
+              },
+              {
+                "tr": "\"Start\" düğmesine basın.",
+                "en": "Press \"Start\"."
+              },
+              {
+                "tr": "Pencereyi \"OK\" ile kapatın.",
+                "en": "Close the window with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında panelin \"Runtime settings\" bölümünü çift tıklayın.",
+                "en": "In the project tree double-click \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Remote control\" grubunda \"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In the group \"Remote control\" select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır. \"Password 1\" kumanda içindir; \"Password 2\" için \"View only\" hazır olarak seçilidir. V13'ten itibaren hazır parola yoktur, siz atamalısınız. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords. \"Password 1\" is for control; \"Password 2\" has \"View only\" selected by default. From V13 no password is preset, so you must assign one. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Comfort Panel kılavuzuna göre V14'ten itibaren lisans gerekmez. Daha eski panel sürümlerinde bir Sm@rtServer lisansı gerekir.",
+          "en": "According to the Comfort Panels manual it is licence-free from V14. Older panel versions need a Sm@rtServer licence."
+        },
         "note": {
-          "tr": "Okunan kısa kılavuzda geçmez; Comfort ailesinden varsayıldı.",
-          "en": "Not in the compact manual that was read; assumed from the Comfort family."
+          "tr": "PRO kılavuzu yazılım konularında Comfort Panel kılavuzuna yönlendirir; adımlar oradan alınmıştır. \"Remote\" sekmesi yoksa yüklü proje \"Start Sm@rtServer\" seçeneği olmadan derlenmiştir; önce proje adımlarını yapın. Otomatik başlatma seçilmezse sunucu panel açılır açılmaz çalışmaz; elle veya projeyle başlatılması gerekir. \"Server\" sekmesinde \"Encrypt communication\" açıksa bu işlevi desteklemeyen istemciler bağlanamaz; sıradan bir VNC istemcisi için kapalı olmalıdır. Aynı boydaki Comfort Panel'ler için en çok istemci sayısı (servis istemcisi dahil): 12 inç 3, 15 inç 3 (geçiş kılavuzuna göre 2), 19 inç 2, 22 inç 1; PRO için ayrı bir sayı bulunamadı. Comfort Panel'lerde V15.1 Update 6'dan veya V16 Update 4'ten eski sürümlerde güvenlik açıkları vardır; PRO panelleri de güncel tutun ve 5900 portunu yalnızca güvenilir adreslere açın.",
+          "en": "The PRO manual refers to the Comfort Panels manual for the software topics; the steps come from there. If there is no \"Remote\" tab, the loaded project was compiled without \"Start Sm@rtServer\"; do the project steps first. Without the automatic start option the server does not run right after power-up; it has to be started by hand or by the project. If \"Encrypt communication\" in the \"Server\" tab is on, clients that do not support it cannot connect; it must be off for a normal VNC client. Most clients at a time for Comfort Panels of the same size, including a service client: 12 inch 3, 15 inch 3 (2 according to the migration guide), 19 inch 2, 22 inch 1; no separate figure was found for PRO. On Comfort Panels, versions older than V15.1 Update 6 or V16 Update 4 have security holes; keep PRO panels up to date too and open port 5900 only to trusted addresses."
         }
       },
       "sources": [
@@ -1947,6 +2351,30 @@
         {
           "title": "Comfort Panels, Operating Instructions, 07/2022",
           "url": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer, configuration in WinCC",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: configure Sm@rtClient for remote control",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-remote-control-panels-comfort-panels-rt-advanced/configure-sm-rtclient-for-remote-control-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, Comfort Panel",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/comfort-panel-panels-comfort-panels"
+        },
+        {
+          "title": "Siemens guide to Unified Comfort Panels, 09/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/002/109768002/att_1305388/v3/109768002_Guide_to_Unified_Comfort_V10_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-538778.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -2283,10 +2711,95 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
+        "max_clients": 3,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panelde Control Panel'i açın.",
+                "en": "Open the Control Panel on the panel."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change Settings\" düğmesine basın.",
+                "en": "Press \"Change Settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için iki yeni parola girip \"Apply\" düğmesine basın.",
+                "en": "Enter two new passwords for \"Password 1\" and \"Password 2\" and press \"Apply\"."
+              },
+              {
+                "tr": "\"Start\" düğmesine basın.",
+                "en": "Press \"Start\"."
+              },
+              {
+                "tr": "Pencereyi \"OK\" ile kapatın.",
+                "en": "Close the window with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://adegis.com/media/asset/10da9f16f1609c45d6e99e68548c5c814bb50a63842ee42f492ed905aee5505d.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında panelin \"Runtime settings\" bölümünü çift tıklayın.",
+                "en": "In the project tree double-click \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Remote control\" grubunda \"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In the group \"Remote control\" select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır. \"Password 1\" kumanda içindir; \"Password 2\" için \"View only\" hazır olarak seçilidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords. \"Password 1\" is for control; \"Password 2\" has \"View only\" selected by default. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "V14 öncesi panel sürümlerinde Sm@rtServer lisansı gerekir. Panel kılavuzu V14.1'den, WinCC V17 kılavuzu V15.1'den itibaren lisanssız olduğunu yazar.",
+          "en": "Panel versions before V14 need a Sm@rtServer licence. The panel manual says it is licence-free from V14.1, the WinCC V17 manual from V15.1."
+        },
         "note": {
-          "tr": "Broşür Sm@rtServer desteğini listeler. İstemci sınırı bilinmiyor. Hareket ettiren işler uzaktan kumanda edilmemelidir.",
-          "en": "The brochure lists Sm@rtServer support. The client limit is not known. Machine motion must not be operated remotely."
+          "tr": "F modellerinde uzaktan kumanda için önce risk değerlendirmesi yapılmalıdır. Kumanda eden kişi tehlike bölgesini görebilmeli ve hemen müdahale edebilmelidir; bölgede kimse bulunmamalıdır. Servis istemcisi dahil en çok 3 istemci bağlanabilir. \"Remote\" sekmesi yoksa yüklü proje \"Start Sm@rtServer\" seçeneği olmadan derlenmiştir; önce proje adımlarını yapın. Otomatik başlatma seçilmezse sunucu panel açılır açılmaz çalışmaz; elle veya projeyle başlatılması gerekir. \"Server\" sekmesinde \"Encrypt communication\" açıksa bu işlevi desteklemeyen istemciler bağlanamaz; sıradan bir VNC istemcisi için kapalı olmalıdır. Sıradan bir VNC istemcisiyle paneldeki fiziksel tuşlar kullanılamaz. V15.1 Update 6'dan veya V16 Update 4'ten eski sürümlerde güvenlik açıkları vardır; güncelleyin ve 5900 portunu yalnızca güvenilir adreslere açın.",
+          "en": "With F models a risk assessment is needed before remote control is used. The person in control must see the danger zone and be able to act at once, and nobody may be inside it. At most 3 clients can connect, including a service client. If there is no \"Remote\" tab, the loaded project was compiled without \"Start Sm@rtServer\"; do the project steps first. Without the automatic start option the server does not run right after power-up; it has to be started by hand or by the project. If \"Encrypt communication\" in the \"Server\" tab is on, clients that do not support it cannot connect; it must be off for a normal VNC client. A normal VNC client cannot operate the physical keys of the panel. Versions older than V15.1 Update 6 or V16 Update 4 have security holes; update them and open port 5900 only to trusted addresses."
         }
       },
       "sources": [
@@ -2301,6 +2814,38 @@
         {
           "title": "Remote access with Sm@rtServer, overview V16",
           "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016756/v3/109476153_Remote_Panels_General_V16_DOC_en.pdf"
+        },
+        {
+          "title": "SIMATIC HMI Mobile Panels 2nd Generation operating instructions, 09/2018 (copy)",
+          "url": "https://adegis.com/media/asset/10da9f16f1609c45d6e99e68548c5c814bb50a63842ee42f492ed905aee5505d.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer, configuration in WinCC",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configuration-in-wincc-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: Sm@rtServer settings, Server tab",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-sm-rt-options-panels-comfort-panels-rt-advanced/configurations-on-the-hmi-device-panels-comfort-panels-rt-advanced/sm-rtserver-settings-dialog-panels-comfort-panels-rt-advanced/server-tab-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: configure Sm@rtClient for remote control",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-remote-control-panels-comfort-panels-rt-advanced/configure-sm-rtclient-for-remote-control-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, Mobile Panel",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/mobile-panel-panels-comfort-panels"
+        },
+        {
+          "title": "WinCC V17 options manual (German), 05/2021",
+          "url": "https://cache.industry.siemens.com/dl/files/201/109794201/att_1056627/v1/WCC_Options_de-DE.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-538778.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -2543,11 +3088,11 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
-            "en": "No confirmed way to view the screen remotely was found."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -2556,11 +3101,101 @@
         "zap*"
       ],
       "screen": {
-        "method": "none",
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Smart Server'ı açma (V21)",
+              "en": "Switch on Smart Server on the panel (V21)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde Control Panel'i açın.",
+                "en": "Open the Control Panel on the panel."
+              },
+              {
+                "tr": "\"Network and Internet\" bölümüne girin.",
+                "en": "Go to \"Network and Internet\"."
+              },
+              {
+                "tr": "\"Remote connection\" sayfasını açın.",
+                "en": "Open \"Remote connection\"."
+              },
+              {
+                "tr": "\"Users\" altında \"Password for user1\" alanına bir parola girin.",
+                "en": "Under \"Users\" enter a password in \"Password for user1\"."
+              },
+              {
+                "tr": "\"Password for user2\" alanına farklı bir parola girin.",
+                "en": "Enter a different password in \"Password for user2\"."
+              },
+              {
+                "tr": "Kumanda da gerekiyorsa ilgili kullanıcı için \"User1 is allowed to remote control the panel\" seçeneğini açın.",
+                "en": "If control is needed too, select \"User1 is allowed to remote control the panel\" for that user."
+              },
+              {
+                "tr": "Sıradan bir VNC istemcisi için \"Secure communication via self-signed certificate\" seçeneğini kapatın.",
+                "en": "For a normal VNC client clear \"Secure communication via self-signed certificate\"."
+              },
+              {
+                "tr": "\"Enable Smart Server\" seçeneğini açın.",
+                "en": "Select \"Enable Smart Server\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/819/109997819/att_1351036/v1/ubp_cp_v21_manual_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Smart Server'ı açma (V21)",
+              "en": "Switch on Smart Server in the TIA Portal project (V21)"
+            },
+            "steps": [
+              {
+                "tr": "Panelin \"Runtime settings\" bölümünü açın.",
+                "en": "Open \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Remote access\" altında \"Smart Server\" bölümüne gidin.",
+                "en": "Under \"Remote access\" go to \"Smart Server\"."
+              },
+              {
+                "tr": "\"Enable Smart Server\" seçeneğini işaretleyin.",
+                "en": "Select \"Enable Smart Server\"."
+              },
+              {
+                "tr": "\"User1\" ve \"User2\" için iki farklı parola girin.",
+                "en": "Enter two different passwords for \"User1\" and \"User2\"."
+              },
+              {
+                "tr": "Sıradan bir VNC istemcisi için \"Secure communications via self-signed certificates\" seçeneğini kapatın.",
+                "en": "For a normal VNC client clear \"Secure communications via self-signed certificates\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/configuring-the-smart-server-rt-unified/settings-in-the-tia-portal"
+          }
+        ],
+        "password": {
+          "tr": "Parola tam 8 karakter olmalı ve büyük harf, küçük harf, rakam ve özel karakter içermelidir. User1 ve User2 parolaları farklı olmalıdır. Hazır parola yoktur. Kumanda izni her kullanıcı için ayrı verilir ve başlangıçta kapalıdır.",
+          "en": "A password must have exactly 8 characters with upper case, lower case, a digit and a special character. The passwords for User1 and User2 must differ. No password is preset. Control is allowed separately for each user and is off at first."
+        },
         "note": {
-          "tr": "V21 öncesinde uzaktan ekran bulunmadı. V21 ile SmartServer geldiği yalnızca bir topluluk kaynağında görüldü.",
-          "en": "No remote viewing was found before V21. That V21 adds SmartServer was only seen in a community source."
+          "tr": "Bu anlatım panel sürümü V21 içindir. Siemens, Smart Server'ı Unified Basic için 21.0.0.0 imajından itibaren listeler; daha eski paneli önce güncelleyin. Smart Server başlangıçta kapalı, şifreleme açıktır. Şifrelemeyi yalnızca korunan bir ağda kapatın. Aynı anda 1 istemci bağlanabilir. Ayarları değiştirmek açık bağlantıları keser. Proje çalışırken Control Panel'e ulaşmak için projede \"ShowControlPanel\" veya \"StopRuntime\" işlevli bir düğme gerekir. Port, \"Port Configuration\" altında değiştirilmiş olabilir. Kılavuz istemci olarak TigerVNC'yi anar.",
+          "en": "This describes panel version V21. Siemens lists the Smart Server for Unified Basic from image 21.0.0.0; update an older panel first. Smart Server is off and encryption is on at first. Switch encryption off only in a protected network. 1 client can be connected at a time. Changing the settings ends open connections. To reach the Control Panel while the project runs, the project needs a button with \"ShowControlPanel\" or \"StopRuntime\". The port may have been changed under \"Port Configuration\". The manual names TigerVNC as a client."
         }
       },
       "sources": [
@@ -2571,6 +3206,22 @@
         {
           "title": "Community page on the Unified SmartClient app",
           "url": "https://devicebase.net/en/siemens-wincc-unified/updates/smart-client-app-for-unified-comfort-panel/8i2"
+        },
+        {
+          "title": "SIMATIC Unified Basic Panels, Control Panel manual V21, 12/2025",
+          "url": "https://cache.industry.siemens.com/dl/files/819/109997819/att_1351036/v1/ubp_cp_v21_manual_en-US.pdf"
+        },
+        {
+          "title": "Unified Basic Panels V21 help: remote connection",
+          "url": "https://docs.tia.siemens.cloud/r/unified_basic_panels_enus_21/operating-the-control-panel/network-and-internet/remote-connection"
+        },
+        {
+          "title": "SIMATIC Unified Comfort Panels, Control Panel manual V21",
+          "url": "https://cache.industry.siemens.com/dl/files/820/109997820/att_1351042/v1/ucp_cp_v21_manual_en-US.pdf"
+        },
+        {
+          "title": "TIA Portal V21 help: Smart Server, settings in the TIA Portal",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/configuring-the-smart-server-rt-unified/settings-in-the-tia-portal"
         }
       ],
       "models": [
@@ -2812,15 +3463,131 @@
         "port": 5900,
         "max_clients": 3,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Smart Server'ı açma",
+              "en": "Switch on Smart Server on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panelde Control Panel'i açın.",
+                "en": "Open the Control Panel on the panel."
+              },
+              {
+                "tr": "\"Network and Internet\" bölümüne girin.",
+                "en": "Go to \"Network and Internet\"."
+              },
+              {
+                "tr": "\"Remote connection\" sayfasını açın.",
+                "en": "Open \"Remote connection\"."
+              },
+              {
+                "tr": "\"Users\" altında \"Password for user1\" alanına bir parola girin.",
+                "en": "Under \"Users\" enter a password in \"Password for user1\"."
+              },
+              {
+                "tr": "\"Password for user2\" alanına farklı bir parola girin.",
+                "en": "Enter a different password in \"Password for user2\"."
+              },
+              {
+                "tr": "Kumanda da gerekiyorsa ilgili kullanıcı için \"User1 is allowed to remote control the panel\" seçeneğini açın.",
+                "en": "If control is needed too, select \"User1 is allowed to remote control the panel\" for that user."
+              },
+              {
+                "tr": "Sıradan bir VNC istemcisi için \"Secure communication via self-signed certificate\" seçeneğini kapatın.",
+                "en": "For a normal VNC client clear \"Secure communication via self-signed certificate\"."
+              },
+              {
+                "tr": "\"Enable Smart Server\" seçeneğini açın.",
+                "en": "Select \"Enable Smart Server\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/820/109997820/att_1351042/v1/ucp_cp_v21_manual_en-US.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Smart Server'ı açma",
+              "en": "Switch on Smart Server in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "Panelin \"Runtime settings\" bölümünü açın.",
+                "en": "Open \"Runtime settings\" of the panel."
+              },
+              {
+                "tr": "\"Remote access\" altında \"Smart Server\" bölümüne gidin.",
+                "en": "Under \"Remote access\" go to \"Smart Server\"."
+              },
+              {
+                "tr": "\"Enable Smart Server\" seçeneğini işaretleyin.",
+                "en": "Select \"Enable Smart Server\"."
+              },
+              {
+                "tr": "\"User1\" ve \"User2\" için iki farklı parola girin.",
+                "en": "Enter two different passwords for \"User1\" and \"User2\"."
+              },
+              {
+                "tr": "Sıradan bir VNC istemcisi için \"Secure communications via self-signed certificates\" seçeneğini kapatın.",
+                "en": "For a normal VNC client clear \"Secure communications via self-signed certificates\"."
+              },
+              {
+                "tr": "Projeyi derleyin.",
+                "en": "Compile the project."
+              },
+              {
+                "tr": "Projeyi panele yükleyin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/configuring-the-smart-server-rt-unified/settings-in-the-tia-portal"
+          }
+        ],
+        "password": {
+          "tr": "Parola tam 8 karakter olmalı ve büyük harf, küçük harf, rakam ve özel karakter içermelidir. User1 ve User2 parolaları farklı olmalıdır. Hazır parola yoktur. Parola yapıştırılamaz, elle yazılmalıdır. Kumanda izni her kullanıcı için ayrı verilir ve başlangıçta kapalıdır.",
+          "en": "A password must have exactly 8 characters with upper case, lower case, a digit and a special character. The passwords for User1 and User2 must differ. No password is preset. A password cannot be pasted, it must be typed. Control is allowed separately for each user and is off at first."
+        },
+        "licence": {
+          "tr": "Siemens geçiş kılavuzu (09/2024) Unified Comfort için gerekli bir lisans göstermez.",
+          "en": "The Siemens migration guide (09/2024) shows no required licence for Unified Comfort."
+        },
         "note": {
-          "tr": "Fabrika ayarında kapalıdır. Tam 8 karakterli iki farklı parola ister. TLS açık gelir ve sertifika panelin kendi imzasıdır; tarayıcı tabanlı görüntüleyici yalnızca TLS kapalıyken bağlanır.",
-          "en": "Off by default. It needs two different passwords of exactly 8 characters. TLS is on by default with a self-signed certificate; a browser based viewer connects only with TLS off."
+          "tr": "Smart Server başlangıçta kapalı, şifreleme açıktır. Şifrelemeyi yalnızca korunan bir ağda kapatın. Proje yüklendiğinde paneldeki ayarların yerine projedeki ayarlar geçer; bu yüzden Smart Server'ı projede de açın. Siemens en çok 3 istemci belirtir; daha fazlası engellenmez ama panel yavaşlar. Ayarları değiştirmek açık bağlantıları keser. Port değiştirilmiş olabilir. Kılavuz istemci olarak TigerVNC'yi anar. V16 Update 5'ten eski sürümlerde güvenlik açığı vardır; güncelleyin.",
+          "en": "Smart Server is off and encryption is on at first. Switch encryption off only in a protected network. A project download replaces the settings on the panel with those of the project, so switch Smart Server on in the project too. Siemens names 3 clients as the maximum; more are not blocked but slow the panel down. Changing the settings ends open connections. The port may have been changed. The manual names TigerVNC as a client. Versions older than V16 Update 5 have a security hole; update them."
         }
       },
       "sources": [
         {
           "title": "Unified Comfort Panels, Operating Instructions, 11/2023",
           "url": "https://cache.industry.siemens.com/dl/files/164/109826164/att_1161674/v1/HWUnifiedComfortPanelsenUS_en-US.pdf"
+        },
+        {
+          "title": "SIMATIC Unified Comfort Panels, Control Panel manual V21",
+          "url": "https://cache.industry.siemens.com/dl/files/820/109997820/att_1351042/v1/ucp_cp_v21_manual_en-US.pdf"
+        },
+        {
+          "title": "TIA Portal V21 help: Smart Server, settings in the TIA Portal",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/configuring-the-smart-server-rt-unified/settings-in-the-tia-portal"
+        },
+        {
+          "title": "TIA Portal V21 help: security concept for the Smart Server",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/security-concept-for-the-smart-server-rt-unified"
+        },
+        {
+          "title": "TIA Portal V21 help: use and limitations of the Smart Server",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v21/using-distributed-systems-rt-unified/wincc-smart-server-rt-unified/use-and-limitations-of-the-smart-server"
+        },
+        {
+          "title": "Siemens guide to Unified Comfort Panels, 09/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/002/109768002/att_1305388/v3/109768002_Guide_to_Unified_Comfort_V10_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens security advisory SSA-542525",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-542525.html"
         }
       ],
       "models": [
@@ -3696,11 +4463,11 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
-            "en": "No confirmed way to view the screen remotely was found."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -3709,17 +4476,114 @@
         "psb"
       ],
       "screen": {
-        "method": "none",
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken görünen yükleyici menüsünde \"Control Panel\" düğmesine basın.",
+                "en": "Press \"Control Panel\" in the loader menu shown while the panel starts."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine basın.",
+                "en": "Press \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" alanlarına yeni parolalar girin.",
+                "en": "Enter new passwords in \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Açılan pencereleri \"OK\" ile kapatın.",
+                "en": "Close the open windows with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "WinCC flexible projesinde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer in the WinCC flexible project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında \"Device settings\" altındaki \"Device settings\" sayfasını açın.",
+                "en": "In the project tree open the page \"Device settings\" under \"Device settings\"."
+              },
+              {
+                "tr": "\"Runtime services\" alanında \"Sm@rtAccess or Service: Start up Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In \"Runtime services\" select \"Sm@rtAccess or Service: Start up Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. Hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. The preset password is \"100\" and must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Panelde WinCC flexible /Sm@rtAccess veya WinCC flexible /Sm@rtService lisansı gerekir. Lisans programlama bilgisayarına değil panele yüklenir.",
+          "en": "The panel needs a licence for WinCC flexible /Sm@rtAccess or WinCC flexible /Sm@rtService. The licence goes on the panel, not on the engineering PC."
+        },
         "note": {
-          "tr": "TP 270 ve OP 270 modellerinde tümleşik Ethernet yoktur. MP 270B için uzaktan ekran denenmedi.",
-          "en": "TP 270 and OP 270 have no built-in Ethernet. Remote viewing was not tried on MP 270B."
+          "tr": "TP 270 ve OP 270'te yerleşik Ethernet yoktur; CF kart yuvasına NE2000 uyumlu bir Ethernet kartı takılmalıdır. En çok istemci sayısı (servis istemcisi dahil): 6 inç 3, 10 inç 2. Sm@rtServer bu panellerde ProAgent seçeneğiyle birlikte kullanılamaz. \"Remote\" sekmesi yoksa önce proje adımlarını yapın. Bu paneller eskidir; bu işlev için güvenlik güncellemesi bulunamadı. Yalnızca korunan bir ağda kullanın.",
+          "en": "The TP 270 and OP 270 have no built-in Ethernet; an NE2000 compatible Ethernet card must be fitted in the CF card slot. Most clients at a time, including a service client: 6 inch 3, 10 inch 2. On these panels Sm@rtServer cannot be used together with the ProAgent option. If there is no \"Remote\" tab, do the project steps first. These panels are old and no security update for this function was found. Use it only in a protected network."
         }
       },
       "sources": [
         {
           "title": "TP 270, OP 270, MP 270B, Operating Instructions, 03/2004",
           "url": "https://cache.industry.siemens.com/dl/files/343/18796343/att_88910/v1/BA_Bediengeraet_xP270_e.pdf"
+        },
+        {
+          "title": "WinCC flexible: Audit and Sm@rtAccess, example 49368600",
+          "url": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+        },
+        {
+          "title": "WinCC flexible 2005 Getting Started, Options",
+          "url": "https://cache.industry.siemens.com/dl/files/078/18657078/att_829746/v1/WinCCflexible2005_GettingStarted_Options_e.pdf"
+        },
+        {
+          "title": "License keys of WinCC flexible",
+          "url": "https://cache.industry.siemens.com/dl/files/215/27005215/att_112809/v2/license_key_list_e_v1_1.pdf"
+        },
+        {
+          "title": "WinCC flexible remote maintenance basics",
+          "url": "https://cache.industry.siemens.com/dl/files/167/19865167/att_117964/v1/wincc_flexible_fernwartung_basiswissen_e.pdf"
+        },
+        {
+          "title": "Siemens HMI catalogue pages, 2015 (distributor copy)",
+          "url": "https://media.distributordatasolutions.com/springfieldts/2018q4/e0b9b93ac96f1f80fae6892ae29a7446d5b8a076.pdf"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -4022,10 +4886,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
-            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4035,16 +4899,118 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "unverified",
+        "port": 5900,
+        "max_clients": 2,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken görünen yükleyici menüsünde \"Control Panel\" düğmesine basın.",
+                "en": "Press \"Control Panel\" in the loader menu shown while the panel starts."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine basın.",
+                "en": "Press \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" alanlarına yeni parolalar girin.",
+                "en": "Enter new passwords in \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Açılan pencereleri \"OK\" ile kapatın.",
+                "en": "Close the open windows with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "WinCC flexible projesinde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer in the WinCC flexible project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında \"Device settings\" altındaki \"Device settings\" sayfasını açın.",
+                "en": "In the project tree open the page \"Device settings\" under \"Device settings\"."
+              },
+              {
+                "tr": "\"Runtime services\" alanında \"Sm@rtAccess or Service: Start up Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In \"Runtime services\" select \"Sm@rtAccess or Service: Start up Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. Hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. The preset password is \"100\" and must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Panelde WinCC flexible /Sm@rtAccess veya WinCC flexible /Sm@rtService lisansı gerekir. Lisans programlama bilgisayarına değil panele yüklenir.",
+          "en": "The panel needs a licence for WinCC flexible /Sm@rtAccess or WinCC flexible /Sm@rtService. The licence goes on the panel, not on the engineering PC."
+        },
         "note": {
-          "tr": "WinCC flexible Sm@rtService seçeneği gerekir. TP 177A ve DP tiplerinde kullanılamaz.",
-          "en": "Needs the WinCC flexible Sm@rtService option. Not possible on TP 177A and the DP types."
+          "tr": "Yalnızca TP 177B ve OP 177B'nin PN/DP modellerinde vardır; TP 177A'da ve Ethernet'i olmayan DP modellerinde yoktur. TP 177B 4 inç, WinCC flexible 2008 ile desteklenmeye başlamıştır. Servis istemcisi dahil en çok 2 istemci bağlanabilir. \"Remote\" sekmesi yoksa önce proje adımlarını yapın. Adımlar, aynı yazılımı kullanan TP 277 ve OP 270 için yazılmış Siemens belgelerinden alınmıştır. Bu paneller eskidir; bu işlev için güvenlik güncellemesi bulunamadı. Yalnızca korunan bir ağda kullanın.",
+          "en": "Only the PN/DP models of TP 177B and OP 177B have it; TP 177A and the DP models without Ethernet do not. The TP 177B 4 inch is supported from WinCC flexible 2008. At most 2 clients can connect, including a service client. If there is no \"Remote\" tab, do the project steps first. The steps come from Siemens documents for the TP 277 and OP 270, which use the same software. These panels are old and no security update for this function was found. Use it only in a protected network."
         }
       },
       "sources": [
         {
           "title": "TP 177A, TP 177B, OP 177B, Betriebsanleitung, 08/2008",
           "url": "https://cache.industry.siemens.com/dl/files/461/21084461/att_82591/v1/hmi_tp177a_tp177b_op177b_operating_instructions_de_DE_de-DE.pdf"
+        },
+        {
+          "title": "WinCC flexible: Audit and Sm@rtAccess, example 49368600",
+          "url": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+        },
+        {
+          "title": "WinCC flexible 2005 Getting Started, Options",
+          "url": "https://cache.industry.siemens.com/dl/files/078/18657078/att_829746/v1/WinCCflexible2005_GettingStarted_Options_e.pdf"
+        },
+        {
+          "title": "What's new in WinCC flexible 2008",
+          "url": "https://cache.industry.siemens.com/dl/files/466/57267466/att_17583/v1/wcfwhatsnewenus.pdf"
+        },
+        {
+          "title": "License keys of WinCC flexible",
+          "url": "https://cache.industry.siemens.com/dl/files/215/27005215/att_112809/v2/license_key_list_e_v1_1.pdf"
+        },
+        {
+          "title": "WinCC flexible remote maintenance basics",
+          "url": "https://cache.industry.siemens.com/dl/files/167/19865167/att_117964/v1/wincc_flexible_fernwartung_basiswissen_e.pdf"
+        },
+        {
+          "title": "Siemens HMI catalogue pages, 2015 (distributor copy)",
+          "url": "https://media.distributordatasolutions.com/springfieldts/2018q4/e0b9b93ac96f1f80fae6892ae29a7446d5b8a076.pdf"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -4310,10 +5276,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
-            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4323,16 +5289,114 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "unverified",
+        "port": 5900,
+        "max_clients": 3,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken görünen yükleyici menüsünde \"Control Panel\" düğmesine basın.",
+                "en": "Press \"Control Panel\" in the loader menu shown while the panel starts."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine basın.",
+                "en": "Press \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" alanlarına yeni parolalar girin.",
+                "en": "Enter new passwords in \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Açılan pencereleri \"OK\" ile kapatın.",
+                "en": "Close the open windows with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "WinCC flexible projesinde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer in the WinCC flexible project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında \"Device settings\" altındaki \"Device settings\" sayfasını açın.",
+                "en": "In the project tree open the page \"Device settings\" under \"Device settings\"."
+              },
+              {
+                "tr": "\"Runtime services\" alanında \"Sm@rtAccess or Service: Start up Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In \"Runtime services\" select \"Sm@rtAccess or Service: Start up Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. Hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. The preset password is \"100\" and must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Panelde WinCC flexible /Sm@rtAccess veya WinCC flexible /Sm@rtService lisansı gerekir. Lisans programlama bilgisayarına değil panele yüklenir.",
+          "en": "The panel needs a licence for WinCC flexible /Sm@rtAccess or WinCC flexible /Sm@rtService. The licence goes on the panel, not on the engineering PC."
+        },
         "note": {
-          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
-          "en": "Needs the WinCC flexible Sm@rtService option."
+          "tr": "Servis istemcisi dahil en çok 3 istemci bağlanabilir. \"Remote\" sekmesi yoksa önce proje adımlarını yapın. Otomatik başlatma seçilmezse sunucu panel açılır açılmaz çalışmaz; elle veya projeyle başlatılması gerekir. Bu paneller eskidir; bu işlev için güvenlik güncellemesi bulunamadı. Yalnızca korunan bir ağda kullanın.",
+          "en": "At most 3 clients can connect, including a service client. If there is no \"Remote\" tab, do the project steps first. Without the automatic start option the server does not run right after power-up; it has to be started by hand or by the project. These panels are old and no security update for this function was found. Use it only in a protected network."
         }
       },
       "sources": [
         {
           "title": "TP 277, OP 277 operating instructions (Japanese), 09/2007",
           "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:36f3ea3b-0bb7-4e40-b9b2-7b49064848f9/ba-bediengeraet-tp277-op277-e.pdf"
+        },
+        {
+          "title": "WinCC flexible: Audit and Sm@rtAccess, example 49368600",
+          "url": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+        },
+        {
+          "title": "WinCC flexible 2005 Getting Started, Options",
+          "url": "https://cache.industry.siemens.com/dl/files/078/18657078/att_829746/v1/WinCCflexible2005_GettingStarted_Options_e.pdf"
+        },
+        {
+          "title": "License keys of WinCC flexible",
+          "url": "https://cache.industry.siemens.com/dl/files/215/27005215/att_112809/v2/license_key_list_e_v1_1.pdf"
+        },
+        {
+          "title": "WinCC flexible remote maintenance basics",
+          "url": "https://cache.industry.siemens.com/dl/files/167/19865167/att_117964/v1/wincc_flexible_fernwartung_basiswissen_e.pdf"
+        },
+        {
+          "title": "Siemens HMI catalogue pages, 2015 (distributor copy)",
+          "url": "https://media.distributordatasolutions.com/springfieldts/2018q4/e0b9b93ac96f1f80fae6892ae29a7446d5b8a076.pdf"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -4513,10 +5577,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
-            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4526,16 +5590,114 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "unverified",
+        "port": 5900,
+        "max_clients": 2,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken görünen yükleyici menüsünde \"Control Panel\" düğmesine basın.",
+                "en": "Press \"Control Panel\" in the loader menu shown while the panel starts."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine basın.",
+                "en": "Press \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" alanlarına yeni parolalar girin.",
+                "en": "Enter new passwords in \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Açılan pencereleri \"OK\" ile kapatın.",
+                "en": "Close the open windows with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "WinCC flexible projesinde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer in the WinCC flexible project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında \"Device settings\" altındaki \"Device settings\" sayfasını açın.",
+                "en": "In the project tree open the page \"Device settings\" under \"Device settings\"."
+              },
+              {
+                "tr": "\"Runtime services\" alanında \"Sm@rtAccess or Service: Start up Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In \"Runtime services\" select \"Sm@rtAccess or Service: Start up Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. Hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. The preset password is \"100\" and must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Panelde WinCC flexible /Sm@rtAccess veya WinCC flexible /Sm@rtService lisansı gerekir. Lisans programlama bilgisayarına değil panele yüklenir.",
+          "en": "The panel needs a licence for WinCC flexible /Sm@rtAccess or WinCC flexible /Sm@rtService. The licence goes on the panel, not on the engineering PC."
+        },
         "note": {
-          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
-          "en": "Needs the WinCC flexible Sm@rtService option."
+          "tr": "8 inç ve 10 inç modellerde servis istemcisi dahil en çok 2 istemci bağlanabilir. MP 277 kılavuzuna göre \"WinCC Internet Settings\" penceresindeki ek sekmeler projede açılan seçeneklere bağlıdır; \"Remote\" sekmesi yoksa önce proje adımlarını yapın. Adımlar, aynı yazılımı kullanan TP 277 için yazılmış bir Siemens belgesinden alınmıştır. Bu paneller eskidir; bu işlev için güvenlik güncellemesi bulunamadı. Yalnızca korunan bir ağda kullanın.",
+          "en": "On the 8 inch and 10 inch models at most 2 clients can connect, including a service client. According to the MP 277 manual the extra tabs in \"WinCC Internet Settings\" depend on the options switched on in the project; if there is no \"Remote\" tab, do the project steps first. The steps come from a Siemens document for the TP 277, which uses the same software. These panels are old and no security update for this function was found. Use it only in a protected network."
         }
       },
       "sources": [
         {
           "title": "MP 277, Betriebsanleitung, 07/2014",
           "url": "https://cache.industry.siemens.com/dl/files/820/23337820/att_68001/v1/hmi_mp277_operating_instructions_de-DE_de-DE.pdf"
+        },
+        {
+          "title": "WinCC flexible: Audit and Sm@rtAccess, example 49368600",
+          "url": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+        },
+        {
+          "title": "WinCC flexible 2005 Getting Started, Options",
+          "url": "https://cache.industry.siemens.com/dl/files/078/18657078/att_829746/v1/WinCCflexible2005_GettingStarted_Options_e.pdf"
+        },
+        {
+          "title": "License keys of WinCC flexible",
+          "url": "https://cache.industry.siemens.com/dl/files/215/27005215/att_112809/v2/license_key_list_e_v1_1.pdf"
+        },
+        {
+          "title": "WinCC flexible remote maintenance basics",
+          "url": "https://cache.industry.siemens.com/dl/files/167/19865167/att_117964/v1/wincc_flexible_fernwartung_basiswissen_e.pdf"
+        },
+        {
+          "title": "Siemens HMI catalogue pages, 2015 (distributor copy)",
+          "url": "https://media.distributordatasolutions.com/springfieldts/2018q4/e0b9b93ac96f1f80fae6892ae29a7446d5b8a076.pdf"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -4830,10 +5992,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
-            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4843,16 +6005,113 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "unverified",
+        "port": 5900,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken görünen yükleyici menüsünde \"Control Panel\" düğmesine basın.",
+                "en": "Press \"Control Panel\" in the loader menu shown while the panel starts."
+              },
+              {
+                "tr": "\"WinCC Internet Settings\" simgesini açın.",
+                "en": "Open \"WinCC Internet Settings\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine basın.",
+                "en": "Press \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" alanlarına yeni parolalar girin.",
+                "en": "Enter new passwords in \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Açılan pencereleri \"OK\" ile kapatın.",
+                "en": "Close the open windows with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "WinCC flexible projesinde Sm@rtServer'ı açma",
+              "en": "Switch on Sm@rtServer in the WinCC flexible project"
+            },
+            "steps": [
+              {
+                "tr": "Proje ağacında \"Device settings\" altındaki \"Device settings\" sayfasını açın.",
+                "en": "In the project tree open the page \"Device settings\" under \"Device settings\"."
+              },
+              {
+                "tr": "\"Runtime services\" alanında \"Sm@rtAccess or Service: Start up Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "In \"Runtime services\" select \"Sm@rtAccess or Service: Start up Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. Hazır parola \"100\" olur ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. The preset password is \"100\" and must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "Panelde WinCC flexible /Sm@rtAccess veya WinCC flexible /Sm@rtService lisansı gerekir. Lisans programlama bilgisayarına değil panele yüklenir.",
+          "en": "The panel needs a licence for WinCC flexible /Sm@rtAccess or WinCC flexible /Sm@rtService. The licence goes on the panel, not on the engineering PC."
+        },
         "note": {
-          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
-          "en": "Needs the WinCC flexible Sm@rtService option."
+          "tr": "En çok istemci sayısı (servis istemcisi dahil): 12 inç 3, 15 inç 2, 19 inç 1. ProAgent, Sm@rtAccess ve Sm@rtService birlikte çalışıyorsa en çok 2 istemci bağlanabilir. \"Remote\" sekmesi yoksa önce proje adımlarını yapın. Adımlar, aynı yazılımı kullanan TP 277 için yazılmış bir Siemens belgesinden alınmıştır. Bu paneller eskidir; bu işlev için güvenlik güncellemesi bulunamadı. Yalnızca korunan bir ağda kullanın.",
+          "en": "Most clients at a time, including a service client: 12 inch 3, 15 inch 2, 19 inch 1. If ProAgent, Sm@rtAccess and Sm@rtService run together, at most 2 clients can connect. If there is no \"Remote\" tab, do the project steps first. The steps come from a Siemens document for the TP 277, which uses the same software. These panels are old and no security update for this function was found. Use it only in a protected network."
         }
       },
       "sources": [
         {
           "title": "MP 377 operating instructions (Japanese), 09/2007",
           "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:1fe56a50-460f-4e6d-8961-b00ed9e536b1/ba-bediengeraet-mp377-j.pdf"
+        },
+        {
+          "title": "WinCC flexible: Audit and Sm@rtAccess, example 49368600",
+          "url": "https://cache.industry.siemens.com/dl/files/600/49368600/att_11844/v1/49368600_wincc_flexible_audit_smartaccess_en.pdf"
+        },
+        {
+          "title": "WinCC flexible 2005 Getting Started, Options",
+          "url": "https://cache.industry.siemens.com/dl/files/078/18657078/att_829746/v1/WinCCflexible2005_GettingStarted_Options_e.pdf"
+        },
+        {
+          "title": "License keys of WinCC flexible",
+          "url": "https://cache.industry.siemens.com/dl/files/215/27005215/att_112809/v2/license_key_list_e_v1_1.pdf"
+        },
+        {
+          "title": "WinCC flexible remote maintenance basics",
+          "url": "https://cache.industry.siemens.com/dl/files/167/19865167/att_117964/v1/wincc_flexible_fernwartung_basiswissen_e.pdf"
+        },
+        {
+          "title": "Siemens HMI catalogue pages, 2015 (distributor copy)",
+          "url": "https://media.distributordatasolutions.com/springfieldts/2018q4/e0b9b93ac96f1f80fae6892ae29a7446d5b8a076.pdf"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [
@@ -5136,27 +6395,133 @@
         },
         {
           "function": "screen",
-          "access": "none",
+          "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
-            "en": "No confirmed way to view the screen remotely was found."
+            "tr": "Bilgisayara VNC sunucusu kurulursa görüntülenir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed once a VNC server is installed on the computer; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
       "screen": {
-        "method": "none",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 4,
         "evidence": "unverified",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Panel PC'de Sm@rtServer'ı açma (WinCC Runtime Advanced)",
+              "en": "Switch on Sm@rtServer on the panel PC (WinCC Runtime Advanced)"
+            },
+            "steps": [
+              {
+                "tr": "Panel PC'de Windows \"Control Panel\" penceresini açın.",
+                "en": "Open the Windows \"Control Panel\" on the panel PC."
+              },
+              {
+                "tr": "\"WinCC Runtime Advanced Internet\" öğesini açın.",
+                "en": "Open \"WinCC Runtime Advanced Internet\"."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"Start automatically after booting\" seçeneğini açın.",
+                "en": "Select \"Start automatically after booting\"."
+              },
+              {
+                "tr": "\"Change settings\" düğmesine tıklayın.",
+                "en": "Click \"Change settings\"."
+              },
+              {
+                "tr": "\"Password 1\" ve \"Password 2\" için güçlü parolalar girin.",
+                "en": "Enter strong passwords for \"Password 1\" and \"Password 2\"."
+              },
+              {
+                "tr": "Yalnızca izlemesi gereken parola için \"View only\" seçeneğini açın.",
+                "en": "Select \"View only\" for the password that may only watch."
+              },
+              {
+                "tr": "\"Apply\" düğmesine tıklayın.",
+                "en": "Click \"Apply\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016762/v3/109476153_Remote_Panels_RTAdv_V16_DOC_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "TIA Portal projesinde Sm@rtServer seçeneğini açma",
+              "en": "Switch on the Sm@rtServer option in the TIA Portal project"
+            },
+            "steps": [
+              {
+                "tr": "PC istasyonunun \"Runtime settings\" bölümünü açın.",
+                "en": "Open \"Runtime settings\" of the PC station."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open \"Services\"."
+              },
+              {
+                "tr": "\"Start Sm@rtServer\" seçeneğini işaretleyin.",
+                "en": "Select \"Start Sm@rtServer\"."
+              },
+              {
+                "tr": "Projeyi panel PC'ye yükleyin.",
+                "en": "Download the project to the panel PC."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016762/v3/109476153_Remote_Panels_RTAdv_V16_DOC_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "İki parola vardır: \"Password 1\" ve \"Password 2\". Her birinin kendi \"View only\" seçeneği vardır. V13'ten eski sürümlerde hazır parola vardır ve değiştirilmelidir. Sıradan bir VNC istemcisi için parola en çok 8 karakter olsun; daha uzun parolayla çoğu istemci bağlanamaz.",
+          "en": "There are two passwords, \"Password 1\" and \"Password 2\". Each has its own \"View only\" option. Versions older than V13 have preset passwords, which must be changed. For a normal VNC client keep the password to at most 8 characters; with a longer one most clients cannot connect."
+        },
+        "licence": {
+          "tr": "V14 SP1 öncesinde \"Sm@rtServer for WinCC Runtime Advanced\" lisansı gerekir. V14 SP1'den itibaren Sm@rtServer için ayrı lisans gerekmez.",
+          "en": "Before V14 SP1 the licence \"Sm@rtServer for WinCC Runtime Advanced\" is needed. From V14 SP1 no separate licence is needed for Sm@rtServer."
+        },
         "note": {
-          "tr": "Yüklü çalışma zamanı yazılımına bağlıdır; bu cihaz için denenmedi.",
-          "en": "Depends on the installed runtime; not tried on this device."
+          "tr": "Bu cihaz bir Windows bilgisayardır; adımlar yalnızca üzerinde WinCC Runtime Advanced kuruluysa geçerlidir. Okunan Siemens belgeleri IPC477E adını anmaz. Otomatik başlatma seçilmezse sunucu Runtime ile birlikte başlar. Bağlantı kurulamıyorsa Windows güvenlik duvarının 5900 portunu engelleyip engellemediğine bakın. \"Encrypt communication\" açıksa bu işlevi desteklemeyen istemciler bağlanamaz; sıradan bir VNC istemcisi için kapalı olmalıdır. Servis istemcisi dahil en çok 4 istemci bağlanabilir. V15.1 Update 6'dan veya V16 Update 4'ten eski WinCC Runtime Advanced sürümlerinde güvenlik açıkları vardır; güncelleyin ve 5900 portunu yalnızca güvenilir adreslere açın.",
+          "en": "This device is a Windows computer; the steps apply only if WinCC Runtime Advanced is installed on it. The Siemens documents that were read do not name the IPC477E. Without the automatic start option the server starts together with Runtime. If no connection is possible, check whether the Windows firewall blocks port 5900. If \"Encrypt communication\" is on, clients that do not support it cannot connect; it must be off for a normal VNC client. At most 4 clients can connect, including a service client. WinCC Runtime Advanced versions older than V15.1 Update 6 or V16 Update 4 have security holes; update them and open port 5900 only to trusted addresses."
         }
       },
       "sources": [
         {
           "title": "SIMATIC IPC477E, Betriebsanleitung, 10/2016",
           "url": "https://cache.industry.siemens.com/dl/files/149/109742149/att_898482/v1/ipc477e_operating_instructions_deDE_de-DE.pdf"
+        },
+        {
+          "title": "Siemens: remote access to WinCC Runtime Advanced, V2.0, 04/2020",
+          "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016762/v3/109476153_Remote_Panels_RTAdv_V16_DOC_en.pdf"
+        },
+        {
+          "title": "Siemens: remote access to SIMATIC HMI panels, general part",
+          "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016756/v3/109476153_Remote_Panels_General_V16_DOC_en.pdf"
+        },
+        {
+          "title": "TIA Portal V20 help: performance features, WinCC Runtime Advanced",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/wincc-runtime-advanced-rt-advanced"
+        },
+        {
+          "title": "TIA Portal V20 help: configure Sm@rtClient for remote control",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/wincc-sm-rtserver-panels-comfort-panels-rt-advanced/basics-panels-comfort-panels-rt-advanced/settings-for-remote-control-panels-comfort-panels-rt-advanced/configure-sm-rtclient-for-remote-control-panels-comfort-panels-rt-advanced"
+        },
+        {
+          "title": "Siemens security advisory SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/html/ssa-538778.html"
+        },
+        {
+          "title": "Research paper on Sm@rtServer passwords, 2020",
+          "url": "https://www.arxiv.org/pdf/2009.03961"
         }
       ],
       "models": [

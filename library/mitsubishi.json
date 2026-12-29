@@ -3509,17 +3509,98 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Uzaktan ekran yolu doğrulanmadı. GOT2000 lisansı burada geçmez.",
-            "en": "A way to view the screen remotely is not confirmed. GOT2000 licences do not apply."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [
         "gtx"
       ],
+      "screen": {
+        "method": "vnc",
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "GT Designer3 projesinde VNC sunucusunu açma",
+              "en": "Switch the VNC server on in the GT Designer3 project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi GT Designer3 ile açın.",
+                "en": "Open the project in GT Designer3."
+              },
+              {
+                "tr": "\"Common\" > \"Peripheral Setting\" > \"VNC Server\" menüsünü seçin.",
+                "en": "Choose \"Common\" > \"Peripheral Setting\" > \"VNC Server\"."
+              },
+              {
+                "tr": "\"Use VNC Server\" bölümündeki \"VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick the \"VNC Server\" box under \"Use VNC Server\"."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın.",
+                "en": "Press \"OK\"."
+              },
+              {
+                "tr": "\"Common\" > \"Controller Setting\" penceresinde bir Ethernet sürücüsü seçili olduğunu kontrol edin.",
+                "en": "In \"Common\" > \"Controller Setting\", check that an Ethernet driver is selected."
+              },
+              {
+                "tr": "\"Communication\" > \"Write to GOT...\" menüsünü açın.",
+                "en": "Open \"Communication\" > \"Write to GOT...\"."
+              },
+              {
+                "tr": "Projeyi, Ethernet sürücüsünü ve \"VNC Server\" ek işlev işletim sistemini panele yazın.",
+                "en": "Write the project, the Ethernet driver and the \"VNC Server\" extended function OS to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh080871eng/sh080871engy.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans numarasını panele girme (GT14)",
+              "en": "Enter the licence number on the panel (GT14)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde \"Main menu\" ekranını açın.",
+                "en": "Open the \"Main menu\" screen on the panel."
+              },
+              {
+                "tr": "\"GOT setup\" > \"License management\" seçeneğine dokunun.",
+                "en": "Touch \"GOT setup\" > \"License management\"."
+              },
+              {
+                "tr": "Lisans numarası alanına dokunun ve numarayı girin.",
+                "en": "Touch the licence number field and enter the number."
+              },
+              {
+                "tr": "\"Regist\" düğmesine dokunun. Bu düğmeye basmadan kapatırsanız numara kaydedilmez.",
+                "en": "Touch \"Regist\". If you close the screen without it, the number is not saved."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/jy997d44801/jy997d44801n.pdf"
+          }
+        ],
+        "licence": {
+          "tr": "Her panel için bir lisans gerekir: GT16 için GT16-VNCSKEY, GT14 için GT14-VNCSKEY. Üretimleri bitmiştir (GT16-VNCSKEY 30 Eylül 2019, GT14-VNCSKEY 30 Eylül 2020). Lisansı olmayan panel için Mitsubishi servisine sorun.",
+          "en": "Each panel needs a licence: GT16-VNCSKEY for GT16, GT14-VNCSKEY for GT14. Production has ended (GT16-VNCSKEY on 30 September 2019, GT14-VNCSKEY on 30 September 2020). For a panel without a licence, ask Mitsubishi service."
+        },
+        "note": {
+          "tr": "Aynı anda yalnız bir bilgisayar bağlanır. Destek yalnız GT16 ve Ethernet'li GT14 modelleri (GT1455-QTBDE, GT1450-QMBDE, GT1450-QLBDE) için belgelerde görüldü. GT15, GT12, GT11 ve GT10 için destek doğrulanmadı.",
+          "en": "Only one computer can connect at a time. Support was seen in the documents only for GT16 and the GT14 models with Ethernet (GT1455-QTBDE, GT1450-QMBDE, GT1450-QLBDE). Support on GT15, GT12, GT11 and GT10 is not confirmed."
+        }
+      },
       "sources": [
         {
           "title": "GT15 external dimensions (manual extract), search excerpt only",
@@ -3528,6 +3609,26 @@
         {
           "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
           "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        },
+        {
+          "title": "GOT1000 Series Connection Manual SH-080871ENG-Y, chapter 11",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh080871eng/sh080871engy.pdf"
+        },
+        {
+          "title": "GT14 User's Manual JY997D44801-N, section 11.6",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/jy997d44801/jy997d44801n.pdf"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0058-D (VNC clients for the GOT1000 VNC server, GT16 and GT14)",
+          "url": "https://www.mitsubishielectric.com/fa/document/technews/got/got-a-0058/gota0058d.pdf"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0095 (end of production)",
+          "url": "https://www.mitsubishielectric.com/fa/document/technews/got/got-a-0095/gota0095q.pdf"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0110",
+          "url": "https://www.mitsubishielectric.com/fa/document/technews/got/got-a-0110/gota0110e.pdf"
         }
       ],
       "models": [
@@ -4073,11 +4174,96 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
         "max_clients": 1,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "GT Designer3 projesinde VNC sunucusunu açma",
+              "en": "Switch the VNC server on in the GT Designer3 project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi GT Designer3 ile açın.",
+                "en": "Open the project in GT Designer3."
+              },
+              {
+                "tr": "\"Common\" > \"Peripheral Setting\" > \"VNC Server\" menüsünü seçin.",
+                "en": "Choose \"Common\" > \"Peripheral Setting\" > \"VNC Server\"."
+              },
+              {
+                "tr": "\"Use VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick \"Use VNC Server\"."
+              },
+              {
+                "tr": "\"Port No.\" değerini kontrol edin. Kılavuzdaki örnekte 5900'dür.",
+                "en": "Check \"Port No.\". The manual's example shows 5900."
+              },
+              {
+                "tr": "\"Operation/Monitoring password\" alanına bir parola girin.",
+                "en": "Enter a password in \"Operation/Monitoring password\"."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın.",
+                "en": "Press \"OK\"."
+              },
+              {
+                "tr": "\"Common\" > \"Controller Setting\" penceresinde bir Ethernet sürücüsü seçili olduğunu kontrol edin.",
+                "en": "In \"Common\" > \"Controller Setting\", check that an Ethernet driver is selected."
+              },
+              {
+                "tr": "\"Communication\" > \"Write to GOT\" ile paket verisini panele yazın.",
+                "en": "Write the package data to the panel with \"Communication\" > \"Write to GOT\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081200eng/sh081200engap.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans numarasını panele girme (GT27, GT25)",
+              "en": "Enter the licence number on the panel (GT27, GT25)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine dokunun (fabrika ayarı). \"Utility\" ana menüsü açılır.",
+                "en": "Touch the top left corner of the screen (factory setting). The \"Utility\" main menu opens."
+              },
+              {
+                "tr": "\"Ext. func. set\" sekmesine dokunun.",
+                "en": "Touch the \"Ext. func. set\" tab."
+              },
+              {
+                "tr": "\"License management\" seçeneğine dokunun.",
+                "en": "Touch \"License management\"."
+              },
+              {
+                "tr": "\"VNC server function\" altındaki numara alanına dokunun ve lisans numarasını girin.",
+                "en": "Touch the number field under \"VNC server function\" and enter the licence number."
+              },
+              {
+                "tr": "\"Regist\" düğmesine dokunun. Bu düğmeye basmadan kapatırsanız numara kaydedilmez.",
+                "en": "Touch \"Regist\". If you close the screen without it, the number is not saved."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081195eng/sh081195engaq.pdf"
+          }
+        ],
+        "password": {
+          "tr": "\"Operation/Monitoring password\" hem izleme hem kumanda verir. Yalnız izleme için \"Use exclusive password for monitoring\" kutusunu işaretleyip ayrı bir parola girin. OTCenter için izleme parolasını kullanın. En çok 31 karakter yazılabilir, ama yalnız ilk 8 karakter denetlenir. İki parolanın ilk 8 karakteri farklı olmalıdır; parolalar aynıysa bağlantı kumandalı açılır.",
+          "en": "\"Operation/Monitoring password\" gives both viewing and control. For viewing only, tick \"Use exclusive password for monitoring\" and enter a separate password. Use the viewing password for OTCenter. Up to 31 characters can be entered, but only the first 8 are checked. The first 8 characters of the two passwords must differ; if the passwords are the same, the connection opens with control."
+        },
+        "licence": {
+          "tr": "Her panel için bir GT25-VNCSKEY lisansı gerekir. GOT1000 lisansı kullanılamaz. Lisanssız deneme: her bağlantı en çok 30 dakika sürer, sonraki deneme için panel kapatılıp açılır, toplam 30 kez.",
+          "en": "Each panel needs one GT25-VNCSKEY licence. A GOT1000 licence cannot be used. Trial without a licence: up to 30 minutes per connection, the panel must be switched off and on before the next one, 30 times in total."
+        },
         "note": {
-          "tr": "GT Designer3 ortak ayarlarından açılır, GT25-VNCSKEY lisansı gerekir. Port numarası doğrulanmadı.",
-          "en": "Switched on in the common settings of GT Designer3; needs the GT25-VNCSKEY licence. The port number is not confirmed."
+          "tr": "Aynı anda yalnız bir istemci bağlanır. Destekleyen modeller GT27, GT25 ve GT2107-W'dir. GT23, GT2104 ve GT2103 desteklemez. VNC açık olsa da projedeki GS1792.b0 biti 1 ise panel istemcileri kabul etmez. Eski sürümlerde VNC parolasının atlanmasına yol açan bir açık vardır (CVE-2021-20590); GT Designer3 1.260W veya daha yeni sürümle paket verisini panele yeniden yazın. Köşe dokunuşu projede değiştirilmiş, \"Utility\" menüsü parolayla korunmuş olabilir.",
+          "en": "Only one client can connect at a time. The supported models are GT27, GT25 and GT2107-W. GT23, GT2104 and GT2103 do not support it. Even with VNC on, the panel refuses clients while bit GS1792.b0 is 1 in the project. Older versions have a flaw that lets the VNC password be bypassed (CVE-2021-20590); rewrite the package data with GT Designer3 1.260W or later. The corner touch may be changed in the project, and the \"Utility\" menu may be password protected."
         }
       },
       "project_files": [
@@ -4107,6 +4293,38 @@
         {
           "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
           "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        },
+        {
+          "title": "GOT2000 Series Connection Manual SH-081200ENG-AP, chapter 17",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081200eng/sh081200engap.pdf"
+        },
+        {
+          "title": "GT Designer3 (GOT2000) Screen Design Manual SH-081220ENG-BB, section 10.5",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081220eng/sh081220engbb.pdf"
+        },
+        {
+          "title": "GOT2000 Series User's Manual (Utility) SH-081195ENG-AQ, sections 1.3 and 3.6",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081195eng/sh081195engaq.pdf"
+        },
+        {
+          "title": "BCN-E2113-0053-A (licence registration example)",
+          "url": "https://www.mitsubishielectric.com/fa/document/technews/iqm_rmvdiagnosis/bcn-e2113-0053/bcne21130053enga.pdf"
+        },
+        {
+          "title": "Mitsubishi PSIRT 2021-001 (CVE-2021-20590)",
+          "url": "https://www.mitsubishielectric.com/en/psirt/vulnerability/pdf/2021-001_en.pdf"
+        },
+        {
+          "title": "Mitsubishi FAQ 23426 (licence)",
+          "url": "https://fa-faq.mitsubishielectric.com/faq/show/23426"
+        },
+        {
+          "title": "Mitsubishi FAQ 23427 (trial)",
+          "url": "https://fa-faq.mitsubishielectric.com/faq/show/23427"
+        },
+        {
+          "title": "Function list comparing GOT2000 and GOT SIMPLE models",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/functions_list.html"
         }
       ],
       "models": [
@@ -4780,15 +4998,117 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "GT37 için VNC desteği doğrulanmadı.",
-            "en": "VNC support on GT37 is not confirmed."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "GT Designer3 (GOT3000) projesinde VNC sunucusunu açma",
+              "en": "Switch the VNC server on in the GT Designer3 (GOT3000) project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi GT Designer3 (GOT3000) ile açın.",
+                "en": "Open the project in GT Designer3 (GOT3000)."
+              },
+              {
+                "tr": "\"Common\" > \"Peripheral Setting\" > \"VNC Server\" menüsünü seçin.",
+                "en": "Choose \"Common\" > \"Peripheral Setting\" > \"VNC Server\"."
+              },
+              {
+                "tr": "\"Use VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick \"Use VNC Server\"."
+              },
+              {
+                "tr": "SSH kullanmadan bağlanacaksanız \"Connect using SSH port forwarding\" kutusunun işaretini kaldırın. İşaretli kalırsa düz VNC bağlantısı kabul edilmez.",
+                "en": "If you connect without SSH, clear \"Connect using SSH port forwarding\". While it is ticked, a plain VNC connection is not accepted."
+              },
+              {
+                "tr": "\"Operation/Monitoring password\" alanına bir parola girin.",
+                "en": "Enter a password in \"Operation/Monitoring password\"."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın.",
+                "en": "Press \"OK\"."
+              },
+              {
+                "tr": "\"Controller Setting\" penceresinde bir Ethernet sürücüsü seçili olduğunu kontrol edin.",
+                "en": "In \"Controller Setting\", check that an Ethernet driver is selected."
+              },
+              {
+                "tr": "Paket verisini panele yazın.",
+                "en": "Write the package data to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082590eng/sh082590enga.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisansı panele kaydetme",
+              "en": "Register the licence on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Etkinleştirme dosyasını SD karta veya USB belleğe koyup panele takın.",
+                "en": "Put the activation file on an SD card or USB drive and insert it into the panel."
+              },
+              {
+                "tr": "Panelde \"Utility\" ana menüsünü açın.",
+                "en": "Open the \"Utility\" main menu on the panel."
+              },
+              {
+                "tr": "\"Add-on setting\" sekmesinde \"License management\" seçeneğine dokunun.",
+                "en": "On the \"Add-on setting\" tab, touch \"License management\"."
+              },
+              {
+                "tr": "\"License registration target function\" alanında \"VNC server function\" seçin.",
+                "en": "Set \"License registration target function\" to \"VNC server function\"."
+              },
+              {
+                "tr": "\"Activation file storage drive\" alanında dosyanın bulunduğu sürücüyü seçin.",
+                "en": "Choose the drive that holds the file in \"Activation file storage drive\"."
+              },
+              {
+                "tr": "\"License registration\" düğmesine dokunun.",
+                "en": "Touch \"License registration\"."
+              },
+              {
+                "tr": "\"License state\" alanının \"Registered\" gösterdiğini kontrol edin.",
+                "en": "Check that \"License state\" shows \"Registered\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082592eng/sh082592enga.pdf"
+          }
+        ],
+        "password": {
+          "tr": "\"Operation/Monitoring password\" hem izleme hem kumanda verir. Yalnız izleme için \"Use exclusive password for monitoring\" kutusunu işaretleyip ayrı bir parola girin; iki parola aynıysa bağlantı kumandalı açılır. OTCenter için izleme parolasını kullanın. SSH yönlendirmesi açıksa ayrıca SSH kullanıcı adı ve parolası gerekir.",
+          "en": "\"Operation/Monitoring password\" gives both viewing and control. For viewing only, tick \"Use exclusive password for monitoring\" and enter a separate password; if both are the same, the connection opens with control. Use the viewing password for OTCenter. If SSH forwarding is on, an SSH user name and password are needed as well."
+        },
+        "licence": {
+          "tr": "Her panel için bir lisans gerekir: GT30-VNCSKEYA1 (sertifika) veya GT30-VNCSKEYA1N-1 (dijital). GOT2000 lisansı (GT25-VNCSKEY) kullanılamaz. Etkinleştirme dosyası Mitsubishi'den lisansın ürün kimliği ve panelin seri numarasıyla istenir. Lisanssız deneme: her bağlantı 30 dakika sürer, sonraki deneme için panel kapatılıp açılır, toplam 30 kez.",
+          "en": "Each panel needs a licence: GT30-VNCSKEYA1 (certificate) or GT30-VNCSKEYA1N-1 (digital). The GOT2000 licence (GT25-VNCSKEY) cannot be used. The activation file is requested from Mitsubishi with the product ID of the licence and the serial number of the panel. Trial without a licence: 30 minutes per connection, the panel must be switched off and on before the next one, 30 times in total."
+        },
+        "note": {
+          "tr": "Aynı anda yalnız bir istemci bağlanır. Kılavuzdaki örnekte \"Port No.\" 5900, \"SSH Port No.\" 22'dir ve SSH yönlendirmesi işaretlidir. SSH kapalıyken bağlantı şifrelenmez; yalnız güvenilir ağda kullanın. Kılavuzlar VNC sunucusunu yalnız GT37 için destekli gösterir, GT SoftGOT3000 için göstermez.",
+          "en": "Only one client can connect at a time. In the manual's example \"Port No.\" is 5900, \"SSH Port No.\" is 22 and SSH forwarding is ticked. Without SSH the connection is not encrypted; use it only on a trusted network. The manuals show the VNC server as supported only on GT37, not on GT SoftGOT3000."
+        }
+      },
       "sources": [
         {
           "title": "GOT specification list",
@@ -4809,6 +5129,26 @@
         {
           "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
           "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        },
+        {
+          "title": "GT Designer3 (GOT3000) Screen Design Manual SH-082590ENG-A, chapter 74",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082590eng/sh082590enga.pdf"
+        },
+        {
+          "title": "GOT3000 Series User's Manual (Connection) SH-082593ENG-A, chapter 37",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082593eng/sh082593enga.pdf"
+        },
+        {
+          "title": "GOT3000 Series User's Manual (Utility & Maintenance Functions) SH-082592ENG-A, chapters 23 and 24",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082592eng/sh082592enga.pdf"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0239-A (licences)",
+          "url": "https://www.mitsubishielectric.com/fa/document/technews/got/got-a-0239/gota0239a.pdf"
+        },
+        {
+          "title": "Mitsubishi remote solutions page",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/solutions/remote.html"
         }
       ],
       "models": [
@@ -5257,11 +5597,127 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
         "max_clients": 1,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "GT Designer3 projesinde VNC sunucusunu açma",
+              "en": "Switch the VNC server on in the GT Designer3 project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi GT Designer3 ile açın.",
+                "en": "Open the project in GT Designer3."
+              },
+              {
+                "tr": "\"Common\" > \"Peripheral Setting\" > \"VNC Server\" menüsünü seçin.",
+                "en": "Choose \"Common\" > \"Peripheral Setting\" > \"VNC Server\"."
+              },
+              {
+                "tr": "\"Use VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick \"Use VNC Server\"."
+              },
+              {
+                "tr": "\"Port No.\" değerini kontrol edin. Kılavuzdaki örnekte 5900'dür.",
+                "en": "Check \"Port No.\". The manual's example shows 5900."
+              },
+              {
+                "tr": "\"Operation/Monitoring password\" alanına bir parola girin.",
+                "en": "Enter a password in \"Operation/Monitoring password\"."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın.",
+                "en": "Press \"OK\"."
+              },
+              {
+                "tr": "\"Common\" > \"Controller Setting\" penceresinde bir Ethernet sürücüsü seçili olduğunu kontrol edin.",
+                "en": "In \"Common\" > \"Controller Setting\", check that an Ethernet driver is selected."
+              },
+              {
+                "tr": "\"Communication\" > \"Write to GOT\" ile paket verisini panele yazın.",
+                "en": "Write the package data to the panel with \"Communication\" > \"Write to GOT\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081200eng/sh081200engap.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans numarasını panele girme (GS21-W-N)",
+              "en": "Enter the licence number on the panel (GS21-W-N)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde \"Main menu\" ekranını açın.",
+                "en": "Open the \"Main menu\" screen on the panel."
+              },
+              {
+                "tr": "\"GOT setup\" seçeneğine dokunun.",
+                "en": "Touch \"GOT setup\"."
+              },
+              {
+                "tr": "\"License manager\" seçeneğine dokunun.",
+                "en": "Touch \"License manager\"."
+              },
+              {
+                "tr": "\"VNC server function\" altındaki numara alanına dokunun ve lisans numarasını girin.",
+                "en": "Touch the number field under \"VNC server function\" and enter the licence number."
+              },
+              {
+                "tr": "\"Regist\" düğmesine dokunun. Bu düğmeye basmadan kapatırsanız numara kaydedilmez.",
+                "en": "Touch \"Regist\". If you close the screen without it, the number is not saved."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/jy997d52901/jy997d52901u.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans numarasını panele girme (GS25)",
+              "en": "Enter the licence number on the panel (GS25)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine dokunun (fabrika ayarı). \"Utility\" ana menüsü açılır.",
+                "en": "Touch the top left corner of the screen (factory setting). The \"Utility\" main menu opens."
+              },
+              {
+                "tr": "\"Ext. func. set\" sekmesine dokunun.",
+                "en": "Touch the \"Ext. func. set\" tab."
+              },
+              {
+                "tr": "\"License management\" seçeneğine dokunun.",
+                "en": "Touch \"License management\"."
+              },
+              {
+                "tr": "\"VNC server function\" altındaki numara alanına dokunun ve lisans numarasını girin.",
+                "en": "Touch the number field under \"VNC server function\" and enter the licence number."
+              },
+              {
+                "tr": "\"Regist\" düğmesine dokunun. Bu düğmeye basmadan kapatırsanız numara kaydedilmez.",
+                "en": "Touch \"Regist\". If you close the screen without it, the number is not saved."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081195eng/sh081195engaq.pdf"
+          }
+        ],
+        "password": {
+          "tr": "\"Operation/Monitoring password\" hem izleme hem kumanda verir. Yalnız izleme için \"Use exclusive password for monitoring\" kutusunu işaretleyip ayrı bir parola girin. OTCenter için izleme parolasını kullanın. En çok 31 karakter yazılabilir, ama yalnız ilk 8 karakter denetlenir. İki parolanın ilk 8 karakteri farklı olmalıdır; parolalar aynıysa bağlantı kumandalı açılır.",
+          "en": "\"Operation/Monitoring password\" gives both viewing and control. For viewing only, tick \"Use exclusive password for monitoring\" and enter a separate password. Use the viewing password for OTCenter. Up to 31 characters can be entered, but only the first 8 are checked. The first 8 characters of the two passwords must differ; if the passwords are the same, the connection opens with control."
+        },
+        "licence": {
+          "tr": "Her panel için bir GT25-VNCSKEY lisansı gerekir. Lisanssız deneme: her bağlantı en çok 30 dakika sürer, sonraki deneme için panel kapatılıp açılır, toplam 30 kez.",
+          "en": "Each panel needs one GT25-VNCSKEY licence. Trial without a licence: up to 30 minutes per connection, the panel must be switched off and on before the next one, 30 times in total."
+        },
         "note": {
-          "tr": "GT25-VNCSKEY lisansı gerekir. GS25 desteği ve port numarası doğrulanmadı.",
-          "en": "Needs the GT25-VNCSKEY licence. GS25 support and the port number are not confirmed."
+          "tr": "Aynı anda yalnız bir istemci bağlanır. GS25 ve GS21 içinde yalnız sonu -N olan geniş modeller (GS21-W-N) destekler. GS21 panelindeki \"VNC server\" ekranı sunucuyu açmaz, yalnız kumanda önceliğinin süresini ayarlar. VNC açık olsa da projedeki GS1792.b0 biti 1 ise panel istemcileri kabul etmez. Eski sürümlerde VNC parolasının atlanmasına yol açan bir açık vardır (CVE-2021-20590). GS21 için düzeltilmiş VNC sunucusu sürümü 01.41.000 ve sonrasıdır; GT Designer3 1.260W veya daha yenisiyle paket verisini yeniden yazın.",
+          "en": "Only one client can connect at a time. GS25 supports it; among GS21 panels only the wide models ending in -N (GS21-W-N) do. The \"VNC server\" screen on a GS21 panel does not switch the server on, it only sets how long control priority is held. Even with VNC on, the panel refuses clients while bit GS1792.b0 is 1 in the project. Older versions have a flaw that lets the VNC password be bypassed (CVE-2021-20590). For GS21 the fixed VNC server version is 01.41.000 or later; rewrite the package data with GT Designer3 1.260W or later."
         }
       },
       "project_files": [
@@ -5279,6 +5735,34 @@
         {
           "title": "GOT2000 VNC server function",
           "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/got-solutions/remote/vnc-server"
+        },
+        {
+          "title": "GOT2000 Series Connection Manual SH-081200ENG-AP, chapter 17",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081200eng/sh081200engap.pdf"
+        },
+        {
+          "title": "GT Designer3 (GOT2000) Screen Design Manual SH-081220ENG-BB, section 10.5",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081220eng/sh081220engbb.pdf"
+        },
+        {
+          "title": "GOT SIMPLE Series User's Manual JY997D52901-U, sections 24.5 and 24.6",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/jy997d52901/jy997d52901u.pdf"
+        },
+        {
+          "title": "GOT2000 Series User's Manual (Utility) SH-081195ENG-AQ, part 1 (GT27/GT25/GT23/GS25)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081195eng/sh081195engaq.pdf"
+        },
+        {
+          "title": "GOT SIMPLE function list",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/functions_list.html"
+        },
+        {
+          "title": "GOT SIMPLE VNC server feature page",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/feature/feature06.html"
+        },
+        {
+          "title": "Mitsubishi PSIRT 2021-001 (CVE-2021-20590)",
+          "url": "https://www.mitsubishielectric.com/en/psirt/vulnerability/pdf/2021-001_en.pdf"
         }
       ],
       "models": [
@@ -5529,21 +6013,20 @@
         },
         {
           "function": "screen",
-          "access": "automatic",
+          "access": "none",
           "evidence": "documented",
           "note": {
-            "tr": "Üretici sayfası SoftGOT desteğini listeler. Lisans gerekir.",
-            "en": "The vendor page lists SoftGOT as supported. A licence is needed."
+            "tr": "Uzaktan ekran için belgelenmiş bir yol bulunamadı.",
+            "en": "No documented way to view the screen remotely was found."
           }
         }
       ],
       "screen": {
-        "method": "vnc",
-        "max_clients": 1,
+        "method": "none",
         "evidence": "documented",
         "note": {
-          "tr": "GT25-VNCSKEY lisansı gerekir. Port numarası doğrulanmadı.",
-          "en": "Needs the GT25-VNCSKEY licence. The port number is not confirmed."
+          "tr": "GT SoftGOT2000 bir Windows programıdır. Kendi kılavuzu \"VNC Server Function\" ve \"License Management\" ayarlarını kullanılamaz olarak gösterir; ekran tasarım kılavuzu ve işlev listeleri de VNC sunucusunu desteklenmiyor olarak işaretler. Ekranı uzaktan görmek için programın çalıştığı bilgisayarın kendi uzak ekran yöntemi gerekir.",
+          "en": "GT SoftGOT2000 is a Windows program. Its own manual shows the \"VNC Server Function\" and \"License Management\" settings as unavailable, and the screen design manual and the function lists also mark the VNC server as not supported. To see the screen remotely, use a remote screen method of the computer that runs the program."
         }
       },
       "project_files": [
@@ -5553,6 +6036,22 @@
         {
           "title": "GOT2000 VNC server function",
           "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/got-solutions/remote/vnc-server"
+        },
+        {
+          "title": "GT SoftGOT2000 Version1 Operating Manual SH-081201ENG-AU, printed page 47",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081201eng/sh081201engau.pdf"
+        },
+        {
+          "title": "GT Designer3 (GOT2000) Screen Design Manual SH-081220ENG-BB, section 10.5",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh081220eng/sh081220engbb.pdf"
+        },
+        {
+          "title": "GT SoftGOT2000 function list",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/sgt/sgt2000/functions_list.html"
+        },
+        {
+          "title": "Function list comparing GOT2000 and GOT SIMPLE models",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/functions_list.html"
         }
       ],
       "models": [

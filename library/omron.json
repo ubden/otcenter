@@ -4262,6 +4262,14 @@
         "smc",
         "csm"
       ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "NY bir Windows endüstriyel bilgisayardır. Okunan Omron kılavuzlarında yerleşik bir VNC sunucusu geçmez. Ekranı VNC ile görmek için Windows tarafına ayrı bir VNC sunucusu kurulması gerekir. Windows Uzak Masaüstü VNC değildir. Omron, uzaktan erişimde VPN kullanılmasını önerir.",
+          "en": "NY is a Windows industrial PC. The Omron manuals that were read do not mention a built-in VNC server. To see the screen over VNC, a separate VNC server has to be installed on the Windows side. Windows Remote Desktop is not VNC. Omron advises using a VPN for remote access."
+        }
+      },
       "sources": [
         {
           "title": "NY5__-1 / NY5__-5 data sheet (distributor copy)",
@@ -4270,6 +4278,14 @@
         {
           "title": "Werkspilot: Omron identity over EtherNet/IP",
           "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        },
+        {
+          "title": "NY-series Industrial Box PC Hardware User's Manual W556",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w556_ny-series_industrial_box_pc_machine_controller_hardware_users_manual_en.pdf"
+        },
+        {
+          "title": "NY-series Industrial PC Setup User's Manual W568",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w568_ny-series_industrial_pc_machine_controller_setup_users_manual_en.pdf"
         }
       ],
       "models": [
@@ -4510,7 +4526,7 @@
         {
           "function": "screen",
           "access": "none",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
             "tr": "Ağ arayüzü yoktur, ekran uzaktan görüntülenemez.",
             "en": "There is no network interface, so the screen cannot be viewed remotely."
@@ -4519,10 +4535,10 @@
       ],
       "screen": {
         "method": "none",
-        "evidence": "unverified",
+        "evidence": "documented",
         "note": {
-          "tr": "Ağ arayüzü yoktur.",
-          "en": "There is no network interface."
+          "tr": "NT31C ve NT631C kılavuzları yalnız iki seri port gösterir (A: RS-232C, B: RS-232C veya RS-422A/485). Ethernet veya VNC geçmez, bu yüzden ekran ağ üzerinden gösterilemez. NT11 ve NT21 kılavuzları okunamadı; bu modeller için bilgi yalnız arama özetlerine dayanır.",
+          "en": "The NT31C and NT631C manuals show only two serial ports (A: RS-232C, B: RS-232C or RS-422A/485). Ethernet and VNC are not mentioned, so the screen cannot be shown over the network. The NT11 and NT21 manuals could not be read; for these models the information rests on search excerpts only."
         }
       },
       "sources": [
@@ -4537,6 +4553,14 @@
         {
           "title": "Omron support guide: programmable terminals",
           "url": "https://www.ia.omron.com/support/guide/27/introduction.html"
+        },
+        {
+          "title": "NT31 and NT31C Setup Manual V062-E1-02 (copy on archive.org)",
+          "url": "https://archive.org/download/manualsonline-id-1dcbba84-a512-4d90-a45a-0273ba8eb134/1dcbba84-a512-4d90-a45a-0273ba8eb134.pdf"
+        },
+        {
+          "title": "NT631 and NT631C Setup Manual V063-E1-03 (copy on archive.org)",
+          "url": "https://archive.org/download/manualsonline-id-aa37ab59-a39a-4337-8589-010d585574ea/aa37ab59-a39a-4337-8589-010d585574ea.pdf"
         }
       ],
       "models": [
@@ -4791,7 +4815,7 @@
         },
         {
           "function": "screen",
-          "access": "none",
+          "access": "assisted",
           "evidence": "documented",
           "note": {
             "tr": "VNC sunucusu bulunmadı. Panelin web arayüzü eski Internet Explorer sürümleri içindir.",
@@ -4801,10 +4825,52 @@
       ],
       "screen": {
         "method": "web",
+        "port": 80,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelde \"Web Interface\" işlevini açma",
+              "en": "Switch the \"Web Interface\" on at the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel RUN modundayken ekranın dört köşesinden ikisine aynı anda basın. \"System Menu\" açılır.",
+                "en": "With the panel in RUN mode, press two of the four screen corners at the same time. The \"System Menu\" opens."
+              },
+              {
+                "tr": "\"Comm.\" sekmesini seçin.",
+                "en": "Select the \"Comm.\" tab."
+              },
+              {
+                "tr": "\"Ethernet\" ayarını \"Enable\" yapın.",
+                "en": "Set \"Ethernet\" to \"Enable\"."
+              },
+              {
+                "tr": "\"FTP/Web\" ayarını \"Enable\" yapın.",
+                "en": "Set \"FTP/Web\" to \"Enable\"."
+              },
+              {
+                "tr": "\"Write\" düğmesine dokunun.",
+                "en": "Touch \"Write\"."
+              },
+              {
+                "tr": "Paneli yeniden başlatın.",
+                "en": "Restart the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://manualsnet.com/omron/ns-series-ns5-mq11-v2"
+          }
+        ],
+        "password": {
+          "tr": "Fabrika kullanıcı adı ve parolası ikisi de \"default\" değeridir. Paneli ağa açmadan önce değiştirin.",
+          "en": "The factory user name and password are both \"default\". Change them before you put the panel on the network."
+        },
         "note": {
-          "tr": "Yalnızca Ethernet portlu tiplerde web arayüzü. Güncel tarayıcılarda çalışması beklenmez; port okunmadı.",
-          "en": "Web interface on types with Ethernet only. It is not expected to work in current browsers; the port was not read."
+          "tr": "Bu bir VNC sunucusu değil, tarayıcıyla açılan bir web arayüzüdür. Kılavuz yalnız Internet Explorer 6 ve 7'yi listeler; güncel tarayıcılarda çalışması beklenmemelidir. Sistem sürümü 8 veya sonrası ve Ethernet'li model gerekir. Panelin sistem dili Japonca olmamalıdır. NS15 ve NSH5 kılavuzdaki listede yoktur. Port 80, 8080 veya 49152 ile 65535 arası seçilebilir. Omron, sistem programı güncellenince FTP ayarının kapandığını yazar; güncellemeden sonra \"FTP/Web\" ayarını yeniden kontrol edin.",
+          "en": "This is not a VNC server but a web interface opened in a browser. The manual lists only Internet Explorer 6 and 7, so do not expect it to work in current browsers. It needs system version 8 or later and a model with Ethernet. The system language of the panel must not be Japanese. NS15 and NSH5 are not in the manual's list. The port can be 80, 8080 or 49152 to 65535. Omron states that a system program update switches the FTP setting off; check \"FTP/Web\" again after an update."
         }
       },
       "sources": [
@@ -4819,6 +4885,14 @@
         {
           "title": "Omron support guide: programmable terminals",
           "url": "https://www.ia.omron.com/support/guide/27/introduction.html"
+        },
+        {
+          "title": "NS-series Web Interface text, Omron V100-E1-01 (third-party copy)",
+          "url": "https://manualsnet.com/omron/ns-series-ns5-mq11-v2"
+        },
+        {
+          "title": "Omron EU: NS-series FTP function",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000352472-ns-series-programmable-terminal-ftp-function"
         }
       ],
       "models": [
@@ -5271,10 +5345,56 @@
       ],
       "screen": {
         "method": "vnc",
+        "max_clients": 4,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "NB-Designer projesinde VNC'yi açma",
+              "en": "Switch VNC on in the NB-Designer project"
+            },
+            "steps": [
+              {
+                "tr": "NB-Designer'da \"Configurations and Setup\" penceresindeki panele çift tıklayın. \"PT property\" açılır.",
+                "en": "In NB-Designer, double-click the panel in the \"Configurations and Setup\" window. \"PT property\" opens."
+              },
+              {
+                "tr": "\"PT\" sekmesinde \"IP Address\" ve \"Subnet Mask\" değerlerini girin.",
+                "en": "On the \"PT\" tab, enter \"IP Address\" and \"Subnet Mask\"."
+              },
+              {
+                "tr": "\"Enable VNC\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable VNC\"."
+              },
+              {
+                "tr": "\"Monitor Mode Password\" ve \"Operation Mode Password\" için iki farklı sayı girin.",
+                "en": "Enter two different numbers for \"Monitor Mode Password\" and \"Operation Mode Password\"."
+              },
+              {
+                "tr": "Birden çok istemci gerekiyorsa \"Enable Multi Access\" kutusunu işaretleyin.",
+                "en": "If you need more than one client, tick \"Enable Multi Access\"."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın.",
+                "en": "Press \"OK\"."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://files.omron.eu/downloads/latest/manual/en/v106_nb-designer_software_operation_manual_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Yalnız rakam, 0 ile 4294967295 arası. Hazır parola 888888'dir, mutlaka değiştirin. İzleme parolası yalnız görüntü verir, işletme parolası kumanda da verir. İkisi aynıysa bağlantı kumandalı açılır. Baştaki sıfırlar silinir: 001234 yazdıysanız 1234 ile bağlanın.",
+          "en": "Digits only, from 0 to 4294967295. The preset password is 888888, so be sure to change it. The monitor password only shows the screen, the operation password also allows control. If both are the same, the connection opens with control. Leading zeros are dropped: if you set 001234, connect with 1234."
+        },
         "note": {
-          "tr": "NB-Designer içinde PT sekmesinden açılır. Parolanın başındaki sıfırlar düşer. İki parola aynı olursa kullanma kipi açılır. Port numarası okunmadı.",
-          "en": "Enabled on the PT tab in NB-Designer. Leading zeros of the password are dropped. Identical passwords give operate mode. The port number was not read."
+          "tr": "\"Enable Multi Access\" işaretli değilse tek istemci bağlanır; işaretliyse NB-Designer kılavuzuna göre en çok dört bağlantı kabul edilir. Omron tek istemci önerir, fazlası paneli yavaşlatır. VNC yalnız yatay yerleşimde çalışır, dikey yerleştirilmiş panelde kullanılamaz. Kopan bağlantı panelde yaklaşık 15 dakika açık kalabilir ve yenisini engelleyebilir; beklemek istemezseniz paneli kapatıp açın. Giriş olmuyorsa LB9290 bitine bakın, kapalıysa VNC de kapalıdır. Ethernet portu olmayan modellerde VNC yoktur. NB-Designer 1.46 veya sonrası gerekir.",
+          "en": "Without \"Enable Multi Access\" one client can connect; with it, the NB-Designer manual gives a limit of four connections. Omron recommends a single client, as more slow the panel down. VNC works only in landscape layout, not with a panel set to vertical. A lost connection can stay open in the panel for about 15 minutes and block a new one; to avoid the wait, switch the panel off and on. If login fails, look at bit LB9290: when it is off, VNC is off. Models without an Ethernet port have no VNC. NB-Designer 1.46 or later is needed."
         }
       },
       "sources": [
@@ -5285,6 +5405,14 @@
         {
           "title": "V430 HMI Remote Viewer Practice Guide",
           "url": "https://files.omron.eu/downloads/latest/manual/en/v430_hmi_remote_viewer_practice_guide_en.pdf"
+        },
+        {
+          "title": "NB-Designer Software Operation Manual V106, section 3-10-1 PT",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/v106_nb-designer_software_operation_manual_en.pdf"
+        },
+        {
+          "title": "NB How to Use Remote Connections Practice Guide",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/how_to_use_remote_connections_practice_guide_en.pdf"
         }
       ],
       "models": [
@@ -5651,9 +5779,93 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelin sistem menüsünden VNC'yi açma",
+              "en": "Switch VNC on from the panel's system menu"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın projede ayarlanan köşesine iki kez dokunun (hazır ayar sol üst). \"Project System Menu\" açılır.",
+                "en": "Double-tap the screen corner set in the project (top left by default). The \"Project System Menu\" opens."
+              },
+              {
+                "tr": "\"Device System Menu\" seçeneğine dokunun.",
+                "en": "Touch \"Device System Menu\"."
+              },
+              {
+                "tr": "\"Interface Settings\" > \"VNC\" seçeneğine girin.",
+                "en": "Go to \"Interface Settings\" > \"VNC\"."
+              },
+              {
+                "tr": "\"Enable VNC Server\" seçeneğini açın.",
+                "en": "Switch on \"Enable VNC Server\"."
+              },
+              {
+                "tr": "\"Mode\" listesinden \"View Only\" seçin. Kumanda da gerekiyorsa \"View and Operate\" seçin.",
+                "en": "Choose \"View Only\" in the \"Mode\" list. If control is needed too, choose \"View and Operate\"."
+              },
+              {
+                "tr": "\"Change Password\" ile yeni bir parola belirleyin.",
+                "en": "Set a new password with \"Change Password\"."
+              },
+              {
+                "tr": "\"Apply\" düğmesine dokunun.",
+                "en": "Touch \"Apply\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://files.omron.eu/downloads/latest/manual/en/v430_hmi_remote_viewer_practice_guide_en.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "Sysmac Studio projesinde VNC'yi açma",
+              "en": "Switch VNC on in the Sysmac Studio project"
+            },
+            "steps": [
+              {
+                "tr": "NA projesinde \"Multiview Explorer\" > \"Configurations and Setup\" > \"HMI Settings\" öğesine çift tıklayın.",
+                "en": "In the NA project, double-click \"Multiview Explorer\" > \"Configurations and Setup\" > \"HMI Settings\"."
+              },
+              {
+                "tr": "Soldaki \"VNC\" simgesini seçin.",
+                "en": "Select the \"VNC\" icon on the left."
+              },
+              {
+                "tr": "\"VNC Server\" ayarını \"Use\" yapın.",
+                "en": "Set \"VNC Server\" to \"Use\"."
+              },
+              {
+                "tr": "\"Port No.\" değerini kontrol edin. Hazır değer 5900'dür.",
+                "en": "Check \"Port No.\". The preset value is 5900."
+              },
+              {
+                "tr": "\"Mode\" için \"View Only\" seçin. Kumanda da gerekiyorsa \"View and Operate\" seçin.",
+                "en": "Set \"Mode\" to \"View Only\". If control is needed too, choose \"View and Operate\"."
+              },
+              {
+                "tr": "\"Password\" alanına bir parola girin.",
+                "en": "Enter a password in \"Password\"."
+              },
+              {
+                "tr": "Projeyi panele aktarın.",
+                "en": "Transfer the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://files.omron.eu/downloads/latest/manual/en/v430_hmi_remote_viewer_practice_guide_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Parola zorunludur: 5 ile 8 karakter arası harf ve rakam. Tek parola vardır; izleme veya kumanda yetkisini \"Mode\" ayarı belirler.",
+          "en": "A password is required: 5 to 8 letters and digits. There is one password; the \"Mode\" setting decides between viewing and control."
+        },
         "note": {
-          "tr": "HMI ayarlarından veya panelin sistem menüsünden açılır. \"View Only\" kipi yalnızca izleme sağlar. VNC istemcileri Ethernet 1 portuna bağlanır.",
-          "en": "Enabled in the HMI settings or the system menu of the panel. \"View Only\" mode allows monitoring only. VNC clients connect to Ethernet port 1."
+          "tr": "VNC fabrika ayarında kapalıdır. \"Enable VNC multiple login\" hazır olarak kapalıdır; birden çok istemci için projede açın. \"Enable registered client login\" açıksa yalnız listedeki IP veya MAC adresleri bağlanır, OTCenter sunucusunu listeye ekleyin. Bağlantı şifrelenmez; yalnız güvenilir ağda kullanın.",
+          "en": "VNC is off by default. \"Enable VNC multiple login\" is preset to off; switch it on in the project for more than one client. If \"Enable registered client login\" is on, only the listed IP or MAC addresses can connect, so add the OTCenter server to the list. The connection is not encrypted; use it only on a trusted network."
         }
       },
       "sources": [
@@ -5668,6 +5880,22 @@
         {
           "title": "Werkspilot: Omron identity over EtherNet/IP",
           "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        },
+        {
+          "title": "NA-series Software User's Manual V118, sections 3-4-2 and 3-4-7",
+          "url": "https://assets.omron.eu/downloads/latest/manual/en/v118_na_series_programmable_terminal_software_users_manual_en.pdf"
+        },
+        {
+          "title": "Omron EU: Introduction to NA System Menu",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000352807-introduction-to-na-system-menu"
+        },
+        {
+          "title": "Omron EU: Configuring the NA settings in Sysmac Studio",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000352819-configuring-the-na-settings-in-sysmac-studio"
+        },
+        {
+          "title": "Omron NZ: step by step guide, VNC for the NA5",
+          "url": "https://store.omron.co.nz/knowledge-base/1272634-step-by-step-guide-vnc-for-remote-monitoring-operation-for-the-na5"
         }
       ],
       "models": [
@@ -5988,7 +6216,7 @@
         {
           "function": "screen",
           "access": "none",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
             "tr": "Ağ arayüzü yoktur, ekran uzaktan görüntülenemez.",
             "en": "There is no network interface, so the screen cannot be viewed remotely."
@@ -5999,8 +6227,8 @@
         "method": "none",
         "evidence": "documented",
         "note": {
-          "tr": "Ağ arayüzü yoktur.",
-          "en": "There is no network interface."
+          "tr": "Broşür NV3W ve NV3Q için yalnız RS-232C veya RS-422A/485 portu ile programlama için araç portu ya da USB listeler. Ethernet yoktur, bu yüzden ekran ağ üzerinden gösterilemez. NV4W broşürde yer almaz ve ayrıca doğrulanmadı.",
+          "en": "For NV3W and NV3Q the brochure lists only an RS-232C or RS-422A/485 port and a tool port or USB for programming. There is no Ethernet, so the screen cannot be shown over the network. NV4W is not in the brochure and was not confirmed separately."
         }
       },
       "sources": [

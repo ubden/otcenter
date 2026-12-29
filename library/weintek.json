@@ -19,9 +19,124 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (OS 20231201 ve sonrası)",
+              "en": "On the panel (OS 20231201 or later)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde sistem araç çubuğunu açın ve \"System Settings\" simgesine dokunun.",
+                "en": "Open the system toolbar on the panel and touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC\" sayfasını açın.",
+                "en": "Open the \"VNC\" page."
+              },
+              {
+                "tr": "\"Require Password\" seçeneğini açın ve bir parola verin.",
+                "en": "Switch on \"Require Password\" and set a password."
+              },
+              {
+                "tr": "Aynı anda birden çok kişi izleyecekse \"Multiple Connection\" seçeneğini açın.",
+                "en": "Switch on \"Multiple Connection\" if several people will watch at once."
+              },
+              {
+                "tr": "\"Enable\" seçeneğini açın.",
+                "en": "Switch on \"Enable\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (OS 20231201 öncesi)",
+              "en": "On the panel (OS before 20231201)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde sistem araç çubuğunu açın ve \"System Settings\" simgesine dokunun.",
+                "en": "Open the system toolbar on the panel and touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC Setting\" sayfasını açın.",
+                "en": "Open the \"VNC Setting\" page."
+              },
+              {
+                "tr": "Aynı anda birden çok kişi izleyecekse \"VNC multi connection\" seçeneğini açın.",
+                "en": "Switch on \"VNC multi connection\" if several people will watch at once."
+              },
+              {
+                "tr": "\"Start VNC\" seçeneğini açın.",
+                "en": "Switch on \"Start VNC\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir. \"Password free\" seçilirse parola sorulmaz; bunu kullanmayın.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters. \"Password free\" means no password is asked; do not use it."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Sistem düğmesi görünmüyorsa araç çubuğu gizlenmiş olabilir (DIP anahtarı 2 ON veya LB-9020 OFF). Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir. \"VNC Interlock\" açıksa işlem yapılmadığında bağlantı süre sonunda kesilir. Başka yol: https://PANEL_IP/admin sayfasında \"Features\" > \"Webview Setting\" > \"Enable\"; tarayıcıyla en çok 4 kullanıcı izler. cMT-3072XH2 için bir VNC erişim açığı bildirildi (CVE-2024-55025, OS 20231011). Düzeltilmiş sürüm bulunamadı; VNC'yi yalnızca güvenli ağda açın.",
+          "en": "If the system button is missing, the toolbar may be hidden (DIP switch 2 ON or LB-9020 OFF). Many viewers can slow the panel's communication. With \"VNC Interlock\" on, an idle session is closed after the timeout. Another way: on https://PANEL_IP/admin choose \"Features\" > \"Webview Setting\" > \"Enable\"; up to 4 users can watch in a browser. A VNC access flaw is reported for the cMT-3072XH2 (CVE-2024-55025, OS 20231011). No fixed version was found; open VNC only on a safe network."
         }
       },
       "summary": {
@@ -195,6 +310,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -566,9 +693,124 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (OS 20231201 ve sonrası)",
+              "en": "On the panel (OS 20231201 or later)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde sistem araç çubuğunu açın ve \"System Settings\" simgesine dokunun.",
+                "en": "Open the system toolbar on the panel and touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC\" sayfasını açın.",
+                "en": "Open the \"VNC\" page."
+              },
+              {
+                "tr": "\"Require Password\" seçeneğini açın ve bir parola verin.",
+                "en": "Switch on \"Require Password\" and set a password."
+              },
+              {
+                "tr": "Aynı anda birden çok kişi izleyecekse \"Multiple Connection\" seçeneğini açın.",
+                "en": "Switch on \"Multiple Connection\" if several people will watch at once."
+              },
+              {
+                "tr": "\"Enable\" seçeneğini açın.",
+                "en": "Switch on \"Enable\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (OS 20231201 öncesi)",
+              "en": "On the panel (OS before 20231201)"
+            },
+            "steps": [
+              {
+                "tr": "Panelde sistem araç çubuğunu açın ve \"System Settings\" simgesine dokunun.",
+                "en": "Open the system toolbar on the panel and touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC Setting\" sayfasını açın.",
+                "en": "Open the \"VNC Setting\" page."
+              },
+              {
+                "tr": "Aynı anda birden çok kişi izleyecekse \"VNC multi connection\" seçeneğini açın.",
+                "en": "Switch on \"VNC multi connection\" if several people will watch at once."
+              },
+              {
+                "tr": "\"Start VNC\" seçeneğini açın.",
+                "en": "Switch on \"Start VNC\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir. \"Password free\" seçilirse parola sorulmaz; bunu kullanmayın.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters. \"Password free\" means no password is asked; do not use it."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "VNC ayarı panelin HMI tarafındadır; CODESYS projesinde bununla ilgili bir adım okunmadı. Sistem düğmesi görünmüyorsa araç çubuğu gizlenmiş olabilir (DIP anahtarı 2 ON veya LB-9020 OFF). Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir. Başka yol: https://PANEL_IP/admin sayfasında \"Features\" > \"Webview Setting\" > \"Enable\"; tarayıcıyla en çok 4 kullanıcı izler.",
+          "en": "The VNC setting is on the HMI side of the panel; no step for it was read for the CODESYS project. If the system button is missing, the toolbar may be hidden (DIP switch 2 ON or LB-9020 OFF). Many viewers can slow the panel's communication. Another way: on https://PANEL_IP/admin choose \"Features\" > \"Webview Setting\" > \"Enable\"; up to 4 users can watch in a browser."
         }
       },
       "summary": {
@@ -724,6 +966,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -1182,9 +1436,89 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panelde sistem araç çubuğunu açın ve \"System Settings\" simgesine dokunun.",
+                "en": "Open the system toolbar on the panel and touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC Setting\" sayfasını açın.",
+                "en": "Open the \"VNC Setting\" page."
+              },
+              {
+                "tr": "Aynı anda birden çok kişi izleyecekse \"VNC multi connection\" seçeneğini açın.",
+                "en": "Switch on \"VNC multi connection\" if several people will watch at once."
+              },
+              {
+                "tr": "\"Start VNC\" seçeneğini açın.",
+                "en": "Switch on \"Start VNC\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Maple Systems'e göre bazı eski cMT panellerde VNC sayfası yoktur; bunlarda VNC, LB-12092 ile açılır. Weintek tablosu cMT3090 ve cMT3151 için OS 20160412 veya sonrasını ister. Tarayıcıdan izleme (WebView) bu seride yoktur. Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir.",
+          "en": "According to Maple Systems some older cMT panels have no VNC page; on these VNC is switched on with LB-12092. Weintek's table asks for OS 20160412 or later on the cMT3090 and cMT3151. Watching in a browser (WebView) does not exist in this series. Many viewers can slow the panel's communication."
         }
       },
       "sources": [
@@ -1211,6 +1545,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -1392,7 +1738,7 @@
         {
           "function": "screen",
           "access": "assisted",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
             "tr": "Ekran cMT Viewer veya bağlı monitör üzerinden izlenir. Gömülü görüntüleme doğrulanmadı.",
             "en": "The screen is watched in cMT Viewer or on a connected monitor. Embedded viewing is not confirmed."
@@ -1406,10 +1752,91 @@
       "screen": {
         "method": "vendor_tool",
         "port": 10763,
-        "evidence": "unverified",
+        "max_clients": 10,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "cMT-SVR: cMT Viewer ile izle",
+              "en": "cMT-SVR: watch with cMT Viewer"
+            },
+            "steps": [
+              {
+                "tr": "Bilgisayarda, tablette veya telefonda cMT Viewer uygulamasını açın.",
+                "en": "Open the cMT Viewer app on a computer, tablet or phone."
+              },
+              {
+                "tr": "\"+\" düğmesine dokunun.",
+                "en": "Touch the \"+\" button."
+              },
+              {
+                "tr": "Aynı ağdaki cMT cihazlarını aratın.",
+                "en": "Search for cMT devices on the same network."
+              },
+              {
+                "tr": "Listeden cihazı seçin.",
+                "en": "Select the device in the list."
+              },
+              {
+                "tr": "Cihazın parolasını girin; proje ekranı açılır.",
+                "en": "Enter the password of the device; the project screen opens."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://download.plcsystems.ru/Weintek/doc/cMT-SVR_UserManual.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "cMT-FHD: VNC'yi projeden aç",
+              "en": "cMT-FHD: switch on VNC in the project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi cihaza indirin.",
+                "en": "Download the project to the device."
+              },
+              {
+                "tr": "Bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Cihaz parolası fabrika çıkışında 111111'dir; değiştirin. cMT-FHD'de VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir.",
+          "en": "The device password is 111111 from the factory; change it. On the cMT-FHD the register for the VNC password (LW-9530) has 4 words, which means at most 8 characters."
+        },
         "note": {
-          "tr": "cMT Viewer programı gerekir.",
-          "en": "Needs the cMT Viewer program."
+          "tr": "10763, cMT Viewer portudur. Bir cMT-SVR aynı anda 1 ile 10 arası izleyici kabul eder; sayı projede \"System Parameters\" > \"Remote\" > \"Max. connect count\" ile verilir. Eski bir kılavuz 3 izleyici yazar. Windows için cMT Viewer, EasyBuilder Pro klasöründedir. Weintek tablosuna göre cMT-FHD'de VNC sunucusu vardır (port 5900); cMT-SVR ve cMT-G01'de yoktur. cMT-G01'i cMT Viewer da desteklemez; bu cihaz için uzak ekran yoktur.",
+          "en": "10763 is the cMT Viewer port. One cMT-SVR accepts 1 to 10 viewers at once; the number is set in the project under \"System Parameters\" > \"Remote\" > \"Max. connect count\". An older guide says 3 viewers. cMT Viewer for Windows is in the EasyBuilder Pro folder. According to Weintek's table the cMT-FHD has a VNC server (port 5900); the cMT-SVR and cMT-G01 do not. cMT Viewer does not support the cMT-G01 either, so there is no remote screen for it."
         }
       },
       "sources": [
@@ -1428,6 +1855,18 @@
         {
           "title": "EasyBuilder Pro manual, system registers (distributor copy)",
           "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek cMT-SVR User Manual (UM015002E, distributor copy)",
+          "url": "https://download.plcsystems.ru/Weintek/doc/cMT-SVR_UserManual.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
         }
       ],
       "models": [
@@ -1648,9 +2087,58 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir. \"Password free\" seçilirse parola sorulmaz; bunu kullanmayın.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters. \"Password free\" means no password is asked; do not use it."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Weintek tablosu iP için VNC sunucusunu listeler; panelin kendisinde bir VNC sekmesi olduğu doğrulanmadı. Maple Systems, benzer temel panellerinde bu sekmenin olmadığını yazar. LB-12093 OFF tek, ON çoklu bağlantıdır; değişiklik, VNC LB-12092 ile durdurulup yeniden başlatılınca geçerli olur. Ethernet portu olmayan iP tiplerinde (ör. MT6071iP) VNC kullanılamaz.",
+          "en": "Weintek's table lists a VNC server for the iP; a VNC tab on the panel itself was not confirmed. Maple Systems writes that its similar basic panels do not have this tab. LB-12093 OFF means one connection, ON means several; a change takes effect after VNC is stopped and started again with LB-12092. VNC cannot be used on iP types without an Ethernet port (e.g. MT6071iP)."
         }
       },
       "sources": [
@@ -1677,6 +2165,22 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems FAQ: VNC on the basic HMIs",
+          "url": "https://maplesystems.com/faq/how-to-enable-vnc-on-the-basic-hmis/"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -1875,9 +2379,93 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sağ alt köşesindeki ok simgesine dokunun.",
+                "en": "Touch the arrow icon in the bottom-right corner of the screen."
+              },
+              {
+                "tr": "\"System Settings\" simgesine dokunun.",
+                "en": "Touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC server setting\" sekmesini açın.",
+                "en": "Open the \"VNC server setting\" tab."
+              },
+              {
+                "tr": "VNC için bir parola verin.",
+                "en": "Set a password for VNC."
+              },
+              {
+                "tr": "Tek izleyici için \"Start VNC single-connection\", birden çok izleyici için \"Start VNC multi-connection\" seçin.",
+                "en": "Choose \"Start VNC single-connection\" for one viewer or \"Start VNC multi-connection\" for several."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Ok simgesi yoksa araç çubuğu gizlenmiş olabilir (DIP anahtarı 2 ON veya LB-9020 OFF). Tek ve çoklu bağlantı arasındaki geçiş, VNC durdurulup yeniden başlatılınca geçerli olur. Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir.",
+          "en": "If the arrow icon is missing, the toolbar may be hidden (DIP switch 2 ON or LB-9020 OFF). A change between single and multi connection takes effect after VNC is stopped and started again. Many viewers can slow the panel's communication."
         }
       },
       "sources": [
@@ -1908,6 +2496,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -2167,9 +2767,93 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sağ alt köşesindeki ok simgesine dokunun.",
+                "en": "Touch the arrow icon in the bottom-right corner of the screen."
+              },
+              {
+                "tr": "\"System Settings\" simgesine dokunun.",
+                "en": "Touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC server setting\" sekmesini açın.",
+                "en": "Open the \"VNC server setting\" tab."
+              },
+              {
+                "tr": "VNC için bir parola verin.",
+                "en": "Set a password for VNC."
+              },
+              {
+                "tr": "Tek izleyici için \"Start VNC single-connection\", birden çok izleyici için \"Start VNC multi-connection\" seçin.",
+                "en": "Choose \"Start VNC single-connection\" for one viewer or \"Start VNC multi-connection\" for several."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Ok simgesi yoksa araç çubuğu gizlenmiş olabilir (DIP anahtarı 2 ON veya LB-9020 OFF). Tek ve çoklu bağlantı arasındaki geçiş, VNC durdurulup yeniden başlatılınca geçerli olur. Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir.",
+          "en": "If the arrow icon is missing, the toolbar may be hidden (DIP switch 2 ON or LB-9020 OFF). A change between single and multi connection takes effect after VNC is stopped and started again. Many viewers can slow the panel's communication."
         }
       },
       "sources": [
@@ -2200,6 +2884,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -2418,9 +3114,93 @@
         "method": "vnc",
         "port": 5900,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sağ alt köşesindeki ok simgesine dokunun.",
+                "en": "Touch the arrow icon in the bottom-right corner of the screen."
+              },
+              {
+                "tr": "\"System Settings\" simgesine dokunun.",
+                "en": "Touch the \"System Settings\" icon."
+              },
+              {
+                "tr": "Sistem parolasını girin.",
+                "en": "Enter the system password."
+              },
+              {
+                "tr": "\"VNC server setting\" sekmesini açın.",
+                "en": "Open the \"VNC server setting\" tab."
+              },
+              {
+                "tr": "VNC için bir parola verin.",
+                "en": "Set a password for VNC."
+              },
+              {
+                "tr": "Tek izleyici için \"Start VNC single-connection\", birden çok izleyici için \"Start VNC multi-connection\" seçin.",
+                "en": "Choose \"Start VNC single-connection\" for one viewer or \"Start VNC multi-connection\" for several."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder Pro projesinden aç",
+              "en": "In the EasyBuilder Pro project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder Pro ile açın.",
+                "en": "Open the project in EasyBuilder Pro."
+              },
+              {
+                "tr": "\"Home\" sekmesinde \"System Parameters\" penceresini açın.",
+                "en": "Open \"System Parameters\" on the \"Home\" tab."
+              },
+              {
+                "tr": "\"Remote\" sekmesine geçin.",
+                "en": "Go to the \"Remote\" tab."
+              },
+              {
+                "tr": "\"VNC Server\" bölümünde \"Password from project\" kutusunu işaretleyip parola yazın.",
+                "en": "Under \"VNC Server\" tick \"Password from project\" and type a password."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir. Maple Systems, VNC parolası için de aynı varsayılan değeri verir. İkisini de değiştirin. VNC parolasının yazmacı (LW-9530) 4 sözcüktür; bu en çok 8 karakter demektir.",
+          "en": "The system password is 111111 from the factory. Maple Systems gives the same default for the VNC password. Change both. The register for the VNC password (LW-9530) has 4 words, which means at most 8 characters."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Ok simgesi yoksa araç çubuğu gizlenmiş olabilir (DIP anahtarı 2 ON veya LB-9020 OFF). Tek ve çoklu bağlantı arasındaki geçiş, VNC durdurulup yeniden başlatılınca geçerli olur. Çok sayıda izleyici panelin haberleşmesini yavaşlatabilir.",
+          "en": "If the arrow icon is missing, the toolbar may be hidden (DIP switch 2 ON or LB-9020 OFF). A change between single and multi connection takes effect after VNC is stopped and started again. Many viewers can slow the panel's communication."
         }
       },
       "sources": [
@@ -2451,6 +3231,18 @@
         {
           "title": "Weintek MODBUS Server guide",
           "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek EBPro User Manual, Appendix A (feature table)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Appendix-A-Comparison-of-HMI-Software-Features-UserManual-eng.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [
@@ -2621,21 +3413,109 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
-            "en": "The screen is shown when the VNC server is enabled."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
       "screen": {
         "method": "vnc",
-        "port": 5900,
-        "evidence": "unverified",
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sağ alt köşesine dokunun; sistem araç çubuğu açılır.",
+                "en": "Touch the bottom-right corner of the screen; the system toolbar opens."
+              },
+              {
+                "tr": "Sistem ayarları simgesine dokunun.",
+                "en": "Touch the system settings icon."
+              },
+              {
+                "tr": "Sistem parolasını girin; \"System settings\" penceresi açılır.",
+                "en": "Enter the system password; the \"System settings\" window opens."
+              },
+              {
+                "tr": "\"VNC server setting\" sekmesini açın.",
+                "en": "Open the \"VNC server setting\" tab."
+              },
+              {
+                "tr": "\"VNC login password\" düğmesiyle bir parola verin.",
+                "en": "Set a password with the \"VNC login password\" button."
+              },
+              {
+                "tr": "\"Start VNC\" düğmesine dokunun.",
+                "en": "Touch the \"Start VNC\" button."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/manuals/UserManualEB8000.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "EasyBuilder8000 projesinden aç",
+              "en": "In the EasyBuilder8000 project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi EasyBuilder8000 ile açın.",
+                "en": "Open the project in EasyBuilder8000."
+              },
+              {
+                "tr": "\"System Parameter Settings\" penceresini açın.",
+                "en": "Open the \"System Parameter Settings\" window."
+              },
+              {
+                "tr": "\"System Setting\" sekmesine geçin.",
+                "en": "Go to the \"System Setting\" tab."
+              },
+              {
+                "tr": "\"VNC server\" bölümünde \"Password from project\" kutusunu işaretleyin.",
+                "en": "Under \"VNC server\" tick \"Password from project\"."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "Ekrana LB-12092 bitini değiştiren bir \"Toggle Switch\" nesnesi koyun.",
+                "en": "Place a \"Toggle Switch\" object that changes bit LB-12092."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              },
+              {
+                "tr": "Paneldeki bu düğmeyle LB-12092 bitini ON yapın.",
+                "en": "Use that switch on the panel to set LB-12092 ON."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.rusavtomatika.com/upload_files/manuals/UserManualEB8000.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Sistem parolası fabrika çıkışında 111111'dir; değiştirin. VNC'nin kendi oturum parolası vardır. Kılavuzdaki proje penceresinde bu alanda da 111111 yazar; olduğu gibi bırakmayın. Kılavuz bir uzunluk kuralı vermez.",
+          "en": "The system password is 111111 from the factory; change it. VNC has its own login password. The project window pictured in the manual also shows 111111 in that field; do not leave it like that. The manual gives no length rule."
+        },
         "note": {
-          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
-          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+          "tr": "Aynı anda yalnızca bir kullanıcı bağlanabilir. Bir saatten uzun süre işlem yapılmazsa panel oturumu kapatır; LB-12091 ON ise kapatmaz (OS 20120621 ve sonrası). Kılavuz port vermez; istemciye yalnızca panelin IP adresi yazılır. Araç çubuğu DIP anahtarı 2 ON veya LB-9020 OFF ile gizlenmiş olabilir. Ethernet portu olmayan tiplerde (ör. MT6056i, MT6070iH) VNC kullanılamaz.",
+          "en": "Only one user can connect at a time. The panel closes the session after more than one hour without activity, unless LB-12091 is ON (OS 20120621 or later). The manual gives no port; only the panel's IP address is typed in the client. The toolbar may be hidden by DIP switch 2 ON or LB-9020 OFF. VNC cannot be used on types without an Ethernet port (e.g. MT6056i, MT6070iH)."
         }
       },
       "sources": [
@@ -2654,6 +3534,14 @@
         {
           "title": "i series brochure (search excerpt only)",
           "url": "https://weintek.nt-rt.ru/images/manuals/i-series-eng.pdf"
+        },
+        {
+          "title": "Weintek EasyBuilder8000 User Manual (4.2.4, 5.4, 22.2.28)",
+          "url": "https://www.rusavtomatika.com/upload_files/manuals/UserManualEB8000.pdf"
+        },
+        {
+          "title": "Maple Systems: Enabling VNC",
+          "url": "https://maplesystems.com/?p=46666"
         }
       ],
       "models": [

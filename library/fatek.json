@@ -1211,9 +1211,140 @@
       "screen": {
         "method": "vnc",
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Panel açılırken \"System Setting\" ekranı gelene kadar ekranın sağ tarafına basılı tutun.",
+                "en": "While the panel starts, press and hold the right side of the screen until the \"System Setting\" screen appears."
+              },
+              {
+                "tr": "Sorulursa \"System Password\" girin.",
+                "en": "Enter the \"System Password\" if it is asked for."
+              },
+              {
+                "tr": "\"Servers/IoT\" bloğuna dokunun.",
+                "en": "Touch the \"Servers/IoT\" block."
+              },
+              {
+                "tr": "\"VNC\" sayfasına geçin.",
+                "en": "Go to the \"VNC\" page."
+              },
+              {
+                "tr": "\"Enable VNC Server\" seçeneğini açın.",
+                "en": "Switch on \"Enable VNC Server\"."
+              },
+              {
+                "tr": "\"Connections\", \"Port\" ve \"Password\" alanlarını doldurun.",
+                "en": "Fill in \"Connections\", \"Port\" and \"Password\"."
+              },
+              {
+                "tr": "Sağ üstteki \"OK\" düğmesine dokunun.",
+                "en": "Touch \"OK\" at the top right."
+              },
+              {
+                "tr": "\"Run Project\" ile projeyi başlatın.",
+                "en": "Start the project with \"Run Project\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-24/"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "FvDesigner projesinden aç",
+              "en": "In the FvDesigner project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi FvDesigner ile açın.",
+                "en": "Open the project in FvDesigner."
+              },
+              {
+                "tr": "\"Project Explorer\" içinde \"System\" > \"Server\" sayfasını açın.",
+                "en": "In \"Project Explorer\" open \"System\" > \"Server\"."
+              },
+              {
+                "tr": "\"VNC\" sekmesine geçin.",
+                "en": "Go to the \"VNC\" tab."
+              },
+              {
+                "tr": "\"Overwrite VNC Configuration on HMI\" kutusunu işaretleyin.",
+                "en": "Tick \"Overwrite VNC Configuration on HMI\"."
+              },
+              {
+                "tr": "\"Enable VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable VNC Server\"."
+              },
+              {
+                "tr": "Port ve parolayı yazın.",
+                "en": "Type the port and a password."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-04/"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Download Manager ile sistem ayarını yaz",
+              "en": "Write the system setting with Download Manager"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi FvDesigner ile açın.",
+                "en": "Open the project in FvDesigner."
+              },
+              {
+                "tr": "\"Project\" sekmesinde \"Download Current Project\" seçin; \"Download Manager\" açılır.",
+                "en": "Choose \"Download Current Project\" on the \"Project\" tab; \"Download Manager\" opens."
+              },
+              {
+                "tr": "\"Write System Setting\" kutusunu işaretleyin.",
+                "en": "Tick \"Write System Setting\"."
+              },
+              {
+                "tr": "Yanındaki \"Edit\" düğmesine basın.",
+                "en": "Press the \"Edit\" button next to it."
+              },
+              {
+                "tr": "\"System Setting Configure\" penceresinde \"Overwrite VNC Server\" kutusunu işaretleyin.",
+                "en": "In the \"System Setting Configure\" window tick \"Overwrite VNC Server\"."
+              },
+              {
+                "tr": "\"Enable VNC Server\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable VNC Server\"."
+              },
+              {
+                "tr": "Port ve parolayı yazın.",
+                "en": "Type the port and a password."
+              },
+              {
+                "tr": "\"Start\" ile panele indirin.",
+                "en": "Download to the panel with \"Start\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-21/"
+          }
+        ],
+        "password": {
+          "tr": "VNC'nin kendi parolası vardır. Kılavuzda uzunluk kuralı, varsayılan parola veya ayrı bir izleme parolası görülmedi.",
+          "en": "VNC has its own password. No length rule, default password or separate view password was seen in the manual."
+        },
         "note": {
-          "tr": "Projede veya panelde açılmalıdır. Port ayardan okunmalıdır; lisans bilgisi bulunamadı.",
-          "en": "Must be enabled in the project or on the panel. Read the port from the settings; no licence information was found."
+          "tr": "Port panelde veya projede ayarlanır. Kılavuzdaki örnek 5900'dür; ikinci istemci bir sonraki portu (5901) kullanır. En çok bağlantı sayısı modele göre değişir. \"Overwrite VNC Configuration on HMI\" işaretliyse projedeki ayar paneldekinin yerine geçer. RealVNC görüntü vermezse istemcide \"FullColor\" değerini True yapın. Ethernet portu olmayan S tiplerinde VNC kullanılamaz (kütüphane kaydına göre).",
+          "en": "The port is set on the panel or in the project. The example in the manual is 5900; the second client uses the next port (5901). The highest number of connections depends on the model. If \"Overwrite VNC Configuration on HMI\" is ticked, the project setting replaces the one on the panel. If RealVNC shows no picture, set \"FullColor\" to True in the client. VNC cannot be used on the S types without an Ethernet port (according to the library entry)."
         }
       },
       "sources": [
@@ -1236,6 +1367,14 @@
         {
           "title": "P5150NH installation guide (search excerpt only)",
           "url": "https://manualshive.com/en/manual/fatek/p5150nh/546545"
+        },
+        {
+          "title": "FATEK P5 online manual, ch. 24 HMI System Settings",
+          "url": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-24/"
+        },
+        {
+          "title": "FATEK P5 online manual, ch. 4 Servers",
+          "url": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-04/"
         }
       ],
       "models": [

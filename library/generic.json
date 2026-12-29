@@ -1,43 +1,520 @@
 {
-  "vendor": { "id": "generic", "name": "Diğer", "country": { "tr": "Herhangi", "en": "Any" } },
+  "vendor": {
+    "id": "generic",
+    "name": "Diğer",
+    "country": {
+      "tr": "Herhangi",
+      "en": "Any"
+    }
+  },
   "families": [
     {
-      "id": "generic.plc", "name": "Genel PLC", "class": "plc", "lifecycle": "active",
-      "summary": { "tr": "Kütüphanede bulunmayan kontrolcüler için.", "en": "For controllers that are not in the library." },
-      "tools": [], "languages": [], "protocols": [{ "name": "Modbus TCP", "port": 502 }],
-      "driver": "modbus", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "id": "generic.plc",
+      "name": "Genel PLC",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Kütüphanede bulunmayan kontrolcüler için.",
+        "en": "For controllers that are not in the library."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        }
+      ],
+      "driver": "modbus",
+      "driver_options": {},
+      "capabilities": [],
+      "project_files": [],
+      "sources": [],
       "models": [
-        { "id": "generic.plc.compact", "name": "Kompakt PLC", "size": { "width": 130, "height": 100, "depth": 75, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "digital_inputs": 14, "digital_outputs": 10, "drawing": { "template": "generic-plc", "params": {} } },
-        { "id": "generic.plc.modular", "name": "Modüler PLC", "size": { "width": 60, "height": 130, "depth": 110, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 2, "label": "LAN" }], "drawing": { "template": "generic-plc", "params": { "modular": true } } }
+        {
+          "id": "generic.plc.compact",
+          "name": "Kompakt PLC",
+          "size": {
+            "width": 130,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "drawing": {
+            "template": "generic-plc",
+            "params": {}
+          }
+        },
+        {
+          "id": "generic.plc.modular",
+          "name": "Modüler PLC",
+          "size": {
+            "width": 60,
+            "height": 130,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN"
+            }
+          ],
+          "drawing": {
+            "template": "generic-plc",
+            "params": {
+              "modular": true
+            }
+          }
+        }
       ]
     },
     {
-      "id": "generic.hmi", "name": "Genel panel", "class": "hmi", "lifecycle": "active",
-      "summary": { "tr": "Kütüphanede bulunmayan operatör panelleri için.", "en": "For operator panels that are not in the library." },
-      "tools": [], "languages": [], "protocols": [{ "name": "VNC", "port": 5900 }],
-      "driver": "ping", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
-      "screen": { "method": "vnc", "port": 5900, "evidence": "unverified" },
+      "id": "generic.hmi",
+      "name": "Genel panel",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Kütüphanede bulunmayan operatör panelleri için.",
+        "en": "For operator panels that are not in the library."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "VNC",
+          "port": 5900
+        }
+      ],
+      "driver": "ping",
+      "driver_options": {},
+      "capabilities": [],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "RFC 6143, the Remote Framebuffer Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc6143.txt"
+        },
+        {
+          "title": "PanelView 800 user manual (copy), example of a setting on the panel",
+          "url": "https://manuals.plus/m/39de053c74eda6df1b8c6ae45242e09839dab73802ab78329061a7dcf9adef5a_optim.pdf"
+        },
+        {
+          "title": "Schneider FA19160, example of a setting in the project",
+          "url": "https://www.se.com/fr/fr/faqs/FA19160/"
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelin kendi ayarlarında arama",
+              "en": "Look in the settings of the panel itself"
+            },
+            "steps": [
+              {
+                "tr": "Çalışan uygulamadan panelin sistem veya ayar menüsüne çıkın.",
+                "en": "Leave the running application and open the system or settings menu of the panel."
+              },
+              {
+                "tr": "İletişim, ağ veya uzaktan erişim bölümünü açın.",
+                "en": "Open the section for communication, network or remote access."
+              },
+              {
+                "tr": "\"VNC\", \"Remote\" veya \"Server\" adlı bir ayar arayın.",
+                "en": "Look for a setting called \"VNC\", \"Remote\" or \"Server\"."
+              },
+              {
+                "tr": "Sunucuyu açın ve yalnızca izleme kipini seçin.",
+                "en": "Switch the server on and choose the view-only mode."
+              },
+              {
+                "tr": "Bir parola belirleyin. Hazır gelen parolayı mutlaka değiştirin.",
+                "en": "Set a password. Always change a preset password."
+              },
+              {
+                "tr": "Port numarasını not edin ve OTCenter'da deneyin.",
+                "en": "Write down the port number and test it in OTCenter."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://manuals.plus/m/39de053c74eda6df1b8c6ae45242e09839dab73802ab78329061a7dcf9adef5a_optim.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "Mühendislik projesinde arama",
+              "en": "Look in the engineering project"
+            },
+            "steps": [
+              {
+                "tr": "Mevcut projenin yedeğini alın.",
+                "en": "Make a backup of the present project."
+              },
+              {
+                "tr": "Projeyi üreticinin yazılımıyla açın ve paneli seçin.",
+                "en": "Open the project in the vendor software and select the panel."
+              },
+              {
+                "tr": "Panelin özelliklerinde uzaktan erişim, web veya VNC bölümünü arayın.",
+                "en": "Look for remote access, web or VNC in the properties of the panel."
+              },
+              {
+                "tr": "Sunucuyu açın, izleme ve kumanda parolalarını ayrı belirleyin.",
+                "en": "Switch the server on and set separate passwords for viewing and control."
+              },
+              {
+                "tr": "Projeyi panele indirin ve bağlantıyı deneyin.",
+                "en": "Download the project to the panel and test the connection."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.se.com/fr/fr/faqs/FA19160/"
+          }
+        ],
+        "password": {
+          "tr": "Kurallar üreticiye göre değişir. Klasik VNC yalnızca ilk 8 karaktere bakar. Bazı panellerde varsayılan ayar parolasız izlemeye izin verir, bunu kontrol edin.",
+          "en": "The rules depend on the vendor. Classic VNC checks only the first 8 characters. On some panels the default allows viewing without a password, so check this."
+        },
+        "licence": {
+          "tr": "Bazı üreticiler uzaktan ekran için ayrı lisans ister. Panelin kılavuzuna bakın.",
+          "en": "Some vendors ask for a separate licence for remote screen access. Check the manual of the panel."
+        },
+        "note": {
+          "tr": "Bu adımlar genel öneridir, belirli bir panel için okunmadı. 5900, VNC için ayrılmış standart porttur; panel başka bir port kullanabilir. Bazı paneller tek bağlantı kabul eder. Bazılarında VNC her yeniden başlatmadan sonra kapalı gelir. Bazılarında ise yalnızca üreticinin programı veya web sayfası vardır. Şifreleme (TLS) açıksa sıradan bir VNC programı bağlanamayabilir.",
+          "en": "These steps are general advice and were not read for a particular panel. 5900 is the standard port assigned to VNC; the panel may use another one. Some panels accept only one connection. On some, VNC is off again after every restart. Others only have a vendor program or a web page. If encryption (TLS) is on, an ordinary VNC program may not be able to connect."
+        }
+      },
       "models": [
-        { "id": "generic.hmi.7", "name": "7 inç panel", "size": { "width": 200, "height": 146, "depth": 40, "confirmed": true }, "screen": { "inches": 7, "px_width": 800, "px_height": 480 }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "drawing": { "template": "generic-hmi", "params": {} } },
-        { "id": "generic.hmi.10", "name": "10 inç panel", "size": { "width": 271, "height": 213, "depth": 45, "confirmed": true }, "screen": { "inches": 10.1, "px_width": 1024, "px_height": 600 }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "drawing": { "template": "generic-hmi", "params": {} } }
+        {
+          "id": "generic.hmi.7",
+          "name": "7 inç panel",
+          "size": {
+            "width": 200,
+            "height": 146,
+            "depth": 40,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "drawing": {
+            "template": "generic-hmi",
+            "params": {}
+          }
+        },
+        {
+          "id": "generic.hmi.10",
+          "name": "10 inç panel",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 45,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "drawing": {
+            "template": "generic-hmi",
+            "params": {}
+          }
+        }
       ]
     },
     {
-      "id": "generic.ipc", "name": "Endüstriyel PC", "class": "ipc", "lifecycle": "active",
-      "summary": { "tr": "SCADA, HMI veya veri toplama bilgisayarı.", "en": "SCADA, HMI or data collection computer." },
-      "tools": [], "languages": [], "protocols": [], "driver": "tcp", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
-      "screen": { "method": "vnc", "port": 5900, "evidence": "unverified" },
+      "id": "generic.ipc",
+      "name": "Endüstriyel PC",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "SCADA, HMI veya veri toplama bilgisayarı.",
+        "en": "SCADA, HMI or data collection computer."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [],
+      "driver": "tcp",
+      "driver_options": {},
+      "capabilities": [],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "TightVNC for Windows, installation and getting started",
+          "url": "https://www.tightvnc.com/doc/win/TightVNC_for_Windows-Installation_and_Getting_Started.pdf"
+        },
+        {
+          "title": "TightVNC 2.7, installing from MSI packages (firewall exception)",
+          "url": "https://www.tightvnc.com/doc/win/TightVNC_2.7_for_Windows_Installing_from_MSI_Packages.pdf"
+        },
+        {
+          "title": "Microsoft Learn, configure Windows Firewall rules",
+          "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/configure"
+        },
+        {
+          "title": "UltraVNC, ultravnc.ini settings",
+          "url": "https://uvnc.com/docs/ultravnc-server/69-ultravnc-ini.html"
+        },
+        {
+          "title": "TigerVNC, x0vncserver",
+          "url": "https://tigervnc.org/doc/x0vncserver.html"
+        },
+        {
+          "title": "TigerVNC, vncpasswd",
+          "url": "https://tigervnc.org/doc/vncpasswd.html"
+        },
+        {
+          "title": "RFC 6143, the Remote Framebuffer Protocol",
+          "url": "https://www.rfc-editor.org/rfc/rfc6143.txt"
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Windows: TightVNC sunucusunu servis olarak kurma",
+              "en": "Windows: install the TightVNC server as a service"
+            },
+            "steps": [
+              {
+                "tr": "Kurulum dosyasını yalnızca tightvnc.com adresinden alın ve endüstriyel bilgisayarda çalıştırın.",
+                "en": "Get the setup file only from tightvnc.com and run it on the industrial computer."
+              },
+              {
+                "tr": "\"Register TightVNC Server as a system service\" kutusunu işaretli bırakın.",
+                "en": "Leave \"Register TightVNC Server as a system service\" ticked."
+              },
+              {
+                "tr": "Kurulumdan sonra saat yanındaki TightVNC simgesine tıklayın.",
+                "en": "After the setup click the TightVNC icon next to the clock."
+              },
+              {
+                "tr": "\"Server\" sekmesinde \"Require VNC authentication\" kutusunu işaretleyin.",
+                "en": "Tick \"Require VNC authentication\" on the \"Server\" tab."
+              },
+              {
+                "tr": "\"Primary password\" alanına kumanda parolasını girin.",
+                "en": "Enter the control password at \"Primary password\"."
+              },
+              {
+                "tr": "\"View-only password\" alanına farklı bir izleme parolası girin.",
+                "en": "Enter a different view password at \"View-only password\"."
+              },
+              {
+                "tr": "Güvenlik duvarını aşağıdaki adımlarla sınırlayın.",
+                "en": "Limit the firewall with the steps below."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.tightvnc.com/doc/win/TightVNC_for_Windows-Installation_and_Getting_Started.pdf"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Windows: portu yalnızca OTCenter bilgisayarına açma",
+              "en": "Windows: open the port only for the OTCenter computer"
+            },
+            "steps": [
+              {
+                "tr": "Başlat menüsünde \"wf.msc\" yazın ve Enter tuşuna basın.",
+                "en": "Type \"wf.msc\" in the Start menu and press Enter."
+              },
+              {
+                "tr": "\"Inbound Rules\" öğesini seçin, ardından \"Action\" > \"New rule\" menüsünü açın.",
+                "en": "Select \"Inbound Rules\", then open the menu \"Action\" > \"New rule\"."
+              },
+              {
+                "tr": "\"Rule Type\" sayfasında \"Custom\", \"Program\" sayfasında \"All programs\" seçin.",
+                "en": "Choose \"Custom\" on the \"Rule Type\" page and \"All programs\" on the \"Program\" page."
+              },
+              {
+                "tr": "\"Protocol and Ports\" sayfasında \"TCP\" seçin ve yerel port olarak 5900 girin.",
+                "en": "Choose \"TCP\" on the \"Protocol and Ports\" page and enter 5900 as the local port."
+              },
+              {
+                "tr": "\"Scope\" sayfasında uzak adres olarak yalnızca OTCenter bilgisayarının IP adresini girin.",
+                "en": "On the \"Scope\" page enter only the IP address of the OTCenter computer as the remote address."
+              },
+              {
+                "tr": "\"Action\" sayfasında \"Allow the connection\" seçin.",
+                "en": "Choose \"Allow the connection\" on the \"Action\" page."
+              },
+              {
+                "tr": "\"Profile\" sayfasında ağ türünü seçin, \"Name\" sayfasında ad verin ve \"Finish\" düğmesine basın.",
+                "en": "Choose the network type on the \"Profile\" page, give a name on the \"Name\" page and press \"Finish\"."
+              },
+              {
+                "tr": "VNC kurulumunun eklediği, herkese açık TightVNC kuralını kapatın.",
+                "en": "Switch off the TightVNC rule that the VNC setup added for everyone."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/configure"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Linux: TigerVNC ile açık ekranı paylaşma",
+              "en": "Linux: share the running screen with TigerVNC"
+            },
+            "steps": [
+              {
+                "tr": "Dağıtımınızın paket kaynağından \"x0vncserver\" programını içeren TigerVNC paketini kurun.",
+                "en": "Install the TigerVNC package that contains \"x0vncserver\" from your distribution."
+              },
+              {
+                "tr": "\"vncpasswd -f\" ile parola dosyası oluşturun. İlk satır kumanda, ikinci satır izleme parolasıdır.",
+                "en": "Create a password file with \"vncpasswd -f\". The first line is the control password, the second line the view password."
+              },
+              {
+                "tr": "Parola dosyasını yalnızca servisin kullanıcısı okuyabilsin.",
+                "en": "Let only the user of the service read the password file."
+              },
+              {
+                "tr": "Bir kural dosyası yazın. İlk satır \"+\" ve OTCenter bilgisayarının IP adresi, ikinci satır yalnızca \"-\" olsun.",
+                "en": "Write a rule file. The first line is \"+\" and the IP address of the OTCenter computer, the second line is only \"-\"."
+              },
+              {
+                "tr": "\"x0vncserver\" programını \"-display\", \"-PasswordFile\" ve \"-HostsFile\" seçenekleriyle başlatın.",
+                "en": "Start \"x0vncserver\" with the options \"-display\", \"-PasswordFile\" and \"-HostsFile\"."
+              },
+              {
+                "tr": "Bu komutu açılışta çalışan bir systemd servisi yapın.",
+                "en": "Turn this command into a systemd service that starts with the computer."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://tigervnc.org/doc/x0vncserver.html"
+          }
+        ],
+        "password": {
+          "tr": "İzleme ve kumanda için iki farklı parola belirleyin. Klasik VNC yalnızca ilk 8 karaktere bakar. UltraVNC'de iki parola aynıysa yalnızca izleme çalışır. TigerVNC normalde en az 6 karakter ister; \"-f\" seçeneğiyle kısa veya boş parolayı da uyarmadan kabul eder. OTCenter'a izleme için yalnızca izleme parolasını girin.",
+          "en": "Set two different passwords for viewing and control. Classic VNC checks only the first 8 characters. In UltraVNC only viewing works if both passwords are the same. TigerVNC normally asks for at least 6 characters; with the option \"-f\" it also accepts a short or empty password without a warning. For viewing, give OTCenter only the view password."
+        },
+        "note": {
+          "tr": "VNC bağlantısı şifreli değildir, yalnızca kapalı fabrika ağında kullanın ve internete açmayın. TightVNC kurulumu varsayılan olarak güvenlik duvarına kendi iznini ekler. TightVNC menü adları eski bir kılavuzdan alındı, yeni sürümde farklı olabilir. UltraVNC de aynı portu ve ayrı izleme parolasını destekler. TigerVNC yardım sayfası \"x0vncserver\" için X ekranını anlatır; Wayland oturumunda çalışacağı doğrulanmadı. Üretim bilgisayarına program kurmadan önce makine üreticisine danışın.",
+          "en": "A VNC connection is not encrypted, so use it only in a closed plant network and never open it to the internet. The TightVNC setup adds its own firewall exception by default. The TightVNC menu names come from an old guide and may differ in a newer version. UltraVNC also supports the same port and a separate view password. The TigerVNC help page describes \"x0vncserver\" for an X screen; it was not confirmed for a Wayland session. Ask the machine builder before installing software on a production computer."
+        }
+      },
       "models": [
-        { "id": "generic.ipc.box", "name": "Kutu PC", "size": { "width": 230, "height": 80, "depth": 180, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 2, "label": "LAN" }, { "kind": "usb_a", "count": 4, "label": "USB" }, { "kind": "hdmi", "count": 1, "label": "HDMI" }], "drawing": { "template": "generic-ipc", "params": {} } }
+        {
+          "id": "generic.ipc.box",
+          "name": "Kutu PC",
+          "size": {
+            "width": 230,
+            "height": 80,
+            "depth": 180,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "USB"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            }
+          ],
+          "drawing": {
+            "template": "generic-ipc",
+            "params": {}
+          }
+        }
       ]
     },
     {
-      "id": "generic.gateway", "name": "Ağ geçidi", "class": "gateway", "lifecycle": "active",
-      "summary": { "tr": "Seri hattı veya başka bir ağı Ethernet'e bağlayan cihaz.", "en": "Connects a serial line or another network to Ethernet." },
-      "tools": [], "languages": [], "protocols": [{ "name": "Modbus TCP", "port": 502 }],
-      "driver": "modbus", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "id": "generic.gateway",
+      "name": "Ağ geçidi",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Seri hattı veya başka bir ağı Ethernet'e bağlayan cihaz.",
+        "en": "Connects a serial line or another network to Ethernet."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        }
+      ],
+      "driver": "modbus",
+      "driver_options": {},
+      "capabilities": [],
+      "project_files": [],
+      "sources": [],
       "models": [
-        { "id": "generic.gateway.din", "name": "Ray tipi ağ geçidi", "size": { "width": 30, "height": 115, "depth": 85, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }, { "kind": "rs485", "count": 1, "label": "RS-485" }], "drawing": { "template": "generic-gateway", "params": {} } }
+        {
+          "id": "generic.gateway.din",
+          "name": "Ray tipi ağ geçidi",
+          "size": {
+            "width": 30,
+            "height": 115,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-485"
+            }
+          ],
+          "drawing": {
+            "template": "generic-gateway",
+            "params": {}
+          }
+        }
       ]
     }
   ]

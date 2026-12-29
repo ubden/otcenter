@@ -110,7 +110,7 @@
         {
           "function": "screen",
           "access": "assisted",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
             "tr": "Tümleşik web sunucusu tarayıcıda açılabilir; kapsamı doğrulanmadı.",
             "en": "The built-in web server can be opened in a browser; what it shows is not confirmed."
@@ -122,10 +122,59 @@
       ],
       "screen": {
         "method": "web",
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "LOGO!Soft Comfort V8 ile web sunucusunu açma",
+              "en": "Switch on the web server with LOGO!Soft Comfort V8"
+            },
+            "steps": [
+              {
+                "tr": "LOGO!Soft Comfort V8'de \"Tools > Transfer > Access Control\" menüsünü açın.",
+                "en": "In LOGO!Soft Comfort V8 open the menu \"Tools > Transfer > Access Control\"."
+              },
+              {
+                "tr": "LOGO!'nun IP adresini girin, \"Test\" ile bağlantıyı deneyin ve \"OK\" düğmesine tıklayın.",
+                "en": "Enter the IP address of the LOGO!, try the connection with \"Test\" and click \"OK\"."
+              },
+              {
+                "tr": "Makine güvenli durumdaysa \"Yes\" ile LOGO!'yu STOP durumuna alın.",
+                "en": "If the machine is in a safe state, click \"Yes\" to set the LOGO! to STOP."
+              },
+              {
+                "tr": "\"Web server access\" bölümünde \"Allow Web server access\" kutusunu işaretleyin.",
+                "en": "Under \"Web server access\" tick \"Allow Web server access\"."
+              },
+              {
+                "tr": "Uyarıyı \"Yes\" ile onaylayın.",
+                "en": "Confirm the warning with \"Yes\"."
+              },
+              {
+                "tr": "\"Enable password protection for Web server access\" kutusunu işaretleyip yeni bir parola girin.",
+                "en": "Tick \"Enable password protection for Web server access\" and enter a new password."
+              },
+              {
+                "tr": "\"Apply\" düğmesine, sonra \"Yes\" düğmesine tıklayarak LOGO!'yu yeniden RUN durumuna alın.",
+                "en": "Click \"Apply\", then \"Yes\" to set the LOGO! back to RUN."
+              },
+              {
+                "tr": "Pencereyi \"OK\" ile kapatıp tarayıcıda LOGO!'nun IP adresini açın.",
+                "en": "Close the window with \"OK\" and open the IP address of the LOGO! in a browser."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/308/64143308/att_963523/v3/64143308_LOGO8_Set9_Master_Slave_DOKU_v22_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Web sunucusunun kendi parolası vardır ve yalnızca LOGO!Soft Comfort ile değiştirilir. Parola değiştirilmeden açılırsa hazır parola \"LOGO\" geçerlidir; mutlaka değiştirin. LOGO!Soft Comfort bağlanırken cihaz parolası sorarsa onun hazır değeri de \"LOGO\" olur.",
+          "en": "The web server has its own password, which can be changed only with LOGO!Soft Comfort. If it is switched on without a change, the preset password \"LOGO\" applies; always change it. If LOGO!Soft Comfort asks for a device password when it connects, its preset value is also \"LOGO\"."
+        },
         "note": {
-          "tr": "Web sunucusunun önce projede açılması gerekir; uzaktan ekran kapsamı doğrulanmadı.",
-          "en": "The web server has to be enabled in the project first; what the remote view covers is not confirmed."
+          "tr": "Bu ayar için LOGO! STOP durumuna geçer; makine durur. VNC yoktur: tarayıcı, LOGO!'nun ve LOGO! TDE'nin sanal ekranını gösterir. Sayfadan tuşlara basılabilir ve değişkenler değiştirilebilir. Bir mesaj metninin tarayıcıda görünmesi için mesaj bloğunun hedefi \"Web server\" olarak seçilmelidir. Aynı ayara \"Tools > Select Hardware\", \"Online settings\" sekmesi, \"Access control settings\" bölümünden de ulaşılır. Bulut bağlantısı ile web sunucusu aynı anda kullanılamaz (Siemens V8.3 örneği). Çok sayıda tarayıcı cihazı yavaşlatır.",
+          "en": "For this setting the LOGO! goes to STOP, so the machine stops. There is no VNC: the browser shows a virtual display of the LOGO! and the LOGO! TDE. The page can press keys and change variables. To show a message text in the browser, the target of the message block must be set to \"Web server\". The same setting can also be reached with \"Tools > Select Hardware\", tab \"Online settings\", section \"Access control settings\". The cloud connection and the web server cannot be used at the same time (Siemens example for V8.3). Many browsers at once slow the device down."
         }
       },
       "sources": [
@@ -136,6 +185,22 @@
         {
           "title": "Data sheet 6ED1052-1MD08-0BA2",
           "url": "https://asset.conrad.com/media10/add/160267/c1/-/de/003124347DS00/podatkovna-tablica-3124347-siemens-6ed1052-1md08-0ba2-plc-upravljacki-modul-12-vdc-24-vdc.pdf"
+        },
+        {
+          "title": "Siemens LOGO! 8 Set 9, master/slave example",
+          "url": "https://cache.industry.siemens.com/dl/files/308/64143308/att_963523/v3/64143308_LOGO8_Set9_Master_Slave_DOKU_v22_en.pdf"
+        },
+        {
+          "title": "LOGO! 8 web server manual, 06/2014 (copy)",
+          "url": "https://www.easymetal.com/fileadmin/daten/Download/EASYRO/Manual/LOGO8-Webserver_EN.pdf"
+        },
+        {
+          "title": "Siemens: dimming with LOGO!, 01/2017",
+          "url": "https://cache.industry.siemens.com/dl/files/085/109739085/att_909111/v6/109739085_dimming_with_logo_DOCU_v10_en.pdf"
+        },
+        {
+          "title": "Siemens: LOGO! cloud connection",
+          "url": "https://cache.industry.siemens.com/dl/files/025/109781025/att_1034284/v2/109781025_LOGO_Cloud-connect_DOC_en.pdf"
         }
       ],
       "models": [
@@ -385,7 +450,7 @@
         {
           "function": "screen",
           "access": "assisted",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
             "tr": "Tümleşik web sunucusu tarayıcıda açılabilir; kapsamı doğrulanmadı.",
             "en": "The built-in web server can be opened in a browser; what it shows is not confirmed."
@@ -397,10 +462,60 @@
       ],
       "screen": {
         "method": "web",
-        "evidence": "unverified",
+        "port": 443,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "LOGO!Soft Comfort V9 güvenlik sihirbazında web sunucusunu açma",
+              "en": "Switch on the web server in the security wizard of LOGO!Soft Comfort V9"
+            },
+            "steps": [
+              {
+                "tr": "LOGO!Soft Comfort V9'da \"Device Selector\" ile LOGO! 9 modülünü seçin; \"Security Configuration Wizard\" açılır.",
+                "en": "In LOGO!Soft Comfort V9 choose the LOGO! 9 module in the \"Device Selector\"; the \"Security Configuration Wizard\" opens."
+              },
+              {
+                "tr": "\"Security template\" ve \"Program password\" adımlarını gereksiniminize göre geçin.",
+                "en": "Go through \"Security template\" and \"Program password\" as you need."
+              },
+              {
+                "tr": "\"Communication protocol\" adımında \"Web server access\" seçeneğini HTTPS ile açın.",
+                "en": "In \"Communication protocol\" enable \"Web server access\" with HTTPS."
+              },
+              {
+                "tr": "\"Dynamic server IP filter\" adımında yalnızca gerekli IP adreslerine izin verin.",
+                "en": "In \"Dynamic server IP filter\" allow only the IP addresses that are needed."
+              },
+              {
+                "tr": "\"Certificate settings\" adımında \"Web access\" için sertifikayı seçin.",
+                "en": "In \"Certificate settings\" choose the certificate for \"Web access\"."
+              },
+              {
+                "tr": "\"Trust CA settings\" adımında gerekiyorsa güvenilen sertifikaları ekleyin.",
+                "en": "In \"Trust CA settings\" add trusted certificates if needed."
+              },
+              {
+                "tr": "\"Access control settings\" adımında kullanıcıları ve rollerini ayarlayın.",
+                "en": "In \"Access control settings\" set up the users and their roles."
+              },
+              {
+                "tr": "\"Overview\" sayfasını kontrol edip sihirbazı \"Finish\" ile bitirin.",
+                "en": "Check the \"Overview\" page and end the wizard with \"Finish\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://cache.industry.siemens.com/dl/files/989/110004989/att_1372640/v2/LOGO9_GettingStarted_en.pdf"
+          }
+        ],
+        "password": {
+          "tr": "LOGO! 9 ve LOGO! TDE ilk açılışta bir yönetici parolası ister; parola atanmadan cihaz kullanılamaz. Kullanıcı yönetimi açıksa Admin, Maintainer, Operator ve Viewer rolleri vardır; Viewer yalnızca izler.",
+          "en": "The LOGO! 9 and the LOGO! TDE ask for an administrator password at first start; the device cannot be used until one is assigned. With user management there are the roles Admin, Maintainer, Operator and Viewer; a Viewer can only watch."
+        },
         "note": {
-          "tr": "Web sunucusunun önce projede açılması gerekir; uzaktan ekran kapsamı doğrulanmadı.",
-          "en": "The web server has to be enabled in the project first; what the remote view covers is not confirmed."
+          "tr": "LOGO! 9 için VNC özelliği bulunamadı; ekran tarayıcıda açılır. HTTPS 443 portunu, HTTP 80 portunu kullanır; HTTP şifresizdir, HTTPS'i seçin. Sihirbaz erken kapatılırsa aynı cihaz için yeniden açılmaz. O durumda ayarlar \"Tools > Transfer > Access control\" ve \"Tools > Transfer > Certificate Settings\" menülerinden yapılır. Başlangıç kılavuzu bu ayarların cihaza nasıl aktarıldığını anlatmaz; LOGO!Soft Comfort yardımına bakın.",
+          "en": "No VNC function was found for the LOGO! 9; the display opens in a browser. HTTPS uses port 443 and HTTP port 80; HTTP is not encrypted, so choose HTTPS. If the wizard is closed early, it does not open again for the same device. The settings are then made with \"Tools > Transfer > Access control\" and \"Tools > Transfer > Certificate Settings\". The getting started guide does not explain how these settings are transferred to the device; see the LOGO!Soft Comfort help."
         }
       },
       "sources": [
@@ -423,6 +538,10 @@
         {
           "title": "RS: 6ED1052-1FB08-0BA3",
           "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/0838488"
+        },
+        {
+          "title": "LOGO! 9 Getting Started, 07/2026",
+          "url": "https://cache.industry.siemens.com/dl/files/989/110004989/att_1372640/v2/LOGO9_GettingStarted_en.pdf"
         }
       ],
       "models": [

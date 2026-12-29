@@ -1643,8 +1643,8 @@
         "method": "none",
         "evidence": "unverified",
         "note": {
-          "tr": "Uzaktan ekran bilgisi bulunamadı.",
-          "en": "No information on remote viewing was found."
+          "tr": "CP405 ve CP408 kılavuzunda VNC veya başka bir uzak ekran geçmez. CP410 ile CP450 arasındaki tiplerin kılavuzları açılmadı. Bu seri için uzak ekran yolu bulunamadı.",
+          "en": "The CP405 and CP408 manual does not mention VNC or any other remote screen. The manuals of the CP410 to CP450 types were not opened. No way to get a remote screen was found for this series."
         }
       },
       "sources": [
@@ -2122,10 +2122,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Bu Linux tabanlı tiplerin VNC ayarı üretici belgesinden okunmadı.",
-            "en": "The VNC setting of these Linux based types was not read in a vendor document."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -2135,10 +2135,102 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranda boş bir yere birkaç saniye basılı tutun.",
+                "en": "Press and hold an empty part of the screen for a few seconds."
+              },
+              {
+                "tr": "Açılan menüden \"Show system settings\" seçin.",
+                "en": "Choose \"Show system settings\" from the menu that opens."
+              },
+              {
+                "tr": "Sorulursa \"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\" if you are asked."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine dokunun.",
+                "en": "Touch the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Tarayıcıdan aç",
+              "en": "From a browser"
+            },
+            "steps": [
+              {
+                "tr": "Tarayıcıda https://PANEL_IP/machine_config adresini açın.",
+                "en": "Open https://PANEL_IP/machine_config in a browser."
+              },
+              {
+                "tr": "Adresin panele ait olduğundan eminseniz sertifika uyarısını geçin.",
+                "en": "Pass the certificate warning if you are sure the address belongs to the panel."
+              },
+              {
+                "tr": "\"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\"."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine basın.",
+                "en": "Press the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          }
+        ],
+        "password": {
+          "tr": "\"Authentication\" ile VNC'ye özel bir parola verilir. Panelin sistem parolaları VNC için yalnızca \"Encryption\" açıkken kullanılabilir. Varsayılan hesaplar admin/admin ve user/user'dır; değiştirin. Ayrı bir izleme parolası yoktur, \"View only\" seçeneği vardır. Uzunluk kuralı bulunamadı.",
+          "en": "\"Authentication\" sets a password for VNC only. The panel's system passwords can be used for VNC only while \"Encryption\" is on. The default accounts are admin/admin and user/user; change them. There is no separate view password, but there is a \"View only\" option. No length rule was found."
+        },
         "note": {
-          "tr": "VNC ve 5900 portu bu kuşak için yalnızca üçüncü taraf bilgisidir.",
-          "en": "VNC and port 5900 come only from a third party for this generation."
+          "tr": "BSP v1.0.44 veya sonrası gerekir. \"Encryption\" açık olursa çoğu VNC istemcisi bağlanamaz; yeni yazılımlarda açık gelebilir (ABB için doğrulanmadı). \"Multiple clients\" kapalıysa yeni bağlantı öncekini keser. ABB, iş bitince VNC'nin kapatılmasını ve otomatik başlatmanın kullanılmamasını önerir. PB610-B ile yapılmış 2015 dönemi projelerde bu panellerde VNC desteklenmez. PB610 2.8.0.424 ve BSP V2.31 öncesinde bilinen güvenlik açıkları vardır; güncelleyin.",
+          "en": "BSP v1.0.44 or later is needed. With \"Encryption\" on, most VNC clients cannot connect; it may be on by default in newer software (not confirmed for ABB). With \"Multiple clients\" off, a new connection cuts the earlier one. ABB advises switching VNC off after use and not using automatic start. Projects of the 2015 era made with PB610-B do not support VNC on these panels. Versions before PB610 2.8.0.424 and BSP V2.31 have known security flaws; update them."
         }
       },
       "sources": [
@@ -2161,6 +2253,18 @@
         {
           "title": "Panel Builder 600 manual 3ADR059056M0201",
           "url": "https://library.e.abb.com/public/5feefbf93843477e8dcc8b33720614b2/3ADR059056M0201_PB610-B_Panel_Builder_600_EN.pdf"
+        },
+        {
+          "title": "ABB PB610 manual, rev. 2.08 (3ADR010277, distributor copy that was read)",
+          "url": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+        },
+        {
+          "title": "ABB security advisory 3ADR010377",
+          "url": "https://library.e.abb.com/public/b0021d2ab9ba4e3ab14d7c2796f5908e/ABB-Advisory_3ADR010377_2.pdf"
+        },
+        {
+          "title": "Exor JMobile manual: Services (origin of the PB610 software, not ABB)",
+          "url": "https://doc.exorint.net/jmobile/v4.07/en/Content/Manual/System%20Settings%20(Linux)/Services.htm"
         }
       ],
       "models": [
@@ -2447,11 +2551,145 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "max_clients": 1,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "CP6407, CP6410, CP6415: panelden aç",
+              "en": "CP6407, CP6410, CP6415: on the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranda boş bir yere birkaç saniye basılı tutun.",
+                "en": "Press and hold an empty part of the screen for a few seconds."
+              },
+              {
+                "tr": "Açılan menüden \"Show system settings\" seçin.",
+                "en": "Choose \"Show system settings\" from the menu that opens."
+              },
+              {
+                "tr": "Sorulursa \"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\" if you are asked."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine dokunun.",
+                "en": "Touch the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "CP6407, CP6410, CP6415: tarayıcıdan aç",
+              "en": "CP6407, CP6410, CP6415: from a browser"
+            },
+            "steps": [
+              {
+                "tr": "Tarayıcıda https://PANEL_IP/machine_config adresini açın.",
+                "en": "Open https://PANEL_IP/machine_config in a browser."
+              },
+              {
+                "tr": "Adresin panele ait olduğundan eminseniz sertifika uyarısını geçin.",
+                "en": "Pass the certificate warning if you are sure the address belongs to the panel."
+              },
+              {
+                "tr": "\"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\"."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine basın.",
+                "en": "Press the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "CP620 - CP676 (Windows CE): projeden aç",
+              "en": "CP620 to CP676 (Windows CE): in the project"
+            },
+            "steps": [
+              {
+                "tr": "PB610'da \"ProjectView\" altından \"Project properties\" bölümünü açın.",
+                "en": "In PB610 open \"Project properties\" under \"ProjectView\"."
+              },
+              {
+                "tr": "\"Plug-in\" bölümünde \"VNC Server\" değerini true yapın.",
+                "en": "In the \"Plug-in\" section set \"VNC Server\" to true."
+              },
+              {
+                "tr": "Aynı bölümde \"Developer Tools\" değerini true yapın.",
+                "en": "In the same section set \"Developer Tools\" to true."
+              },
+              {
+                "tr": "Paneldeki runtime yazılımını güncelleyin ve projeyi indirin.",
+                "en": "Update the runtime on the panel and download the project."
+              },
+              {
+                "tr": "Panelde ekrana yaklaşık 3 saniye basılı tutun.",
+                "en": "Press and hold the panel's screen for about 3 seconds."
+              },
+              {
+                "tr": "\"Developer tools\" > \"Launch VNC\" seçin.",
+                "en": "Choose \"Developer tools\" > \"Launch VNC\"."
+              },
+              {
+                "tr": "\"Options\" sekmesinde bir parola verin.",
+                "en": "Set a password on the \"Options\" tab."
+              },
+              {
+                "tr": "\"Control\" sekmesinden sunucuyu başlatın ve \"OK\" düğmesine dokunun.",
+                "en": "Start the server on the \"Control\" tab and touch \"OK\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://library.e.abb.com/public/44134122d24a4c97ae7cacba6effb7a5/AN00235-CP600_HMI_Enabling_the_VNC_Server_Rev_A_EN.pdf"
+          }
+        ],
+        "password": {
+          "tr": "CP620 - CP676'da VNC parolası başlangıçta boştur; mutlaka bir parola verin. Bunu yazmak için panele USB klavye gerekebilir. CP64xx'te \"Authentication\" ile VNC'ye özel parola verilir; sistem parolaları VNC için yalnızca \"Encryption\" açıkken kullanılabilir. Varsayılan hesaplar admin/admin ve user/user'dır; değiştirin. Uzunluk kuralı bulunamadı.",
+          "en": "On the CP620 to CP676 the VNC password is empty at first; always set one. A USB keyboard on the panel may be needed to type it. On the CP64xx \"Authentication\" sets a password for VNC only; the system passwords can be used for VNC only while \"Encryption\" is on. The default accounts are admin/admin and user/user; change them. No length rule was found."
+        },
         "note": {
-          "tr": "Belge Windows CE kuşağı içindir. CP64xx tiplerinde VNC ayarı okunmadı.",
-          "en": "The document is about the Windows CE generation. The VNC setting of CP64xx types was not read."
+          "tr": "CP620 - CP676 aynı anda tek istemci kabul eder ve PB610 1.90 veya sonrası gerekir. İndirmeden sonraki ilk açılışta VNC penceresi kendiliğinden gelir. \"Advanced\" sekmesinde \"Autostart\" seçilmezse VNC yeniden başlatmadan sonra açılmaz. ABB otomatik başlatmayı önermez; iş bitince VNC'yi kapatın. CP64xx'te BSP v1.0.44 veya sonrası gerekir; \"Encryption\" kapalı kalmalıdır ve \"Multiple clients\" kapalıysa yeni bağlantı öncekini keser. PB610 2.8.0.424 ve BSP V2.31 öncesinde bilinen güvenlik açıkları vardır; güncelleyin.",
+          "en": "The CP620 to CP676 accept one client at a time and need PB610 1.90 or later. At the first start after the download the VNC window opens by itself. Unless \"Autostart\" is chosen on the \"Advanced\" tab, VNC does not start after a restart. ABB does not advise automatic start; switch VNC off after use. The CP64xx need BSP v1.0.44 or later; \"Encryption\" must stay off, and with \"Multiple clients\" off a new connection cuts the earlier one. Versions before PB610 2.8.0.424 and BSP V2.31 have known security flaws; update them."
         }
       },
       "sources": [
@@ -2494,6 +2732,18 @@
         {
           "title": "Proax product page CP665-WEB",
           "url": "https://proax.ca/en/product/690988/abb1sap565200r0001"
+        },
+        {
+          "title": "ABB PB610 manual, rev. 2.08 (3ADR010277, distributor copy that was read)",
+          "url": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+        },
+        {
+          "title": "ABB application note AN00235: CP600 HMI - Enabling the VNC Server",
+          "url": "https://library.e.abb.com/public/44134122d24a4c97ae7cacba6effb7a5/AN00235-CP600_HMI_Enabling_the_VNC_Server_Rev_A_EN.pdf"
+        },
+        {
+          "title": "ABB security advisory 3ADR010377",
+          "url": "https://library.e.abb.com/public/b0021d2ab9ba4e3ab14d7c2796f5908e/ABB-Advisory_3ADR010377_2.pdf"
         }
       ],
       "models": [
@@ -3067,10 +3317,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Bu kuşağın VNC ayarı üretici belgesinden okunmadı.",
-            "en": "The VNC setting of this generation was not read in a vendor document."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -3080,10 +3330,102 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç",
+              "en": "On the panel"
+            },
+            "steps": [
+              {
+                "tr": "Ekranda boş bir yere birkaç saniye basılı tutun.",
+                "en": "Press and hold an empty part of the screen for a few seconds."
+              },
+              {
+                "tr": "Açılan menüden \"Show system settings\" seçin.",
+                "en": "Choose \"Show system settings\" from the menu that opens."
+              },
+              {
+                "tr": "Sorulursa \"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\" if you are asked."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine dokunun.",
+                "en": "Touch the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Tarayıcıdan aç",
+              "en": "From a browser"
+            },
+            "steps": [
+              {
+                "tr": "Tarayıcıda https://PANEL_IP/machine_config adresini açın.",
+                "en": "Open https://PANEL_IP/machine_config in a browser."
+              },
+              {
+                "tr": "Adresin panele ait olduğundan eminseniz sertifika uyarısını geçin.",
+                "en": "Pass the certificate warning if you are sure the address belongs to the panel."
+              },
+              {
+                "tr": "\"admin\" kullanıcısıyla oturum açın.",
+                "en": "Log in as \"admin\"."
+              },
+              {
+                "tr": "\"Services\" sayfasını açın.",
+                "en": "Open the \"Services\" page."
+              },
+              {
+                "tr": "Sağ üstteki düzenleme düğmesine basın.",
+                "en": "Press the edit button at the top right."
+              },
+              {
+                "tr": "\"VNC Service\" hizmetini açın.",
+                "en": "Switch on \"VNC Service\"."
+              },
+              {
+                "tr": "\"Authentication\" altında VNC'ye özel bir parola verin.",
+                "en": "Set a password for VNC under \"Authentication\"."
+              },
+              {
+                "tr": "\"Encryption\" seçeneğini kapalı bırakın.",
+                "en": "Leave \"Encryption\" off."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+          }
+        ],
+        "password": {
+          "tr": "\"Authentication\" ile VNC'ye özel bir parola verilir. Panelin sistem parolaları VNC için yalnızca \"Encryption\" açıkken kullanılabilir. Varsayılan hesaplar admin/admin ve user/user'dır; değiştirin. Ayrı bir izleme parolası yoktur, \"View only\" seçeneği vardır. Uzunluk kuralı bulunamadı.",
+          "en": "\"Authentication\" sets a password for VNC only. The panel's system passwords can be used for VNC only while \"Encryption\" is on. The default accounts are admin/admin and user/user; change them. There is no separate view password, but there is a \"View only\" option. No length rule was found."
+        },
         "note": {
-          "tr": "5900 portu üçüncü taraf bilgisidir. Sistem ayarları sayfasındaki fabrika parolası değiştirilmelidir.",
-          "en": "Port 5900 comes from a third party. The factory password of the system settings page should be changed."
+          "tr": "BSP v1.0.44 veya sonrası gerekir. \"Encryption\" açık olursa çoğu VNC istemcisi bağlanamaz; yeni yazılımlarda açık gelebilir (ABB için doğrulanmadı). \"Multiple clients\" kapalıysa yeni bağlantı öncekini keser. ABB, iş bitince VNC'nin kapatılmasını ve otomatik başlatmanın kullanılmamasını önerir. PB610 2.8.0.424 ve BSP V2.31 öncesinde bilinen güvenlik açıkları vardır; güncelleyin.",
+          "en": "BSP v1.0.44 or later is needed. With \"Encryption\" on, most VNC clients cannot connect; it may be on by default in newer software (not confirmed for ABB). With \"Multiple clients\" off, a new connection cuts the earlier one. ABB advises switching VNC off after use and not using automatic start. Versions before PB610 2.8.0.424 and BSP V2.31 have known security flaws; update them."
         }
       },
       "sources": [
@@ -3110,6 +3452,18 @@
         {
           "title": "JMobile port list",
           "url": "https://doc.exorint.net/jmobile/v4.07/en/Content/Manual/Ports%20Firewalling.htm"
+        },
+        {
+          "title": "ABB PB610 manual, rev. 2.08 (3ADR010277, distributor copy that was read)",
+          "url": "https://www.ecdcontrols.com/resource/products/abb-pb610-panel-builder-600-manual-04-29-20-414.pdf"
+        },
+        {
+          "title": "ABB security advisory 3ADR010377",
+          "url": "https://library.e.abb.com/public/b0021d2ab9ba4e3ab14d7c2796f5908e/ABB-Advisory_3ADR010377_2.pdf"
+        },
+        {
+          "title": "Exor JMobile manual: Services (origin of the PB610 software, not ABB)",
+          "url": "https://doc.exorint.net/jmobile/v4.07/en/Content/Manual/System%20Settings%20(Linux)/Services.htm"
         }
       ],
       "models": [

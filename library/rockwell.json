@@ -3451,8 +3451,8 @@
         "method": "none",
         "evidence": "unverified",
         "note": {
-          "tr": "Uzaktan ekran yolu bulunmadı.",
-          "en": "No remote screen route was found."
+          "tr": "Bu eski 2711 serisi için VNC sunucusunu anlatan bir belge bulunamadı. Bu, olmadığının kanıtı değildir. PanelView Plus için yazılan adımlar bu panelde geçerli değildir.",
+          "en": "No document describing a VNC server was found for this old 2711 series. That is not proof that there is none. The steps for the PanelView Plus do not apply to this panel."
         }
       },
       "sources": [
@@ -3720,21 +3720,71 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
-            "en": "No way to view a screen remotely was found."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
       "screen": {
-        "method": "none",
-        "evidence": "unverified",
+        "method": "vnc",
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelin ayar ekranından açma",
+              "en": "Switch on in the panel settings"
+            },
+            "steps": [
+              {
+                "tr": "Panelde ana ayar ekranına gidin.",
+                "en": "Go to the main configuration screen on the panel."
+              },
+              {
+                "tr": "\"Terminal Setting\" düğmesine basın.",
+                "en": "Press \"Terminal Setting\"."
+              },
+              {
+                "tr": "\"Communication\" düğmesine basın.",
+                "en": "Press \"Communication\"."
+              },
+              {
+                "tr": "\"VNC Settings\" düğmesine basın.",
+                "en": "Press \"VNC Settings\"."
+              },
+              {
+                "tr": "\"Server\" satırında \"Enable / Disable\" düğmesine basın. Durum \"Enabled\" olmalıdır.",
+                "en": "Press \"Enable / Disable\" in the \"Server\" row. The status must read \"Enabled\"."
+              },
+              {
+                "tr": "\"Access\" satırını \"View-Only\" olarak bırakın. Uzaktan kumanda gerekiyorsa \"Control\" seçin.",
+                "en": "Leave the \"Access\" row at \"View-Only\". Choose \"Control\" only if remote operation is needed."
+              },
+              {
+                "tr": "Seçtiğiniz erişim türünün altındaki \"Reset Password\" düğmesine basın.",
+                "en": "Press \"Reset Password\" under the access type you chose."
+              },
+              {
+                "tr": "Parolayı iki kez yazın ve \"Enter\" tuşuna basın.",
+                "en": "Type the password twice and press \"Enter\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://manuals.plus/m/39de053c74eda6df1b8c6ae45242e09839dab73802ab78329061a7dcf9adef5a_optim.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Fabrika çıkışında parola yoktur ve parola girilmeden bağlantı kurulamaz. İzleme ve kumanda için ayrı parola vardır. İkisi de en çok 7 karakterdir. İzleme parolası harf ve rakamdan oluşur. Kumanda parolasında _ $ - ! işaretlerinden en az biri bulunmalıdır.",
+          "en": "There is no factory password, and no connection is possible until one is set. Viewing and control have separate passwords. Both have at most 7 characters. The view password uses letters and digits. The control password needs at least one of the characters _ $ - !."
+        },
         "note": {
-          "tr": "Araştırma notlarında uzaktan ekran yolu geçmiyor.",
-          "en": "The research notes contain no remote screen route."
+          "tr": "Aynı anda tek bağlantı kabul edilir. VNC ayarını değiştirmek açık bağlantıyı keser. Firmware güncellemesi VNC ayarlarını ve parolayı siler. Unutulan parola okunamaz; paneli sıfırlamak uygulamaları da siler. Eski donanımda VNC 4.011 ile 7.011 arası firmware sürümlerinde vardır. Yeni donanımda (T4T C serisi, T7T ve T10T B serisi) 8.012 veya üstü gerekir; 8.011 ile gelen panelde önce firmware güncelleyin. Üretici yalnızca izleme erişiminin açılmasını önerir. Kılavuz port numarasını yazmaz.",
+          "en": "Only one connection is accepted at a time. Changing a VNC setting closes the open connection. A firmware update clears the VNC settings and the password. A forgotten password cannot be read back, and a reset of the panel also deletes the applications. On older hardware VNC exists in firmware 4.011 to 7.011. Newer hardware (T4T series C, T7T and T10T series B) needs 8.012 or later; a panel delivered with 8.011 must be updated first. The vendor advises enabling view-only access only. The manual does not give the port number."
         }
       },
       "sources": [
@@ -3761,6 +3811,18 @@
         {
           "title": "RS product page 2711R-T10T",
           "url": "https://uk.rs-online.com/web/p/hmi-displays/8937783"
+        },
+        {
+          "title": "Rockwell 2711R-UM001H, PanelView 800 user manual (April 2021, copy), pages 89-93",
+          "url": "https://manuals.plus/m/39de053c74eda6df1b8c6ae45242e09839dab73802ab78329061a7dcf9adef5a_optim.pdf"
+        },
+        {
+          "title": "Rockwell release note, November 2023: VNC on the PanelView 800 by series and firmware",
+          "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=62879"
+        },
+        {
+          "title": "Henry Pump, PanelView 800 VNC setup (user guide)",
+          "url": "https://henry-pump.github.io/new-hire/tasks/new-hire-task2.html"
         }
       ],
       "models": [
@@ -3997,10 +4059,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "VNC ile görüntülenir; önce terminaldeki VNC Server ayarından açılmalıdır.",
-            "en": "Viewed over VNC; first enable it in the VNC Server applet of the terminal."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4012,10 +4074,60 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "max_clients": 2,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelin Windows CE denetim masasından açma",
+              "en": "Switch on in the Windows CE control panel of the terminal"
+            },
+            "steps": [
+              {
+                "tr": "FactoryTalk View ME Station içinde \"Terminal Settings\" > \"Desktop Access Setup\" yolunu açın.",
+                "en": "In FactoryTalk View ME Station open \"Terminal Settings\" > \"Desktop Access Setup\"."
+              },
+              {
+                "tr": "\"Desktop Access\" ayarını \"Allow\" yapın ve parolayı girin.",
+                "en": "Set \"Desktop Access\" to \"Allow\" and enter the password."
+              },
+              {
+                "tr": "Pencereleri kapatın ve \"Exit\" ile masaüstüne çıkın.",
+                "en": "Close the windows and press \"Exit\" to reach the desktop."
+              },
+              {
+                "tr": "Denetim masasında \"Server Config\" simgesini açın ve \"VNC Server\" sekmesine geçin.",
+                "en": "Open \"Server Config\" in the control panel and go to the \"VNC Server\" tab."
+              },
+              {
+                "tr": "\"Enable Security\" kutusunu işaretleyin. Yalnızca izleme yeterliyse \"View Only\" işaretli kalsın.",
+                "en": "Tick \"Enable Security\". Keep \"View Only\" ticked if viewing is enough."
+              },
+              {
+                "tr": "\"View-only password\" alanına izleme parolasını yazın. Kumanda gerekiyorsa \"Password\" alanını da doldurun.",
+                "en": "Enter the view password at \"View-only password\". Fill in \"Password\" as well if control is needed."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın ve servisin yeniden başlatılmasını onaylayın.",
+                "en": "Press \"OK\" and confirm the restart of the service."
+              },
+              {
+                "tr": "Denetim masasında \"Services\" simgesini açın. VNC sunucusunun düğmesine yeşil olana kadar basın.",
+                "en": "Open \"Services\" in the control panel. Press the button of the VNC server until it is green."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=104"
+          }
+        ],
+        "password": {
+          "tr": "İzleme ve kumanda için ayrı parola vardır, ikisi de en çok 7 karakterdir. Varsayılan ayarda parola yoktur ve parolasız izleme açıktır. Bu yüzden \"Enable Security\" mutlaka işaretlenmelidir. Masaüstü erişiminin fabrika parolası \"password\" sözcüğüdür, değiştirin.",
+          "en": "Viewing and control have separate passwords, both with at most 7 characters. By default there is no password and viewing without one is allowed, so \"Enable Security\" must be ticked. The factory password for desktop access is the word \"password\"; change it."
+        },
         "note": {
-          "tr": "VNC Server ayarından açılır. Varsayılan ayar parolasız izleme verebilir; parola belirleyin.",
-          "en": "Enabled in the VNC Server applet. The default may allow viewing without a password; set one."
+          "tr": "Aynı anda iki bağlantı desteklenir. VNC sunucusu ve 5900 portu fabrika çıkışında kapalıdır. \"Services\" ekranında yeşil, sunucunun çalıştığını ve açılışta kendiliğinden başladığını gösterir; kırmızı, çalışmadığını gösterir. VNC trafiği ve parola şifrelenmez. İş bitince \"Desktop Access\" ayarını yeniden \"Disallow\" yapın.",
+          "en": "Two connections at a time are supported. The VNC server and port 5900 are off from the factory. In \"Services\" green means that the server runs and starts by itself at power-up; red means that it does not run. VNC traffic and the password are not encrypted. Set \"Desktop Access\" back to \"Disallow\" when you are done."
         }
       },
       "sources": [
@@ -4038,6 +4150,34 @@
         {
           "title": "pymeu",
           "url": "https://github.com/aawilliams85/pymeu"
+        },
+        {
+          "title": "Rockwell 2711P-UM006C, PanelView Plus 6 user manual (copy), page 104: VNC server configuration",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=104"
+        },
+        {
+          "title": "Same manual, page 105: view-only access",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=105"
+        },
+        {
+          "title": "Same manual, page 106: control access",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=106"
+        },
+        {
+          "title": "Same manual, page 103: Services",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=103"
+        },
+        {
+          "title": "Same manual, page 54: desktop access",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=54"
+        },
+        {
+          "title": "Same manual, page 13: desktop access by terminal type",
+          "url": "https://www.manualsdir.com/manuals/580848/rockwell-automation-2711p-xxxx-panelview-plus-6-terminals-user-manual.html?page=13"
+        },
+        {
+          "title": "Servo Dynamics, security practices for PanelView Plus 6 and 7",
+          "url": "https://servodynamics.com.vn/security-best-practices-for-panelview-plus-6-panelview-plus-7-terminals/"
         }
       ],
       "models": [
@@ -4286,10 +4426,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "VNC ile görüntülenir; önce terminaldeki VNC Server ayarından açılmalıdır.",
-            "en": "Viewed over VNC; first enable it in the VNC Server applet of the terminal."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4301,10 +4441,90 @@
       "screen": {
         "method": "vnc",
         "port": 5900,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Windows CE çalışan tipler: Standard ve Performance Series A",
+              "en": "Types with Windows CE: Standard and Performance Series A"
+            },
+            "steps": [
+              {
+                "tr": "FactoryTalk View ME Station içinde \"Terminal Settings\" > \"Desktop Access Setup\" yolundan masaüstü erişimine izin verin ve parolayı girin.",
+                "en": "In FactoryTalk View ME Station allow desktop access under \"Terminal Settings\" > \"Desktop Access Setup\" and enter the password."
+              },
+              {
+                "tr": "Pencereleri kapatın ve \"Exit\" ile masaüstüne çıkın.",
+                "en": "Close the windows and press \"Exit\" to reach the desktop."
+              },
+              {
+                "tr": "\"Start\" > \"Settings\" > \"Control Panel\" yolunu açın.",
+                "en": "Open \"Start\" > \"Settings\" > \"Control Panel\"."
+              },
+              {
+                "tr": "\"Server Config\" simgesini açın ve \"VNC Server\" sekmesine geçin.",
+                "en": "Open \"Server Config\" and go to the \"VNC Server\" tab."
+              },
+              {
+                "tr": "\"Enable security\" kutusunu işaretleyin. Yalnızca izleme yeterliyse \"View Only (no remote control)\" işaretli kalsın.",
+                "en": "Tick \"Enable security\". Keep \"View Only (no remote control)\" ticked if viewing is enough."
+              },
+              {
+                "tr": "\"View-only password\" alanına izleme parolasını yazın. Kumanda gerekiyorsa \"Password\" alanını da doldurun.",
+                "en": "Enter the view password at \"View-only password\". Fill in \"Password\" as well if control is needed."
+              },
+              {
+                "tr": "\"OK\" düğmesine basın ve yeniden başlatma sorusunu onaylayın.",
+                "en": "Press \"OK\" and confirm the restart prompt."
+              },
+              {
+                "tr": "\"Control Panel\" içinde \"Services\" simgesini açın. \"VNC Server\" düğmesine yeşil olana kadar basın.",
+                "en": "Open \"Services\" in the \"Control Panel\". Press the \"VNC Server\" button until it is green."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://configurator.rockwellautomation.com/api/Doc/2711p-um008_-en-p.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Performance Series B (Windows 10 IoT): 12.105 ve üstü firmware",
+              "en": "Performance Series B (Windows 10 IoT): firmware 12.105 or later"
+            },
+            "steps": [
+              {
+                "tr": "Panelin firmware sürümünü kontrol edin. 12.105 sürümünden eskiyse önce güncelleyin.",
+                "en": "Check the firmware version of the panel. Update it first if it is older than 12.105."
+              },
+              {
+                "tr": "FactoryTalk View ME Station açılış ekranında \"Exit\" düğmesine basın. Denetim masası açılır.",
+                "en": "Press \"Exit\" on the startup screen of FactoryTalk View ME Station. The control panel opens."
+              },
+              {
+                "tr": "Menüden \"Services\" öğesini seçin.",
+                "en": "Choose \"Services\" in the menu."
+              },
+              {
+                "tr": "\"Remote Client Access (VNC)\" anahtarını açın.",
+                "en": "Switch on \"Remote Client Access (VNC)\"."
+              },
+              {
+                "tr": "Yönetici parolasını girin.",
+                "en": "Enter the administrator password."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://kirby-assets.roccommerce.net/files/_kirby/5/7/5/3160680.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Windows CE çalışan tiplerde izleme ve kumanda için ayrı parola vardır, ikisi de en çok 7 karakterdir. Varsayılan ayar parolasız izlemeye izin verir, bu yüzden \"Enable security\" kutusunu işaretleyin. Masaüstü erişiminin fabrika parolası \"password\" sözcüğüdür, değiştirin. Series B tipinde VNC'yi açmak için yönetici parolası gerekir. Series B için VNC parola kuralları üretici belgesinde okunamadı.",
+          "en": "On the types with Windows CE viewing and control have separate passwords, both with at most 7 characters. The default allows viewing without a password, so tick \"Enable security\". The factory password for desktop access is the word \"password\"; change it. On Series B the administrator password is needed to switch VNC on. The rules for the VNC passwords of Series B were not read in a vendor document."
+        },
         "note": {
-          "tr": "VNC Server ayarından açılır. Varsayılan ayar parolasız izleme verebilir; parola belirleyin. Performance Series B için kaynaklar çelişir, sipariş kodu ve firmware ile doğrulayın.",
-          "en": "Enabled in the VNC Server applet. The default may allow viewing without a password; set one. Sources conflict for Performance Series B; check the order code and firmware."
+          "tr": "VNC bütün tiplerde fabrika çıkışında kapalıdır. Series B tipinde 12.104 ve daha eski firmware VNC içermez. Paslanmaz çelik modellerde aynı donanım Series C adını taşır. Series B tipinde \"Ping Response (ICMP)\" ayarı da kapalı gelir, bu yüzden panel ping yanıtı vermeyebilir. Kılavuz Series B için SSH şifrelemesinden söz eder; sıradan bir VNC bağlantısının kabul edildiği doğrulanmadı. 5900 portu Windows CE çalışan tipler için okundu. 12.105 sürümünde silme ve ok tuşlarıyla ilgili bilinen hatalar vardır.",
+          "en": "VNC is off from the factory on all types. On Series B firmware 12.104 and older has no VNC. On stainless steel models the same hardware is called Series C. On Series B the setting \"Ping Response (ICMP)\" is also off from the factory, so the panel may not answer a ping. The manual mentions SSH encryption for Series B; it was not confirmed that an ordinary VNC connection is accepted. Port 5900 was read for the types with Windows CE. Version 12.105 has known problems with the backspace and arrow keys."
         }
       },
       "sources": [
@@ -4351,6 +4571,30 @@
         {
           "title": "pymeu",
           "url": "https://github.com/aawilliams85/pymeu"
+        },
+        {
+          "title": "Rockwell 2711P-UM008B, PanelView Plus 7 Performance user manual (June 2017), pages 91-108",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2711p-um008_-en-p.pdf"
+        },
+        {
+          "title": "Rockwell 2711P-UM007D, PanelView Plus 7 Standard user manual (copy), VNC server configuration",
+          "url": "https://www.easymanua.ls/allen-bradley/panelview-plus-7/manual?p=97"
+        },
+        {
+          "title": "Rockwell 2711P-UM007D (copy), desktop access",
+          "url": "https://www.easymanua.ls/allen-bradley/panelview-plus-7/manual?p=46"
+        },
+        {
+          "title": "Rockwell 2711P-UM008I, PanelView Plus 7 Performance Series B user manual (February 2022, copy), pages 159-175",
+          "url": "https://kirby-assets.roccommerce.net/files/_kirby/5/7/5/3160680.pdf"
+        },
+        {
+          "title": "Rockwell release note 12.105 (November 2022): VNC added for Series B",
+          "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=61782"
+        },
+        {
+          "title": "Rockwell release note 12.104: VNC not supported yet on Series B",
+          "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=61566"
         }
       ],
       "models": [
@@ -4706,10 +4950,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "VNC ile görüntülenir. Ayar her yeniden başlatmada kapalı konuma döner.",
-            "en": "Viewed over VNC. The setting returns to disabled after every restart."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4718,11 +4962,79 @@
       ],
       "screen": {
         "method": "vnc",
-        "port": 5900,
-        "evidence": "unverified",
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Önce projede parolaları belirleme (bir kez)",
+              "en": "First set the passwords in the project (once)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Studio 5000 View Designer ile açın.",
+                "en": "Open the project in Studio 5000 View Designer."
+              },
+              {
+                "tr": "\"Tools\" > \"Security Administration\" menüsünü açın.",
+                "en": "Open the menu \"Tools\" > \"Security Administration\"."
+              },
+              {
+                "tr": "\"VNC\" sekmesine geçin.",
+                "en": "Go to the \"VNC\" tab."
+              },
+              {
+                "tr": "İzleme için \"View-Only\" parolasını girin.",
+                "en": "Enter the \"View-Only\" password for viewing."
+              },
+              {
+                "tr": "Kumanda gerekiyorsa farklı bir \"Full-Control\" parolası girin.",
+                "en": "Enter a different \"Full-Control\" password if control is needed."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/9324-gr001_-en-p.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Sonra panelde açma (her yeniden başlatmadan sonra)",
+              "en": "Then switch on at the panel (after every restart)"
+            },
+            "steps": [
+              {
+                "tr": "Uygulama ekranında yukarı ok simgeli gezinme düğmesine basın.",
+                "en": "Press the navigation button with the up arrow on an application screen."
+              },
+              {
+                "tr": "\"Settings\" ekranında \"VNC\" öğesine dokunun.",
+                "en": "Tap \"VNC\" on the \"Settings\" screen."
+              },
+              {
+                "tr": "\"VNC Server\" için \"Enabled with View-Only access\" seçin. Uzaktan kumanda gerekiyorsa bunun yerine \"Enabled with Full-Control access\" seçin.",
+                "en": "Choose \"Enabled with View-Only access\" for \"VNC Server\". Choose \"Enabled with Full-Control access\" instead only if remote operation is needed."
+              },
+              {
+                "tr": "Pencereyi X ile kapatın.",
+                "en": "Close the window with X."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://configurator.rockwellautomation.com/api/Doc/2713p-um001_-en-p.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Parolalar projede belirlenir. İzleme ve kumanda için ayrı parola vardır. Arama özetine göre parola 6 ile 8 karakter arasındadır ve boş bırakılan parola o erişimi kapatır. İkisi de boşsa VNC kullanılamaz. İki parola aynıysa yalnızca izleme çalışır. Bu kurallar üretici sayfası açılarak doğrulanamadı.",
+          "en": "The passwords are set in the project. Viewing and control have separate passwords. According to a search excerpt a password has 6 to 8 characters, and a blank password disables that access. If both are blank, VNC cannot be used. If both are the same, only viewing works. These rules could not be confirmed by opening the vendor page."
+        },
         "note": {
-          "tr": "Kapalı, yalnız izleme ve tam kontrol kipleri vardır. Parola 6 ile 8 karakterdir. Bilgi arama alıntısından alındı.",
-          "en": "Modes are disabled, view only and full control. Passwords have 6 to 8 characters. This comes from a search excerpt."
+          "tr": "Aynı anda tek bağlantı kabul edilir. Üretici yardımının arama özetine göre panel yeniden başlayınca VNC kapalı duruma döner; bu bir arıza değildir. Paneldeki uyarıya göre VNC trafiği ve giriş bilgileri korunmaz. Port numarası hiçbir üretici belgesinde okunamadı.",
+          "en": "Only one connection is accepted at a time. According to a search excerpt of the vendor help VNC goes back to disabled when the panel restarts; this is not a fault. A warning on the panel says that VNC traffic, including login data, is not protected. The port number was not read in any vendor document."
         }
       },
       "sources": [
@@ -4757,6 +5069,34 @@
         {
           "title": "View Designer help: PanelView 5000 dimensions and DPI",
           "url": "https://www.rockwellautomation.com/en-us/docs/studio-5000-view-designer/10-00/studio-5000-view-designer-help-ditamap/-st5k--view-designer-help/select-an-hmi-device/screen-scaling-overview/panelview-5000-hmi-device-dimensions-and-dpi.html"
+        },
+        {
+          "title": "Rockwell 2713P-UM001D, PanelView 5310 user manual (March 2019), page 60",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2713p-um001_-en-p.pdf"
+        },
+        {
+          "title": "Rockwell 2715P-UM001, PanelView 5500 user manual (copy), page 64",
+          "url": "https://aut-routeco.mo.cloudinary.net/PRODUCT/DOCUMENT/PictureServer/Default.aspx/2715p-um001_-en-p.pdf"
+        },
+        {
+          "title": "Rockwell release note, View Designer 4.03: one VNC connection",
+          "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=58174&v2=58174&pdf=0"
+        },
+        {
+          "title": "Rockwell release note, View Designer 9.01: one VNC connection",
+          "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=62431&v2=62431&pdf=0"
+        },
+        {
+          "title": "View Designer help: VNC access rights (search excerpt only)",
+          "url": "https://www.rockwellautomation.com/en-us/docs/studio-5000-view-designer/10-00/studio-5000-view-designer-help-ditamap/-st5k--view-designer-help/set-security/enable-vnc-access-rights-to-an-hmi-device.html"
+        },
+        {
+          "title": "View Designer help: activate the VNC server at runtime (search excerpt only)",
+          "url": "https://www.rockwellautomation.com/en-us/docs/studio-5000-view-designer/10-00/studio-5000-view-designer-help-ditamap/-st5k--view-designer-help/use-the-runtime-application/configure-the-hmi-device/activate-the-vnc-server-at-runtime.html"
+        },
+        {
+          "title": "Rockwell 9324-GR001, View Designer guide (search excerpt only)",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/9324-gr001_-en-p.pdf"
         }
       ],
       "models": [

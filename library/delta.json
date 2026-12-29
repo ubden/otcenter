@@ -7154,8 +7154,8 @@
         "method": "none",
         "evidence": "unverified",
         "note": {
-          "tr": "Uzaktan ekran için bir yol bulunamadı.",
-          "en": "No way to view the screen remotely was found."
+          "tr": "DOP-A için VNC veya başka bir uzak ekran belgesi bulunamadı.",
+          "en": "No document on VNC or any other remote screen was found for the DOP-A."
         }
       },
       "sources": [
@@ -7447,11 +7447,11 @@
         },
         {
           "function": "screen",
-          "access": "none",
+          "access": "assisted",
           "evidence": "unverified",
           "note": {
-            "tr": "Uzaktan ekran için belgelenmiş bir yol bulunamadı.",
-            "en": "No documented way to view the screen remotely was found."
+            "tr": "Üreticinin programıyla görüntülenir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed with the program of the vendor; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -7460,11 +7460,11 @@
         "dps"
       ],
       "screen": {
-        "method": "none",
+        "method": "vendor_tool",
         "evidence": "unverified",
         "note": {
-          "tr": "Yerleşik VNC sunucusu belgesi bulunamadı.",
-          "en": "No document about a built-in VNC server was found."
+          "tr": "Panelde VNC sunucusu olduğunu gösteren bir belge bulunamadı. Arama sonuçlarındaki kılavuz özeti, Delta'nın eRemote programını DOP-B03E211, B07E415, B07E515, B08E515 ve B10E615 için anar ve önce panel yazılımının güncellenmesini ister. Kılavuzun kendisi açılamadı; açma adımları bilinmiyor. Ethernet portu olmayan S tiplerinde uzak ekran beklemeyin.",
+          "en": "No document was found that shows a VNC server in the panel. A manual excerpt in the search results names Delta's eRemote program for the DOP-B03E211, B07E415, B07E515, B08E515 and B10E615, and asks for a firmware update first. The manual itself could not be opened; the steps to switch it on are not known. Do not expect a remote screen on the S types, which have no Ethernet port."
         }
       },
       "sources": [
@@ -7491,6 +7491,10 @@
         {
           "title": "DOP-B08 user manual (mirror, search excerpt only)",
           "url": "https://manuals.online/delta/control-panel/dop-b08/user-manual/s5tu"
+        },
+        {
+          "title": "Delta eRemote manual (search excerpt only)",
+          "url": "https://www.scribd.com/document/334821746/ERemote-Manual"
         }
       ],
       "models": [
@@ -8124,10 +8128,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "VNC desteği yalnızca arama alıntısında görüldü. Panelde ve projede açılmış olmalıdır.",
-            "en": "VNC support was seen only in a search excerpt. It must be turned on in the panel and project."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -8136,16 +8140,66 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "unverified",
+        "port": 5900,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DOPSoft projesinden aç",
+              "en": "In the DOPSoft project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DOPSoft ile açın.",
+                "en": "Open the project in DOPSoft."
+              },
+              {
+                "tr": "\"Options\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"Options\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network App\" altında \"LocalHost\" sayfasına geçin.",
+                "en": "Under \"Network App\" go to the \"LocalHost\" page."
+              },
+              {
+                "tr": "\"Net App VNC\" için \"Enable\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable\" for \"Net App VNC\"."
+              },
+              {
+                "tr": "Aynı yerde kendi parolanızı verin ve portu not edin.",
+                "en": "Set your own password in the same place and note the port."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "Projeyi derleyin ve tüm ekran verisini panele indirin.",
+                "en": "Compile the project and download all screen data to the panel."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://hidroteka.lt/wp-content/uploads/2016/08/DELTA-IA_HMI_DOP-W_UM_EN_20141029.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan VNC parolası 12345678'dir; mutlaka değiştirin. Uzunluk kuralı görülmedi.",
+          "en": "The default VNC password is 12345678; always change it. No length rule was seen."
+        },
         "note": {
-          "tr": "Alıntılar varsayılan portu 5900 olarak verir ve portun değişebildiğini söyler. Varsayılan parola değiştirilmelidir.",
-          "en": "Excerpts give 5900 as the default port and say that it can be changed. The default password should be changed."
+          "tr": "Kılavuzdaki bağlantı örneği 5900 portunu kullanır. Projede başka bir port seçildiyse istemciye onu yazın. 5800 tarayıcıdan erişim için ayrılmıştır; VNC portu olarak seçmeyin. Bağlantı şifrelenmez; yalnızca güvenli ağda kullanın.",
+          "en": "The connection example in the manual uses port 5900. If another port is set in the project, type that one in the client. 5800 is reserved for browser access; do not choose it as the VNC port. The connection is not encrypted; use it only on a safe network."
         }
       },
       "sources": [
         {
           "title": "DOP-W105B/W127B/W157B instruction sheet (distributor copy)",
           "url": "https://www.wolfautomation.com/content/delta-dop-w-instructionsheet.pdf"
+        },
+        {
+          "title": "Delta DOP-W User Manual, 2014-10-29 (distributor copy)",
+          "url": "https://hidroteka.lt/wp-content/uploads/2016/08/DELTA-IA_HMI_DOP-W_UM_EN_20141029.pdf"
         }
       ],
       "models": [
@@ -8449,16 +8503,165 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
+        "max_clients": 64,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç",
+              "en": "In the DIAScreen project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (doğrulanmadı)",
+              "en": "On the panel (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine simgeler gelene kadar basılı tutun.",
+                "en": "Press and hold the top-left corner of the screen until icons appear."
+              },
+              {
+                "tr": "İlk simgeye (dişli) dokunun.",
+                "en": "Touch the first icon (gear)."
+              },
+              {
+                "tr": "Gelen soruyu \"YES\" ile onaylayın.",
+                "en": "Confirm the question with \"YES\"."
+              },
+              {
+                "tr": "\"System Setting\" sayfasını açın.",
+                "en": "Open the \"System Setting\" page."
+              },
+              {
+                "tr": "\"Network App\" sekmesine geçin.",
+                "en": "Go to the \"Network App\" tab."
+              },
+              {
+                "tr": "VNC için \"Enable\" değerini ON yapın.",
+                "en": "Set \"Enable\" to ON for VNC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "DOPSoft 4 projesinden aç (doğrulanmadı)",
+              "en": "In the DOPSoft 4 project (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DOPSoft ile açın.",
+                "en": "Open the project in DOPSoft."
+              },
+              {
+                "tr": "\"Option\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"Option\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "VNC bölümünde \"Enable\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "Parolayı değiştirin ve portu not edin.",
+                "en": "Change the password and note the port."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan parola 12345678'dir; mutlaka değiştirin. En çok 8 karakterdir. Delta büyük harf, küçük harf, rakam ve sembol (!, $, #, %) ister. Ayrı bir izleme parolası yoktur; \"Monitor mode\" tüm bağlantıları yalnızca izlemeye alır.",
+          "en": "The default password is 12345678; always change it. It has at most 8 characters. Delta asks for an upper-case letter, a lower-case letter, a number and a symbol (!, $, #, %). There is no separate view password; \"Monitor mode\" makes every connection view only."
+        },
+        "licence": {
+          "tr": "Katalogda, kablosuz bağlantıyla uzak erişim için \"Remote Access\" veri paketi (DX-TRA-9912, 12 GB) vardır. Yerel ağdaki VNC için lisans bilgisi görülmedi.",
+          "en": "The catalogue lists a \"Remote Access\" data package (DX-TRA-9912, 12 GB) for remote access over a wireless connection. No licence information was seen for VNC on the local network."
+        },
         "note": {
-          "tr": "Katalog port numarasını ve istemci sınırını vermez. Port projede ayarlanan değere göre girilmelidir.",
-          "en": "The catalogue gives neither the port number nor the client limit. Enter the port that is set in the project."
+          "tr": "VNC, DOP-103DQ ve DOP-103WQ'da vardır. Ethernet portu olmayan DOP-103BQ, DOP-103SQ ve DOP-105CQ'da yoktur. \"Multiple connection mode\" açıksa en çok 64 bağlantı olur. \"Enable TLS security protocol\" kutusunu normal VNC istemcisi için boş bırakın (denenmedi). 5800 portunu seçmeyin; tarayıcıdan erişim için ayrılmıştır. Varsayılan port 5900'dür, ama kılavuz bir notta 5902 der; projede yazan portu kullanın.",
+          "en": "The DOP-103DQ and DOP-103WQ have VNC. The DOP-103BQ, DOP-103SQ and DOP-105CQ have no Ethernet port and no VNC. With \"Multiple connection mode\" on, up to 64 connections are possible. Leave \"Enable TLS security protocol\" unticked for a normal VNC client (not tested). Do not choose port 5800; it is reserved for browser access. The default port is 5900, but one note in the manual says 5902; use the port set in the project."
         }
       },
       "sources": [
         {
           "title": "DOP-100 Series catalogue (RS copy)",
           "url": "https://assets.rs-online.com/v1695390379/Datasheets/ef456d47ccf0267a97630ef6c2978199.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+        },
+        {
+          "title": "Delta DOP-300 / DOP-100L catalogue (2026)",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/01.%20Catalog/Catalog_DOP300.pdf?dm=1756339718"
+        },
+        {
+          "title": "Delta application note 152A-P-D2412-APN008 (Ukrainian copy)",
+          "url": "https://deltaww.com.ua/pdf/dop-300-kliyent-vnc-1573?file=pdf"
+        },
+        {
+          "title": "Delta FAQ 2239: DOP-100 system menu",
+          "url": "https://www.deltaww.com/en-US/service-support/faq/2239"
+        },
+        {
+          "title": "Integrator guide: VNC and DOP-100 (Persian)",
+          "url": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+        },
+        {
+          "title": "365 Electrical: DOP-100 with VNC Viewer",
+          "url": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
         }
       ],
       "models": [
@@ -8805,16 +9008,165 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
+        "max_clients": 64,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç",
+              "en": "In the DIAScreen project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (doğrulanmadı)",
+              "en": "On the panel (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine simgeler gelene kadar basılı tutun.",
+                "en": "Press and hold the top-left corner of the screen until icons appear."
+              },
+              {
+                "tr": "İlk simgeye (dişli) dokunun.",
+                "en": "Touch the first icon (gear)."
+              },
+              {
+                "tr": "Gelen soruyu \"YES\" ile onaylayın.",
+                "en": "Confirm the question with \"YES\"."
+              },
+              {
+                "tr": "\"System Setting\" sayfasını açın.",
+                "en": "Open the \"System Setting\" page."
+              },
+              {
+                "tr": "\"Network App\" sekmesine geçin.",
+                "en": "Go to the \"Network App\" tab."
+              },
+              {
+                "tr": "VNC için \"Enable\" değerini ON yapın.",
+                "en": "Set \"Enable\" to ON for VNC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "DOPSoft 4 projesinden aç (doğrulanmadı)",
+              "en": "In the DOPSoft 4 project (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DOPSoft ile açın.",
+                "en": "Open the project in DOPSoft."
+              },
+              {
+                "tr": "\"Option\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"Option\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "VNC bölümünde \"Enable\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "Parolayı değiştirin ve portu not edin.",
+                "en": "Change the password and note the port."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan parola 12345678'dir; mutlaka değiştirin. En çok 8 karakterdir. Delta büyük harf, küçük harf, rakam ve sembol (!, $, #, %) ister. Ayrı bir izleme parolası yoktur; \"Monitor mode\" tüm bağlantıları yalnızca izlemeye alır.",
+          "en": "The default password is 12345678; always change it. It has at most 8 characters. Delta asks for an upper-case letter, a lower-case letter, a number and a symbol (!, $, #, %). There is no separate view password; \"Monitor mode\" makes every connection view only."
+        },
+        "licence": {
+          "tr": "Katalogda, kablosuz bağlantıyla uzak erişim için \"Remote Access\" veri paketi (DX-TRA-9912, 12 GB) vardır. Yerel ağdaki VNC için lisans bilgisi görülmedi.",
+          "en": "The catalogue lists a \"Remote Access\" data package (DX-TRA-9912, 12 GB) for remote access over a wireless connection. No licence information was seen for VNC on the local network."
+        },
         "note": {
-          "tr": "Katalog port numarasını ve istemci sınırını vermez. Port projede ayarlanan değere göre girilmelidir.",
-          "en": "The catalogue gives neither the port number nor the client limit. Enter the port that is set in the project."
+          "tr": "VNC, DOP-107DV, EV, EG, IV, PV, WV ve DOP-108IG'de vardır. Ethernet portu olmayan DOP-107BV, CV ve SV'de yoktur. \"Multiple connection mode\" açıksa en çok 64 bağlantı olur. \"Enable TLS security protocol\" kutusunu normal VNC istemcisi için boş bırakın (denenmedi). 5800 portunu seçmeyin; tarayıcıdan erişim için ayrılmıştır. Varsayılan port 5900'dür, ama kılavuz bir notta 5902 der; projede yazan portu kullanın.",
+          "en": "The DOP-107DV, EV, EG, IV, PV, WV and the DOP-108IG have VNC. The DOP-107BV, CV and SV have no Ethernet port and no VNC. With \"Multiple connection mode\" on, up to 64 connections are possible. Leave \"Enable TLS security protocol\" unticked for a normal VNC client (not tested). Do not choose port 5800; it is reserved for browser access. The default port is 5900, but one note in the manual says 5902; use the port set in the project."
         }
       },
       "sources": [
         {
           "title": "DOP-100 Series catalogue (RS copy)",
           "url": "https://assets.rs-online.com/v1695390379/Datasheets/ef456d47ccf0267a97630ef6c2978199.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+        },
+        {
+          "title": "Delta DOP-300 / DOP-100L catalogue (2026)",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/01.%20Catalog/Catalog_DOP300.pdf?dm=1756339718"
+        },
+        {
+          "title": "Delta application note 152A-P-D2412-APN008 (Ukrainian copy)",
+          "url": "https://deltaww.com.ua/pdf/dop-300-kliyent-vnc-1573?file=pdf"
+        },
+        {
+          "title": "Delta FAQ 2239: DOP-100 system menu",
+          "url": "https://www.deltaww.com/en-US/service-support/faq/2239"
+        },
+        {
+          "title": "Integrator guide: VNC and DOP-100 (Persian)",
+          "url": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+        },
+        {
+          "title": "365 Electrical: DOP-100 with VNC Viewer",
+          "url": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
         }
       ],
       "models": [
@@ -9441,16 +9793,165 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
+        "max_clients": 64,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç",
+              "en": "In the DIAScreen project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu işaretleyin.",
+                "en": "Tick \"Monitor mode\" if viewing only is enough."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (doğrulanmadı)",
+              "en": "On the panel (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine simgeler gelene kadar basılı tutun.",
+                "en": "Press and hold the top-left corner of the screen until icons appear."
+              },
+              {
+                "tr": "İlk simgeye (dişli) dokunun.",
+                "en": "Touch the first icon (gear)."
+              },
+              {
+                "tr": "Gelen soruyu \"YES\" ile onaylayın.",
+                "en": "Confirm the question with \"YES\"."
+              },
+              {
+                "tr": "\"System Setting\" sayfasını açın.",
+                "en": "Open the \"System Setting\" page."
+              },
+              {
+                "tr": "\"Network App\" sekmesine geçin.",
+                "en": "Go to the \"Network App\" tab."
+              },
+              {
+                "tr": "VNC için \"Enable\" değerini ON yapın.",
+                "en": "Set \"Enable\" to ON for VNC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "DOPSoft 4 projesinden aç (doğrulanmadı)",
+              "en": "In the DOPSoft 4 project (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DOPSoft ile açın.",
+                "en": "Open the project in DOPSoft."
+              },
+              {
+                "tr": "\"Option\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"Option\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "VNC bölümünde \"Enable\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "Parolayı değiştirin ve portu not edin.",
+                "en": "Change the password and note the port."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan parola 12345678'dir; mutlaka değiştirin. En çok 8 karakterdir. Delta büyük harf, küçük harf, rakam ve sembol (!, $, #, %) ister. Ayrı bir izleme parolası yoktur; \"Monitor mode\" tüm bağlantıları yalnızca izlemeye alır.",
+          "en": "The default password is 12345678; always change it. It has at most 8 characters. Delta asks for an upper-case letter, a lower-case letter, a number and a symbol (!, $, #, %). There is no separate view password; \"Monitor mode\" makes every connection view only."
+        },
+        "licence": {
+          "tr": "Katalogda, kablosuz bağlantıyla uzak erişim için \"Remote Access\" veri paketi (DX-TRA-9912, 12 GB) vardır. Yerel ağdaki VNC için lisans bilgisi görülmedi.",
+          "en": "The catalogue lists a \"Remote Access\" data package (DX-TRA-9912, 12 GB) for remote access over a wireless connection. No licence information was seen for VNC on the local network."
+        },
         "note": {
-          "tr": "Katalog port numarasını ve istemci sınırını vermez. Port projede ayarlanan değere göre girilmelidir.",
-          "en": "The catalogue gives neither the port number nor the client limit. Enter the port that is set in the project."
+          "tr": "VNC, DOP-110IS, IG, DS ve WS'de vardır. Ethernet portu olmayan DOP-110CS ve CG'de yoktur. \"Multiple connection mode\" açıksa en çok 64 bağlantı olur. \"Enable TLS security protocol\" kutusunu normal VNC istemcisi için boş bırakın (denenmedi). 5800 portunu seçmeyin; tarayıcıdan erişim için ayrılmıştır. Varsayılan port 5900'dür, ama kılavuz bir notta 5902 der. Delta'nın uygulama notu DOP-110WS'ye 5900 ile bağlanır; projede yazan portu kullanın.",
+          "en": "The DOP-110IS, IG, DS and WS have VNC. The DOP-110CS and CG have no Ethernet port and no VNC. With \"Multiple connection mode\" on, up to 64 connections are possible. Leave \"Enable TLS security protocol\" unticked for a normal VNC client (not tested). Do not choose port 5800; it is reserved for browser access. The default port is 5900, but one note in the manual says 5902. Delta's application note connects to a DOP-110WS on 5900; use the port set in the project."
         }
       },
       "sources": [
         {
           "title": "DOP-100 Series catalogue (RS copy)",
           "url": "https://assets.rs-online.com/v1695390379/Datasheets/ef456d47ccf0267a97630ef6c2978199.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+        },
+        {
+          "title": "Delta DOP-300 / DOP-100L catalogue (2026)",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/01.%20Catalog/Catalog_DOP300.pdf?dm=1756339718"
+        },
+        {
+          "title": "Delta application note 152A-P-D2412-APN008 (Ukrainian copy)",
+          "url": "https://deltaww.com.ua/pdf/dop-300-kliyent-vnc-1573?file=pdf"
+        },
+        {
+          "title": "Delta FAQ 2239: DOP-100 system menu",
+          "url": "https://www.deltaww.com/en-US/service-support/faq/2239"
+        },
+        {
+          "title": "Integrator guide: VNC and DOP-100 (Persian)",
+          "url": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+        },
+        {
+          "title": "365 Electrical: DOP-100 with VNC Viewer",
+          "url": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
         }
       ],
       "models": [
@@ -9877,16 +10378,157 @@
       ],
       "screen": {
         "method": "vnc",
+        "port": 5900,
+        "max_clients": 64,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç",
+              "en": "In the DIAScreen project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "\"Network Use\" ile VNC'nin açılacağı Ethernet portunu seçin.",
+                "en": "Use \"Network Use\" to choose the Ethernet port on which VNC is open."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Panelden aç (doğrulanmadı)",
+              "en": "On the panel (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Ekranın sol üst köşesine simgeler gelene kadar basılı tutun.",
+                "en": "Press and hold the top-left corner of the screen until icons appear."
+              },
+              {
+                "tr": "İlk simgeye (dişli) dokunun.",
+                "en": "Touch the first icon (gear)."
+              },
+              {
+                "tr": "Gelen soruyu \"YES\" ile onaylayın.",
+                "en": "Confirm the question with \"YES\"."
+              },
+              {
+                "tr": "\"System Setting\" sayfasını açın.",
+                "en": "Open the \"System Setting\" page."
+              },
+              {
+                "tr": "\"Network App\" sekmesine geçin.",
+                "en": "Go to the \"Network App\" tab."
+              },
+              {
+                "tr": "VNC için \"Enable\" değerini ON yapın.",
+                "en": "Set \"Enable\" to ON for VNC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "DOPSoft 4 projesinden aç (doğrulanmadı)",
+              "en": "In the DOPSoft 4 project (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DOPSoft ile açın.",
+                "en": "Open the project in DOPSoft."
+              },
+              {
+                "tr": "\"Option\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"Option\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "VNC bölümünde \"Enable\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "Parolayı değiştirin ve portu not edin.",
+                "en": "Change the password and note the port."
+              },
+              {
+                "tr": "Projeyi panele indirin.",
+                "en": "Download the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan parola 12345678'dir; mutlaka değiştirin. En çok 8 karakterdir. Delta büyük harf, küçük harf, rakam ve sembol (!, $, #, %) ister. Ayrı bir izleme parolası yoktur; \"Monitor mode\" tüm bağlantıları yalnızca izlemeye alır.",
+          "en": "The default password is 12345678; always change it. It has at most 8 characters. Delta asks for an upper-case letter, a lower-case letter, a number and a symbol (!, $, #, %). There is no separate view password; \"Monitor mode\" makes every connection view only."
+        },
         "note": {
-          "tr": "Katalog port numarasını ve istemci sınırını vermez. Port projede ayarlanan değere göre girilmelidir.",
-          "en": "The catalogue gives neither the port number nor the client limit. Enter the port that is set in the project."
+          "tr": "Katalog, VNC'yi DOP-112 ve DOP-115'in WX ve MX tipleri için listeler. Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu da işaretleyin. \"Multiple connection mode\" açıksa en çok 64 bağlantı olur. \"Enable TLS security protocol\" kutusunu normal VNC istemcisi için boş bırakın (denenmedi). 5800 portunu seçmeyin; tarayıcıdan erişim için ayrılmıştır. Varsayılan port 5900'dür, ama kılavuz bir notta 5902 der; projede yazan portu kullanın.",
+          "en": "The catalogue lists VNC for the WX and MX types of the DOP-112 and DOP-115. Also tick \"Monitor mode\" if viewing only is enough. With \"Multiple connection mode\" on, up to 64 connections are possible. Leave \"Enable TLS security protocol\" unticked for a normal VNC client (not tested). Do not choose port 5800; it is reserved for browser access. The default port is 5900, but one note in the manual says 5902; use the port set in the project."
         }
       },
       "sources": [
         {
           "title": "DOP-100 Series catalogue (RS copy)",
           "url": "https://assets.rs-online.com/v1695390379/Datasheets/ef456d47ccf0267a97630ef6c2978199.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+        },
+        {
+          "title": "Delta application note 152A-P-D2412-APN008 (Ukrainian copy)",
+          "url": "https://deltaww.com.ua/pdf/dop-300-kliyent-vnc-1573?file=pdf"
+        },
+        {
+          "title": "Delta FAQ 2239: DOP-100 system menu",
+          "url": "https://www.deltaww.com/en-US/service-support/faq/2239"
+        },
+        {
+          "title": "Integrator guide: VNC and DOP-100 (Persian)",
+          "url": "https://dl.waterse.ir/kasebi/perm/delta/VNC%20&%20DOP100.pdf"
+        },
+        {
+          "title": "365 Electrical: DOP-100 with VNC Viewer",
+          "url": "https://365electricalvn.com/monitor-and-control-hmi-delta-dop-100-using-vnc-viewer/"
         }
       ],
       "models": [
@@ -10186,10 +10828,10 @@
         {
           "function": "screen",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "Ethernet portu olan tiplerde yerleşik VNC sunucusu vardır. Kilit açıkken uzaktan yalnızca izlenir.",
-            "en": "Types with an Ethernet port have a built-in VNC server. With the lock on, remote users can only watch."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -10198,16 +10840,65 @@
       ],
       "screen": {
         "method": "vnc",
-        "evidence": "documented",
+        "evidence": "unverified",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden dene (doğrulanmadı)",
+              "en": "Try it in the DIAScreen project (not confirmed)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde VNC bölümü varsa \"Enable\" kutusunu işaretleyin.",
+                "en": "If the \"Remote Desktop\" tab has a VNC section, tick \"Enable\"."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          }
+        ],
+        "password": {
+          "tr": "DIAScreen'de varsayılan VNC parolası 12345678'dir; değiştirin. En çok 8 karakterdir.",
+          "en": "The default VNC password in DIAScreen is 12345678; change it. It has at most 8 characters."
+        },
         "note": {
-          "tr": "Katalog port numarasını ve istemci sınırını vermez. Port projede ayarlanan değere göre girilmelidir.",
-          "en": "The catalogue gives neither the port number nor the client limit. Enter the port that is set in the project."
+          "tr": "DIAScreen bu el terminalini destekler, ama Delta kataloğu özellikleri arasında VNC'yi saymaz. Önce DIAScreen'de VNC bölümünün açık olduğuna bakın. Yalnızca Ethernet'li HE tiplerinde denenebilir; HS tiplerinde ağ portu yoktur. DIAScreen'de varsayılan port 5900'dür.",
+          "en": "DIAScreen supports this handheld, but the Delta catalogue does not list VNC among its features. First check in DIAScreen that the VNC section is available. It can only be tried on the HE types with Ethernet; the HS types have no network port. The default port in DIAScreen is 5900."
         }
       },
       "sources": [
         {
           "title": "DOP-100 Series catalogue (RS copy)",
           "url": "https://assets.rs-online.com/v1695390379/Datasheets/ef456d47ccf0267a97630ef6c2978199.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
         }
       ],
       "models": [
@@ -10416,27 +11107,80 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Uzaktan ekran için belgelenmiş bir yol bulunamadı.",
-            "en": "No documented way to view the screen remotely was found."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
       "screen": {
-        "method": "none",
-        "evidence": "unverified",
+        "method": "vnc",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç (L serisi için doğrulanmadı)",
+              "en": "In the DIAScreen project (not confirmed for the L series)"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          }
+        ],
+        "password": {
+          "tr": "DIAScreen'de varsayılan VNC parolası 12345678'dir; değiştirin. En çok 8 karakterdir. L serisi için ayrıca doğrulanmadı.",
+          "en": "The default VNC password in DIAScreen is 12345678; change it. It has at most 8 characters. Not confirmed separately for the L series."
+        },
         "note": {
-          "tr": "VNC desteği doğrulanmadı; DOP-100 bilgisi bu aileye taşınmamalıdır.",
-          "en": "VNC support was not confirmed; DOP-100 facts must not be carried over."
+          "tr": "Delta'nın 2026 kataloğu DOP-107L ve DOP-110L için hem izleme hem kumanda amaçlı VNC sunucusu yazar. Adımlar DIAScreen V1.6.0 kılavuzundandır; kılavuz L serisinin adını anmaz. DIAScreen'de varsayılan port 5900'dür.",
+          "en": "Delta's 2026 catalogue lists a VNC server for the DOP-107L and DOP-110L, for both monitoring and control. The steps come from the DIAScreen V1.6.0 manual, which does not name the L series. The default port in DIAScreen is 5900."
         }
       },
       "sources": [
         {
           "title": "Delta HMI product portfolio (cited in the project catalogue, not opened)",
           "url": "https://www.deltaww.com/en-US/products/Touch-Panel-HMI-Human-Machine-Interfaces"
+        },
+        {
+          "title": "Delta DOP-300 / DOP-100L catalogue (2026)",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/01.%20Catalog/Catalog_DOP300.pdf?dm=1756339718"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
         }
       ],
       "models": [
@@ -10569,27 +11313,94 @@
         },
         {
           "function": "screen",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Uzaktan ekran için belgelenmiş bir yol bulunamadı.",
-            "en": "No documented way to view the screen remotely was found."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
       "project_files": [],
       "screen": {
-        "method": "none",
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 64,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "DIAScreen projesinden aç",
+              "en": "In the DIAScreen project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi DIAScreen ile açın.",
+                "en": "Open the project in DIAScreen."
+              },
+              {
+                "tr": "\"General\" > \"Configuration\" penceresini açın.",
+                "en": "Open \"General\" > \"Configuration\"."
+              },
+              {
+                "tr": "\"Network Settings\" altında \"Remote Desktop and Data Collection\" sayfasını seçin.",
+                "en": "Under \"Network Settings\" select \"Remote Desktop and Data Collection\"."
+              },
+              {
+                "tr": "\"Remote Desktop\" sekmesinde, VNC bölümündeki \"Enable\" kutusunu işaretleyin.",
+                "en": "On the \"Remote Desktop\" tab tick \"Enable\" in the VNC section."
+              },
+              {
+                "tr": "\"Password\" alanına kendi parolanızı yazın.",
+                "en": "Type your own password in the \"Password\" field."
+              },
+              {
+                "tr": "\"Network Use\" ile VNC'nin açılacağı Ethernet portunu seçin.",
+                "en": "Use \"Network Use\" to choose the Ethernet port on which VNC is open."
+              },
+              {
+                "tr": "\"OK\" ile pencereyi kapatın.",
+                "en": "Close the window with \"OK\"."
+              },
+              {
+                "tr": "\"Project\" > \"Download All\" ile projeyi panele indirin.",
+                "en": "Download the project to the panel with \"Project\" > \"Download All\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+          }
+        ],
+        "password": {
+          "tr": "Varsayılan parola 12345678'dir; mutlaka değiştirin. En çok 8 karakterdir. Delta büyük harf, küçük harf, rakam ve sembol (!, $, #, %) ister. Ayrı bir izleme parolası yoktur; \"Monitor mode\" tüm bağlantıları yalnızca izlemeye alır.",
+          "en": "The default password is 12345678; always change it. It has at most 8 characters. Delta asks for an upper-case letter, a lower-case letter, a number and a symbol (!, $, #, %). There is no separate view password; \"Monitor mode\" makes every connection view only."
+        },
+        "licence": {
+          "tr": "Katalogda uzak erişim için \"Remote Access\" veri paketleri vardır: DX-TRA-0036 (36 GB, 1 yıl) ve DX-TRA-9912 (12 GB). Yerel ağdaki VNC için lisans bilgisi görülmedi.",
+          "en": "The catalogue lists \"Remote Access\" data packages for remote access: DX-TRA-0036 (36 GB, 1 year) and DX-TRA-9912 (12 GB). No licence information was seen for VNC on the local network."
+        },
         "note": {
-          "tr": "DOP-300 için VNC bilgisi bulunamadı.",
-          "en": "No VNC information was found for DOP-300."
+          "tr": "\"Multiple connection mode\" açıksa en çok 64 bağlantı olur. Yalnızca izleme yeterliyse \"Monitor mode\" kutusunu da işaretleyin. \"Enable TLS security protocol\" kutusunu normal VNC istemcisi için boş bırakın (denenmedi). 5800 portunu seçmeyin; tarayıcıdan erişim için ayrılmıştır. Varsayılan port 5900'dür, ama kılavuz bir notta 5902 der; projede yazan portu kullanın. Projede bulut şablonu (\"Enable cloud templates\") açılırsa VNC de açılır. Bu panel, VNC istemcisi olarak başka panelleri de kendi ekranında gösterebilir.",
+          "en": "With \"Multiple connection mode\" on, up to 64 connections are possible. Also tick \"Monitor mode\" if viewing only is enough. Leave \"Enable TLS security protocol\" unticked for a normal VNC client (not tested). Do not choose port 5800; it is reserved for browser access. The default port is 5900, but one note in the manual says 5902; use the port set in the project. Switching on the cloud template in the project (\"Enable cloud templates\") also switches on VNC. This panel can also show other panels on its own screen as a VNC client."
         }
       },
       "sources": [
         {
           "title": "DOP-300S instruction sheet (mirror)",
           "url": "https://manuals.plus/m/32d037347d153640f4b2b358c4cbd237013947f4608ae60a0bacb321dd6dd2a7_optim.pdf"
+        },
+        {
+          "title": "Delta DIAScreen Software User Manual V1.6.0",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/02.%20Manual/Manual_DIAScreen.pdf?dm=1793319823"
+        },
+        {
+          "title": "Delta DOP-300 / DOP-100L catalogue (2026)",
+          "url": "https://inno-motion.files.svdcdn.com/production/downloads/05.%20Human%20Machine%20Interface/01.%20Catalog/Catalog_DOP300.pdf?dm=1756339718"
+        },
+        {
+          "title": "Delta application note 152A-P-D2412-APN008 (Ukrainian copy)",
+          "url": "https://deltaww.com.ua/pdf/dop-300-kliyent-vnc-1573?file=pdf"
         }
       ],
       "models": [
@@ -10825,8 +11636,8 @@
         "method": "none",
         "evidence": "unverified",
         "note": {
-          "tr": "Ağ portu yoktur.",
-          "en": "There is no network port."
+          "tr": "Kütüphane kaydına göre bu metin panellerinde ağ portu yoktur; seri portla çalışırlar. Bu yüzden uzak ekran beklenmez.",
+          "en": "According to the library entry these text panels have no network port; they work over serial ports. A remote screen is therefore not expected."
         }
       },
       "sources": [

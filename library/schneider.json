@@ -3580,9 +3580,54 @@
         "port": 6000,
         "max_clients": 8,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Vijeo Designer projesinde Web Gate açma",
+              "en": "Switch on Web Gate in the Vijeo Designer project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Vijeo Designer ile açın ve proje ağacında paneli seçin.",
+                "en": "Open the project in Vijeo Designer and select the panel in the project tree."
+              },
+              {
+                "tr": "Özellikler penceresinde \"Web Server\" bölümünü açın.",
+                "en": "Open the \"Web Server\" section in the properties window."
+              },
+              {
+                "tr": "\"Web Gate\" satırındaki \"...\" düğmesine basın ve \"Enable Web Gate\" kutusunu işaretleyin.",
+                "en": "Press \"...\" in the \"Web Gate\" row and tick \"Enable Web Gate\"."
+              },
+              {
+                "tr": "Aynı pencerede \"Data Sharing\" ayarının açık olduğunu kontrol edin ve port numarasını not edin.",
+                "en": "Check in the same window that \"Data Sharing\" is on and write down its port number."
+              },
+              {
+                "tr": "Uzaktan kumanda gerekiyorsa projede bir güvenlik grubu ve kullanıcı oluşturun.",
+                "en": "Create a security group and a user in the project if remote control is needed."
+              },
+              {
+                "tr": "Projeyi derleyin ve panele indirin.",
+                "en": "Build the project and download it to the panel."
+              },
+              {
+                "tr": "Bilgisayarda VijeoViewer ile veya Internet Explorer kipinde panelin IP adresini açın.",
+                "en": "On the PC open the IP address of the panel with VijeoViewer or in Internet Explorer mode."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/fr/fr/faqs/FA19160/"
+          }
+        ],
+        "password": {
+          "tr": "Ayrı bir VNC parolası yoktur. Web Gate projedeki kullanıcı ve güvenlik ayarlarını kullanır. Güvenlik açılmazsa erişim yalnızca izleme olur.",
+          "en": "There is no separate VNC password. Web Gate uses the users and security settings of the project. Without security, access is view only."
+        },
         "note": {
-          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
-          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+          "tr": "Bu bir VNC sunucusu değildir, ekran OTCenter içinde gösterilemez. Web Gate 80 ve 6000 portlarını kullanır; 6000 projede \"Data Sharing\" altında değiştirilebilir. Bir panele en çok 8 oturum bağlanır. Vijeo Designer 6.3 ile VijeoViewer programı, daha eski sürümlerde Internet Explorer 11 veya Edge içindeki IE kipi kullanılır. 5.1 öncesi sürümlerde panelde Compact Flash kart gerekir. HTTPS için üretici sayfaları çelişir: biri desteklenmediğini, diğeri 6.3 SP1 ile geldiğini yazar.",
+          "en": "This is not a VNC server, so the screen cannot be shown inside OTCenter. Web Gate uses ports 80 and 6000; 6000 can be changed in the project under \"Data Sharing\". Up to 8 sessions can connect to one panel. Vijeo Designer 6.3 uses the VijeoViewer program; older versions use Internet Explorer 11 or the IE mode of Edge. Versions before 5.1 need a Compact Flash card in the panel. Vendor pages disagree on HTTPS: one says it is not supported, another says it came with 6.3 SP1."
         }
       },
       "sources": [
@@ -3605,6 +3650,30 @@
         {
           "title": "Magelis XBT GT and XBT GK catalogue",
           "url": "https://www.slideshare.net/slideshow/magelis-xbt-gt-xbt-gk-2016/243745024"
+        },
+        {
+          "title": "Schneider FA19160, setting up Web Gate in Vijeo Designer",
+          "url": "https://www.se.com/fr/fr/faqs/FA19160/"
+        },
+        {
+          "title": "Schneider FA213724, Web Gate and Data Sharing",
+          "url": "https://www.se.com/us/en/faqs/FA213724/"
+        },
+        {
+          "title": "Schneider FA193480, control through Web Gate needs security",
+          "url": "https://www.se.com/us/en/faqs/FA193480/"
+        },
+        {
+          "title": "Schneider FAQ000279471, sessions and VijeoViewer",
+          "url": "https://www.se.com/us/en/faqs/FAQ000279471/"
+        },
+        {
+          "title": "Schneider FA271664, Web Gate with Windows 10",
+          "url": "https://www.se.com/ca/en/faqs/FA271664/"
+        },
+        {
+          "title": "Schneider FA301376, Web Gate and HTTPS, list of panels",
+          "url": "https://www.se.com/us/en/faqs/FA301376/"
         }
       ],
       "models": [
@@ -3903,9 +3972,54 @@
         "port": 6000,
         "max_clients": 8,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Vijeo Designer projesinde Web Gate açma",
+              "en": "Switch on Web Gate in the Vijeo Designer project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Vijeo Designer ile açın ve proje ağacında paneli seçin.",
+                "en": "Open the project in Vijeo Designer and select the panel in the project tree."
+              },
+              {
+                "tr": "Özellikler penceresinde \"Web Server\" bölümünü açın.",
+                "en": "Open the \"Web Server\" section in the properties window."
+              },
+              {
+                "tr": "\"Web Gate\" satırındaki \"...\" düğmesine basın ve \"Enable Web Gate\" kutusunu işaretleyin.",
+                "en": "Press \"...\" in the \"Web Gate\" row and tick \"Enable Web Gate\"."
+              },
+              {
+                "tr": "Aynı pencerede \"Data Sharing\" ayarının açık olduğunu kontrol edin ve port numarasını not edin.",
+                "en": "Check in the same window that \"Data Sharing\" is on and write down its port number."
+              },
+              {
+                "tr": "Uzaktan kumanda gerekiyorsa projede bir güvenlik grubu ve kullanıcı oluşturun.",
+                "en": "Create a security group and a user in the project if remote control is needed."
+              },
+              {
+                "tr": "Projeyi derleyin ve panele indirin.",
+                "en": "Build the project and download it to the panel."
+              },
+              {
+                "tr": "Bilgisayarda VijeoViewer ile veya Internet Explorer kipinde panelin IP adresini açın.",
+                "en": "On the PC open the IP address of the panel with VijeoViewer or in Internet Explorer mode."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/fr/fr/faqs/FA19160/"
+          }
+        ],
+        "password": {
+          "tr": "Ayrı bir VNC parolası yoktur. Web Gate projedeki kullanıcı ve güvenlik ayarlarını kullanır. Güvenlik açılmazsa erişim yalnızca izleme olur.",
+          "en": "There is no separate VNC password. Web Gate uses the users and security settings of the project. Without security, access is view only."
+        },
         "note": {
-          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
-          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+          "tr": "Bu bir VNC sunucusu değildir, ekran OTCenter içinde gösterilemez. Web Gate 80 ve 6000 portlarını kullanır; 6000 projede \"Data Sharing\" altında değiştirilebilir. Bir panele en çok 8 oturum bağlanır. Vijeo Designer 6.3 ile VijeoViewer programı, daha eski sürümlerde Internet Explorer 11 veya Edge içindeki IE kipi kullanılır. HTTPS için üretici sayfaları çelişir: biri desteklenmediğini, diğeri 6.3 SP1 ile geldiğini yazar.",
+          "en": "This is not a VNC server, so the screen cannot be shown inside OTCenter. Web Gate uses ports 80 and 6000; 6000 can be changed in the project under \"Data Sharing\". Up to 8 sessions can connect to one panel. Vijeo Designer 6.3 uses the VijeoViewer program; older versions use Internet Explorer 11 or the IE mode of Edge. Vendor pages disagree on HTTPS: one says it is not supported, another says it came with 6.3 SP1."
         }
       },
       "sources": [
@@ -3944,6 +4058,30 @@
         {
           "title": "Schneider product range: Harmony GTO",
           "url": "https://www.se.com/vn/en/product-range/61397"
+        },
+        {
+          "title": "Schneider FA19160, setting up Web Gate in Vijeo Designer",
+          "url": "https://www.se.com/fr/fr/faqs/FA19160/"
+        },
+        {
+          "title": "Schneider FA213724, Web Gate and Data Sharing",
+          "url": "https://www.se.com/us/en/faqs/FA213724/"
+        },
+        {
+          "title": "Schneider FA193480, control through Web Gate needs security",
+          "url": "https://www.se.com/us/en/faqs/FA193480/"
+        },
+        {
+          "title": "Schneider FAQ000279471, sessions and VijeoViewer",
+          "url": "https://www.se.com/us/en/faqs/FAQ000279471/"
+        },
+        {
+          "title": "Schneider FA271664, Web Gate with Windows 10",
+          "url": "https://www.se.com/ca/en/faqs/FA271664/"
+        },
+        {
+          "title": "Schneider FA301376, Web Gate and HTTPS, list of panels",
+          "url": "https://www.se.com/us/en/faqs/FA301376/"
         }
       ],
       "models": [
@@ -4367,10 +4505,78 @@
         "method": "vendor_tool",
         "port": 6000,
         "max_clients": 8,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Vijeo Designer projesinde Web Gate açma",
+              "en": "Switch on Web Gate in the Vijeo Designer project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Vijeo Designer ile açın ve proje ağacında paneli seçin.",
+                "en": "Open the project in Vijeo Designer and select the panel in the project tree."
+              },
+              {
+                "tr": "Özellikler penceresinde \"Web Server\" bölümünü açın.",
+                "en": "Open the \"Web Server\" section in the properties window."
+              },
+              {
+                "tr": "\"Web Gate\" satırındaki \"...\" düğmesine basın ve \"Enable Web Gate\" kutusunu işaretleyin.",
+                "en": "Press \"...\" in the \"Web Gate\" row and tick \"Enable Web Gate\"."
+              },
+              {
+                "tr": "Aynı pencerede \"Data Sharing\" ayarının açık olduğunu kontrol edin ve port numarasını not edin.",
+                "en": "Check in the same window that \"Data Sharing\" is on and write down its port number."
+              },
+              {
+                "tr": "Uzaktan kumanda gerekiyorsa projede bir güvenlik grubu ve kullanıcı oluşturun.",
+                "en": "Create a security group and a user in the project if remote control is needed."
+              },
+              {
+                "tr": "Projeyi derleyin ve panele indirin.",
+                "en": "Build the project and download it to the panel."
+              },
+              {
+                "tr": "Bilgisayarda VijeoViewer ile veya Internet Explorer kipinde panelin IP adresini açın.",
+                "en": "On the PC open the IP address of the panel with VijeoViewer or in Internet Explorer mode."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/fr/fr/faqs/FA19160/"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Yalnızca Windows çalışan Open Box tiplerinde: VNC sunucusu kurma",
+              "en": "Only on Open Box types with Windows: install a VNC server"
+            },
+            "steps": [
+              {
+                "tr": "Kutu modülünün sipariş kodunun HMIG5U ile başladığını kontrol edin. Bu tiplerde Windows çalışır.",
+                "en": "Check that the order code of the box module starts with HMIG5U. These types run Windows."
+              },
+              {
+                "tr": "Ek program kurulabilir mi, makine üreticisine sorun.",
+                "en": "Ask the machine builder whether extra software may be installed."
+              },
+              {
+                "tr": "İzin varsa genel endüstriyel bilgisayar için yazılan VNC adımlarını uygulayın.",
+                "en": "If it is allowed, follow the VNC steps for a general industrial PC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.se.com/us/en/faqs/FA367972/"
+          }
+        ],
+        "password": {
+          "tr": "Ayrı bir VNC parolası yoktur. Web Gate projedeki kullanıcı ve güvenlik ayarlarını kullanır. Güvenlik açılmazsa erişim yalnızca izleme olur.",
+          "en": "There is no separate VNC password. Web Gate uses the users and security settings of the project. Without security, access is view only."
+        },
         "note": {
-          "tr": "Vijeo Designer projelerinde WebGate kullanılır. Operator Terminal Expert için bir üretici özeti GTU'da 5 Web Viewer oturumu verir.",
-          "en": "Vijeo Designer projects use WebGate. For Operator Terminal Expert a vendor excerpt gives 5 Web Viewer sessions on the GTU."
+          "tr": "Web Gate bir VNC sunucusu değildir, ekran OTCenter içinde gösterilemez. Web Gate 80 ve 6000 portlarını kullanır; 6000 projede \"Data Sharing\" altında değiştirilebilir. Bir panele en çok 8 oturum bağlanır. Vijeo Designer 6.3 ile VijeoViewer programı, daha eski sürümlerde Internet Explorer 11 veya Edge içindeki IE kipi kullanılır. HTTPS için üretici sayfaları çelişir: biri desteklenmediğini, diğeri 6.3 SP1 ile geldiğini yazar. Open Box tiplerinden HMIG5U Windows XP, HMIG5U2 Windows 7 tabanlıdır; ikisi de eskidir. HMIG5U21 ve HMIG5U22 Windows 10 IoT çalıştırır. Bu kutulara VNC sunucusu kurulabileceğini yazan bir üretici belgesi bulunamadı.",
+          "en": "Web Gate is not a VNC server, so the screen cannot be shown inside OTCenter. Web Gate uses ports 80 and 6000; 6000 can be changed in the project under \"Data Sharing\". Up to 8 sessions can connect to one panel. Vijeo Designer 6.3 uses the VijeoViewer program; older versions use Internet Explorer 11 or the IE mode of Edge. Vendor pages disagree on HTTPS: one says it is not supported, another says it came with 6.3 SP1. Among the Open Box types HMIG5U is based on Windows XP and HMIG5U2 on Windows 7; both are old. HMIG5U21 and HMIG5U22 run Windows 10 IoT. No vendor document was found that says a VNC server may be installed on these boxes."
         }
       },
       "sources": [
@@ -4405,6 +4611,34 @@
         {
           "title": "HMIDT752 data sheet",
           "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT752_DATASHEET_US_en_US-2489220.pdf"
+        },
+        {
+          "title": "Schneider FA19160, setting up Web Gate in Vijeo Designer",
+          "url": "https://www.se.com/fr/fr/faqs/FA19160/"
+        },
+        {
+          "title": "Schneider FA213724, Web Gate and Data Sharing",
+          "url": "https://www.se.com/us/en/faqs/FA213724/"
+        },
+        {
+          "title": "Schneider FA193480, control through Web Gate needs security",
+          "url": "https://www.se.com/us/en/faqs/FA193480/"
+        },
+        {
+          "title": "Schneider FAQ000279471, sessions and VijeoViewer",
+          "url": "https://www.se.com/us/en/faqs/FAQ000279471/"
+        },
+        {
+          "title": "Schneider FA271664, Web Gate with Windows 10",
+          "url": "https://www.se.com/ca/en/faqs/FA271664/"
+        },
+        {
+          "title": "Schneider FA301376, Web Gate and HTTPS, list of panels",
+          "url": "https://www.se.com/us/en/faqs/FA301376/"
+        },
+        {
+          "title": "Schneider FA367972, operating systems of the Open Box modules",
+          "url": "https://www.se.com/us/en/faqs/FA367972/"
         }
       ],
       "models": [
@@ -4645,10 +4879,55 @@
         "method": "vendor_tool",
         "port": 6000,
         "max_clients": 8,
-        "evidence": "unverified",
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Vijeo Designer projesinde Web Gate açma",
+              "en": "Switch on Web Gate in the Vijeo Designer project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Vijeo Designer ile açın ve proje ağacında paneli seçin.",
+                "en": "Open the project in Vijeo Designer and select the panel in the project tree."
+              },
+              {
+                "tr": "Özellikler penceresinde \"Web Server\" bölümünü açın.",
+                "en": "Open the \"Web Server\" section in the properties window."
+              },
+              {
+                "tr": "\"Web Gate\" satırındaki \"...\" düğmesine basın ve \"Enable Web Gate\" kutusunu işaretleyin.",
+                "en": "Press \"...\" in the \"Web Gate\" row and tick \"Enable Web Gate\"."
+              },
+              {
+                "tr": "Aynı pencerede \"Data Sharing\" ayarının açık olduğunu kontrol edin ve port numarasını not edin.",
+                "en": "Check in the same window that \"Data Sharing\" is on and write down its port number."
+              },
+              {
+                "tr": "Uzaktan kumanda gerekiyorsa projede bir güvenlik grubu ve kullanıcı oluşturun.",
+                "en": "Create a security group and a user in the project if remote control is needed."
+              },
+              {
+                "tr": "Projeyi derleyin ve panele indirin.",
+                "en": "Build the project and download it to the panel."
+              },
+              {
+                "tr": "Bilgisayarda VijeoViewer ile veya Internet Explorer kipinde panelin IP adresini açın.",
+                "en": "On the PC open the IP address of the panel with VijeoViewer or in Internet Explorer mode."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/fr/fr/faqs/FA19160/"
+          }
+        ],
+        "password": {
+          "tr": "Ayrı bir VNC parolası yoktur. Web Gate projedeki kullanıcı ve güvenlik ayarlarını kullanır. Güvenlik açılmazsa erişim yalnızca izleme olur.",
+          "en": "There is no separate VNC password. Web Gate uses the users and security settings of the project. Without security, access is view only."
+        },
         "note": {
-          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
-          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+          "tr": "Bu bir VNC sunucusu değildir, ekran OTCenter içinde gösterilemez. 2023 kataloğu, Ethernet portu olan GTUX panellerinde Web Gate olduğunu yazar. Adımların okunduğu üretici sayfası GTUX adını ayrıca anmaz. Proje Operator Terminal Expert ile yapıldıysa Web Gate yerine Web Viewer kullanılır. Web Gate 80 ve 6000 portlarını kullanır; 6000 projede \"Data Sharing\" altında değiştirilebilir. Bir panele en çok 8 oturum bağlanır. Vijeo Designer 6.3 ile VijeoViewer programı, daha eski sürümlerde Internet Explorer 11 veya Edge içindeki IE kipi kullanılır. HTTPS için üretici sayfaları çelişir: biri desteklenmediğini, diğeri 6.3 SP1 ile geldiğini yazar.",
+          "en": "This is not a VNC server, so the screen cannot be shown inside OTCenter. The 2023 catalogue says that GTUX panels with an Ethernet port have Web Gate. The vendor page with the steps does not name the GTUX separately. If the project was made with Operator Terminal Expert, Web Viewer is used instead of Web Gate. Web Gate uses ports 80 and 6000; 6000 can be changed in the project under \"Data Sharing\". Up to 8 sessions can connect to one panel. Vijeo Designer 6.3 uses the VijeoViewer program; older versions use Internet Explorer 11 or the IE mode of Edge. Vendor pages disagree on HTTPS: one says it is not supported, another says it came with 6.3 SP1."
         }
       },
       "sources": [
@@ -4679,6 +4958,38 @@
         {
           "title": "HMIDT75X data sheet",
           "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT75X_DATASHEET_US_en_US-2489602.pdf"
+        },
+        {
+          "title": "Schneider FA19160, setting up Web Gate in Vijeo Designer",
+          "url": "https://www.se.com/fr/fr/faqs/FA19160/"
+        },
+        {
+          "title": "Schneider Harmony GTUX catalogue 2023 (copy)",
+          "url": "https://www.electrocentr.com.ua/files/documentation/SE/hmi/Harmony_GTUX_catalog_2023_en_v2"
+        },
+        {
+          "title": "Schneider FAQ000282772, Harmony GTUX",
+          "url": "https://www.se.com/us/en/faqs/FAQ000282772/"
+        },
+        {
+          "title": "Schneider FA213724, Web Gate and Data Sharing",
+          "url": "https://www.se.com/us/en/faqs/FA213724/"
+        },
+        {
+          "title": "Schneider FA193480, control through Web Gate needs security",
+          "url": "https://www.se.com/us/en/faqs/FA193480/"
+        },
+        {
+          "title": "Schneider FAQ000279471, sessions and VijeoViewer",
+          "url": "https://www.se.com/us/en/faqs/FAQ000279471/"
+        },
+        {
+          "title": "Schneider FA271664, Web Gate with Windows 10",
+          "url": "https://www.se.com/ca/en/faqs/FA271664/"
+        },
+        {
+          "title": "Schneider FA301376, Web Gate and HTTPS",
+          "url": "https://www.se.com/us/en/faqs/FA301376/"
         }
       ],
       "models": [
@@ -4858,9 +5169,85 @@
         "method": "web",
         "max_clients": 3,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans anahtarını girme (yalnızca 3.x sürümleri)",
+              "en": "Enter the licence key (versions 3.x only)"
+            },
+            "steps": [
+              {
+                "tr": "Web Viewer anahtarını hazırlayın. Tek panel için sipariş kodu HMIWRT001A'dır.",
+                "en": "Have the Web Viewer key ready. The order code for one panel is HMIWRT001A."
+              },
+              {
+                "tr": "Panelde \"Hardware Configuration\" ekranını açın.",
+                "en": "Open the \"Hardware Configuration\" screen on the panel."
+              },
+              {
+                "tr": "Menünün altındaki \"Web Viewer\" bölümüne gidin.",
+                "en": "Go to the \"Web Viewer\" section at the bottom of the menu."
+              },
+              {
+                "tr": "Anahtar kodunu girin.",
+                "en": "Enter the key code."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/us/en/faqs/FAQ000233114/"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "Projede Web Viewer açma",
+              "en": "Switch on Web Viewer in the project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Operator Terminal Expert ile açın.",
+                "en": "Open the project in Operator Terminal Expert."
+              },
+              {
+                "tr": "\"System Architecture\" altında \"Target01\" öğesini seçin.",
+                "en": "Select \"Target01\" under \"System Architecture\"."
+              },
+              {
+                "tr": "\"Properties\" penceresinde \"Advanced\" ve ardından \"Data Access\" sekmesini açın.",
+                "en": "In the \"Properties\" window open the \"Advanced\" tab and then the \"Data Access\" tab."
+              },
+              {
+                "tr": "\"Web Function Settings\" altında \"Enable Web Viewer\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable Web Viewer\" under \"Web Function Settings\"."
+              },
+              {
+                "tr": "\"Web Viewer Settings\" altında \"Security Settings\" kutusunu işaretleyin.",
+                "en": "Tick \"Security Settings\" under \"Web Viewer Settings\"."
+              },
+              {
+                "tr": "Kullanıcının \"Web Viewer Access Right\" ayarını izleme için \"Monitor\" yapın.",
+                "en": "Set \"Web Viewer Access Right\" of the user to \"Monitor\" for viewing."
+              },
+              {
+                "tr": "\"Port Number\" değerini not edin ve projeyi panele aktarın.",
+                "en": "Write down the \"Port Number\" and transfer the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+          }
+        ],
+        "password": {
+          "tr": "VNC parolası yoktur. Erişim projedeki kullanıcılarla sınırlanır. Kardeş yazılımın yardımına göre haklar \"None\", \"Monitor\" ve \"Monitor/Operation\" olarak ayrılır; bu yazılımda doğrulanmadı.",
+          "en": "There is no VNC password. Access is limited through the users in the project. The help of the sister software names the rights \"None\", \"Monitor\" and \"Monitor/Operation\"; this was not confirmed for this software."
+        },
+        "licence": {
+          "tr": "Operator Terminal Expert 3.2 SP1 ile 3.5 SP1 arasında her panel için bir Web Viewer lisansı gerekir (tek panel: HMIWRT001A). Üretici sayfasına göre 4.x sürümlerinde bu lisans gerekmez. Lisans başka bir panele taşınamaz.",
+          "en": "Operator Terminal Expert 3.2 SP1 to 3.5 SP1 needs one Web Viewer licence per panel (single panel: HMIWRT001A). The vendor page says versions 4.x do not need this licence. A licence cannot be moved to another panel."
+        },
         "note": {
-          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı.",
-          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed."
+          "tr": "Bu bir VNC sunucusu değildir; ekran bir web tarayıcısında açılır, OTCenter içinde gösterilemez. Aynı anda en çok 3 tarayıcı bağlanır (3.3 sürümünden itibaren). Projedeki menü adları Pro-face BLUE yardımının arama özetinden alındı ve bu yazılımda farklı olabilir. BLUE için web sunucusunun varsayılan portu 8082'dir; bu panelin portu doğrulanmadı. Anahtarı girdikten sonra ayarı kaydedin ve paneli yeniden başlatın; bu bilgi de arama özetinden alındı.",
+          "en": "This is not a VNC server; the screen opens in a web browser and cannot be shown inside OTCenter. Up to 3 browsers can connect at the same time (from version 3.3). The menu names in the project come from a search excerpt of the Pro-face BLUE help and may differ in this software. For BLUE the default port of the web server is 8082; the port of this panel was not confirmed. Save the setting and restart the panel after entering the key; this too comes from a search excerpt."
         }
       },
       "sources": [
@@ -4895,6 +5282,30 @@
         {
           "title": "RS product page HMIST6700",
           "url": "https://au.rs-online.com/web/p/hmi-displays/2007238"
+        },
+        {
+          "title": "Schneider FAQ000233114, Web Viewer licence and key entry",
+          "url": "https://www.se.com/us/en/faqs/FAQ000233114/"
+        },
+        {
+          "title": "Schneider FAQ000219759, Operator Terminal Expert licences",
+          "url": "https://www.se.com/us/en/faqs/FAQ000219759/"
+        },
+        {
+          "title": "Schneider Harmony ST6 catalogue, March 2021 (copy)",
+          "url": "https://pneumatykanet.pl/pub/schneider/katalog/Harmony%20ST6%20High-resolution%20and%20cost-efficient%20basic%20HMI%20Catalog.pdf"
+        },
+        {
+          "title": "Schneider FAQ000270242, web server settings in BLUE (German)",
+          "url": "https://www.se.com/at/de/faqs/FAQ000270242"
+        },
+        {
+          "title": "Pro-face BLUE 4.4 feature guide (search excerpt only)",
+          "url": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+        },
+        {
+          "title": "Operator Terminal Expert 3.4 help, Web Viewer licence (search excerpt only)",
+          "url": "https://hmi.schneider-electric.com/manual/EcoStruxure-Operator-Terminal-Expert/3.4/en/featureguide/operating_display_unit/Activating_WebGUI_License.htm"
         }
       ],
       "models": [
@@ -5254,9 +5665,85 @@
         "method": "web",
         "max_clients": 3,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Lisans anahtarını girme (yalnızca 3.x sürümleri)",
+              "en": "Enter the licence key (versions 3.x only)"
+            },
+            "steps": [
+              {
+                "tr": "Web Viewer anahtarını hazırlayın. Tek panel için sipariş kodu HMIWRT001A'dır.",
+                "en": "Have the Web Viewer key ready. The order code for one panel is HMIWRT001A."
+              },
+              {
+                "tr": "Panelde \"Hardware Configuration\" ekranını açın.",
+                "en": "Open the \"Hardware Configuration\" screen on the panel."
+              },
+              {
+                "tr": "Menünün altındaki \"Web Viewer\" bölümüne gidin.",
+                "en": "Go to the \"Web Viewer\" section at the bottom of the menu."
+              },
+              {
+                "tr": "Anahtar kodunu girin.",
+                "en": "Enter the key code."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.se.com/us/en/faqs/FAQ000233114/"
+          },
+          {
+            "place": "project",
+            "title": {
+              "tr": "Projede Web Viewer açma",
+              "en": "Switch on Web Viewer in the project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Operator Terminal Expert ile açın.",
+                "en": "Open the project in Operator Terminal Expert."
+              },
+              {
+                "tr": "\"System Architecture\" altında \"Target01\" öğesini seçin.",
+                "en": "Select \"Target01\" under \"System Architecture\"."
+              },
+              {
+                "tr": "\"Properties\" penceresinde \"Advanced\" ve ardından \"Data Access\" sekmesini açın.",
+                "en": "In the \"Properties\" window open the \"Advanced\" tab and then the \"Data Access\" tab."
+              },
+              {
+                "tr": "\"Web Function Settings\" altında \"Enable Web Viewer\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable Web Viewer\" under \"Web Function Settings\"."
+              },
+              {
+                "tr": "\"Web Viewer Settings\" altında \"Security Settings\" kutusunu işaretleyin.",
+                "en": "Tick \"Security Settings\" under \"Web Viewer Settings\"."
+              },
+              {
+                "tr": "Kullanıcının \"Web Viewer Access Right\" ayarını izleme için \"Monitor\" yapın.",
+                "en": "Set \"Web Viewer Access Right\" of the user to \"Monitor\" for viewing."
+              },
+              {
+                "tr": "\"Port Number\" değerini not edin ve projeyi panele aktarın.",
+                "en": "Write down the \"Port Number\" and transfer the project to the panel."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+          }
+        ],
+        "password": {
+          "tr": "VNC parolası yoktur. Erişim projedeki kullanıcılarla sınırlanır. Kardeş yazılımın yardımına göre haklar \"None\", \"Monitor\" ve \"Monitor/Operation\" olarak ayrılır; bu yazılımda doğrulanmadı.",
+          "en": "There is no VNC password. Access is limited through the users in the project. The help of the sister software names the rights \"None\", \"Monitor\" and \"Monitor/Operation\"; this was not confirmed for this software."
+        },
+        "licence": {
+          "tr": "Operator Terminal Expert 3.2 SP1 ile 3.5 SP1 arasında her panel için bir Web Viewer lisansı gerekir (tek panel: HMIWRT001A). HMISTM6BOX tipinde lisans cihazla gelir. Üretici sayfasına göre 4.x sürümlerinde bu lisans gerekmez. Lisans başka bir panele taşınamaz.",
+          "en": "Operator Terminal Expert 3.2 SP1 to 3.5 SP1 needs one Web Viewer licence per panel (single panel: HMIWRT001A). On the HMISTM6BOX the licence is included. The vendor page says versions 4.x do not need this licence. A licence cannot be moved to another panel."
+        },
         "note": {
-          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı.",
-          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed."
+          "tr": "Bu bir VNC sunucusu değildir; ekran bir web tarayıcısında açılır, OTCenter içinde gösterilemez. Aynı anda en çok 3 tarayıcı bağlanır (3.3 sürümünden itibaren). HMISTM6BOX tipinde lisans hazır olduğu için anahtar girme adımı gerekmez. Projedeki menü adları Pro-face BLUE yardımının arama özetinden alındı ve bu yazılımda farklı olabilir. BLUE için web sunucusunun varsayılan portu 8082'dir; bu panelin portu doğrulanmadı. Anahtarı girdikten sonra ayarı kaydedin ve paneli yeniden başlatın; bu bilgi de arama özetinden alındı.",
+          "en": "This is not a VNC server; the screen opens in a web browser and cannot be shown inside OTCenter. Up to 3 browsers can connect at the same time (from version 3.3). On the HMISTM6BOX the licence is already there, so the key step is not needed. The menu names in the project come from a search excerpt of the Pro-face BLUE help and may differ in this software. For BLUE the default port of the web server is 8082; the port of this panel was not confirmed. Save the setting and restart the panel after entering the key; this too comes from a search excerpt."
         }
       },
       "sources": [
@@ -5275,6 +5762,30 @@
         {
           "title": "RS product page HMISTM6400",
           "url": "https://uk.rs-online.com/web/p/hmi-displays/2769199"
+        },
+        {
+          "title": "Schneider FAQ000233114, Web Viewer licence and key entry",
+          "url": "https://www.se.com/us/en/faqs/FAQ000233114/"
+        },
+        {
+          "title": "Schneider FAQ000219759, Operator Terminal Expert licences",
+          "url": "https://www.se.com/us/en/faqs/FAQ000219759/"
+        },
+        {
+          "title": "Schneider Harmony ST6 and STM6 catalogue, March 2021 (copy)",
+          "url": "https://pneumatykanet.pl/pub/schneider/katalog/Harmony%20ST6%20High-resolution%20and%20cost-efficient%20basic%20HMI%20Catalog.pdf"
+        },
+        {
+          "title": "Schneider FAQ000270242, web server settings in BLUE (German)",
+          "url": "https://www.se.com/at/de/faqs/FAQ000270242"
+        },
+        {
+          "title": "Pro-face BLUE 4.4 feature guide (search excerpt only)",
+          "url": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+        },
+        {
+          "title": "Operator Terminal Expert 3.4 help, Web Viewer licence (search excerpt only)",
+          "url": "https://hmi.schneider-electric.com/manual/EcoStruxure-Operator-Terminal-Expert/3.4/en/featureguide/operating_display_unit/Activating_WebGUI_License.htm"
         }
       ],
       "models": [
@@ -5471,9 +5982,81 @@
         "method": "web",
         "max_clients": 5,
         "evidence": "documented",
+        "setup": [
+          {
+            "place": "project",
+            "title": {
+              "tr": "Operator Terminal Expert projesinde Web Viewer açma",
+              "en": "Switch on Web Viewer in the Operator Terminal Expert project"
+            },
+            "steps": [
+              {
+                "tr": "Projeyi Operator Terminal Expert ile açın.",
+                "en": "Open the project in Operator Terminal Expert."
+              },
+              {
+                "tr": "\"System Architecture\" altında \"Target01\" öğesini seçin.",
+                "en": "Select \"Target01\" under \"System Architecture\"."
+              },
+              {
+                "tr": "\"Properties\" penceresinde \"Advanced\" ve ardından \"Data Access\" sekmesini açın.",
+                "en": "In the \"Properties\" window open the \"Advanced\" tab and then the \"Data Access\" tab."
+              },
+              {
+                "tr": "\"Web Function Settings\" altında \"Enable Web Viewer\" kutusunu işaretleyin.",
+                "en": "Tick \"Enable Web Viewer\" under \"Web Function Settings\"."
+              },
+              {
+                "tr": "\"Web Viewer Settings\" altında \"Security Settings\" kutusunu işaretleyin.",
+                "en": "Tick \"Security Settings\" under \"Web Viewer Settings\"."
+              },
+              {
+                "tr": "Kullanıcının \"Web Viewer Access Right\" ayarını izleme için \"Monitor\" yapın.",
+                "en": "Set \"Web Viewer Access Right\" of the user to \"Monitor\" for viewing."
+              },
+              {
+                "tr": "\"Port Number\" değerini not edin ve projeyi bilgisayara aktarın.",
+                "en": "Write down the \"Port Number\" and transfer the project to the PC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+          },
+          {
+            "place": "computer",
+            "title": {
+              "tr": "Sıradan bir PC gibi VNC sunucusu kurma",
+              "en": "Install a VNC server as on an ordinary PC"
+            },
+            "steps": [
+              {
+                "tr": "Ek program kurulabilir mi, makine üreticisine sorun.",
+                "en": "Ask the machine builder whether extra software may be installed."
+              },
+              {
+                "tr": "Bilgisayarda Windows mu Linux mu çalıştığını kontrol edin.",
+                "en": "Check whether the computer runs Windows or Linux."
+              },
+              {
+                "tr": "İzin varsa genel endüstriyel bilgisayar için yazılan VNC adımlarını uygulayın.",
+                "en": "If it is allowed, follow the VNC steps for a general industrial PC."
+              }
+            ],
+            "evidence": "unverified",
+            "source": "https://www.tightvnc.com/doc/win/TightVNC_for_Windows-Installation_and_Getting_Started.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Web Viewer için VNC parolası yoktur, projedeki kullanıcılar kullanılır. VNC sunucusu kurarsanız izleme ve kumanda için iki farklı parola belirleyin.",
+          "en": "Web Viewer has no VNC password; it uses the users in the project. If you install a VNC server, set two different passwords for viewing and control."
+        },
+        "licence": {
+          "tr": "Üretici sayfası, 3.x sürümüyle çalışan PC için Windows Runtime lisansı (HMIRTWCZLSPAZZ) ve bir Web Viewer lisansı (HMIWRT001A) ister. Projeyi hazırlamak için Professional lisans gerekir. Web Viewer kodu, \"Hardware Config\" penceresinde girilir. Web Viewer lisansı 4.x sürümlerinde gerekmez.",
+          "en": "For a PC with version 3.x the vendor page asks for a Windows Runtime licence (HMIRTWCZLSPAZZ) and a Web Viewer licence (HMIWRT001A). A Professional licence is needed to prepare the project. The Web Viewer code is entered in the \"Hardware Config\" window. The Web Viewer licence is not needed with versions 4.x."
+        },
         "note": {
-          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı. Bu sınır bilgisayarda çalışan runtime içindir.",
-          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed. This limit is for the runtime on a PC."
+          "tr": "Bu cihaz bir endüstriyel bilgisayardır. Web Viewer bir VNC sunucusu değildir; ekran web tarayıcısında açılır ve en çok 5 tarayıcı bağlanır (3.3 sürümünden itibaren). Projedeki menü adları Pro-face BLUE yardımının arama özetinden alındı ve farklı olabilir. Port numarası doğrulanmadı. Cihazda Vijeo Designer (6.2 SP12 veya üstü) çalışıyorsa Web Gate kullanılır; bu ekran da OTCenter içinde gösterilemez. Ekranı OTCenter içinde görmek için VNC sunucusu gerekir. Üreticinin buna izin verip vermediğini yazan bir belge bulunamadı, Schneider'e veya makine üreticisine sorun.",
+          "en": "This device is an industrial computer. Web Viewer is not a VNC server; the screen opens in a web browser and up to 5 browsers can connect (from version 3.3). The menu names in the project come from a search excerpt of the Pro-face BLUE help and may differ. The port number was not confirmed. If the device runs Vijeo Designer (6.2 SP12 or later), Web Gate is used; that screen cannot be shown inside OTCenter either. To see the screen inside OTCenter a VNC server is needed. No vendor document was found that says whether this is allowed, so ask Schneider or the machine builder."
         }
       },
       "sources": [
@@ -5500,6 +6083,26 @@
         {
           "title": "Mouser: Harmony P6 industrial PCs",
           "url": "https://www.mouser.co.id/schneider-harmony-p6-industrial-pcs"
+        },
+        {
+          "title": "Schneider FAQ000233114, Web Viewer licence",
+          "url": "https://www.se.com/us/en/faqs/FAQ000233114/"
+        },
+        {
+          "title": "Schneider FAQ000219759, Operator Terminal Expert licences",
+          "url": "https://www.se.com/us/en/faqs/FAQ000219759/"
+        },
+        {
+          "title": "Schneider FAQ000241134, Harmony P6 in Vijeo Designer",
+          "url": "https://www.se.com/us/en/faqs/FAQ000241134/"
+        },
+        {
+          "title": "Pro-face BLUE 4.4 feature guide (search excerpt only)",
+          "url": "https://www.proface.com/data/manual/blue/4.4/en/featureguide/configuring_system/Overview_and_Development_Workflow.htm"
+        },
+        {
+          "title": "TightVNC for Windows, installation and getting started",
+          "url": "https://www.tightvnc.com/doc/win/TightVNC_for_Windows-Installation_and_Getting_Started.pdf"
         }
       ],
       "models": [

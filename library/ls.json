@@ -3064,11 +3064,11 @@
         },
         {
           "function": "screen",
-          "access": "assisted",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
-            "en": "Viewed with the vendor program XP-Remote."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -3076,12 +3076,97 @@
         "xpd"
       ],
       "screen": {
-        "method": "vendor_tool",
-        "max_clients": 4,
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "XP-Manager ile VNC sunucusunu panele yükleme",
+              "en": "Load the VNC server onto the panel with XP-Manager"
+            },
+            "steps": [
+              {
+                "tr": "Panelle aynı ağdaki bir bilgisayarda XP-Manager programını açın.",
+                "en": "Open XP-Manager on a computer in the same network as the panel."
+              },
+              {
+                "tr": "Paneli projeye düğüm olarak ekleyin ve seçin.",
+                "en": "Add the panel to the project as a node and select it."
+              },
+              {
+                "tr": "\"Communication\" > \"XGT Panel Information\" menüsünde \"Password\" sekmesini açın.",
+                "en": "Open the \"Password\" tab in \"Communication\" > \"XGT Panel Information\"."
+              },
+              {
+                "tr": "Parolayı \"New Password\" ve \"Confirm Password\" alanlarına yazın ve \"Set\" düğmesine basın.",
+                "en": "Type the password at \"New Password\" and \"Confirm Password\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Communication\" > \"Manage XP-VNC Server\" menüsünü açın.",
+                "en": "Open the menu \"Communication\" > \"Manage XP-VNC Server\"."
+              },
+              {
+                "tr": "\"Download to\" alanında \"Flash Memory (XGT Panel)\" seçin ve \"Set\" düğmesine basın.",
+                "en": "Choose \"Flash Memory (XGT Panel)\" at \"Download to\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Autorun when starting XGT Panel\" kutusunu işaretleyin ve yanındaki \"Set\" düğmesine basın.",
+                "en": "Tick \"Autorun when starting XGT Panel\" and press the \"Set\" button next to it."
+              },
+              {
+                "tr": "\"Start XP-VNC Server\" düğmesine basın.",
+                "en": "Press \"Start XP-VNC Server\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Diğer yol: üreticinin XP-Remote programı",
+              "en": "Other route: the vendor program XP-Remote"
+            },
+            "steps": [
+              {
+                "tr": "Panelin ana menüsünde \"Settings\" ekranını açın.",
+                "en": "Open \"Settings\" in the main menu of the panel."
+              },
+              {
+                "tr": "\"XP-Remote\" ayarını açın.",
+                "en": "Open the \"XP-Remote\" setting."
+              },
+              {
+                "tr": "\"Allow XP-Remote to connect\" kutusunu işaretleyin.",
+                "en": "Tick \"Allow XP-Remote to connect\"."
+              },
+              {
+                "tr": "Varsa \"Set Password\" ile bir bağlantı parolası belirleyin.",
+                "en": "Set a connection password with \"Set Password\" if it is shown."
+              },
+              {
+                "tr": "\"Start\" ile izlemeyi başlatın.",
+                "en": "Press \"Start\" to start monitoring."
+              },
+              {
+                "tr": "Bilgisayarda XP-Remote programını açın, panelin IP adresini girin ve \"Connect\" düğmesine basın.",
+                "en": "Open XP-Remote on the computer, enter the IP address of the panel and press \"Connect\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Tek parola vardır ve bu, proje aktarımında da sorulan panel parolasıdır. En çok 10 karakterdir, büyük ve küçük harf ayrılır. VNC yalnızca ilk 8 karaktere bakar. Ayrı bir izleme parolası bulunamadı.",
+          "en": "There is one password, the panel password that is also asked for when a project is transferred. It has at most 10 characters and is case-sensitive. VNC checks only the first 8 characters. No separate view-only password was found."
+        },
         "note": {
-          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
-          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+          "tr": "Yalnızca Ethernet portu olan tiplerde çalışır. XP30-BTE, XP30-TTE, XP40-TTE ve XP50-TTE modellerinde Ethernet yoktur. VNC sunucusu panelde hazır gelmez, önce yüklenmelidir. Aktarım sırasında panel ayar menüsünde değil, ana ekranda olmalıdır. Aynı anda tek VNC bağlantısı kabul edilir. Üreticinin destek sayfası sıradan bir VNC Viewer uygulamasıyla IP adresinden bağlanır. Sunucu kılavuzu portu yazmaz; 5900, üreticinin XP-Builder programındaki \"VNC Viewer\" penceresinde hazır gelen değerdir. Kilit ayarı, panel sahada kullanılırken uzaktan kumandayı engelleyebilir. XP-Remote için panel sürümü 1.30 veya üstü olmalıdır, en çok 4 bilgisayar bağlanır ve ekran OTCenter içinde gösterilemez. XP-Remote bağlıyken paneldeki yerel kumanda kilitlenir.",
+          "en": "This works only on types with an Ethernet port. XP30-BTE, XP30-TTE, XP40-TTE and XP50-TTE have no Ethernet. The VNC server is not on the panel from the factory and must be loaded first. During the transfer the panel must be on its main screen, not in a settings menu. Only one VNC connection is accepted at a time. The support page of the vendor connects with an ordinary VNC Viewer app by IP address. The server manual does not give the port; 5900 is the value preset in the \"VNC Viewer\" window of the vendor program XP-Builder. An interlock can block remote control while the panel is used on site. XP-Remote needs panel version 1.30 or later, accepts up to 4 computers and cannot be shown inside OTCenter. While XP-Remote is connected, local operation at the panel is locked."
         }
       },
       "protocols": [
@@ -3112,6 +3197,34 @@
         {
           "title": "iXP2 user manual",
           "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-usermanual.pdf"
+        },
+        {
+          "title": "LS XP-Manager user manual V1.1, chapters 10 and 12",
+          "url": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+        },
+        {
+          "title": "LS Solution Square, HMI Remote Access Setup (May 2025)",
+          "url": "https://sol.ls-electric.com/us/en/community/blog/document/21076"
+        },
+        {
+          "title": "LS XP-Builder user manual 2.01, VNC Viewer object, pages 4-405 and following",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder+User+Manual_eng_2.01.pdf"
+        },
+        {
+          "title": "LS guide to remote operation with XP-VNC (Korean)",
+          "url": "https://sol.ls-electric.com/uploads/document/16415193970040/HMI-6_%EA%B3%B5%ED%86%B5_XP-VNC%EB%A5%BC+%EC%9D%B4%EC%9A%A9%ED%95%9C+%EC%9B%90%EA%B2%A9+%EC%A1%B0%EC%9E%91+%EB%B0%A9%EB%B2%95.pdf"
+        },
+        {
+          "title": "LS XP-Remote user manual",
+          "url": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+        },
+        {
+          "title": "LS XGT Panel catalogue, December 2018",
+          "url": "https://www.ls-electric.com/upload/customer/download/25a1d3e8-5f17-4cdf-a12e-f1e08efe4eb0/XGT%20Panel_E_181203.pdf"
+        },
+        {
+          "title": "LS XP series manual V2.3",
+          "url": "https://sol.ls-electric.com/uploads/document/16408440809260/XP_Manual_V2.3_201807%20_EN_.pdf"
         }
       ],
       "models": [
@@ -3522,11 +3635,11 @@
         },
         {
           "function": "screen",
-          "access": "assisted",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
-            "en": "Viewed with the vendor program XP-Remote."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -3534,12 +3647,97 @@
         "xpd"
       ],
       "screen": {
-        "method": "vendor_tool",
-        "max_clients": 4,
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "XP-Manager ile VNC sunucusunu panele yükleme",
+              "en": "Load the VNC server onto the panel with XP-Manager"
+            },
+            "steps": [
+              {
+                "tr": "Panelle aynı ağdaki bir bilgisayarda XP-Manager programını açın.",
+                "en": "Open XP-Manager on a computer in the same network as the panel."
+              },
+              {
+                "tr": "Paneli projeye düğüm olarak ekleyin ve seçin.",
+                "en": "Add the panel to the project as a node and select it."
+              },
+              {
+                "tr": "\"Communication\" > \"XGT Panel Information\" menüsünde \"Password\" sekmesini açın.",
+                "en": "Open the \"Password\" tab in \"Communication\" > \"XGT Panel Information\"."
+              },
+              {
+                "tr": "Parolayı \"New Password\" ve \"Confirm Password\" alanlarına yazın ve \"Set\" düğmesine basın.",
+                "en": "Type the password at \"New Password\" and \"Confirm Password\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Communication\" > \"Manage XP-VNC Server\" menüsünü açın.",
+                "en": "Open the menu \"Communication\" > \"Manage XP-VNC Server\"."
+              },
+              {
+                "tr": "\"Download to\" alanında \"Flash Memory (XGT Panel)\" seçin ve \"Set\" düğmesine basın.",
+                "en": "Choose \"Flash Memory (XGT Panel)\" at \"Download to\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Autorun when starting XGT Panel\" kutusunu işaretleyin ve yanındaki \"Set\" düğmesine basın.",
+                "en": "Tick \"Autorun when starting XGT Panel\" and press the \"Set\" button next to it."
+              },
+              {
+                "tr": "\"Start XP-VNC Server\" düğmesine basın.",
+                "en": "Press \"Start XP-VNC Server\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Diğer yol: üreticinin XP-Remote programı",
+              "en": "Other route: the vendor program XP-Remote"
+            },
+            "steps": [
+              {
+                "tr": "Panelin ana menüsünde \"Settings\" ekranını açın.",
+                "en": "Open \"Settings\" in the main menu of the panel."
+              },
+              {
+                "tr": "\"XP-Remote\" ayarını açın.",
+                "en": "Open the \"XP-Remote\" setting."
+              },
+              {
+                "tr": "\"Allow XP-Remote to connect\" kutusunu işaretleyin.",
+                "en": "Tick \"Allow XP-Remote to connect\"."
+              },
+              {
+                "tr": "\"Set Password\" ile bir bağlantı parolası belirleyin.",
+                "en": "Set a connection password with \"Set Password\"."
+              },
+              {
+                "tr": "\"Start\" ile izlemeyi başlatın.",
+                "en": "Press \"Start\" to start monitoring."
+              },
+              {
+                "tr": "Bilgisayarda XP-Remote programını açın, panelin IP adresini girin ve \"Connect\" düğmesine basın.",
+                "en": "Open XP-Remote on the computer, enter the IP address of the panel and press \"Connect\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Tek parola vardır ve bu, proje aktarımında da sorulan panel parolasıdır. En çok 10 karakterdir, büyük ve küçük harf ayrılır. VNC yalnızca ilk 8 karaktere bakar. Ayrı bir izleme parolası bulunamadı.",
+          "en": "There is one password, the panel password that is also asked for when a project is transferred. It has at most 10 characters and is case-sensitive. VNC checks only the first 8 characters. No separate view-only password was found."
+        },
         "note": {
-          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
-          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+          "tr": "Yalnızca Ethernet portu olan tiplerde çalışır. eXP30-TTE, eXP40-TTE, eXP2-0502 ve eXP2-0702 modellerinde Ethernet yoktur. XP-Manager kılavuzu eXP2 serisinden eskidir, menü adları farklı olabilir. VNC sunucusu panelde hazır gelmez, önce yüklenmelidir. Aktarım sırasında panel ayar menüsünde değil, ana ekranda olmalıdır. Aynı anda tek VNC bağlantısı kabul edilir. Üreticinin destek sayfası sıradan bir VNC Viewer uygulamasıyla IP adresinden bağlanır. Sunucu kılavuzu portu yazmaz; 5900, üreticinin XP-Builder programındaki \"VNC Viewer\" penceresinde hazır gelen değerdir. Kilit ayarı, panel sahada kullanılırken uzaktan kumandayı engelleyebilir. XP-Remote için panel sürümü 1.30 veya üstü olmalıdır, en çok 4 bilgisayar bağlanır ve ekran OTCenter içinde gösterilemez. XP-Remote bağlıyken paneldeki yerel kumanda kilitlenir.",
+          "en": "This works only on types with an Ethernet port. eXP30-TTE, eXP40-TTE, eXP2-0502 and eXP2-0702 have no Ethernet. The XP-Manager manual is older than the eXP2 series, so menu names may differ. The VNC server is not on the panel from the factory and must be loaded first. During the transfer the panel must be on its main screen, not in a settings menu. Only one VNC connection is accepted at a time. The support page of the vendor connects with an ordinary VNC Viewer app by IP address. The server manual does not give the port; 5900 is the value preset in the \"VNC Viewer\" window of the vendor program XP-Builder. An interlock can block remote control while the panel is used on site. XP-Remote needs panel version 1.30 or later, accepts up to 4 computers and cannot be shown inside OTCenter. While XP-Remote is connected, local operation at the panel is locked."
         }
       },
       "protocols": [
@@ -3570,6 +3768,30 @@
         {
           "title": "iXP2 user manual",
           "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-usermanual.pdf"
+        },
+        {
+          "title": "LS XP-Manager user manual V1.1, chapters 10 and 12",
+          "url": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+        },
+        {
+          "title": "LS Solution Square, HMI Remote Access Setup (May 2025)",
+          "url": "https://sol.ls-electric.com/us/en/community/blog/document/21076"
+        },
+        {
+          "title": "LS XP-Builder user manual 2.01, VNC Viewer object, pages 4-405 and following",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder+User+Manual_eng_2.01.pdf"
+        },
+        {
+          "title": "LS XP-Remote user manual",
+          "url": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+        },
+        {
+          "title": "LS XGT Panel catalogue, December 2018",
+          "url": "https://www.ls-electric.com/upload/customer/download/25a1d3e8-5f17-4cdf-a12e-f1e08efe4eb0/XGT%20Panel_E_181203.pdf"
+        },
+        {
+          "title": "LS eXP2 series manual (copy)",
+          "url": "https://www.wolfautomation.com/content/ls-electric-exp2-series-hmi-user-manual.pdf"
         }
       ],
       "models": [
@@ -4100,11 +4322,11 @@
         },
         {
           "function": "screen",
-          "access": "assisted",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
-            "en": "Viewed with the vendor program XP-Remote."
+            "tr": "VNC ile görüntülenir. Önce panelde açılması gerekir; adımlar cihazın Ekran sekmesinde yazar.",
+            "en": "Viewed over VNC. It must first be switched on at the panel; the Screen tab of the device lists the steps."
           }
         }
       ],
@@ -4112,12 +4334,97 @@
         "xpd"
       ],
       "screen": {
-        "method": "vendor_tool",
-        "max_clients": 4,
-        "evidence": "unverified",
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "setup": [
+          {
+            "place": "computer",
+            "title": {
+              "tr": "XP-Manager ile VNC sunucusunu panele yükleme",
+              "en": "Load the VNC server onto the panel with XP-Manager"
+            },
+            "steps": [
+              {
+                "tr": "Panelle aynı ağdaki bir bilgisayarda XP-Manager programını açın.",
+                "en": "Open XP-Manager on a computer in the same network as the panel."
+              },
+              {
+                "tr": "Paneli projeye düğüm olarak ekleyin ve seçin.",
+                "en": "Add the panel to the project as a node and select it."
+              },
+              {
+                "tr": "\"Communication\" > \"XGT Panel Information\" menüsünde \"Password\" sekmesini açın.",
+                "en": "Open the \"Password\" tab in \"Communication\" > \"XGT Panel Information\"."
+              },
+              {
+                "tr": "Parolayı \"New Password\" ve \"Confirm Password\" alanlarına yazın ve \"Set\" düğmesine basın.",
+                "en": "Type the password at \"New Password\" and \"Confirm Password\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Communication\" > \"Manage XP-VNC Server\" menüsünü açın.",
+                "en": "Open the menu \"Communication\" > \"Manage XP-VNC Server\"."
+              },
+              {
+                "tr": "\"Download to\" alanında \"Flash Memory (XGT Panel)\" seçin ve \"Set\" düğmesine basın.",
+                "en": "Choose \"Flash Memory (XGT Panel)\" at \"Download to\" and press \"Set\"."
+              },
+              {
+                "tr": "\"Autorun when starting XGT Panel\" kutusunu işaretleyin ve yanındaki \"Set\" düğmesine basın.",
+                "en": "Tick \"Autorun when starting XGT Panel\" and press the \"Set\" button next to it."
+              },
+              {
+                "tr": "\"Start XP-VNC Server\" düğmesine basın.",
+                "en": "Press \"Start XP-VNC Server\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+          },
+          {
+            "place": "panel",
+            "title": {
+              "tr": "Diğer yol: üreticinin XP-Remote programı",
+              "en": "Other route: the vendor program XP-Remote"
+            },
+            "steps": [
+              {
+                "tr": "Panelin ana menüsünde \"Settings\" ekranını açın.",
+                "en": "Open \"Settings\" in the main menu of the panel."
+              },
+              {
+                "tr": "\"XP-Remote\" ayarını açın.",
+                "en": "Open the \"XP-Remote\" setting."
+              },
+              {
+                "tr": "\"Allow XP-Remote to connect\" kutusunu işaretleyin.",
+                "en": "Tick \"Allow XP-Remote to connect\"."
+              },
+              {
+                "tr": "\"Set Password\" ile bir bağlantı parolası belirleyin.",
+                "en": "Set a connection password with \"Set Password\"."
+              },
+              {
+                "tr": "\"Start\" ile izlemeyi başlatın.",
+                "en": "Press \"Start\" to start monitoring."
+              },
+              {
+                "tr": "Bilgisayarda XP-Remote programını açın, panelin IP adresini girin ve \"Connect\" düğmesine basın.",
+                "en": "Open XP-Remote on the computer, enter the IP address of the panel and press \"Connect\"."
+              }
+            ],
+            "evidence": "documented",
+            "source": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+          }
+        ],
+        "password": {
+          "tr": "Tek parola vardır ve bu, proje aktarımında da sorulan panel parolasıdır. En çok 10 karakterdir, büyük ve küçük harf ayrılır. VNC yalnızca ilk 8 karaktere bakar. Ayrı bir izleme parolası bulunamadı.",
+          "en": "There is one password, the panel password that is also asked for when a project is transferred. It has at most 10 characters and is case-sensitive. VNC checks only the first 8 characters. No separate view-only password was found."
+        },
         "note": {
-          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
-          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+          "tr": "XP-Manager kılavuzu iXP2 serisinden eskidir, menü adları farklı olabilir. VNC sunucusu panelde hazır gelmez, önce yüklenmelidir. Aktarım sırasında panel ayar menüsünde değil, ana ekranda olmalıdır. Aynı anda tek VNC bağlantısı kabul edilir. Üreticinin destek sayfası sıradan bir VNC Viewer uygulamasıyla IP adresinden bağlanır. Sunucu kılavuzu portu yazmaz; 5900, üreticinin XP-Builder programındaki \"VNC Viewer\" penceresinde hazır gelen değerdir. Projedeki \"VNC Viewer\" nesnesi başka bir ekranı panelde gösterir, bu sunucuyu açmaz. Kilit ayarı, panel sahada kullanılırken uzaktan kumandayı engelleyebilir. XP-Remote için panel sürümü 1.30 veya üstü olmalıdır, en çok 4 bilgisayar bağlanır ve ekran OTCenter içinde gösterilemez. XP-Remote bağlıyken paneldeki yerel kumanda kilitlenir. Daha yeni iXP3 serisinde yol farklıdır: VNC sunucusu panelde \"Control Panel\" > \"Remote Control\" altında açılır, port ve parola da oradadır.",
+          "en": "The XP-Manager manual is older than the iXP2 series, so menu names may differ. The VNC server is not on the panel from the factory and must be loaded first. During the transfer the panel must be on its main screen, not in a settings menu. Only one VNC connection is accepted at a time. The support page of the vendor connects with an ordinary VNC Viewer app by IP address. The server manual does not give the port; 5900 is the value preset in the \"VNC Viewer\" window of the vendor program XP-Builder. The project object \"VNC Viewer\" shows another screen on the panel and does not switch this server on. An interlock can block remote control while the panel is used on site. XP-Remote needs panel version 1.30 or later, accepts up to 4 computers and cannot be shown inside OTCenter. While XP-Remote is connected, local operation at the panel is locked. The newer iXP3 series is different: there the VNC server is switched on at the panel under \"Control Panel\" > \"Remote Control\", where the port and password are set as well."
         }
       },
       "protocols": [
@@ -4152,6 +4459,34 @@
         {
           "title": "XP-Builder user manual V2.01",
           "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder%2BUser%2BManual_eng_2.01.pdf"
+        },
+        {
+          "title": "LS XP-Manager user manual V1.1, chapters 10 and 12",
+          "url": "https://www.ls-electric.com/upload/customer/download/1424/XP%20Manager_English_Manual_V1.1.pdf"
+        },
+        {
+          "title": "LS Solution Square, HMI Remote Access Setup (May 2025)",
+          "url": "https://sol.ls-electric.com/us/en/community/blog/document/21076"
+        },
+        {
+          "title": "LS XP-Builder user manual 2.01, VNC Viewer object, pages 4-405 and following",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder+User+Manual_eng_2.01.pdf"
+        },
+        {
+          "title": "LS XP-Remote user manual",
+          "url": "https://sol.ls-electric.com/uploads/document/16884554051000/XP-Remote_eng.pdf"
+        },
+        {
+          "title": "LS XGT Panel catalogue, December 2018",
+          "url": "https://www.ls-electric.com/upload/customer/download/25a1d3e8-5f17-4cdf-a12e-f1e08efe4eb0/XGT%20Panel_E_181203.pdf"
+        },
+        {
+          "title": "LS iXP2 series manual V1.3",
+          "url": "https://sol.ls-electric.com/uploads/document/16409350190660/iXP2_Manual_V1.3_202006_EN.pdf"
+        },
+        {
+          "title": "LS iXP3 series manual V1.3, chapter 5.3.6 Remote Control",
+          "url": "https://sol.ls-electric.com/uploads/document/17367346861780/XGT+Panel+HW+Manual_iXP3_eng_V1.3.pdf"
         }
       ],
       "models": [
