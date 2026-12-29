@@ -10,8 +10,8 @@ const JOB: u8 = 1;
 const ACK_DATA: u8 = 3;
 const USERDATA: u8 = 7;
 
-/// Job functions that only read: set up, start upload, upload, end upload.
-const READ_JOBS: [u8; 4] = [0xF0, 0x1D, 0x1E, 0x1F];
+/// Job functions that only read: set up, read variables, start upload, upload, end upload.
+const READ_JOBS: [u8; 5] = [0xF0, 0x04, 0x1D, 0x1E, 0x1F];
 /// Userdata (group, subfunction) pairs that only read: SZL, block counts, block list, block info.
 const READ_USERDATA: [(u8, u8); 4] = [(4, 1), (3, 1), (3, 2), (3, 3)];
 
@@ -167,6 +167,52 @@ impl S7Client {
         }
     }
 
+    /// Reads bytes of the process image. The smallest PDU of these CPUs carries 200 at once.
+    pub async fn read_image(
+        &mut self,
+        area: Area,
+        start: u16,
+        count: u16,
+    ) -> DriverResult<Vec<u8>> {
+        let mut all = Vec::with_capacity(count as usize);
+        while all.len() < count as usize {
+            let first = u32::from(start) + all.len() as u32;
+            let len = (count - all.len() as u16).min(200);
+            let mut item = vec![0x04, 1, 0x12, 0x0A, 0x10, 0x02];
+            item.extend(len.to_be_bytes());
+            item.extend([0, 0, area as u8]);
+            item.extend(&(first * 8).to_be_bytes()[1..]);
+            let data = match self.job(&item).await {
+                Ok(reply) => reply.data,
+                Err(DriverError::Unsupported(_)) => {
+                    return Err(DriverError::Precondition(
+                        "the CPU does not allow reading by PUT/GET; it is switched on in its protection settings".into(),
+                    ));
+                }
+                Err(e) => return Err(e),
+            };
+            match data.u8_at(0)? {
+                0xFF => all.extend(data.slice(4, len as usize)?),
+                0x03 => {
+                    return Err(DriverError::Protected(
+                        "CPU refuses access to this area".into(),
+                    ));
+                }
+                0x05 | 0x0A => {
+                    return Err(DriverError::Unsupported(format!(
+                        "{area:?} byte {first} does not exist"
+                    )));
+                }
+                code => {
+                    return Err(DriverError::protocol(format!(
+                        "read refused with 0x{code:02X}"
+                    )));
+                }
+            }
+        }
+        Ok(all)
+    }
+
     /// Reads a system status list and returns its records.
     pub async fn szl(&mut self, id: u16, index: u16) -> DriverResult<Vec<Vec<u8>>> {
         let mut data = vec![0xFF, 9, 0, 4];
@@ -236,6 +282,14 @@ impl S7Client {
             _ => Ok(block),
         }
     }
+}
+
+/// Parts of the process image.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Area {
+    Inputs = 0x81,
+    Outputs = 0x82,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]

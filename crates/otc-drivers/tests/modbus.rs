@@ -46,3 +46,31 @@ async fn silence_is_a_timeout() {
     sim.set_behavior(Behavior::Silent);
     assert_eq!(ModbusDriver.health(&ep).await, Err(DriverError::Timeout));
 }
+
+#[tokio::test]
+async fn reads_inputs_and_outputs_without_a_writing_function() {
+    let (sim, ep) = tcp(ModbusDevice::default()).await;
+    for i in 0..8 {
+        sim.device.set_coil(i, i % 3 == 0);
+    }
+    sim.device.set(10, 65_535);
+    let ranges = [
+        IoRange::new("DI0", 4),
+        IoRange::new("CO4", 4),
+        IoRange::new("IR10", 1),
+    ];
+    let points = ModbusDriver.read_io(&ep, &ranges).await.unwrap().points;
+    let seen: Vec<_> = points
+        .iter()
+        .map(|p| (p.address.as_str(), p.direction, p.value))
+        .collect();
+    assert_eq!(seen[0], ("DI0", Direction::Input, Some(1.0)));
+    assert_eq!(seen[6], ("CO6", Direction::Output, Some(1.0)));
+    assert_eq!(seen[8], ("IR10", Direction::Input, Some(65_535.0)));
+    assert_eq!(seen.len(), 9);
+    assert!(matches!(
+        ModbusDriver.read_io(&ep, &[IoRange::new("CO100", 2)]).await,
+        Err(DriverError::Unsupported(_))
+    ));
+    assert_eq!(*sim.device.seen.lock().unwrap(), [2, 1, 4, 1]);
+}

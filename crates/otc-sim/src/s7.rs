@@ -86,6 +86,11 @@ pub struct S7State {
     pub blocks: Vec<Block>,
     /// Read protection: block functions answer "protection level not sufficient".
     pub read_protected: bool,
+    /// Process image of the inputs and outputs, 128 bytes each.
+    pub inputs: Vec<u8>,
+    pub outputs: Vec<u8>,
+    /// S7-1200 and S7-1500 refuse to read variables until PUT/GET is allowed.
+    pub put_get: bool,
 }
 
 pub struct S7Cpu {
@@ -125,6 +130,9 @@ impl S7Cpu {
                 forced: false,
                 blocks,
                 read_protected: false,
+                inputs: vec![0; 128],
+                outputs: vec![0; 128],
+                put_get: true,
             }),
             seen: Mutex::default(),
         }
@@ -367,6 +375,30 @@ impl Wire for S7Cpu {
         self.seen.lock().unwrap().push((s7[1], function));
         match (s7[1], function) {
             (1, 0xF0) => vec![ack(pdu_ref, &[0xF0, 0, 0, 1, 0, 1, 0x00, 0xF0], &[], 0)],
+            (1, 0x04) => {
+                let word = |i: usize| {
+                    param
+                        .get(i..i + 2)
+                        .map_or(0, |b| u16::from_be_bytes([b[0], b[1]]) as usize)
+                };
+                let (len, start) = (word(6), word(12) / 8);
+                let state = self.state.lock().unwrap();
+                let area = match param.get(10) {
+                    Some(0x81) => &state.inputs,
+                    Some(0x82) => &state.outputs,
+                    _ => return vec![ack(pdu_ref, &[0x04, 1], &[0x0A, 0, 0, 0], 0)],
+                };
+                if !state.put_get {
+                    return vec![ack(pdu_ref, &[0x04], &[], 0x8104)];
+                }
+                let data = match area.get(start..start + len) {
+                    Some(bytes) => {
+                        [&[0xFF, 4][..], &(len as u16 * 8).to_be_bytes(), bytes].concat()
+                    }
+                    None => vec![0x05, 0, 0, 0],
+                };
+                vec![ack(pdu_ref, &[0x04, 1], &data, 0)]
+            }
             (1, 0x1D) => {
                 let name = param.get(9..18).unwrap_or(&[]);
                 let state = self.state.lock().unwrap();

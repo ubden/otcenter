@@ -12,6 +12,7 @@ mod driver;
 mod error;
 pub mod folder;
 mod health;
+mod io;
 mod library;
 
 pub use artifact::*;
@@ -19,4 +20,5 @@ pub use capability::*;
 pub use driver::*;
 pub use error::*;
 pub use health::*;
+pub use io::*;
 pub use library::*;

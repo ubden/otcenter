@@ -3,6 +3,7 @@
 //! Reads identification, operating state and the compiled program blocks. The
 //! blocks hold no symbols or comments because these CPUs do not store them.
 
+mod image;
 mod wire;
 
 use std::collections::BTreeMap;
@@ -11,7 +12,7 @@ use async_trait::async_trait;
 use otc_core::*;
 use serde_json::json;
 
-pub use wire::{BlockInfo, S7Client};
+pub use wire::{Area, BlockInfo, S7Client};
 
 use crate::net::{Bytes, text};
 
@@ -183,6 +184,14 @@ impl Driver for S7Driver {
                 cap(Function::Health, Access::Automatic, Text::default()),
                 cap(Function::Fingerprint, Access::Automatic, Text::default()),
                 cap(
+                    Function::Io,
+                    Access::Automatic,
+                    Text::new(
+                        "Proses görüntüsü okunur. S7-1200 ve S7-1500'de CPU ayarlarından PUT/GET erişimine izin verilmelidir.",
+                        "Reads the process image. On S7-1200 and S7-1500 the CPU settings must permit PUT/GET access.",
+                    ),
+                ),
+                cap(
                     Function::ProgramRead,
                     Access::Automatic,
                     Text::new(
@@ -234,6 +243,24 @@ impl Driver for S7Driver {
             value: sha256_hex(joined.as_bytes()),
             confidence: Confidence::Hint,
             parts,
+        })
+    }
+
+    async fn read_io(&self, ep: &Endpoint, ranges: &[IoRange]) -> DriverResult<IoReport> {
+        IoRange::check(ranges)?;
+        let places = ranges
+            .iter()
+            .map(image::Place::parse)
+            .collect::<DriverResult<Vec<_>>>()?;
+        let mut c = S7Client::connect(ep).await?;
+        let mut points = Vec::new();
+        for p in places {
+            let (start, count) = p.bytes();
+            points.extend(p.points(&c.read_image(p.area, start, count).await?)?);
+        }
+        Ok(IoReport {
+            source: IoSource::ProcessImage,
+            points,
         })
     }
 

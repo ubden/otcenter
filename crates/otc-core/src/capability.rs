@@ -44,6 +44,8 @@ pub enum Function {
     ProgramWrite,
     Image,
     Screen,
+    /// Live state of inputs and outputs.
+    Io,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]

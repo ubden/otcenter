@@ -4,4 +4,4 @@
  * What a device can do, answered separately for each function so that no
  * single "supported" flag can hide a gap.
  */
-export type Function = "identify" | "health" | "fingerprint" | "program_read" | "program_write" | "image" | "screen";
+export type Function = "identify" | "health" | "fingerprint" | "program_read" | "program_write" | "image" | "screen" | "io";

@@ -61,6 +61,41 @@ impl ReadOnly {
         flatten(timeout(self.timeout, self.ctx.read_coils(addr, count)).await)
     }
 
+    pub async fn discrete(&mut self, addr: u16, count: u16) -> DriverResult<Vec<bool>> {
+        flatten(timeout(self.timeout, self.ctx.read_discrete_inputs(addr, count)).await)
+    }
+
+    /// `DI` discrete inputs, `CO` coils, `IR` input registers, `HR` holding registers,
+    /// each with the address of the frame, which begins at 0.
+    pub async fn points(&mut self, range: &IoRange) -> DriverResult<Vec<IoPoint>> {
+        let (letters, place) = range.split()?;
+        let first: u16 = place.trim_end().parse().map_err(|_| range.invalid())?;
+        first
+            .checked_add(range.count)
+            .ok_or_else(|| range.invalid())?;
+        let bit = |direction, list: Vec<bool>| -> Vec<IoPoint> {
+            let name = |i| format!("{letters}{}", first + i);
+            (0..)
+                .zip(list)
+                .map(|(i, on)| IoPoint::digital(name(i), direction, on))
+                .collect()
+        };
+        let word = |direction, list: Vec<u16>| -> Vec<IoPoint> {
+            let name = |i| format!("{letters}{}", first + i);
+            (0..)
+                .zip(list)
+                .map(|(i, v)| IoPoint::analog(name(i), direction, f64::from(v)))
+                .collect()
+        };
+        Ok(match letters.as_str() {
+            "DI" => bit(Direction::Input, self.discrete(first, range.count).await?),
+            "CO" => bit(Direction::Output, self.coils(first, range.count).await?),
+            "IR" => word(Direction::Input, self.input(first, range.count).await?),
+            "HR" => word(Direction::Output, self.holding(first, range.count).await?),
+            _ => return Err(range.invalid()),
+        })
+    }
+
     /// Function 43/14. Many PLCs reject it, which is `Unsupported` and not a fault.
     pub async fn device_identification(&mut self) -> DriverResult<Identity> {
         let mut id = Identity::default();
@@ -145,6 +180,13 @@ impl Driver for ModbusDriver {
                         "Reachability only. Modbus has no common RUN/STOP status.",
                     ),
                 ),
+                cap(
+                    Function::Io,
+                    Text::new(
+                        "Hangi adresin hangi klemense karşılık geldiği cihazın kılavuzunda yazar.",
+                        "The manual of the device says which address belongs to which terminal.",
+                    ),
+                ),
             ],
         }
     }
@@ -154,6 +196,19 @@ impl Driver for ModbusDriver {
             .await?
             .device_identification()
             .await
+    }
+
+    async fn read_io(&self, ep: &Endpoint, ranges: &[IoRange]) -> DriverResult<IoReport> {
+        IoRange::check(ranges)?;
+        let mut c = ReadOnly::connect(ep, PORT).await?;
+        let mut points = Vec::new();
+        for range in ranges {
+            points.extend(c.points(range).await?);
+        }
+        Ok(IoReport {
+            source: IoSource::ProcessImage,
+            points,
+        })
     }
 
     /// Any answer, even an exception, proves that the Modbus server is alive.

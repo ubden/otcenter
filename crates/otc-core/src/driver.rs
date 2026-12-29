@@ -5,7 +5,8 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::{
-    Capability, Capture, DriverError, DriverResult, Fingerprint, HealthReport, Identity, Text,
+    Capability, Capture, DriverError, DriverResult, Fingerprint, HealthReport, Identity, IoRange,
+    IoReport, Text,
 };
 
 /// Where and how to reach one device.
@@ -137,6 +138,12 @@ pub trait Driver: Send + Sync {
 
     async fn fingerprint(&self, _ep: &Endpoint) -> DriverResult<Fingerprint> {
         Err(DriverError::Unsupported("online change detection".into()))
+    }
+
+    /// Present state of inputs and outputs. Without ranges a device reports every pin
+    /// it knows by itself; a controller needs to be told which addresses to read.
+    async fn read_io(&self, _ep: &Endpoint, _ranges: &[IoRange]) -> DriverResult<IoReport> {
+        Err(DriverError::Unsupported("live inputs and outputs".into()))
     }
 
     async fn capture(&self, _ep: &Endpoint, _progress: &Progress) -> DriverResult<Capture> {
