@@ -1,0 +1,125 @@
+// Checks library files against the rules in README.md: node library/check.mjs [file ...]
+import { readdirSync, readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const files = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : readdirSync(here).filter((f) => f.endsWith('.json')).map((f) => join(here, f))
+
+const oneOf = {
+  class: ['plc', 'safety_plc', 'motion', 'smart_relay', 'hmi', 'ipc', 'gateway', 'remote_io'],
+  lifecycle: ['active', 'legacy', 'discontinued', 'unknown'],
+  function: ['identify', 'health', 'fingerprint', 'program_read', 'program_write', 'image', 'screen'],
+  access: ['automatic', 'bridge', 'assisted', 'none'],
+  evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
+  method: ['vnc', 'web', 'vendor_tool', 'none'],
+  driver: ['s7', 's7-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'vnc', 'tcp'],
+  port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
+    'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],
+}
+const keys = {
+  file: ['vendor', 'families'],
+  vendor: ['id', 'name', 'country', 'former_names'],
+  family: ['id', 'name', 'class', 'lifecycle', 'summary', 'tools', 'languages', 'protocols', 'driver', 'driver_options',
+    'capabilities', 'project_files', 'screen', 'sources', 'models'],
+  model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'drawing', 'note'],
+}
+
+const problems = []
+const seen = new Map()
+let families = 0
+let models = 0
+let confirmed = 0
+
+for (const file of files) {
+  const at = (where, what) => problems.push(`${file}: ${where}: ${what}`)
+  let data
+  try {
+    data = JSON.parse(readFileSync(file, 'utf8'))
+  } catch (e) {
+    at('json', e.message)
+    continue
+  }
+  const known = (obj, list, where) => Object.keys(obj).filter((k) => !list.includes(k)).forEach((k) => at(where, `unknown field "${k}"`))
+  const pick = (v, list, where) => oneOf[list].includes(v) || at(where, `"${v}" is not a valid ${list}`)
+  const text = (t, where, needed) => {
+    if (!t) return needed && at(where, 'text is missing')
+    if (typeof t.tr !== 'string' || typeof t.en !== 'string') return at(where, 'needs "tr" and "en"')
+    if (needed && (!t.tr || !t.en)) at(where, 'text is empty')
+    if (!t.tr !== !t.en) at(where, 'only one language is filled')
+  }
+  const id = (v, parent, where) => {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*(\.[a-z0-9]+(-[a-z0-9]+)*)*$/.test(v ?? '')) at(where, `bad id "${v}"`)
+    if (parent && !v?.startsWith(`${parent}.`)) at(where, `id must start with "${parent}."`)
+    if (parent && v?.split('.').length !== parent.split('.').length + 1) at(where, `id "${v}" has the wrong depth`)
+    if (parent && seen.has(v)) at(where, `duplicate id, also in ${seen.get(v)}`)
+    if (parent) seen.set(v, file)
+  }
+  const num = (v, min, max, where) => (typeof v === 'number' && v >= min && v <= max) || at(where, `${v} is out of range`)
+
+  known(data, keys.file, 'file')
+  known(data.vendor, keys.vendor, 'vendor')
+  id(data.vendor.id, null, 'vendor')
+  text(data.vendor.country, 'vendor.country', true)
+  // Stand-ins for devices that are not in the library claim nothing and need no source.
+  const generic = data.vendor.id === 'generic'
+  for (const f of data.families) {
+    families++
+    const w = f.id
+    known(f, keys.family, w)
+    id(f.id, data.vendor.id, w)
+    pick(f.class, 'class', w)
+    pick(f.lifecycle, 'lifecycle', w)
+    text(f.summary, `${w}.summary`, true)
+    if (f.driver) pick(f.driver, 'driver', w)
+    for (const [k, v] of Object.entries(f.driver_options ?? {})) typeof v === 'string' || at(w, `driver option ${k} must be text`)
+    for (const list of ['tools', 'languages', 'protocols', 'capabilities', 'models']) Array.isArray(f[list]) || at(w, `${list} must be a list`)
+    for (const p of f.protocols ?? []) {
+      if (p.port != null) num(p.port, 1, 65535, `${w}.protocols`)
+      text(p.note, `${w}.protocols.${p.name}`)
+    }
+    const functions = (f.capabilities ?? []).map((c) => c.function)
+    if (new Set(functions).size !== functions.length) at(w, 'a function is listed twice')
+    if (!generic) for (const fn of oneOf.function) functions.includes(fn) || at(w, `capability "${fn}" is missing`)
+    for (const c of f.capabilities ?? []) {
+      pick(c.function, 'function', w)
+      pick(c.access, 'access', w)
+      if (!['unverified', 'documented'].includes(c.evidence)) at(w, `evidence "${c.evidence}" is not allowed in the library`)
+      text(c.note, `${w}.${c.function}`)
+    }
+    if (f.screen) {
+      pick(f.screen.method, 'method', w)
+      pick(f.screen.evidence, 'evidence', w)
+      text(f.screen.note, `${w}.screen`)
+    }
+    if (!generic && !f.sources?.length) at(w, 'no source')
+    for (const s of f.sources ?? []) /^https?:\/\//.test(s.url) || at(w, `bad source url "${s.url}"`)
+    for (const e of f.project_files ?? []) /^[a-z0-9*]+$/i.test(e) || at(w, `bad extension "${e}"`)
+    if (!f.models?.length) at(w, 'no models')
+    for (const m of f.models ?? []) {
+      models++
+      known(m, keys.model, m.id)
+      id(m.id, f.id, m.id)
+      num(m.size?.width, 10, 900, `${m.id}.size.width`)
+      num(m.size?.height, 10, 700, `${m.id}.size.height`)
+      if (typeof m.size?.confirmed !== 'boolean') at(m.id, 'size.confirmed is missing')
+      if (m.size?.confirmed) confirmed++
+      if (m.screen) num(m.screen.inches, 0.5, 30, `${m.id}.screen`)
+      if (['hmi'].includes(f.class) && !m.screen) at(m.id, 'a panel needs a screen')
+      for (const p of m.ports ?? []) {
+        pick(p.kind, 'port', m.id)
+        num(p.count, 1, 16, `${m.id}.ports`)
+      }
+      if (m.drawing?.template !== f.id.replaceAll('.', '-')) at(m.id, `template must be "${f.id.replaceAll('.', '-')}"`)
+      text(m.note, `${m.id}.note`)
+    }
+  }
+}
+
+console.log(`${files.length} files, ${families} families, ${models} models, ${confirmed} sizes confirmed`)
+if (problems.length) {
+  console.log(`${problems.length} problems:\n${problems.slice(0, 60).join('\n')}`)
+  process.exit(1)
+}

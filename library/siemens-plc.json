@@ -1,0 +1,3993 @@
+{
+  "vendor": {
+    "id": "siemens",
+    "name": "Siemens",
+    "country": {
+      "tr": "Almanya",
+      "en": "Germany"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "siemens.logo-8",
+      "name": "LOGO! 8",
+      "class": "smart_relay",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Ekranlı veya ekransız küçük mantık modülü. 8 giriş ve 4 çıkış, Ethernet ve microSD yuvası bulunur.",
+        "en": "Small logic module with or without a display. It has 8 inputs, 4 outputs, Ethernet and a microSD slot."
+      },
+      "tools": [
+        "LOGO! Soft Comfort"
+      ],
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "Rack ve slot yerine TSAP kullanır.",
+            "en": "Uses TSAPs instead of rack and slot."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Sürüme bağlıdır.",
+            "en": "Depends on the version."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tümleşik web sunucusu.",
+            "en": "Built-in web server."
+          }
+        }
+      ],
+      "driver": "s7",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi doğrulanmadı.",
+            "en": "Which identity data can be read over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "S7 bağlantısı ile değişken belleği okunur; açık kaynak python-snap7 LOGO! 8 desteğini listeler.",
+            "en": "Variable memory is read over an S7 connection; the open source python-snap7 lists LOGO! 8 support."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ucuz bir değişiklik algılama yolu bulunmadı.",
+            "en": "No cheap way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "LOGO! Soft Comfort ile alınması gerektiği varsayılır; parola kuralları doğrulanmadı.",
+            "en": "Assumed to need LOGO! Soft Comfort; the password rules are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "LOGO! Soft Comfort ile yazılması gerektiği varsayılır.",
+            "en": "Assumed to need LOGO! Soft Comfort."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "microSD kartın yedek olarak davranışı doğrulanmadı.",
+            "en": "How the microSD card behaves as a backup is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tümleşik web sunucusu tarayıcıda açılabilir; kapsamı doğrulanmadı.",
+            "en": "The built-in web server can be opened in a browser; what it shows is not confirmed."
+          }
+        }
+      ],
+      "project_files": [
+        "lsc"
+      ],
+      "screen": {
+        "method": "web",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Web sunucusunun önce projede açılması gerekir; uzaktan ekran kapsamı doğrulanmadı.",
+          "en": "The web server has to be enabled in the project first; what the remote view covers is not confirmed."
+        }
+      },
+      "sources": [
+        {
+          "title": "Data sheet 6ED1052-2MD08-0BA2",
+          "url": "https://www.mouser.com/pdfDocs/6ED1052-2MD08-0BA2.pdf"
+        },
+        {
+          "title": "Data sheet 6ED1052-1MD08-0BA2",
+          "url": "https://asset.conrad.com/media10/add/160267/c1/-/de/003124347DS00/podatkovna-tablica-3124347-siemens-6ed1052-1md08-0ba2-plc-upravljacki-modul-12-vdc-24-vdc.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.logo-8.12-24rce",
+          "name": "LOGO! 12/24RCE",
+          "order_code": "6ED1052-1MD08-0BA2",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 60,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "12/24 V DC",
+          "drawing": {
+            "template": "siemens-logo-8",
+            "params": {
+              "display": true,
+              "inputs": [
+                "I1",
+                "I2",
+                "I3",
+                "I4",
+                "I5",
+                "I6",
+                "I7",
+                "I8"
+              ],
+              "power": [
+                "L+",
+                "M"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "4 giriş analog da kullanılabilir. 24RCE ve 24CE aynı kasayı kullanır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "4 inputs can also be analog. 24RCE and 24CE use the same housing. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.logo-8.230rce",
+          "name": "LOGO! 230RCE",
+          "order_code": "6ED1052-1FB08-0BA2",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 60,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "115/230 V AC/DC",
+          "drawing": {
+            "template": "siemens-logo-8",
+            "params": {
+              "display": true,
+              "inputs": [
+                "I1",
+                "I2",
+                "I3",
+                "I4",
+                "I5",
+                "I6",
+                "I7",
+                "I8"
+              ],
+              "power": [
+                "L1",
+                "N"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.logo-8.12-24rceo",
+          "name": "LOGO! 12/24RCEo",
+          "order_code": "6ED1052-2MD08-0BA2",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 58,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "12/24 V DC",
+          "drawing": {
+            "template": "siemens-logo-8",
+            "params": {
+              "display": false,
+              "inputs": [
+                "I1",
+                "I2",
+                "I3",
+                "I4",
+                "I5",
+                "I6",
+                "I7",
+                "I8"
+              ],
+              "power": [
+                "L+",
+                "M"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "Ekransız ve tuşsuz.",
+            "en": "No display and no keys."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.logo-9",
+      "name": "LOGO! 9",
+      "class": "smart_relay",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "LOGO! ailesinin 2026 kuşağı. Renkli dokunmatik ekranı vardır; ekransız sürümü LOGO! Pure adıyla geçer.",
+        "en": "The 2026 generation of LOGO!. It has a colour touch display; the version without a display is called LOGO! Pure."
+      },
+      "tools": [
+        "LOGO! Soft Comfort V9"
+      ],
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "MQTT"
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Uygun haberleşme modülü gerekir.",
+            "en": "Needs a suitable communication module."
+          }
+        }
+      ],
+      "driver": "modbus",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi doğrulanmadı.",
+            "en": "Which identity data can be read over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modbus TCP üretici sayfasında geçer; hangi verinin okunacağı projeye bağlıdır.",
+            "en": "The vendor page lists Modbus TCP; what can be read depends on the project."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ucuz bir değişiklik algılama yolu bulunmadı.",
+            "en": "No cheap way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "LOGO! Soft Comfort ile alınması gerektiği varsayılır; parola kuralları doğrulanmadı.",
+            "en": "Assumed to need LOGO! Soft Comfort; the password rules are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "LOGO! Soft Comfort ile yazılması gerektiği varsayılır.",
+            "en": "Assumed to need LOGO! Soft Comfort."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "microSD kartın yedek olarak davranışı doğrulanmadı.",
+            "en": "How the microSD card behaves as a backup is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tümleşik web sunucusu tarayıcıda açılabilir; kapsamı doğrulanmadı.",
+            "en": "The built-in web server can be opened in a browser; what it shows is not confirmed."
+          }
+        }
+      ],
+      "project_files": [
+        "lsc"
+      ],
+      "screen": {
+        "method": "web",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Web sunucusunun önce projede açılması gerekir; uzaktan ekran kapsamı doğrulanmadı.",
+          "en": "The web server has to be enabled in the project first; what the remote view covers is not confirmed."
+        }
+      },
+      "sources": [
+        {
+          "title": "Siemens LOGO! basic modules",
+          "url": "https://www.siemens.com/de-de/products/logo/basic-modules/"
+        },
+        {
+          "title": "LOGO! 9 System Manual, 04/2026",
+          "url": "https://www.mouser.lt/pdfDocs/siemens-logo9-system-manual.pdf"
+        },
+        {
+          "title": "Ahlsell: LOGO! 9 BM 12/24RCE",
+          "url": "https://www.ahlsell.se/en/products/electric/automation-29-45/45-plc-systems/logic-units/logic-module-logo-siemens/4506585/"
+        },
+        {
+          "title": "Data sheet 6ED1052-2FB08-0BA3",
+          "url": "https://www.tme.eu/Document/7bcada1875abc690a5f775762cba9449/6ED1052-2FB08-0BA3.pdf"
+        },
+        {
+          "title": "RS: 6ED1052-1FB08-0BA3",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/0838488"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.logo-9.12-24rce",
+          "name": "LOGO! 9 12/24RCE",
+          "order_code": "6ED1052-1MD08-0BA3",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 58,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 2.4,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "10.8-28.8 V DC",
+          "drawing": {
+            "template": "siemens-logo-9",
+            "params": {
+              "display": true,
+              "power": [
+                "L+",
+                "M"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "Ölçüyü bir distribütör sayfası verir, üretici belgesinden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "A distributor page gives the size; it was not read in a vendor document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.logo-9.230rce",
+          "name": "LOGO! 9 230RCE",
+          "order_code": "6ED1052-1FB08-0BA3",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 58,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 2.4,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "115/230 V AC/DC",
+          "drawing": {
+            "template": "siemens-logo-9",
+            "params": {
+              "display": true,
+              "power": [
+                "L1",
+                "N"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "Genişliği bir distribütör sayfası verir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "A distributor page gives the width. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.logo-9.230rceo",
+          "name": "LOGO! 9 230RCEo",
+          "order_code": "6ED1052-2FB08-0BA3",
+          "size": {
+            "width": 71.5,
+            "height": 90,
+            "depth": 58,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "115/230 V AC/DC",
+          "drawing": {
+            "template": "siemens-logo-9",
+            "params": {
+              "display": false,
+              "power": [
+                "L1",
+                "N"
+              ],
+              "output": "relay"
+            }
+          },
+          "note": {
+            "tr": "Ekransız. Veri sayfasında yalnızca 58 mm derinlik okundu. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "No display. Only the depth of 58 mm was read in the data sheet. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-200",
+      "name": "SIMATIC S7-200",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Eski kompakt PLC ailesi. RS-485 PPI ile haberleşir, CPU üzerinde Ethernet yoktur.",
+        "en": "Old compact PLC family. It communicates over RS-485 PPI and has no Ethernet on the CPU."
+      },
+      "tools": [
+        "STEP 7-Micro/WIN"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "STL"
+      ],
+      "protocols": [
+        {
+          "name": "PPI",
+          "note": {
+            "tr": "RS-485 seri bağlantı.",
+            "en": "RS-485 serial link."
+          }
+        },
+        {
+          "name": "Freeport"
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Kütüphane fonksiyonları ile.",
+            "en": "With library functions."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CPU üzerinde ağ bağlantısı yoktur; PPI seri bağlantısı veya Ethernet modülü gerekir.",
+            "en": "The CPU has no network port; a PPI serial link or an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CPU üzerinde ağ bağlantısı yoktur; PPI seri bağlantısı veya Ethernet modülü gerekir.",
+            "en": "The CPU has no network port; a PPI serial link or an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CPU üzerinde ağ bağlantısı yoktur; PPI seri bağlantısı veya Ethernet modülü gerekir.",
+            "en": "The CPU has no network port; a PPI serial link or an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7-Micro/WIN ile bilgisayara yükleme gerektiği varsayılır; parola kuralları doğrulanmadı.",
+            "en": "Assumed to need an upload with STEP 7-Micro/WIN; the password rules are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7-Micro/WIN ile yazılması gerektiği varsayılır.",
+            "en": "Assumed to need STEP 7-Micro/WIN."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam yedek yolu doğrulanmadı.",
+            "en": "No way to make a full backup is confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "mwp"
+      ],
+      "sources": [
+        {
+          "title": "S7-200 selection chart",
+          "url": "https://farnell.com/datasheets/2419.pdf"
+        },
+        {
+          "title": "S7-200 System Manual",
+          "url": "https://www.manualslib.com/manual/801761/Siemens-S7-200.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-200.cpu-221",
+          "name": "CPU 221",
+          "size": {
+            "width": 90,
+            "height": 80,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 0"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": false
+            }
+          },
+          "note": {
+            "tr": "CPU 222 ile aynı kasa; genişleme modülü bağlanamaz.",
+            "en": "Same housing as CPU 222; it takes no expansion modules."
+          }
+        },
+        {
+          "id": "siemens.s7-200.cpu-222",
+          "name": "CPU 222",
+          "size": {
+            "width": 90,
+            "height": 80,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 0"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": false
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-200.cpu-224",
+          "name": "CPU 224",
+          "size": {
+            "width": 120.5,
+            "height": 80,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 0"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": false
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-200.cpu-224xp",
+          "name": "CPU 224XP",
+          "size": {
+            "width": 140,
+            "height": 80,
+            "depth": 62,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "PORT 0 / PORT 1"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": true
+            }
+          },
+          "note": {
+            "tr": "Gövdede analog klemensler ve ikinci seri port vardır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Has analog terminals and a second serial port on the body. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-200.cpu-226",
+          "name": "CPU 226",
+          "size": {
+            "width": 190,
+            "height": 80,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "PORT 0 / PORT 1"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": false
+            }
+          },
+          "note": {
+            "tr": "Bazı kaynaklar 196 mm verir; seçim tablosunda 190 mm okundu.",
+            "en": "Some sources give 196 mm; 190 mm was read in the selection chart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-200-smart",
+      "name": "SIMATIC S7-200 SMART",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "S7-200 ailesinin yenilenmiş kompakt sürümü. SR ve ST modellerinde Ethernet bulunur, CR modelleri ekonomik tiptir.",
+        "en": "The renewed compact version of S7-200. SR and ST models have Ethernet, CR models are the economy type."
+      },
+      "tools": [
+        "STEP 7-Micro/WIN SMART"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "STL"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "Yalnızca Ethernet bağlantılı modeller; temel okuma ve yazma.",
+            "en": "Only models with Ethernet; basic read and write."
+          }
+        },
+        {
+          "name": "PPI"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Modele ve kütüphaneye bağlıdır.",
+            "en": "Depends on the model and the library."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "s7",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ethernet bağlantılı modellerde denenmelidir.",
+            "en": "To be tried on models with Ethernet."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "python-snap7 temel Ethernet okumasını kısmi destek olarak listeler. Rack ve slot değeri doğrulanmadı.",
+            "en": "python-snap7 lists basic Ethernet reads as partial support. The rack and slot values are not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bir yol bulunmadı.",
+            "en": "No way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7-Micro/WIN SMART ile bilgisayara yükleme gerektiği varsayılır; parola kuralları doğrulanmadı.",
+            "en": "Assumed to need an upload with STEP 7-Micro/WIN SMART; the password rules are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7-Micro/WIN SMART ile yazılması gerektiği varsayılır.",
+            "en": "Assumed to need STEP 7-Micro/WIN SMART."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam yedek yolu doğrulanmadı.",
+            "en": "No way to make a full backup is confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "smart"
+      ],
+      "sources": [
+        {
+          "title": "S7-200 SMART catalogue",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:0677240b-26f7-47b8-a379-343f68d64a42/s7-200-smart-catalogue.pdf"
+        },
+        {
+          "title": "S7-200 SMART System Manual",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:aa045b50-b9f4-4e46-a4c4-ca882c5f00ec/s7-200-smart-system-manual-en-us.pdf"
+        },
+        {
+          "title": "Industry Mall 6ES7288-1CR20-0AA1",
+          "url": "https://mall.industry.siemens.com/mall/en/cn/Catalog/Product/6ES72881CR200AA1"
+        },
+        {
+          "title": "Industry Mall 6ES7288-1ST40-0AA1",
+          "url": "https://mall.industry.siemens.com/mall/en/cn/Catalog/Product/6ES7288-1ST40-0AA1"
+        },
+        {
+          "title": "Industry Mall 6ES7288-1ST60-0AA0",
+          "url": "https://mall.industry.siemens.com/mall/zh/in/Catalog/Product/6ES72881ST600AA0"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-200-smart.cpu-sr20",
+          "name": "CPU SR20",
+          "order_code": "6ES7288-1SR20-0AA1",
+          "size": {
+            "width": 90,
+            "height": 100,
+            "depth": 81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "drawing": {
+            "template": "siemens-s7-200-smart",
+            "params": {
+              "output": "relay",
+              "board": true
+            }
+          },
+          "note": {
+            "tr": "ST20 aynı ölçüdedir, çıkışları transistördür.",
+            "en": "ST20 has the same size, its outputs are transistor type."
+          }
+        },
+        {
+          "id": "siemens.s7-200-smart.cpu-sr30",
+          "name": "CPU SR30",
+          "size": {
+            "width": 110,
+            "height": 100,
+            "depth": 81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200-smart",
+            "params": {
+              "output": "relay",
+              "board": true
+            }
+          },
+          "note": {
+            "tr": "ST30 aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "ST30 has the same front. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-200-smart.cpu-st40",
+          "name": "CPU ST40",
+          "order_code": "6ES7288-1ST40-0AA1",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200-smart",
+            "params": {
+              "output": "transistor",
+              "board": true
+            }
+          },
+          "note": {
+            "tr": "SR40 aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "SR40 has the same front. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-200-smart.cpu-st60",
+          "name": "CPU ST60",
+          "order_code": "6ES7288-1ST60-0AA0",
+          "size": {
+            "width": 175,
+            "height": 100,
+            "depth": 81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200-smart",
+            "params": {
+              "output": "transistor",
+              "board": true
+            }
+          },
+          "note": {
+            "tr": "SR60 aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "SR60 has the same front. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-200-smart.cpu-cr20s",
+          "name": "CPU CR20s",
+          "order_code": "6ES7288-1CR20-0AA1",
+          "size": {
+            "width": 90,
+            "height": 100,
+            "depth": 81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-200-smart",
+            "params": {
+              "output": "relay",
+              "board": false
+            }
+          },
+          "note": {
+            "tr": "Ethernet olmadığı genel bilgidir, belgeden okunmadı.",
+            "en": "That it has no Ethernet is general knowledge, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-300",
+      "name": "SIMATIC S7-300",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Raya vidalanan modüler PLC. CPU normal olarak 0 numaralı rackte 2 numaralı slottadır.",
+        "en": "Modular PLC screwed onto a rail. The CPU is normally in rack 0, slot 2."
+      },
+      "tools": [
+        "TIA Portal",
+        "STEP 7 Classic"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "STL",
+        "SCL",
+        "GRAPH"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PN arayüzü veya Ethernet CP gerekir.",
+            "en": "Needs a PN interface or an Ethernet CP."
+          }
+        },
+        {
+          "name": "MPI"
+        },
+        {
+          "name": "PROFIBUS DP",
+          "note": {
+            "tr": "DP arayüzlü CPU.",
+            "en": "CPU with a DP interface."
+          }
+        },
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "PN arayüzlü CPU.",
+            "en": "CPU with a PN interface."
+          }
+        }
+      ],
+      "driver": "s7",
+      "driver_options": {
+        "rack": "0",
+        "slot": "2"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SZL listeleri S7 bağlantısı ile okunur.",
+            "en": "SZL lists are read over an S7 connection."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma durumu ve tanılama SZL ile okunur.",
+            "en": "Operating state and diagnostics are read from SZL."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Blok bilgileri karşılaştırılır. TIA Openness parmak izi S7-300 için çalışmaz.",
+            "en": "Block information is compared. The TIA Openness fingerprint does not work for S7-300."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bloklar derlenmiş olarak okunur; sembol ve yorum içermez, tam yedek değildir. Okuma koruması varsa alınamaz.",
+            "en": "Blocks are read in compiled form without symbols or comments, so this is not a full backup. Read protection prevents it."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7 ile yazılır; OTCenter yolu doğrulanmadı.",
+            "en": "Written with STEP 7; no OTCenter path is confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bellek kartı kopyası araştırılmadı.",
+            "en": "Copying the memory card was not researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "s7p",
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "Data sheet 6ES7315-2EH14-0AB0",
+          "url": "https://docs.rs-online.com/cb4f/0900766b8172fcbd.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7314-1AG14-0AB0",
+          "url": "https://docs.rs-online.com/f610/0900766b8172fcf8.pdf"
+        },
+        {
+          "title": "CPU 31xC and CPU 31x: Technical specifications",
+          "url": "https://docs.rs-online.com/1539/A700000010488762.pdf"
+        },
+        {
+          "title": "S7-300 Module data",
+          "url": "https://docs.rs-online.com/5b4f/A700000008775006.pdf"
+        },
+        {
+          "title": "System Software for S7-300/400, System and Standard Functions",
+          "url": "https://cache.industry.siemens.com/dl/files/604/44240604/att_67003/v1/s7sfc_en-EN.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-300.cpu-314",
+          "name": "CPU 314",
+          "order_code": "6ES7314-1AG14-0AB0",
+          "size": {
+            "width": 40,
+            "height": 125,
+            "depth": 130,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "SF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": false
+            }
+          },
+          "note": {
+            "tr": "CPU 312 aynı ön yüzdedir.",
+            "en": "CPU 312 has the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-300.cpu-315-2-dp",
+          "name": "CPU 315-2 DP",
+          "order_code": "6ES7315-2AH14-0AB0",
+          "size": {
+            "width": 40,
+            "height": 125,
+            "depth": 130,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "SF",
+                "BF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-300.cpu-315-2-pn-dp",
+          "name": "CPU 315-2 PN/DP",
+          "order_code": "6ES7315-2EH14-0AB0",
+          "size": {
+            "width": 40,
+            "height": 125,
+            "depth": 130,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X2 P1 / P2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "BF1",
+                "BF2",
+                "MAINT",
+                "SF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": false
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-300.cpu-317-2-pn-dp",
+          "name": "CPU 317-2 PN/DP",
+          "order_code": "6ES7317-2EK14-0AB0",
+          "size": {
+            "width": 40,
+            "height": 125,
+            "depth": 130,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X2 P1 / P2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "BF1",
+                "BF2",
+                "MAINT",
+                "SF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-300.cpu-319-3-pn-dp",
+          "name": "CPU 319-3 PN/DP",
+          "size": {
+            "width": 120,
+            "height": 125,
+            "depth": 130,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X3 P1 / P2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "BF1",
+                "BF2",
+                "BF3",
+                "MAINT",
+                "SF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-300.cpu-313c",
+          "name": "CPU 313C",
+          "size": {
+            "width": 120,
+            "height": 125,
+            "depth": 130,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-300",
+            "params": {
+              "leds": [
+                "SF",
+                "DC5V",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "compact": true
+            }
+          },
+          "note": {
+            "tr": "Gövdesinde giriş ve çıkış bulunan kompakt tip; 314C bu ailedendir ama portları farklıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Compact type with inputs and outputs on the body; 314C belongs here but has different ports. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-400",
+      "name": "SIMATIC S7-400",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Rack tabanlı büyük PLC. H tipleri yedekli çalışır. CPU slotu güç kaynağının genişliğine bağlıdır.",
+        "en": "Large rack-based PLC. H types work redundantly. The CPU slot depends on the width of the power supply."
+      },
+      "tools": [
+        "TIA Portal",
+        "STEP 7 Classic"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "STL",
+        "SCL",
+        "GRAPH"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PN arayüzü veya Ethernet CP gerekir.",
+            "en": "Needs a PN interface or an Ethernet CP."
+          }
+        },
+        {
+          "name": "MPI"
+        },
+        {
+          "name": "PROFIBUS DP",
+          "note": {
+            "tr": "DP arayüzlü CPU.",
+            "en": "CPU with a DP interface."
+          }
+        },
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "PN arayüzlü CPU.",
+            "en": "CPU with a PN interface."
+          }
+        }
+      ],
+      "driver": "s7",
+      "driver_options": {
+        "rack": "0",
+        "slot": "3"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SZL listeleri S7 bağlantısı ile okunur.",
+            "en": "SZL lists are read over an S7 connection."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma durumu ve tanılama SZL ile okunur.",
+            "en": "Operating state and diagnostics are read from SZL."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Blok bilgileri karşılaştırılır.",
+            "en": "Block information is compared."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bloklar derlenmiş olarak okunur; sembol ve yorum içermez, tam yedek değildir. Okuma koruması varsa alınamaz.",
+            "en": "Blocks are read in compiled form without symbols or comments, so this is not a full backup. Read protection prevents it."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "STEP 7 ile yazılır; OTCenter yolu doğrulanmadı.",
+            "en": "Written with STEP 7; no OTCenter path is confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bellek kartı kopyası araştırılmadı.",
+            "en": "Copying the memory card was not researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "s7p",
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "Data sheet 6ES7412-2XK07-0AB0",
+          "url": "https://docs.rs-online.com/cbd4/A700000008040353.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7416-3ES07-0AB0",
+          "url": "https://docs.rs-online.com/0e53/A700000008039975.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7412-5HK06-0AB0",
+          "url": "https://docs.rs-online.com/3d30/A700000008039775.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7417-5HT06-0AB0",
+          "url": "https://docs.rs-online.com/87e1/A700000008040055.pdf"
+        },
+        {
+          "title": "S7-400 CPU Specifications",
+          "url": "https://docs.rs-online.com/95f9/A700000010146054.pdf"
+        },
+        {
+          "title": "RS: CPU 414-3 PN/DP",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/2263980"
+        },
+        {
+          "title": "System Software for S7-300/400, System and Standard Functions",
+          "url": "https://cache.industry.siemens.com/dl/files/604/44240604/att_67003/v1/s7sfc_en-EN.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-400.cpu-412-2",
+          "name": "CPU 412-2",
+          "order_code": "6ES7412-2XK07-0AB0",
+          "size": {
+            "width": 25,
+            "height": 290,
+            "depth": 219,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "BUS1F",
+                "BUS2F",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "modules": 0
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-400.cpu-414-3-pn-dp",
+          "name": "CPU 414-3 PN/DP",
+          "order_code": "6ES7414-3EM07-0AB0",
+          "size": {
+            "width": 50,
+            "height": 290,
+            "depth": 219,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X5 P1 / P2"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "BUS1F",
+                "BUS5F",
+                "IFM1F",
+                "FRCE",
+                "MAINT",
+                "RUN",
+                "STOP"
+              ],
+              "modules": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçüyü distribütör sayfası verir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "A distributor page gives the size. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-400.cpu-416-3-pn-dp",
+          "name": "CPU 416-3 PN/DP",
+          "order_code": "6ES7416-3ES07-0AB0",
+          "size": {
+            "width": 50,
+            "height": 290,
+            "depth": 219,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X5 P1 / P2"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "BUS1F",
+                "BUS5F",
+                "IFM1F",
+                "FRCE",
+                "MAINT",
+                "RUN",
+                "STOP"
+              ],
+              "modules": 1
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-400.cpu-417-4",
+          "name": "CPU 417-4",
+          "order_code": "6ES7417-4XT07-0AB0",
+          "size": {
+            "width": 50,
+            "height": 290,
+            "depth": 219,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "BUS1F",
+                "BUS2F",
+                "IFM1F",
+                "IFM2F",
+                "FRCE",
+                "RUN",
+                "STOP"
+              ],
+              "modules": 2
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-400.cpu-412-5h",
+          "name": "CPU 412-5H PN/DP",
+          "order_code": "6ES7412-5HK06-0AB0",
+          "size": {
+            "width": 50,
+            "height": 290,
+            "depth": 219,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X5 P1 / P2"
+            },
+            {
+              "kind": "fiber",
+              "count": 2,
+              "label": "IF1 / IF2"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "FRCE",
+                "RUN",
+                "STOP",
+                "REDF",
+                "IFM1F",
+                "IFM2F",
+                "MSTR",
+                "RACK0",
+                "RACK1"
+              ],
+              "modules": 2,
+              "redundant": true
+            }
+          },
+          "note": {
+            "tr": "Fiber bağlantılar takılan senkronizasyon modülleri iledir.",
+            "en": "The fibre links come with plugged sync modules."
+          }
+        },
+        {
+          "id": "siemens.s7-400.cpu-417-5h",
+          "name": "CPU 417-5H PN/DP",
+          "order_code": "6ES7417-5HT06-0AB0",
+          "size": {
+            "width": 50,
+            "height": 290,
+            "depth": 219,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X1 MPI/DP"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2 DP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X5 P1 / P2"
+            },
+            {
+              "kind": "fiber",
+              "count": 2,
+              "label": "IF1 / IF2"
+            }
+          ],
+          "drawing": {
+            "template": "siemens-s7-400",
+            "params": {
+              "leds": [
+                "INTF",
+                "EXTF",
+                "FRCE",
+                "RUN",
+                "STOP",
+                "REDF",
+                "IFM1F",
+                "IFM2F",
+                "MSTR",
+                "RACK0",
+                "RACK1"
+              ],
+              "modules": 2,
+              "redundant": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-1200",
+      "name": "SIMATIC S7-1200",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "İlk kuşak kompakt PLC. Haberleşme modülleri sola, giriş ve çıkış modülleri sağa takılır.",
+        "en": "First generation compact PLC. Communication modules go on the left, I/O modules on the right."
+      },
+      "tools": [
+        "TIA Portal"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "CEM"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Siemens istemcisi FW 4.5 ile 4.7 arasını listeler; hangi yöntemlerin bulunduğu doğrulanmadı.",
+            "en": "The Siemens client lists FW 4.5 to 4.7; which methods exist is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yöntemler çalışma anında Api.Browse ile sorulmalıdır.",
+            "en": "The methods must be asked at run time with Api.Browse."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "TIA Openness parmak izi; CPU modeline göre desteği denenmelidir.",
+            "en": "TIA Openness fingerprint; support should be tried per CPU."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "TIA Openness istasyon yüklemesi. S7-1200 V1 için CM/CP üzerinden yükleme yapılamaz.",
+            "en": "TIA Openness station upload. S7-1200 V1 cannot be uploaded through a CM/CP."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Mühendis TIA Portal ile yükler.",
+            "en": "The engineer downloads it with TIA Portal."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Web API yedeğinin bu kuşakta bulunduğu doğrulanmadı.",
+            "en": "It is not confirmed that this generation offers the Web API backup."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "S7-1200 G2 manual collection V20: comparison to S7-1200",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_itit_20/comparison-to-s7-1200/comparison-to-s7-1200"
+        },
+        {
+          "title": "S7-1200 manual collection V20: introducing the S7-1200",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/product-overview/introducing-the-s7-1200-plc"
+        },
+        {
+          "title": "S7-1200 manual collection V20: CPU modules",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_manual_collection_enus_20/ordering-information/cpu-modules"
+        },
+        {
+          "title": "Siemens simatic-s7-webserver-api",
+          "url": "https://github.com/siemens/simatic-s7-webserver-api"
+        },
+        {
+          "title": "TIA Portal Openness: uploading a PLC device",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/tia-portal-openness-api-for-automation-of-engineering-workflows/tia-portal-openness-api/functions-for-accessing-the-data-of-a-plc-device/functions-for-downloading-data-to-plc-device/uploading-plc-device"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-1200.cpu-1211c",
+          "name": "CPU 1211C",
+          "order_code": "6ES7211-1AE40-0XB0",
+          "size": {
+            "width": 90,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200",
+            "params": {
+              "analogOut": false
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200.cpu-1212c",
+          "name": "CPU 1212C",
+          "order_code": "6ES7212-1AE40-0XB0",
+          "size": {
+            "width": 90,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200",
+            "params": {
+              "analogOut": false
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200.cpu-1214c",
+          "name": "CPU 1214C",
+          "order_code": "6ES7214-1AG40-0XB0",
+          "size": {
+            "width": 110,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200",
+            "params": {
+              "analogOut": false
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200.cpu-1215c",
+          "name": "CPU 1215C",
+          "order_code": "6ES7215-1AG40-0XB0",
+          "size": {
+            "width": 130,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200",
+            "params": {
+              "analogOut": true
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200.cpu-1217c",
+          "name": "CPU 1217C",
+          "order_code": "6ES7217-1AG40-0XB0",
+          "size": {
+            "width": 150,
+            "height": 100,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200",
+            "params": {
+              "analogOut": true
+            }
+          },
+          "note": {
+            "tr": "Yalnızca DC/DC/DC tipi vardır.",
+            "en": "Only a DC/DC/DC type exists."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-1200-g2",
+      "name": "SIMATIC S7-1200 G2",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "İkinci kuşak kompakt PLC. İki PROFINET portu üsttedir ve bütün modüller sağa takılır.",
+        "en": "Second generation compact PLC. Its two PROFINET ports are on the top and all modules go on the right."
+      },
+      "tools": [
+        "TIA Portal V20"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "CEM"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CPU tipi FW V4.1 ve sonrasında Web API ile okunur.",
+            "en": "The CPU type is read over the Web API from FW V4.1."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma durumu ve tanılama tamponu FW V1.0 ile okunur; read_diagnostics yetkisi gerekir.",
+            "en": "Operating mode and diagnostic buffer are read from FW V1.0; the read_diagnostics right is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Program sağlaması FW V4.2 ve sonrasında Web API ile okunur. Daha eski sürümde TIA Openness parmak izi kullanılır.",
+            "en": "The program checksum is read over the Web API from FW V4.2. Older versions need the TIA Openness fingerprint."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düzenlenebilir kopya TIA Portal Openness istasyon yüklemesiyle alınır; TIA kurulu bir mühendislik bilgisayarı gerekir.",
+            "en": "An editable copy comes from a TIA Portal Openness station upload; an engineering PC with TIA is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Yalnızca Web API yedeği geri yüklenir, tek blok yazılmaz. CPU STOP olmalı, restore_plc yetkisi gerekir ve mevcut yapılandırma silinir.",
+            "en": "Only a Web API backup is restored, not single blocks. The CPU must be in STOP, the restore_plc right is needed and the existing configuration is lost."
+          }
+        },
+        {
+          "function": "image",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Geri yüklenebilir yedektir, düzenlenebilir proje değildir. backup_plc yetkisi gerekir. FW V4.1 gerekir; V4.1 yalnızca STOP durumunda, V4.2 RUN durumunda da çalışır.",
+            "en": "A restorable backup, not an editable project. The backup_plc right is needed. Needs FW V4.1; V4.1 works only in STOP, V4.2 also in RUN."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "S7-1200 G2 manual collection V20: comparison to S7-1200",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_itit_20/comparison-to-s7-1200/comparison-to-s7-1200"
+        },
+        {
+          "title": "S7-1200 G2 manual collection V20: CPUs",
+          "url": "https://docs.tia.siemens.cloud/r/simatic_s7_1200_g2_manual_collection_enus_20/ordering-information/cpus"
+        },
+        {
+          "title": "STEP 7 V21: introduction to the S7-1200 G2 CPUs",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v21/functional-description-of-s7-1200-g2-cpus-s7-1200-g2/introduction-to-the-s7-1200-g2-cpus-s7-1200-g2"
+        },
+        {
+          "title": "S7-1200 G2: status LEDs",
+          "url": "https://docs.tia.siemens.cloud/r/fail_safe_modules_manual_collection_enus_20/device-specific-information/s7-1200-fail-safe-modules/s7-1200-g2-programmable-logic-controller/online-and-diagnostic-tools/status-leds"
+        },
+        {
+          "title": "Data sheet 6ES7214-1AH50-0XB0",
+          "url": "https://media.automation24.com/datasheet/en/6ES72141AH500XB0_en.pdf"
+        },
+        {
+          "title": "SIMATIC S7-1500 Web server function manual, 11/2026",
+          "url": "https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-1200-g2.cpu-1212c",
+          "name": "CPU 1212C G2",
+          "order_code": "6ES7212-1AG50-0XB0",
+          "size": {
+            "width": 70,
+            "height": 125,
+            "depth": 100,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200-g2",
+            "params": {
+              "boards": 1,
+              "failsafe": false
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200-g2.cpu-1212fc",
+          "name": "CPU 1212FC G2",
+          "order_code": "6ES7212-1AF50-0XB0",
+          "size": {
+            "width": 70,
+            "height": 125,
+            "depth": 100,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200-g2",
+            "params": {
+              "boards": 1,
+              "failsafe": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik tipi.",
+            "en": "Fail-safe type."
+          }
+        },
+        {
+          "id": "siemens.s7-1200-g2.cpu-1214c",
+          "name": "CPU 1214C G2",
+          "order_code": "6ES7214-1AH50-0XB0",
+          "size": {
+            "width": 80,
+            "height": 125,
+            "depth": 100,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "20.4-28.8 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200-g2",
+            "params": {
+              "boards": 2,
+              "failsafe": false
+            }
+          },
+          "note": {
+            "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+            "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1200-g2.cpu-1214fc",
+          "name": "CPU 1214FC G2",
+          "order_code": "6ES7214-1AF50-0XB0",
+          "size": {
+            "width": 80,
+            "height": 125,
+            "depth": 100,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / P2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1200-g2",
+            "params": {
+              "boards": 2,
+              "failsafe": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik tipi.",
+            "en": "Fail-safe type."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-1500",
+      "name": "SIMATIC S7-1500",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ön kapağında ekran bulunan modüler PLC. F tipleri güvenlik, T tipleri hareket fonksiyonu içerir.",
+        "en": "Modular PLC with a display in the front flap. F types add safety, T types add motion functions."
+      },
+      "tools": [
+        "TIA Portal"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "STL",
+        "GRAPH",
+        "CEM"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        },
+        {
+          "name": "PROFIBUS DP",
+          "note": {
+            "tr": "Yalnızca DP arayüzlü CPU.",
+            "en": "Only CPUs with a DP interface."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma durumu FW V2.9, CPU tipi FW V4.0 ve sonrasında Web API ile okunur.",
+            "en": "Operating mode is read over the Web API from FW V2.9, the CPU type from FW V4.0."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tanılama tamponu ve alarmlar FW V3.1 ve sonrasında okunur; read_diagnostics yetkisi gerekir.",
+            "en": "Diagnostic buffer and alarms are read from FW V3.1; the read_diagnostics right is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Program sağlaması FW V4.2 ve sonrasında Web API ile okunur. Daha eski sürümde TIA Openness parmak izi kullanılır.",
+            "en": "The program checksum is read over the Web API from FW V4.2. Older versions need the TIA Openness fingerprint."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düzenlenebilir kopya TIA Portal Openness istasyon yüklemesiyle alınır; TIA kurulu bir mühendislik bilgisayarı gerekir.",
+            "en": "An editable copy comes from a TIA Portal Openness station upload; an engineering PC with TIA is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Yalnızca Web API yedeği geri yüklenir, tek blok yazılmaz. CPU STOP olmalı, restore_plc yetkisi gerekir ve mevcut yapılandırma silinir.",
+            "en": "Only a Web API backup is restored, not single blocks. The CPU must be in STOP, the restore_plc right is needed and the existing configuration is lost."
+          }
+        },
+        {
+          "function": "image",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Geri yüklenebilir yedektir, düzenlenebilir proje değildir. backup_plc yetkisi gerekir. FW V3.0 gerekir; V4.1 dahil STOP ister, V4.2 RUN durumunda da çalışır.",
+            "en": "A restorable backup, not an editable project. The backup_plc right is needed. Needs FW V3.0; versions up to V4.1 need STOP, V4.2 also works in RUN."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "CPU 1511-1 PN (6ES7511-1AL03-0AB0)",
+          "url": "https://docs.rs-online.com/521c/A700000010972756.pdf"
+        },
+        {
+          "title": "CPU 1512C-1 PN (6ES7512-1CK01-0AB0)",
+          "url": "https://docs.rs-online.com/c988/A700000008774593.pdf"
+        },
+        {
+          "title": "CPU 1516-3 PN/DP (6ES7516-3AP03-0AB0)",
+          "url": "https://docs.rs-online.com/4254/A700000010972856.pdf"
+        },
+        {
+          "title": "CPU 1517-3 PN/DP (6ES7517-3AP00-0AB0)",
+          "url": "https://docs.rs-online.com/5be4/A700000009348412.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7518-4AP00-0AB0",
+          "url": "https://docs.rs-online.com/768e/A700000007302936.pdf"
+        },
+        {
+          "title": "Industry Mall 6ES7518-3AT10-0AB0",
+          "url": "https://mall.industry.siemens.com/mall/en/WW/Catalog/Product/6ES7518-3AT10-0AB0"
+        },
+        {
+          "title": "SIMATIC S7-1500 Web server function manual, 11/2026",
+          "url": "https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf"
+        },
+        {
+          "title": "TIA Portal Openness: uploading a PLC device",
+          "url": "https://docs.tia.siemens.cloud/r/en-us/v20/tia-portal-openness-api-for-automation-of-engineering-workflows/tia-portal-openness-api/functions-for-accessing-the-data-of-a-plc-device/functions-for-downloading-data-to-plc-device/uploading-plc-device"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-1500.cpu-1511-1",
+          "name": "CPU 1511-1 PN",
+          "order_code": "6ES7511-1AL03-0AB0",
+          "size": {
+            "width": 35,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "small"
+            }
+          },
+          "note": {
+            "tr": "CPU 1513-1 PN ve F tipleri benzer dar ön yüzdedir.",
+            "en": "CPU 1513-1 PN and the F types have a similar narrow front."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1512c-1",
+          "name": "CPU 1512C-1 PN",
+          "order_code": "6ES7512-1CK01-0AB0",
+          "size": {
+            "width": 110,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "small",
+              "onboardIo": true
+            }
+          },
+          "note": {
+            "tr": "Gövdesinde dijital ve analog giriş çıkış bulunur. CPU 1511C daha dardır.",
+            "en": "Has digital and analog I/O on the body. CPU 1511C is narrower."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1515-2",
+          "name": "CPU 1515-2 PN",
+          "order_code": "6ES7515-2AN03-0AB0",
+          "size": {
+            "width": 70,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1516-3",
+          "name": "CPU 1516-3 PN/DP",
+          "order_code": "6ES7516-3AP03-0AB0",
+          "size": {
+            "width": 70,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          },
+          "note": {
+            "tr": "F tipi aynı ön yüzdedir.",
+            "en": "The F type has the same front."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1516t-3",
+          "name": "CPU 1516T-3 PN/DP",
+          "order_code": "6ES7516-3TN00-0AB0",
+          "size": {
+            "width": 175,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          },
+          "note": {
+            "tr": "Ön yüzü CPU 1516-3 PN/DP ön yüzünden farklıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Its front differs from CPU 1516-3 PN/DP. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1517-3-pn-dp",
+          "name": "CPU 1517-3 PN/DP",
+          "order_code": "6ES7517-3AP00-0AB0",
+          "size": {
+            "width": 175,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1518-4-pn-dp",
+          "name": "CPU 1518-4 PN/DP",
+          "order_code": "6ES7518-4AP00-0AB0",
+          "size": {
+            "width": 175,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3 P1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X4"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-1500.cpu-1518-3-pn",
+          "name": "CPU 1518-3 PN",
+          "order_code": "6ES7518-3AT10-0AB0",
+          "size": {
+            "width": 70,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large"
+            }
+          },
+          "note": {
+            "tr": "Üç Ethernet arayüzlü yeni donanım; kasa ölçüsü bulunamadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "New hardware with three Ethernet interfaces; its housing size was not found. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-1500-rh",
+      "name": "SIMATIC S7-1500R/H",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "İki CPU ile çalışan yedekli S7-1500 ailesi. H tipleri fiber eşitleme modülü kullanır.",
+        "en": "Redundant S7-1500 family that works with two CPUs. H types use fibre sync modules."
+      },
+      "tools": [
+        "TIA Portal"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "STL",
+        "GRAPH"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yöntemlerin çoğu FW V4.0 ile V4.2 arasını ister.",
+            "en": "Most methods need FW V4.0 to V4.2."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yöntemlerin çoğu FW V4.0 ile V4.2 arasını ister; read_diagnostics yetkisi gerekir.",
+            "en": "Most methods need FW V4.0 to V4.2; the read_diagnostics right is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Program sağlaması FW V4.2 ve sonrasında Web API ile okunur. Daha eski sürümde TIA Openness parmak izi kullanılır.",
+            "en": "The program checksum is read over the Web API from FW V4.2. Older versions need the TIA Openness fingerprint."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düzenlenebilir kopya TIA Portal Openness istasyon yüklemesiyle alınır; TIA kurulu bir mühendislik bilgisayarı gerekir.",
+            "en": "An editable copy comes from a TIA Portal Openness station upload; an engineering PC with TIA is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Yalnızca Web API yedeği geri yüklenir, tek blok yazılmaz. CPU STOP olmalı, restore_plc yetkisi gerekir ve mevcut yapılandırma silinir.",
+            "en": "Only a Web API backup is restored, not single blocks. The CPU must be in STOP, the restore_plc right is needed and the existing configuration is lost."
+          }
+        },
+        {
+          "function": "image",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Geri yüklenebilir yedektir, düzenlenebilir proje değildir. backup_plc yetkisi gerekir. FW V4.2 gerekir; RUN-Redundant durumunda alınamaz.",
+            "en": "A restorable backup, not an editable project. The backup_plc right is needed. Needs FW V4.2; it is not possible in RUN-Redundant."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "CPU 1515R-2 PN (6ES7515-2RN03-0AB0)",
+          "url": "https://docs.rs-online.com/1ae6/A700000010972836.pdf"
+        },
+        {
+          "title": "CPU 1517H-3 PN (6ES7517-3HP00-0AB0)",
+          "url": "https://docs.rs-online.com/97c4/A700000009977023.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7518-4JP00-0AB0",
+          "url": "https://dattech.com.vn/wp-content/uploads/2023/04/6ES75184JP000AB0_datasheet_en.pdf"
+        },
+        {
+          "title": "S7-1500R/H launch slides",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:78a25a61-8f7a-4390-a44c-1b990bd0e13a/v17-launch-webinar-s71500rh-with-safety.pdf"
+        },
+        {
+          "title": "SIMATIC S7-1500 Web server function manual, 11/2026",
+          "url": "https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-1500-rh.cpu-1513r-1",
+          "name": "CPU 1513R-1 PN",
+          "size": {
+            "width": 35,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-rh",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "small",
+              "sync": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-1500-rh.cpu-1515r-2",
+          "name": "CPU 1515R-2 PN",
+          "order_code": "6ES7515-2RN03-0AB0",
+          "size": {
+            "width": 70,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-rh",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large",
+              "sync": false
+            }
+          }
+        },
+        {
+          "id": "siemens.s7-1500-rh.cpu-1517h-3",
+          "name": "CPU 1517H-3 PN",
+          "order_code": "6ES7517-3HP00-0AB0",
+          "size": {
+            "width": 210,
+            "height": 147,
+            "depth": 129,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "fiber",
+              "count": 2,
+              "label": "X3 / X4 H-Sync"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-rh",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large",
+              "sync": true
+            }
+          },
+          "note": {
+            "tr": "Eşitleme modülleri ayrı takılır.",
+            "en": "The sync modules are plugged separately."
+          }
+        },
+        {
+          "id": "siemens.s7-1500-rh.cpu-1518hf-4",
+          "name": "CPU 1518HF-4 PN",
+          "order_code": "6ES7518-4JP00-0AB0",
+          "size": {
+            "width": 210,
+            "height": 147,
+            "depth": 129,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3 P1"
+            },
+            {
+              "kind": "fiber",
+              "count": 2,
+              "label": "X4 / X5 H-Sync"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-rh",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "display": "large",
+              "sync": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik fonksiyonlu yedekli tip. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Redundant type with safety functions. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.et200sp-cpu",
+      "name": "SIMATIC ET 200SP CPU",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "ET 200SP yapısında S7-1500 tabanlı CPU. Ekranı yoktur; iki port takılan BusAdapter üzerindedir.",
+        "en": "S7-1500 based CPU in ET 200SP format. It has no display; two ports are on a plugged BusAdapter."
+      },
+      "tools": [
+        "TIA Portal"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "STL",
+        "GRAPH",
+        "CEM"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma durumu FW V2.9, CPU tipi FW V4.0 ve sonrasında Web API ile okunur.",
+            "en": "Operating mode is read over the Web API from FW V2.9, the CPU type from FW V4.0."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tanılama tamponu ve alarmlar FW V3.1 ve sonrasında okunur; read_diagnostics yetkisi gerekir.",
+            "en": "Diagnostic buffer and alarms are read from FW V3.1; the read_diagnostics right is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Program sağlaması FW V4.2 ve sonrasında Web API ile okunur. Daha eski sürümde TIA Openness parmak izi kullanılır.",
+            "en": "The program checksum is read over the Web API from FW V4.2. Older versions need the TIA Openness fingerprint."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düzenlenebilir kopya TIA Portal Openness istasyon yüklemesiyle alınır; TIA kurulu bir mühendislik bilgisayarı gerekir.",
+            "en": "An editable copy comes from a TIA Portal Openness station upload; an engineering PC with TIA is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Yalnızca Web API yedeği geri yüklenir, tek blok yazılmaz. CPU STOP olmalı, restore_plc yetkisi gerekir ve mevcut yapılandırma silinir.",
+            "en": "Only a Web API backup is restored, not single blocks. The CPU must be in STOP, the restore_plc right is needed and the existing configuration is lost."
+          }
+        },
+        {
+          "function": "image",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Geri yüklenebilir yedektir, düzenlenebilir proje değildir. backup_plc yetkisi gerekir. FW V3.0 gerekir; V4.1 dahil STOP ister, V4.2 RUN durumunda da çalışır.",
+            "en": "A restorable backup, not an editable project. The backup_plc right is needed. Needs FW V3.0; versions up to V4.1 need STOP, V4.2 also works in RUN."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "CPU 1512SP-1 PN (6ES7512-1DM03-0AB0)",
+          "url": "https://docs.rs-online.com/afcf/A700000010972776.pdf"
+        },
+        {
+          "title": "Data sheet 6ES7514-2VN03-0AB0",
+          "url": "https://docs.rs-online.com/930d/A700000010945408.pdf"
+        },
+        {
+          "title": "CPU 1510SP-1 PN manual",
+          "url": "https://cache.industry.siemens.com/dl/files/130/90157130/att_895979/v1/et200sp_cpu1510sp_1_pn_manual_en-US_en-US.pdf"
+        },
+        {
+          "title": "SIMATIC S7-1500 Web server function manual, 11/2026",
+          "url": "https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.et200sp-cpu.cpu-1510sp-1",
+          "name": "CPU 1510SP-1 PN",
+          "order_code": "6ES7510-1DK03-0AB0",
+          "size": {
+            "width": 100,
+            "height": 117,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R (BusAdapter)"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1 P3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-et200sp-cpu",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.et200sp-cpu.cpu-1512sp-1",
+          "name": "CPU 1512SP-1 PN",
+          "order_code": "6ES7512-1DM03-0AB0",
+          "size": {
+            "width": 100,
+            "height": 117,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R (BusAdapter)"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1 P3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-et200sp-cpu",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "F tipi (6ES7512-1SM03-0AB0) aynı ön yüzdedir.",
+            "en": "The F type (6ES7512-1SM03-0AB0) has the same front."
+          }
+        },
+        {
+          "id": "siemens.et200sp-cpu.cpu-1514sp-2",
+          "name": "CPU 1514SP-2 PN",
+          "order_code": "6ES7514-2DN03-0AB0",
+          "size": {
+            "width": 100,
+            "height": 117,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R (BusAdapter)"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-et200sp-cpu",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port dağılımı doğrulanmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The port layout is not confirmed. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.et200sp-cpu.cpu-1514spt-2",
+          "name": "CPU 1514SP T-2 PN",
+          "order_code": "6ES7514-2VN03-0AB0",
+          "size": {
+            "width": 100,
+            "height": 117,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R (BusAdapter)"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SMC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-et200sp-cpu",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Hareket fonksiyonlu tip. Port dağılımı doğrulanmadı.",
+            "en": "Type with motion functions. The port layout is not confirmed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.s7-1500-software-controller",
+      "name": "SIMATIC S7-1500 Software Controller",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Endüstriyel bilgisayar üzerinde Windows yanında çalışan S7-1500 yazılım denetleyicisi.",
+        "en": "S7-1500 software controller that runs beside Windows on an industrial PC."
+      },
+      "tools": [
+        "TIA Portal"
+      ],
+      "languages": [
+        "LAD",
+        "FBD",
+        "SCL",
+        "STL",
+        "GRAPH"
+      ],
+      "protocols": [
+        {
+          "name": "S7",
+          "port": 102,
+          "note": {
+            "tr": "PUT/GET kimlik doğrulamasızdır ve varsayılan olarak kapalıdır; açılması önerilmez.",
+            "en": "PUT/GET has no authentication and is off by default; enabling it is not advised."
+          }
+        },
+        {
+          "name": "SIMATIC Web API",
+          "port": 443,
+          "note": {
+            "tr": "Web sunucusu ve kullanıcı TIA projesinde ayarlanmalıdır.",
+            "en": "The web server and the user must be set up in the TIA project."
+          }
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Kullanıcı programında fonksiyon bloğu gerekir.",
+            "en": "Needs a function block in the user program."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Firmware ve lisansa bağlıdır.",
+            "en": "Depends on firmware and licence."
+          }
+        }
+      ],
+      "driver": "s7-web",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Web API kapsamı bu ürün için doğrulanmadı.",
+            "en": "The Web API coverage is not confirmed for this product."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Web API kapsamı bu ürün için doğrulanmadı.",
+            "en": "The Web API coverage is not confirmed for this product."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "TIA Openness parmak izi denenmelidir.",
+            "en": "The TIA Openness fingerprint should be tried."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "TIA Openness istasyon yüklemesi denenmelidir.",
+            "en": "The TIA Openness station upload should be tried."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Mühendis TIA Portal ile yükler.",
+            "en": "The engineer downloads it with TIA Portal."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Web API yedeği Software Controller için sunulmaz. Bilgisayarın disk yedeği ayrıca alınmalıdır.",
+            "en": "The Web API backup is not offered for the Software Controller. A disk image of the PC has to be made separately."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "No way to view a screen remotely has been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "sources": [
+        {
+          "title": "Industry Mall: CPU 1515SP PC2",
+          "url": "https://mall.industry.siemens.com/mall/en/WW/Catalog/Products/10337922"
+        },
+        {
+          "title": "CPU 1515SP PC2 manual",
+          "url": "https://cache.industry.siemens.com/dl/files/551/109758551/att_966545/v3/cpu_1515sp2_pc_manual_en-US_en-US.pdf"
+        },
+        {
+          "title": "RS: ET 200SP Open Controller",
+          "url": "https://ie.rs-online.com/web/p/plcs-programmable-logic-controllers/2033733"
+        },
+        {
+          "title": "SIMATIC S7-1500 Web server function manual, 11/2026",
+          "url": "https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.s7-1500-software-controller.cpu-1515sp-pc2",
+          "name": "ET 200SP Open Controller CPU 1515SP PC2",
+          "order_code": "6ES7677-2DB42-0GK0",
+          "size": {
+            "width": 160,
+            "height": 117,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1R / P2R (BusAdapter)"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2 P1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-software-controller",
+            "params": {
+              "leds": [
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ],
+              "displayPort": true
+            }
+          },
+          "note": {
+            "tr": "Ölçüyü distribütör sayfası verir. 1 DisplayPort da vardır; CFast yuvası cf olarak yazıldı. USB: 2 adet 3.0 ve 2 adet 2.0. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "A distributor page gives the size. It also has 1 DisplayPort; the CFast slot is listed as cf. USB: two 3.0 and two 2.0. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "siemens.s7-1500-software-controller.ipc427e-cpu-1507s",
+          "name": "SIMATIC IPC427E + CPU 1507S",
+          "size": {
+            "width": 262,
+            "height": 140,
+            "depth": 56,
+            "confirmed": false
+          },
+          "ports": [],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-s7-1500-software-controller",
+            "params": {
+              "leds": [
+                "PC",
+                "RUN/STOP",
+                "ERROR",
+                "MAINT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi doğrulanmadığı için boş bırakıldı. CPU 1508S başka IPC tiplerinde de çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The port list is left empty because it was not confirmed. CPU 1508S also runs on other IPC types. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    }
+  ]
+}

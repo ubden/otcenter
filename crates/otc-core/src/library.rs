@@ -1,0 +1,183 @@
+use std::collections::BTreeMap;
+
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use crate::{Capability, Evidence, Text};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum DeviceClass {
+    Plc,
+    SafetyPlc,
+    Motion,
+    SmartRelay,
+    Hmi,
+    Ipc,
+    Gateway,
+    RemoteIo,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum Lifecycle {
+    Active,
+    Legacy,
+    Discontinued,
+    Unknown,
+}
+
+/// A manufacturer file `library/<vendor>.json`.
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct VendorFile {
+    pub vendor: Vendor,
+    pub families: Vec<Family>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Vendor {
+    pub id: String,
+    pub name: String,
+    pub country: Text,
+    #[serde(default)]
+    pub former_names: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Family {
+    pub id: String,
+    pub name: String,
+    pub class: DeviceClass,
+    pub lifecycle: Lifecycle,
+    pub summary: Text,
+    /// Engineering software, newest first.
+    pub tools: Vec<String>,
+    pub languages: Vec<String>,
+    pub protocols: Vec<ProtocolUse>,
+    /// Driver id used by default; empty means reachability checks only.
+    #[serde(default)]
+    pub driver: Option<String>,
+    /// Pre-filled connection options, such as `slot` for a rack CPU.
+    #[serde(default)]
+    pub driver_options: BTreeMap<String, String>,
+    pub capabilities: Vec<Capability>,
+    /// File extensions of native projects, without the dot.
+    #[serde(default)]
+    pub project_files: Vec<String>,
+    #[serde(default)]
+    pub screen: Option<ScreenAccess>,
+    #[serde(default)]
+    pub sources: Vec<Source>,
+    pub models: Vec<Model>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ProtocolUse {
+    pub name: String,
+    #[serde(default)]
+    pub port: Option<u16>,
+    #[serde(default)]
+    pub note: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum ScreenMethod {
+    Vnc,
+    Web,
+    VendorTool,
+    None,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ScreenAccess {
+    pub method: ScreenMethod,
+    #[serde(default)]
+    pub port: Option<u16>,
+    #[serde(default)]
+    pub max_clients: Option<u8>,
+    pub evidence: Evidence,
+    /// How to switch it on and what licence it needs.
+    #[serde(default)]
+    pub note: Text,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Source {
+    pub title: String,
+    pub url: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Model {
+    /// Unique across the whole library, such as `siemens.s7-1500.cpu-1516-3`.
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub order_code: Option<String>,
+    pub size: Size,
+    #[serde(default)]
+    pub screen: Option<ScreenSize>,
+    #[serde(default)]
+    pub ports: Vec<Port>,
+    #[serde(default)]
+    pub digital_inputs: Option<u16>,
+    #[serde(default)]
+    pub digital_outputs: Option<u16>,
+    #[serde(default)]
+    pub supply: Option<String>,
+    pub drawing: Drawing,
+    #[serde(default)]
+    pub note: Text,
+}
+
+/// Front view in millimetres.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Size {
+    pub width: f32,
+    pub height: f32,
+    #[serde(default)]
+    pub depth: Option<f32>,
+    /// `false` when no data sheet confirmed the numbers; the UI says "approximate".
+    pub confirmed: bool,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ScreenSize {
+    pub inches: f32,
+    #[serde(default)]
+    pub px_width: Option<u16>,
+    #[serde(default)]
+    pub px_height: Option<u16>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Port {
+    /// `ethernet`, `rs232`, `rs485`, `rs422`, `usb_a`, `usb_b`, `usb_c`, `sd`, `micro_sd`, `can`, `profibus`.
+    pub kind: String,
+    pub count: u8,
+    #[serde(default)]
+    pub label: String,
+}
+
+/// Which hand-made template draws the model, and its parameters.
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Drawing {
+    pub template: String,
+    #[serde(default)]
+    pub params: BTreeMap<String, serde_json::Value>,
+}

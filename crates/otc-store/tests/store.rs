@@ -1,0 +1,252 @@
+use std::collections::BTreeMap;
+
+use otc_core::{Condition, RunMode, Severity};
+use otc_store::*;
+use serde_json::json;
+
+const PASSWORD: &str = "uzun-bir-parola";
+
+fn input(area: &Area, name: &str) -> DeviceInput {
+    DeviceInput {
+        area_id: area.id.clone(),
+        model_id: "siemens.s7-300.cpu-315-2-pn-dp".into(),
+        name: name.into(),
+        asset_tag: String::new(),
+        note: String::new(),
+        driver: Some("s7".into()),
+        host: "10.0.0.5".into(),
+        port: None,
+        options: BTreeMap::from([("slot".into(), "2".into())]),
+        username: String::new(),
+        poll_seconds: 15,
+    }
+}
+
+#[test]
+fn devices_round_trip_and_reject_unsafe_hosts() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let area = create_area(c, None, " Dolum ")?;
+        assert_eq!(area.name, "Dolum");
+        let d = create_device(c, &input(&area, "Dolum PLC"))?;
+        assert_eq!(devices(c)?.len(), 1);
+        assert_eq!(d.options["slot"], "2");
+        for host in ["10.0.0.5; rm -rf /", "a b", "$(x)", "..\\x"] {
+            let bad = DeviceInput {
+                host: host.into(),
+                ..input(&area, "x")
+            };
+            assert!(
+                matches!(create_device(c, &bad), Err(StoreError::Invalid("host"))),
+                "{host}"
+            );
+        }
+        assert!(matches!(
+            delete_area(c, &area.id),
+            Err(StoreError::Conflict("area_not_empty"))
+        ));
+        delete_device(c, &d.id)?;
+        delete_area(c, &area.id)
+    })
+    .unwrap();
+}
+
+#[test]
+fn placing_is_all_or_nothing_and_follows_the_area_tree() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let plant = create_area(c, None, "Fabrika")?;
+        let line = create_area(c, Some(&plant.id), "Hat 1")?;
+        let other = create_area(c, Some(&plant.id), "Hat 2")?;
+        let d = create_device(c, &input(&line, "P"))?;
+        let on = |a: &Area| Placement {
+            area_id: a.id.clone(),
+            device_id: d.id.clone(),
+            x: Some(10.0),
+            y: Some(20.0),
+        };
+        assert!(matches!(
+            place_devices(c, &[on(&line), on(&other)]),
+            Err(StoreError::Invalid("placement"))
+        ));
+        assert!(placements(c)?.is_empty());
+        place_devices(c, &[on(&line), on(&plant)])?;
+        assert_eq!(placements(c)?.len(), 2);
+
+        update_device(c, &d.id, &input(&other, "P"))?;
+        assert_eq!(
+            placements(c)?,
+            [on(&plant)],
+            "only the shared drawing keeps the device"
+        );
+        place_devices(
+            c,
+            &[Placement {
+                x: None,
+                ..on(&plant)
+            }],
+        )?;
+        assert!(placements(c)?.is_empty());
+        Ok(())
+    })
+    .unwrap();
+}
+
+#[test]
+fn logins_sessions_and_the_last_admin() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        assert!(!has_users(c)?);
+        assert!(matches!(
+            create_user(c, "admin", "A", "kisa", Role::Admin),
+            Err(StoreError::Invalid("password_too_short"))
+        ));
+        let admin = create_user(c, "admin", "Yönetici", PASSWORD, Role::Admin)?;
+        assert!(matches!(
+            create_user(c, "ADMIN", "B", PASSWORD, Role::Viewer),
+            Err(StoreError::Conflict("username_taken"))
+        ));
+        assert!(verify_login(c, "admin", "yanlis-parola")?.is_none());
+        assert!(verify_login(c, "kimse", PASSWORD)?.is_none());
+        assert_eq!(verify_login(c, "Admin", PASSWORD)?.unwrap().id, admin.id);
+
+        let token = start_session(c, &admin.id)?;
+        assert_eq!(session_user(c, &token)?.unwrap().id, admin.id);
+        assert!(session_user(c, "tahmin")?.is_none());
+        assert!(matches!(
+            update_user(c, &admin.id, Role::Viewer, false),
+            Err(StoreError::Conflict("last_admin"))
+        ));
+
+        set_password(c, &admin.id, "yeni-uzun-parola")?;
+        assert!(
+            session_user(c, &token)?.is_none(),
+            "a new password ends old sessions"
+        );
+        Ok(())
+    })
+    .unwrap();
+    assert!(Role::Viewer < Role::Operator && Role::Engineer < Role::Admin);
+}
+
+#[test]
+fn audit_trail_reveals_tampering() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        for i in 0..4 {
+            audit(
+                c,
+                "admin",
+                "device.create",
+                &format!("d{i}"),
+                json!({ "n": i }),
+            )?;
+        }
+        assert_eq!(verify_audit(c)?, None);
+        c.execute("UPDATE audit SET actor = 'baskasi' WHERE id = 2", [])?;
+        assert_eq!(verify_audit(c)?, Some(2));
+        c.execute("UPDATE audit SET actor = 'admin' WHERE id = 2", [])?;
+        c.execute("DELETE FROM audit WHERE id = 3", [])?;
+        assert_eq!(verify_audit(c)?, Some(4));
+        Ok(())
+    })
+    .unwrap();
+}
+
+#[test]
+fn status_and_events_survive_a_round_trip() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let area = create_area(c, None, "A")?;
+        let d = create_device(c, &input(&area, "P"))?;
+        let s = DeviceStatus {
+            device_id: d.id.clone(),
+            condition: Condition::Warning,
+            mode: RunMode::Stop,
+            latency_ms: Some(4),
+            error_kind: None,
+            error_text: None,
+            identity: None,
+            diagnostics: vec![],
+            metrics: vec![],
+            checked_at: 1000,
+            last_seen: Some(1000),
+            since: 900,
+        };
+        save_status(c, &s)?;
+        let back = status(c, &d.id)?.unwrap();
+        assert_eq!(
+            (back.condition, back.mode, back.since),
+            (Condition::Warning, RunMode::Stop, 900)
+        );
+        assert_eq!(samples(c, &d.id, 0)?.len(), 1);
+        assert_eq!(prune_samples(c, 2000)?, 1);
+
+        let e = add_event(
+            c,
+            Some(&d.id),
+            "device.stopped",
+            Severity::Warning,
+            json!({}),
+        )?;
+        acknowledge_event(c, e.id, "admin")?;
+        assert!(acknowledge_event(c, e.id, "admin").is_err());
+        assert_eq!(
+            events(c, Some(&d.id), None, 10)?[0]
+                .acknowledged_by
+                .as_deref(),
+            Some("admin")
+        );
+        Ok(())
+    })
+    .unwrap();
+}
+
+#[test]
+fn vault_keeps_secrets_and_recovers_on_another_computer() {
+    let dir = tempfile::tempdir().unwrap();
+    let vault = Vault::open(dir.path()).unwrap();
+    let db = Db::in_memory().unwrap();
+    let id = db.run_blocking(|c| vault.put(c, "plc-parolası")).unwrap();
+    let raw: Vec<u8> = db
+        .run_blocking(|c| Ok(c.query_row("SELECT ciphertext FROM secret", [], |r| r.get(0))?))
+        .unwrap();
+    assert!(!raw.windows(3).any(|w| w == b"plc"));
+
+    let reopened = Vault::open(dir.path()).unwrap();
+    assert_eq!(
+        db.run_blocking(|c| reopened.get(c, &id)).unwrap(),
+        "plc-parolası"
+    );
+
+    let code = vault.create_recovery_code(dir.path()).unwrap();
+    std::fs::remove_file(dir.path().join("master.key")).unwrap();
+    assert!(
+        Vault::recover(
+            dir.path(),
+            "00000-00000-00000-00000-00000-00000-00000-00000"
+        )
+        .is_err()
+    );
+    let recovered = Vault::recover(dir.path(), &code.to_lowercase()).unwrap();
+    assert_eq!(
+        db.run_blocking(|c| recovered.get(c, &id)).unwrap(),
+        "plc-parolası"
+    );
+    assert_eq!(recovered.derive("repository"), vault.derive("repository"));
+    assert_ne!(vault.derive("repository"), vault.derive("other"));
+}
+
+#[tokio::test]
+async fn reopening_a_database_keeps_its_data() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("otcenter.db");
+    let db = Db::open(&path).unwrap();
+    db.run(|c| create_area(c, None, "Kalıcı")).await.unwrap();
+    db.snapshot(dir.path().join("copy.db")).await.unwrap();
+    drop(db);
+    for file in ["otcenter.db", "copy.db"] {
+        let db = Db::open(&dir.path().join(file)).unwrap();
+        assert_eq!(db.run(|c| areas(c)).await.unwrap()[0].name, "Kalıcı");
+    }
+}

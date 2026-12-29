@@ -1,0 +1,8 @@
+[env]
+# `cargo test -p otc-core -p otc-server` writes the TypeScript API types here.
+TS_RS_EXPORT_DIR = { value = "web/src/api/types", relative = true }
+TS_RS_LARGE_INT = "number"
+
+# Ships with Rust and links the many test programs several times faster.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld.exe"

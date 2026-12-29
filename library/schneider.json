@@ -1,0 +1,5612 @@
+{
+  "vendor": {
+    "id": "schneider",
+    "name": "Schneider Electric",
+    "country": {
+      "tr": "Fransa",
+      "en": "France"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "schneider.zelio",
+      "name": "Zelio Logic SR2 / SR3",
+      "class": "smart_relay",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Küçük pano işleri için akıllı röle. SR2 kompakt, SR3 genişletilebilir tiptir.",
+        "en": "Smart relay for small panel jobs. SR2 is compact, SR3 can be extended."
+      },
+      "tools": [
+        "Zelio Soft 2"
+      ],
+      "languages": [
+        "LD",
+        "FBD"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus",
+          "note": {
+            "tr": "Yalnızca uygun ek modülle; tipe göre seri veya Ethernet.",
+            "en": "Only with a suitable extension module; serial or Ethernet by type."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Zelio Soft 2 ile elle alınır; gözetimsiz bir yol araştırılmadı.",
+            "en": "Taken by hand with Zelio Soft 2; an unattended route has not been researched."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Zelio Soft 2 ile elle yazılır.",
+            "en": "Written by hand with Zelio Soft 2."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "Zelio Logic catalogue 2008, dimensions page",
+          "url": "https://storage.electrika.com/flips/3000-schn-ctrl-smart-zelio-jun-08-a/files/assets/basic-html/page-29.html"
+        },
+        {
+          "title": "RS product page SR2B121BD",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/4684438"
+        },
+        {
+          "title": "RS product page SR3B101BD",
+          "url": "https://ie.rs-online.com/web/p/plcs-programmable-logic-controllers/4684220"
+        },
+        {
+          "title": "RS product page SR3B261BD",
+          "url": "https://ie.rs-online.com/web/p/plcs-programmable-logic-controllers/4684242"
+        },
+        {
+          "title": "RS product page SR2A201E",
+          "url": "https://int.rsdelivers.com/product/schneider-electric/sr2a201e/schneider-electric-zelio-logic-series-logic-module/7448620"
+        },
+        {
+          "title": "Schneider product page SR3B261BD",
+          "url": "https://www.se.com/ca/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/"
+        },
+        {
+          "title": "Schneider eShop SR2A101BD",
+          "url": "https://eshop.se.com/eg/compact-smart-relay-zelio-logic-10-i-o-24-v-dc-no-clock-display-sr2a101bd.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.zelio.sr2a101bd",
+          "name": "SR2 10 G/Ç",
+          "order_code": "SR2A101BD",
+          "size": {
+            "width": 71.2,
+            "height": 90,
+            "depth": 59.5,
+            "confirmed": false
+          },
+          "ports": [],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-zelio",
+            "params": {
+              "io": 10,
+              "display": true,
+              "body": "compact"
+            }
+          },
+          "note": {
+            "tr": "Saatsiz tiptir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Type without a clock. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.zelio.sr2b121bd",
+          "name": "SR2 12 G/Ç",
+          "order_code": "SR2B121BD",
+          "size": {
+            "width": 71.2,
+            "height": 90,
+            "depth": 59.5,
+            "confirmed": false
+          },
+          "ports": [],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-zelio",
+            "params": {
+              "io": 12,
+              "display": true,
+              "body": "compact"
+            }
+          },
+          "note": {
+            "tr": "RS sayfası 71,2 x 107,6 x 59,5 mm yazar. 107,6 mm büyük olasılıkla açılmış vida kulaklarıyla olan boydur; gövde 90 mm alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The RS page gives 71.2 x 107.6 x 59.5 mm. The 107.6 mm is probably the height with the screw lugs pulled out; 90 mm is used for the body. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.zelio.sr2a201e",
+          "name": "SR2 20 G/Ç",
+          "order_code": "SR2A201E",
+          "size": {
+            "width": 124.6,
+            "height": 90,
+            "depth": 59.5,
+            "confirmed": true
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-zelio",
+            "params": {
+              "io": 20,
+              "display": true,
+              "body": "compact"
+            }
+          },
+          "note": {
+            "tr": "SR2B201FU ve SR2B201JD gibi 20 G/Ç tipleri de bu gövdeyi temsil eder. Ölçü distribütör sayfasından alındı.",
+            "en": "Also stands for other 20 I/O types such as SR2B201FU and SR2B201JD. The size comes from a distributor page."
+          }
+        },
+        {
+          "id": "schneider.zelio.sr3b101bd",
+          "name": "SR3 10 G/Ç",
+          "order_code": "SR3B101BD",
+          "size": {
+            "width": 72,
+            "height": 90,
+            "depth": 59.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-zelio",
+            "params": {
+              "io": 10,
+              "display": true,
+              "body": "modular"
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
+          }
+        },
+        {
+          "id": "schneider.zelio.sr3b261bd",
+          "name": "SR3 26 G/Ç",
+          "order_code": "SR3B261BD",
+          "size": {
+            "width": 125,
+            "height": 90,
+            "depth": 59.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-zelio",
+            "params": {
+              "io": 26,
+              "display": true,
+              "body": "modular"
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.twido",
+      "name": "Twido",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "M221 öncesi küçük PLC. Kompakt ve modüler gövdeleri vardır; Ethernet yalnızca bazı tiplerdedir.",
+        "en": "Small PLC before the M221. It comes in compact and modular bodies; only some types have Ethernet."
+      },
+      "tools": [
+        "TwidoSuite",
+        "TwidoSoft"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde.",
+            "en": "Only on types with an Ethernet port."
+          }
+        }
+      ],
+      "driver": "modbus",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "TwidoSuite ile elle alınır; gözetimsiz bir yol araştırılmadı.",
+            "en": "Taken by hand with TwidoSuite; an unattended route has not been researched."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "TwidoSuite ile elle yazılır.",
+            "en": "Written by hand with TwidoSuite."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "TWDLCAE40DRF data sheet (Scribd copy)",
+          "url": "https://www.scribd.com/document/104989339/Twido-TWDLCAE40DRF"
+        },
+        {
+          "title": "Schneider FAQ: Twido replacement by M221",
+          "url": "https://www.se.com/us/en/faqs/FA305186/"
+        },
+        {
+          "title": "Schneider FAQ: Twido compact base modules",
+          "url": "https://www.se.com/ph/en/faqs/FA242066/"
+        },
+        {
+          "title": "Twido Modular and Compact Bases Hardware Guide 35011387",
+          "url": "https://elprivod.nmu.org.ua/ua/student/techdoc/plc/Twido%20Modular%20and%20Compact%20Bases%20-%20Hardware%20Guide%20-%2035011387k01000.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.twido.compact-10",
+          "name": "Twido kompakt 10 G/Ç",
+          "size": {
+            "width": 80,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "compact",
+              "io": 10
+            }
+          },
+          "note": {
+            "tr": "TWDLCxxA10DRF tipleri; xx besleme ve seriye göre değişir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TWDLCxxA10DRF types; xx depends on supply and series. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.twido.compact-16",
+          "name": "Twido kompakt 16 G/Ç",
+          "size": {
+            "width": 80,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "compact",
+              "io": 16
+            }
+          },
+          "note": {
+            "tr": "TWDLCxxA16DRF tipleri. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TWDLCxxA16DRF types. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.twido.twdlcaa24drf",
+          "name": "Twido kompakt 24 G/Ç",
+          "order_code": "TWDLCAA24DRF",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "compact",
+              "io": 24
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.twido.twdlcae40drf",
+          "name": "Twido kompakt 40 G/Ç, Ethernet",
+          "order_code": "TWDLCAE40DRF",
+          "size": {
+            "width": 157,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "compact",
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "Bir veri föyü kopyası derinlik 70, yükseklik 95 ve genişlik 90 mm verir. Bu genişlik 40 noktalı gövdeye uymadığı için kullanılmadı. Çıkışlar 14 röle ve 2 transistördür. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "A data sheet copy gives depth 70, height 95 and width 90 mm. That width does not fit a 40 point body, so it was not used. The outputs are 14 relay and 2 transistor. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.twido.modular-20",
+          "name": "Twido modüler 20 G/Ç",
+          "size": {
+            "width": 35,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "modular",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "Modüler gövdenin varlığı donanım kılavuzunun adından bilinir; ayrıntıları okunmadı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The modular body is known from the title of the hardware guide; its details were not read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m200",
+      "name": "Easy Modicon M200",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "M221 benzeri ekonomik kompakt PLC. Mühendislik yazılımının adı bu çalışmada doğrulanmadı.",
+        "en": "Economy compact PLC similar to the M221. The name of the engineering software was not confirmed here."
+      },
+      "tools": [
+        "EcoStruxure Machine Expert - Basic"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnızca TM200CE tiplerinde.",
+            "en": "Only on TM200CE types."
+          }
+        }
+      ],
+      "driver": "modbus",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert - Basic ile elle alınır; gözetimsiz bir yol araştırılmadı.",
+            "en": "Taken by hand with Machine Expert - Basic; an unattended route has not been researched."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert - Basic ile elle yazılır.",
+            "en": "Written by hand with Machine Expert - Basic."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "Schneider product page TM200C24R",
+          "url": "https://www.se.com/mk/en/product/TM200C24R/controller-m200-24-io-relay"
+        },
+        {
+          "title": "TME: Modicon M200 series table",
+          "url": "https://www.tme.eu/html/FR/drivers-programmables-de-serie-modicon-m200/ramka_36397_FR_pelny.html"
+        },
+        {
+          "title": "TM200CE40R data sheet",
+          "url": "https://magnani.com.ar/uploads/products/documents/TM200CE40R.pdf"
+        },
+        {
+          "title": "Schneider product page TM200CE32R",
+          "url": "https://www.se.com/mk/en/product/TM200CE32R/controller-m200-20i-12o-relay-ethernet-220v-ac"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m200.tm200c16r",
+          "name": "TM200C16R",
+          "order_code": "TM200C16R",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 9,
+          "digital_outputs": 7,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m200",
+            "params": {
+              "io": 16
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m200.tm200c24r",
+          "name": "TM200C24R",
+          "order_code": "TM200C24R",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m200",
+            "params": {
+              "io": 24
+            }
+          },
+          "note": {
+            "tr": "Giriş ve çıkış sayısı aynı gövdeli TM200CE24R tablosundan alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The input and output counts are taken from the TM200CE24R table row. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m200.tm200ce24r",
+          "name": "TM200CE24R",
+          "order_code": "TM200CE24R",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m200",
+            "params": {
+              "io": 24
+            }
+          },
+          "note": {
+            "tr": "TM200C24R için okunan 130 mm kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the 130 mm read for the TM200C24R. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m200.tm200ce32r",
+          "name": "TM200CE32R",
+          "order_code": "TM200CE32R",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m200",
+            "params": {
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m200.tm200ce40r",
+          "name": "TM200CE40R",
+          "order_code": "TM200CE40R",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m200",
+            "params": {
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m221",
+      "name": "Modicon M221",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Küçük makineler için PLC. TM221C kompakt, TM221M kitap tipi dar gövdedir.",
+        "en": "PLC for small machines. TM221C is the compact body, TM221M the narrow book body."
+      },
+      "tools": [
+        "EcoStruxure Machine Expert - Basic",
+        "SoMachine Basic"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "Grafcet"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde.",
+            "en": "Only on types with an Ethernet port."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "modbus",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ethernet portlu tiplerde Modbus FC43/14 denenir. Belge bu işlevi seri hat tablosunda verir; TCP desteği denenmelidir.",
+            "en": "Modbus FC43/14 is tried on types with Ethernet. The guide lists it for the serial line; TCP support must be tested."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Durum %MW60012 adresinden okunur: 2 durdu, 3 çalışıyor, 4 hata. Ethernet portu gerekir.",
+            "en": "The state is read at %MW60012: 2 stopped, 3 running, 4 halted. Needs an Ethernet port."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "TransferToolBasic uygulamayı USB kablosuyla alır; Ethernet üzerinden alma yolu bulunmadı.",
+            "en": "TransferToolBasic reads the application over a USB cable; no Ethernet route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "TransferToolBasic ile USB üzerinden yazılır; kontrolör durmuş olmalıdır.",
+            "en": "Written over USB with TransferToolBasic; the controller must be stopped."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Boş SD karta klon alınır. Uygulama parola korumalıysa klon programı içermez; kartı kontrol edin.",
+            "en": "A clone is written to an empty SD card. If the application is password protected the clone lacks the program; check the card."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "smbp",
+        "smbk"
+      ],
+      "sources": [
+        {
+          "title": "M221 Programming Guide EIO0000003297",
+          "url": "https://download.se.com/doc/EIO0000003297/M221-Programming-Guide-EN-EIO0000003297-04.pdf"
+        },
+        {
+          "title": "Transfer Tool User Guide",
+          "url": "https://cdn.i-pulse.nl/isotron/production/products/2616/EcoStruxure%20Machine%20Expert%20-%20Basic%20-%20Transfer%20Tool_User%20Guide.pdf"
+        },
+        {
+          "title": "Schneider product page TM221CE40R",
+          "url": "https://www.se.com/il/en/product/TM221CE40R"
+        },
+        {
+          "title": "Clipsal product page TM221CE24R",
+          "url": "https://clipsal.com/products/industrial/modicon/logic-controller-24-io-relay-ethernet-tm221ce24r"
+        },
+        {
+          "title": "Clipsal product page TM221M16R",
+          "url": "https://clipsal.com/products/industrial/modicon/logic-controller-16-io-relay-tm221m16r"
+        },
+        {
+          "title": "TM221M16R data sheet",
+          "url": "https://res.cloudinary.com/sonepar-fr/raw/upload/s--Uu-60dzp--/v1/documents/1887/TM221M16R_FICHE_1.pdf"
+        },
+        {
+          "title": "RS product page TM221C16R",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/8066840"
+        },
+        {
+          "title": "RS product page TM221C24R",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/8066825"
+        },
+        {
+          "title": "RS product page TM221M32TK",
+          "url": "https://uk.rs-online.com/web/p/plc-cpus/8066878/"
+        },
+        {
+          "title": "RS product page TM221ME32TK",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/8066871"
+        },
+        {
+          "title": "Zoro product page TM221M16R",
+          "url": "https://www.zoro.com/schneider-electric-logiccontroller-8inputs-8outputs-2gb-tm221m16r/i/G3459155"
+        },
+        {
+          "title": "Schneider FAQ: Twido replacement by M221",
+          "url": "https://www.se.com/us/en/faqs/FA305186/"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m221.tm221c16r",
+          "name": "TM221C16R",
+          "order_code": "TM221C16R",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 16,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221c24r",
+          "name": "TM221C24R",
+          "order_code": "TM221C24R",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221ce24r",
+          "name": "TM221CE24R",
+          "order_code": "TM221CE24R",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221ce40r",
+          "name": "TM221CE40R",
+          "order_code": "TM221CE40R",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Bir RS sayfası 95 mm genişlik verir; üretici sayfası 160 mm yazar. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One RS page gives a width of 95 mm; the vendor page says 160 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221m16r",
+          "name": "TM221M16R",
+          "order_code": "TM221M16R",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "book",
+              "io": 16,
+              "cartridges": 0,
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "TM221M16RG yaylı klemensli tiptir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "TM221M16RG is the type with spring terminals. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221me16r",
+          "name": "TM221ME16R",
+          "order_code": "TM221ME16R",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "book",
+              "io": 16,
+              "cartridges": 0,
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221m32tk",
+          "name": "TM221M32TK",
+          "order_code": "TM221M32TK",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "book",
+              "io": 32,
+              "cartridges": 0,
+              "terminals": "he10"
+            }
+          },
+          "note": {
+            "tr": "Bir distribütör 32 giriş ve 32 çıkış yazar; 16 ve 16 ürün adındaki 32 G/Ç ile uyumludur. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One distributor lists 32 inputs and 32 outputs; 16 and 16 match the 32 I/O in the product name. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221me32tk",
+          "name": "TM221ME32TK",
+          "order_code": "TM221ME32TK",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "book",
+              "io": 32,
+              "cartridges": 0,
+              "terminals": "he10"
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m241",
+      "name": "Modicon M241",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Gövdesinde giriş ve çıkış bulunan makine PLC'si. CEC tiplerinde CANopen vardır.",
+        "en": "Machine PLC with built-in inputs and outputs. CEC types have CANopen."
+      },
+      "tools": [
+        "EcoStruxure Machine Expert",
+        "SoMachine"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "driver": "modbus",
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "CANopen",
+          "note": {
+            "tr": "Yalnızca CEC tiplerinde.",
+            "en": "Only on CEC types."
+          }
+        },
+        {
+          "name": "EtherNet/IP",
+          "port": 44818
+        },
+        {
+          "name": "FTPS",
+          "port": 21,
+          "note": {
+            "tr": "Açık FTPS varsayılandır.",
+            "en": "Explicit FTPS is the default."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Modbus TCP üzerinden FC43/14 üretici, ürün kodu ve sürüm verir.",
+            "en": "FC43/14 over Modbus TCP gives vendor, product code and revision."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
+            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FTPS ile /usr/App/Application.crc okunur. Dosya, önyükleme uygulaması yenilenmeden yapılan çevrimiçi değişikliği göstermeyebilir.",
+            "en": "/usr/App/Application.crc is read over FTPS. It may not show an online change made without renewing the boot application."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Önyükleme uygulaması FTPS ile kopyalanır. Kaynak proje yalnızca önceden yüklenmişse Archive.prj olarak bulunur. Kullanıcı hakları gerekir.",
+            "en": "The boot application is copied over FTPS. The source is present as Archive.prj only if it was stored before. User rights are needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert veya Controller Assistant gerekir; gözetimsiz çalışması denenmedi.",
+            "en": "Needs Machine Expert or Controller Assistant; unattended use was not tested."
+          }
+        },
+        {
+          "function": "image",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Controller Assistant komut satırı tam görüntüyü kaydeder ve yükler. Bütün seçenekleri okunmadı.",
+            "en": "The Controller Assistant command line saves and loads a full image. Not all options were read."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "M241 Programming Guide EIO0000003059",
+          "url": "https://jgautomatisatie.be/wp-content/uploads/2024/02/Schneider-Modicon_M241-Programming-Guide-EN-EIO0000003059-07.pdf"
+        },
+        {
+          "title": "Controller Assistant release notes",
+          "url": "https://pdf.datasheet.live/d0eb920a6b7b48710f3271a51b61c88e.pdf"
+        },
+        {
+          "title": "CODESYS command line",
+          "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_commandline.html"
+        },
+        {
+          "title": "Machine Expert help: TM241CEC24T presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V2.1/en/m241hw/m241hw/D-SE-0032257.html"
+        },
+        {
+          "title": "Machine Expert help: M241 digital inputs",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m241hw/m241hw/Embedded_I_O_Channels/Embedded_I_O_Channels-2.htm"
+        },
+        {
+          "title": "RS product page M241, 14 inputs",
+          "url": "https://no.rs-online.com/web/p/plcs-programmable-logic-controllers/8066806"
+        },
+        {
+          "title": "RS product page M241, 24 inputs",
+          "url": "https://no.rs-online.com/web/p/plcs-programmable-logic-controllers/8066777"
+        },
+        {
+          "title": "TM241CE40T data sheet",
+          "url": "https://iportal2.schneider-electric.com/Contents/docs/TM241CE40T_DATA%20SHEET.PDF"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m241.tm241c24t",
+          "name": "TM241C24T",
+          "order_code": "TM241C24T",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "T yerine R veya U ile biten tiplerde yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Types ending in R or U instead of T differ only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241ce24t",
+          "name": "TM241CE24T",
+          "order_code": "TM241CE24T",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241cec24t",
+          "name": "TM241CEC24T",
+          "order_code": "TM241CEC24T",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241ce40t",
+          "name": "TM241CE40T",
+          "order_code": "TM241CE40T",
+          "size": {
+            "width": 190,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "T yerine R veya U ile biten tiplerde yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Types ending in R or U instead of T differ only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m251",
+      "name": "Modicon M251",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Gövdesinde giriş ve çıkış olmayan, haberleşme ağırlıklı dar PLC.",
+        "en": "Narrow PLC for communication, without built-in inputs and outputs."
+      },
+      "tools": [
+        "EcoStruxure Machine Expert",
+        "SoMachine"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "driver": "modbus",
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "CANopen",
+          "note": {
+            "tr": "Yalnızca TM251MESC.",
+            "en": "TM251MESC only."
+          }
+        },
+        {
+          "name": "EtherNet/IP",
+          "port": 44818
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FC43/14 yanıtı M241 için belgelidir; bu ailede denenmelidir.",
+            "en": "The FC43/14 answer is documented for the M241; it must be tested on this family."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
+            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "M241 dosya yapısının bu ailede de bulunduğu varsayılır, doğrulanmadı.",
+            "en": "The M241 file layout is assumed for this family, not confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert kurulu bilgisayarda betikle kaynak arşivi alınabilir; yalnızca arşiv önceden cihaza yüklenmişse bulunur.",
+            "en": "A script on a PC with Machine Expert can fetch the source archive, which exists only if it was stored on the device before."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert veya Controller Assistant gerekir; gözetimsiz çalışması denenmedi.",
+            "en": "Needs Machine Expert or Controller Assistant; unattended use was not tested."
+          }
+        },
+        {
+          "function": "image",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Controller Assistant komut satırı tam görüntüyü kaydeder ve yükler. Bütün seçenekleri okunmadı.",
+            "en": "The Controller Assistant command line saves and loads a full image. Not all options were read."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Controller Assistant release notes",
+          "url": "https://pdf.datasheet.live/d0eb920a6b7b48710f3271a51b61c88e.pdf"
+        },
+        {
+          "title": "CODESYS command line",
+          "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_commandline.html"
+        },
+        {
+          "title": "RS product page TM251MESE",
+          "url": "https://int.rsdelivers.com/product/schneider-electric/tm251mese/schneider-electric-modicon-tm-series-logic/8066755"
+        },
+        {
+          "title": "Machine Expert help: TM251MESC presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V2.2/en/m251hw/m251hw/D-SE-0036049.html"
+        },
+        {
+          "title": "TM251MESC data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/Modicon_M251_TM251MESC-1782396.pdf"
+        },
+        {
+          "title": "TM251MESE data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/Modicon_M251_TM251MESE-1782550.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m251.tm251mese",
+          "name": "TM251MESE",
+          "order_code": "TM251MESE",
+          "size": {
+            "width": 54,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m251",
+            "params": {
+              "second": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "Aynı RS sayfasındaki derinlik değerleri birbirini tutmaz; 95 mm tablodan alındı. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The depth values on the same RS page disagree; 95 mm is from the table. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m251.tm251mesc",
+          "name": "TM251MESC",
+          "order_code": "TM251MESC",
+          "size": {
+            "width": 54,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CANopen"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m251",
+            "params": {
+              "second": "canopen"
+            }
+          },
+          "note": {
+            "tr": "CANopen konnektörü 9 uçlu D-sub'dır. TM251MESE ölçüsü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The CANopen connector is a 9-pin D-sub. Uses the TM251MESE size. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m262",
+      "name": "Modicon M262",
+      "class": "motion",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ağ ve hareket kontrolü için PLC. TM262L mantık, TM262M hareket tipidir; hareket tiplerinde Sercos vardır.",
+        "en": "PLC for networks and motion. TM262L is the logic type, TM262M the motion type; motion types have Sercos."
+      },
+      "tools": [
+        "EcoStruxure Machine Expert"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "driver": "modbus",
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "EtherNet/IP",
+          "port": 44818
+        },
+        {
+          "name": "Sercos III",
+          "note": {
+            "tr": "Yalnızca TM262M tiplerinde.",
+            "en": "Only on TM262M types."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FC43/14 yanıtı M241 için belgelidir; bu ailede denenmelidir.",
+            "en": "The FC43/14 answer is documented for the M241; it must be tested on this family."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
+            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "M241 dosya yapısının bu ailede de bulunduğu varsayılır, doğrulanmadı.",
+            "en": "The M241 file layout is assumed for this family, not confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert kurulu bilgisayarda betikle kaynak arşivi alınabilir; yalnızca arşiv önceden cihaza yüklenmişse bulunur.",
+            "en": "A script on a PC with Machine Expert can fetch the source archive, which exists only if it was stored on the device before."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Machine Expert veya Controller Assistant gerekir; gözetimsiz çalışması denenmedi.",
+            "en": "Needs Machine Expert or Controller Assistant; unattended use was not tested."
+          }
+        },
+        {
+          "function": "image",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Controller Assistant komut satırı tam görüntüyü kaydeder ve yükler. Bütün seçenekleri okunmadı.",
+            "en": "The Controller Assistant command line saves and loads a full image. Not all options were read."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Controller Assistant release notes",
+          "url": "https://pdf.datasheet.live/d0eb920a6b7b48710f3271a51b61c88e.pdf"
+        },
+        {
+          "title": "CODESYS command line",
+          "url": "https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_commandline.html"
+        },
+        {
+          "title": "RS product page TM262L20MESE8T",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/2011448"
+        },
+        {
+          "title": "Machine Expert help: TM262L10MESE8T presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m262hw/m262hw/M262_References/M262_References-2.htm"
+        },
+        {
+          "title": "Machine Expert help: TM262L20MESE8T presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m262hw/m262hw/M262_References/M262_References-3.htm"
+        },
+        {
+          "title": "Machine Expert help: TM262M25MESS8T presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m262hw/m262hw/M262_References/M262_References-5.htm"
+        },
+        {
+          "title": "Machine Expert help: TM262M35MESS8T presentation",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/m262hw/m262hw/M262_References/M262_References-6.htm"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m262.tm262l10mese8t",
+          "name": "TM262L10MESE8T",
+          "order_code": "TM262L10MESE8T",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m262",
+            "params": {
+              "io": 8,
+              "motion": false
+            }
+          },
+          "note": {
+            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m262.tm262l20mese8t",
+          "name": "TM262L20MESE8T",
+          "order_code": "TM262L20MESE8T",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m262",
+            "params": {
+              "io": 8,
+              "motion": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m262.tm262m25mess8t",
+          "name": "TM262M25MESS8T",
+          "order_code": "TM262M25MESS8T",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1 / Sercos"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m262",
+            "params": {
+              "io": 8,
+              "motion": true
+            }
+          },
+          "note": {
+            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m262.tm262m35mess8t",
+          "name": "TM262M35MESS8T",
+          "order_code": "TM262M35MESS8T",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1 / Sercos"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m262",
+            "params": {
+              "io": 8,
+              "motion": true
+            }
+          },
+          "note": {
+            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m340",
+      "name": "Modicon M340",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "X80 rafına takılan orta boy PLC. Portlar işlemci tipine göre değişir.",
+        "en": "Mid-size PLC for the X80 rack. The ports depend on the processor type."
+      },
+      "tools": [
+        "EcoStruxure Control Expert",
+        "Unity Pro"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC"
+      ],
+      "project_files": [
+        "stu",
+        "sta",
+        "stm",
+        "xef",
+        "zef"
+      ],
+      "protocols": [
+        {
+          "name": "UMAS",
+          "port": 502,
+          "note": {
+            "tr": "Modbus TCP içinde 0x5A işlevi.",
+            "en": "Function 0x5A inside Modbus TCP."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "CANopen",
+          "note": {
+            "tr": "Yalnızca uygun tiplerde.",
+            "en": "Only on suitable types."
+          }
+        }
+      ],
+      "driver": "umas",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
+            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
+            "en": "The state is read with UMAS 0x04; not tested on a device."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
+            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "UlUmas.exe uygulamayı ağdan alır. Yükleme bilgisi güncelse STA, değilse yalnızca geri yüklenebilen STM verir. Komut yazımı denenmelidir.",
+            "en": "UlUmas.exe reads the application over the network. It gives an STA if the upload information is current, otherwise an STM that can only be restored. The command spelling must be tested."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "UlUmas.exe ile yazma PLC'yi kendiliğinden durdurur.",
+            "en": "Writing with UlUmas.exe stops the PLC by itself."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Apache PLC4X UMAS specification",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/protocols/umas/src/main/resources/protocols/umas/v1/umas.mspec"
+        },
+        {
+          "title": "Apache PLC4X UMAS Python driver",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/plc4py/plc4py/drivers/umas/UmasDevice.py"
+        },
+        {
+          "title": "Unity Loader user manual 33003805",
+          "url": "https://media.distributordatasolutions.com/schneider/2016q2/882ecef5c053edcbe4b439a6511b7087be7cc0ed.pdf"
+        },
+        {
+          "title": "Schneider FAQ: STU, STA, ZEF and XEF",
+          "url": "https://www.se.com/us/en/faqs/FAQ000259996/"
+        },
+        {
+          "title": "RS product page BMXP342000",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/6818715"
+        },
+        {
+          "title": "BMXP342020 data sheet",
+          "url": "https://iportal.se.com/Contents/docs/SQD-BMXP342020.PDF"
+        },
+        {
+          "title": "BMXP341000 data sheet",
+          "url": "https://docs.rs-online.com/dc33/A700000015656674.pdf"
+        },
+        {
+          "title": "Schneider FAQ: M340 troubleshooting",
+          "url": "https://www.se.com/in/en/faqs/FA221750/"
+        },
+        {
+          "title": "Firmware compatibility rules EIO0000002634",
+          "url": "https://iportal.se.com/Contents/docs/SQD-BMEP583040_USER%20GUIDE.PDF"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m340.bmxp341000",
+          "name": "BMX P34 1000",
+          "order_code": "BMXP341000",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "SER COM",
+                "CARD ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m340.bmxp342000",
+          "name": "BMX P34 2000",
+          "order_code": "BMXP342000",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "SER COM",
+                "CARD ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m340.bmxp342020",
+          "name": "BMX P34 2020",
+          "order_code": "BMXP342020",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "SER COM",
+                "CARD ERR",
+                "ETH ACT",
+                "ETH STS",
+                "ETH 100"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m340.bmxp3420302",
+          "name": "BMX P34 20302",
+          "order_code": "BMXP3420302",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CANopen"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "CARD ERR",
+                "ETH ACT",
+                "ETH STS",
+                "ETH 100",
+                "CAN RUN",
+                "CAN ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.m580",
+      "name": "Modicon M580",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "X80 rafına takılan, Ethernet tabanlı büyük PLC. S ile biten tip güvenlik, BMEH yedekli çalışma içindir.",
+        "en": "Large Ethernet based PLC for the X80 rack. Types ending in S are for safety, BMEH is for redundancy."
+      },
+      "tools": [
+        "EcoStruxure Control Expert",
+        "Unity Pro"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC"
+      ],
+      "project_files": [
+        "stu",
+        "sta",
+        "stm",
+        "xef",
+        "zef"
+      ],
+      "protocols": [
+        {
+          "name": "UMAS",
+          "port": 502,
+          "note": {
+            "tr": "Modbus TCP içinde 0x5A işlevi.",
+            "en": "Function 0x5A inside Modbus TCP."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "EtherNet/IP",
+          "port": 44818
+        }
+      ],
+      "driver": "umas",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
+            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
+            "en": "The state is read with UMAS 0x04; not tested on a device."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
+            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "UlUmas.exe denenebilir; yeni M580 yazılımında çalıştığı doğrulanmadı. Yükleme bilgisi projeye eklenmediyse çıktı düzenlenemez.",
+            "en": "UlUmas.exe can be tried; it is not confirmed to work with recent M580 firmware. Without embedded upload information the result cannot be edited."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "requires_stop": true,
+          "note": {
+            "tr": "UlUmas.exe ile yazma PLC'yi kendiliğinden durdurur.",
+            "en": "Writing with UlUmas.exe stops the PLC by itself."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Apache PLC4X UMAS specification",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/protocols/umas/src/main/resources/protocols/umas/v1/umas.mspec"
+        },
+        {
+          "title": "Apache PLC4X UMAS Python driver",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/plc4py/plc4py/drivers/umas/UmasDevice.py"
+        },
+        {
+          "title": "Unity Loader user manual 33003805",
+          "url": "https://media.distributordatasolutions.com/schneider/2016q2/882ecef5c053edcbe4b439a6511b7087be7cc0ed.pdf"
+        },
+        {
+          "title": "Schneider FAQ: STU, STA, ZEF and XEF",
+          "url": "https://www.se.com/us/en/faqs/FAQ000259996/"
+        },
+        {
+          "title": "Schneider product page BMEP582040",
+          "url": "https://www.se.com/mk/en/product/BMEP582040/standalone-processor-modicon-m580-8mb-61-ethernet-devices-8-remote-io-racks-of-x80"
+        },
+        {
+          "title": "Schneider product page BMEP584040S",
+          "url": "https://www.se.com/il/en/product/BMEP584040S/processor-module-m580-safety-sil3-level-4-remote"
+        },
+        {
+          "title": "Schneider product page BMEH584040",
+          "url": "https://www.se.com/il/en/product/BMEH584040/redundant-hsby-processor-module-m580-level-4-remote"
+        },
+        {
+          "title": "RS product page M580 CPU",
+          "url": "https://no.rs-online.com/web/p/plcs-programmable-logic-controllers/8208498"
+        },
+        {
+          "title": "M580 redundant CPU data sheet",
+          "url": "https://www.farnell.com/datasheets/3982330.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.m580.bmep582040",
+          "name": "BME P58 2040",
+          "order_code": "BMEP582040",
+          "size": {
+            "width": 64,
+            "height": 130,
+            "depth": 135,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Üretici sayfası bu ölçüyü yeni gri tasarım için verir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The vendor page gives this size for the new grey design. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep584040",
+          "name": "BME P58 4040",
+          "order_code": "BMEP584040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep584040s",
+          "name": "BME P58 4040S",
+          "order_code": "BMEP584040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "safety",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "ETH MS",
+                "ETH NS",
+                "SRUN",
+                "SMOD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "SIL3 güvenlik işlemcisidir. SRUN ve SMOD LED adları tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "SIL3 safety processor. The LED names SRUN and SMOD are a guess. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh584040",
+          "name": "BME H58 4040",
+          "order_code": "BMEH584040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "PRIM",
+                "STBY",
+                "REMOTE RUN"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. Yalnızca 135 mm derinlik veri föyünden okundu. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Processor for redundant systems. Only the 135 mm depth was read in a data sheet. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.premium",
+      "name": "Modicon Premium",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "TSX raflı eski büyük PLC. M ile biten işlemci adının son rakamı Unity veya PL7 tipini ayırır.",
+        "en": "Old large rack PLC of the TSX series. The digit before the M in the processor name separates Unity and PL7 types."
+      },
+      "tools": [
+        "Unity Pro",
+        "PL7"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC"
+      ],
+      "project_files": [
+        "stu",
+        "sta",
+        "xef"
+      ],
+      "protocols": [
+        {
+          "name": "Uni-Telway"
+        },
+        {
+          "name": "Fipio",
+          "note": {
+            "tr": "Yalnızca uygun tiplerde.",
+            "en": "Only on suitable types."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnızca Ethernet portlu işlemci veya modülle.",
+            "en": "Only with an Ethernet processor or module."
+          }
+        }
+      ],
+      "driver": "modbus",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Unity Pro veya PL7 ile elle alınır; gözetimsiz bir yol araştırılmadı.",
+            "en": "Taken by hand with Unity Pro veya PL7; an unattended route has not been researched."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Unity Pro veya PL7 ile elle yazılır.",
+            "en": "Written by hand with Unity Pro veya PL7."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Schneider product page TSXP57204M",
+          "url": "https://www.se.com/sa/en/product/TSXP57204M/unity-processor-modicon-premium-internal-ram-160kb-data-unity-pro/"
+        },
+        {
+          "title": "Schneider product page TSXP574634M",
+          "url": "https://www.se.com/eg/en/product/TSXP574634M/unity-processor-modicon-premium-internal-ram-440kb-data-unity-pro"
+        },
+        {
+          "title": "Schneider product page TSXP57153M (single format)",
+          "url": "https://www.se.com/nl/en/product/TSXP57153M/singleformat-pl7-processor-modicon-premium-internal-ram-32kwords-program-data-pl7-junior-pro"
+        },
+        {
+          "title": "Schneider product page TSXP57203M (double format)",
+          "url": "https://www.se.com/us/en/product/TSXP57203M/double-format-pl7-processor-modicon-premium-internal-ram-48kwords-program-data-pl7-junior-pro"
+        },
+        {
+          "title": "Schneider FAQ: single and double width processors",
+          "url": "https://www.se.com/uk/en/faqs/FA266827"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.premium.tsxp57153m",
+          "name": "TSX P57 153M",
+          "order_code": "TSXP57153M",
+          "size": {
+            "width": 37,
+            "height": 151,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-premium",
+            "params": {
+              "format": "single"
+            }
+          },
+          "note": {
+            "tr": "PL7 işlemcisi, tek genişlik. Terminal portu 8 uçlu mini-DIN olarak çizilir, tahmindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "PL7 processor, single width. The terminal port is drawn as an 8-pin mini-DIN, a guess. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.premium.tsxp57203m",
+          "name": "TSX P57 203M",
+          "order_code": "TSXP57203M",
+          "size": {
+            "width": 74,
+            "height": 151,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-premium",
+            "params": {
+              "format": "double"
+            }
+          },
+          "note": {
+            "tr": "PL7 işlemcisi, çift genişlik. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "PL7 processor, double width. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.premium.tsxp57204m",
+          "name": "TSX P57 204M",
+          "order_code": "TSXP57204M",
+          "size": {
+            "width": 74,
+            "height": 151,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-premium",
+            "params": {
+              "format": "double"
+            }
+          },
+          "note": {
+            "tr": "Unity işlemcisi. Çift genişlikli olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Unity processor. Its double width is a guess. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.premium.tsxp574634m",
+          "name": "TSX P57 4634M",
+          "order_code": "TSXP574634M",
+          "size": {
+            "width": 74,
+            "height": 151,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-premium",
+            "params": {
+              "format": "double",
+              "fipio": true
+            }
+          },
+          "note": {
+            "tr": "Unity işlemcisi, Ethernet ve Fipio içerir. Çift genişlikli olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Unity processor with Ethernet and Fipio. Its double width is a guess. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.quantum",
+      "name": "Modicon Quantum",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "140 serisi eski büyük raf PLC. İşlemci tipine göre Unity Pro veya Concept kullanılır.",
+        "en": "Old large rack PLC of the 140 series. Uses Unity Pro or Concept by processor type."
+      },
+      "tools": [
+        "EcoStruxure Control Expert",
+        "Unity Pro",
+        "Concept"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC"
+      ],
+      "project_files": [
+        "stu",
+        "sta",
+        "xef"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus"
+        },
+        {
+          "name": "Modbus Plus"
+        },
+        {
+          "name": "UMAS",
+          "port": 502,
+          "note": {
+            "tr": "Unity yazılımlı ve Ethernet bağlantılı tiplerde.",
+            "en": "On types with Unity firmware and Ethernet."
+          }
+        }
+      ],
+      "driver": "umas",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
+            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
+            "en": "The state is read with UMAS 0x04; not tested on a device."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
+            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "UlUmas.exe denenebilir; bu ailede kullanımı doğrulanmadı.",
+            "en": "UlUmas.exe can be tried; its use on this family is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "requires_stop": true,
+          "note": {
+            "tr": "UlUmas.exe ile yazma PLC'yi kendiliğinden durdurur.",
+            "en": "Writing with UlUmas.exe stops the PLC by itself."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Apache PLC4X UMAS specification",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/protocols/umas/src/main/resources/protocols/umas/v1/umas.mspec"
+        },
+        {
+          "title": "Apache PLC4X UMAS Python driver",
+          "url": "https://raw.githubusercontent.com/apache/plc4x/develop/plc4py/plc4py/drivers/umas/UmasDevice.py"
+        },
+        {
+          "title": "Schneider FAQ: Quantum single-slot module dimensions",
+          "url": "https://www.se.com/us/en/faqs/FA197486/"
+        },
+        {
+          "title": "Quantum selection guide",
+          "url": "https://www.mroelectric.com/static/app/product/pdfs/TSXMFPP128K.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.quantum.single-slot",
+          "name": "Quantum tek yuvalı CPU",
+          "size": {
+            "width": 40.34,
+            "height": 250,
+            "depth": 103.85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Modbus"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-quantum",
+            "params": {
+              "display": false
+            }
+          },
+          "note": {
+            "tr": "Üretici bu ölçüyü tek yuvalı Quantum modülleri için verir; belirli bir CPU için okunmadı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The vendor gives this size for single-slot Quantum modules; it was not read for a specific CPU. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.quantum.140cpu65150",
+          "name": "140 CPU 651 50",
+          "order_code": "140CPU65150",
+          "size": {
+            "width": 80.68,
+            "height": 250,
+            "depth": 103.85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Modbus"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-quantum",
+            "params": {
+              "display": true,
+              "hsby": false
+            }
+          },
+          "note": {
+            "tr": "Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The width is twice the single slot width that was read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.quantum.140cpu67160",
+          "name": "140 CPU 671 60",
+          "order_code": "140CPU67160",
+          "size": {
+            "width": 80.68,
+            "height": 250,
+            "depth": 103.85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Modbus"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-quantum",
+            "params": {
+              "display": true,
+              "hsby": true
+            }
+          },
+          "note": {
+            "tr": "Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The width is twice the single slot width that was read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.magelis-xbt",
+      "name": "Magelis XBT GT / GK",
+      "class": "hmi",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Harmony öncesi operatör panelleri. GT dokunmatik, GK tuşlu ve dokunmatiktir.",
+        "en": "Operator panels before Harmony. GT has a touch screen, GK has keys and a touch screen."
+      },
+      "tools": [
+        "Vijeo Designer"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "driver": "tcp",
+      "project_files": [
+        "vdz"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        },
+        {
+          "name": "Uni-Telway"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Vijeo Designer ile geri alınır. Proje yüklenirken Include Editor Project seçilmediyse düzenlenebilir proje alınamaz. Koşul modele göre değişir.",
+            "en": "Read back with Vijeo Designer. Without Include Editor Project at download time there is no editable project. The condition depends on the model."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "WebGate veya VijeoViewer ile açılır; OTCenter içine gömülemez.",
+            "en": "Opened with WebGate or VijeoViewer; it cannot be embedded in OTCenter."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "port": 6000,
+        "max_clients": 8,
+        "evidence": "documented",
+        "note": {
+          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
+          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ FA192486: WebGate ports",
+          "url": "https://www.se.com/ca/en/faqs/FA192486/"
+        },
+        {
+          "title": "RS product page XBTGT5330",
+          "url": "https://sg.rs-online.com/web/p/hmi-displays/8152395"
+        },
+        {
+          "title": "XBTGT2330 data sheet",
+          "url": "https://assets.euautomation.com/uploads/parts/datasheet/02/xbtgt2330.pdf"
+        },
+        {
+          "title": "XBTGT7340 data sheet",
+          "url": "https://assets.euautomation.com/uploads/parts/pdf/xbtgt7340.pdf"
+        },
+        {
+          "title": "Magelis XBT GT and XBT GK catalogue",
+          "url": "https://www.slideshare.net/slideshow/magelis-xbt-gt-xbt-gk-2016/243745024"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.magelis-xbt.xbtgt2330",
+          "name": "XBT GT2330",
+          "order_code": "XBTGT2330",
+          "size": {
+            "width": 167.5,
+            "height": 135,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-magelis-xbt",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Okunan pano kesiti 156 x 123,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The panel cut-out read is 156 x 123.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.magelis-xbt.xbtgt5330",
+          "name": "XBT GT5330",
+          "order_code": "XBTGT5330",
+          "size": {
+            "width": 270.5,
+            "height": 212.5,
+            "depth": 57,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-magelis-xbt",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.magelis-xbt.xbtgt7340",
+          "name": "XBT GT7340",
+          "order_code": "XBTGT7340",
+          "size": {
+            "width": 395,
+            "height": 294,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-magelis-xbt",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Okunan pano kesiti 383,5 x 282,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The panel cut-out read is 383.5 x 282.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.magelis-xbt.xbtgk2330",
+          "name": "XBT GK2330",
+          "order_code": "XBTGK2330",
+          "size": {
+            "width": 220,
+            "height": 265,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7
+          },
+          "ports": [
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-magelis-xbt",
+            "params": {
+              "keys": "keypad"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-gto",
+      "name": "Harmony GTO (Magelis GTO)",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Tek parça dokunmatik operatör paneli. Küçük ve geniş ekranlı bazı tiplerde işlev tuşları vardır.",
+        "en": "One-piece touch panel. Some small and wide screen types have function keys."
+      },
+      "tools": [
+        "Vijeo Designer"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "driver": "tcp",
+      "project_files": [
+        "vdz"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Vijeo Designer ile geri alınır. Proje yüklenirken Include Editor Project seçilmediyse düzenlenebilir proje alınamaz. Koşul modele göre değişir.",
+            "en": "Read back with Vijeo Designer. Without Include Editor Project at download time there is no editable project. The condition depends on the model."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "WebGate veya VijeoViewer ile açılır; OTCenter içine gömülemez.",
+            "en": "Opened with WebGate or VijeoViewer; it cannot be embedded in OTCenter."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "port": 6000,
+        "max_clients": 8,
+        "evidence": "documented",
+        "note": {
+          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
+          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ FA192486: WebGate ports",
+          "url": "https://www.se.com/ca/en/faqs/FA192486/"
+        },
+        {
+          "title": "Schneider FAQ FA255296: Include Editor Project",
+          "url": "https://www.se.com/cz/cs/faqs/FA255296/"
+        },
+        {
+          "title": "RS product page HMIGTO1310",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/7815874"
+        },
+        {
+          "title": "RS product page HMIGTO2310",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/7815887"
+        },
+        {
+          "title": "RS product page HMIGTO5310",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/7815896"
+        },
+        {
+          "title": "Machine Expert help: GTO structural specifications",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/hmigto/hmigto/Kanpai_-_CH_Specifications/Kanpai_-_CH_Specifications-25.htm"
+        },
+        {
+          "title": "HMIGTO4310 data sheet",
+          "url": "https://www.mroelectric.com/static/app/product/pdfs/HMIGTO4310.pdf"
+        },
+        {
+          "title": "HMI GTO user manual EIO0000001133",
+          "url": "https://res.cloudinary.com/sonepar-fr/raw/upload/s--iMO6P2GQ--/v1/documents/1887/EIO0000001133.pdf"
+        },
+        {
+          "title": "Schneider product range: Harmony GTO",
+          "url": "https://www.se.com/vn/en/product-range/61397"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-gto.hmigto1310",
+          "name": "HMIGTO1310",
+          "order_code": "HMIGTO1310",
+          "size": {
+            "width": 132,
+            "height": 106,
+            "depth": 42,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.5,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 6
+            }
+          },
+          "note": {
+            "tr": "Tuş sayısının bu tipe ait olduğu tahmindir. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "That the key count belongs to this type is a guess. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-gto.hmigto2310",
+          "name": "HMIGTO2310",
+          "order_code": "HMIGTO2310",
+          "size": {
+            "width": 169.5,
+            "height": 137,
+            "depth": 59.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 0
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-gto.gto-7-wide",
+          "name": "Harmony GTO 7 inç geniş",
+          "size": {
+            "width": 218,
+            "height": 173,
+            "depth": 60,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 8
+            }
+          },
+          "note": {
+            "tr": "Üretici sayfası bu ölçüyü 204,5 x 159,5 mm pano kesitiyle birlikte verir; modele bağlanması çıkarımdır. Tuş sayısının bu tipe ait olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The vendor page gives this size with a 204.5 x 159.5 mm cut-out; linking it to this model is an inference. That the key count belongs to this type is a guess. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-gto.hmigto4310",
+          "name": "HMIGTO4310",
+          "order_code": "HMIGTO4310",
+          "size": {
+            "width": 218,
+            "height": 173,
+            "depth": 60,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7.5,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 0
+            }
+          },
+          "note": {
+            "tr": "Üretici sayfası bu ölçüyü 204,5 x 159,5 mm pano kesitiyle birlikte verir; modele bağlanması çıkarımdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The vendor page gives this size with a 204.5 x 159.5 mm cut-out; linking it to this model is an inference. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-gto.hmigto5310",
+          "name": "HMIGTO5310",
+          "order_code": "HMIGTO5310",
+          "size": {
+            "width": 272.5,
+            "height": 214.5,
+            "depth": 57,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 0
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-gto.hmigto6310",
+          "name": "HMIGTO6310",
+          "order_code": "HMIGTO6310",
+          "size": {
+            "width": 315,
+            "height": 241,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-gto",
+            "params": {
+              "function_keys": 0
+            }
+          },
+          "note": {
+            "tr": "Okunan pano kesiti 301,5 x 227,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The panel cut-out read is 301.5 x 227.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-gtu",
+      "name": "Harmony GTU",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ayrı ekran ve kutu modülünden oluşan panel. Kutu ekranın arkasına takılır.",
+        "en": "Panel made of a separate display and box module. The box fits behind the display."
+      },
+      "tools": [
+        "Vijeo Designer"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "driver": "tcp",
+      "project_files": [
+        "vdz"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Vijeo Designer ile geri alınır. Proje yüklenirken Include Editor Project seçilmediyse düzenlenebilir proje alınamaz. Koşul modele göre değişir.",
+            "en": "Read back with Vijeo Designer. Without Include Editor Project at download time there is no editable project. The condition depends on the model."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem kartı, modele özel görüntü dosyasıyla bilgisayarda yeniden yazılır. Belge yedek almayı değil yalnızca geri yüklemeyi anlatır.",
+            "en": "The system card is rewritten on a PC with an image for the model. The page describes the restore only, not taking a backup."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "WebGate veya VijeoViewer ile açılır; OTCenter içine gömülemez.",
+            "en": "Opened with WebGate or VijeoViewer; it cannot be embedded in OTCenter."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "port": 6000,
+        "max_clients": 8,
+        "evidence": "unverified",
+        "note": {
+          "tr": "Vijeo Designer projelerinde WebGate kullanılır. Operator Terminal Expert için bir üretici özeti GTU'da 5 Web Viewer oturumu verir.",
+          "en": "Vijeo Designer projects use WebGate. For Operator Terminal Expert a vendor excerpt gives 5 Web Viewer sessions on the GTU."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ FA192486: WebGate ports",
+          "url": "https://www.se.com/ca/en/faqs/FA192486/"
+        },
+        {
+          "title": "Schneider FAQ FA242275: system card restore",
+          "url": "https://www.se.com/ie/en/faqs/FA242275"
+        },
+        {
+          "title": "Harmony universal panels, Schneider Digest",
+          "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17727_MAIN%20(bookmap)_0000053412.xml/$/UniversalPanels-634DC9C2"
+        },
+        {
+          "title": "Schneider FAQ: Web Viewer sessions",
+          "url": "https://www.se.com/uk/en/faqs/FAQ000256777/"
+        },
+        {
+          "title": "Machine Expert help: GTU displays",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/SoGloRef/SoGloRef/HMI/HMI-4.htm"
+        },
+        {
+          "title": "Machine Expert help: GTU structural specifications",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V2.2/en/hmigtu/hmigtu/Chapter4/Chapter4-5.htm"
+        },
+        {
+          "title": "RS product page HMIDT732",
+          "url": "https://uk.rs-online.com/web/p/touch-screen-hmi-displays/8428150"
+        },
+        {
+          "title": "HMIDT752 data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT752_DATASHEET_US_en_US-2489220.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-gtu.hmidt351",
+          "name": "HMIDT351",
+          "order_code": "HMIDT351",
+          "size": {
+            "width": 203.6,
+            "height": 148.6,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtu",
+            "params": {
+              "shape": "wide"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü, 7 inçlik GTUX ekranından tahmin edildi. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is estimated from the 7 inch GTUX display. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtu.hmidt551",
+          "name": "HMIDT551",
+          "order_code": "HMIDT551",
+          "size": {
+            "width": 270,
+            "height": 200,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtu",
+            "params": {
+              "shape": "wide"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtu.hmidt651",
+          "name": "HMIDT651",
+          "order_code": "HMIDT651",
+          "size": {
+            "width": 308.5,
+            "height": 230.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtu",
+            "params": {
+              "shape": "wide"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü, aynı boydaki P6 ekranından tahmin edildi. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is estimated from the P6 display of the same screen size. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtu.hmidt732",
+          "name": "HMIDT732",
+          "order_code": "HMIDT732",
+          "size": {
+            "width": 397,
+            "height": 296,
+            "depth": 67,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtu",
+            "params": {
+              "shape": "4:3"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü distribütör sayfasından alındı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size comes from a distributor page."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtu.hmidt752",
+          "name": "HMIDT752",
+          "order_code": "HMIDT752",
+          "size": {
+            "width": 410,
+            "height": 291,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtu",
+            "params": {
+              "shape": "wide"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 396 x 277 mm'dir. Kaynak ekranı 15 inç geniş diye adlandırır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 396 x 277 mm. The source calls the screen 15 inch wide. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-gtux",
+      "name": "Harmony GTUX",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Dış ortam ve zorlu koşullar için ekran ve kutu modüllü panel.",
+        "en": "Panel with display and box module for outdoor and harsh conditions."
+      },
+      "tools": [
+        "Vijeo Designer"
+      ],
+      "languages": [
+        "Java"
+      ],
+      "driver": "tcp",
+      "project_files": [
+        "vdz"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Vijeo Designer ile geri alınır. Proje yüklenirken Include Editor Project seçilmediyse düzenlenebilir proje alınamaz. Koşul modele göre değişir.",
+            "en": "Read back with Vijeo Designer. Without Include Editor Project at download time there is no editable project. The condition depends on the model."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem kartı, modele özel görüntü dosyasıyla bilgisayarda yeniden yazılır. Belge yedek almayı değil yalnızca geri yüklemeyi anlatır.",
+            "en": "The system card is rewritten on a PC with an image for the model. The page describes the restore only, not taking a backup."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "WebGate veya VijeoViewer ile açılır; OTCenter içine gömülemez.",
+            "en": "Opened with WebGate or VijeoViewer; it cannot be embedded in OTCenter."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "port": 6000,
+        "max_clients": 8,
+        "evidence": "unverified",
+        "note": {
+          "tr": "WebGate 80 ve 6000 portlarını kullanır; 6000 değiştirilebilir. VNC sunucusu bulunmadı.",
+          "en": "WebGate uses ports 80 and 6000; 6000 can be changed. No VNC server was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ FA192486: WebGate ports",
+          "url": "https://www.se.com/ca/en/faqs/FA192486/"
+        },
+        {
+          "title": "Schneider FAQ FA242275: system card restore",
+          "url": "https://www.se.com/ie/en/faqs/FA242275"
+        },
+        {
+          "title": "Harmony universal panels, Schneider Digest",
+          "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17727_MAIN%20(bookmap)_0000053412.xml/$/UniversalPanels-634DC9C2"
+        },
+        {
+          "title": "Machine Expert help: GTUX structural specifications",
+          "url": "https://product-help.schneider-electric.com/Machine%20Expert/V2.2/en/hmigtux/hmigtux/Chapter4/Chapter4-5.htm"
+        },
+        {
+          "title": "HMIDT35X data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT35X_DATASHEET_WW_en_WW-2490431.pdf"
+        },
+        {
+          "title": "HMIDT65X data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT65X_DATASHEET_US_en_US-2490099.pdf"
+        },
+        {
+          "title": "HMIDT75X data sheet",
+          "url": "https://www.mouser.com/datasheet/2/357/1/HMIDT75X_DATASHEET_US_en_US-2489602.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-gtux.hmidt35x",
+          "name": "HMIDT35X",
+          "order_code": "HMIDT35X",
+          "size": {
+            "width": 203.6,
+            "height": 148.6,
+            "depth": 37,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtux",
+            "params": {}
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtux.hmidt65x",
+          "name": "HMIDT65X",
+          "order_code": "HMIDT65X",
+          "size": {
+            "width": 308,
+            "height": 230.5,
+            "depth": 68,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtux",
+            "params": {}
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box."
+          }
+        },
+        {
+          "id": "schneider.harmony-gtux.hmidt75x",
+          "name": "HMIDT75X",
+          "order_code": "HMIDT75X",
+          "size": {
+            "width": 408,
+            "height": 264,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15.6
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-gtux",
+            "params": {}
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. 394 x 250 mm pano kesitinin bu tipe ait olduğu çıkarımdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. That the 394 x 250 mm cut-out belongs to this type is an inference. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-st6",
+      "name": "Harmony ST6",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Geniş ekranlı, tek parça ekonomik dokunmatik panel.",
+        "en": "One-piece economy touch panel with a wide screen."
+      },
+      "tools": [
+        "EcoStruxure Operator Terminal Expert"
+      ],
+      "languages": [
+        "Block Script"
+      ],
+      "driver": "tcp",
+      "project_files": [],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Operator Terminal Expert ile elle alınır; geri alma koşulları doğrulanmadı.",
+            "en": "Taken by hand with Operator Terminal Expert; the conditions are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tarayıcıda Web Viewer ile açılır. Projede etkinleştirilmelidir.",
+            "en": "Opened in a browser with Web Viewer. It must be enabled in the project."
+          }
+        }
+      ],
+      "screen": {
+        "method": "web",
+        "max_clients": 3,
+        "evidence": "documented",
+        "note": {
+          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı.",
+          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ: Web Viewer sessions",
+          "url": "https://www.se.com/uk/en/faqs/FAQ000256777/"
+        },
+        {
+          "title": "Harmony ST6 user manual EIO0000003527",
+          "url": "https://www.productinfo.schneider-electric.com/harmony_st6/harmony-st6-user-manual/English/EIO0000003527-05.pdf"
+        },
+        {
+          "title": "Harmony small panels, Schneider Digest",
+          "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17727_MAIN%20(bookmap)_0000053412.xml/$/HMIProducts-428C90DE"
+        },
+        {
+          "title": "Schneider product range: Harmony ST6",
+          "url": "https://www.se.com/sg/en/product-range/65770"
+        },
+        {
+          "title": "Harmony ST6 data sheet (Farnell)",
+          "url": "https://www.farnell.com/datasheets/3185386.pdf"
+        },
+        {
+          "title": "RS product page HMIST6400",
+          "url": "https://no.rs-online.com/web/p/hmi-displays/2007235"
+        },
+        {
+          "title": "RS product page HMIST6500",
+          "url": "https://au.rs-online.com/web/p/hmi-displays/2007236"
+        },
+        {
+          "title": "RS product page HMIST6700",
+          "url": "https://au.rs-online.com/web/p/hmi-displays/2007238"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-st6.hmist6200",
+          "name": "HMIST6200",
+          "order_code": "HMIST6200",
+          "size": {
+            "width": 134.5,
+            "height": 108.5,
+            "depth": 43,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-st6.hmist6400",
+          "name": "HMIST6400",
+          "order_code": "HMIST6400",
+          "size": {
+            "width": 208,
+            "height": 153,
+            "depth": 45,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-st6.hmist6500",
+          "name": "HMIST6500",
+          "order_code": "HMIST6500",
+          "size": {
+            "width": 273,
+            "height": 203,
+            "depth": 47,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Başka bir RS sayfası 188 x 131 x 45 mm yazar; 10 inç ekrana uymadığı için kullanılmadı. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Another RS page gives 188 x 131 x 45 mm; it does not fit a 10 inch screen and was not used. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-st6.hmist6600",
+          "name": "HMIST6600",
+          "order_code": "HMIST6600",
+          "size": {
+            "width": 313,
+            "height": 235,
+            "depth": 50,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-st6.hmist6700",
+          "name": "HMIST6700",
+          "order_code": "HMIST6700",
+          "size": {
+            "width": 412,
+            "height": 268,
+            "depth": 50,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-stm6",
+      "name": "Harmony STM6",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "ST6 ailesinin modüler tipi; ekran ve arka modül ayrıdır.",
+        "en": "Modular type of the ST6 family; the display and the rear module are separate."
+      },
+      "tools": [
+        "EcoStruxure Operator Terminal Expert"
+      ],
+      "languages": [
+        "Block Script"
+      ],
+      "driver": "tcp",
+      "project_files": [],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Operator Terminal Expert ile elle alınır; geri alma koşulları doğrulanmadı.",
+            "en": "Taken by hand with Operator Terminal Expert; the conditions are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tarayıcıda Web Viewer ile açılır. Projede etkinleştirilmelidir.",
+            "en": "Opened in a browser with Web Viewer. It must be enabled in the project."
+          }
+        }
+      ],
+      "screen": {
+        "method": "web",
+        "max_clients": 3,
+        "evidence": "documented",
+        "note": {
+          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı.",
+          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ: Web Viewer sessions",
+          "url": "https://www.se.com/uk/en/faqs/FAQ000256777/"
+        },
+        {
+          "title": "Harmony STM6 user manual EIO0000004129",
+          "url": "https://www.productinfo.schneider-electric.com/harmony_stm6/harmony-stm6-user-manual-2/English/EIO0000004129-03.pdf"
+        },
+        {
+          "title": "Harmony small panels, Schneider Digest",
+          "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17727_MAIN%20(bookmap)_0000053412.xml/$/HMIProducts-428C90DE"
+        },
+        {
+          "title": "RS product page HMISTM6400",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/2769199"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-stm6.hmistm6200",
+          "name": "HMISTM6200",
+          "order_code": "HMISTM6200",
+          "size": {
+            "width": 132,
+            "height": 106,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.3
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-harmony-stm6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ekran boyu ST6 adlandırmasından çıkarıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The screen size is inferred from the ST6 naming. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.harmony-stm6.hmistm6400",
+          "name": "HMISTM6400",
+          "order_code": "HMISTM6400",
+          "size": {
+            "width": 201.2,
+            "height": 137.2,
+            "depth": 57.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-stm6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "schneider.harmony-p6",
+      "name": "Harmony P6",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ekran ve kutu modülünden oluşan endüstriyel bilgisayar. Listede ekran modülleri vardır; kutu ayrı seçilir.",
+        "en": "Industrial PC made of a display and a box module. The list holds the display modules; the box is chosen separately."
+      },
+      "tools": [
+        "EcoStruxure Operator Terminal Expert",
+        "Vijeo Designer"
+      ],
+      "languages": [
+        "Block Script"
+      ],
+      "driver": "tcp",
+      "project_files": [],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "PLC drivers",
+          "note": {
+            "tr": "Sürücü tasarım yazılımında seçilir.",
+            "en": "The driver is chosen in the design software."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim kontrol edilir.",
+            "en": "Only reachability of an open TCP port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Operator Terminal Expert ile elle alınır; geri alma koşulları doğrulanmadı.",
+            "en": "Taken by hand with Operator Terminal Expert; the conditions are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tasarım yazılımıyla elle yazılır.",
+            "en": "Written by hand with the design software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Disk görüntüsü genel bilgisayar araçlarıyla alınabilir; bu modelde denenmedi. Görüntü, proje kaynağının yerini tutmaz.",
+            "en": "A disk image can be taken with common PC tools; not tested on this model. The image does not replace the project source."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tarayıcıda Web Viewer ile açılır. Projede etkinleştirilmelidir.",
+            "en": "Opened in a browser with Web Viewer. It must be enabled in the project."
+          }
+        }
+      ],
+      "screen": {
+        "method": "web",
+        "max_clients": 5,
+        "evidence": "documented",
+        "note": {
+          "tr": "Web Viewer, System > Data Access altında açılır. Port numarası doğrulanmadı. Bu sınır bilgisayarda çalışan runtime içindir.",
+          "en": "Web Viewer is set under System > Data Access. The port number is not confirmed. This limit is for the runtime on a PC."
+        }
+      },
+      "sources": [
+        {
+          "title": "Schneider FAQ: Web Viewer sessions",
+          "url": "https://www.se.com/uk/en/faqs/FAQ000256777/"
+        },
+        {
+          "title": "Harmony P6 Box hardware guide EIO0000004200",
+          "url": "https://productinfo.se.com/harmony_p6/harmonyp6/English/EIO0000004200-09.pdf"
+        },
+        {
+          "title": "Harmony industrial PC products, Schneider Digest",
+          "url": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17727_MAIN%20(bookmap)_0000053412.xml/$/MagelisIndustrialPCProducts-80D19449"
+        },
+        {
+          "title": "Rexel product page HMIDM6600WC",
+          "url": "https://www.rexelusa.com/p/2733044/square-d/display-module-12w-wxga-pcap/606481808465/hmidm6600wc"
+        },
+        {
+          "title": "RS product page Harmony P6 12.1 inch display",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/0759547"
+        },
+        {
+          "title": "Mouser: Harmony P6 industrial PCs",
+          "url": "https://www.mouser.co.id/schneider-harmony-p6-industrial-pcs"
+        }
+      ],
+      "models": [
+        {
+          "id": "schneider.harmony-p6.hmidm6600wc",
+          "name": "P6 12 inç geniş",
+          "order_code": "HMIDM6600WC",
+          "size": {
+            "width": 308.5,
+            "height": 230.5,
+            "depth": 30,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-p6",
+            "params": {
+              "front": "glass"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü distribütör sayfasından alındı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size comes from a distributor page."
+          }
+        },
+        {
+          "id": "schneider.harmony-p6.hmidm6700wc",
+          "name": "P6 15 inç geniş",
+          "order_code": "HMIDM6700WCCTO",
+          "size": {
+            "width": 414,
+            "height": 295,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-p6",
+            "params": {
+              "front": "glass"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.harmony-p6.hmidm6800wc",
+          "name": "P6 19 inç geniş",
+          "order_code": "HMIDM6800WCCTO",
+          "size": {
+            "width": 465,
+            "height": 300,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 19,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-p6",
+            "params": {
+              "front": "glass"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.harmony-p6.hmidm6900wc",
+          "name": "P6 22 inç geniş",
+          "order_code": "HMIDM6900WC",
+          "size": {
+            "width": 532,
+            "height": 330,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 22
+          },
+          "ports": [],
+          "drawing": {
+            "template": "schneider-harmony-p6",
+            "params": {
+              "front": "glass"
+            }
+          },
+          "note": {
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 518,5 x 316,5 mm'dir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 518.5 x 316.5 mm. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+/** An answer the server refused; `code` is translated, `detail` is technical. */
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    readonly detail: string,
+  ) {
+    super(detail ? `${code}: ${detail}` : code)
+  }
+}
+
+export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const raw = body instanceof Blob
+  let res: Response
+  try {
+    res = await fetch(`/api/v1${path}`, {
+      method,
+      headers: { 'X-OTC': '1', ...(body === undefined || raw ? {} : { 'Content-Type': 'application/json' }) },
+      body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+    })
+  } catch (e) {
+    throw new ApiError(0, 'server_unreachable', String(e))
+  }
+  if (!res.ok) {
+    const error = await res.json().catch(() => ({}))
+    throw new ApiError(res.status, error.code ?? 'internal', error.detail ?? '')
+  }
+  return res.status === 204 ? (undefined as T) : res.json()
+}

@@ -1,0 +1,5063 @@
+{
+  "vendor": {
+    "id": "rockwell",
+    "name": "Rockwell Automation (Allen-Bradley)",
+    "country": {
+      "tr": "Amerika Birleşik Devletleri",
+      "en": "United States"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "rockwell.plc-5",
+      "name": "PLC-5",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "1771 şasisine takılan eski raf PLC ailesi. Yalnızca E ekli işlemcilerde Ethernet vardır.",
+        "en": "Old rack PLC family for the 1771 chassis. Only processors with the E suffix have Ethernet."
+      },
+      "tools": [
+        "RSLogix 5"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "PCCC",
+          "port": 44818,
+          "note": {
+            "tr": "Yalnızca Ethernet işlemcilerinde CIP içinde taşınır; port numarası bu ailede doğrulanmadı.",
+            "en": "Carried inside CIP on Ethernet processors only; the port number is not confirmed for this family."
+          }
+        },
+        {
+          "name": "DH+"
+        },
+        {
+          "name": "DF1"
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde: 1785-L20E, L40E ve L80E. İşlemci tipi PCCC komutlarıyla okunur.",
+            "en": "Only on types with an Ethernet port: 1785-L20E, L40E and L80E. The processor type is read with PCCC commands."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ethernet portlu tiplerde veri dosyaları açık kaynak kitaplıklarla okunur.",
+            "en": "On types with Ethernet the data files are read with open source libraries."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 5 gerekir; gözetimsiz çalışan bir yol araştırılmadı.",
+            "en": "Needs RSLogix 5; an unattended route has not been researched."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 5 ile yazılır.",
+            "en": "Written with RSLogix 5."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu bulunmadı.",
+            "en": "No way to take a full device image was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "rsp"
+      ],
+      "sources": [
+        {
+          "title": "1785 PLC-5 quick reference, 1785-QR001 (Scribd copy)",
+          "url": "https://www.scribd.com/doc/106669432/1785-qr001-en-p"
+        },
+        {
+          "title": "1785 PLC-5 quick reference (manual mirror)",
+          "url": "https://manualmachine.com/rockwellautomation/1785plc5/20443334-quick-reference"
+        },
+        {
+          "title": "Enhanced PLC-5 1785-L11B to L80B (manual mirror)",
+          "url": "https://manualzz.com/doc/6824445/allen-bradley-plc-5-1785-l11b--1785-l20b--1785-l30b--1785..."
+        },
+        {
+          "title": "1785-QS005 Ethernet PLC-5 quick start",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/qs/1785-qs005_-en-p.pdf"
+        },
+        {
+          "title": "Rockwell Automation product page 1785-L80E",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1785-L80E.html"
+        },
+        {
+          "title": "libplctag",
+          "url": "https://github.com/libplctag/libplctag"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.plc-5.l20b",
+          "name": "PLC-5/20",
+          "order_code": "1785-L20B",
+          "size": {
+            "width": 32,
+            "height": 300,
+            "depth": 180,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-plc-5",
+            "params": {
+              "leds": [
+                "BATT",
+                "PROC",
+                "FORCE",
+                "COMM"
+              ],
+              "dh_channels": [
+                "1A",
+                "1B"
+              ]
+            }
+          },
+          "note": {
+            "tr": "1785-L11B ve L30B aynı yüz düzeniyle çizilir; bu varsayımdır. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "1785-L11B and L30B are drawn with the same front layout; this is an assumption. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.plc-5.l80b",
+          "name": "PLC-5/80",
+          "order_code": "1785-L80B",
+          "size": {
+            "width": 32,
+            "height": 300,
+            "depth": 180,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-plc-5",
+            "params": {
+              "leds": [
+                "BATT",
+                "PROC",
+                "FORCE",
+                "COMM"
+              ],
+              "dh_channels": [
+                "1A",
+                "1B",
+                "2A",
+                "2B"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.plc-5.l20e",
+          "name": "PLC-5/20E",
+          "order_code": "1785-L20E",
+          "size": {
+            "width": 32,
+            "height": 300,
+            "depth": 180,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-plc-5",
+            "params": {
+              "leds": [
+                "BATT",
+                "PROC",
+                "FORCE",
+                "COMM"
+              ],
+              "dh_channels": [
+                "1A",
+                "1B"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.plc-5.l40e",
+          "name": "PLC-5/40E",
+          "order_code": "1785-L40E",
+          "size": {
+            "width": 32,
+            "height": 300,
+            "depth": 180,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-plc-5",
+            "params": {
+              "leds": [
+                "BATT",
+                "PROC",
+                "FORCE",
+                "COMM"
+              ],
+              "dh_channels": [
+                "1A",
+                "1B"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.plc-5.l80e",
+          "name": "PLC-5/80E",
+          "order_code": "1785-L80E",
+          "size": {
+            "width": 32,
+            "height": 300,
+            "depth": 180,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-plc-5",
+            "params": {
+              "leds": [
+                "BATT",
+                "PROC",
+                "FORCE",
+                "COMM"
+              ],
+              "dh_channels": [
+                "1A",
+                "1B"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Üretimi 31 Temmuz 2017 tarihinde bitti. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Discontinued on 31 July 2017. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.slc-500",
+      "name": "SLC 500",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "1746 rafı kullanan eski modüler PLC ailesi. Ethernet yalnızca SLC 5/05 işlemcide bulunur.",
+        "en": "Old modular PLC family with the 1746 rack. Only the SLC 5/05 processor has Ethernet."
+      },
+      "tools": [
+        "RSLogix 500"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "PCCC",
+          "port": 44818,
+          "note": {
+            "tr": "SLC 5/05 üzerinde CIP içinde taşınır.",
+            "en": "Carried inside CIP on the SLC 5/05."
+          }
+        },
+        {
+          "name": "DH+",
+          "note": {
+            "tr": "SLC 5/04.",
+            "en": "SLC 5/04."
+          }
+        },
+        {
+          "name": "DH-485"
+        },
+        {
+          "name": "DF1"
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde: SLC 5/05. İşlemci tipi PCCC komutlarıyla okunur.",
+            "en": "Only on types with an Ethernet port: SLC 5/05. The processor type is read with PCCC commands."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ethernet portlu tiplerde veri dosyaları açık kaynak kitaplıklarla okunur.",
+            "en": "On types with Ethernet the data files are read with open source libraries."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosya dizininin özeti dosya boyu değişikliğini gösterir; aynı boydaki mantık değişikliğini göstermez.",
+            "en": "A hash of the file directory shows changed file sizes, not logic edits of equal size."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 500 gerekir; gözetimsiz çalışan bir yol bulunmadı.",
+            "en": "Needs RSLogix 500; no unattended route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 500 ile yazılır.",
+            "en": "Written with RSLogix 500."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu bulunmadı.",
+            "en": "No way to take a full device image was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "title": "RS product page SLC 500 CPU (6987720)",
+          "url": "https://uk.rs-online.com/web/p/plc-cpus/6987720/"
+        },
+        {
+          "title": "Rockwell Automation product page 1747-L551",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1747-L551.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1747-l532",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1747-l532.html"
+        },
+        {
+          "title": "SLC 500 modular hardware user manual (mirror)",
+          "url": "https://www.artisantg.com/info/rockwell_ab_slc_500_maual.pdf"
+        },
+        {
+          "title": "pycomm3 SLC driver",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/slc_driver.py"
+        },
+        {
+          "title": "libplctag",
+          "url": "https://github.com/libplctag/libplctag"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.slc-500.l532",
+          "name": "SLC 5/03",
+          "order_code": "1747-L532",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE",
+                "DH485",
+                "RS232"
+              ],
+              "channel1": "dh485"
+            }
+          },
+          "note": {
+            "tr": "Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Height, width and depth were read for the 1747-L551; assumed to be the same here. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.slc-500.l542",
+          "name": "SLC 5/04",
+          "order_code": "1747-L542",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE",
+                "DH+",
+                "RS232"
+              ],
+              "channel1": "dh_plus"
+            }
+          },
+          "note": {
+            "tr": "Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Height, width and depth were read for the 1747-L551; assumed to be the same here. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.slc-500.l551",
+          "name": "SLC 5/05",
+          "order_code": "1747-L551",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE",
+                "ENET",
+                "RS232"
+              ],
+              "channel1": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "Bellek boyu farklı L552 ve L553 aynı yüzü kullanır; bu varsayımdır.",
+            "en": "L552 and L553 with other memory sizes are assumed to have the same front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.micrologix",
+      "name": "MicroLogix",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Giriş ve çıkışı tümleşik küçük PLC ailesi. Tümleşik Ethernet MicroLogix 1100 ve 1400 modellerinde vardır.",
+        "en": "Small PLC family with built-in I/O. The MicroLogix 1100 and 1400 have built-in Ethernet."
+      },
+      "tools": [
+        "RSLogix 500"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "PCCC",
+          "port": 44818,
+          "note": {
+            "tr": "MicroLogix 1100 ve 1400 üzerinde CIP içinde taşınır.",
+            "en": "Carried inside CIP on the MicroLogix 1100 and 1400."
+          }
+        },
+        {
+          "name": "DF1"
+        },
+        {
+          "name": "Modbus",
+          "note": {
+            "tr": "Modele bağlıdır.",
+            "en": "Depends on the model."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde: MicroLogix 1100 ve 1400. İşlemci tipi PCCC komutlarıyla okunur.",
+            "en": "Only on types with an Ethernet port: MicroLogix 1100 and 1400. The processor type is read with PCCC commands."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ethernet portlu tiplerde veri dosyaları açık kaynak kitaplıklarla okunur.",
+            "en": "On types with Ethernet the data files are read with open source libraries."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosya dizininin özeti dosya boyu değişikliğini gösterir; aynı boydaki mantık değişikliğini göstermez.",
+            "en": "A hash of the file directory shows changed file sizes, not logic edits of equal size."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 500 gerekir; gözetimsiz çalışan bir yol bulunmadı.",
+            "en": "Needs RSLogix 500; no unattended route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "RSLogix 500 ile yazılır.",
+            "en": "Written with RSLogix 500."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu bulunmadı.",
+            "en": "No way to take a full device image was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "rss"
+      ],
+      "sources": [
+        {
+          "title": "MicroLogix 1000 installation instructions (mirror)",
+          "url": "https://manualslib.es/manual/239382/Allen-Bradley-Micrologix-1000.html?page=3"
+        },
+        {
+          "title": "MicroLogix 1500 installation instructions, 1764-IN001 (mirror)",
+          "url": "https://manualmachine.com/rockwellautomation/176424bwa/22327766-installation-instructions-manual"
+        },
+        {
+          "title": "MicroLogix 1400 installation instructions, 1766-IN001 (Scribd copy)",
+          "url": "https://www.scribd.com/document/520751406/1766-in001-en-p"
+        },
+        {
+          "title": "RS product page 1763-L16BWA",
+          "url": "https://uk.rs-online.com/web/p/plc-accessories/6987776"
+        },
+        {
+          "title": "Rockwell Automation product page 1761-L16BWA",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1761-L16BWA.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1761-l32bwa",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1761-l32bwa.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1763-l16bwa",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1763-l16bwa.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1762-L24BWA",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1762-L24BWA.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1766-L32BWA",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1766-L32BWA.html"
+        },
+        {
+          "title": "Rockwell Automation product page 1764-24BWA",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1764-24BWA.html"
+        },
+        {
+          "title": "pycomm3 SLC driver",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/slc_driver.py"
+        },
+        {
+          "title": "libplctag",
+          "url": "https://github.com/libplctag/libplctag"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.micrologix.1000-l16bwa",
+          "name": "MicroLogix 1000 (16 I/O)",
+          "order_code": "1761-L16BWA",
+          "size": {
+            "width": 120,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 16,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l32bwa",
+          "name": "MicroLogix 1000 (32 I/O)",
+          "order_code": "1761-L32BWA",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 73,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 32,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Genişlik doğrulanmadı: bir arama özeti 120 mm yazar, 32 noktalı gövde için 200 mm tahmin edildi. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The width is not confirmed: one search summary says 120 mm, 200 mm is our estimate for the 32-point body. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1100-l16bwa",
+          "name": "MicroLogix 1100",
+          "order_code": "1763-L16BWA",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1100",
+              "points": 16,
+              "lcd": true,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş vardır. Kanal 0 RS-232 ve RS-485 olarak kullanılabilir.",
+            "en": "It also has 2 analog inputs. Channel 0 works as RS-232 or RS-485."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l24bwa",
+          "name": "MicroLogix 1200 (24 I/O)",
+          "order_code": "1762-L24BWA",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Üçüncü taraf bir özet 110 ile 160 mm arası genişlik verir; bu tipe 110 mm atanması tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "A third-party summary gives widths from 110 to 160 mm; assigning 110 mm to this type is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l40bwa",
+          "name": "MicroLogix 1200 (40 I/O)",
+          "order_code": "1762-L40BWA",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 40,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Üçüncü taraf bir özet 110 ile 160 mm arası genişlik verir; bu tipe 160 mm atanması tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "A third-party summary gives widths from 110 to 160 mm; assigning 160 mm to this type is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1400-l32bwa",
+          "name": "MicroLogix 1400",
+          "order_code": "1766-L32BWA",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "110/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1500-24bwa",
+          "name": "MicroLogix 1500",
+          "order_code": "1764-24BWA",
+          "size": {
+            "width": 168,
+            "height": 138,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1500",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "BAT.LO",
+                "COMM 0"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.micro800",
+      "name": "Micro800",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Küçük makineler için kompakt PLC ailesi: Micro810, 820, 830, 850 ve 870. Ethernet modele bağlıdır.",
+        "en": "Compact PLC family for small machines: Micro810, 820, 830, 850 and 870. Ethernet depends on the model."
+      },
+      "tools": [
+        "FactoryTalk Design Workbench",
+        "Connected Components Workbench"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818,
+          "note": {
+            "tr": "Ethernet portlu modellerde. Yol içinde slot bilgisi kullanılmaz.",
+            "en": "On models with an Ethernet port. The path has no slot segment."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Model ve sürüme bağlıdır.",
+            "en": "Depends on model and firmware."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Model ve sürüme bağlıdır.",
+            "en": "Depends on model and firmware."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ethernet portlu modellerde CIP Identity okunur.",
+            "en": "CIP Identity is read on models with an Ethernet port."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Etiket okuma açık kaynak kitaplıklarda vardır. Çalışma kipi çözümünün Micro800 üzerinde aynı olduğu doğrulanmadı.",
+            "en": "Open source libraries read tags. That the mode is decoded the same way on Micro800 is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Logix değişiklik sorgusunun Micro800 üzerinde çalıştığı doğrulanmadı.",
+            "en": "The Logix change probe has not been confirmed on Micro800."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Connected Components Workbench veya FactoryTalk Design Workbench ile alınır; betikle çalışan bir yol bulunmadı.",
+            "en": "Taken with Connected Components Workbench or FactoryTalk Design Workbench; no scripted route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Rockwell mühendislik yazılımı ile yazılır.",
+            "en": "Written with Rockwell engineering software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "2080-SDMEMRTC-SC eklenti modülü programı SD karta yedekler ve geri yükler. Bilgi arama alıntısından alındı.",
+            "en": "The 2080-SDMEMRTC-SC plug-in backs the program up to an SD card and restores it. This comes from a search excerpt."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Micro830 data sheet (RS)",
+          "url": "https://docs.rs-online.com/82ae/A700000006606502.pdf"
+        },
+        {
+          "title": "Micro800 family document, 2013 (Scribd copy)",
+          "url": "https://www.scribd.com/document/320098228/Familia-micro800-2013-pdf"
+        },
+        {
+          "title": "Micro800 series document with Micro810 data (Scribd copy)",
+          "url": "https://www.scribd.com/document/365869641/micro800-serie-pdf"
+        },
+        {
+          "title": "RS product page Micro820",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/1954286"
+        },
+        {
+          "title": "FactoryTalk Design Workbench controllers catalog",
+          "url": "https://www.rockwellautomation.com/en-gb/docs/factorytalk-design-workbench/1-01-00/ftdw-help-ditamap/projects/manage-devices/controllers-catalog.html"
+        },
+        {
+          "title": "Micro830/850/870 user manual, 2080-UM002 (Scribd copy)",
+          "url": "https://www.scribd.com/document/583397340/Micro830-850-870-Manual"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "libplctag",
+          "url": "https://github.com/libplctag/libplctag"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.micro800.micro810",
+          "name": "Micro810 (2080-LC10)",
+          "size": {
+            "width": 75,
+            "height": 91,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 12,
+              "plugins": 0,
+              "lcd": true,
+              "leds": []
+            }
+          },
+          "note": {
+            "tr": "Ölçü 2080-LC10 tipleri için okundu. Tümleşik ağ portu yoktur; bu genel ürün bilgisidir.",
+            "en": "The size was read for the 2080-LC10 types. It has no built-in network port; this is general product knowledge."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc20-20qbb",
+          "name": "Micro820",
+          "order_code": "2080-LC20-20QBB",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yeni tip 2080-L20E-20QBB olarak satılır. Çıkış sayısı kaynaklarda farklıdır, bu yüzden boş bırakıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The newer type is sold as 2080-L20E-20QBB. Sources disagree on the number of outputs, so it is left empty. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc30-16qwb",
+          "name": "Micro830 (16 I/O)",
+          "order_code": "2080-LC30-16QWB",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 16,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "10 noktalı 2080-LC30-10QWB aynı ölçüdedir. Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The 10-point 2080-LC30-10QWB has the same size. The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc30-48qwb",
+          "name": "Micro830 (48 I/O)",
+          "order_code": "2080-LC30-48QWB",
+          "size": {
+            "width": 230,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 48,
+              "plugins": 5,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micro800.l50e-24qwb",
+          "name": "Micro850 (24 I/O)",
+          "order_code": "2080-L50E-24QWB",
+          "size": {
+            "width": 145,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 24,
+              "plugins": 3,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır. 145 x 90 x 80 mm önceki 2080-LC50 24 noktalı tip için okundu; L50E için aynı olduğu varsayılır.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated. 145 x 90 x 80 mm was read for the earlier 24-point 2080-LC50; assumed to be the same for the L50E."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc50-48qwb",
+          "name": "Micro850 (48 I/O)",
+          "order_code": "2080-LC50-48QWB",
+          "size": {
+            "width": 230,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 48,
+              "plugins": 5,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc70-24qwb",
+          "name": "Micro870",
+          "order_code": "2080-LC70-24QWB",
+          "size": {
+            "width": 145,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 24,
+              "plugins": 3,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.compactlogix-5370",
+      "name": "CompactLogix 5370",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "1769 serisi küçük Logix kontrolörleri. L1 ve L2 tiplerinde tümleşik giriş ve çıkış vardır, L3 modülerdir.",
+        "en": "Small Logix controllers of the 1769 series. L1 and L2 types have built-in I/O, L3 is modular."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer",
+        "RSLogix 5000"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "SDK belgesinde indirme örneği vardır; Studio 5000 lisansı gerekir.",
+            "en": "The SDK guide has a download example; a Studio 5000 licence is needed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "1769-TD005 CompactLogix technical data (Scribd copy)",
+          "url": "https://www.scribd.com/document/421271128/1769-td005-en-p-pdf"
+        },
+        {
+          "title": "NHP product page 1769l24erqb1b",
+          "url": "https://www.nhp.com.au/product/1769l24erqb1b"
+        },
+        {
+          "title": "NHP product page 1769L36ERM",
+          "url": "https://www.nhp.com.au/product/1769L36ERM"
+        },
+        {
+          "title": "NHP product page 1769L16ERBB1B",
+          "url": "https://www.nhp.com.au/product/1769L16ERBB1B"
+        },
+        {
+          "title": "NHP product page 1769L24ERQBFC1B",
+          "url": "https://www.nhp.com.au/product/1769L24ERQBFC1B"
+        },
+        {
+          "title": "1769-L30ERM data sheet (mirror)",
+          "url": "https://manuals.plus/m/edd222fc9b9dc06f47d4c3d71ad4fba7eff876a7b817431f9ab2a17c5eb09e1d"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.compactlogix-5370.l16er-bb1b",
+          "name": "CompactLogix 5370 L1",
+          "order_code": "1769-L16ER-BB1B",
+          "size": {
+            "width": 100,
+            "height": 144,
+            "depth": 105,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l1",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Tümleşik giriş ve çıkış vardır; sayısı kaynaktan okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "It has built-in I/O; the count was not read in a source. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l24er-qb1b",
+          "name": "CompactLogix 5370 L2",
+          "order_code": "1769-L24ER-QB1B",
+          "size": {
+            "width": 115,
+            "height": 118,
+            "depth": 105,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l2",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l24er-qbfc1b",
+          "name": "CompactLogix 5370 L2 (analog)",
+          "order_code": "1769-L24ER-QBFC1B",
+          "size": {
+            "width": 140,
+            "height": 118,
+            "depth": 105,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l2-analog",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Daha geniş gövde; ek analog ve sayaç bölümü genel ürün bilgisidir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Wider body; the extra analog and counter section is general product knowledge. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l30erm",
+          "name": "CompactLogix 5370 L3",
+          "order_code": "1769-L30ERM",
+          "size": {
+            "width": 55,
+            "height": 132,
+            "depth": 105,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l3",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Tümleşik giriş ve çıkış yoktur. L30ER ve L33ER aynı 55 mm modül genişliğindedir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "No built-in I/O. L30ER and L33ER have the same 55 mm module width. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l36erm",
+          "name": "CompactLogix 5370 L3 (3 MB)",
+          "order_code": "1769-L36ERM",
+          "size": {
+            "width": 55,
+            "height": 132,
+            "depth": 105,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l3",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Tümleşik giriş ve çıkış yoktur; distribütör sayfasındaki 16/16 değeri kullanılmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "No built-in I/O; the 16/16 value on the distributor page was not used. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.compactlogix-5380",
+      "name": "CompactLogix 5380",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "5069 serisi modüler Logix kontrolörü. Compact 5000 I/O modülleri doğrudan yanına takılır.",
+        "en": "Modular Logix controller of the 5069 series. Compact 5000 I/O modules attach directly to it."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "SDK belgesinde indirme örneği vardır; Studio 5000 lisansı gerekir.",
+            "en": "The SDK guide has a download example; a Studio 5000 licence is needed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "CompactLogix 5380 specifications (mirror)",
+          "url": "https://manuals.plus/m/ef7479be6b377eb7a26f6f212a085f83786a0b2b3baa01653eb37261431dcbdd"
+        },
+        {
+          "title": "5069-TD002 technical data (Scribd copy)",
+          "url": "https://www.scribd.com/document/709695197/5069-td002-en-p"
+        },
+        {
+          "title": "Rockwell Automation product page 5069-l306er",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.5069-l306er.html"
+        },
+        {
+          "title": "Rockwell Automation product page 5069-L330ER",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.5069-L330ER.html"
+        },
+        {
+          "title": "5069-L330ER cut sheet",
+          "url": "https://configurator.rockwellautomation.com/api/Product/5069-L330ER/cutsheet"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.compactlogix-5380.l306er",
+          "name": "CompactLogix 5380 L306ER",
+          "order_code": "5069-L306ER",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5380",
+            "params": {
+              "text": "L306ER",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5380.l330er",
+          "name": "CompactLogix 5380 L330ER",
+          "order_code": "5069-L330ER",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5380",
+            "params": {
+              "text": "L330ER",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 3 MB. Sökülebilir klemensler ayrı satılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "3 MB memory. Removable terminals are sold separately. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5380.l340er",
+          "name": "CompactLogix 5380 L340ER",
+          "order_code": "5069-L340ER",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5380",
+            "params": {
+              "text": "L340ER",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.compactlogix-5480",
+      "name": "CompactLogix 5480",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Aynı gövdede Logix kontrolörü ve Windows çalıştıran 5069 serisi kontrolör.",
+        "en": "A 5069 series controller that runs Logix control and Windows in one body."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "SDK belgesinde indirme örneği vardır; Studio 5000 lisansı gerekir.",
+            "en": "The SDK guide has a download example; a Studio 5000 licence is needed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "NHP product page 5069L4100ERMW",
+          "url": "https://www.nhp.com.au/product/5069L4100ERMW"
+        },
+        {
+          "title": "Rockwell Automation product page 5069-L4100ERMW",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.5069-L4100ERMW.html"
+        },
+        {
+          "title": "5069-TD002 technical data (Scribd copy)",
+          "url": "https://www.scribd.com/document/709695197/5069-td002-en-p"
+        },
+        {
+          "title": "CompactLogix 5480 controllers",
+          "url": "https://www.rockwellautomation.com/en-au/products/hardware/programmable-controllers/compactlogix-5480-controllers.html"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.compactlogix-5480.l430ermw",
+          "name": "CompactLogix 5480 L430ERMW",
+          "order_code": "5069-L430ERMW",
+          "size": {
+            "width": 130.21,
+            "height": 166.2,
+            "depth": 126.54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "B1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5480",
+            "params": {
+              "text": "L430ERMW",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Belge metni USB ve DisplayPort bağlantılarından söz eder; sayıları okunmadı. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The document mentions USB and DisplayPort connections; their number was not read. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5480.l4100ermw",
+          "name": "CompactLogix 5480 L4100ERMW",
+          "order_code": "5069-L4100ERMW",
+          "size": {
+            "width": 130.21,
+            "height": 166.2,
+            "depth": 126.54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "B1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5480",
+            "params": {
+              "text": "L4100ERMW",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Belge metni USB ve DisplayPort bağlantılarından söz eder; sayıları okunmadı. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The document mentions USB and DisplayPort connections; their number was not read. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.controllogix",
+      "name": "ControlLogix",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "1756 şasisine takılan büyük Logix kontrolörleri. Kontrolör herhangi bir yuvada olabilir; slot numarasını şasiye göre girin.",
+        "en": "Large Logix controllers for the 1756 chassis. The controller can sit in any slot; enter the slot number of your chassis."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "SDK belgesinde indirme örneği vardır; Studio 5000 lisansı gerekir.",
+            "en": "The SDK guide has a download example; a Studio 5000 licence is needed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        },
+        {
+          "name": "ControlNet",
+          "note": {
+            "tr": "Ayrı modül gerekir.",
+            "en": "Needs a separate module."
+          }
+        },
+        {
+          "name": "DeviceNet",
+          "note": {
+            "tr": "Ayrı modül gerekir.",
+            "en": "Needs a separate module."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "1756-UM543: controller status indicators",
+          "url": "https://www.rockwellautomation.com/en-us/docs/technical/logix5000/_online/1756-um543/controllogix-5580-and-guardlogix-5580-controllers-/status-indicators/controller-status-indicators.html"
+        },
+        {
+          "title": "1756-UM900: ControlLogix 5590 status indicators",
+          "url": "https://www.rockwellautomation.com/en-nz/docs/technical/logix5000/_online/1756-um900/controllogix-5590-controller-user-manual-ditamap/status-indicators.html"
+        },
+        {
+          "title": "NHP product page 1756L83EPXT",
+          "url": "https://www.nhp.com.au/product/1756L83EPXT"
+        },
+        {
+          "title": "NHP product page 1756L83E",
+          "url": "https://www.nhp.com.au/product/1756L83E"
+        },
+        {
+          "title": "NHP product page 1756L73",
+          "url": "https://www.nhp.com.au/product/1756L73"
+        },
+        {
+          "title": "Rockwell Automation product page 1756-L83E",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1756-L83E.html"
+        },
+        {
+          "title": "Copia DeviceLink: Rockwell Logix Designer",
+          "url": "https://docs.copia.io/docs/devicelink/basic/rockwell/rockwell-logix-designer"
+        },
+        {
+          "title": "1756-SG001 ControlLogix selection guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/1756-sg001_-en-p~w.pdf"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.controllogix.l63",
+          "name": "ControlLogix 5560",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5563",
+              "display": false,
+              "leds": [
+                "RUN",
+                "I/O",
+                "FORCE",
+                "RS232",
+                "BAT",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Önceki kuşak. Ethernet için ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Previous generation. Ethernet needs a separate 1756 module. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l73",
+          "name": "ControlLogix 5570",
+          "order_code": "1756-L73",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5573",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 8 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "8 MB memory. The controller has no Ethernet; a separate 1756 module is needed. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l83e",
+          "name": "ControlLogix 5580",
+          "order_code": "1756-L83E",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5583E",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 10 MB. 20 MB bellekli 1756-L84E aynı ailedendir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "10 MB memory. The 1756-L84E with 20 MB is from the same series. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l902ts",
+          "name": "ControlLogix 5590",
+          "order_code": "1756-L902TS",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5590",
+              "display": true,
+              "leds": [
+                "MOD",
+                "RUN",
+                "FORCE",
+                "SD"
+              ],
+              "net_leds": [
+                [
+                  "LINK",
+                  "NET"
+                ],
+                [
+                  "LINK",
+                  "NET"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "1756-L905TS ve L908TS aynı ailedendir. İki Ethernet portu, sekiz göstergeden çıkarılmıştır. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "1756-L905TS and L908TS are from the same series. Two Ethernet ports are inferred from the eight indicators. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.guardlogix",
+      "name": "GuardLogix",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "ControlLogix şasisinde çalışan güvenlik kontrolörü. Slot numarasını şasiye göre girin.",
+        "en": "Safety controller for the ControlLogix chassis. Enter the slot number of your chassis."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Güvenlik görevi ve güvenlik imzası ayrı onay ister. Güvenlik programı otomatik geri yüklenmemelidir.",
+            "en": "The safety task and safety signature need separate approval. A safety program must not be restored automatically."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "class": "safety_plc",
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        },
+        {
+          "name": "CIP Safety"
+        }
+      ],
+      "sources": [
+        {
+          "title": "1756-UM543: controller status indicators",
+          "url": "https://www.rockwellautomation.com/en-us/docs/technical/logix5000/_online/1756-um543/controllogix-5580-and-guardlogix-5580-controllers-/status-indicators/controller-status-indicators.html"
+        },
+        {
+          "title": "GuardLogix 5580 user manual (mirror)",
+          "url": "https://manualmachine.com/allenbradley/guardlogix5580/24263365-user-manual"
+        },
+        {
+          "title": "NHP product page 1756L83EPXT",
+          "url": "https://www.nhp.com.au/product/1756L83EPXT"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.guardlogix.5570",
+          "name": "GuardLogix 5570",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-guardlogix",
+            "params": {
+              "text": "GuardLogix",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.guardlogix.5580",
+          "name": "GuardLogix 5580",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-guardlogix",
+            "params": {
+              "text": "GuardLogix",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.guardlogix.safety-partner",
+          "name": "GuardLogix Safety Partner",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-guardlogix",
+            "params": {
+              "text": "Safety Partner",
+              "display": true,
+              "leds": [
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "SIL 3 için ana kontrolörün yanına takılan ikinci modül; tek başına çalışmaz. Yüzü genel ürün bilgisidir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "Second module placed next to the main controller for SIL 3; it does not work alone. Its front is general product knowledge. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.compact-guardlogix",
+      "name": "Compact GuardLogix",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "CompactLogix gövdesinde güvenlik kontrolörü; 1769 ve 5069 serileri vardır.",
+        "en": "Safety controller in a CompactLogix body; there are 1769 and 5069 series."
+      },
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "tools": [
+        "Studio 5000 Logix Designer"
+      ],
+      "driver": "cip",
+      "driver_options": {
+        "slot": "0"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "CIP Identity nesnesi ürün kodu, sürüm, seri numarası ve ürün adını verir.",
+            "en": "The CIP Identity object gives product code, revision, serial number and product name."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çalışma kipi, anahtar konumu ve hata durumu aynı Identity okumasından çözülür.",
+            "en": "Mode, key position and fault state are decoded from the same Identity read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "0xAC sınıfının öznitelikleri sembol ve şablon değişikliğini gösterir. Yalnızca mantık değişikliği kaçabilir. Durum 0x10, kontrolörün parola ile kilitli olduğunu bildirir.",
+            "en": "Attributes of class 0xAC show symbol and template changes. A logic-only edit may be missed. Status 0x10 means the controller is password locked."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 ve Logix Designer SDK kurulu, lisanslı bir mühendislik bilgisayarı gerekir. SDK ile yükleme adımı okunan bölümlerde belgelenmemiştir. SDK v31 ve sonrası projeleri açar.",
+            "en": "Needs a licensed engineering PC with Studio 5000 and the Logix Designer SDK. The upload step was not documented in the parts we read. The SDK opens projects from v31 on."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Güvenlik görevi ve güvenlik imzası ayrı onay ister. Güvenlik programı otomatik geri yüklenmemelidir.",
+            "en": "The safety task and safety signature need separate approval. A safety program must not be restored automatically."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uygun CPU programı SD karta saklar ve geri yükler. İşlem Studio 5000 ile yapılır; geri yükleme öncesi kart ayarları kontrol edilmelidir.",
+            "en": "A suitable CPU stores its program to the SD card and loads it back. This is done with Studio 5000; check the card settings before a restore."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "acd",
+        "l5x",
+        "l5k"
+      ],
+      "class": "safety_plc",
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherNet/IP I/O",
+          "port": 2222,
+          "note": {
+            "tr": "Çevrimsel I/O, UDP.",
+            "en": "Cyclic I/O over UDP."
+          }
+        },
+        {
+          "name": "CIP Safety"
+        }
+      ],
+      "sources": [
+        {
+          "title": "1769-TD005 CompactLogix technical data (Scribd copy)",
+          "url": "https://www.scribd.com/document/421271128/1769-td005-en-p-pdf"
+        },
+        {
+          "title": "5069-TD002 technical data (Scribd copy)",
+          "url": "https://www.scribd.com/document/709695197/5069-td002-en-p"
+        },
+        {
+          "title": "Rockwell Automation product page 1769-l30erms",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.1769-l30erms.html"
+        },
+        {
+          "title": "Copia DeviceLink: Rockwell Logix Designer",
+          "url": "https://docs.copia.io/docs/devicelink/basic/rockwell/rockwell-logix-designer"
+        },
+        {
+          "title": "pycomm3 CIP status decoding",
+          "url": "https://raw.githubusercontent.com/ottowayi/pycomm3/master/pycomm3/cip/status_info.py"
+        },
+        {
+          "title": "Logix 5000 Data Access, 1756-PM020D (mirror)",
+          "url": "https://silo.tips/download/logix5000-data-access"
+        },
+        {
+          "title": "Logix Designer SDK Getting Results Guide",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.compact-guardlogix.1769-l30erms",
+          "name": "Compact GuardLogix 5370",
+          "order_code": "1769-L30ERMS",
+          "size": {
+            "width": 89,
+            "height": 132,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compact-guardlogix",
+            "params": {
+              "layout": "1769",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "89 mm genişlik L3 güvenlik tipi için okundu; yükseklik ve derinlik standart L3 tipinden alındı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The 89 mm width was read for the L3 safety type; height and depth come from the standard L3 type. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compact-guardlogix.5069-l320ers2",
+          "name": "Compact GuardLogix 5380 L320ERS2",
+          "order_code": "5069-L320ERS2",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compact-guardlogix",
+            "params": {
+              "layout": "5069",
+              "text": "L320ERS2",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compact-guardlogix.5069-l330ers2",
+          "name": "Compact GuardLogix 5380 L330ERS2",
+          "order_code": "5069-L330ERS2",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compact-guardlogix",
+            "params": {
+              "layout": "5069",
+              "text": "L330ERS2",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.panelview-standard",
+      "name": "PanelView Standard",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "2711 serisi eski operatör panelleri. Haberleşme portu sipariş koduna göre değişir; çoğu tipte Ethernet yoktur.",
+        "en": "Old operator panels of the 2711 series. The communication port depends on the order code; most types have no Ethernet."
+      },
+      "tools": [
+        "PanelBuilder32"
+      ],
+      "languages": [
+        "Expressions"
+      ],
+      "protocols": [
+        {
+          "name": "DH-485"
+        },
+        {
+          "name": "DH+"
+        },
+        {
+          "name": "DF1"
+        },
+        {
+          "name": "EtherNet/IP",
+          "note": {
+            "tr": "Yalnızca Ethernet portlu tiplerde.",
+            "en": "Only on types with an Ethernet port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu araştırılmadı.",
+            "en": "Reading the identity over the network has not been researched."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu araştırılmadı.",
+            "en": "Reading the state has not been researched."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "PanelBuilder32 ile elle alınır; betikle çalışan bir yol bulunmadı.",
+            "en": "Taken by hand with PanelBuilder32; no scripted route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "PanelBuilder32 ile elle yazılır.",
+            "en": "Written by hand with PanelBuilder32."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Uzaktan ekran yolu bulunmadı.",
+          "en": "No remote screen route was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "PanelView Standard specifications (Farnell)",
+          "url": "https://www.farnell.com/datasheets/102720.pdf"
+        },
+        {
+          "title": "PanelView Standard specification (Elit)",
+          "url": "https://elit-automation.com/docs/Automation/ALBR2711NB4_Spec.pdf"
+        },
+        {
+          "title": "RS product page 2711-T5A2L1",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/3817794"
+        },
+        {
+          "title": "PanelView 300 Micro 2711-M3A19L1",
+          "url": "https://dtsheet.com/model/253239"
+        },
+        {
+          "title": "PanelView series data sheet",
+          "url": "https://www.artisantg.com/info/AB_PanelView_Series_Datasheet.pdf"
+        },
+        {
+          "title": "PanelView 1400 data sheet",
+          "url": "https://www.artisantg.com/info/rab_panelview_1400_datasheet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.panelview-standard.300-micro",
+          "name": "PanelView 300 Micro",
+          "order_code": "2711-M3A19L1",
+          "size": {
+            "width": 132,
+            "height": 112,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 3
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "function-row",
+              "function_keys": 4
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Bir kaynak 5,2 x 4,4 inç verir, başka bir kaynak farklı ölçü yazar. Ekran boyu ürün adından alındı.",
+            "en": "The communication port depends on the order code, so the port list is empty. One source gives 5.2 x 4.4 inches, another gives a different size. The screen size is taken from the product name."
+          }
+        },
+        {
+          "id": "rockwell.panelview-standard.550-keypad",
+          "name": "PanelView 550 Keypad",
+          "size": {
+            "width": 266,
+            "height": 167,
+            "depth": 106,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.3,
+            "px_width": 256,
+            "px_height": 128
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "full",
+              "function_keys": 10
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur.",
+            "en": "The communication port depends on the order code, so the port list is empty."
+          }
+        },
+        {
+          "id": "rockwell.panelview-standard.550-touch",
+          "name": "PanelView 550 Touch",
+          "order_code": "2711-T5A2L1",
+          "size": {
+            "width": 185,
+            "height": 152,
+            "depth": 82,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.3,
+            "px_width": 256,
+            "px_height": 128
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Belgenin yeni sürümü derinliği 96 mm verir. Bir distribütör bu kod için tuşlu tipin ölçüsünü yazar.",
+            "en": "The communication port depends on the order code, so the port list is empty. A later revision gives a depth of 96 mm. One distributor lists the size of the keypad type for this code."
+          }
+        },
+        {
+          "id": "rockwell.panelview-standard.1000-keypad",
+          "name": "PanelView 1000 Keypad",
+          "size": {
+            "width": 420,
+            "height": 280,
+            "depth": 110,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "full",
+              "function_keys": 16
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "rockwell.panelview-standard.1000-touch",
+          "name": "PanelView 1000 Touch",
+          "size": {
+            "width": 330,
+            "height": 280,
+            "depth": 110,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "rockwell.panelview-standard.1400-keypad",
+          "name": "PanelView 1400 Keypad",
+          "size": {
+            "width": 480,
+            "height": 400,
+            "depth": 380,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 14
+          },
+          "ports": [],
+          "drawing": {
+            "template": "rockwell-panelview-standard",
+            "params": {
+              "keys": "full",
+              "function_keys": 21
+            }
+          },
+          "note": {
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.panelview-800",
+      "name": "PanelView 800",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Micro800 sistemleri için dokunmatik operatör panelleri. 4, 7 ve 10 inç tipleri vardır.",
+        "en": "Touch operator panels for Micro800 systems. There are 4, 7 and 10 inch types."
+      },
+      "tools": [
+        "Connected Components Workbench"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "EtherNet/IP"
+        },
+        {
+          "name": "Modbus",
+          "note": {
+            "tr": "Seçilen sürücüye bağlıdır.",
+            "en": "Depends on the driver chosen."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca bir TCP portunun açık olduğu kontrol edilir; hangi portun açık olduğu doğrulanmadı.",
+            "en": "Only checks that a TCP port is open; which port is open is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Connected Components Workbench ile elle alınır; betikle çalışan bir yol bulunmadı.",
+            "en": "Taken by hand with Connected Components Workbench; no scripted route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Connected Components Workbench ile elle yazılır.",
+            "en": "Written by hand with Connected Components Workbench."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu bulunmadı.",
+            "en": "No way to view a screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Araştırma notlarında uzaktan ekran yolu geçmiyor.",
+          "en": "The research notes contain no remote screen route."
+        }
+      },
+      "sources": [
+        {
+          "title": "2711R-TD001 PanelView 800 technical data (copy)",
+          "url": "https://cdn.shopify.com/s/files/1/0017/8749/4463/files/2711r-td001_Tech_Details.pdf"
+        },
+        {
+          "title": "2711R-IN001 installation instructions",
+          "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/in/2711r-in001_-en-p.pdf"
+        },
+        {
+          "title": "Rockwell Automation product page 2711r-t4t",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711r-t4t.html"
+        },
+        {
+          "title": "RS product page 2711R-T4T",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/8937786"
+        },
+        {
+          "title": "RS product page 2711R-T7T",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/8937789"
+        },
+        {
+          "title": "RS product page 2711R-T10T",
+          "url": "https://uk.rs-online.com/web/p/hmi-displays/8937783"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.panelview-800.t4t",
+          "name": "PanelView 800 4\"",
+          "order_code": "2711R-T4T",
+          "size": {
+            "width": 138,
+            "height": 116,
+            "depth": 43,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "18-32 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-800",
+            "params": {
+              "keys": "none",
+              "leds": [
+                "POWER"
+              ]
+            }
+          },
+          "note": {
+            "tr": "USB aygıt portu kullanıcı için değildir. Montaj derinliği 39 mm. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The USB device port is not meant for the user. Mounted depth 39 mm. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-800.t7t",
+          "name": "PanelView 800 7\"",
+          "order_code": "2711R-T7T",
+          "size": {
+            "width": 197,
+            "height": 144,
+            "depth": 54,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "18-32 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-800",
+            "params": {
+              "keys": "none",
+              "leds": [
+                "POWER"
+              ]
+            }
+          },
+          "note": {
+            "tr": "USB aygıt portu kullanıcı için değildir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The USB device port is not meant for the user. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-800.t10t",
+          "name": "PanelView 800 10\"",
+          "order_code": "2711R-T10T",
+          "size": {
+            "width": 287,
+            "height": 225,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "18-32 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-800",
+            "params": {
+              "keys": "none",
+              "leds": [
+                "POWER"
+              ]
+            }
+          },
+          "note": {
+            "tr": "USB aygıt portu kullanıcı için değildir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The USB device port is not meant for the user. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.panelview-plus-6",
+      "name": "PanelView Plus 6",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "FactoryTalk View ME çalıştıran 2711P serisi modüler operatör panelleri. Dokunmatik ve tuşlu tipleri vardır.",
+        "en": "Modular operator panels of the 2711P series running FactoryTalk View ME. There are touch and keypad types."
+      },
+      "class": "hmi",
+      "tools": [
+        "FactoryTalk View Studio Machine Edition"
+      ],
+      "languages": [
+        "Expressions",
+        "Macros"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Varsayılan olarak kapalıdır.",
+            "en": "Closed by default."
+          }
+        },
+        {
+          "name": "VNC (HTTP)",
+          "port": 5800,
+          "note": {
+            "tr": "Varsayılan olarak kapalıdır.",
+            "en": "Closed by default."
+          }
+        },
+        {
+          "name": "ViewPoint",
+          "port": 80,
+          "note": {
+            "tr": "Web erişimi, 443 de kullanılır.",
+            "en": "Web access, also uses 443."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Açık kaynak pymeu terminal bilgisini CIP üzerinden okur.",
+            "en": "The open source pymeu reads the terminal information over CIP."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP Identity yanıtı terminalin ulaşılabilir olduğunu gösterir; uygulamanın çalıştığını kanıtlamaz.",
+            "en": "A CIP Identity answer shows that the terminal can be reached; it does not prove that the application runs."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Çekilen .MER dosyasının özeti karşılaştırılabilir; gerçek panelde denenmedi.",
+            "en": "The hash of the uploaded .MER file can be compared; not tried on a real panel."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "pymeu .MER çalışma dosyasını çeker. Bu düzenlenebilir .APA projesi değildir.",
+            "en": "pymeu uploads the .MER runtime file. It is not the editable .APA project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "pymeu .MER dosyasını terminale yükler. Model ve firmware uyumu belirtilmemiştir.",
+            "en": "pymeu downloads a .MER file to the terminal. Model and firmware compatibility is not stated."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam panel görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full panel image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "VNC ile görüntülenir; önce terminaldeki VNC Server ayarından açılmalıdır.",
+            "en": "Viewed over VNC; first enable it in the VNC Server applet of the terminal."
+          }
+        }
+      ],
+      "project_files": [
+        "apa",
+        "mer",
+        "med"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "VNC Server ayarından açılır. Varsayılan ayar parolasız izleme verebilir; parola belirleyin.",
+          "en": "Enabled in the VNC Server applet. The default may allow viewing without a password; set one."
+        }
+      },
+      "sources": [
+        {
+          "title": "Rockwell Automation product page 2711p-t7c4d9",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711p-t7c4d9.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2711P-T10C4A8",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711P-T10C4A8.html"
+        },
+        {
+          "title": "DO Supply: PanelView dimensions comparison",
+          "url": "https://www.dosupply.com/tech/2020/05/15/hardware-comparison-panelview-dimensions/"
+        },
+        {
+          "title": "TCP and UDP ports used by PanelView Plus 6 and 7",
+          "url": "https://servodynamics.com.vn/tcp-and-udp-ports-used-by-panelview-plus-6-and-panelview-plus-7-terminals/"
+        },
+        {
+          "title": "pymeu",
+          "url": "https://github.com/aawilliams85/pymeu"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.panelview-plus-6.t7c4d9",
+          "name": "PanelView Plus 6 700",
+          "order_code": "2711P-T7C4D9",
+          "size": {
+            "width": 246,
+            "height": 179,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 6.5
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-plus-6",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Yerine 2711P-T7C22D9P önerilir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The suggested replacement is 2711P-T7C22D9P. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-6.k7",
+          "name": "PanelView Plus 6 700 Keypad",
+          "size": {
+            "width": 290,
+            "height": 192,
+            "depth": 55,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 6.5
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-plus-6",
+            "params": {
+              "keys": "full",
+              "function_keys": 10
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-6.t10c4a8",
+          "name": "PanelView Plus 6 1000",
+          "order_code": "2711P-T10C4A8",
+          "size": {
+            "width": 399,
+            "height": 248,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-plus-6",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.panelview-plus-7",
+      "name": "PanelView Plus 7",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "FactoryTalk View ME çalıştıran 2711P serisi operatör panelleri. Standard ve Performance sürümleri vardır.",
+        "en": "Operator panels of the 2711P series running FactoryTalk View ME. There are Standard and Performance versions."
+      },
+      "class": "hmi",
+      "tools": [
+        "FactoryTalk View Studio Machine Edition"
+      ],
+      "languages": [
+        "Expressions",
+        "Macros"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Varsayılan olarak kapalıdır.",
+            "en": "Closed by default."
+          }
+        },
+        {
+          "name": "VNC (HTTP)",
+          "port": 5800,
+          "note": {
+            "tr": "Varsayılan olarak kapalıdır.",
+            "en": "Closed by default."
+          }
+        },
+        {
+          "name": "ViewPoint",
+          "port": 80,
+          "note": {
+            "tr": "Web erişimi, 443 de kullanılır.",
+            "en": "Web access, also uses 443."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Açık kaynak pymeu terminal bilgisini CIP üzerinden okur.",
+            "en": "The open source pymeu reads the terminal information over CIP."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP Identity yanıtı terminalin ulaşılabilir olduğunu gösterir; uygulamanın çalıştığını kanıtlamaz.",
+            "en": "A CIP Identity answer shows that the terminal can be reached; it does not prove that the application runs."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Çekilen .MER dosyasının özeti karşılaştırılabilir; gerçek panelde denenmedi.",
+            "en": "The hash of the uploaded .MER file can be compared; not tried on a real panel."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "pymeu .MER çalışma dosyasını çeker. Bu düzenlenebilir .APA projesi değildir. Series B terminallerde desteklenmez veya deneyseldir.",
+            "en": "pymeu uploads the .MER runtime file. It is not the editable .APA project. It is unsupported or experimental on Series B terminals."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "pymeu .MER dosyasını terminale yükler. Model ve firmware uyumu belirtilmemiştir.",
+            "en": "pymeu downloads a .MER file to the terminal. Model and firmware compatibility is not stated."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam panel görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full panel image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "VNC ile görüntülenir; önce terminaldeki VNC Server ayarından açılmalıdır.",
+            "en": "Viewed over VNC; first enable it in the VNC Server applet of the terminal."
+          }
+        }
+      ],
+      "project_files": [
+        "apa",
+        "mer",
+        "med"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "VNC Server ayarından açılır. Varsayılan ayar parolasız izleme verebilir; parola belirleyin. Performance Series B için kaynaklar çelişir, sipariş kodu ve firmware ile doğrulayın.",
+          "en": "Enabled in the VNC Server applet. The default may allow viewing without a password; set one. Sources conflict for Performance Series B; check the order code and firmware."
+        }
+      },
+      "sources": [
+        {
+          "title": "NHP product page 2711pt7c22d9p",
+          "url": "https://www.nhp.com.au/product/2711pt7c22d9p"
+        },
+        {
+          "title": "NHP product page 2711PT10C22D9P",
+          "url": "https://www.nhp.com.au/product/2711PT10C22D9P"
+        },
+        {
+          "title": "NHP product page 2711pt15c22d9p",
+          "url": "https://www.nhp.com.au/product/2711pt15c22d9p"
+        },
+        {
+          "title": "NHP NZ product page 2711PT19C22D9P",
+          "url": "https://www.nhpnz.co.nz/product/2711PT19C22D9P"
+        },
+        {
+          "title": "NHP NZ data sheet 2711PT12W22D9PBSHK",
+          "url": "https://www.nhpnz.co.nz/public/assets/pim/Original/10043/2711PT12W22D9PBSHK-NZ-PanelView-Plus-7-Terminal-Datasheet.pdf"
+        },
+        {
+          "title": "Rockwell Automation product page 2711P-T7C22D9P-B",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711P-T7C22D9P-B.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2711P-T12W22D9P",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711P-T12W22D9P.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2711P-T19C22D9P",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2711P-T19C22D9P.html"
+        },
+        {
+          "title": "Rockwell product page 2711P-T10C22D9P",
+          "url": "https://rockwellautomation.com/en-cn/products/details.2711P-T10C22D9P.html"
+        },
+        {
+          "title": "TCP and UDP ports used by PanelView Plus 6 and 7",
+          "url": "https://servodynamics.com.vn/tcp-and-udp-ports-used-by-panelview-plus-6-and-panelview-plus-7-terminals/"
+        },
+        {
+          "title": "pymeu",
+          "url": "https://github.com/aawilliams85/pymeu"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.panelview-plus-7.standard-4w",
+          "name": "PanelView Plus 7 Standard 4\"",
+          "size": {
+            "width": 140,
+            "height": 116,
+            "depth": 43,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.3
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "standard"
+            }
+          },
+          "note": {
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The order code is left empty because it was not read in a source. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-7.t7c22d9p",
+          "name": "PanelView Plus 7 Performance 7\"",
+          "order_code": "2711P-T7C22D9P",
+          "size": {
+            "width": 212,
+            "height": 170,
+            "depth": 69.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 6.5,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "performance"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-7.t10c22d9p",
+          "name": "PanelView Plus 7 Performance 10\"",
+          "order_code": "2711P-T10C22D9P",
+          "size": {
+            "width": 297,
+            "height": 252,
+            "depth": 69.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "performance"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-7.t12w22d9p",
+          "name": "PanelView Plus 7 Performance 12\" Wide",
+          "order_code": "2711P-T12W22D9P",
+          "size": {
+            "width": 340,
+            "height": 240,
+            "depth": 69.6,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "performance"
+            }
+          },
+          "note": {
+            "tr": "Ekran WXGA sınıfıdır; piksel sayısı okunmadı. Ölçü paslanmaz çelik tip için okundu; standart tipte yükseklik farklı olabilir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The screen is of the WXGA class; the pixel count was not read. The size was read for the stainless steel type; the height of the standard type may differ. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-7.t15c22d9p",
+          "name": "PanelView Plus 7 Performance 15\"",
+          "order_code": "2711P-T15C22D9P",
+          "size": {
+            "width": 381,
+            "height": 318,
+            "depth": 69.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "performance"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-plus-7.t19c22d9p",
+          "name": "PanelView Plus 7 Performance 19\"",
+          "order_code": "2711P-T19C22D9P",
+          "size": {
+            "width": 485,
+            "height": 411,
+            "depth": 69.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 19,
+            "px_width": 1280,
+            "px_height": 1024
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-panelview-plus-7",
+            "params": {
+              "keys": "none",
+              "edition": "performance"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rockwell.panelview-5000",
+      "name": "PanelView 5000 (5310, 5510)",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Studio 5000 View Designer ile hazırlanan operatör panelleri. 5310 2713P, 5510 2715P koduyla satılır.",
+        "en": "Operator panels designed with Studio 5000 View Designer. The 5310 is sold as 2713P, the 5510 as 2715P."
+      },
+      "tools": [
+        "Studio 5000 View Designer"
+      ],
+      "languages": [
+        "Expressions",
+        "Event Commands"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)"
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Port numarası bu ailede doğrulanmadı.",
+            "en": "The port number is not confirmed for this family."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP kimliğinin okunabildiği doğrulanmadı.",
+            "en": "That a CIP identity can be read is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca bir TCP portunun açık olduğu kontrol edilir. Yeniden başlatma sonrası VNC portunun kapalı olması arıza değildir.",
+            "en": "Only checks that a TCP port is open. A closed VNC port after a restart is not a fault."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "View Designer içindeki çalışma uygulamasını yükleme sihirbazı .VPD dosyası verir. pymeu bu ailede çalışmaz.",
+            "en": "The upload runtime application wizard in View Designer gives a .VPD file. pymeu does not work with this family."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Studio 5000 View Designer ile yazılır; otomasyon yolu bulunmadı.",
+            "en": "Written with Studio 5000 View Designer; no automation route was found."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam panel görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full panel image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "VNC ile görüntülenir. Ayar her yeniden başlatmada kapalı konuma döner.",
+            "en": "Viewed over VNC. The setting returns to disabled after every restart."
+          }
+        }
+      ],
+      "project_files": [
+        "vpd"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "Kapalı, yalnız izleme ve tam kontrol kipleri vardır. Parola 6 ile 8 karakterdir. Bilgi arama alıntısından alındı.",
+          "en": "Modes are disabled, view only and full control. Passwords have 6 to 8 characters. This comes from a search excerpt."
+        }
+      },
+      "sources": [
+        {
+          "title": "Rockwell Automation product page 2713P-T6CD1",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2713P-T6CD1.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2713P-T7WD1",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2713P-T7WD1.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2713P-T10CD1",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2713P-T10CD1.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2713P-T12WD1-B",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2713P-T12WD1-B.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2715p-t10cd",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2715p-t10cd.html"
+        },
+        {
+          "title": "Rockwell Automation product page 2715P-T15CD",
+          "url": "https://www.rockwellautomation.com/en-us/products/details.2715P-T15CD.html"
+        },
+        {
+          "title": "DO Supply: PanelView dimensions comparison",
+          "url": "https://www.dosupply.com/tech/2020/05/15/hardware-comparison-panelview-dimensions/"
+        },
+        {
+          "title": "View Designer help: PanelView 5000 dimensions and DPI",
+          "url": "https://www.rockwellautomation.com/en-us/docs/studio-5000-view-designer/10-00/studio-5000-view-designer-help-ditamap/-st5k--view-designer-help/select-an-hmi-device/screen-scaling-overview/panelview-5000-hmi-device-dimensions-and-dpi.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "rockwell.panelview-5000.5310-t6cd1",
+          "name": "PanelView 5310 6\"",
+          "order_code": "2713P-T6CD1",
+          "size": {
+            "width": 186,
+            "height": 153,
+            "depth": 69.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 6
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5310"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5310-t7wd1",
+          "name": "PanelView 5310 7\" Wide",
+          "order_code": "2713P-T7WD1",
+          "size": {
+            "width": 237,
+            "height": 176,
+            "depth": 69.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5310"
+            }
+          },
+          "note": {
+            "tr": "Yalnızca 237 mm genişlik okundu; yükseklik ve derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Only the 237 mm width was read; height and depth are estimates. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5310-t10cd1",
+          "name": "PanelView 5310 10\"",
+          "order_code": "2713P-T10CD1",
+          "size": {
+            "width": 297,
+            "height": 252,
+            "depth": 69.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5310"
+            }
+          },
+          "note": {
+            "tr": "Yükseklik ve derinlik okundu; genişlik 5510 10 inç tipinden alındı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "Height and depth were read; the width comes from the 10 inch 5510 type. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5310-t12wd1",
+          "name": "PanelView 5310 12\" Wide",
+          "order_code": "2713P-T12WD1",
+          "size": {
+            "width": 340,
+            "height": 246,
+            "depth": 69.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5310"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5510-t7cd",
+          "name": "PanelView 5510 7\"",
+          "order_code": "2715P-T7CD",
+          "size": {
+            "width": 212,
+            "height": 170,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 6.5,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5510"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5510-t15cd",
+          "name": "PanelView 5510 15\"",
+          "order_code": "2715P-T15CD",
+          "size": {
+            "width": 381,
+            "height": 318,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5510"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.panelview-5000.5510-t19cd",
+          "name": "PanelView 5510 19\"",
+          "order_code": "2715P-T19CD",
+          "size": {
+            "width": 485,
+            "height": 411,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 19,
+            "px_width": 1280,
+            "px_height": 1024
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-panelview-5000",
+            "params": {
+              "keys": "none",
+              "series": "5510"
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        }
+      ]
+    }
+  ]
+}

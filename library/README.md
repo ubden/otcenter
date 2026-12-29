@@ -1,0 +1,69 @@
+# Device library
+
+One JSON file per manufacturer: `library/<vendor>.json`. The file is embedded into the
+server and served to the UI. The Rust types in `crates/otc-core/src/library.rs` define the
+format; `cargo test -p otc-server library` checks every file.
+
+## Rules
+
+1. **Never invent a value.** Leave a field out, or set `confirmed: false`, when no source backs it.
+2. **Every number needs a source.** Add the data sheet or manual you read to the family's `sources`.
+3. **`evidence` is `unverified` or `documented` here.** `simulated` is set when our simulator covers it,
+   `field_verified` only by a completed field test form.
+4. Turkish and English text both, in short plain sentences. No marketing language.
+5. No logos, no copied pictures, no copied paragraphs from manuals.
+
+## Ids
+
+`vendor`, `vendor.family`, `vendor.family.model`: lower case, digits and dashes inside a part,
+dots between parts. Example: `siemens.s7-1500.cpu-1516-3`. Ids never change after a release.
+
+## Models
+
+A model is one entry a user would pick from a list: a CPU or a panel with its own front.
+Include every current CPU or panel size of the family whose width, ports or screen differ.
+If a family has dozens of part numbers with the same front (only the output type differs),
+add one model and name the variants in `note`. Typical: 3 to 10 models per family.
+
+`size` is the front view in millimetres (`width`, `height`, `depth`). For a rack system it is
+the CPU module alone, without rack and power supply. Set `confirmed: true` only when you read
+the number in a vendor document or on a distributor's product page, and name that source.
+
+`ports[].kind`: `ethernet`, `fiber`, `rs232`, `rs485`, `rs422`, `usb_a`, `usb_b`, `usb_mini`,
+`usb_micro`, `usb_c`, `sd`, `micro_sd`, `cf`, `can`, `profibus`, `mpi`, `expansion`, `audio`, `hdmi`.
+`label` is the text printed next to the port, such as `X1 P1` or `COM1`.
+
+## Drawing
+
+`drawing.template` is the family id with the dots replaced by dashes, such as `siemens-s7-1500`.
+`drawing.params` holds only what differs between the models of the family, such as
+`{"leds": ["RUN/STOP", "ERROR", "MAINT"], "io": 24}`. Port, size and screen data already stand in
+the model and must not be repeated.
+
+## Drivers
+
+`driver` names the way OTCenter monitors the family. Use one of:
+
+| id | protocol | options |
+|---|---|---|
+| `s7` | S7 communication, TCP 102 | `rack`, `slot` |
+| `s7-web` | SIMATIC S7-1200/1500 Web API, HTTPS 443 | |
+| `slmp` | MELSEC SLMP / MC protocol 3E | `network`, `station` |
+| `fins` | Omron FINS, UDP or TCP 9600 | `node` |
+| `cip` | EtherNet/IP, TCP 44818 | `slot` |
+| `umas` | Schneider UMAS over Modbus TCP 502 | |
+| `modbus` | Modbus TCP, 502 | `unit` |
+| `fatek` | FATEK communication protocol, TCP/UDP 500 | `station` |
+| `xgt` | LS XGT FEnet, TCP 2004 | |
+| `ftp` | FTP or FTPS | |
+| `vnc` | VNC, TCP 5900 | |
+| `tcp` | Only checks whether a TCP port is open | |
+
+Leave `driver` out for a device without any network interface.
+
+## Capabilities
+
+One entry per function: `identify`, `health`, `fingerprint`, `program_read`, `program_write`,
+`image`, `screen`. `access` is `automatic` (OTCenter does it over the network), `bridge` (helper
+on the engineering PC), `assisted` (step-by-step instructions, the file is picked up) or `none`.
+`docs/arastirma/` holds what has been established; do not claim more than it does.

@@ -1,0 +1,284 @@
+use std::{collections::BTreeMap, fmt, sync::Arc, time::Duration};
+
+use async_trait::async_trait;
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use crate::{
+    Capability, Capture, DriverError, DriverResult, Fingerprint, HealthReport, Identity, Text,
+};
+
+/// Where and how to reach one device.
+#[derive(Debug, Clone)]
+pub struct Endpoint {
+    pub host: String,
+    /// `None` uses the driver's standard port.
+    pub port: Option<u16>,
+    /// Applies to each request, not to a whole backup.
+    pub timeout: Duration,
+    /// Driver options such as `rack`, `slot`, `unit` or `node`.
+    pub options: BTreeMap<String, String>,
+    pub credentials: Option<Credentials>,
+}
+
+impl Endpoint {
+    pub fn new(host: impl Into<String>) -> Self {
+        Self {
+            host: host.into(),
+            port: None,
+            timeout: Duration::from_secs(3),
+            options: BTreeMap::new(),
+            credentials: None,
+        }
+    }
+
+    pub fn with_port(mut self, port: u16) -> Self {
+        self.port = Some(port);
+        self
+    }
+
+    pub fn with_option(mut self, key: &str, value: impl Into<String>) -> Self {
+        self.options.insert(key.into(), value.into());
+        self
+    }
+
+    /// A numeric option, or `default` when it is absent. A malformed value is an error
+    /// instead of silently addressing the wrong rack or station.
+    pub fn number<T: std::str::FromStr>(&self, key: &str, default: T) -> DriverResult<T> {
+        match self
+            .options
+            .get(key)
+            .map(|v| v.trim())
+            .filter(|v| !v.is_empty())
+        {
+            None => Ok(default),
+            Some(v) => v.parse().map_err(|_| {
+                DriverError::Precondition(format!("option {key}: '{v}' is not valid"))
+            }),
+        }
+    }
+}
+
+#[derive(Clone)]
+pub struct Credentials {
+    pub username: String,
+    pub password: String,
+}
+
+impl fmt::Debug for Credentials {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Credentials")
+            .field("username", &self.username)
+            .field("password", &"***")
+            .finish()
+    }
+}
+
+/// A connection option the UI has to ask for.
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct OptionSpec {
+    pub key: String,
+    pub label: Text,
+    pub default: String,
+    pub help: Text,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DriverInfo {
+    pub id: String,
+    pub name: String,
+    pub transport: Transport,
+    pub default_port: u16,
+    pub options: Vec<OptionSpec>,
+    pub needs_credentials: bool,
+    pub capabilities: Vec<Capability>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum Transport {
+    Tcp,
+    Udp,
+}
+
+/// Reports long-running work to whoever started it.
+#[derive(Clone)]
+pub struct Progress(Arc<ProgressFn>);
+
+type ProgressFn = dyn Fn(u32, u32, &str) + Send + Sync;
+
+impl Progress {
+    pub fn new(f: impl Fn(u32, u32, &str) + Send + Sync + 'static) -> Self {
+        Self(Arc::new(f))
+    }
+
+    pub fn silent() -> Self {
+        Self::new(|_, _, _| {})
+    }
+
+    pub fn step(&self, done: u32, total: u32, what: &str) {
+        (self.0)(done, total, what)
+    }
+}
+
+/// Read-only access to one device family. An implementation must refuse, with
+/// [`DriverError::Blocked`], to put any command on the wire that is not on its allow-list.
+#[async_trait]
+pub trait Driver: Send + Sync {
+    fn info(&self) -> DriverInfo;
+
+    async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity>;
+
+    async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport>;
+
+    async fn fingerprint(&self, _ep: &Endpoint) -> DriverResult<Fingerprint> {
+        Err(DriverError::Unsupported("online change detection".into()))
+    }
+
+    async fn capture(&self, _ep: &Endpoint, _progress: &Progress) -> DriverResult<Capture> {
+        Err(DriverError::Unsupported(
+            "reading the program over the network".into(),
+        ))
+    }
+}
+
+/// Proof that the guided restore workflow ran to the end: target confirmed, safety
+/// acknowledged, current state backed up. Only that workflow may create one.
+#[derive(Debug)]
+pub struct MaintenancePermit {
+    job_id: String,
+    device_id: String,
+}
+
+impl MaintenancePermit {
+    /// Call this only from the restore workflow, after every gate has passed.
+    pub fn issue(gates: PermitGates) -> DriverResult<Self> {
+        let PermitGates {
+            job_id,
+            device_id,
+            typed_name_matches,
+            safety_acknowledged,
+            current_state_saved,
+            identity_matches,
+        } = gates;
+        let missing = [
+            (typed_name_matches, "device name not confirmed"),
+            (safety_acknowledged, "machine safety not acknowledged"),
+            (current_state_saved, "current state not backed up"),
+            (
+                identity_matches,
+                "target identity does not match the backup",
+            ),
+        ]
+        .into_iter()
+        .filter(|(ok, _)| !ok)
+        .map(|(_, why)| why)
+        .collect::<Vec<_>>();
+        if missing.is_empty() {
+            Ok(Self { job_id, device_id })
+        } else {
+            Err(DriverError::Precondition(missing.join("; ")))
+        }
+    }
+
+    pub fn job_id(&self) -> &str {
+        &self.job_id
+    }
+
+    pub fn device_id(&self) -> &str {
+        &self.device_id
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct PermitGates {
+    pub job_id: String,
+    pub device_id: String,
+    pub typed_name_matches: bool,
+    pub safety_acknowledged: bool,
+    pub current_state_saved: bool,
+    pub identity_matches: bool,
+}
+
+/// Writes a verified backup to a device. Separate from [`Driver`] on purpose.
+#[async_trait]
+pub trait Writer: Send + Sync {
+    fn driver_id(&self) -> &'static str;
+
+    /// What the operator must know before agreeing, such as "the program is erased first".
+    fn warnings(&self) -> Vec<Text>;
+
+    async fn restore(
+        &self,
+        ep: &Endpoint,
+        capture: &Capture,
+        permit: &MaintenancePermit,
+        progress: &Progress,
+    ) -> DriverResult<()>;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn gates() -> PermitGates {
+        PermitGates {
+            job_id: "j".into(),
+            device_id: "d".into(),
+            typed_name_matches: true,
+            safety_acknowledged: true,
+            current_state_saved: true,
+            identity_matches: true,
+        }
+    }
+
+    #[test]
+    fn a_permit_needs_every_gate() {
+        assert!(MaintenancePermit::issue(gates()).is_ok());
+        for broken in [
+            PermitGates {
+                typed_name_matches: false,
+                ..gates()
+            },
+            PermitGates {
+                safety_acknowledged: false,
+                ..gates()
+            },
+            PermitGates {
+                current_state_saved: false,
+                ..gates()
+            },
+            PermitGates {
+                identity_matches: false,
+                ..gates()
+            },
+        ] {
+            assert!(matches!(
+                MaintenancePermit::issue(broken),
+                Err(DriverError::Precondition(_))
+            ));
+        }
+    }
+
+    #[test]
+    fn malformed_options_are_rejected() {
+        let ep = Endpoint::new("h")
+            .with_option("slot", "2")
+            .with_option("rack", "x");
+        assert_eq!(ep.number("slot", 0u8), Ok(2));
+        assert_eq!(ep.number("missing", 7u8), Ok(7));
+        assert!(ep.number("rack", 0u8).is_err());
+    }
+
+    #[test]
+    fn passwords_never_reach_debug_output() {
+        let c = Credentials {
+            username: "u".into(),
+            password: "secret".into(),
+        };
+        assert!(!format!("{c:?}").contains("secret"));
+    }
+}

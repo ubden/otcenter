@@ -1,0 +1,5289 @@
+{
+  "vendor": {
+    "id": "siemens",
+    "name": "Siemens",
+    "country": {
+      "tr": "Almanya",
+      "en": "Germany"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "siemens.basic-panels-1",
+      "name": "Basic Panels, 1. nesil",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Tek PLC bağlantılı giriş seviyesi paneller. Model adı PN veya DP ile biter; USB portu yoktur.",
+        "en": "Entry level panels for one plant network. The model name ends in PN or DP; there is no USB port."
+      },
+      "tools": [
+        "WinCC flexible",
+        "WinCC Basic (TIA Portal)"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Yalnızca PN modelleri.",
+            "en": "PN models only."
+          }
+        },
+        {
+          "name": "PROFIBUS DP / MPI",
+          "note": {
+            "tr": "Yalnızca DP modelleri.",
+            "en": "DP models only."
+          }
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Okunan belgede uzaktan ekran geçmez.",
+          "en": "The manual read does not mention remote viewing."
+        }
+      },
+      "sources": [
+        {
+          "title": "Basic Panels, Operating Instructions, 04/2012",
+          "url": "https://cache.industry.siemens.com/dl/files/678/31032678/att_25338/v1/hmi_basic_panels_operating_instructions_en-US_en-US.pdf"
+        },
+        {
+          "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.basic-panels-1.kp300-mono-pn",
+          "name": "KP300 Basic mono PN",
+          "order_code": "6AV6647-0AH11-3AX0",
+          "size": {
+            "width": 165,
+            "height": 96.6,
+            "depth": 30,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.6,
+            "px_width": 240,
+            "px_height": 80
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": false,
+              "f_keys": 10,
+              "layout": "kp300"
+            }
+          },
+          "note": {
+            "tr": "Tek renk ekranın arka ışığı beyaz, kırmızı, yeşil veya sarı yanabilir.",
+            "en": "The backlight of the monochrome screen can be white, red, green or yellow."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.kp400-color-pn",
+          "name": "KP400 Basic color PN",
+          "order_code": "6AV6647-0AJ11-3AX0",
+          "size": {
+            "width": 162,
+            "height": 190,
+            "depth": 33.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": false,
+              "f_keys": 8,
+              "layout": "kp400"
+            }
+          },
+          "note": {
+            "tr": "Ölçü kılavuz çizimindendir. Japonya broşürünün tablosu 150 x 186 mm yazar.",
+            "en": "The size is from the drawing in the manual. The table in the Japanese brochure says 150 x 186 mm."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp400-mono-pn",
+          "name": "KTP400 Basic mono PN",
+          "size": {
+            "width": 140,
+            "height": 116,
+            "depth": 40,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.8,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 4,
+              "layout": "ktp400-mono"
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp400-color-pn",
+          "name": "KTP400 Basic color PN",
+          "size": {
+            "width": 141,
+            "height": 116,
+            "depth": 33.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 4,
+              "layout": "ktp400"
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp600-pn",
+          "name": "KTP600 Basic color PN",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 6,
+              "layout": "ktp600"
+            }
+          },
+          "note": {
+            "tr": "Tek renkli PN ve renkli DP tipinin önyüzü aynıdır. DP tipinde RJ45 yerine 9 uçlu Sub-D vardır.",
+            "en": "The mono PN and the color DP type have the same front. The DP type has a 9-pin Sub-D instead of RJ45."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp1000-pn",
+          "name": "KTP1000 Basic color PN",
+          "size": {
+            "width": 335,
+            "height": 275,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 8,
+              "layout": "ktp1000"
+            }
+          },
+          "note": {
+            "tr": "DP tipinin önyüzü aynıdır; RJ45 yerine 9 uçlu Sub-D vardır.",
+            "en": "The DP type has the same front; it has a 9-pin Sub-D instead of RJ45."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.tp1500-pn",
+          "name": "TP1500 Basic color PN",
+          "size": {
+            "width": 400,
+            "height": 310,
+            "depth": 59.9,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 0,
+              "layout": "tp1500"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.basic-panels-2",
+      "name": "Basic Panels, 2. nesil",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Dokunmatik geniş ekranlı ve fonksiyon tuşlu giriş seviyesi paneller. Önyüz plastiktir.",
+        "en": "Entry level panels with a wide touch screen and function keys. The front is plastic."
+      },
+      "tools": [
+        "WinCC Basic (TIA Portal)"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Yalnızca PN modelleri.",
+            "en": "PN models only."
+          }
+        },
+        {
+          "name": "PROFIBUS DP / MPI",
+          "note": {
+            "tr": "Yalnızca DP modelleri.",
+            "en": "DP models only."
+          }
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "Sm@rtServer (VNC)",
+          "port": 5900,
+          "note": {
+            "tr": "TIA Portal V14 ve sonrası.",
+            "en": "TIA Portal V14 and later."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sm@rtServer panelde açılıp parola verildikten sonra VNC ile izlenir.",
+            "en": "Viewed over VNC once Sm@rtServer is enabled and given a password on the panel."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "TIA Portal V14 ve sonrası gerekir. V14 ile V16 arasında lisans istediği, V17 ile dahil olduğu yalnızca arama alıntısında görüldü. DP modellerinde Ethernet yoktur. İstemci sınırı bilinmiyor.",
+          "en": "Needs TIA Portal V14 or later. That V14 to V16 need a licence and V17 includes it was only seen in a search excerpt. DP models have no Ethernet. The client limit is not known."
+        }
+      },
+      "sources": [
+        {
+          "title": "Basic Panels 2nd Generation, Operating Instructions, 10/2024",
+          "url": "https://cache.industry.siemens.com/dl/files/350/90114350/att_904652/v2/HWBasicPanels2GenUS_en-US.pdf"
+        },
+        {
+          "title": "Siemens ST 80 catalogue 2015, HMI extract",
+          "url": "https://usesi.com/media/product-media/catalogs/521388_catalog.pdf"
+        },
+        {
+          "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        },
+        {
+          "title": "Remote access with Sm@rtServer, RT Advanced",
+          "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_959406/v1/109476153_Remote_Panels_RTAdv_DOC_en.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.basic-panels-2.ktp400",
+          "name": "KTP400 Basic",
+          "order_code": "6AV2123-2DB03-0AX0",
+          "size": {
+            "width": 141,
+            "height": 116,
+            "depth": 33,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 4
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-2.ktp700",
+          "name": "KTP700 Basic",
+          "order_code": "6AV2123-2GB03-0AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 39,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 8
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-2.ktp700-dp",
+          "name": "KTP700 Basic DP",
+          "order_code": "6AV2123-2GA03-0AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 39,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 8
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-2.ktp900",
+          "name": "KTP900 Basic",
+          "order_code": "6AV2123-2JB03-0AX0",
+          "size": {
+            "width": 267,
+            "height": 182,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 8
+            }
+          },
+          "note": {
+            "tr": "Katalog çiziminde derinlik 40 mm görünür; tablodaki 55 mm yazıldı.",
+            "en": "The drawing in the catalogue shows a depth of 40 mm; the 55 mm from the table is used."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-2.ktp1200",
+          "name": "KTP1200 Basic",
+          "order_code": "6AV2123-2MB03-0AX0",
+          "size": {
+            "width": 330,
+            "height": 245,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 10
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-2.ktp1200-dp",
+          "name": "KTP1200 Basic DP",
+          "order_code": "6AV2123-2MA03-0AX0",
+          "size": {
+            "width": 330,
+            "height": 245,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-2",
+            "params": {
+              "f_keys": 10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.comfort",
+      "name": "Comfort Panels",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Orta ve üst seviye paneller. TP dokunmatik, KP tuşlu, KTP400 ikisi birdendir. Önyüz 7 inçten itibaren alüminyumdur.",
+        "en": "Mid to high range panels. TP has touch, KP has keys, KTP400 has both. The front is aluminium from 7 inch up."
+      },
+      "tools": [
+        "WinCC Comfort (TIA Portal)",
+        "WinCC Advanced (TIA Portal)"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "Sm@rtServer (VNC)",
+          "port": 5900
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sm@rtServer panelde açılıp parola verildikten sonra VNC ile izlenir.",
+            "en": "Viewed over VNC once Sm@rtServer is enabled and given a password on the panel."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 3,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelde ayrıca açılır. Güvenlik düzeltmeleri V15.1 Upd 6 ve V16 Upd 4 ile gelir.",
+          "en": "Has to be enabled on the panel. Security fixes come with V15.1 Upd 6 and V16 Upd 4."
+        }
+      },
+      "sources": [
+        {
+          "title": "Comfort Panels, Operating Instructions, 07/2022",
+          "url": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+        },
+        {
+          "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        },
+        {
+          "title": "Remote access with Sm@rtServer, overview V16",
+          "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016756/v3/109476153_Remote_Panels_General_V16_DOC_en.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.comfort.kp400",
+          "name": "KP400 Comfort",
+          "order_code": "6AV2124-1DC01-0AX0",
+          "size": {
+            "width": 152,
+            "height": 188,
+            "depth": 49,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "X61"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": false,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 8,
+              "keypad": "below"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.ktp400",
+          "name": "KTP400 Comfort",
+          "order_code": "6AV2124-2DC01-0AX0",
+          "size": {
+            "width": 140,
+            "height": 116,
+            "depth": 49,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "X61"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 4,
+              "keypad": "none"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.kp700",
+          "name": "KP700 Comfort",
+          "order_code": "6AV2124-1GC01-0AX0",
+          "size": {
+            "width": 308,
+            "height": 204,
+            "depth": 63,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": false,
+              "f_left": 4,
+              "f_right": 4,
+              "f_bottom": 16,
+              "keypad": "right"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.tp700",
+          "name": "TP700 Comfort",
+          "order_code": "6AV2124-0GC01-0AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 63,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.kp900",
+          "name": "KP900 Comfort",
+          "order_code": "6AV2124-1JC01-0AX0",
+          "size": {
+            "width": 362,
+            "height": 230,
+            "depth": 63,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": false,
+              "f_left": 5,
+              "f_right": 5,
+              "f_bottom": 16,
+              "keypad": "right"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.tp900",
+          "name": "TP900 Comfort",
+          "order_code": "6AV2124-0JC01-0AX0",
+          "size": {
+            "width": 274,
+            "height": 190,
+            "depth": 63,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.kp1200",
+          "name": "KP1200 Comfort",
+          "order_code": "6AV2124-1MC01-0AX0",
+          "size": {
+            "width": 454,
+            "height": 289,
+            "depth": 65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": false,
+              "f_left": 8,
+              "f_right": 8,
+              "f_bottom": 18,
+              "keypad": "right"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.tp1200",
+          "name": "TP1200 Comfort",
+          "order_code": "6AV2124-0MC01-0AX0",
+          "size": {
+            "width": 330,
+            "height": 241,
+            "depth": 65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          }
+        },
+        {
+          "id": "siemens.comfort.kp1500",
+          "name": "KP1500 Comfort",
+          "order_code": "6AV2124-1QC02-0AX1",
+          "size": {
+            "width": 483,
+            "height": 310,
+            "depth": 75,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.4,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": false,
+              "f_left": 8,
+              "f_right": 8,
+              "f_bottom": 20,
+              "keypad": "right"
+            }
+          },
+          "note": {
+            "tr": "Eski sürümün sipariş kodu -0AX0 ile biter; onda USB mini B (X60) da bulunur.",
+            "en": "The order code of the older version ends in -0AX0; that one also has a USB mini B port (X60)."
+          }
+        },
+        {
+          "id": "siemens.comfort.tp1500",
+          "name": "TP1500 Comfort",
+          "order_code": "6AV2124-0QC02-0AX1",
+          "size": {
+            "width": 415,
+            "height": 310,
+            "depth": 75,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.4,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          },
+          "note": {
+            "tr": "Eski sürümün sipariş kodu -0AX0 ile biter; onda USB mini B (X60) da bulunur.",
+            "en": "The order code of the older version ends in -0AX0; that one also has a USB mini B port (X60)."
+          }
+        },
+        {
+          "id": "siemens.comfort.tp1900",
+          "name": "TP1900 Comfort",
+          "order_code": "6AV2124-0UC02-0AX1",
+          "size": {
+            "width": 483,
+            "height": 337,
+            "depth": 75,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 18.5,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          },
+          "note": {
+            "tr": "Eski sürümün sipariş kodu -0AX0 ile biter; onda USB mini B (X60) da bulunur.",
+            "en": "The order code of the older version ends in -0AX0; that one also has a USB mini B port (X60)."
+          }
+        },
+        {
+          "id": "siemens.comfort.tp2200",
+          "name": "TP2200 Comfort",
+          "order_code": "6AV2124-0XC02-0AX1",
+          "size": {
+            "width": 560,
+            "height": 380,
+            "depth": 75,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 21.5,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort",
+            "params": {
+              "touch": true,
+              "f_left": 0,
+              "f_right": 0,
+              "f_bottom": 0,
+              "keypad": "none"
+            }
+          },
+          "note": {
+            "tr": "Eski sürümün sipariş kodu -0AX0 ile biter; onda USB mini B (X60) da bulunur.",
+            "en": "The order code of the older version ends in -0AX0; that one also has a USB mini B port (X60)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.comfort-outdoor",
+      "name": "Comfort Outdoor Panels",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Dış ortam için Comfort panel. Önyüz boyalı alüminyumdur; ışık algılayıcısı ve cam dokunmatik ekranı vardır.",
+        "en": "Comfort Panel for outdoor use. The front is powder-coated aluminium with a light sensor and a glass touch screen."
+      },
+      "tools": [
+        "WinCC Comfort (TIA Portal)",
+        "WinCC Advanced (TIA Portal)"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "Sm@rtServer (VNC)",
+          "port": 5900,
+          "note": {
+            "tr": "Bu ailenin kılavuzunda geçmez.",
+            "en": "Not mentioned in the manual of this family."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Comfort panellerle aynı Sm@rtServer beklenir; bu ailenin okunan belgesinde geçmez.",
+            "en": "The same Sm@rtServer as in Comfort Panels is expected; the manual read for this family does not mention it."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "Okunan kısa kılavuzda geçmez. Üreticinin SSA-538778 güvenlik duyurusu bu aileyi de sayar.",
+          "en": "Not in the compact manual that was read. The maker's security advisory SSA-538778 lists this family too."
+        }
+      },
+      "sources": [
+        {
+          "title": "TP700 / TP1500 Comfort Outdoor, Compact Operating Instructions, 03/2016",
+          "url": "https://cache.industry.siemens.com/dl/files/603/109485603/att_875816/v1/hmi_comfort_panels_outdoor_operating_instructions_en-US_en-US.pdf"
+        },
+        {
+          "title": "Comfort Panels, Operating Instructions, 07/2022",
+          "url": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+        },
+        {
+          "title": "SSA-538778",
+          "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-538778.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.comfort-outdoor.tp700",
+          "name": "TP700 Comfort Outdoor",
+          "order_code": "6AV2124-0GC13-0AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 67,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-outdoor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kılavuz önyüz ölçüsünün standart TP700 Comfort ile aynı olduğunu yazar.",
+            "en": "The manual says the front has the same size as the standard TP700 Comfort."
+          }
+        },
+        {
+          "id": "siemens.comfort-outdoor.tp1500",
+          "name": "TP1500 Comfort Outdoor",
+          "order_code": "6AV2124-0QC13-0AX0",
+          "size": {
+            "width": 415,
+            "height": 310,
+            "depth": 77,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.4,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "X90"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "X60"
+            },
+            {
+              "kind": "sd",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-outdoor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kılavuz önyüz ölçüsünün standart TP1500 Comfort ile aynı olduğunu yazar.",
+            "en": "The manual says the front has the same size as the standard TP1500 Comfort."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.comfort-pro",
+      "name": "Comfort PRO Panels",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Her yönden IP65 korumalı Comfort panel. Pano yerine taşıyıcı kola veya ayağa takılır.",
+        "en": "Comfort Panel with IP65 protection on all sides. It mounts on a support arm or a pedestal instead of in a cabinet."
+      },
+      "tools": [
+        "WinCC Comfort (TIA Portal)",
+        "WinCC Advanced (TIA Portal)"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "Sm@rtServer (VNC)",
+          "port": 5900,
+          "note": {
+            "tr": "Bu ailenin kılavuzunda geçmez.",
+            "en": "Not mentioned in the manual of this family."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Comfort panellerle aynı Sm@rtServer beklenir; bu ailenin okunan belgesinde geçmez.",
+            "en": "The same Sm@rtServer as in Comfort Panels is expected; the manual read for this family does not mention it."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "Okunan kısa kılavuzda geçmez; Comfort ailesinden varsayıldı.",
+          "en": "Not in the compact manual that was read; assumed from the Comfort family."
+        }
+      },
+      "sources": [
+        {
+          "title": "Comfort PRO compact operating instructions (Chinese), 08/2018",
+          "url": "https://cache.industry.siemens.com/dl/files/289/109750289/att_929514/v1/hmi_comfort_panels_pro_operating_instructions_zhCN_zh-CHS.pdf"
+        },
+        {
+          "title": "Comfort Panels, Operating Instructions, 07/2022",
+          "url": "https://cache.industry.siemens.com/dl/files/233/49313233/att_904646/v1/HWComfortPanelsenUS_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.comfort-pro.tp1200",
+          "name": "TP1200 Comfort PRO",
+          "order_code": "6AV2124-0MC24-0AX0",
+          "size": {
+            "width": 313,
+            "height": 225,
+            "depth": 100.65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kod ayak için uzatılabilir tipe aittir. Kol veya flanş için olan tiplerin önyüzü aynıdır. Yükseklik bağlantı parçasını kapsamaz.",
+            "en": "The code is for the extendable pedestal type. Types for other mountings have the same front. The height leaves out the mounting adapter."
+          }
+        },
+        {
+          "id": "siemens.comfort-pro.tp1500",
+          "name": "TP1500 Comfort PRO",
+          "order_code": "6AV2124-0QC24-0AX0",
+          "size": {
+            "width": 396,
+            "height": 255,
+            "depth": 100.65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kod ayak için uzatılabilir tipe aittir. Kol veya flanş için olan tiplerin önyüzü aynıdır. Yükseklik bağlantı parçasını kapsamaz.",
+            "en": "The code is for the extendable pedestal type. Types for other mountings have the same front. The height leaves out the mounting adapter."
+          }
+        },
+        {
+          "id": "siemens.comfort-pro.tp1900",
+          "name": "TP1900 Comfort PRO",
+          "order_code": "6AV2124-0UC24-0AX0",
+          "size": {
+            "width": 462,
+            "height": 292,
+            "depth": 100.65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 18.5,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kod ayak için uzatılabilir tipe aittir. Kol veya flanş için olan tiplerin önyüzü aynıdır. Yükseklik bağlantı parçasını kapsamaz.",
+            "en": "The code is for the extendable pedestal type. Types for other mountings have the same front. The height leaves out the mounting adapter."
+          }
+        },
+        {
+          "id": "siemens.comfort-pro.tp2200",
+          "name": "TP2200 Comfort PRO",
+          "order_code": "6AV2124-0XC24-0AX0",
+          "size": {
+            "width": 527,
+            "height": 329,
+            "depth": 100.65,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 21.5,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-comfort-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kod ayak için uzatılabilir tipe aittir. Kol veya flanş için olan tiplerin önyüzü aynıdır. Yükseklik bağlantı parçasını kapsamaz.",
+            "en": "The code is for the extendable pedestal type. Types for other mountings have the same front. The height leaves out the mounting adapter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.mobile-panels-2",
+      "name": "Mobile Panels, 2. nesil",
+      "class": "hmi",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Elde taşınan kablolu paneller. F tiplerinde üstte acil durdurma düğmesi vardır.",
+        "en": "Handheld panels on a cable. The F types have an emergency stop button on top."
+      },
+      "tools": [
+        "WinCC Comfort (TIA Portal)",
+        "WinCC Advanced (TIA Portal)"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Bağlantı kutusu üzerinden.",
+            "en": "Through a connection box."
+          }
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "Sm@rtServer (VNC)",
+          "port": 5900
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sm@rtServer panelde açılıp parola verildikten sonra VNC ile izlenir.",
+            "en": "Viewed over VNC once Sm@rtServer is enabled and given a password on the panel."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Broşür Sm@rtServer desteğini listeler. İstemci sınırı bilinmiyor. Hareket ettiren işler uzaktan kumanda edilmemelidir.",
+          "en": "The brochure lists Sm@rtServer support. The client limit is not known. Machine motion must not be operated remotely."
+        }
+      },
+      "sources": [
+        {
+          "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        },
+        {
+          "title": "KTP Mobile leaflet, 12/2022",
+          "url": "https://docs.rs-online.com/3bb2/A700000014746815.pdf"
+        },
+        {
+          "title": "Remote access with Sm@rtServer, overview V16",
+          "url": "https://cache.industry.siemens.com/dl/files/153/109476153/att_1016756/v3/109476153_Remote_Panels_General_V16_DOC_en.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.mobile-panels-2.ktp400f",
+          "name": "KTP400F Mobile",
+          "order_code": "6AV2125-2DB23-0AX0",
+          "size": {
+            "width": 194,
+            "height": 166,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mobile-panels-2",
+            "params": {
+              "f_keys": 4,
+              "estop": true
+            }
+          }
+        },
+        {
+          "id": "siemens.mobile-panels-2.ktp700",
+          "name": "KTP700 Mobile",
+          "order_code": "6AV2125-2GB03-0AX0",
+          "size": {
+            "width": 248,
+            "height": 172,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mobile-panels-2",
+            "params": {
+              "f_keys": 8,
+              "estop": false
+            }
+          }
+        },
+        {
+          "id": "siemens.mobile-panels-2.ktp700f",
+          "name": "KTP700F Mobile",
+          "order_code": "6AV2125-2GB23-0AX0",
+          "size": {
+            "width": 248,
+            "height": 195,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mobile-panels-2",
+            "params": {
+              "f_keys": 8,
+              "estop": true
+            }
+          }
+        },
+        {
+          "id": "siemens.mobile-panels-2.ktp900",
+          "name": "KTP900 Mobile",
+          "order_code": "6AV2125-2JB03-0AX0",
+          "size": {
+            "width": 307,
+            "height": 201,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mobile-panels-2",
+            "params": {
+              "f_keys": 10,
+              "estop": false
+            }
+          }
+        },
+        {
+          "id": "siemens.mobile-panels-2.ktp900f",
+          "name": "KTP900F Mobile",
+          "order_code": "6AV2125-2JB23-0AX0",
+          "size": {
+            "width": 307,
+            "height": 224,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mobile-panels-2",
+            "params": {
+              "f_keys": 10,
+              "estop": true
+            }
+          },
+          "note": {
+            "tr": "TP1000F Mobile adlı 10,1 inçlik bir tip de vardır; ölçüsü ve kodu okunamadı.",
+            "en": "A 10.1 inch type called TP1000F Mobile also exists; its size and code could not be read."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.unified-basic",
+      "name": "Unified Basic Panels",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Cam önyüzlü, çoklu dokunmatik giriş seviyesi Unified paneller. Tuş yoktur.",
+        "en": "Entry level Unified panels with a glass front and multi-touch. There are no keys."
+      },
+      "tools": [
+        "WinCC Unified (TIA Portal)"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Lisanslarla birlikte tam yedek Ethernet üzerinden alınır; USB veya SD ile servis yedeği de vardır. Panel başta ve sonda yeniden başlar.",
+            "en": "A complete backup with licences is made over Ethernet; a service backup to USB or SD also exists. The panel restarts at the start and at the end."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "V21 öncesinde uzaktan ekran bulunmadı. V21 ile SmartServer geldiği yalnızca bir topluluk kaynağında görüldü.",
+          "en": "No remote viewing was found before V21. That V21 adds SmartServer was only seen in a community source."
+        }
+      },
+      "sources": [
+        {
+          "title": "Unified Basic Panels, Betriebsanleitung, 10/2023",
+          "url": "https://cache.industry.siemens.com/dl/files/134/109818134/att_1161472/v1/HWUnifiedBasicPanelsdeDE_de-DE.pdf"
+        },
+        {
+          "title": "Community page on the Unified SmartClient app",
+          "url": "https://devicebase.net/en/siemens-wincc-unified/updates/smart-client-app-for-unified-comfort-panel/8i2"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.unified-basic.mtp400",
+          "name": "MTP400 Unified Basic",
+          "order_code": "6AV2123-3DB32-0AW0",
+          "size": {
+            "width": 140,
+            "height": 116,
+            "depth": 36,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-basic",
+            "params": {}
+          }
+        },
+        {
+          "id": "siemens.unified-basic.mtp700",
+          "name": "MTP700 Unified Basic",
+          "order_code": "6AV2123-3GB32-0AW0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 36,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-basic",
+            "params": {}
+          }
+        },
+        {
+          "id": "siemens.unified-basic.mtp1000",
+          "name": "MTP1000 Unified Basic",
+          "order_code": "6AV2123-3KB32-0AW0",
+          "size": {
+            "width": 280,
+            "height": 205,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-basic",
+            "params": {}
+          }
+        },
+        {
+          "id": "siemens.unified-basic.mtp1200",
+          "name": "MTP1200 Unified Basic",
+          "order_code": "6AV2123-3MB32-0AW0",
+          "size": {
+            "width": 326,
+            "height": 237,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X61/X62"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-basic",
+            "params": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.unified-comfort",
+      "name": "Unified Comfort Panels",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Cam önyüzlü, çoklu dokunmatik üst seviye paneller. Tuş yoktur.",
+        "en": "High range panels with a glass front and multi-touch. There are no keys."
+      },
+      "tools": [
+        "WinCC Unified (TIA Portal)"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "S7"
+        },
+        {
+          "name": "SmartServer (VNC)",
+          "port": 5900
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Lisanslarla birlikte tam yedek Ethernet üzerinden alınır; USB veya SD ile servis yedeği de vardır. Panel başta ve sonda yeniden başlar.",
+            "en": "A complete backup with licences is made over Ethernet; a service backup to USB or SD also exists. The panel restarts at the start and at the end."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SmartServer fabrika ayarında kapalıdır. İki ayrı parola ister; uzaktan kumanda yetkisi ayrıca açılır.",
+            "en": "SmartServer is off by default. It needs two separate passwords, and remote control has to be allowed separately."
+          }
+        }
+      ],
+      "project_files": [
+        "ap*",
+        "zap*"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 3,
+        "evidence": "documented",
+        "note": {
+          "tr": "Fabrika ayarında kapalıdır. Tam 8 karakterli iki farklı parola ister. TLS açık gelir ve sertifika panelin kendi imzasıdır; tarayıcı tabanlı görüntüleyici yalnızca TLS kapalıyken bağlanır.",
+          "en": "Off by default. It needs two different passwords of exactly 8 characters. TLS is on by default with a self-signed certificate; a browser based viewer connects only with TLS off."
+        }
+      },
+      "sources": [
+        {
+          "title": "Unified Comfort Panels, Operating Instructions, 11/2023",
+          "url": "https://cache.industry.siemens.com/dl/files/164/109826164/att_1161674/v1/HWUnifiedComfortPanelsenUS_en-US.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.unified-comfort.mtp700",
+          "name": "MTP700 Unified Comfort",
+          "order_code": "6AV2128-3GB06-0AX1",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 63.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu ...-3xB36 olan tip aynı önyüzün yazısız sürümüdür.",
+            "en": "The type with order code ...-3xB36 is the same front without the maker name."
+          }
+        },
+        {
+          "id": "siemens.unified-comfort.mtp1000",
+          "name": "MTP1000 Unified Comfort",
+          "order_code": "6AV2128-3KB06-0AX1",
+          "size": {
+            "width": 280,
+            "height": 205,
+            "depth": 63.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu ...-3xB36 olan tip aynı önyüzün yazısız sürümüdür.",
+            "en": "The type with order code ...-3xB36 is the same front without the maker name."
+          }
+        },
+        {
+          "id": "siemens.unified-comfort.mtp1200",
+          "name": "MTP1200 Unified Comfort",
+          "order_code": "6AV2128-3MB06-0AX1",
+          "size": {
+            "width": 326,
+            "height": 237,
+            "depth": 63.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu ...-3xB36 olan tip aynı önyüzün yazısız sürümüdür.",
+            "en": "The type with order code ...-3xB36 is the same front without the maker name."
+          }
+        },
+        {
+          "id": "siemens.unified-comfort.mtp1500",
+          "name": "MTP1500 Unified Comfort",
+          "order_code": "6AV2128-3QB06-0AX1",
+          "size": {
+            "width": 398,
+            "height": 257,
+            "depth": 73.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu ...-3xB36 olan tip aynı önyüzün yazısız sürümüdür.",
+            "en": "The type with order code ...-3xB36 is the same front without the maker name."
+          }
+        },
+        {
+          "id": "siemens.unified-comfort.mtp1900",
+          "name": "MTP1900 Unified Comfort",
+          "order_code": "6AV2128-3UB06-0AX1",
+          "size": {
+            "width": 464,
+            "height": 294,
+            "depth": 73.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 18.5,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Çözünürlük, sütunları birleşik bir tablodan yorumlandı. Sipariş kodu ...-3UB36 olan tip yazısızdır.",
+            "en": "The resolution is read from a table with merged columns. The type with order code ...-3UB36 has no maker name."
+          }
+        },
+        {
+          "id": "siemens.unified-comfort.mtp2200",
+          "name": "MTP2200 Unified Comfort",
+          "order_code": "6AV2128-3XB06-0AX1",
+          "size": {
+            "width": 529,
+            "height": 331,
+            "depth": 73.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 21.5,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "X61-X64"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X51"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "X50"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-unified-comfort",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu ...-3xB36 olan tip aynı önyüzün yazısız sürümüdür.",
+            "en": "The type with order code ...-3xB36 is the same front without the maker name."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.key-panels",
+      "name": "Key Panels",
+      "class": "remote_io",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Ekransız tuş panelleri. Büyük tuşlar beş renkte yanar; arkada dijital giriş ve çıkışlar vardır.",
+        "en": "Key panels without a screen. The large keys light up in five colours; digital inputs and outputs are on the back."
+      },
+      "tools": [
+        "STEP 7",
+        "STEP 7 (TIA Portal)"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "PROFIsafe",
+          "note": {
+            "tr": "Yalnızca F tipleri.",
+            "en": "F types only."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ekranı ve ayrı projesi yoktur; ayarları PLC projesindedir.",
+            "en": "It has no screen and no project of its own; its settings live in the PLC project."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Cihazın ekranı yoktur.",
+          "en": "The device has no screen."
+        }
+      },
+      "sources": [
+        {
+          "title": "KP8, KP8F, KP32F operating instructions (Japanese), 11/2011",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:421c93a6-602f-43d1-bf33-b5979fb916ad/hmi-keypanel-operating-instructions.pdf"
+        },
+        {
+          "title": "Siemens Japan, SIMATIC HMI panel brochure, 06/2018",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:89ace439-64bf-46ac-8d4a-79fb7d3a79c2/simatic-hmi.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.key-panels.kp8",
+          "name": "KP8 PN",
+          "order_code": "6AV3688-3AY36-0AX0",
+          "size": {
+            "width": 98,
+            "height": 155,
+            "depth": 49,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-key-panels",
+            "params": {
+              "columns": 2,
+              "rows": 4
+            }
+          },
+          "note": {
+            "tr": "8 uç giriş veya çıkış olarak ayarlanır.",
+            "en": "The 8 points are set as input or output."
+          }
+        },
+        {
+          "id": "siemens.key-panels.kp8f",
+          "name": "KP8F PN",
+          "order_code": "6AV3688-3AF37-0AX0",
+          "size": {
+            "width": 98,
+            "height": 155,
+            "depth": 49,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-key-panels",
+            "params": {
+              "columns": 2,
+              "rows": 4
+            }
+          },
+          "note": {
+            "tr": "8 uç giriş veya çıkış olarak ayarlanır. Ayrıca 2 güvenli giriş vardır.",
+            "en": "The 8 points are set as input or output. There are 2 fail-safe inputs as well."
+          }
+        },
+        {
+          "id": "siemens.key-panels.kp32f",
+          "name": "KP32F PN",
+          "order_code": "6AV3688-3EH47-0AX0",
+          "size": {
+            "width": 295,
+            "height": 155,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-key-panels",
+            "params": {
+              "columns": 8,
+              "rows": 4
+            }
+          },
+          "note": {
+            "tr": "16 giriş ve giriş veya çıkış olarak ayarlanan 16 uç. Ayrıca 4 güvenli giriş vardır.",
+            "en": "16 inputs plus 16 points set as input or output. There are 4 fail-safe inputs as well."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.panels-170",
+      "name": "TP 170 / OP 170",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 5,7 inç paneller. TP dokunmatik, OP170B hem dokunmatik hem tuşludur. Ethernet portu yoktur.",
+        "en": "Old 5.7 inch panels. TP has touch, OP170B has touch and keys. There is no Ethernet port."
+      },
+      "tools": [
+        "ProTool",
+        "WinCC flexible"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ailenin bütün modellerinde Ethernet yok; model elle seçilir.",
+            "en": "Not every model of the family has Ethernet; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir ağ yolu yok.",
+            "en": "There is no confirmed network path."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Ethernet portu yoktur.",
+          "en": "There is no Ethernet port."
+        }
+      },
+      "sources": [
+        {
+          "title": "TP 170A, TP 170B, OP 170B, Equipment Manual, 12/2001",
+          "url": "https://cache.industry.siemens.com/dl/files/350/1838350/att_58815/v1/TP170a_e.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.panels-170.tp170a",
+          "name": "TP 170A",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 42,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-170",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "siemens.panels-170.tp170b",
+          "name": "TP 170B",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 42,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-170",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "Mavi tonlu ve renkli tipleri vardır; önyüz aynıdır.",
+            "en": "There are blue mode and colour types; the front is the same."
+          }
+        },
+        {
+          "id": "siemens.panels-170.op170b",
+          "name": "OP 170B",
+          "size": {
+            "width": 240,
+            "height": 252,
+            "depth": 42,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-170",
+            "params": {
+              "keys": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.panels-270",
+      "name": "TP 270 / OP 270 / MP 270B",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 5,7 ve 10,4 inç paneller. TP dokunmatik, OP tuşludur. MP 270B aynı gövdenin Ethernet portlu tipidir.",
+        "en": "Old 5.7 and 10.4 inch panels. TP has touch, OP has keys. MP 270B is the type with Ethernet in the same body."
+      },
+      "tools": [
+        "ProTool",
+        "WinCC flexible"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ailenin bütün modellerinde Ethernet yok; model elle seçilir.",
+            "en": "Not every model of the family has Ethernet; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir ağ yolu yok.",
+            "en": "There is no confirmed network path."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "TP 270 ve OP 270 modellerinde tümleşik Ethernet yoktur. MP 270B için uzaktan ekran denenmedi.",
+          "en": "TP 270 and OP 270 have no built-in Ethernet. Remote viewing was not tried on MP 270B."
+        }
+      },
+      "sources": [
+        {
+          "title": "TP 270, OP 270, MP 270B, Operating Instructions, 03/2004",
+          "url": "https://cache.industry.siemens.com/dl/files/343/18796343/att_88910/v1/BA_Bediengeraet_xP270_e.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.panels-270.tp270-6",
+          "name": "TP 270 6\"",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 58,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-270",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "MP 270B aynı ölçüdedir; ayrıca Ethernet portu ve PC kart yuvası vardır. Üzerinde SIMATIC MULTI PANEL yazar.",
+            "en": "MP 270B has the same size; it adds an Ethernet port and a PC card slot. It reads SIMATIC MULTI PANEL."
+          }
+        },
+        {
+          "id": "siemens.panels-270.op270-6",
+          "name": "OP 270 6\"",
+          "size": {
+            "width": 308,
+            "height": 204,
+            "depth": 59,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-270",
+            "params": {
+              "keys": true
+            }
+          }
+        },
+        {
+          "id": "siemens.panels-270.tp270-10",
+          "name": "TP 270 10\"",
+          "size": {
+            "width": 335,
+            "height": 275,
+            "depth": 54.9,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-270",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "MP 270B aynı ölçüdedir; ayrıca Ethernet portu ve PC kart yuvası vardır. Üzerinde SIMATIC MULTI PANEL yazar.",
+            "en": "MP 270B has the same size; it adds an Ethernet port and a PC card slot. It reads SIMATIC MULTI PANEL."
+          }
+        },
+        {
+          "id": "siemens.panels-270.op270-10",
+          "name": "OP 270 10\"",
+          "size": {
+            "width": 482.6,
+            "height": 310.3,
+            "depth": 55.3,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF1A"
+            },
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-270",
+            "params": {
+              "keys": true
+            }
+          },
+          "note": {
+            "tr": "MP 270B aynı ölçüdedir; ayrıca Ethernet portu ve PC kart yuvası vardır. Üzerinde SIMATIC MULTI PANEL yazar.",
+            "en": "MP 270B has the same size; it adds an Ethernet port and a PC card slot. It reads SIMATIC MULTI PANEL."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.panels-177",
+      "name": "TP 177 / OP 177",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 4 ve 5,7 inç paneller. TP 177A yalnızca seri portludur; B tiplerinin PN/DP sürümünde Ethernet vardır.",
+        "en": "Old 4 and 5.7 inch panels. TP 177A only has a serial port; the PN/DP version of the B types has Ethernet."
+      },
+      "tools": [
+        "WinCC flexible"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Yalnızca PN/DP tipleri.",
+            "en": "PN/DP types only."
+          }
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
+            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "unverified",
+        "note": {
+          "tr": "WinCC flexible Sm@rtService seçeneği gerekir. TP 177A ve DP tiplerinde kullanılamaz.",
+          "en": "Needs the WinCC flexible Sm@rtService option. Not possible on TP 177A and the DP types."
+        }
+      },
+      "sources": [
+        {
+          "title": "TP 177A, TP 177B, OP 177B, Betriebsanleitung, 08/2008",
+          "url": "https://cache.industry.siemens.com/dl/files/461/21084461/att_82591/v1/hmi_tp177a_tp177b_op177b_operating_instructions_de_DE_de-DE.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.panels-177.tp177a",
+          "name": "TP 177A",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-177",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "Ekran mavi tonludur. Dikey de takılabilir.",
+            "en": "The screen is blue mode. It can also be mounted upright."
+          }
+        },
+        {
+          "id": "siemens.panels-177.tp177b-4",
+          "name": "TP 177B 4\"",
+          "size": {
+            "width": 140,
+            "height": 116,
+            "depth": 48,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-177",
+            "params": {
+              "keys": "four"
+            }
+          }
+        },
+        {
+          "id": "siemens.panels-177.tp177b-6",
+          "name": "TP 177B 6\"",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-177",
+            "params": {
+              "keys": "none"
+            }
+          },
+          "note": {
+            "tr": "DP tipinde Ethernet portu yoktur.",
+            "en": "The DP type has no Ethernet port."
+          }
+        },
+        {
+          "id": "siemens.panels-177.op177b",
+          "name": "OP 177B",
+          "size": {
+            "width": 243,
+            "height": 212,
+            "depth": 45,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "X20"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-177",
+            "params": {
+              "keys": "full"
+            }
+          },
+          "note": {
+            "tr": "Hem dokunmatik hem tuşludur. DP tipinde Ethernet portu yoktur.",
+            "en": "It has touch and keys. The DP type has no Ethernet port."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.panels-277",
+      "name": "TP 277 / OP 277",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 5,7 inç renkli paneller. TP dokunmatik, OP tuşludur. Ethernet ve USB portu vardır.",
+        "en": "Old 5.7 inch colour panels. TP has touch, OP has keys. They have Ethernet and USB."
+      },
+      "tools": [
+        "WinCC flexible"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
+            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "unverified",
+        "note": {
+          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
+          "en": "Needs the WinCC flexible Sm@rtService option."
+        }
+      },
+      "sources": [
+        {
+          "title": "TP 277, OP 277 operating instructions (Japanese), 09/2007",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:36f3ea3b-0bb7-4e40-b9b2-7b49064848f9/ba-bediengeraet-tp277-op277-e.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.panels-277.tp277-6",
+          "name": "TP 277 6\"",
+          "size": {
+            "width": 212,
+            "height": 156,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-277",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "siemens.panels-277.op277-6",
+          "name": "OP 277 6\"",
+          "size": {
+            "width": 308,
+            "height": 204,
+            "depth": 57,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-277",
+            "params": {
+              "keys": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.mp-277",
+      "name": "MP 277",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 7,5 ve 10,4 inç çok amaçlı paneller. Touch dokunmatik, Key tuşludur.",
+        "en": "Old 7.5 and 10.4 inch multi panels. Touch has a touch screen, Key has keys."
+      },
+      "tools": [
+        "WinCC flexible"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
+            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "unverified",
+        "note": {
+          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
+          "en": "Needs the WinCC flexible Sm@rtService option."
+        }
+      },
+      "sources": [
+        {
+          "title": "MP 277, Betriebsanleitung, 07/2014",
+          "url": "https://cache.industry.siemens.com/dl/files/820/23337820/att_68001/v1/hmi_mp277_operating_instructions_de-DE_de-DE.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.mp-277.touch-8",
+          "name": "MP 277 8\" Touch",
+          "order_code": "6AV6643-0CB01-1AX1",
+          "size": {
+            "width": 250,
+            "height": 190,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7.5,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-277",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "-1AX5 kodlu tipin çerçevesi küçüktür: 240 x 180 mm.",
+            "en": "The type with code -1AX5 has a smaller frame: 240 x 180 mm."
+          }
+        },
+        {
+          "id": "siemens.mp-277.key-8",
+          "name": "MP 277 8\" Key",
+          "size": {
+            "width": 362,
+            "height": 231,
+            "depth": 61,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7.5,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-277",
+            "params": {
+              "keys": true,
+              "f_left": 5,
+              "f_right": 5,
+              "f_columns": 8,
+              "f_rows": 2
+            }
+          },
+          "note": {
+            "tr": "Kılavuzun bu model için verdiği kodlar 8\" Touch ile aynıdır; hata sayıldı ve kod yazılmadı.",
+            "en": "The codes the manual gives for this model equal those of the 8\" Touch; this looks like an error, so no code is given."
+          }
+        },
+        {
+          "id": "siemens.mp-277.touch-10",
+          "name": "MP 277 10\" Touch",
+          "order_code": "6AV6643-0CD01-1AX1",
+          "size": {
+            "width": 335,
+            "height": 275,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-277",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "-1AX5 kodlu tipin çerçevesi küçüktür: 325 x 263 mm.",
+            "en": "The type with code -1AX5 has a smaller frame: 325 x 263 mm."
+          }
+        },
+        {
+          "id": "siemens.mp-277.key-10",
+          "name": "MP 277 10\" Key",
+          "order_code": "6AV6643-0DD01-1AX1",
+          "size": {
+            "width": 483,
+            "height": 310,
+            "depth": 55,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-277",
+            "params": {
+              "keys": true,
+              "f_left": 6,
+              "f_right": 6,
+              "f_columns": 8,
+              "f_rows": 3
+            }
+          },
+          "note": {
+            "tr": "Kılavuz 34 fonksiyon tuşu yazar; çizimde 36 tuş sayıldı.",
+            "en": "The manual says 34 function keys; 36 were counted in the drawing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.mp-377",
+      "name": "MP 377",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski 12, 15 ve 19 inç çok amaçlı paneller. 12 inç modelin tuşlu tipi de vardır.",
+        "en": "Old 12, 15 and 19 inch multi panels. The 12 inch model also comes with keys."
+      },
+      "tools": [
+        "WinCC flexible"
+      ],
+      "languages": [
+        "VBScript"
+      ],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "PROFINET"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sm@rtService seçeneği Ethernet modellerinde belgelidir; güncel VNC istemcileriyle uyumu denenmedi.",
+            "en": "The Sm@rtService option is documented for models with Ethernet; it was not tried with current VNC clients."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "unverified",
+        "note": {
+          "tr": "WinCC flexible Sm@rtService seçeneği gerekir.",
+          "en": "Needs the WinCC flexible Sm@rtService option."
+        }
+      },
+      "sources": [
+        {
+          "title": "MP 377 operating instructions (Japanese), 09/2007",
+          "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:1fe56a50-460f-4e6d-8961-b00ed9e536b1/ba-bediengeraet-mp377-j.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.mp-377.touch-12",
+          "name": "MP 377 12\" Touch",
+          "size": {
+            "width": 335,
+            "height": 275,
+            "depth": 72,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-377",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "siemens.mp-377.key-12",
+          "name": "MP 377 12\" Key",
+          "size": {
+            "width": 483,
+            "height": 310,
+            "depth": 59,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-377",
+            "params": {
+              "keys": true
+            }
+          }
+        },
+        {
+          "id": "siemens.mp-377.touch-15",
+          "name": "MP 377 15\" Touch",
+          "size": {
+            "width": 400,
+            "height": 310,
+            "depth": 72,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-377",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "siemens.mp-377.touch-19",
+          "name": "MP 377 19\" Touch",
+          "size": {
+            "width": 483,
+            "height": 400,
+            "depth": 75,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 19,
+            "px_width": 1280,
+            "px_height": 1024
+          },
+          "ports": [
+            {
+              "kind": "mpi",
+              "count": 1,
+              "label": "X10/IF 1B"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "X20/X21"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-mp-377",
+            "params": {
+              "keys": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.ipc477e",
+      "name": "SIMATIC IPC477E",
+      "class": "ipc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Dokunmatik ekranlı panel bilgisayar. Önyüzde kapaklı bir USB portu vardır.",
+        "en": "Panel computer with a touch screen. A USB port sits behind a flap on the front."
+      },
+      "tools": [
+        "WinCC Advanced (TIA Portal)"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Yüklü yazılıma bağlıdır.",
+            "en": "Depends on the installed software."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelden model bilgisi okuyan belgeli bir yol bulunmadı; model elle seçilir.",
+            "en": "No documented way to read the model from the panel was found; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
+            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "requires_stop": true,
+          "note": {
+            "tr": "Windows bilgisayar olarak disk imajı alınması gerekir; yöntem doğrulanmadı.",
+            "en": "It needs a disk image like any Windows computer; the method is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Yüklü çalışma zamanı yazılımına bağlıdır; bu cihaz için denenmedi.",
+          "en": "Depends on the installed runtime; not tried on this device."
+        }
+      },
+      "sources": [
+        {
+          "title": "SIMATIC IPC477E, Betriebsanleitung, 10/2016",
+          "url": "https://cache.industry.siemens.com/dl/files/149/109742149/att_898482/v1/ipc477e_operating_instructions_deDE_de-DE.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.ipc477e.15",
+          "name": "IPC477E 15\"",
+          "size": {
+            "width": 415,
+            "height": 310,
+            "depth": 76.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC / 100-240 V AC",
+          "drawing": {
+            "template": "siemens-ipc477e",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu 6AV7241 ile başlar ve donanıma göre değişir. Üçüncü Ethernet ve iki seri port isteğe bağlıdır. İki DisplayPort çıkışı vardır. PCIe kartlı tip 106,1 mm derindir.",
+            "en": "The order code starts with 6AV7241 and varies with the hardware. A third Ethernet port and two serial ports are optional. It has two DisplayPort outputs. The type with a PCIe card is 106.1 mm deep."
+          }
+        },
+        {
+          "id": "siemens.ipc477e.19",
+          "name": "IPC477E 19\"",
+          "size": {
+            "width": 483,
+            "height": 337,
+            "depth": 76.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 19,
+            "px_width": 1366,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC / 100-240 V AC",
+          "drawing": {
+            "template": "siemens-ipc477e",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu 6AV7241 ile başlar ve donanıma göre değişir. Üçüncü Ethernet ve iki seri port isteğe bağlıdır. İki DisplayPort çıkışı vardır. PCIe kartlı tip 106,1 mm derindir.",
+            "en": "The order code starts with 6AV7241 and varies with the hardware. A third Ethernet port and two serial ports are optional. It has two DisplayPort outputs. The type with a PCIe card is 106.1 mm deep."
+          }
+        },
+        {
+          "id": "siemens.ipc477e.22",
+          "name": "IPC477E 22\"",
+          "size": {
+            "width": 560,
+            "height": 380,
+            "depth": 76.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 22,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC / 100-240 V AC",
+          "drawing": {
+            "template": "siemens-ipc477e",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sipariş kodu 6AV7241 ile başlar ve donanıma göre değişir. Üçüncü Ethernet ve iki seri port isteğe bağlıdır. İki DisplayPort çıkışı vardır. PCIe kartlı tip 106,1 mm derindir.",
+            "en": "The order code starts with 6AV7241 and varies with the hardware. A third Ethernet port and two serial ports are optional. It has two DisplayPort outputs. The type with a PCIe card is 106.1 mm deep."
+          }
+        }
+      ]
+    }
+  ]
+}

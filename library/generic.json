@@ -1,0 +1,44 @@
+{
+  "vendor": { "id": "generic", "name": "Diğer", "country": { "tr": "Herhangi", "en": "Any" } },
+  "families": [
+    {
+      "id": "generic.plc", "name": "Genel PLC", "class": "plc", "lifecycle": "active",
+      "summary": { "tr": "Kütüphanede bulunmayan kontrolcüler için.", "en": "For controllers that are not in the library." },
+      "tools": [], "languages": [], "protocols": [{ "name": "Modbus TCP", "port": 502 }],
+      "driver": "modbus", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "models": [
+        { "id": "generic.plc.compact", "name": "Kompakt PLC", "size": { "width": 130, "height": 100, "depth": 75, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "digital_inputs": 14, "digital_outputs": 10, "drawing": { "template": "generic-plc", "params": {} } },
+        { "id": "generic.plc.modular", "name": "Modüler PLC", "size": { "width": 60, "height": 130, "depth": 110, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 2, "label": "LAN" }], "drawing": { "template": "generic-plc", "params": { "modular": true } } }
+      ]
+    },
+    {
+      "id": "generic.hmi", "name": "Genel panel", "class": "hmi", "lifecycle": "active",
+      "summary": { "tr": "Kütüphanede bulunmayan operatör panelleri için.", "en": "For operator panels that are not in the library." },
+      "tools": [], "languages": [], "protocols": [{ "name": "VNC", "port": 5900 }],
+      "driver": "vnc", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "screen": { "method": "vnc", "port": 5900, "evidence": "unverified" },
+      "models": [
+        { "id": "generic.hmi.7", "name": "7 inç panel", "size": { "width": 200, "height": 146, "depth": 40, "confirmed": true }, "screen": { "inches": 7, "px_width": 800, "px_height": 480 }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "drawing": { "template": "generic-hmi", "params": {} } },
+        { "id": "generic.hmi.10", "name": "10 inç panel", "size": { "width": 271, "height": 213, "depth": 45, "confirmed": true }, "screen": { "inches": 10.1, "px_width": 1024, "px_height": 600 }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "drawing": { "template": "generic-hmi", "params": {} } }
+      ]
+    },
+    {
+      "id": "generic.ipc", "name": "Endüstriyel PC", "class": "ipc", "lifecycle": "active",
+      "summary": { "tr": "SCADA, HMI veya veri toplama bilgisayarı.", "en": "SCADA, HMI or data collection computer." },
+      "tools": [], "languages": [], "protocols": [], "driver": "tcp", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "screen": { "method": "vnc", "port": 5900, "evidence": "unverified" },
+      "models": [
+        { "id": "generic.ipc.box", "name": "Kutu PC", "size": { "width": 230, "height": 80, "depth": 180, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 2, "label": "LAN" }, { "kind": "usb_a", "count": 4, "label": "USB" }, { "kind": "hdmi", "count": 1, "label": "HDMI" }], "drawing": { "template": "generic-ipc", "params": {} } }
+      ]
+    },
+    {
+      "id": "generic.gateway", "name": "Ağ geçidi", "class": "gateway", "lifecycle": "active",
+      "summary": { "tr": "Seri hattı veya başka bir ağı Ethernet'e bağlayan cihaz.", "en": "Connects a serial line or another network to Ethernet." },
+      "tools": [], "languages": [], "protocols": [{ "name": "Modbus TCP", "port": 502 }],
+      "driver": "modbus", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "models": [
+        { "id": "generic.gateway.din", "name": "Ray tipi ağ geçidi", "size": { "width": 30, "height": 115, "depth": 85, "confirmed": true }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }, { "kind": "rs485", "count": 1, "label": "RS-485" }], "drawing": { "template": "generic-gateway", "params": {} } }
+      ]
+    }
+  ]
+}

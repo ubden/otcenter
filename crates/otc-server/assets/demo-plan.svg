@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" fill="none" stroke="#5b6870" stroke-width="3" stroke-linejoin="round">
+  <!-- Outer walls and rooms -->
+  <g stroke="#2f3a41" stroke-width="16" stroke-linecap="square">
+    <path d="M12 12H2388V1338H1960M1720 1338H12V12"/>
+    <path d="M1180 12V300M1180 520V624M1180 736V800M12 800H420M600 800H1500M1700 800H2388M880 800V960M880 1120V1338"/>
+  </g>
+  <!-- Doors -->
+  <g stroke="#8b979e">
+    <path d="M420 800V980A180 180 0 0 0 600 800"/><path d="M880 960H1040A160 160 0 0 1 880 1120"/>
+    <path d="M1500 800V1000A200 200 0 0 0 1700 800"/><path d="M1720 1338V1218M1960 1338V1218" stroke-dasharray="14 10"/>
+  </g>
+  <!-- Tanks and pipes of the filling hall -->
+  <g>
+    <circle cx="170" cy="170" r="95"/><circle cx="170" cy="170" r="22"/><circle cx="400" cy="170" r="95"/><circle cx="400" cy="170" r="22"/>
+    <circle cx="630" cy="170" r="95"/><circle cx="630" cy="170" r="22"/>
+    <path d="M170 265V320H630V265M400 265V400" stroke-width="5"/>
+  </g>
+  <!-- Conveyor from filling through packing -->
+  <g>
+    <path d="M60 640H1180M60 720H1180M1180 640H2060V720H1180" />
+    <path d="M100 640V720M160 640V720M220 640V720M280 640V720M340 640V720M400 640V720M460 640V720M520 640V720M580 640V720M640 640V720M700 640V720M760 640V720M820 640V720M880 640V720M940 640V720M1000 640V720M1060 640V720M1120 640V720M1240 640V720M1300 640V720M1360 640V720M1420 640V720M1480 640V720M1540 640V720M1600 640V720M1660 640V720M1720 640V720M1780 640V720M1840 640V720M1900 640V720M1960 640V720M2020 640V720" stroke="#a9b3b9" stroke-width="2"/>
+  </g>
+  <!-- Filling carousel and capping machine -->
+  <circle cx="400" cy="500" r="100"/><circle cx="400" cy="500" r="64"/>
+  <path d="M400 400V436M400 564V600M300 500H336M464 500H500M329 429L355 455M445 545L471 571M471 429L445 455M355 545L329 571"/>
+  <rect x="800" y="420" width="200" height="180" rx="8"/><circle cx="860" cy="510" r="34"/><circle cx="940" cy="510" r="34"/>
+  <!-- Labeller, robot cell with fence, pallets -->
+  <rect x="1330" y="420" width="190" height="180" rx="8"/><path d="M1330 480H1520M1390 420V600"/>
+  <rect x="1880" y="80" width="430" height="520" stroke-dasharray="18 12"/><circle cx="2090" cy="350" r="56"/><circle cx="2090" cy="350" r="150" stroke="#a9b3b9" stroke-dasharray="6 10"/><path d="M2090 350L2010 230L2120 170" stroke-width="22" stroke-linecap="round" stroke="#8b979e"/>
+  <rect x="1910" y="470" width="120" height="100"/><rect x="2160" y="470" width="120" height="100"/><path d="M1910 495H2030M1910 520H2030M1910 545H2030M2160 495H2280M2160 520H2280M2160 545H2280" stroke="#a9b3b9"/>
+  <!-- Switchgear, transformers, compressors -->
+  <path d="M60 860H380V950H60ZM124 860V950M188 860V950M252 860V950M316 860V950"/>
+  <rect x="60" y="1200" width="150" height="100"/><circle cx="110" cy="1250" r="32"/><circle cx="155" cy="1250" r="32"/><rect x="240" y="1200" width="150" height="100"/><circle cx="290" cy="1250" r="32"/><circle cx="335" cy="1250" r="32"/>
+  <rect x="640" y="860" width="170" height="90" rx="45"/><rect x="640" y="1200" width="170" height="90" rx="45"/>
+  <!-- Storage racks -->
+  <path d="M1120 900H1420V960H1120ZM1120 1010H1420V1070H1120ZM1120 1120H1420V1180H1120ZM1120 1230H1420V1290H1120ZM1800 900H2300V960H1800ZM1800 1010H2300V1070H1800ZM1800 1120H2300V1180H1800Z"/>
+  <path d="M1220 900V960M1320 900V960M1220 1010V1070M1320 1010V1070M1220 1120V1180M1320 1120V1180M1220 1230V1290M1320 1230V1290M1900 900V960M2000 900V960M2100 900V960M2200 900V960M1900 1010V1070M2000 1010V1070M2100 1010V1070M2200 1010V1070M1900 1120V1180M2000 1120V1180M2100 1120V1180M2200 1120V1180" stroke="#a9b3b9"/>
+</svg>

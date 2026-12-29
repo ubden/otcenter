@@ -1,0 +1,127 @@
+//! JSON API under `/api/v1`.
+
+mod account;
+pub(crate) mod areas;
+mod devices;
+mod events;
+mod setup;
+
+use axum::{
+    Json, Router,
+    extract::{DefaultBodyLimit, Path, State},
+    http::{HeaderMap, StatusCode, header},
+    middleware,
+    response::{IntoResponse, Response},
+    routing::{get, patch, post, put},
+};
+use otc_core::DriverInfo;
+
+use crate::{
+    App,
+    auth::{Engineer, Viewer},
+    demo::{self, DemoAction, DemoDevice},
+    error::ApiResult,
+    live, web,
+};
+
+/// Floor plans are photos or exports of drawings; everything else is small.
+const PLAN_LIMIT: usize = 20 * 1024 * 1024;
+
+pub fn router(app: App) -> Router {
+    let api = Router::new()
+        .route("/state", get(setup::state))
+        .route("/setup", post(setup::setup))
+        .route("/auth/login", post(account::login))
+        .route("/auth/logout", post(account::logout))
+        .route("/auth/password", post(account::change_own_password))
+        .route("/users", get(account::list).post(account::create))
+        .route("/users/{id}", patch(account::update))
+        .route("/users/{id}/password", post(account::set_password))
+        .route("/recovery-code", post(account::new_recovery_code))
+        .route("/library", get(library))
+        .route("/drivers", get(drivers))
+        .route("/areas", get(areas::list).post(areas::create))
+        .route("/areas/{id}", patch(areas::rename).delete(areas::remove))
+        .route(
+            "/areas/{id}/plan",
+            put(areas::set_plan)
+                .layer(DefaultBodyLimit::max(PLAN_LIMIT))
+                .patch(areas::resize_plan)
+                .delete(areas::remove_plan),
+        )
+        .route("/plans/{hash}", get(areas::plan))
+        .route("/devices", get(devices::list).post(devices::create))
+        .route("/devices/test", post(devices::test))
+        .route(
+            "/devices/{id}",
+            get(devices::one)
+                .put(devices::update)
+                .delete(devices::remove),
+        )
+        .route("/devices/{id}/password", put(devices::set_password))
+        .route("/devices/{id}/check", post(devices::check))
+        .route("/devices/{id}/samples", get(devices::samples))
+        .route("/placements", get(devices::placements).post(devices::place))
+        .route("/status", get(devices::statuses))
+        .route("/events", get(events::list))
+        .route("/events/{id}/ack", post(events::acknowledge))
+        .route("/audit", get(events::audit_list))
+        .route("/audit/verify", get(events::audit_verify))
+        .route("/demo", get(demo_list).post(demo_install))
+        .route("/demo/{host}", post(demo_act))
+        .route("/live", get(live::upgrade))
+        .layer(DefaultBodyLimit::max(1024 * 1024));
+    Router::new()
+        .nest("/api/v1", api)
+        .fallback(web::ui)
+        .layer(middleware::from_fn(web::protect))
+        .with_state(app)
+}
+
+async fn library(State(app): State<App>, _: Viewer, headers: HeaderMap) -> Response {
+    let same = headers
+        .get(header::IF_NONE_MATCH)
+        .is_some_and(|v| v.as_bytes() == app.library.etag.as_bytes());
+    let tag = [
+        (header::ETAG, app.library.etag.clone()),
+        (header::CACHE_CONTROL, "private, no-cache".into()),
+    ];
+    if same {
+        return (StatusCode::NOT_MODIFIED, tag).into_response();
+    }
+    (
+        tag,
+        [(header::CONTENT_TYPE, "application/json")],
+        app.library.json.clone(),
+    )
+        .into_response()
+}
+
+async fn drivers(_: Viewer) -> Json<Vec<DriverInfo>> {
+    Json(otc_drivers::all().iter().map(|d| d.info()).collect())
+}
+
+async fn demo_list(State(app): State<App>, _: Viewer) -> Json<Vec<DemoDevice>> {
+    Json(demo::list(&app))
+}
+
+async fn demo_install(State(app): State<App>, Engineer(user): Engineer) -> ApiResult<StatusCode> {
+    demo::install(&app).await?;
+    app.db
+        .run(move |c| {
+            otc_store::audit(c, &user.username, "demo.install", "", serde_json::json!({}))
+        })
+        .await?;
+    app.publish(live::Live::Inventory);
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn demo_act(
+    State(app): State<App>,
+    _: Engineer,
+    Path(host): Path<String>,
+    Json(action): Json<DemoAction>,
+) -> ApiResult<StatusCode> {
+    demo::act(&app, &host, action)?;
+    Ok(StatusCode::NO_CONTENT)
+}

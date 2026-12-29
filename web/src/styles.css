@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans/wght.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "@xyflow/react/dist/base.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * High performance HMI palette: a healthy plant is grey. Colour is kept for
+ * what needs a person, and every state also has its own shape.
+ */
+:root {
+  --bg: #e9ecee;
+  --panel: #ffffff;
+  --raised: #f5f7f8;
+  --line: #d3d8dc;
+  --line-strong: #aeb7be;
+  --ink: #171c20;
+  --ink-2: #47525a;
+  --ink-3: #67727a;
+  --accent: #2456c7;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4ebfa;
+  --ok: #55705f;
+  --warn: #a15c00;
+  --warn-soft: #fbefd9;
+  --fault: #c02a22;
+  --fault-soft: #fbe5e3;
+  --offline: #7a3e9d;
+  --offline-soft: #f2e7f8;
+  --rail: #b9c1c6;
+  --rail-dark: #8d979e;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: #121518;
+  --panel: #1b1f23;
+  --raised: #23282d;
+  --line: #31383e;
+  --line-strong: #4d5860;
+  --ink: #e8ecee;
+  --ink-2: #b4bdc4;
+  --ink-3: #8e99a1;
+  --accent: #82a5ff;
+  --accent-ink: #0d1830;
+  --accent-soft: #22304f;
+  --ok: #93b5a1;
+  --warn: #f2ad47;
+  --warn-soft: #3a2c14;
+  --fault: #ff7067;
+  --fault-soft: #431f1d;
+  --offline: #cb96ea;
+  --offline-soft: #35213f;
+  --rail: #3c454c;
+  --rail-dark: #262c31;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-fault: var(--fault);
+  --color-fault-soft: var(--fault-soft);
+  --color-offline: var(--offline);
+  --color-offline-soft: var(--offline-soft);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    font-feature-settings: "ss01";
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  dialog::backdrop {
+    background: rgb(10 14 18 / 0.5);
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* A DIN rail behind the devices of one area. */
+.din-rail {
+  background: linear-gradient(
+    var(--rail-dark) 0 2px,
+    var(--rail) 2px 6px,
+    color-mix(in srgb, var(--rail) 78%, white) 6px 8px,
+    var(--rail) 8px 14px,
+    var(--rail-dark) 14px 16px
+  );
+  border-radius: 2px;
+}
+
+/* React Flow in the colours of the program. */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-selectionrect-border: 1px solid var(--accent);
+  --xy-selectionrect-background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.react-flow__attribution {
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 9px;
+}
+.react-flow__attribution a {
+  color: inherit;
+}
+.react-flow__node.selected .device-frame {
+  outline: calc(2px * var(--inv, 1)) solid var(--accent);
+  outline-offset: calc(3px * var(--inv, 1));
+}
+/* Captions keep their size on the screen while the drawing is zoomed. */
+.device-caption {
+  font-size: calc(12px * var(--inv, 1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast-in {
+    animation: toast-in 160ms ease-out;
+  }
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

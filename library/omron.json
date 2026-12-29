@@ -1,0 +1,6159 @@
+{
+  "vendor": {
+    "id": "omron",
+    "name": "Omron",
+    "country": {
+      "tr": "Japonya",
+      "en": "Japan"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "omron.cpm1a",
+      "name": "CPM1A",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "10 ile 40 noktalı eski kompakt PLC. Yalnızca çevre birimi portu vardır, ağ arayüzü yoktur.",
+        "en": "Old compact PLC with 10 to 40 points. It has only a peripheral port and no network interface."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur.",
+            "en": "There is no network interface."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur; seri Host Link sürücüsü sunulmaz.",
+            "en": "There is no network interface; no serial Host Link driver is offered."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile seri porttan alınır, dosya OTCenter'a eklenir.",
+            "en": "Uploaded over the serial port with CX-Programmer, then the file is added to OTCenter."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır.",
+            "en": "Written with CX-Programmer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu bulunmadı.",
+            "en": "No way to take a full device image was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "CPM1A/CPM2A catalogue, Italian edition (RS copy)",
+          "url": "https://docs.rs-online.com/ee57/0900766b8012f80b.pdf"
+        },
+        {
+          "title": "CPM1A Operation Manual (mirror, search excerpt only)",
+          "url": "https://caraudio.manualsonline.com/manuals/mfg/omron/cpm1a_1.html?p=33"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cpm1a.10cdr-a",
+          "name": "CPM1A-10CDR-A",
+          "order_code": "CPM1A-10CDR-A-V1",
+          "size": {
+            "width": 66,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm1a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "ERR/ALM",
+                "COMM"
+              ],
+              "peripheral_port": true,
+              "expansion": false
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik ve derinlik belge alıntısından alındı; yükseklik tahmindir. DC beslemeli tipler 50 mm derindir.",
+            "en": "The peripheral port uses a special connector and is not in the port list. Width and depth come from a document excerpt; the height is an estimate. DC supplied types are 50 mm deep."
+          }
+        },
+        {
+          "id": "omron.cpm1a.20cdr-a",
+          "name": "CPM1A-20CDR-A",
+          "order_code": "CPM1A-20CDR-A-V1",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm1a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "ERR/ALM",
+                "COMM"
+              ],
+              "peripheral_port": true,
+              "expansion": false
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik ve derinlik belge alıntısından alındı; yükseklik tahmindir. DC beslemeli tipler 50 mm derindir.",
+            "en": "The peripheral port uses a special connector and is not in the port list. Width and depth come from a document excerpt; the height is an estimate. DC supplied types are 50 mm deep."
+          }
+        },
+        {
+          "id": "omron.cpm1a.30cdr-a",
+          "name": "CPM1A-30CDR-A",
+          "order_code": "CPM1A-30CDR-A-V1",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm1a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "ERR/ALM",
+                "COMM"
+              ],
+              "peripheral_port": true,
+              "expansion": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik ve derinlik belge alıntısından alındı; yükseklik tahmindir. DC beslemeli tipler 50 mm derindir.",
+            "en": "The peripheral port uses a special connector and is not in the port list. Width and depth come from a document excerpt; the height is an estimate. DC supplied types are 50 mm deep."
+          }
+        },
+        {
+          "id": "omron.cpm1a.40cdr-a",
+          "name": "CPM1A-40CDR-A",
+          "order_code": "CPM1A-40CDR-A-V1",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm1a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "ERR/ALM",
+                "COMM"
+              ],
+              "peripheral_port": true,
+              "expansion": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik ve derinlik belge alıntısından alındı; yükseklik tahmindir. DC beslemeli tipler 50 mm derindir.",
+            "en": "The peripheral port uses a special connector and is not in the port list. Width and depth come from a document excerpt; the height is an estimate. DC supplied types are 50 mm deep."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cpm2a",
+      "name": "CPM2A",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "20 ile 60 noktalı eski kompakt PLC. Çevre birimi portu ve RS-232C portu vardır.",
+        "en": "Old compact PLC with 20 to 60 points. It has a peripheral port and an RS-232C port."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur.",
+            "en": "There is no network interface."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur; seri Host Link sürücüsü sunulmaz.",
+            "en": "There is no network interface; no serial Host Link driver is offered."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile seri porttan alınır, dosya OTCenter'a eklenir.",
+            "en": "Uploaded over the serial port with CX-Programmer, then the file is added to OTCenter."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır.",
+            "en": "Written with CX-Programmer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu bulunmadı.",
+            "en": "No way to take a full device image was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "CPM1A/CPM2A catalogue, Italian edition (RS copy)",
+          "url": "https://docs.rs-online.com/ee57/0900766b8012f80b.pdf"
+        },
+        {
+          "title": "CPM2A overview (mirror, search excerpt only)",
+          "url": "https://www.omo-ic.com/pdf/723623/CPM2A-60CDR-A/P1-P3.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cpm2a.20cdr-a",
+          "name": "CPM2A-20CDR-A",
+          "order_code": "CPM2A-20CDR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm2a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "COMM",
+                "ERR/ALM"
+              ],
+              "peripheral_port": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Ölçü ikinci el sayfaların arama alıntısından alındı, üretici belgesinde okunmadı.",
+            "en": "The peripheral port uses a special connector and is not in the port list. The size comes from search excerpts of secondary pages, not read in a vendor document."
+          }
+        },
+        {
+          "id": "omron.cpm2a.30cdr-a",
+          "name": "CPM2A-30CDR-A",
+          "order_code": "CPM2A-30CDR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm2a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "COMM",
+                "ERR/ALM"
+              ],
+              "peripheral_port": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Ölçü ikinci el sayfaların arama alıntısından alındı, üretici belgesinde okunmadı.",
+            "en": "The peripheral port uses a special connector and is not in the port list. The size comes from search excerpts of secondary pages, not read in a vendor document."
+          }
+        },
+        {
+          "id": "omron.cpm2a.40cdr-a",
+          "name": "CPM2A-40CDR-A",
+          "order_code": "CPM2A-40CDR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm2a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "COMM",
+                "ERR/ALM"
+              ],
+              "peripheral_port": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik tahmindir; yükseklik ikinci el alıntıdan alındı.",
+            "en": "The peripheral port uses a special connector and is not in the port list. The width is an estimate; the height comes from a secondary excerpt."
+          }
+        },
+        {
+          "id": "omron.cpm2a.60cdr-a",
+          "name": "CPM2A-60CDR-A",
+          "order_code": "CPM2A-60CDR-A",
+          "size": {
+            "width": 195,
+            "height": 90,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cpm2a",
+            "params": {
+              "leds": [
+                "PWR",
+                "RUN",
+                "COMM",
+                "ERR/ALM"
+              ],
+              "peripheral_port": true
+            }
+          },
+          "note": {
+            "tr": "Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Genişlik tahmindir; yükseklik ikinci el alıntıdan alındı.",
+            "en": "The peripheral port uses a special connector and is not in the port list. The width is an estimate; the height comes from a secondary excerpt."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cp1e",
+      "name": "CP1E",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "10 ile 60 noktalı ekonomik kompakt PLC. Omron yerine CP2E ailesini önerir.",
+        "en": "Low-cost compact PLC with 10 to 60 points. Omron offers the CP2E family as its replacement."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri port veya opsiyon kartı olan tiplerde.",
+            "en": "On types with a serial port or option board."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "Yalnızca N30, N40 ve N60 tiplerinde CP1W-CIF41 kartıyla.",
+            "en": "Only on N30, N40 and N60 types with the CP1W-CIF41 board."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0501 returns the model name and internal version. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0601 returns mode, battery state and error codes. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-One içindeki PLC Backup Tool ile alınır; ünite desteği Omron tablosundan denetlenmelidir.",
+            "en": "Taken with the PLC Backup Tool in CX-One; check unit support in the Omron table."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "P150 From CP1E to CP2E Replacement Guide",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/p150_from_cp1e_to_cp2e_replacement_guide_en.pdf"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cp1e.e10dr-a",
+          "name": "CP1E-E10",
+          "order_code": "CP1E-E10DR-A",
+          "size": {
+            "width": 66,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.e20sdr-a",
+          "name": "CP1E-E20S",
+          "order_code": "CP1E-E20SDR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 79,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "14 noktalı E14SDR-A aynı gövdededir. Seri portu yoktur. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The 14 point E14SDR-A uses the same body. It has no serial port. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n14dr-a",
+          "name": "CP1E-N14",
+          "order_code": "CP1E-N14DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n20dr-a",
+          "name": "CP1E-N20",
+          "order_code": "CP1E-N20DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n30dr-a",
+          "name": "CP1E-N30",
+          "order_code": "CP1E-N30DR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n40dr-a",
+          "name": "CP1E-N40",
+          "order_code": "CP1E-N40DR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n60dr-a",
+          "name": "CP1E-N60",
+          "order_code": "CP1E-N60DR-A",
+          "size": {
+            "width": 195,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1e.n30s1dr-a",
+          "name": "CP1E-N30S1",
+          "order_code": "CP1E-N30S1DR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 79,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-485"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "S tipinde RS-485 portu yoktur. 40 ve 60 noktalı tipler 150 ve 195 mm geniştir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The S type has no RS-485 port. The 40 and 60 point types are 150 and 195 mm wide. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cp1l",
+      "name": "CP1L",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "10 ile 60 noktalı kompakt PLC. L ve M tiplerinde USB, EL ve EM tiplerinde Ethernet vardır.",
+        "en": "Compact PLC with 10 to 60 points. L and M types have USB, EL and EM types have Ethernet."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri opsiyon kartıyla.",
+            "en": "With a serial option board."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "FINS 0501 returns the model name and internal version. Types other than EL and EM need a network board."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "FINS 0601 returns mode, battery state and error codes. Types other than EL and EM need a network board."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Types other than EL and EM need a network board."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Types other than EL and EM need a network board."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-One içindeki PLC Backup Tool ile alınır; ünite desteği Omron tablosundan denetlenmelidir.",
+            "en": "Taken with the PLC Backup Tool in CX-One; check unit support in the Omron table."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "CP1L catalogue, Chinese edition (RS copy)",
+          "url": "https://docs.rs-online.com/c925/A700000009832932.pdf"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cp1l.l10dr-a",
+          "name": "CP1L-L10",
+          "order_code": "CP1L-L10DR-A",
+          "size": {
+            "width": 66,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.l14dr-a",
+          "name": "CP1L-L14",
+          "order_code": "CP1L-L14DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.l20dr-a",
+          "name": "CP1L-L20",
+          "order_code": "CP1L-L20DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.m30dr-a",
+          "name": "CP1L-M30",
+          "order_code": "CP1L-M30DR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.m40dr-a",
+          "name": "CP1L-M40",
+          "order_code": "CP1L-M40DR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.m60dr-a",
+          "name": "CP1L-M60",
+          "order_code": "CP1L-M60DR-A",
+          "size": {
+            "width": 195,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.el20dr-d",
+          "name": "CP1L-EL20",
+          "order_code": "CP1L-EL20DR-D",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.em30dr-d",
+          "name": "CP1L-EM30",
+          "order_code": "CP1L-EM30DR-D",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1l.em40dr-d",
+          "name": "CP1L-EM40",
+          "order_code": "CP1L-EM40DR-D",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-cp1l",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Yükseklik gövdeye aittir; bağlantı kulaklarıyla toplam 110 mm'dir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The height is the body; it is 110 mm with the mounting tabs. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cp1h",
+      "name": "CP1H",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Darbe çıkışı ve hızlı sayıcısı güçlü 40 noktalı kompakt PLC. XA tipinde analog giriş ve çıkış da vardır.",
+        "en": "40 point compact PLC with strong pulse outputs and counters. The XA type also has analog inputs and outputs."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri opsiyon kartıyla.",
+            "en": "With a serial option board."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0501 returns the model name and internal version. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0601 returns mode, battery state and error codes. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Networking needs an Ethernet option board or unit."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-One içindeki PLC Backup Tool ile alınır; ünite desteği Omron tablosundan denetlenmelidir.",
+            "en": "Taken with the PLC Backup Tool in CX-One; check unit support in the Omron table."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "CP1H data sheet (Mouser copy, search excerpt only)",
+          "url": "https://www.mouser.com/datasheet/2/307/CP1H_datasheet_en_200803-1889900.pdf"
+        },
+        {
+          "title": "CP1L catalogue, Chinese edition (RS copy)",
+          "url": "https://docs.rs-online.com/c925/A700000009832932.pdf"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cp1h.x40dr-a",
+          "name": "CP1H-X40",
+          "order_code": "CP1H-X40DR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1h",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2,
+              "seven_segment": 2,
+              "analog": false,
+              "line_driver": false
+            }
+          },
+          "note": {
+            "tr": "Arama alıntısındaki 40 noktalı tip ölçüsü 110 x 150 x 85 mm'dir (YxGxD). Burada gövde yüksekliği 90 mm varsayıldı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The search excerpt gives 110 x 150 x 85 mm (HxWxD) for a 40 point type. A body height of 90 mm is assumed here. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1h.xa40dr-a",
+          "name": "CP1H-XA40",
+          "order_code": "CP1H-XA40DR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp1h",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2,
+              "seven_segment": 2,
+              "analog": true,
+              "line_driver": false
+            }
+          },
+          "note": {
+            "tr": "Arama alıntısındaki 40 noktalı tip ölçüsü 110 x 150 x 85 mm'dir (YxGxD). Burada gövde yüksekliği 90 mm varsayıldı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The search excerpt gives 110 x 150 x 85 mm (HxWxD) for a 40 point type. A body height of 90 mm is assumed here. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp1h.y20dt-d",
+          "name": "CP1H-Y20",
+          "order_code": "CP1H-Y20DT-D",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 85,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "EXP"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-cp1h",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2,
+              "seven_segment": 2,
+              "analog": false,
+              "line_driver": true
+            }
+          },
+          "note": {
+            "tr": "Arama alıntısındaki 40 noktalı tip ölçüsü 110 x 150 x 85 mm'dir (YxGxD). Burada gövde yüksekliği 90 mm varsayıldı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The search excerpt gives 110 x 150 x 85 mm (HxWxD) for a 40 point type. A body height of 90 mm is assumed here. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cp2e",
+      "name": "CP2E",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "CP1E yerine geçen kompakt PLC. N tipinde yerleşik Ethernet, E ve S tiplerinde seri port vardır.",
+        "en": "Compact PLC that replaces CP1E. N types have built-in Ethernet, E and S types have serial ports."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "Yalnızca N tipinde.",
+            "en": "N types only."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri port veya opsiyon kartıyla.",
+            "en": "With a serial port or option board."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
+            "en": "FINS 0501 returns the model name and internal version. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
+            "en": "FINS 0601 returns mode, battery state and error codes. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-One içindeki PLC Backup Tool ile alınır; ünite desteği Omron tablosundan denetlenmelidir.",
+            "en": "Taken with the PLC Backup Tool in CX-One; check unit support in the Omron table."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "P150 From CP1E to CP2E Replacement Guide",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/p150_from_cp1e_to_cp2e_replacement_guide_en.pdf"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cp2e.e20dr-a",
+          "name": "CP2E-E20",
+          "order_code": "CP2E-E20DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "E14 86, E30 130, E40 150 ve E60 195 mm geniştir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "E14 is 86, E30 130, E40 150 and E60 195 mm wide. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.s30dr-a",
+          "name": "CP2E-S30",
+          "order_code": "CP2E-S30DR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-485"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 0
+            }
+          },
+          "note": {
+            "tr": "S40 150, S60 195 mm geniştir. Kesin sipariş kodu eki doğrulanmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "S40 is 150 and S60 195 mm wide. The exact order code suffix is not confirmed. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.n14dr-a",
+          "name": "CP2E-N14",
+          "order_code": "CP2E-N14DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.n20dr-a",
+          "name": "CP2E-N20",
+          "order_code": "CP2E-N20DR-A",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.n30dr-a",
+          "name": "CP2E-N30",
+          "order_code": "CP2E-N30DR-A",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "ETHERNET"
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu sayısı genel ürün bilgisidir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The number of Ethernet ports is general product knowledge. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.n40dr-a",
+          "name": "CP2E-N40",
+          "order_code": "CP2E-N40DR-A",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "ETHERNET"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu sayısı genel ürün bilgisidir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The number of Ethernet ports is general product knowledge. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cp2e.n60dr-a",
+          "name": "CP2E-N60",
+          "order_code": "CP2E-N60DR-A",
+          "size": {
+            "width": 195,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "ETHERNET"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 VAC",
+          "drawing": {
+            "template": "omron-cp2e",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu sayısı genel ürün bilgisidir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The number of Ethernet ports is general product knowledge. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cj1",
+      "name": "CJ1",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Rafsız, yan yana takılan modüler PLC; CJ2 ailesinin öncülüdür.",
+        "en": "Modular PLC without a backplane; predecessor of the CJ2 family."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818,
+          "note": {
+            "tr": "EIP21 ünitesiyle.",
+            "en": "With an EIP21 unit."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0501 returns the model name and internal version. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0601 returns mode, battery state and error codes. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hafıza kartına kolay yedek: DIP 7 açıkken kart güç düğmesi 3 saniye basılı tutulur. BACKUP adlı dosyalar oluşur.",
+            "en": "Simple backup to the memory card: with DIP 7 on, hold the card power switch for 3 seconds. Files named BACKUP are written."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "W394 CS1/CJ1/NSJ Programming Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w394_cs1_cj1_nsj_series_programmable_controllers_programming_manual_en.pdf?v=1"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cj1.m-cpu13",
+          "name": "CJ1M-CPU13",
+          "order_code": "CJ1M-CPU13",
+          "size": {
+            "width": 31,
+            "height": 90,
+            "depth": 65,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj1",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ],
+              "peripheral_port": true,
+              "io_connector": false
+            }
+          },
+          "note": {
+            "tr": "CPU11 ve CPU12 aynı yüzle çizilir. Ölçü tahmindir, belgeden okunmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "CPU11 and CPU12 are drawn with the same front. The size is an estimate, not read in a document. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cj1.m-cpu23",
+          "name": "CJ1M-CPU23",
+          "order_code": "CJ1M-CPU23",
+          "size": {
+            "width": 49,
+            "height": 90,
+            "depth": 65,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "drawing": {
+            "template": "omron-cj1",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ],
+              "peripheral_port": true,
+              "io_connector": true
+            }
+          },
+          "note": {
+            "tr": "CPU21 ve CPU22 aynı yüzle çizilir. Yerleşik giriş ve çıkış sayısı genel ürün bilgisidir. Ölçü tahmindir, belgeden okunmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "CPU21 and CPU22 are drawn with the same front. The built-in input and output counts are general product knowledge. The size is an estimate, not read in a document. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.cj1.h-cpu66h",
+          "name": "CJ1H-CPU66H",
+          "order_code": "CJ1H-CPU66H",
+          "size": {
+            "width": 62,
+            "height": 90,
+            "depth": 65,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj1",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ],
+              "peripheral_port": true,
+              "io_connector": false
+            }
+          },
+          "note": {
+            "tr": "CJ1G-CPU42H ile CPU45H ve CJ1H-CPU65H aynı yüzle çizilir. Ölçü tahmindir, belgeden okunmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "CJ1G-CPU42H to CPU45H and CJ1H-CPU65H are drawn with the same front. The size is an estimate, not read in a document. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cj2",
+      "name": "CJ2",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Rafsız modüler PLC. EIP ekli CJ2H ve CJ2M-CPU3 tiplerinde yerleşik EtherNet/IP vardır.",
+        "en": "Modular PLC without a backplane. CJ2H with the EIP suffix and CJ2M-CPU3 types have built-in EtherNet/IP."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Hafıza kartına erişim; EtherNet/IP bölümünde ayarlanır.",
+            "en": "Access to the memory card; set in the EtherNet/IP section."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
+            "en": "FINS 0501 returns the model name and internal version. Types without a built-in port need a communication unit."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
+            "en": "FINS 0601 returns mode, battery state and error codes. Types without a built-in port need a communication unit."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Types without a built-in port need a communication unit."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Types without a built-in port need a communication unit."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hafıza kartına kolay yedek: DIP 7 açıkken kart güç düğmesi 3 saniye basılı tutulur. BACKUP adlı dosyalar oluşur.",
+            "en": "Simple backup to the memory card: with DIP 7 on, hold the card power switch for 3 seconds. Files named BACKUP are written."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "W472 CJ2 CPU Unit Hardware User's Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w472_cj2_cpu_units_hardware_users_manual_en.pdf?v=1"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        },
+        {
+          "title": "CJ2M EtherNet/IP functions (manual mirror)",
+          "url": "https://cellphone.manualsonline.com/manuals/mfg/omron/cj2mcpu3.html?p=331"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cj2.h-cpu68",
+          "name": "CJ2H-CPU68",
+          "order_code": "CJ2H-CPU68",
+          "size": {
+            "width": 49,
+            "height": 90,
+            "depth": 65,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj2",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ]
+            }
+          },
+          "note": {
+            "tr": "CPU64 ile CPU67 aynı yüze sahiptir.",
+            "en": "CPU64 to CPU67 have the same front."
+          }
+        },
+        {
+          "id": "omron.cj2.h-cpu68-eip",
+          "name": "CJ2H-CPU68-EIP",
+          "order_code": "CJ2H-CPU68-EIP",
+          "size": {
+            "width": 80,
+            "height": 90,
+            "depth": 65,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherNet/IP"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj2",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ],
+              "net_leds": [
+                "MS",
+                "NS",
+                "COMM",
+                "100M",
+                "10M"
+              ],
+              "seven_segment": true
+            }
+          },
+          "note": {
+            "tr": "CPU64-EIP ile CPU67-EIP aynı yüze sahiptir.",
+            "en": "CPU64-EIP to CPU67-EIP have the same front."
+          }
+        },
+        {
+          "id": "omron.cj2.m-cpu15",
+          "name": "CJ2M-CPU15",
+          "order_code": "CJ2M-CPU15",
+          "size": {
+            "width": 31,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj2",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "COMM",
+                "BKUP"
+              ]
+            }
+          },
+          "note": {
+            "tr": "CPU11 ile CPU14 aynı yüze sahiptir.",
+            "en": "CPU11 to CPU14 have the same front."
+          }
+        },
+        {
+          "id": "omron.cj2.m-cpu35",
+          "name": "CJ2M-CPU35",
+          "order_code": "CJ2M-CPU35",
+          "size": {
+            "width": 62,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherNet/IP"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cj2",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "PRPHL",
+                "BKUP"
+              ],
+              "net_leds": [
+                "MS",
+                "NS",
+                "COMM",
+                "100M",
+                "10M"
+              ],
+              "seven_segment": true,
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "Seri port, opsiyon kartı yuvasına takılan kartla gelir. CPU31 ile CPU34 aynı yüze sahiptir.",
+            "en": "The serial port comes with a board in the option slot. CPU31 to CPU34 have the same front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.cs1",
+      "name": "CS1",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Rafa vidalanan büyük modüler PLC. Yerleşik Ethernet yoktur.",
+        "en": "Large modular PLC screwed to a backplane. It has no built-in Ethernet."
+      },
+      "tools": [
+        "CX-Programmer (CX-One)"
+      ],
+      "languages": [
+        "LD",
+        "IL",
+        "FB",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818,
+          "note": {
+            "tr": "EIP21 ünitesiyle.",
+            "en": "With an EIP21 unit."
+          }
+        }
+      ],
+      "driver": "fins",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0501 model adını ve iç sürümü verir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0501 returns the model name and internal version. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0601 çalışma kipini, pil durumunu ve hata kodlarını verir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0601 returns mode, battery state and error codes. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. No built-in Ethernet; an ETN or EIP communication unit is needed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Programmer ile yazılır. OTCenter FINS ile program yazmaz.",
+            "en": "Written with CX-Programmer. OTCenter does not write programs over FINS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hafıza kartına kolay yedek: DIP 7 açıkken kart güç düğmesi 3 saniye basılı tutulur. BACKUP adlı dosyalar oluşur.",
+            "en": "Simple backup to the memory card: with DIP 7 on, hold the card power switch for 3 seconds. Files named BACKUP are written."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "cxp"
+      ],
+      "sources": [
+        {
+          "title": "W339 CS1G/H CPU Units Operation Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w339_cs1g_h_cpu_units_operation_manual_en.pdf"
+        },
+        {
+          "title": "W342 CS/CJ/CP/NSJ Communications Commands Reference Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf?v=1790943010"
+        },
+        {
+          "title": "W394 CS1/CJ1/NSJ Programming Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w394_cs1_cj1_nsj_series_programmable_controllers_programming_manual_en.pdf?v=1"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.cs1.g-cpu45h",
+          "name": "CS1G-CPU45H",
+          "order_code": "CS1G-CPU45H",
+          "size": {
+            "width": 64,
+            "height": 130,
+            "depth": 123,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cs1",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "BKUP",
+                "PRPHL",
+                "COMM"
+              ],
+              "card_leds": [
+                "MCPWR",
+                "BUSY"
+              ],
+              "peripheral_port": true,
+              "inner_board": true
+            }
+          },
+          "note": {
+            "tr": "CPU42H, CPU43H ve CPU44H aynı yüze sahiptir. Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "CPU42H, CPU43H and CPU44H have the same front. The peripheral port uses a special connector and is not in the port list. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "omron.cs1.h-cpu67h",
+          "name": "CS1H-CPU67H",
+          "order_code": "CS1H-CPU67H",
+          "size": {
+            "width": 64,
+            "height": 130,
+            "depth": 123,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT"
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-cs1",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR/ALM",
+                "INH",
+                "BKUP",
+                "PRPHL",
+                "COMM"
+              ],
+              "card_leds": [
+                "MCPWR",
+                "BUSY"
+              ],
+              "peripheral_port": true,
+              "inner_board": true
+            }
+          },
+          "note": {
+            "tr": "CPU63H, CPU64H, CPU65H ve CPU66H aynı yüze sahiptir. Çevre birimi portu özel konnektördür ve port listesinde yer almaz. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "CPU63H, CPU64H, CPU65H and CPU66H have the same front. The peripheral port uses a special connector and is not in the port list. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nj",
+      "name": "NJ",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "CJ ünitelerini kullanan makine otomasyon kontrolörü. EtherNet/IP ve EtherCAT portları yerleşiktir.",
+        "en": "Machine automation controller that takes CJ units. EtherNet/IP and EtherCAT ports are built in."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Yalnızca destekleyen modellerde; port numarası bu ailede doğrulanmadı.",
+            "en": "Only on models that support it; the port number is not confirmed for this family."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "W500 NJ-series CPU Unit Hardware User's Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w500_nj-series_cpu_unit_hardware_users_manual_en.pdf?v=3"
+        },
+        {
+          "title": "Omron knowledge base: controller backup and restore",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000314503-controller-backup-and-restore-procedure"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nj.501-1500",
+          "name": "NJ501-1500",
+          "order_code": "NJ501-1500",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-nj",
+            "params": {
+              "series_text": "NJ501",
+              "leds": [
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "NJ501 ailesinin diğer tipleri aynı yüze sahiptir.",
+            "en": "Other NJ501 types have the same front."
+          }
+        },
+        {
+          "id": "omron.nj.301-1200",
+          "name": "NJ301-1200",
+          "order_code": "NJ301-1200",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-nj",
+            "params": {
+              "series_text": "NJ301",
+              "leds": [
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "NJ301-1100 aynı yüze sahiptir.",
+            "en": "NJ301-1100 has the same front."
+          }
+        },
+        {
+          "id": "omron.nj.101-1000",
+          "name": "NJ101-1000",
+          "order_code": "NJ101-1000",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "PERIPHERAL"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-nj",
+            "params": {
+              "series_text": "NJ101",
+              "leds": [
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "NJ101-9000, 1020 ve 9020 aynı yüze sahiptir.",
+            "en": "NJ101-9000, 1020 and 9020 have the same front."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nx1p",
+      "name": "NX1P2",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Yerleşik giriş ve çıkışlı küçük Sysmac kontrolörü.",
+        "en": "Small Sysmac controller with built-in inputs and outputs."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "W578 NX1P2 CPU Unit Hardware User's Manual",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w578_nx-series_nx1p2_cpu_unit_hardware_users_manual_en.pdf"
+        },
+        {
+          "title": "Omron knowledge base: controller backup and restore",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000314503-controller-backup-and-restore-procedure"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nx1p.1140dt",
+          "name": "NX1P2-1140DT",
+          "order_code": "NX1P2-1140DT",
+          "size": {
+            "width": 154,
+            "height": 100,
+            "depth": 71,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nx1p",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERROR",
+                "BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ],
+              "option_slots": 2
+            }
+          },
+          "note": {
+            "tr": "1040DT ve DT1 ekli tipler aynı yüzle çizilir. Genişlik uç kapağını içerir.",
+            "en": "Also drawn with this front: 1040DT and the types with the DT1 suffix. The width includes the end cover."
+          }
+        },
+        {
+          "id": "omron.nx1p.9024dt",
+          "name": "NX1P2-9024DT",
+          "order_code": "NX1P2-9024DT",
+          "size": {
+            "width": 130,
+            "height": 100,
+            "depth": 71,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nx1p",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERROR",
+                "BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ],
+              "option_slots": 1
+            }
+          },
+          "note": {
+            "tr": "DT1 ekli tip aynı yüzle çizilir. Genişlik uç kapağını içerir.",
+            "en": "Also drawn with this front: the type with the DT1 suffix. The width includes the end cover."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nx102",
+      "name": "NX102",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "NX üniteleri doğrudan yanına takılan ince Sysmac kontrolörü.",
+        "en": "Slim Sysmac controller; NX units plug in directly at its side."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Yalnızca destekleyen modellerde; port numarası bu ailede doğrulanmadı.",
+            "en": "Only on models that support it; the port number is not confirmed for this family."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "Omron product page NX102: specifications (search excerpt)",
+          "url": "https://www.ia.omron.com/products/family/3705/specification.html"
+        },
+        {
+          "title": "Omron knowledge base: controller backup and restore",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000314503-controller-backup-and-restore-procedure"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nx102.1200",
+          "name": "NX102-1200",
+          "order_code": "NX102-1200",
+          "size": {
+            "width": 72,
+            "height": 100,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT3 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nx102",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü, Omron ürün sayfasının arama sonucundaki alıntısından alındı; sayfa doğrudan açılamadı. NX102-1100, 1000 ve 9000 aynı yüzle çizilir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The size comes from a search excerpt of the Omron product page; the page itself could not be opened. NX102-1100, 1000 and 9000 are drawn with the same front. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nx502",
+      "name": "NX502",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "NX üniteleri kullanan yüksek başarımlı Sysmac kontrolörü.",
+        "en": "High performance Sysmac controller that takes NX units."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Yalnızca destekleyen modellerde; port numarası bu ailede doğrulanmadı.",
+            "en": "Only on models that support it; the port number is not confirmed for this family."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "Omron product page NX502: specifications (search excerpt)",
+          "url": "https://www.ia.omron.com/products/family/3900/specification.html"
+        },
+        {
+          "title": "Omron knowledge base: controller backup and restore",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000314503-controller-backup-and-restore-procedure"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nx502.1500",
+          "name": "NX502-1500",
+          "order_code": "NX502-1500",
+          "size": {
+            "width": 135,
+            "height": 100,
+            "depth": 120,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT3 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nx502",
+            "params": {
+              "leds": [
+                "POWER",
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ölçü, Omron ürün sayfasının arama sonucundaki alıntısından alındı; sayfa doğrudan açılamadı. Ailenin daha az eksenli tipleri aynı yüzle çizilir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The size comes from a search excerpt of the Omron product page; the page itself could not be opened. Types with fewer axes are drawn with the same front. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nx701",
+      "name": "NX701",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "128 veya 256 eksene kadar kullanılan üst sınıf Sysmac kontrolörü.",
+        "en": "Top class Sysmac controller for up to 128 or 256 axes."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        },
+        {
+          "name": "OPC UA",
+          "port": 4840,
+          "note": {
+            "tr": "Yalnızca destekleyen modellerde; port numarası bu ailede doğrulanmadı.",
+            "en": "Only on models that support it; the port number is not confirmed for this family."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "W535 NX-series CPU Unit Hardware User's Manual (NX701)",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/w535_nx-series_cpu_unit_hardware_users_manual_en.pdf"
+        },
+        {
+          "title": "Omron knowledge base: controller backup and restore",
+          "url": "https://automation-knowledge-base.omron.eu/support/solutions/articles/103000314503-controller-backup-and-restore-procedure"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nx701.1700",
+          "name": "NX701-1700",
+          "order_code": "NX701-1700",
+          "size": {
+            "width": 132,
+            "height": 100,
+            "depth": 100,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT1 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT2 EtherNet/IP"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT3 EtherCAT"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-nx701",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERROR",
+                "BUSY",
+                "SHTDWN",
+                "SD PWR",
+                "SD BUSY"
+              ],
+              "net_leds": [
+                "NET RUN",
+                "NET ERR",
+                "LINK/ACT"
+              ]
+            }
+          },
+          "note": {
+            "tr": "NX701-1600, 1620 ve 1720 aynı yüze sahiptir. Güç ayrı bir üniteden gelir.",
+            "en": "NX701-1600, 1620 and 1720 have the same front. Power comes from a separate unit."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.ny",
+      "name": "NY",
+      "class": "ipc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Windows ile Sysmac kontrolörünü aynı kutuda çalıştıran endüstriyel bilgisayar.",
+        "en": "Industrial PC that runs Windows and a Sysmac controller in one box."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Saha ağı; yönetim erişimi için kullanılmaz.",
+            "en": "Field network; not used for management access."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Kapalı gelir. SD kart klasörünü gösterir; CPU belgesinden doğrulanmadı.",
+            "en": "Off by default. Shows the SD card folder; not confirmed in the CPU manual."
+          }
+        }
+      ],
+      "driver": "cip",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity ürün kodu, sürüm, seri numarası ve ad verir. Ünite sürümü yanıtta yoktur.",
+            "en": "EtherNet/IP ListIdentity returns product code, revision, serial number and name. The unit version is not in the reply."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CIP ile yanıt alınıp alınmadığı izlenir. Ayrıntılı durum için yayımlanmış değişken gerekebilir.",
+            "en": "Reachability is checked over CIP. Detailed state may need published variables."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belgelenmiş bir yol bulunmadı.",
+            "en": "No documented way was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "SD karta yedek; DIP anahtarı ve düğme, _Card1BkupCmd değişkeni veya Sysmac Studio ile başlatılır. Değişkenin dışarıdan yazılabildiği doğrulanmadı. NY üzerindeki adımlar ayrıca okunmadı.",
+            "en": "Backup to the SD card, started with the DIP switch and button, the _Card1BkupCmd variable or Sysmac Studio. Writing the variable from outside is not confirmed. The steps on NY were not read separately."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sysmac Studio veya SD karttan geri yükleme ile yapılır. NY üzerindeki adımlar ayrıca okunmadı.",
+            "en": "Done with Sysmac Studio or by restoring from the SD card. The steps on NY were not read separately."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "SD kart yedeği program, ayar ve tutulan değişkenleri içerir. Güvenlik ayarı yedeği engelleyebilir. NY üzerindeki adımlar ayrıca okunmadı.",
+            "en": "The SD card backup holds program, settings and retained variables. Security settings can prohibit it. The steps on NY were not read separately."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu yoktur; bu bir kontrolördür.",
+            "en": "No remote screen; this is a controller."
+          }
+        }
+      ],
+      "project_files": [
+        "smc2",
+        "csm2",
+        "smc",
+        "csm"
+      ],
+      "sources": [
+        {
+          "title": "NY5__-1 / NY5__-5 data sheet (distributor copy)",
+          "url": "https://media.onlinecomponents.com/productfiles/mf-omi/ny5__-1_ds_e_3_14_csm1054878.pdf"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.ny.512-box",
+          "name": "NY512 Box PC",
+          "order_code": "NY512-1500-1XX21391X",
+          "size": {
+            "width": 282,
+            "height": 88.75,
+            "depth": 195,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 3,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ny",
+            "params": {
+              "kind": "box",
+              "leds": [
+                "PWR",
+                "ERR",
+                "HDD",
+                "RUN"
+              ],
+              "dvi": 1
+            }
+          },
+          "note": {
+            "tr": "İki USB 2.0, iki USB 3.0 ve bir DVI-I vardır. RS-232C seçeneklidir; yerine DVI-D veya NY Monitor Link gelebilir. Derinlik DVI konnektörleriyle 200 mm'dir.",
+            "en": "It has two USB 2.0, two USB 3.0 and one DVI-I port. RS-232C is an option; DVI-D or NY Monitor Link can take its place. The depth is 200 mm with the DVI connectors."
+          }
+        },
+        {
+          "id": "omron.ny.532-12",
+          "name": "NY532 12.1",
+          "order_code": "NY532-5400-111213910",
+          "size": {
+            "width": 332,
+            "height": 234,
+            "depth": 121,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 3,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ny",
+            "params": {
+              "kind": "panel",
+              "leds": [
+                "PWR",
+                "ERR",
+                "HDD",
+                "RUN"
+              ],
+              "dvi": 1
+            }
+          },
+          "note": {
+            "tr": "İki USB 2.0, iki USB 3.0 ve bir DVI-I vardır. RS-232C seçeneklidir; yerine DVI-D veya NY Monitor Link gelebilir.",
+            "en": "It has two USB 2.0, two USB 3.0 and one DVI-I port. RS-232C is an option; DVI-D or NY Monitor Link can take its place."
+          }
+        },
+        {
+          "id": "omron.ny.532-15",
+          "name": "NY532 15.4",
+          "order_code": "NY532-5400-112213910",
+          "size": {
+            "width": 401,
+            "height": 277,
+            "depth": 121,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.4,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 3,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ny",
+            "params": {
+              "kind": "panel",
+              "leds": [
+                "PWR",
+                "ERR",
+                "HDD",
+                "RUN"
+              ],
+              "dvi": 1
+            }
+          },
+          "note": {
+            "tr": "İki USB 2.0, iki USB 3.0 ve bir DVI-I vardır. RS-232C seçeneklidir; yerine DVI-D veya NY Monitor Link gelebilir.",
+            "en": "It has two USB 2.0, two USB 3.0 and one DVI-I port. RS-232C is an option; DVI-D or NY Monitor Link can take its place."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nt",
+      "name": "NT",
+      "class": "hmi",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Üretimi bitmiş seri bağlantılı operatör panelleri.",
+        "en": "Discontinued operator panels with serial connections."
+      },
+      "tools": [
+        "NT-series Support Tool"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "NT Link",
+          "note": {
+            "tr": "Omron PLC ile seri bağlantı.",
+            "en": "Serial link to an Omron PLC."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu bulunmadı.",
+            "en": "No way to read the identity over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur.",
+            "en": "There is no network interface."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NT-series Support Tool ile alınır. Geri okunan dosyanın kaynak proje içerdiği doğrulanmadı.",
+            "en": "Taken with NT-series Support Tool. It is not confirmed that the uploaded file holds the source project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NT-series Support Tool ile yazılır.",
+            "en": "Written with NT-series Support Tool."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "No confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur, ekran uzaktan görüntülenemez.",
+            "en": "There is no network interface, so the screen cannot be viewed remotely."
+          }
+        }
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Ağ arayüzü yoktur.",
+          "en": "There is no network interface."
+        }
+      },
+      "sources": [
+        {
+          "title": "NT21/NT31/NT631 brochure (Mouser copy, search excerpt only)",
+          "url": "https://www.mouser.com/datasheet/2/307/omron_nt21_nt31_nt631_brochure_en_200301-1189906.pdf"
+        },
+        {
+          "title": "NT series catalogue (Farnell copy, search excerpt only)",
+          "url": "https://www.farnell.com/datasheets/721100.pdf"
+        },
+        {
+          "title": "Omron support guide: programmable terminals",
+          "url": "https://www.ia.omron.com/support/guide/27/introduction.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nt.11",
+          "name": "NT11",
+          "order_code": "NT11-SF121B",
+          "size": {
+            "width": 218,
+            "height": 113,
+            "depth": 38.2,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.2,
+            "px_width": 160,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "omron-nt",
+            "params": {
+              "keys": "numeric_and_function",
+              "touch": false
+            }
+          },
+          "note": {
+            "tr": "Katalog alıntısında 190 x 110 x 53,5 ve 218 x 113 x 38,2 mm geçer, hangi modele ait olduğu okunamadı. Eşleme ve ekran köşegeni tahmindir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "A catalogue excerpt lists 190 x 110 x 53.5 and 218 x 113 x 38.2 mm, but not for which model. The match and the screen diagonal are estimates. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.nt.21",
+          "name": "NT21",
+          "size": {
+            "width": 190,
+            "height": 110,
+            "depth": 53.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.2,
+            "px_width": 260,
+            "px_height": 140
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nt",
+            "params": {
+              "keys": "none",
+              "touch": true
+            }
+          },
+          "note": {
+            "tr": "Katalog alıntısında 190 x 110 x 53,5 ve 218 x 113 x 38,2 mm geçer, hangi modele ait olduğu okunamadı. Eşleme ve ekran köşegeni tahmindir. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "A catalogue excerpt lists 190 x 110 x 53.5 and 218 x 113 x 38.2 mm, but not for which model. The match and the screen diagonal are estimates. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.nt.31c",
+          "name": "NT31C",
+          "size": {
+            "width": 195,
+            "height": 142,
+            "depth": 54,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nt",
+            "params": {
+              "keys": "none",
+              "touch": true
+            }
+          },
+          "note": {
+            "tr": "Tek renkli NT31 aynı yüzle çizilir. Ölçü tahmindir, belgeden okunmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The monochrome NT31 is drawn with the same front. The size is an estimate, not read in a document. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        },
+        {
+          "id": "omron.nt.631c",
+          "name": "NT631C",
+          "size": {
+            "width": 315,
+            "height": 241,
+            "depth": 48.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nt",
+            "params": {
+              "keys": "none",
+              "touch": true
+            }
+          },
+          "note": {
+            "tr": "Tek renkli NT631 aynı yüzle çizilir. Ölçü tahmindir, belgeden okunmadı. Port türleri veya etiketleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
+            "en": "The monochrome NT631 is drawn with the same front. The size is an estimate, not read in a document. Port types or labels are general product knowledge, not confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.ns",
+      "name": "NS",
+      "class": "hmi",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Memory Card yuvalı operatör panelleri. Ethernet yalnızca bazı tiplerde vardır.",
+        "en": "Operator panels with a memory card slot. Only some types have Ethernet."
+      },
+      "tools": [
+        "CX-Designer (CX-One)"
+      ],
+      "languages": [
+        "Omron Macro"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "UDP veya TCP.",
+            "en": "UDP or TCP."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Ethernet portlu tiplerde; port numarası okunmadı.",
+            "en": "On types with Ethernet; the port number was not read."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu bulunmadı.",
+            "en": "No way to read the identity over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık portun yanıt verip vermediği izlenir.",
+            "en": "Only checks whether an open port answers."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Designer ile alınır. Geri okunan dosyanın kaynak proje içerdiği doğrulanmadı.",
+            "en": "Taken with CX-Designer. It is not confirmed that the uploaded file holds the source project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CX-Designer ile yazılır.",
+            "en": "Written with CX-Designer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "No confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu bulunmadı. Panelin web arayüzü eski Internet Explorer sürümleri içindir.",
+            "en": "No VNC server was found. The web interface of the panel targets old Internet Explorer versions."
+          }
+        }
+      ],
+      "screen": {
+        "method": "web",
+        "evidence": "documented",
+        "note": {
+          "tr": "Yalnızca Ethernet portlu tiplerde web arayüzü. Güncel tarayıcılarda çalışması beklenmez; port okunmadı.",
+          "en": "Web interface on types with Ethernet only. It is not expected to work in current browsers; the port was not read."
+        }
+      },
+      "sources": [
+        {
+          "title": "NS Series Setup Manual",
+          "url": "https://assets.omron.com/m/2c127e973d1c4fb6/original/NS-Series-Setup-Manual.pdf"
+        },
+        {
+          "title": "NS series brochure (RS copy)",
+          "url": "https://docs.rs-online.com/13cb/A700000007477429.pdf"
+        },
+        {
+          "title": "Omron support guide: programmable terminals",
+          "url": "https://www.ia.omron.com/support/guide/27/introduction.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.ns.5",
+          "name": "NS5-V2",
+          "order_code": "NS5-SQ11-V2",
+          "size": {
+            "width": 195,
+            "height": 142,
+            "depth": 54,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "run_led": "left",
+              "function_keys": false
+            }
+          },
+          "note": {
+            "tr": "B eki siyah kasadır (NS5-SQ11B-V2); eki olmayan tip fildişidir. 00 ve 10 numaralı tiplerde Ethernet yoktur.",
+            "en": "The B suffix is the black case (NS5-SQ11B-V2); the type without it is ivory. Types numbered 00 and 10 have no Ethernet."
+          }
+        },
+        {
+          "id": "omron.ns.8",
+          "name": "NS8-V2",
+          "order_code": "NS8-TV01-V2",
+          "size": {
+            "width": 232,
+            "height": 177,
+            "depth": 48.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "run_led": "right",
+              "function_keys": false
+            }
+          },
+          "note": {
+            "tr": "B eki siyah kasadır (NS8-TV01B-V2); eki olmayan tip fildişidir. 00 ve 10 numaralı tiplerde Ethernet yoktur.",
+            "en": "The B suffix is the black case (NS8-TV01B-V2); the type without it is ivory. Types numbered 00 and 10 have no Ethernet."
+          }
+        },
+        {
+          "id": "omron.ns.10",
+          "name": "NS10-V2",
+          "order_code": "NS10-TV01-V2",
+          "size": {
+            "width": 315,
+            "height": 241,
+            "depth": 48.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "run_led": "top_left",
+              "function_keys": false
+            }
+          },
+          "note": {
+            "tr": "B eki siyah kasadır (NS10-TV01B-V2); eki olmayan tip fildişidir. 00 ve 10 numaralı tiplerde Ethernet yoktur.",
+            "en": "The B suffix is the black case (NS10-TV01B-V2); the type without it is ivory. Types numbered 00 and 10 have no Ethernet."
+          }
+        },
+        {
+          "id": "omron.ns.12",
+          "name": "NS12-V2",
+          "order_code": "NS12-TS01-V2",
+          "size": {
+            "width": 315,
+            "height": 241,
+            "depth": 48.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "run_led": "top_left",
+              "function_keys": false
+            }
+          },
+          "note": {
+            "tr": "B eki siyah kasadır (NS12-TS01B-V2); eki olmayan tip fildişidir. 00 ve 10 numaralı tiplerde Ethernet yoktur.",
+            "en": "The B suffix is the black case (NS12-TS01B-V2); the type without it is ivory. Types numbered 00 and 10 have no Ethernet."
+          }
+        },
+        {
+          "id": "omron.ns.15",
+          "name": "NS15-V2",
+          "order_code": "NS15-TX01S-V2",
+          "size": {
+            "width": 405,
+            "height": 304,
+            "depth": 75.8,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT B"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": "PORT B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "run_led": "top_left",
+              "function_keys": true
+            }
+          },
+          "note": {
+            "tr": "S eki gümüş, B eki siyah kasadır. B portunda RS-232C ve RS-422A aynı anda kullanılamaz. Analog RGB çıkışı da vardır.",
+            "en": "The S suffix is the silver and B the black case. RS-232C and RS-422A of port B cannot be used together. There is also an analog RGB output."
+          }
+        },
+        {
+          "id": "omron.ns.h5",
+          "name": "NSH5-V2",
+          "order_code": "NSH5-SQR10B-V2",
+          "size": {
+            "width": 223,
+            "height": 176,
+            "depth": 70.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-ns",
+            "params": {
+              "handheld": true,
+              "keys": 10,
+              "estop": true
+            }
+          },
+          "note": {
+            "tr": "Elde taşınan tip. SQG10B tipinde durdurma düğmesi gridir. RS-232C veya RS-422A ana kabloyla gelir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Hand-held type. On SQG10B the stop button is grey. RS-232C or RS-422A comes with the main cable. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nb",
+      "name": "NB",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "3,5 ile 10,1 inç arası ekonomik dokunmatik paneller.",
+        "en": "Low-cost touch panels from 3.5 to 10.1 inches."
+      },
+      "tools": [
+        "NB-Designer"
+      ],
+      "languages": [
+        "Macro"
+      ],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "Modbus",
+          "note": {
+            "tr": "Sürücü seçimine göre seri veya Ethernet.",
+            "en": "Serial or Ethernet, depending on the driver chosen."
+          }
+        },
+        {
+          "name": "VNC",
+          "note": {
+            "tr": "TW01 ve TW11 tiplerinde; port numarası okunmadı.",
+            "en": "On TW01 and TW11 types; the port number was not read."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu bulunmadı.",
+            "en": "No way to read the identity over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık portun yanıt verip vermediği izlenir.",
+            "en": "Only checks whether an open port answers."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NB-Designer ile alınır. Geri okunan dosyanın kaynak proje içerdiği doğrulanmadı.",
+            "en": "Taken with NB-Designer. It is not confirmed that the uploaded file holds the source project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NB-Designer ile yazılır.",
+            "en": "Written with NB-Designer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "No confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ethernet portlu tiplerde VNC sunucusu vardır; projede açılması gerekir. İzleme ve kullanma parolaları ayrı ve yalnızca rakamdır.",
+            "en": "Types with Ethernet have a VNC server that must be enabled in the project. Monitor and operate passwords are separate and digits only."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "documented",
+        "note": {
+          "tr": "NB-Designer içinde PT sekmesinden açılır. Parolanın başındaki sıfırlar düşer. İki parola aynı olursa kullanma kipi açılır. Port numarası okunmadı.",
+          "en": "Enabled on the PT tab in NB-Designer. Leading zeros of the password are dropped. Identical passwords give operate mode. The port number was not read."
+        }
+      },
+      "sources": [
+        {
+          "title": "NB Series Data Sheet",
+          "url": "https://assets.omron.com/m/49748108769ab09b/original/NB-Series-Data-Sheet.pdf"
+        },
+        {
+          "title": "V430 HMI Remote Viewer Practice Guide",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/v430_hmi_remote_viewer_practice_guide_en.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nb.3q-tw01b",
+          "name": "NB3Q-TW01B",
+          "order_code": "NB3Q-TW01B",
+          "size": {
+            "width": 129.8,
+            "height": 103.8,
+            "depth": 52.8,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.5,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nb",
+            "params": {
+              "front_led": true
+            }
+          },
+          "note": {
+            "tr": "COM1 RS-232C, RS-422A veya RS-485 olarak kullanılır. TW00B tipinde Ethernet ve USB Host yoktur.",
+            "en": "COM1 works as RS-232C, RS-422A or RS-485. The TW00B type has no Ethernet and no USB host."
+          }
+        },
+        {
+          "id": "omron.nb.5q-tw01b",
+          "name": "NB5Q-TW01B",
+          "order_code": "NB5Q-TW01B",
+          "size": {
+            "width": 184,
+            "height": 142,
+            "depth": 46,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.6,
+            "px_width": 320,
+            "px_height": 234
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nb",
+            "params": {
+              "front_led": true
+            }
+          },
+          "note": {
+            "tr": "COM2 RS-232C, RS-422A veya RS-485 olarak kullanılır. TW00B tipinde Ethernet ve USB Host yoktur.",
+            "en": "COM2 works as RS-232C, RS-422A or RS-485. The TW00B type has no Ethernet and no USB host."
+          }
+        },
+        {
+          "id": "omron.nb.7w-tw01b",
+          "name": "NB7W-TW01B",
+          "order_code": "NB7W-TW01B",
+          "size": {
+            "width": 202,
+            "height": 148,
+            "depth": 46,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nb",
+            "params": {
+              "front_led": true
+            }
+          },
+          "note": {
+            "tr": "COM2 RS-232C, RS-422A veya RS-485 olarak kullanılır. TW00B tipinde Ethernet ve USB Host yoktur.",
+            "en": "COM2 works as RS-232C, RS-422A or RS-485. The TW00B type has no Ethernet and no USB host."
+          }
+        },
+        {
+          "id": "omron.nb.10w-tw01b",
+          "name": "NB10W-TW01B",
+          "order_code": "NB10W-TW01B",
+          "size": {
+            "width": 268.8,
+            "height": 210.8,
+            "depth": 54,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nb",
+            "params": {
+              "front_led": true
+            }
+          },
+          "note": {
+            "tr": "COM2 RS-232C, RS-422A veya RS-485 olarak kullanılır.",
+            "en": "COM2 works as RS-232C, RS-422A or RS-485."
+          }
+        },
+        {
+          "id": "omron.nb.7w-tw11b",
+          "name": "NB7W-TW11B",
+          "order_code": "NB7W-TW11B",
+          "size": {
+            "width": 202,
+            "height": 148,
+            "depth": 46,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nb",
+            "params": {
+              "front_led": false
+            }
+          },
+          "note": {
+            "tr": "NB-S tipi. TW10B tipinde Ethernet yerine COM1 (RS-232C) vardır.",
+            "en": "NB-S type. The TW10B type has COM1 (RS-232C) instead of Ethernet."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.na",
+      "name": "NA",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Sysmac Studio ile programlanan geniş ekran paneller. Üç dokunmatik işlev tuşu vardır.",
+        "en": "Wide-screen panels programmed with Sysmac Studio. They have three touch function keys."
+      },
+      "tools": [
+        "Sysmac Studio"
+      ],
+      "languages": [
+        "VB.NET"
+      ],
+      "protocols": [
+        {
+          "name": "EtherNet/IP (CIP)",
+          "port": 44818
+        },
+        {
+          "name": "VNC",
+          "port": 5900
+        },
+        {
+          "name": "FINS",
+          "port": 9600,
+          "note": {
+            "tr": "CJ serisi PLC bağlantısı için.",
+            "en": "For connections to CJ-series PLCs."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Panel istemci olarak bağlanır.",
+            "en": "The panel connects as a client."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "EtherNet/IP ListIdentity sorgusuna yanıt verdiği üçüncü taraf bir kaynakta yazar.",
+            "en": "A third-party source says it answers EtherNet/IP ListIdentity."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık portun yanıt verip vermediği izlenir.",
+            "en": "Only checks whether an open port answers."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sysmac Studio ile alınır. Geri okunan dosyanın kaynak proje içerdiği doğrulanmadı.",
+            "en": "Taken with Sysmac Studio. It is not confirmed that the uploaded file holds the source project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sysmac Studio ile yazılır.",
+            "en": "Written with Sysmac Studio."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "No confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yerleşik VNC sunucusu vardır, kapalı gelir. Parola 5 ile 8 karakterdir.",
+            "en": "It has a built-in VNC server that is off by default. The password has 5 to 8 characters."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "HMI ayarlarından veya panelin sistem menüsünden açılır. \"View Only\" kipi yalnızca izleme sağlar. VNC istemcileri Ethernet 1 portuna bağlanır.",
+          "en": "Enabled in the HMI settings or the system menu of the panel. \"View Only\" mode allows monitoring only. VNC clients connect to Ethernet port 1."
+        }
+      },
+      "sources": [
+        {
+          "title": "NA Series Programmable Terminal Datasheet",
+          "url": "https://assets.omron.com/m/2a7397f252945475/original/NA-Series-Programmable-Terminal-Datasheet.pdf"
+        },
+        {
+          "title": "V430 HMI Remote Viewer Practice Guide",
+          "url": "https://files.omron.eu/downloads/latest/manual/en/v430_hmi_remote_viewer_practice_guide_en.pdf"
+        },
+        {
+          "title": "Werkspilot: Omron identity over EtherNet/IP",
+          "url": "https://werkspilot.de/en/blog/omron-sbom-for-plant-builders/"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.na.7w001",
+          "name": "NA5-7W001",
+          "order_code": "NA5-7W001B",
+          "size": {
+            "width": 236,
+            "height": 165,
+            "depth": 69,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-na",
+            "params": {
+              "display_mm": [
+                152,
+                91
+              ]
+            }
+          },
+          "note": {
+            "tr": "B eki siyah, S eki gümüş çerçevedir. Seri port ve genişleme konnektörü ileride kullanım içindir.",
+            "en": "The B suffix is the black and S the silver frame. The serial port and expansion connector are for future use."
+          }
+        },
+        {
+          "id": "omron.na.9w001",
+          "name": "NA5-9W001",
+          "order_code": "NA5-9W001B",
+          "size": {
+            "width": 290,
+            "height": 190,
+            "depth": 69,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-na",
+            "params": {
+              "display_mm": [
+                197,
+                118
+              ]
+            }
+          },
+          "note": {
+            "tr": "B eki siyah, S eki gümüş çerçevedir. Seri port ve genişleme konnektörü ileride kullanım içindir.",
+            "en": "The B suffix is the black and S the silver frame. The serial port and expansion connector are for future use."
+          }
+        },
+        {
+          "id": "omron.na.12w101",
+          "name": "NA5-12W101",
+          "order_code": "NA5-12W101B",
+          "size": {
+            "width": 340,
+            "height": 244,
+            "depth": 69,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-na",
+            "params": {
+              "display_mm": [
+                261,
+                163
+              ]
+            }
+          },
+          "note": {
+            "tr": "B eki siyah, S eki gümüş çerçevedir. Seri port ve genişleme konnektörü ileride kullanım içindir.",
+            "en": "The B suffix is the black and S the silver frame. The serial port and expansion connector are for future use."
+          }
+        },
+        {
+          "id": "omron.na.15w101",
+          "name": "NA5-15W101",
+          "order_code": "NA5-15W101B",
+          "size": {
+            "width": 420,
+            "height": 291,
+            "depth": 69,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.4,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-na",
+            "params": {
+              "display_mm": [
+                331,
+                207
+              ]
+            }
+          },
+          "note": {
+            "tr": "B eki siyah, S eki gümüş çerçevedir. Seri port ve genişleme konnektörü ileride kullanım içindir.",
+            "en": "The B suffix is the black and S the silver frame. The serial port and expansion connector are for future use."
+          }
+        }
+      ]
+    },
+    {
+      "id": "omron.nv",
+      "name": "NV",
+      "class": "hmi",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "3,1 ile 4,6 inç arası küçük paneller. Yalnızca seri bağlantı vardır.",
+        "en": "Small panels from 3.1 to 4.6 inches. They only have serial connections."
+      },
+      "tools": [
+        "NV-Designer (CX-One)"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Host Link",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri port üzerinden.",
+            "en": "Over the serial port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu bulunmadı.",
+            "en": "No way to read the identity over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur.",
+            "en": "There is no network interface."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NV-Designer ile alınır. Geri okunan dosyanın kaynak proje içerdiği doğrulanmadı.",
+            "en": "Taken with NV-Designer. It is not confirmed that the uploaded file holds the source project."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "NV-Designer ile yazılır.",
+            "en": "Written with NV-Designer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "No confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ arayüzü yoktur, ekran uzaktan görüntülenemez.",
+            "en": "There is no network interface, so the screen cannot be viewed remotely."
+          }
+        }
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "documented",
+        "note": {
+          "tr": "Ağ arayüzü yoktur.",
+          "en": "There is no network interface."
+        }
+      },
+      "sources": [
+        {
+          "title": "NV series catalogue, Chinese edition (RS copy)",
+          "url": "https://docs.rs-online.com/4d16/0900766b8138c1fd.pdf"
+        },
+        {
+          "title": "NV series brochure",
+          "url": "https://assets.omron.com/m/6c4bc21c499a314f/original/NV_brochure_en_201201-pdf.pdf"
+        },
+        {
+          "title": "NV4W/NV3Q discontinuation notice (search excerpt)",
+          "url": "https://assets.omron.com/m/4efa26fa8ecf7022/original/NV-Series-NV4W-NV3Q-Programmable-Terminals-Discontinuation-Notice.pdf"
+        },
+        {
+          "title": "Omron support guide: programmable terminals",
+          "url": "https://www.ia.omron.com/support/guide/27/introduction.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "omron.nv.3w-mg20",
+          "name": "NV3W-MG20",
+          "order_code": "NV3W-MG20",
+          "size": {
+            "width": 110,
+            "height": 72,
+            "depth": 28,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.1,
+            "px_width": 128,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nv",
+            "params": {
+              "display_mm": [
+                70,
+                35
+              ]
+            }
+          },
+          "note": {
+            "tr": "En ve boy eşlemesi çizim metninden çıkarıldı. L ekli tipler 5 VDC ile beslenir. MG40 tipi RS-422A/485 kullanır. Araç portu 5 uçlu Mini DIN RS-232C'dir. Çizimde 104 mm ölçüsü de geçer.",
+            "en": "Width and height were matched from the text of the drawing. Types with the L suffix run on 5 VDC. The MG40 type uses RS-422A/485. The tool port is RS-232C on a 5-pin Mini DIN. The drawing also shows 104 mm."
+          }
+        },
+        {
+          "id": "omron.nv.4w-mg21",
+          "name": "NV4W-MG21",
+          "order_code": "NV4W-MG21",
+          "size": {
+            "width": 146,
+            "height": 74,
+            "depth": 30,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.6,
+            "px_width": 320,
+            "px_height": 120
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nv",
+            "params": {
+              "display_mm": [
+                109,
+                41
+              ]
+            }
+          },
+          "note": {
+            "tr": "MG41 tipi RS-422A/485 kullanır.",
+            "en": "The MG41 type uses RS-422A/485."
+          }
+        },
+        {
+          "id": "omron.nv.3q-sw21",
+          "name": "NV3Q-SW21",
+          "order_code": "NV3Q-SW21",
+          "size": {
+            "width": 110,
+            "height": 98.2,
+            "depth": 33.8,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.6,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "omron-nv",
+            "params": {
+              "display_mm": [
+                70,
+                53
+              ]
+            }
+          },
+          "note": {
+            "tr": "En ve boy eşlemesi çizim metninden çıkarıldı. MR21 tek renkli tiptir. SW41 ve MR41 tipleri RS-422A/485 kullanır.",
+            "en": "Width and height were matched from the text of the drawing. MR21 is the monochrome type. SW41 and MR41 use RS-422A/485."
+          }
+        }
+      ]
+    }
+  ]
+}

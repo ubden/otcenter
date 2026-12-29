@@ -1,0 +1,5582 @@
+{
+  "vendor": {
+    "id": "mitsubishi",
+    "name": "Mitsubishi Electric",
+    "country": {
+      "tr": "Japonya",
+      "en": "Japan"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "mitsubishi.a",
+      "name": "MELSEC A / AnS / QnAS",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Eski raflı PLC ailesi. AnS ve QnAS üretimi Eylül 2014'te sona erdi.",
+        "en": "Old rack PLC family. Production of AnS and QnAS ended in September 2014."
+      },
+      "tools": [
+        "GX Developer"
+      ],
+      "languages": [
+        "LD",
+        "Mnemonic"
+      ],
+      "protocols": [
+        {
+          "name": "Computer Link",
+          "note": {
+            "tr": "Haberleşme modülü gerekir.",
+            "en": "Needs a communication module."
+          }
+        },
+        {
+          "name": "CC-Link",
+          "note": {
+            "tr": "Ağ modülü gerekir.",
+            "en": "Needs a network module."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yerleşik ağ portu yoktur; ağdan kimlik okuma araştırılmadı.",
+            "en": "There is no built-in network port; reading the identity over a network has not been researched."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Haberleşme modülü üzerinden izleme doğrulanmadı.",
+            "en": "Monitoring through a communication module is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program GX Developer ile seri bağlantıdan okunur, dosya sonra içe alınır.",
+            "en": "The program is read with GX Developer over the serial link, then the file is imported."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Developer ile yazılır.",
+            "en": "Written with GX Developer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yedekleme yolu bulunmadı.",
+            "en": "No backup route was found."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "MELSEC-A/QnA product page, search excerpt only",
+          "url": "https://www.mitsubishielectric.com/fa/products/cnt/plca/pmerit/concept/"
+        },
+        {
+          "title": "MELSEC-Q manual, page listing the A series CPU groups, search excerpt only",
+          "url": "https://manualslib.com/manual/2303852/Mitsubishi-Electric-Melsec-Q-Series.html?page=170"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.a.a1sjhcpu",
+          "name": "A1SJHCPU",
+          "order_code": "A1SJHCPU",
+          "size": {
+            "width": 330,
+            "height": 130,
+            "depth": 82,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-a",
+            "params": {
+              "form": "integrated",
+              "slots": 5
+            }
+          },
+          "note": {
+            "tr": "CPU, güç kaynağı ve raf tek gövdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "CPU, power supply and base are one body. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.a.a2ushcpu-s1",
+          "name": "A2USHCPU-S1",
+          "order_code": "A2USHCPU-S1",
+          "size": {
+            "width": 54.5,
+            "height": 130,
+            "depth": 93.6,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-a",
+            "params": {
+              "form": "small"
+            }
+          },
+          "note": {
+            "tr": "A1SHCPU ve A2SHCPU benzer kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "A1SHCPU and A2SHCPU have a similar housing. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.a.q2ascpu",
+          "name": "Q2ASCPU",
+          "order_code": "Q2ASCPU",
+          "size": {
+            "width": 54.5,
+            "height": 130,
+            "depth": 93.6,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-a",
+            "params": {
+              "form": "small",
+              "card": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.a.a3ncpu",
+          "name": "A3NCPU",
+          "order_code": "A3NCPU",
+          "size": {
+            "width": 79.5,
+            "height": 250,
+            "depth": 121,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-a",
+            "params": {
+              "form": "large"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.fx1",
+      "name": "MELSEC FX1 (FX1S, FX1N)",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Küçük kompakt PLC. FX1S genişletilemez, FX1N genişletilebilir.",
+        "en": "Small compact PLC. FX1S cannot be extended, FX1N can."
+      },
+      "tools": [
+        "GX Developer"
+      ],
+      "languages": [
+        "LD",
+        "Mnemonic"
+      ],
+      "protocols": [
+        {
+          "name": "MELSEC seri / serial",
+          "note": {
+            "tr": "Programlama portu üzerinden.",
+            "en": "Over the programming port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yerleşik ağ portu yoktur; ağdan kimlik okuma araştırılmadı.",
+            "en": "There is no built-in network port; reading the identity over a network has not been researched."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Haberleşme modülü üzerinden izleme doğrulanmadı.",
+            "en": "Monitoring through a communication module is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program GX Developer ile seri bağlantıdan okunur, dosya sonra içe alınır.",
+            "en": "The program is read with GX Developer over the serial link, then the file is imported."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Developer ile yazılır.",
+            "en": "Written with GX Developer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir. GOT kılavuzu FX ailesini listeler; alt model sınırı doğrulanmadı.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory. The GOT page lists the FX family; limits per model are not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "RS: FX1S CPU, 16 inputs, search excerpt only",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/3830191"
+        },
+        {
+          "title": "RS: FX1N CPU, 36 inputs, search excerpt only",
+          "url": "https://uk.rs-online.com/web/p/plcs-programmable-logic-controllers/3996415"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.fx1.fx1s-14m",
+          "name": "FX1S-14M",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1s",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX1S-10M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "FX1S-10M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx1.fx1s-20m",
+          "name": "FX1S-20M",
+          "size": {
+            "width": 75,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1s",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx1.fx1s-30m",
+          "name": "FX1S-30M",
+          "order_code": "FX1S-30MR-ES/UL",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 14,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1s",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx1.fx1n-24m",
+          "name": "FX1N-24M",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX1N-14M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "FX1N-14M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx1.fx1n-40m",
+          "name": "FX1N-40M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx1.fx1n-60m",
+          "name": "FX1N-60M",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx1",
+            "params": {
+              "line": "fx1n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.fx2",
+      "name": "MELSEC FX2 (FX2N, FX2NC)",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Genişletilebilir kompakt PLC. FX2NC dar gövdeli ve soketli tiptir.",
+        "en": "Extendable compact PLC. FX2NC is the narrow type with connectors."
+      },
+      "tools": [
+        "GX Works2",
+        "GX Developer"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "MELSEC seri / serial",
+          "note": {
+            "tr": "Programlama portu üzerinden.",
+            "en": "Over the programming port."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yerleşik ağ portu yoktur; ağdan kimlik okuma araştırılmadı.",
+            "en": "There is no built-in network port; reading the identity over a network has not been researched."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Haberleşme modülü üzerinden izleme doğrulanmadı.",
+            "en": "Monitoring through a communication module is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program GX Works2 / GX Developer ile seri bağlantıdan okunur, dosya sonra içe alınır.",
+            "en": "The program is read with GX Works2 / GX Developer over the serial link, then the file is imported."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Works2 / GX Developer ile yazılır.",
+            "en": "Written with GX Works2 / GX Developer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir. GOT kılavuzu FX ailesini listeler; alt model sınırı doğrulanmadı.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory. The GOT page lists the FX family; limits per model are not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gxw"
+      ],
+      "sources": [
+        {
+          "title": "RS: FX2N CPU, 24 inputs, search excerpt only",
+          "url": "https://za.rs-online.com/web/p/plcs-programmable-logic-controllers/3208998"
+        },
+        {
+          "title": "Mitsubishi FX2N datasheet (distributor copy), search excerpt only",
+          "url": "https://www.bpx.ie/dbdocument/101945/FX2N%20datasheet.pdf"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.fx2.fx2n-16m",
+          "name": "FX2N-16M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2n-32m",
+          "name": "FX2N-32M",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2n-48m",
+          "name": "FX2N-48M",
+          "order_code": "FX2N-48MR-ES/UL",
+          "size": {
+            "width": 182,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2n-64m",
+          "name": "FX2N-64M",
+          "size": {
+            "width": 220,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2n-80m",
+          "name": "FX2N-80M",
+          "size": {
+            "width": 285,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 40,
+          "digital_outputs": 40,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2n-128m",
+          "name": "FX2N-128M",
+          "size": {
+            "width": 350,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 64,
+          "digital_outputs": 64,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2n",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2nc-32mt",
+          "name": "FX2NC-32MT",
+          "size": {
+            "width": 35,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2nc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2nc-64mt",
+          "name": "FX2NC-64MT",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2nc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx2.fx2nc-96mt",
+          "name": "FX2NC-96MT",
+          "size": {
+            "width": 86,
+            "height": 90,
+            "depth": 87,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 48,
+          "digital_outputs": 48,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx2",
+            "params": {
+              "line": "fx2nc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.fx3",
+      "name": "MELSEC-F FX3 (FX3S, FX3G, FX3U, FX3UC)",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Üçüncü kuşak kompakt PLC. Yerleşik Ethernet yoktur, haberleşme eklenti ile yapılır.",
+        "en": "Third generation compact PLC. It has no built-in Ethernet; communication uses add-ons."
+      },
+      "tools": [
+        "GX Works2",
+        "GX Developer"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "MELSEC seri / serial",
+          "note": {
+            "tr": "Programlama portu üzerinden.",
+            "en": "Over the programming port."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Uygun adaptör gerekir.",
+            "en": "Needs a suitable adapter."
+          }
+        },
+        {
+          "name": "CC-Link",
+          "note": {
+            "tr": "Modül gerekir.",
+            "en": "Needs a module."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yerleşik ağ portu yoktur; ağdan kimlik okuma araştırılmadı.",
+            "en": "There is no built-in network port; reading the identity over a network has not been researched."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Haberleşme modülü üzerinden izleme doğrulanmadı.",
+            "en": "Monitoring through a communication module is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program GX Works2 ile seri bağlantıdan okunur, dosya sonra içe alınır.",
+            "en": "The program is read with GX Works2 over the serial link, then the file is imported."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Works2 ile yazılır.",
+            "en": "Written with GX Works2."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir. GOT kılavuzu FX ailesini listeler; alt model sınırı doğrulanmadı.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory. The GOT page lists the FX family; limits per model are not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gxw"
+      ],
+      "sources": [
+        {
+          "title": "FX3G hardware manual, search excerpt only",
+          "url": "https://manualslib.com/manual/1896152/Mitsubishi-Electric-Melsec-F-Fx3g-Series.html?page=58"
+        },
+        {
+          "title": "FX3S hardware manual (distributor copy), search excerpt only",
+          "url": "https://www.farnell.com/datasheets/3028985.pdf"
+        },
+        {
+          "title": "FX3UC hardware manual, search excerpt only",
+          "url": "https://manualmachine.com/mitsubishi/fx2nc32ex/24062452-hardware-manual"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.fx3.fx3s-14m",
+          "name": "FX3S-14M",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3s",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX3S-10M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "FX3S-10M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3s-30m",
+          "name": "FX3S-30M",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 14,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3s",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısında 100 mm geçer, sütun adı okunamadı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "A manual excerpt shows 100 mm, but the column name was not readable. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3g-24m",
+          "name": "FX3G-24M",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3g",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX3G-14M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "FX3G-14M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3g-40m",
+          "name": "FX3G-40M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3g",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3g-60m",
+          "name": "FX3G-60M",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3g",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-32m",
+          "name": "FX3U-32M",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-48m",
+          "name": "FX3U-48M",
+          "size": {
+            "width": 182,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-80m",
+          "name": "FX3U-80M",
+          "size": {
+            "width": 285,
+            "height": 90,
+            "depth": 86,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 40,
+          "digital_outputs": 40,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX3U-16M, 64M ve 128M farklı genişliktedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "FX3U-16M, 64M and 128M have other widths. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3uc-32mt",
+          "name": "FX3UC-32MT",
+          "size": {
+            "width": 34,
+            "height": 90,
+            "depth": 74,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3uc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3uc-64mt",
+          "name": "FX3UC-64MT",
+          "size": {
+            "width": 59.7,
+            "height": 90,
+            "depth": 74,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3uc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.iq-f",
+      "name": "MELSEC iQ-F (FX5S, FX5UJ, FX5U, FX5UC)",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Yerleşik Ethernet portlu güncel kompakt PLC ailesi.",
+        "en": "Current compact PLC family with a built-in Ethernet port."
+      },
+      "tools": [
+        "GX Works3"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD/LD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "SLMP / MC",
+          "note": {
+            "tr": "Portu parametrede ayarlanır. Kimlik doğrulaması zayıftır.",
+            "en": "The port is set in the parameters. Authentication is weak."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Varsayılan olarak kapalıdır, yalnızca SD karta erişir.",
+            "en": "Off by default; reaches only the SD card."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sunucusu ayarla açılır.",
+            "en": "The web server is switched on in the settings."
+          }
+        },
+        {
+          "name": "CC-Link IE Field Basic",
+          "port": 61450
+        }
+      ],
+      "driver": "slmp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 0101 model adını ve kodunu verir, firmware sürümünü vermez.",
+            "en": "SLMP 0101 returns the model name and code, not the firmware version."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihaz belleği SLMP ile okunur. FX5 durum yazmacı doğrulanmadı.",
+            "en": "Device memory is read over SLMP. The FX5 state register is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FX5 SLMP kılavuzunda dosya komutu yoktur.",
+            "en": "The FX5 SLMP manual has no file commands."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "GX Works3 ile PLC'den okunur, gx3 dosyası içe alınır.",
+            "en": "Read from the PLC with GX Works3; the gx3 file is imported."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "GX Works3 ile yazılır.",
+            "en": "Written with GX Works3."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gx3"
+      ],
+      "sources": [
+        {
+          "title": "MELSEC iQ-F specification list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/plcf"
+        },
+        {
+          "title": "FX5U-32MR/ES specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcf&formNm=FX5-_M-E-_FX5U-32MR/ES_10&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "MELSEC iQ-F CPU modules",
+          "url": "https://www.mitsubishielectric.com/fa/vn_en/products/cnt/plcf/pmerit/cpu/"
+        },
+        {
+          "title": "FX5 SLMP manual JY997D56001",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d56001/jy997d56001k.pdf"
+        },
+        {
+          "title": "GX Works3 Operating Manual",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh081215eng/sh081215engap.pdf"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.iq-f.fx5s-30m",
+          "name": "FX5S-30M",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 14,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5s"
+            }
+          },
+          "note": {
+            "tr": "SD yuvası üretici tablosunda listelenmez. 40, 60 ve 80 noktalı tipler daha geniştir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The vendor table lists no SD slot. The 40, 60 and 80 point types are wider. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uj-24m",
+          "name": "FX5UJ-24M",
+          "order_code": "FX5UJ-24MR/ES",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uj"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uj-40m",
+          "name": "FX5UJ-40M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uj"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uj-60m",
+          "name": "FX5UJ-60M",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uj"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5u-32m",
+          "name": "FX5U-32M",
+          "order_code": "FX5U-32MR/ES",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5u"
+            }
+          },
+          "note": {
+            "tr": "MR röle, MT transistör çıkışlıdır. D ile biten türler 24 V DC beslenir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "MR has relay, MT transistor outputs. DS and DSS types take 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5u-64m",
+          "name": "FX5U-64M",
+          "order_code": "FX5U-64MR/ES",
+          "size": {
+            "width": 220,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5u"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5u-80m",
+          "name": "FX5U-80M",
+          "order_code": "FX5U-80MR/ES",
+          "size": {
+            "width": 285,
+            "height": 90,
+            "depth": 83,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 40,
+          "digital_outputs": 40,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5u"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uc-32mt-d",
+          "name": "FX5UC-32MT/D",
+          "order_code": "FX5UC-32MT/D",
+          "size": {
+            "width": 42.1,
+            "height": 90,
+            "depth": 89.1,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uc-32mt-ds-ts",
+          "name": "FX5UC-32MT/DS-TS",
+          "order_code": "FX5UC-32MT/DS-TS",
+          "size": {
+            "width": 48.1,
+            "height": 90,
+            "depth": 89.1,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uc",
+              "terminals": "spring"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uc-96mt-d",
+          "name": "FX5UC-96MT/D",
+          "order_code": "FX5UC-96MT/D",
+          "size": {
+            "width": 82.3,
+            "height": 90,
+            "depth": 89.1,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 48,
+          "digital_outputs": 48,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "FX5UC-64MT/D bu ikisinin arasındadır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "FX5UC-64MT/D is between the two in width. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.q",
+      "name": "MELSEC-Q (QCPU, QnU, QnUDE, QnUDV)",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Raflı PLC ailesi. Yalnızca adında E veya V bulunan evrensel CPU'larda yerleşik Ethernet vardır.",
+        "en": "Rack PLC family. Only universal CPUs with E or V in the name have built-in Ethernet."
+      },
+      "tools": [
+        "GX Works2",
+        "GX Developer"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "SLMP / MC",
+          "note": {
+            "tr": "Portu parametrede ayarlanır. Kimlik doğrulaması zayıftır.",
+            "en": "The port is set in the parameters. Authentication is weak."
+          }
+        },
+        {
+          "name": "MELSOFT",
+          "port": 5007
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "QnUDE ve QnUDV tiplerinde parametreyle açılır.",
+            "en": "Switched on in the parameters of QnUDE and QnUDV."
+          }
+        },
+        {
+          "name": "CC-Link IE",
+          "note": {
+            "tr": "Modül gerekir.",
+            "en": "Needs a module."
+          }
+        }
+      ],
+      "driver": "slmp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 0101 model adını ve kodunu verir, firmware sürümünü vermez.",
+            "en": "SLMP 0101 returns the model name and code, not the firmware version."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
+            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. Yerleşik Ethernet portu veya Ethernet modülü gerekir.",
+            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. Needs a built-in Ethernet port or an Ethernet module."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. Yerleşik Ethernet portu veya Ethernet modülü gerekir.",
+            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. Needs a built-in Ethernet port or an Ethernet module."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Works ile yazılır. SLMP yazma komutları vardır ama tam geri yükleme kanıtlanmadı.",
+            "en": "Written with GX Works. SLMP has write commands, but a complete restore is not proven."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir. Yedekli PRH tipleri hariçtir.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory. Redundant PRH types are excluded."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gxw"
+      ],
+      "sources": [
+        {
+          "title": "MELSEC-Q CPU list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/plcq"
+        },
+        {
+          "title": "Q03UDVCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDVCPU_Q03UDVCPU_3827&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Q03UDECPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDECPU_Q03UDECPU_3834&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "QnUCPU manual, built-in Ethernet port (third-party copy)",
+          "url": "https://docs.traeger.de/_media/de/software/sdk/mitsubishi/mitusibish_qnucpu-users-manual-communication-via-built-in-ethernet-port.pdf"
+        },
+        {
+          "title": "SLMP Reference Manual SH-080956ENG",
+          "url": "https://www.mitsubishielectric.com/dl/fa/document/manual/plc/sh080956eng/sh080956engl.pdf"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.q.q00ujcpu",
+          "name": "Q00UJCPU",
+          "order_code": "Q00UJCPU",
+          "size": {
+            "width": 245,
+            "height": 98,
+            "depth": 98,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "integrated",
+              "slots": 5
+            }
+          },
+          "note": {
+            "tr": "CPU, güç kaynağı ve raf tek gövdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "CPU, power supply and base are one body. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q01cpu",
+          "name": "Q01CPU",
+          "order_code": "Q01CPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "basic"
+            }
+          },
+          "note": {
+            "tr": "Q00CPU aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "Q00CPU has the same front. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q02ucpu",
+          "name": "Q02UCPU",
+          "order_code": "Q02UCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q06udhcpu",
+          "name": "Q06UDHCPU",
+          "order_code": "Q06UDHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Q03UD ile Q26UDH arası aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "Q03UD to Q26UDH have the same front. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q03udecpu",
+          "name": "Q03UDECPU",
+          "order_code": "Q03UDECPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Q04UDEH ile Q100UDEH arası aynı ön yüzde sayıldı. USB portu belgeden okunmadı.",
+            "en": "Q04UDEH to Q100UDEH are assumed to have the same front. The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q03udvcpu",
+          "name": "Q03UDVCPU",
+          "order_code": "Q03UDVCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-speed",
+              "card": "sd"
+            }
+          },
+          "note": {
+            "tr": "Q04UDV ile Q26UDV arası aynı ön yüzde sayıldı. USB portu belgeden okunmadı.",
+            "en": "Q04UDV to Q26UDV are assumed to have the same front. The USB port was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.l",
+      "name": "MELSEC-L",
+      "class": "plc",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Rafsız modüler PLC. L02, L06 ve L26 CPU siparişi Eylül 2027'de kapanır.",
+        "en": "Modular PLC without a rack. Orders for L02, L06 and L26 CPUs end in September 2027."
+      },
+      "tools": [
+        "GX Works2"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FB",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "SLMP / MC",
+          "note": {
+            "tr": "Portu parametrede ayarlanır. Kimlik doğrulaması zayıftır.",
+            "en": "The port is set in the parameters. Authentication is weak."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Aynı anda bir bağlantı.",
+            "en": "One connection at a time."
+          }
+        },
+        {
+          "name": "CC-Link",
+          "note": {
+            "tr": "L26CPU-BT tipinde yerleşiktir.",
+            "en": "Built into L26CPU-BT."
+          }
+        },
+        {
+          "name": "CC-Link IE Field",
+          "note": {
+            "tr": "Modül gerekir.",
+            "en": "Needs a module."
+          }
+        }
+      ],
+      "driver": "slmp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 0101 model adını ve kodunu verir, firmware sürümünü vermez.",
+            "en": "SLMP 0101 returns the model name and code, not the firmware version."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
+            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. L02SCPU tipinde yerleşik Ethernet yoktur.",
+            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. L02SCPU has no built-in Ethernet."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. L02SCPU tipinde yerleşik Ethernet yoktur.",
+            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. L02SCPU has no built-in Ethernet."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Works ile yazılır. SLMP yazma komutları vardır ama tam geri yükleme kanıtlanmadı.",
+            "en": "Written with GX Works. SLMP has write commands, but a complete restore is not proven."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gxw"
+      ],
+      "sources": [
+        {
+          "title": "MELSEC-L CPU list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/plcl"
+        },
+        {
+          "title": "L02CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L02CPU_7&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "L26CPU-BT specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU-BT_L26CPU-BT_3&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "SLMP Reference Manual SH-080956ENG",
+          "url": "https://www.mitsubishielectric.com/dl/fa/document/manual/plc/sh080956eng/sh080956engl.pdf"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.l.l02scpu",
+          "name": "L02SCPU",
+          "order_code": "L02SCPU",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-l",
+            "params": {
+              "display": false,
+              "cclink": false
+            }
+          },
+          "note": {
+            "tr": "Eylül 2024'te üretimden kalktı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "Discontinued in September 2024. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.l.l02cpu",
+          "name": "L02CPU",
+          "order_code": "L02CPU",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-l",
+            "params": {
+              "display": true,
+              "cclink": false
+            }
+          },
+          "note": {
+            "tr": "Ekran birimi L6DSPU isteğe bağlıdır. 13 mm uç kapağı ölçüye dahil değildir. USB portu belgeden okunmadı.",
+            "en": "The L6DSPU display unit is optional. The 13 mm end cover is not included in the size. The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.l.l26cpu",
+          "name": "L26CPU",
+          "order_code": "L26CPU",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-l",
+            "params": {
+              "display": true,
+              "cclink": false
+            }
+          },
+          "note": {
+            "tr": "L06CPU aynı ön yüzde sayıldı. USB portu belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "L06CPU is assumed to have the same front. The USB port was not read in a document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.l.l26cpu-bt",
+          "name": "L26CPU-BT",
+          "order_code": "L26CPU-BT",
+          "size": {
+            "width": 98.5,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-l",
+            "params": {
+              "display": true,
+              "cclink": true
+            }
+          },
+          "note": {
+            "tr": "Yerleşik CC-Link bölümü vardır. 13 mm uç kapağı ölçüye dahil değildir. USB portu belgeden okunmadı.",
+            "en": "It has a built-in CC-Link part. The 13 mm end cover is not included in the size. The USB port was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.iq-r",
+      "name": "MELSEC iQ-R",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Büyük raflı PLC ailesi. Genel, süreç, güvenlik ve hareket CPU'ları aynı rafı kullanır.",
+        "en": "Large rack PLC family. General, process, safety and motion CPUs share the same base."
+      },
+      "tools": [
+        "GX Works3"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD/LD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "SLMP / MC",
+          "note": {
+            "tr": "Portu parametrede ayarlanır. Kimlik doğrulaması zayıftır.",
+            "en": "The port is set in the parameters. Authentication is weak."
+          }
+        },
+        {
+          "name": "CC-Link IE Field",
+          "note": {
+            "tr": "RnENCPU tipinde yerleşiktir.",
+            "en": "Built into RnENCPU."
+          }
+        },
+        {
+          "name": "CC-Link IE TSN",
+          "note": {
+            "tr": "Modül gerekir.",
+            "en": "Needs a module."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Dosya kapsamı doğrulanmadı.",
+            "en": "Which files it reaches is not confirmed."
+          }
+        }
+      ],
+      "driver": "slmp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 0101 model adını ve kodunu verir, firmware sürümünü vermez.",
+            "en": "SLMP 0101 returns the model name and code, not the firmware version."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
+            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. Bazı dosya türlerine erişilemez; $MELPRJ$ dosyaları birlikte saklanmalıdır.",
+            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. Some file types cannot be reached; the $MELPRJ$ files must be kept together."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. Bazı dosya türlerine erişilemez; $MELPRJ$ dosyaları birlikte saklanmalıdır.",
+            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. Some file types cannot be reached; the $MELPRJ$ files must be kept together."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GX Works ile yazılır. SLMP yazma komutları vardır ama tam geri yükleme kanıtlanmadı.",
+            "en": "Written with GX Works. SLMP has write commands, but a complete restore is not proven."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bağlı bir GOT panel PLC verisini SD karta veya USB belleğe yedekleyebilir. Güvenlik CPU'ları (SF, PSF) hariçtir.",
+            "en": "A connected GOT panel can back up the PLC data to an SD card or USB memory. Safety CPUs (SF, PSF) are excluded."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [
+        "gx3"
+      ],
+      "sources": [
+        {
+          "title": "MELSEC iQ-R CPU list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/plcr"
+        },
+        {
+          "title": "R04CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnCPU_R04CPU_3322&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "R04ENCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnENCPU_R04ENCPU_3323&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "iQ-R dimensions and CAD, CPU modules, search excerpt only",
+          "url": "https://mitsubishielectric.com/fa/download/cad/cnt/plc/plcr/cpu/index.html"
+        },
+        {
+          "title": "SLMP Reference Manual SH-080956ENG",
+          "url": "https://www.mitsubishielectric.com/dl/fa/document/manual/plc/sh080956eng/sh080956engl.pdf"
+        },
+        {
+          "title": "GOT2000 backup/restoration function",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.iq-r.r00cpu",
+          "name": "R00CPU",
+          "order_code": "R00CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": false
+            }
+          },
+          "note": {
+            "tr": "R01CPU ve R02CPU bu ön yüze benzer; SD yuvası farkı ve portlar doğrulanmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "R01CPU and R02CPU look similar; the SD slot difference and the ports are not confirmed. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r04cpu",
+          "name": "R04CPU",
+          "order_code": "R04CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "R08, R16, R32 ve R120CPU aynı ön yüzde sayıldı.",
+            "en": "R08, R16, R32 and R120CPU are assumed to have the same front."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r04encpu",
+          "name": "R04ENCPU",
+          "order_code": "R04ENCPU",
+          "size": {
+            "width": 56,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": true,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Sağ yarıda iki gigabit CC-Link IE portu vardır.",
+            "en": "The network part has two gigabit CC-Link IE ports."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r08pcpu",
+          "name": "R08PCPU",
+          "order_code": "R08PCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "process",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Süreç CPU'su. R120PCPU'ya kadar aynı ön yüzde sayıldı. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Process CPU. Types up to R120PCPU are assumed to have the same front. The port list was not read in a document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r08sfcpu-set",
+          "name": "R08SFCPU-SET",
+          "order_code": "R08SFCPU-SET",
+          "size": {
+            "width": 55.6,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "safety",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The port list was not read in a document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r16mtcpu",
+          "name": "R16MTCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "motion",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Hareket CPU'su. SSCNET III/H fiber portları listede yer almaz. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.mx-r",
+      "name": "MELSEC MX Controller MX-R",
+      "class": "motion",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "iQ-R rafına takılan, PLC ve hareket denetimini birleştiren CPU. Rafta üç yuva kaplar.",
+        "en": "CPU for the iQ-R base that combines PLC and motion control. It takes three slots."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "CC-Link IE TSN"
+        },
+        {
+          "name": "EtherCAT"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "SLMP desteği doğrulanmadı, sürücü atanmadı.",
+            "en": "SLMP support is not confirmed, so no driver is set."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca ağ erişilebilirliği denetlenir.",
+            "en": "Only network reachability is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Araştırılmadı.",
+            "en": "Not researched."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üretici yazılımı gerekir; adı ve adımları doğrulanmadı.",
+            "en": "Needs the vendor software; its name and steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üretici yazılımı gerekir; adımlar doğrulanmadı.",
+            "en": "Needs the vendor software; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yedekleme yolu araştırılmadı.",
+            "en": "The backup route has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "MELSEC MX Controller specification list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/mxc"
+        },
+        {
+          "title": "MXR500-256 specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/mxc&formNm=MXR_MXR500-256_6998&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Technical bulletin FA-A-0457-B: differences from iQ-R, search excerpt only",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/mxc/fa-a-0457/faa0457b.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.mx-r.mxr300-16",
+          "name": "MXR300-16",
+          "order_code": "MXR300-16",
+          "size": {
+            "width": 83.4,
+            "height": 106,
+            "depth": 131,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-mx-r",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 eksen, 100 MB program belleği. 32 ve 64 eksenli türleri vardır. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "16 axes, 100 MB program memory. There are 32 and 64 axis types. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.mx-r.mxr500-128",
+          "name": "MXR500-128",
+          "order_code": "MXR500-128",
+          "size": {
+            "width": 83.4,
+            "height": 106,
+            "depth": 131,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-mx-r",
+            "params": {}
+          },
+          "note": {
+            "tr": "128 eksen, 150 MB program belleği. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "128 axes, 150 MB program memory. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.mx-r.mxr500-256",
+          "name": "MXR500-256",
+          "order_code": "MXR500-256",
+          "size": {
+            "width": 83.4,
+            "height": 106,
+            "depth": 131,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-mx-r",
+            "params": {}
+          },
+          "note": {
+            "tr": "256 eksen, 150 MB program belleği. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "256 axes, 150 MB program memory. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.mx-f",
+      "name": "MELSEC MX Controller MX-F",
+      "class": "motion",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "PLC ve hareket denetimini birleştiren kompakt denetleyici. 16 giriş ve 16 transistör çıkışı vardır.",
+        "en": "Compact controller that combines PLC and motion control. It has 16 inputs and 16 transistor outputs."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "CC-Link IE TSN"
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Yalnızca EC ile biten türler.",
+            "en": "Only types ending in EC."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "SLMP desteği doğrulanmadı, sürücü atanmadı.",
+            "en": "SLMP support is not confirmed, so no driver is set."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca ağ erişilebilirliği denetlenir.",
+            "en": "Only network reachability is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Araştırılmadı.",
+            "en": "Not researched."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üretici yazılımı gerekir; adı ve adımları doğrulanmadı.",
+            "en": "Needs the vendor software; its name and steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üretici yazılımı gerekir; adımlar doğrulanmadı.",
+            "en": "Needs the vendor software; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yedekleme yolu araştırılmadı.",
+            "en": "The backup route has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kendi ekranı yoktur.",
+            "en": "It has no display of its own."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "MELSEC MX Controller specification list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/mxc"
+        },
+        {
+          "title": "MXF100-16-N32 specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/mxc&formNm=MXF_MXF100-16-N32_7002&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "MX-F concept page, search excerpt only",
+          "url": "https://www.mitsubishielectric.com/fa/products/cnt/mxc/pmerit/mxcf/concept/index.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.mx-f.mxf100-16-n32",
+          "name": "MXF100-16-N32",
+          "order_code": "MXF100-16-N32",
+          "size": {
+            "width": 91,
+            "height": 90,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-mx-f",
+            "params": {
+              "network": "tsn",
+              "safety": false
+            }
+          },
+          "note": {
+            "tr": "8 eksenli türü aynıdır. N32 eksi, P32 artı anahtarlar. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The 8 axis type is the same. N32 is sink, P32 is source. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.mx-f.mxf100-8-n32-ec",
+          "name": "MXF100-8-N32-EC",
+          "order_code": "MXF100-8-N32-EC",
+          "size": {
+            "width": 91,
+            "height": 90,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "P1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "P2"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-mx-f",
+            "params": {
+              "network": "ethercat",
+              "safety": false
+            }
+          },
+          "note": {
+            "tr": "P1 EtherCAT, P2 Ethernet portudur. 91 x 90 x 105 mm yalnızca arama alıntısında görüldü. USB ve SD, N32 türünden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "P1 is the EtherCAT port, P2 the Ethernet port. 91 x 90 x 105 mm was seen only in a search excerpt. USB and SD are taken from the N32 type. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.mx-f.mxf100s-16-n32",
+          "name": "MXF100S-16-N32",
+          "order_code": "MXF100S-16-N32",
+          "size": {
+            "width": 91,
+            "height": 90,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-mx-f",
+            "params": {
+              "network": "tsn",
+              "safety": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik işlevli tür, 6 MB güvenlik belleği. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Type with safety functions, 6 MB safety memory. The port list was not read in a document. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.got1000",
+      "name": "GOT1000",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "GOT2000 öncesi panel ailesi. GT10 ile GT16 arasında alt serileri vardır.",
+        "en": "Panel family before GOT2000, with sub-series from GT10 to GT16."
+      },
+      "tools": [
+        "GT Works3",
+        "GT Designer3"
+      ],
+      "languages": [
+        "GOT Script"
+      ],
+      "protocols": [
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Bültene göre GT16, GT15 ve GT14 destekler.",
+            "en": "A bulletin lists GT16, GT15 and GT14."
+          }
+        }
+      ],
+      "driver": "ftp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi bulunmadı.",
+            "en": "No identity data that can be read over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir ağ portu denetlenir.",
+            "en": "Only an open network port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje GT Designer3 ile panelden veya karttan alınır; adımlar doğrulanmadı.",
+            "en": "The project is taken from the panel or card with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT Designer3 ile yazılır; adımlar doğrulanmadı.",
+            "en": "Written with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bazı modellerde FTP sunucusu vardır, proje klasörünü açtığı doğrulanmadı.",
+            "en": "Some models have an FTP server; whether it exposes the project folder is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran yolu doğrulanmadı. GOT2000 lisansı burada geçmez.",
+            "en": "A way to view the screen remotely is not confirmed. GOT2000 licences do not apply."
+          }
+        }
+      ],
+      "project_files": [
+        "gtx"
+      ],
+      "sources": [
+        {
+          "title": "GT15 external dimensions (manual extract), search excerpt only",
+          "url": "https://manualzz.com/doc/o/a5s57/mitsubishi-electric-gt15-owner-s-manual-3.4-external-dimensions"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.got1000.gt1695m-xtba",
+          "name": "GT1695M-XTBA",
+          "size": {
+            "width": 397,
+            "height": 296,
+            "depth": 61,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt16",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1685m-stba",
+          "name": "GT1685M-STBA",
+          "size": {
+            "width": 316,
+            "height": 242,
+            "depth": 52,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt16",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1575-stba",
+          "name": "GT1575-STBA",
+          "order_code": "GT1575-STBA",
+          "size": {
+            "width": 303,
+            "height": 214,
+            "depth": 49,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt15",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "303 mm genişlik kılavuz alıntısında görüldü, yükseklik okunamadı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "A width of 303 mm was seen in a manual excerpt; the height was not readable. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1455-qtbde",
+          "name": "GT1455-QTBDE",
+          "size": {
+            "width": 164,
+            "height": 135,
+            "depth": 56,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt14",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1275-vnba",
+          "name": "GT1275-VNBA",
+          "size": {
+            "width": 303,
+            "height": 214,
+            "depth": 53,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt12",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1155-qsbd",
+          "name": "GT1155-QSBD",
+          "size": {
+            "width": 164,
+            "height": 135,
+            "depth": 56,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt11",
+              "keys": 0,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1050-qbbd",
+          "name": "GT1050-QBBD",
+          "size": {
+            "width": 164,
+            "height": 135,
+            "depth": 56,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt10",
+              "keys": 0,
+              "front_usb": true,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1030-lbd",
+          "name": "GT1030-LBD",
+          "size": {
+            "width": 145,
+            "height": 76,
+            "depth": 29.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.5,
+            "px_width": 288,
+            "px_height": 96
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt10",
+              "keys": 0,
+              "front_usb": false,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got1000.gt1020-lbd",
+          "name": "GT1020-LBD",
+          "size": {
+            "width": 113,
+            "height": 74,
+            "depth": 27,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 3.7,
+            "px_width": 160,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got1000",
+            "params": {
+              "series": "gt10",
+              "keys": 0,
+              "front_usb": false,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.got2000",
+      "name": "GOT2000 (GT21, GT23, GT25, GT27)",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "GT21'den GT27'ye dokunmatik panel ailesi. GT23 Eylül 2023'te üretimden kalktı.",
+        "en": "Touch panel family from GT21 to GT27. GT23 was discontinued in September 2023."
+      },
+      "tools": [
+        "GT Works3",
+        "GT Designer3"
+      ],
+      "languages": [
+        "GOT Script"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "note": {
+            "tr": "Portu üretici sayfasında yazmaz.",
+            "en": "The vendor page does not state the port."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Bültene göre GT27, GT25 ve GT21 destekler.",
+            "en": "A bulletin lists GT27, GT25 and GT21."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi bulunmadı.",
+            "en": "No identity data that can be read over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir ağ portu denetlenir.",
+            "en": "Only an open network port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje GT Designer3 ile panelden veya karttan alınır; adımlar doğrulanmadı.",
+            "en": "The project is taken from the panel or card with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT Designer3 ile yazılır; adımlar doğrulanmadı.",
+            "en": "Written with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bazı modellerde FTP sunucusu vardır, proje klasörünü açtığı doğrulanmadı. Panel açıkken bağlı PLC'leri de yedekleyebilir; bu ayrı bir işlevdir.",
+            "en": "Some models have an FTP server; whether it exposes the project folder is not confirmed. The panel can also back up connected PLCs; that is a separate function."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayrı GT25-VNCSKEY lisansı gerekir. Aynı anda tek istemci bağlanır. GT21'de yalnızca GT2107-W destekler.",
+            "en": "Needs the separate GT25-VNCSKEY licence. Only one client at a time. Within GT21 only GT2107-W supports it."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "max_clients": 1,
+        "evidence": "documented",
+        "note": {
+          "tr": "GT Designer3 ortak ayarlarından açılır, GT25-VNCSKEY lisansı gerekir. Port numarası doğrulanmadı.",
+          "en": "Switched on in the common settings of GT Designer3; needs the GT25-VNCSKEY licence. The port number is not confirmed."
+        }
+      },
+      "project_files": [
+        "gtx"
+      ],
+      "sources": [
+        {
+          "title": "GOT2000 model list",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/lup/list.html"
+        },
+        {
+          "title": "GT2712-STBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT27_GT2712-STBA_80&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT25 wide specifications",
+          "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/wide/specifications/"
+        },
+        {
+          "title": "GT21 wide specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/wide/spec_gt21w.html"
+        },
+        {
+          "title": "GOT2000 VNC server function",
+          "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/got-solutions/remote/vnc-server"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.got2000.gt2715-xtba",
+          "name": "GT2715-XTBA",
+          "order_code": "GT2715-XTBA",
+          "size": {
+            "width": 397,
+            "height": 300,
+            "depth": 60,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": true,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. Portlar GT2712 belgesinden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC. The ports are taken from the GT2712 document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2712-stba",
+          "name": "GT2712-STBA",
+          "order_code": "GT2712-STBA",
+          "size": {
+            "width": 316,
+            "height": 246,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": true,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. GT2512-STBA benzer ön yüzdedir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC. GT2512-STBA has a similar front."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2708-stba",
+          "name": "GT2708-STBA",
+          "order_code": "GT2708-STBA",
+          "size": {
+            "width": 241,
+            "height": 194,
+            "depth": 52,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. 10,4 inç GT2710 bu iki boy arasındadır. Portlar GT2712 belgesinden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC. The 10.4 inch GT2710 is between the two sizes. The ports are taken from the GT2712 document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2512-wxtbd",
+          "name": "GT2512-WXTBD",
+          "order_code": "GT2512-WXTBD",
+          "size": {
+            "width": 299,
+            "height": 219,
+            "depth": 48,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "SD ile biten tür gümüş renklidir.",
+            "en": "The type ending in SD is silver."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2510-wxtbd",
+          "name": "GT2510-WXTBD",
+          "order_code": "GT2510-WXTBD",
+          "size": {
+            "width": 252,
+            "height": 194,
+            "depth": 48,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2507-wtbd",
+          "name": "GT2507-WTBD",
+          "order_code": "GT2507-WTBD",
+          "size": {
+            "width": 189,
+            "height": 142,
+            "depth": 48,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2310-vtba",
+          "name": "GT2310-VTBA",
+          "order_code": "GT2310-VTBA",
+          "size": {
+            "width": 303,
+            "height": 214,
+            "depth": 56,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt23",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "8,4 inç GT2308 daha küçüktür. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The 8.4 inch GT2308 is smaller. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2107-wtbd",
+          "name": "GT2107-WTBD",
+          "order_code": "GT2107-WTBD",
+          "size": {
+            "width": 189,
+            "height": 142,
+            "depth": 48,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt21",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2104-rtbd",
+          "name": "GT2104-RTBD",
+          "order_code": "GT2104-RTBD",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt21",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2103-pmbd",
+          "name": "GT2103-PMBD",
+          "order_code": "GT2103-PMBD",
+          "size": {
+            "width": 113,
+            "height": 74,
+            "depth": 32,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 3.8,
+            "px_width": 320,
+            "px_height": 128
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt21",
+              "wide": true,
+              "human_sensor": false,
+              "front_usb": false,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "PMBDS, PMBDS2 ve PMBLS türlerinin seri portları farklıdır. PMBLS 5 V DC beslenir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "PMBDS, PMBDS2 and PMBLS have other serial ports. PMBLS takes 5 V DC. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.got3000",
+      "name": "GOT3000 (GT37)",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "GT27 yerine geçen yeni panel ailesi. Ön yüzde USB-C ve temassız etiket okuyucu vardır; seri port RS-232 ile RS-422/485 arasında değiştirilir.",
+        "en": "New panel family that replaces GT27. The front has USB-C and a contactless tag reader; the serial port switches between RS-232 and RS-422/485."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Bültene göre FTPS desteklenmez.",
+            "en": "A bulletin says FTPS is not supported."
+          }
+        }
+      ],
+      "driver": "ftp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi bulunmadı.",
+            "en": "No identity data that can be read over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir ağ portu denetlenir.",
+            "en": "Only an open network port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje GT Designer3 ile panelden veya karttan alınır; adımlar doğrulanmadı.",
+            "en": "The project is taken from the panel or card with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT Designer3 ile yazılır; adımlar doğrulanmadı.",
+            "en": "Written with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bazı modellerde FTP sunucusu vardır, proje klasörünü açtığı doğrulanmadı.",
+            "en": "Some models have an FTP server; whether it exposes the project folder is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT37 için VNC desteği doğrulanmadı.",
+            "en": "VNC support on GT37 is not confirmed."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "GOT specification list",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/search.page?kisyu=/got"
+        },
+        {
+          "title": "GT3715-XRBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT37_GT3715-XRBA_7675&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT3712-WXCBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT37W_GT3712-WXCBD_6986&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT3708-XRBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT37_GT3708-XRBD_6992&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Technical bulletin GOT-A-0256-A: GOT FTP server function",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/got/got-a-0256/gota0256a.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.got3000.gt3715-fhcbd",
+          "name": "GT3715-FHCBD",
+          "order_code": "GT3715-FHCBD",
+          "size": {
+            "width": 397,
+            "height": 264,
+            "depth": 63,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": true
+            }
+          },
+          "note": {
+            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got3000.gt3712-wxcbd",
+          "name": "GT3712-WXCBD",
+          "order_code": "GT3712-WXCBD",
+          "size": {
+            "width": 316,
+            "height": 244,
+            "depth": 63,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.got3000.gt3715-xrba",
+          "name": "GT3715-XRBA",
+          "order_code": "GT3715-XRBA",
+          "size": {
+            "width": 397,
+            "height": 294,
+            "depth": 61,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": false
+            }
+          },
+          "note": {
+            "tr": "XRBD türü 24 V DC beslenir.",
+            "en": "The XRBD type takes 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got3000.gt3712-xrba",
+          "name": "GT3712-XRBA",
+          "order_code": "GT3712-XRBA",
+          "size": {
+            "width": 316,
+            "height": 244,
+            "depth": 61,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": false
+            }
+          },
+          "note": {
+            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got3000.gt3710-xrba",
+          "name": "GT3710-XRBA",
+          "order_code": "GT3710-XRBA",
+          "size": {
+            "width": 303,
+            "height": 218,
+            "depth": 61,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": false
+            }
+          },
+          "note": {
+            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.got3000.gt3708-xrbd",
+          "name": "GT3708-XRBD",
+          "order_code": "GT3708-XRBD",
+          "size": {
+            "width": 241,
+            "height": 188,
+            "depth": 61,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got3000",
+            "params": {
+              "wide": false
+            }
+          },
+          "note": {
+            "tr": "XRBA türü 100-240 V AC beslenir.",
+            "en": "The XRBA type takes 100-240 V AC."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.got-simple",
+      "name": "GOT SIMPLE (GS21, GS25)",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Sınırlı işlevli ekonomik panel ailesi.",
+        "en": "Low-cost panel family with a reduced set of functions."
+      },
+      "tools": [
+        "GT Works3",
+        "GT Designer3"
+      ],
+      "languages": [
+        "GOT Script"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "note": {
+            "tr": "GS21 için belgelidir, portu yazmaz.",
+            "en": "Documented for GS21; the port is not stated."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi bulunmadı.",
+            "en": "No identity data that can be read over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir ağ portu denetlenir.",
+            "en": "Only an open network port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje GT Designer3 ile panelden veya karttan alınır; adımlar doğrulanmadı.",
+            "en": "The project is taken from the panel or card with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT Designer3 ile yazılır; adımlar doğrulanmadı.",
+            "en": "Written with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelin kendi imajını alma yolu araştırılmadı.",
+            "en": "How to take an image of the panel itself has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "GS21 için belgelidir, GS25 için doğrulanmadı. Ayrı lisans gerekir ve tek istemci bağlanır.",
+            "en": "Documented for GS21, not confirmed for GS25. Needs a separate licence and takes one client."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "max_clients": 1,
+        "evidence": "documented",
+        "note": {
+          "tr": "GT25-VNCSKEY lisansı gerekir. GS25 desteği ve port numarası doğrulanmadı.",
+          "en": "Needs the GT25-VNCSKEY licence. GS25 support and the port number are not confirmed."
+        }
+      },
+      "project_files": [
+        "gtx"
+      ],
+      "sources": [
+        {
+          "title": "GOT SIMPLE specifications",
+          "url": "https://mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/spec.html"
+        },
+        {
+          "title": "GOT selection guide, search excerpt only",
+          "url": "https://us.mitsubishielectric.com/fa/en/-/media/f32010988b174c60ac7a2fb8fe03cef2.pdf"
+        },
+        {
+          "title": "GOT2000 VNC server function",
+          "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/got-solutions/remote/vnc-server"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.got-simple.gs2107-wtbd-n",
+          "name": "GS2107-WTBD-N",
+          "order_code": "GS2107-WTBD-N",
+          "size": {
+            "width": 206,
+            "height": 155,
+            "depth": 50,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got-simple",
+            "params": {
+              "series": "gs21"
+            }
+          },
+          "note": {
+            "tr": "Eski GS2107-WTBD aynı ön yüzde sayıldı.",
+            "en": "The older GS2107-WTBD is assumed to have the same front."
+          }
+        },
+        {
+          "id": "mitsubishi.got-simple.gs2110-wtbd-n",
+          "name": "GS2110-WTBD-N",
+          "order_code": "GS2110-WTBD-N",
+          "size": {
+            "width": 272,
+            "height": 214,
+            "depth": 56,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got-simple",
+            "params": {
+              "series": "gs21"
+            }
+          },
+          "note": {
+            "tr": "Eski GS2110-WTBD aynı ön yüzde sayıldı.",
+            "en": "The older GS2110-WTBD is assumed to have the same front."
+          }
+        },
+        {
+          "id": "mitsubishi.got-simple.gs2512-wxtbd",
+          "name": "GS2512-WXTBD",
+          "order_code": "GS2512-WXTBD",
+          "size": {
+            "width": 299,
+            "height": 219,
+            "depth": 48,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got-simple",
+            "params": {
+              "series": "gs25"
+            }
+          },
+          "note": {
+            "tr": "Ölçü 2023 seçim rehberinin arama alıntısından alındı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
+            "en": "The size comes from a search excerpt of the 2023 selection guide. The size is an estimate, not read in a document. The port list was not read in a document."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mitsubishi.got-softgot",
+      "name": "GT SoftGOT",
+      "class": "ipc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Bilgisayarda çalışan GOT yazılımı. Fiziksel bir cihaz değildir.",
+        "en": "GOT software that runs on a PC. It is not a physical device."
+      },
+      "tools": [
+        "GT Works3",
+        "GT Designer3"
+      ],
+      "languages": [
+        "GOT Script"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "note": {
+            "tr": "Portu üretici sayfasında yazmaz.",
+            "en": "The vendor page does not state the port."
+          }
+        }
+      ],
+      "driver": "vnc",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan okunabilen kimlik bilgisi bulunmadı.",
+            "en": "No identity data that can be read over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca açık bir ağ portu denetlenir.",
+            "en": "Only an open network port is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Değişiklik algılama yolu bulunmadı.",
+            "en": "No way to detect a change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje GT Designer3 ile panelden veya karttan alınır; adımlar doğrulanmadı.",
+            "en": "The project is taken from the panel or card with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GT Designer3 ile yazılır; adımlar doğrulanmadı.",
+            "en": "Written with GT Designer3; the steps are not confirmed."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelin kendi imajını alma yolu araştırılmadı.",
+            "en": "How to take an image of the panel itself has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici sayfası SoftGOT desteğini listeler. Lisans gerekir.",
+            "en": "The vendor page lists SoftGOT as supported. A licence is needed."
+          }
+        }
+      ],
+      "screen": {
+        "method": "vnc",
+        "max_clients": 1,
+        "evidence": "documented",
+        "note": {
+          "tr": "GT25-VNCSKEY lisansı gerekir. Port numarası doğrulanmadı.",
+          "en": "Needs the GT25-VNCSKEY licence. The port number is not confirmed."
+        }
+      },
+      "project_files": [
+        "gtx"
+      ],
+      "sources": [
+        {
+          "title": "GOT2000 VNC server function",
+          "url": "https://us.mitsubishielectric.com/fa/en/products/hmi/human-machine-interface/got2000/got-solutions/remote/vnc-server"
+        }
+      ],
+      "models": [
+        {
+          "id": "mitsubishi.got-softgot.softgot2000",
+          "name": "GT SoftGOT2000",
+          "size": {
+            "width": 400,
+            "height": 300,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "mitsubishi-got-softgot",
+            "params": {
+              "window": true
+            }
+          },
+          "note": {
+            "tr": "Yazılımdır; ölçü yalnızca çizim alanıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "This is software; the size is only the drawing area. The size is an estimate, not read in a document."
+          }
+        }
+      ]
+    }
+  ]
+}
