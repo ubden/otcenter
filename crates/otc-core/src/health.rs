@@ -80,9 +80,24 @@ pub struct Metric {
     pub unit: String,
 }
 
+/// Who gave the answer. Devices behind an MQTT broker are not asked directly.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum Contact {
+    #[default]
+    Device,
+    /// Only values that something else kept for the device; it did not speak itself.
+    Kept,
+    /// What stands between is down, so nobody can tell how the device is.
+    WayLost,
+}
+
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct HealthReport {
+    #[serde(default)]
+    pub contact: Contact,
     pub condition: Condition,
     pub mode: RunMode,
     pub diagnostics: Vec<Diagnostic>,
@@ -90,6 +105,24 @@ pub struct HealthReport {
 }
 
 impl HealthReport {
+    /// For computers and boards, which have no RUN or STOP: one that answers and
+    /// reports nothing wrong is well.
+    pub fn of_computer(diagnostics: Vec<Diagnostic>, metrics: Vec<Metric>) -> Self {
+        Self {
+            mode: RunMode::Unknown,
+            ..Self::assess(RunMode::Run, diagnostics, metrics)
+        }
+    }
+
+    /// The device was not heard: the finding is about what stands in between.
+    pub fn way_lost(finding: Diagnostic) -> Self {
+        Self {
+            contact: Contact::WayLost,
+            diagnostics: vec![finding],
+            ..Self::default()
+        }
+    }
+
     /// Derives the verdict from mode and findings so that all drivers judge alike.
     /// A stopped controller is a warning: it may be deliberate.
     pub fn assess(mode: RunMode, diagnostics: Vec<Diagnostic>, metrics: Vec<Metric>) -> Self {
@@ -102,6 +135,7 @@ impl HealthReport {
             _ => Condition::Ok,
         };
         Self {
+            contact: Contact::Device,
             condition,
             mode,
             diagnostics,
@@ -142,6 +176,17 @@ mod tests {
             code: "1".into(),
             text: Text::default(),
         }
+    }
+
+    #[test]
+    fn a_computer_has_no_mode_but_a_verdict() {
+        let well = HealthReport::of_computer(vec![], vec![]);
+        assert_eq!(
+            (well.condition, well.mode),
+            (Condition::Ok, RunMode::Unknown)
+        );
+        let hot = HealthReport::of_computer(vec![diag(Severity::Warning)], vec![]);
+        assert_eq!(hot.condition, Condition::Warning);
     }
 
     #[test]

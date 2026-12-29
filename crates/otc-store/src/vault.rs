@@ -7,7 +7,7 @@ use chacha20poly1305::{
 use rusqlite::{Connection, OptionalExtension, params};
 use sha2::{Digest, Sha256};
 
-use crate::{StoreError, StoreResult, new_id, users::random_bytes};
+use crate::{StoreError, StoreResult, new_id, set_setting, setting, users::random_bytes};
 
 const KEY_FILE: &str = "master.key";
 const RECOVERY_FILE: &str = "recovery.key";
@@ -155,6 +155,24 @@ impl Vault {
             params![id, seal(&self.key, id.as_bytes(), plain.as_bytes())?],
         )?;
         Ok(id)
+    }
+
+    /// A secret of this installation, such as a private key: made at its first use and then
+    /// always the same one.
+    pub fn own(
+        &self,
+        c: &mut Connection,
+        name: &str,
+        make: impl FnOnce() -> StoreResult<String>,
+    ) -> StoreResult<String> {
+        if let Some(id) = setting::<String>(c, name)? {
+            return self.get(c, &id);
+        }
+        let secret = make()?;
+        let tx = c.transaction()?;
+        set_setting(&tx, name, &self.put(&tx, &secret)?)?;
+        tx.commit()?;
+        Ok(secret)
     }
 
     pub fn get(&self, c: &Connection, id: &str) -> StoreResult<String> {

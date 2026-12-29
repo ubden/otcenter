@@ -1,0 +1,126 @@
+{
+  "vendor": {
+    "id": "openjs",
+    "name": "Node-RED",
+    "country": {
+      "tr": "Açık kaynak",
+      "en": "Open source"
+    }
+  },
+  "families": [
+    {
+      "id": "openjs.node-red",
+      "name": "Node-RED",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Cihazlar arasında veri taşıyan akış programı. Bir Raspberry Pi, endüstriyel bilgisayar veya sunucuda çalışır; ESP kartlarında çalışmaz.",
+        "en": "Runs flows that carry data between devices. It runs on a Raspberry Pi, an industrial computer or a server, not on ESP boards."
+      },
+      "tools": [
+        "Node-RED"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 1880,
+          "note": {
+            "tr": "Düzenleyici ve yönetim aynı kapıdadır. Parola konmamışsa ağdaki herkes akışları değiştirebilir.",
+            "en": "Editor and administration share one port. Without a password, everybody in the network can change the flows."
+          }
+        }
+      ],
+      "project_files": [
+        "json"
+      ],
+      "sources": [
+        {
+          "title": "Node-RED Admin HTTP API",
+          "url": "https://nodered.org/docs/api/admin/methods/"
+        },
+        {
+          "title": "Securing Node-RED",
+          "url": "https://nodered.org/docs/user-guide/runtime/securing-node-red"
+        }
+      ],
+      "models": [
+        {
+          "id": "openjs.node-red.runtime",
+          "name": "Node-RED",
+          "size": {
+            "width": 150,
+            "height": 92,
+            "confirmed": false
+          },
+          "ports": [],
+          "drawing": {
+            "template": "openjs-node-red",
+            "params": {}
+          },
+          "note": {
+            "tr": "Bir programdır; çizim, örnek bir akışı gösterir ve ölçüsü temsilidir.",
+            "en": "A program: the drawing shows an example flow and its size stands for nothing."
+          },
+          "pins": []
+        }
+      ],
+      "driver": "node-red",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Durmuş akışlar, eksik modüller ve parolasız açık düzenleyici bulunur.",
+            "en": "Finds stopped flows, missing modules and an editor that is open without a password."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Akış dosyası geçmişten indirilir ve düzenleyicide içe aktarılır. Parolalar yeniden yazılır.",
+            "en": "The flow file is downloaded from the history and imported in the editor. Passwords have to be entered again."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bir programdır; imajı, üzerinde çalıştığı bilgisayardan alınır.",
+            "en": "A program; its image is taken from the computer it runs on."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan görüntüsü yoktur; düzenleyici tarayıcıda açılır.",
+            "en": "There is no remote picture; the editor opens in a browser."
+          }
+        }
+      ]
+    }
+  ]
+}

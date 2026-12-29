@@ -7,20 +7,19 @@ import {
   familyName,
   fullName,
   useAreas,
-  useBackups,
+  useBackupList,
   useCan,
   useChange,
-  useJobs,
   useSamples,
   useScreen,
 } from '../../api/queries'
 import type { Device, DeviceStatus, Sample } from '../../api/types'
 import { useI18n } from '../../i18n'
-import { cx } from '../../ui/base'
-import { DeviceArt, Mark, STATE_COLOR, shown } from '../../ui/device'
+import { cx, working } from '../../ui/base'
+import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown, useReason } from '../../ui/device'
 import { LiveDrawing } from '../../ui/LiveDrawing'
 import { DISPLAY, STAGE_ACTION, STAGE_PRIMARY } from '../../ui/stage'
-import { backupOf, useReadsProgram } from './HistoryTab'
+import { backupOf, useBackupNow } from './history/way'
 import { hasScreen } from './ScreenTab'
 
 interface HeroProps {
@@ -35,12 +34,11 @@ interface HeroProps {
 
 /** A device on the stage: its drawing, what it says about itself now and what can be done. */
 export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroProps) {
-  const { t, text, ago, duration } = useI18n()
+  const { t, ago, duration } = useI18n()
   const area = useAreas().data?.find((a) => a.id === d.area_id)
   const c = shown(d, s)
-  const bad = c === 'fault' || c === 'offline' || c === 'warning'
-  const found = s?.diagnostics.find((x) => x.severity !== 'info')
-  const why = found ? text(found.text) : s?.error_kind ? t(`err_device_${s.error_kind}`) : ''
+  const bad = alarming(c)
+  const why = useReason()(s)
   const where = (
     <>
       <Link to={`/fabrika?bolum=${d.area_id}`} className="hover:text-ink hover:underline">
@@ -117,10 +115,14 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
 
 function Readouts({ device: d, status: s }: { device: Device; status: DeviceStatus | undefined }) {
   const { t, ago } = useI18n()
-  const backup = useBackups().get(d.id)
-  const saved = backupOf(backup)
+  const backups = useBackupList().data
+  const backup = backups?.find((b) => b.device_id === d.id)
   const samples = useSamples(d.id, 24).data ?? []
-  const version = backup?.device_version ?? backup?.project_version
+  // A project file says nothing about what runs in the device.
+  const project = backup?.device_version == null && backup?.project_version != null
+  const version = project ? backup.project_version : backup?.device_version
+  const savedAt = project ? backup.project_version_at : backup?.verified_at
+  const { changed } = backupOf(backup)
   return (
     <dl className="mt-7 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ink/12 pt-6 sm:grid-cols-3">
       <Readout label={t('response_time')} className="max-sm:col-span-2">
@@ -130,7 +132,18 @@ function Readouts({ device: d, status: s }: { device: Device; status: DeviceStat
         <span className="ml-1 text-sm font-normal text-ink-3">ms</span>
         <Trace samples={samples} />
       </Readout>
-      <Readout label={t('device_program')} note={saved.at ? ago(saved.at) : t('backup_state_none')}>
+      <Readout
+        label={t(project ? 'project_program' : 'device_program')}
+        note={
+          !savedAt ? (
+            backups && t('backup_state_none')
+          ) : changed ? (
+            <span className="text-warn">{t(`changed_${changed}`)}</span>
+          ) : (
+            ago(savedAt)
+          )
+        }
+      >
         {version ? `v${version}` : '–'}
       </Readout>
       {s && s.mode !== 'unknown' ? (
@@ -155,18 +168,16 @@ function HeroActions({
 }: {
   device: Device
   entry: Entry | undefined
-  c: string
+  c: Shown
   open?: boolean
   className?: string
 }) {
   const { t, error } = useI18n()
   const operator = useCan('operator')
-  const reads = useReadsProgram(d)
-  const job = useJobs().data?.find((j) => j.device_id === d.id && !j.finished_at)
+  const backup = useBackupNow(d)
   const vnc = useScreen(d.id).data?.settings.method === 'vnc' && hasScreen(entry)
   const check = useChange(() => api('POST', `/devices/${d.id}/check`), 'status', 'samples')
-  const save = useChange(() => api('POST', `/devices/${d.id}/backup`, {}), 'jobs')
-  const failed = check.error ?? save.error
+  const failed = check.error ?? backup.error
   return (
     <div className={className}>
       <div className="flex flex-wrap gap-2">
@@ -183,20 +194,15 @@ function HeroActions({
           </Link>
         )}
         {operator && c !== 'none' && (
-          <button type="button" className={STAGE_ACTION} disabled={check.isPending} onClick={() => check.mutate()}>
+          <button type="button" className={STAGE_ACTION} {...working(check.isPending, () => check.mutate())}>
             <RefreshCw size={16} className={check.isPending ? 'animate-spin' : ''} />
             {t('check_now')}
           </button>
         )}
-        {operator && reads && (
-          <button
-            type="button"
-            className={STAGE_ACTION}
-            disabled={save.isPending || !!job}
-            onClick={() => save.mutate()}
-          >
+        {backup.can && (
+          <button type="button" className={STAGE_ACTION} {...working(backup.busy, backup.start)}>
             <HardDriveDownload size={16} />
-            {t(job ? 'backup_running' : 'backup_now')}
+            {t(backup.job ? 'backup_running' : 'backup_now')}
           </button>
         )}
       </div>
@@ -205,6 +211,7 @@ function HeroActions({
           {error(failed)}
         </p>
       )}
+      {backup.question}
     </div>
   )
 }
@@ -216,7 +223,7 @@ function Readout({
   className,
 }: {
   label: string
-  note?: string
+  note?: ReactNode
   children: ReactNode
   className?: string
 }) {

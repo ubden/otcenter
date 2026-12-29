@@ -179,6 +179,22 @@ pub fn update_device(c: &Connection, id: &str, d: &DeviceInput) -> StoreResult<D
     device(c, id)
 }
 
+/// Gives the devices of an address another port, or their screen when that is all they have.
+/// For the virtual plant, whose ports can differ from one start to the next.
+pub fn set_port(c: &Connection, host: &str, port: u16) -> StoreResult<()> {
+    let at = params![host, port];
+    c.execute(
+        "UPDATE device SET port = ?2 WHERE host = ?1 AND port IS NOT NULL",
+        at,
+    )?;
+    c.execute(
+        "UPDATE screen SET port = ?2 WHERE device_id IN
+            (SELECT id FROM device WHERE host = ?1 AND port IS NULL)",
+        at,
+    )?;
+    Ok(())
+}
+
 /// The area of device `?1` and every area above it.
 const LINEAGE: &str = "WITH RECURSIVE up (id) AS (
         SELECT area_id FROM device WHERE id = ?1

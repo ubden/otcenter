@@ -6,24 +6,29 @@ use std::{
 };
 
 use otc_core::{Credentials, Driver, Endpoint, Severity};
-use otc_store::{Archive, Db, Device, Vault, close_interrupted_jobs, setting};
+use otc_store::{Archive, Db, Device, Vault, close_interrupted_jobs, device, setting};
 use serde_json::Value;
 use tokio::sync::broadcast;
 
 use crate::{
     auth::LoginGuard,
+    cards::{CardAccess, Cards},
     demo::Demo,
     error::{ApiError, ApiResult},
     jobs::Jobs,
     library::Library,
     live::Live,
+    load::{LoadPace, Loads},
     monitor::Monitor,
     network::Network,
+    pins::Pins,
     screens::Screens,
 };
 
 pub struct Config {
     pub dir: PathBuf,
+    /// How long the steps of a load into a board may take.
+    pub loads: LoadPace,
 }
 
 pub struct Inner {
@@ -36,9 +41,12 @@ pub struct Inner {
     pub logins: LoginGuard,
     pub demo: Demo,
     pub jobs: Jobs,
+    pub cards: Cards,
+    pub loads: Loads,
     pub archives: Archives,
     pub network: Network,
     pub screens: Screens,
+    pub pins: Pins,
 }
 
 /// The archive in the backup folder; the same one for as long as the folder stays the same.
@@ -72,6 +80,18 @@ impl Deref for App {
 
 impl App {
     pub async fn open(config: Config) -> Result<Self, Box<dyn std::error::Error>> {
+        let cards = CardAccess {
+            tool: std::env::var_os("OTC_CARD_TOOL").map(Into::into),
+            trial_only: false,
+        };
+        Self::open_with(config, cards).await
+    }
+
+    /// Like [`App::open`], with another way to memory cards.
+    pub async fn open_with(
+        config: Config,
+        cards: CardAccess,
+    ) -> Result<Self, Box<dyn std::error::Error>> {
         let dir = config.dir;
         std::fs::create_dir_all(&dir)
             .map_err(|e| format!("cannot use the data folder {}: {e}", dir.display()))?;
@@ -85,9 +105,12 @@ impl App {
             logins: LoginGuard::default(),
             demo: Demo::default(),
             jobs: Jobs::default(),
+            cards: Cards::new(cards),
+            loads: Loads::new(config.loads),
             archives: Archives::default(),
             network: Network::default(),
             screens: Screens::default(),
+            pins: Pins::default(),
         })))
     }
 
@@ -96,12 +119,17 @@ impl App {
         if let Err(e) = self.db.run(|c| close_interrupted_jobs(c)).await {
             tracing::error!("cannot close interrupted jobs: {e}");
         }
+        // Before anybody can start a new one.
+        if let Err(e) = crate::load::recover(self).await {
+            tracing::error!("cannot close interrupted loads: {} {}", e.code, e.detail);
+        }
         if matches!(
             self.db.run(|c| setting::<bool>(c, "demo")).await,
             Ok(Some(true))
         ) {
-            crate::demo::start(self).await;
+            crate::demo::resume(self).await;
         }
+        tokio::spawn(crate::cards::recover(self.clone()));
         tokio::spawn(crate::monitor::run(self.clone()));
         tokio::spawn(crate::schedule::run(self.clone()));
         tokio::spawn(crate::watcher::run(self.clone()));
@@ -151,5 +179,38 @@ impl App {
             });
         }
         Ok((driver, ep))
+    }
+
+    /// How a device is reached now, for `leave`. Nothing when it is not reached at all.
+    pub async fn connection(&self, id: &str) -> Option<(Arc<dyn Driver>, Endpoint)> {
+        let id = id.to_string();
+        let d = self.db.run(move |c| device(c, &id)).await.ok()?;
+        self.endpoint(&d).await.ok()
+    }
+
+    /// After a change: tells the driver when the device is no longer reached the way it was
+    /// `before`. Nobody waits for the answer, because the device may be gone already.
+    pub async fn leave(&self, before: Option<(Arc<dyn Driver>, Endpoint)>, id: &str) {
+        let Some((driver, old)) = before else { return };
+        let way = |driver: &Arc<dyn Driver>, ep: &Endpoint| {
+            let login = ep.credentials.as_ref();
+            let login = login.map(|c| (c.username.clone(), c.password.clone()));
+            (
+                driver.info().id,
+                ep.host.clone(),
+                ep.port,
+                ep.options.clone(),
+                login,
+            )
+        };
+        let now = self.connection(id).await;
+        if now.is_some_and(|(d, ep)| way(&d, &ep) == way(&driver, &old)) {
+            return;
+        }
+        tokio::spawn(async move {
+            if let Err(e) = driver.leave(&old).await {
+                tracing::info!("could not sign out at {}: {e}", old.host);
+            }
+        });
     }
 }

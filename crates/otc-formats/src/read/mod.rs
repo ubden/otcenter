@@ -3,10 +3,12 @@
 mod codesys;
 mod container;
 mod detect;
+mod esp;
 mod l5k;
 mod l5x;
 mod mc7;
 mod network;
+mod node_red;
 mod out;
 mod plcopen;
 mod simatic;
@@ -47,6 +49,8 @@ fn derive(reader: Reader, bytes: &[u8], out: &mut Output) -> Result<(), String> 
         Reader::Zip => container::zip(bytes, out),
         Reader::Cfb => container::cfb(bytes, "", out),
         Reader::Mc7 => mc7::read(bytes, out),
+        Reader::Esp => esp::read(bytes, out),
+        Reader::NodeRed(kind) => node_red::read(kind, bytes, out),
         _ if bytes.len() > MAX_SOURCE => {
             Err(format!("the file is larger than {} MB", MAX_SOURCE >> 20))
         }

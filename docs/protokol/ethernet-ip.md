@@ -380,6 +380,27 @@ Sürücü parola sormaz, denemez; `Protected` gelen isteği aynı turda yineleme
 14. PLC-5 Enhanced tablosunda 55 kodu (L80B) yanında "PLC-5/25" basılıdır; L80B, PLC-5/80 olmalıdır, model adı bu koddan üretilmesin. 14–15. baytların anlamı kesin değildir.
 15. `DriverError`, önem ve kip eşlemesi, okuma aralığı ve zaman aşımları tasarım önerisidir [B].
 
+## 8. Giriş ve çıkışlar
+2026-12-29'da eklendi; gerçek cihazda denenmedi. **Sürücü hiçbir ailede giriş ve çıkış okumaz** (`Unsupported`, cihaza bağlanmadan). Aşağısı adresleri ve nedenini kaydeder.
+
+| Aile | Adres yazımı | Sayma | Kaynak |
+|---|---|---|---|
+| SLC 500 | `I:e.s/b`, `O:e.s/b`: yuva, word, bit. Örnek `O:3/15`, `I:7/8`, `I:2.1/3`; `I:0/23` ile `I:0.1/7` aynı yerdir | yuva **ondalık** 0–30, 0 = sabit denetleyicinin kendi klemensleri; bit **ondalık** 0–15 = klemens no; word yalnız 16 noktadan çok varsa yazılır | [Ü SLC s.1-2, E-8] |
+| MicroLogix 1400 | aynı | yuva 0 = yerleşik G/Ç, 1–7 = genişleme; bit **ondalık** 0–15 | [Ü ML14 s.11-12] |
+| MicroLogix 1000, 1100, 1200, 1500 | aynı sayılır | okunmadı | [B] |
+| PLC-5 | `I:bbg/kk`, `O:bbg/kk`: raf, grup, klemens. Örnek `I:001/07`, `O:074/10` | hepsi **sekizlik**: raf 00–27, grup 0–7, klemens 00–07 ve 10–17 | [Ü PLC5, G/Ç görüntüsü adresleme] |
+| Logix | etiket; modülün projedeki adına ve türüne bağlı | projeden bilinir | [B] |
+| Micro800 | `_IO_…` ile başlayan proje değişkenleri | projeden bilinir | [B] |
+
+**Neden okunmuyor**
+- **SLC 500, MicroLogix:** değerler O0 ve I1 dosyalarındadır, ama 0F/A2'nin tür baytında kaynaklar uyuşmuyor. DF1 s.7-17 yuvaya göre çıkış için `8B`, giriş için `8C` yazar ve `80`–`83`'ü ayrılmış sayar; pycomm3 `82` ve `83` gönderir (3.8). Aynı sayfa listede olmayan türlerin öngörülemez sonuç vereceğini söyler; yanlış tür bir MicroLogix 1100'ü durdurmuştur (2.6). Bölüm 5 bu yüzden başka tür baytını yasaklar.
+- **PLC-5:** 0F/01 tür baytı istemez, O0 ve I1 dosyaları bu yolla okunabilir görünüyor [B]. Bölüm 5 adresi S dosyasıyla sınırladığı için kapalıdır.
+- **Logix, Micro800:** klemensin adresi yoktur; hangi etiketin hangi klemens olduğu ağdan kanıtlanamaz.
+
+**Açmak için gerekenler (ayrı karar):** 8B ve 8C'nin bir SLC 5/05'te ve bir MicroLogix'te, makineye bağlı olmayan bir masada denenmesi; ardından bölüm 5'e dosya ve tür çiftlerinin (`00 8B`, `01 8C`) eklenmesi.
+
+**Zorlama.** MicroLogix 1400'de zorlanan giriş, giriş dosyasındaki değeri değiştirir; zorlanan çıkış ise çıkış dosyasını **değiştirmez**, klemens dosyadan farklı olur [Ü ML14 s.12]. Okuma açılırsa bu yazılmalıdır. Zorlamanın etkin olduğu bugün de bildirilir: S:1/5 (SLC, MicroLogix) ve S:1/8 (PLC-5).
+
 ## Kaynaklar
 Üretici (Rockwell Automation; kurumun kendi sitesi 403 verdiği için herkese açık kopyalar okundu):
 - PM020: Logix5000 Data Access, 1756-PM020D-EN-P, 06/2016, https://silo.tips/download/logix5000-data-access

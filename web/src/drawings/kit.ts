@@ -58,6 +58,34 @@ export type PartKind =
   | 'usb_c'
   | 'card'
   | 'terminals'
+  | 'pin'
+  | 'hdmi'
+  | 'button'
+
+/** The inputs and outputs of a controller that are on, by their place in its own order. */
+export interface Terminals {
+  in: ReadonlySet<number>
+  out: ReadonlySet<number>
+}
+/** One input or output; the first one is 0. */
+export type Terminal = [side: keyof Terminals, index: number]
+
+let live: Terminals | undefined
+
+/** Lets `draw` light the lamps of these inputs and outputs. Without it they stay dark. */
+export function withTerminals(on: Terminals, draw: () => string): string {
+  live = on
+  try {
+    return draw()
+  } finally {
+    live = undefined
+  }
+}
+
+export const terminalLit = (io?: Terminal) => !!io && !!live?.[io[0]].has(io[1])
+
+/** For fronts where something else than a lamp lights up, such as a number. */
+export const terminalLamp = (io: Terminal, art: string) => (live ? part('lamp', art, '', terminalLit(io), io) : art)
 
 let marked = false
 
@@ -71,9 +99,9 @@ export function withParts(draw: () => string): string {
   }
 }
 
-const part = (kind: PartKind, art: string, name = '', lit?: boolean) =>
+export const part = (kind: PartKind, art: string, name = '', lit?: boolean, io?: Terminal) =>
   marked
-    ? `<g data-part="${kind}"${name ? ` data-name="${esc(name)}"` : ''}${lit === undefined ? '' : ` data-lit="${Number(lit)}"`}>${art}</g>`
+    ? `<g data-part="${kind}"${name ? ` data-name="${esc(name)}"` : ''}${lit === undefined ? '' : ` data-lit="${Number(lit)}"`}${live && io ? ` data-io="${io.join('-')}"` : ''}>${art}</g>`
     : art
 
 const paint = ({ fill = 'none', stroke, sw = 0.4, opacity }: Style) =>
@@ -171,10 +199,13 @@ export interface LedStyle {
   off?: string
   /** Text printed next to it. */
   name?: string
+  /** The input or output it belongs to. */
+  io?: Terminal
 }
 
-export function led(x: number, y: number, lit: boolean, color: keyof typeof LED, s: LedStyle = {}) {
-  const { r = 0.9, w, h, off = '#5B646B', name } = s
+export function led(x: number, y: number, on: boolean, color: keyof typeof LED, s: LedStyle = {}) {
+  const { r = 0.9, w, h, off = '#5B646B', name, io } = s
+  const lit = on || terminalLit(io)
   const c = LED[color]
   if (w && h) {
     return part(
@@ -183,6 +214,7 @@ export function led(x: number, y: number, lit: boolean, color: keyof typeof LED,
         box(x - w / 2, y - h / 2, w, h, { fill: lit ? c : off, r: 0.3, stroke: '#000000', sw: 0.15 }),
       name,
       lit,
+      io,
     )
   }
   return part(
@@ -192,6 +224,7 @@ export function led(x: number, y: number, lit: boolean, color: keyof typeof LED,
       disc(x - r * 0.3, y - r * 0.3, r * 0.3, { fill: '#FFFFFF', opacity: lit ? 0.85 : 0.25 }),
     name,
     lit,
+    io,
   )
 }
 
@@ -529,8 +562,8 @@ export const railClip = (x: number, y: number, w = 8) =>
   box(x, y, w, 2.2, { fill: '#9BA3A8', r: 0.5, stroke: '#000000', sw: 0.2 })
 
 /**
- * Meaning of a lamp by the name printed next to it. Input and output lamps are
- * never lit: OTCenter does not know their state and must not pretend to.
+ * Meaning of a lamp by the name printed next to it. Input and output lamps do not
+ * belong here: only `withTerminals` lights them, with values read from the device.
  */
 export function statusLed(name: string, on: Lamps): [string, boolean, keyof typeof LED] {
   const key = name.toUpperCase().replace(/[^A-Z]/g, '')

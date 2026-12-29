@@ -80,8 +80,8 @@ const plc: Template = ({ w, h, model, lamps, param }) => {
     box(4, 19, w - 8, h - 38, { fill: '#D5DADD', r: 1.2, stroke: '#0B0F12', sw: 0.25 }) +
     ledColumn(12, 28, 6.4, leds, { size: 3.2, color: '#2A3137', r: 1.3 }) +
     label(w * 0.36, 32, 'PLC', { size: 7, weight: 700, color: '#2A3137' }) +
-    each(model.digital_inputs ?? 8, (i) => led(w * 0.36 + i * 3.6, 42, false, 'green', { r: 0.8 })) +
-    each(model.digital_outputs ?? 6, (i) => led(w * 0.36 + i * 3.6, 50, false, 'green', { r: 0.8 })) +
+    each(model.digital_inputs ?? 8, (i) => led(w * 0.36 + i * 3.6, 42, false, 'green', { r: 0.8, io: ['in', i] })) +
+    each(model.digital_outputs ?? 6, (i) => led(w * 0.36 + i * 3.6, 50, false, 'green', { r: 0.8, io: ['out', i] })) +
     rj45(w - 24, h / 2 - 1, { link: lamps.link })
   )
 }

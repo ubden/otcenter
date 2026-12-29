@@ -1,20 +1,25 @@
 import type { DeviceStatus, Model } from '../api/types.ts'
 import { abb } from './abb.ts'
+import { boards } from './boards.ts'
 import { delta } from './delta.ts'
 import { deltaHmi } from './delta-hmi.ts'
+import { esp } from './esp.ts'
 import { fatek } from './fatek.ts'
 import { generic, unknown } from './generic.ts'
-import { DARK, type Lamps, type Scene, type Template, withParts } from './kit.ts'
+import { DARK, type Lamps, type Scene, type Template, type Terminals, withParts, withTerminals } from './kit.ts'
 import { ls } from './ls.ts'
 import { mitsubishi } from './mitsubishi.ts'
 import { omron } from './omron.ts'
+import { raspberry } from './raspberry.ts'
+import { raspberryIndustrial } from './raspberry-industrial.ts'
 import { rockwell } from './rockwell.ts'
 import { schneider } from './schneider.ts'
 import { siemensHmi } from './siemens-hmi.ts'
 import { siemensPlc } from './siemens-plc.ts'
+import { software } from './software.ts'
 import { weintek } from './weintek.ts'
 
-export type { Lamps, PartKind } from './kit.ts'
+export type { Lamps, PartKind, Terminals } from './kit.ts'
 
 export const templates: Record<string, Template> = {
   ...generic,
@@ -30,6 +35,11 @@ export const templates: Record<string, Template> = {
   ...ls,
   ...fatek,
   ...weintek,
+  ...boards,
+  ...esp,
+  ...raspberry,
+  ...raspberryIndustrial,
+  ...software,
 }
 
 /** Lamps of a healthy running device, for the library. */
@@ -74,6 +84,16 @@ export function drawDevice(model: Model, lamps: Lamps): string {
 
 /** The drawing with its lamps, sockets and display as named elements, to put into a page. */
 export const drawParts = (model: Model, lamps: Lamps) => withParts(() => drawDevice(model, lamps))
+
+/** The same with the lamps of these inputs and outputs lit; `data-io` tells which one a lamp belongs to. */
+export const drawFront = (model: Model, lamps: Lamps, on: Terminals) => withTerminals(on, () => drawParts(model, lamps))
+
+/** How many inputs and outputs have a lamp of their own on the front. */
+export function frontLamps(model: Model): { in: number; out: number } {
+  const art = drawFront(model, DARK, { in: new Set(), out: new Set() })
+  const count = (side: keyof Terminals) => new Set(art.match(new RegExp(`data-io="${side}-\\d+"`, 'g'))).size
+  return { in: count('in'), out: count('out') }
+}
 
 /** What a lamp stands for, as far as OTCenter reads it from the device. */
 export type Signal = keyof Lamps

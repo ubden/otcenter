@@ -1,8 +1,8 @@
-import { Ellipsis, LayoutGrid, Map as MapIcon, Plus } from 'lucide-react'
+import { Ellipsis, LayoutGrid, Map as MapIcon, Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { api } from '../../api/client'
-import { useAreas, useCan, useChange, useDevices, useStatuses } from '../../api/queries'
+import { useAreas, useCan, useChange, useDevices, usePlacements } from '../../api/queries'
 import type { Area } from '../../api/types'
 import { useI18n } from '../../i18n'
 import {
@@ -18,94 +18,103 @@ import {
   Modal,
   Segmented,
 } from '../../ui/base'
-import { Mark, shown, worst } from '../../ui/device'
 import { DeviceForm } from '../device/DeviceForm'
-import { areaOptions, within } from './areas'
+import { AreaNav } from './AreaNav'
+import { ISLAND } from './island'
 import { Layout } from './Layout'
+import { PlanTool, usePlanImage } from './PlanTool'
 import { Sections } from './Sections'
+import { Unready } from './Unready'
 
 type View = 'yerlesim' | 'bolumler'
 
+/** The plant on its plan, or area by area. All controls float above it. */
 export function FactoryPage() {
   const { t, error } = useI18n()
   const [params, setParams] = useSearchParams()
-  const areas = useAreas().data ?? []
-  const devices = useDevices().data ?? []
-  const statuses = useStatuses()
+  const loaded = [useAreas(), useDevices(), usePlacements()] as const
+  const areas = loaded[0].data ?? []
   const engineer = useCan('engineer')
   const root = areas.find((a) => !a.parent_id)
   const area = areas.find((a) => a.id === params.get('bolum')) ?? root
-  const view = (params.get('gorunum') ?? 'yerlesim') as View
+  const view: View = params.get('gorunum') === 'bolumler' ? 'bolumler' : 'yerlesim'
   const [dialog, setDialog] = useState<'add' | 'new-area' | 'rename' | 'delete'>()
-  const show = (change: Record<string, string>) =>
-    setParams({ ...Object.fromEntries(params), ...change }, { replace: true })
-  const remove = useChange((a: Area) => api('DELETE', `/areas/${a.id}`), 'areas')
+  const image = usePlanImage(area)
+  const show = (change: Record<string, string>) => {
+    const { cihaz: _, ...others } = Object.fromEntries(params)
+    setParams({ ...others, ...change }, { replace: true, viewTransition: true })
+  }
+  const remove = useChange(async (a: Area) => {
+    await api('DELETE', `/areas/${a.id}`)
+    // Before the areas are read again; otherwise the whole plant shows for a moment.
+    setDialog(undefined)
+    show({ bolum: a.parent_id ?? '' })
+  }, 'areas')
 
-  if (!area || !root) return null
-  const state = (a: Area) => {
-    const ids = within(areas, a.id)
-    return worst(devices.filter((d) => ids.has(d.area_id)).map((d) => shown(d, statuses.get(d.id))))
+  // What is already known stays on the screen when a later request fails.
+  if (!area || !root || loaded.some((q) => !q.data)) {
+    const failed = loaded.filter((q) => q.error)
+    return <Unready error={failed[0]?.error} onRetry={() => Promise.all(failed.map((q) => q.refetch()))} />
   }
 
   return (
-    <div className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-panel px-4 py-2.5">
-        <Segmented<View>
-          label={t('nav_factory')}
-          value={view}
-          onChange={(v) => show({ gorunum: v })}
-          options={[
-            {
-              value: 'yerlesim',
-              label: (
-                <>
-                  <MapIcon size={15} />
-                  {t('view_layout')}
-                </>
-              ),
-            },
-            {
-              value: 'bolumler',
-              label: (
-                <>
-                  <LayoutGrid size={15} />
-                  {t('view_sections')}
-                </>
-              ),
-            },
-          ]}
+    <div className="relative h-full overflow-hidden">
+      <h1 className="sr-only">{t('nav_factory')}</h1>
+      {view === 'yerlesim' ? (
+        <Layout
+          key={area.id}
+          area={area}
+          areas={areas}
+          planWidth={image.width}
+          onPlanFile={(f) => image.upload.mutate(f)}
         />
-        <nav
-          aria-label={t('areas')}
-          className="order-last flex max-h-[4.5rem] w-full flex-wrap items-center gap-1 overflow-y-auto 2xl:order-none 2xl:w-auto 2xl:flex-1"
-        >
-          {areaOptions(areas).map(({ area: a, depth }) => (
-            <button
-              key={a.id}
-              type="button"
-              aria-current={a.id === area.id}
-              onClick={() => show({ bolum: a.id })}
-              className={cx(
-                'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 whitespace-nowrap',
-                a.id === area.id ? 'bg-accent-soft font-medium' : 'text-ink-2 hover:bg-raised hover:text-ink',
-              )}
-            >
-              <Mark c={state(a)} size={12} />
-              {depth ? a.name : t('whole_plant')}
-            </button>
-          ))}
-          {engineer && (
-            <IconButton label={t('add_area')} onClick={() => setDialog('new-area')}>
-              <Plus size={16} />
-            </IconButton>
-          )}
-        </nav>
-        <span className="flex-1 2xl:hidden" />
+      ) : (
+        <Sections area={area} areas={areas} />
+      )}
+
+      <div className="pointer-events-none absolute inset-x-4 top-4 z-30 flex items-start gap-2 max-md:flex-wrap">
+        <div data-island className={cx(ISLAND, 'shrink-0 p-1')}>
+          <Segmented<View>
+            label={t('nav_factory')}
+            value={view}
+            onChange={(v) => show({ gorunum: v })}
+            options={[
+              {
+                value: 'yerlesim',
+                label: (
+                  <>
+                    <MapIcon size={15} />
+                    {t('view_layout')}
+                  </>
+                ),
+              },
+              {
+                value: 'bolumler',
+                label: (
+                  <>
+                    <LayoutGrid size={15} />
+                    {t('view_sections')}
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
+        <div data-island className={cx(ISLAND, 'min-w-0 p-1.5 max-md:order-last max-md:w-full')}>
+          <AreaNav area={area} areas={areas} onArea={(id) => show({ bolum: id })} onAdd={() => setDialog('new-area')} />
+        </div>
         {engineer && (
-          <>
+          <div data-island className={cx(ISLAND, 'ml-auto flex shrink-0 items-center gap-1 p-1')}>
+            {view === 'yerlesim' && <PlanTool area={area} image={image} />}
             <Menu
               trigger={(open, toggle) => (
-                <IconButton label={`${t('edit')}: ${area.name}`} aria-expanded={open} onClick={toggle}>
+                <IconButton
+                  label={t('actions_of', { name: area.name })}
+                  aria-haspopup="true"
+                  aria-expanded={open}
+                  className="size-9"
+                  onClick={toggle}
+                >
                   <Ellipsis size={18} />
                 </IconButton>
               )}
@@ -115,20 +124,26 @@ export function FactoryPage() {
                 {t('area_delete')}
               </MenuItem>
             </Menu>
-            <Button variant="primary" onClick={() => setDialog('add')}>
+            <Button
+              variant="primary"
+              aria-label={t('add_device')}
+              className="max-lg:w-9 max-lg:px-0"
+              onClick={() => setDialog('add')}
+            >
               <Plus size={16} />
-              {t('add_device')}
+              <span className="max-lg:hidden">{t('add_device')}</span>
             </Button>
-          </>
-        )}
-      </header>
-      <div className="min-h-0 flex-1">
-        {view === 'yerlesim' ? (
-          <Layout key={area.id} area={area} areas={areas} />
-        ) : (
-          <Sections area={area} areas={areas} />
+          </div>
         )}
       </div>
+      {image.error && (
+        <div className="absolute inset-x-0 top-20 z-20 mx-auto flex w-fit max-w-[90%] items-center gap-1 max-md:top-32">
+          <ErrorNote error={image.error} />
+          <IconButton label={t('close')} onClick={image.forget}>
+            <X size={15} />
+          </IconButton>
+        </div>
+      )}
 
       {dialog === 'add' && <DeviceForm areaId={area.id} onClose={() => setDialog(undefined)} />}
       {dialog === 'new-area' && (
@@ -158,14 +173,7 @@ export function FactoryPage() {
             remove.reset()
             setDialog(undefined)
           }}
-          onConfirm={() =>
-            remove.mutate(area, {
-              onSuccess: () => {
-                setDialog(undefined)
-                show({ bolum: area.parent_id ?? root.id })
-              },
-            })
-          }
+          onConfirm={() => remove.mutate(area)}
         />
       )}
     </div>

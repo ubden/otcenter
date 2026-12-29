@@ -25,6 +25,7 @@ import {
   slider,
   statusLeds,
   type Template,
+  type Terminal,
   terminals,
   vents,
 } from './kit.ts'
@@ -58,6 +59,12 @@ function strip(x: number, y: number, w: number, h: number, name = '') {
 /** Channel names such as I0 to I11. */
 const channels = (letter: string, count: number, from = 0) =>
   Array.from({ length: count }, (_, i) => `${letter}${from + i}`)
+
+/** C12 and C13 can be set up as either, so they belong to neither. */
+const terminalOf = (name: string): Terminal | undefined => {
+  const [, letter, number] = name.match(/^(I|O|NO)(\d+)$/) ?? []
+  return letter ? [letter === 'I' ? 'in' : 'out', Number(number)] : undefined
+}
 
 const ecoV3: Template = ({ w, h, model, lamps, param }) => {
   const a = w * 0.29
@@ -151,7 +158,7 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
           const cy = y + (i + 0.5) * pitch
           return (
             label(w * 0.86, cy + 0.65, name, { size: 1.8, color: INK_LIGHT, max: 3.8 }) +
-            led(w * 0.94, cy, false, 'yellow', { w: 1.5, h: 1.5 })
+            led(w * 0.94, cy, false, 'yellow', { w: 1.5, h: 1.5, io: terminalOf(name) })
           )
         })
         .join('')
@@ -189,7 +196,7 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
     names
       .map(
         (name, i) =>
-          led(43 + i * 4.7, y, false, 'yellow', { w: 1.8, h: 1.8 }) +
+          led(43 + i * 4.7, y, false, 'yellow', { w: 1.8, h: 1.8, io: terminalOf(name) }) +
           label(43 + i * 4.7, y - 1.7, name, { size: 1.7, color: INK, anchor: 'middle' }),
       )
       .join('')

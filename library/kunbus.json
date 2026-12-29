@@ -1,0 +1,2232 @@
+{
+  "vendor": {
+    "id": "kunbus",
+    "name": "KUNBUS",
+    "country": {
+      "tr": "Almanya",
+      "en": "Germany"
+    }
+  },
+  "families": [
+    {
+      "id": "kunbus.revpi-connect",
+      "name": "Revolution Pi Connect",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Raspberry Pi modüllü, raya takılan endüstriyel bilgisayar. İki Ethernet girişi vardır; yanına RevPi giriş ve çıkış modülleri takılır.",
+        "en": "Industrial computer with a Raspberry Pi module for the DIN rail. It has two Ethernet ports and takes RevPi input and output modules at its sides."
+      },
+      "tools": [
+        "PiCtory",
+        "Cockpit",
+        "piTest",
+        "CODESYS"
+      ],
+      "languages": [
+        "Python",
+        "Node-RED"
+      ],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "Cihazda açılmış olmalıdır.",
+            "en": "Has to be enabled on the device."
+          }
+        },
+        {
+          "name": "Cockpit, PiCtory",
+          "note": {
+            "tr": "Cihazın web sayfası; kullanıcı adı ve parola ister.",
+            "en": "Web page of the device; asks for user name and password."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız PiCtory’de Modbus sunucusu eklendiyse; güvenlik duvarında da açılmalıdır (08/2025 ve sonrası).",
+            "en": "Only if a Modbus server was added in PiCtory; the firewall has to allow it too (08/2025 and later)."
+          }
+        }
+      ],
+      "project_files": [
+        "rsc",
+        "py"
+      ],
+      "sources": [
+        {
+          "title": "RevPi Connect 5 documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-connect-5"
+        },
+        {
+          "title": "RevPi Connect 5 front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-connect-5-aufbau.png"
+        },
+        {
+          "title": "RevPi Connect 5 X2 RS485 terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-connect-5-x2-rs485-pinout.png"
+        },
+        {
+          "title": "RevPi Connect 5 X3 CAN terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-connect-5-x3-can-pinout.png"
+        },
+        {
+          "title": "RevPi Connect 5 data sheet (distributor copy)",
+          "url": "https://au.mouser.com/datasheet/3/5999/1/Datasheet_RevPi_Connect_5.pdf"
+        },
+        {
+          "title": "RevPi Connect 4 documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-connect-4"
+        },
+        {
+          "title": "RevPi Connect 4 front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-connect-4-aufbau.png"
+        },
+        {
+          "title": "RevPi Connect S/SE documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-connect-s"
+        },
+        {
+          "title": "RevPi Connect S front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-connect-s-aufbau.png"
+        },
+        {
+          "title": "PiCtory",
+          "url": "https://revolutionpi.com/en/docs/pictory"
+        },
+        {
+          "title": "Cockpit",
+          "url": "https://revolutionpi.com/en/docs/cockpit"
+        },
+        {
+          "title": "Virtual Modbus TCP and RTU devices",
+          "url": "https://revolutionpi.com/en/docs/revpi-modbus"
+        },
+        {
+          "title": "Revolution Pi downloads",
+          "url": "https://revolutionpi.com/de/support/downloads"
+        }
+      ],
+      "models": [
+        {
+          "id": "kunbus.revpi-connect.connect-5",
+          "name": "RevPi Connect 5",
+          "order_code": "100412",
+          "size": {
+            "width": 45,
+            "height": 96,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "A, B"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB 3.2"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "X1, micro HDMI"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "X3"
+            },
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge"
+            }
+          ],
+          "chip": "BCM2712 (Compute Module 5)",
+          "memory": "4-8 GB RAM, 32-64 GB eMMC",
+          "radio": "Wi-Fi 5, Bluetooth 5.0 LE*",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "X2 (RS485)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "P",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X3 (CAN)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "H",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "NC",
+                  "kind": "unused"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-connect",
+            "params": {
+              "face": "5"
+            }
+          },
+          "note": {
+            "tr": "*Kablosuz bağlantı yalnız bazı sürümlerde vardır. Bazı sürümlerde X2 klemensinde RS485 yerine CAN bulunur: cihazın üzerindeki yazıya bakın. Sürümler: 100412-100420, 100441-100449.",
+            "en": "*Only some variants have wireless. Some variants carry CAN instead of RS485 on X2: read the print on the device. Variants: 100412 to 100420, 100441 to 100449."
+          }
+        },
+        {
+          "id": "kunbus.revpi-connect.connect-4",
+          "name": "RevPi Connect 4",
+          "order_code": "100376",
+          "size": {
+            "width": 45,
+            "height": 96,
+            "depth": 110.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "A, B"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB 3.2"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "X1, micro HDMI"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "X2"
+            },
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge"
+            }
+          ],
+          "chip": "BCM2711 (Compute Module 4)",
+          "radio": "Wi-Fi, Bluetooth 5.0 LE*",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "X2, top (RS485)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "P",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X2, bottom (relay and digital input)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "OUT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "OUT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "IN+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "IN-",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "NC!",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-connect",
+            "params": {
+              "face": "4"
+            }
+          },
+          "memory": "2-8 GB RAM, 8-64 GB eMMC",
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "note": {
+            "tr": "*Kablosuz bağlantı yalnız bazı sürümlerde vardır. X4 üzerindeki NC! ucu boş kalmalıdır. Sürümler: 100376-100380, 100395, 100433-100435, 100437-100440.",
+            "en": "*Only some variants have wireless. The terminal NC! on X4 must stay open. Variants: 100376 to 100380, 100395, 100433 to 100435, 100437 to 100440."
+          }
+        },
+        {
+          "id": "kunbus.revpi-connect.connect-s",
+          "name": "RevPi Connect S",
+          "order_code": "100362",
+          "size": {
+            "width": 45,
+            "height": 96,
+            "depth": 110.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "A, B"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB 2.0"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "X1, micro HDMI"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS485"
+            },
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge, ConBridge"
+            }
+          ],
+          "chip": "BCM2711 (Compute Module 4S)",
+          "memory": "1 GB RAM, 8-32 GB eMMC",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "X2 (relay and digital input)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IN-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IN",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "OUT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "OUT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "FE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "P",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "WD",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-connect",
+            "params": {
+              "face": "s"
+            }
+          },
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "note": {
+            "tr": "X2 girişinin sırası kılavuzdaki metinde ve cihazdaki yazıda farklıdır: bağlamadan önce cihazın yazısına bakın. X4 üzerinde WD ile 0V köprülenirse watchdog kapanır. Sürümler: Connect S 100362-100364, Connect SE 100368-100370.",
+            "en": "Manual text and print on the device differ on the input at X2: read the print before wiring. A bridge from WD to 0V on X4 switches the watchdog off. Variants: Connect S 100362 to 100364, Connect SE 100368 to 100370."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler RevPi süreç görüntüsünde durur; OTCenter bunu henüz okumaz.",
+            "en": "The terminals are part of the RevPi process image, which OTCenter does not read yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunbus.revpi-core",
+      "name": "Revolution Pi Core",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Raya takılan, 22,5 mm genişliğinde Raspberry Pi modüllü bilgisayar. İki yanına RevPi modülleri takılır.",
+        "en": "Computer with a Raspberry Pi module, 22.5 mm wide, for the DIN rail. RevPi modules plug in at both sides."
+      },
+      "tools": [
+        "PiCtory",
+        "Cockpit",
+        "piTest",
+        "CODESYS"
+      ],
+      "languages": [
+        "Python",
+        "Node-RED"
+      ],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "Cihazda açılmış olmalıdır.",
+            "en": "Has to be enabled on the device."
+          }
+        },
+        {
+          "name": "Cockpit, PiCtory",
+          "note": {
+            "tr": "Cihazın web sayfası; kullanıcı adı ve parola ister.",
+            "en": "Web page of the device; asks for user name and password."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız PiCtory’de Modbus sunucusu eklendiyse; güvenlik duvarında da açılmalıdır (08/2025 ve sonrası).",
+            "en": "Only if a Modbus server was added in PiCtory; the firewall has to allow it too (08/2025 and later)."
+          }
+        }
+      ],
+      "project_files": [
+        "rsc",
+        "py"
+      ],
+      "sources": [
+        {
+          "title": "RevPi Core S/SE documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-core-s"
+        },
+        {
+          "title": "RevPi Core S front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-core-s-aufbau.png"
+        },
+        {
+          "title": "RevPi Core SE data sheet",
+          "url": "https://revolutionpi.com/fileadmin/downloads/datasheets/Technical_Datasheet_RevPi-Core-SE.pdf"
+        },
+        {
+          "title": "PiCtory",
+          "url": "https://revolutionpi.com/en/docs/pictory"
+        },
+        {
+          "title": "Cockpit",
+          "url": "https://revolutionpi.com/en/docs/cockpit"
+        },
+        {
+          "title": "Virtual Modbus TCP and RTU devices",
+          "url": "https://revolutionpi.com/en/docs/revpi-modbus"
+        },
+        {
+          "title": "Revolution Pi downloads",
+          "url": "https://revolutionpi.com/de/support/downloads"
+        }
+      ],
+      "models": [
+        {
+          "id": "kunbus.revpi-core.core-s",
+          "name": "RevPi Core S",
+          "order_code": "100359",
+          "size": {
+            "width": 22.5,
+            "height": 96,
+            "depth": 110.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "RJ45"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB 2.0"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "X1, micro HDMI"
+            },
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge"
+            }
+          ],
+          "chip": "BCM2711 (Compute Module 4S)",
+          "memory": "1 GB RAM, 8-64 GB eMMC",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "not printed",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-core",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sürümler: Core S 100359-100361, 100430; Core SE 100365-100367, 100431.",
+            "en": "Variants: Core S 100359 to 100361, 100430; Core SE 100365 to 100367, 100431."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler RevPi süreç görüntüsünde durur; OTCenter bunu henüz okumaz.",
+            "en": "The terminals are part of the RevPi process image, which OTCenter does not read yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunbus.revpi-flat",
+      "name": "Revolution Pi Flat",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Raya takılan, yassı kasalı, Raspberry Pi modüllü bilgisayar. LAN 0’ın yanında switch’e bağlı üç Ethernet girişi, iki RS485 hattı, bir analog girişi ve bir analog çıkışı vardır.",
+        "en": "Computer with a Raspberry Pi module in a flat housing for the DIN rail. It has three switched Ethernet ports next to LAN 0, two RS485 lines, one analogue input and one analogue output."
+      },
+      "tools": [
+        "PiCtory",
+        "Cockpit",
+        "piTest",
+        "CODESYS"
+      ],
+      "languages": [
+        "Python",
+        "Node-RED"
+      ],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "Cihazda açılmış olmalıdır.",
+            "en": "Has to be enabled on the device."
+          }
+        },
+        {
+          "name": "Cockpit, PiCtory",
+          "note": {
+            "tr": "Cihazın web sayfası; kullanıcı adı ve parola ister.",
+            "en": "Web page of the device; asks for user name and password."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız PiCtory’de Modbus sunucusu eklendiyse; güvenlik duvarında da açılmalıdır (08/2025 ve sonrası).",
+            "en": "Only if a Modbus server was added in PiCtory; the firewall has to allow it too (08/2025 and later)."
+          }
+        }
+      ],
+      "project_files": [
+        "rsc",
+        "py"
+      ],
+      "sources": [
+        {
+          "title": "RevPi Flat S documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-flat-s"
+        },
+        {
+          "title": "RevPi Flat S front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-flat-s-aufbau.png"
+        },
+        {
+          "title": "RevPi Flat RS485-0 terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-flat-rs485-0-pinout.png"
+        },
+        {
+          "title": "PiCtory",
+          "url": "https://revolutionpi.com/en/docs/pictory"
+        },
+        {
+          "title": "Cockpit",
+          "url": "https://revolutionpi.com/en/docs/cockpit"
+        },
+        {
+          "title": "Virtual Modbus TCP and RTU devices",
+          "url": "https://revolutionpi.com/en/docs/revpi-modbus"
+        },
+        {
+          "title": "Revolution Pi downloads",
+          "url": "https://revolutionpi.com/de/support/downloads"
+        }
+      ],
+      "models": [
+        {
+          "id": "kunbus.revpi-flat.flat-s",
+          "name": "RevPi Flat S",
+          "order_code": "100371",
+          "size": {
+            "width": 106,
+            "height": 116.8,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 3,
+              "label": "LAN 1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "RS485-0, RS485-1"
+            }
+          ],
+          "chip": "BCM2711 (Compute Module 4S)",
+          "radio": "Wi-Fi, Bluetooth 5.0 LE",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "POWER",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "ANALOG",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "U IN",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I IN",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "A OUT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "RS485-0",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "P",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "RS485-1 (RJ14)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "P",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "NC",
+                  "kind": "unused"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-flat",
+            "params": {
+              "top": 13.4
+            }
+          },
+          "memory": "1 GB RAM, 32-64 GB eMMC",
+          "digital_outputs": 1,
+          "note": {
+            "tr": "Sürümler: 100371 (32 GB eMMC), 100432 (64 GB eMMC). Ölçü takılı klemensleri de içerir; kasa 106 × 90 mm.",
+            "en": "Variants: 100371 (32 GB eMMC), 100432 (64 GB eMMC). The size includes the plugged terminals; the housing is 106 × 90 mm."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler RevPi süreç görüntüsünde durur; OTCenter bunu henüz okumaz.",
+            "en": "The terminals are part of the RevPi process image, which OTCenter does not read yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunbus.revpi-io",
+      "name": "Revolution Pi I/O",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "RevPi bilgisayarının yanına takılan giriş ve çıkış modülleri. Kendi ağ bağlantıları yoktur; değerleri RevPi üzerinden okunur.",
+        "en": "Input and output modules that plug in next to a RevPi computer. They have no network port of their own; their values are read through the RevPi."
+      },
+      "tools": [
+        "PiCtory",
+        "piTest"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PiBridge",
+          "note": {
+            "tr": "Yan yana duran RevPi modülleri arasındaki bağlantı.",
+            "en": "Link between RevPi modules that stand side by side."
+          }
+        }
+      ],
+      "project_files": [
+        "rsc"
+      ],
+      "sources": [
+        {
+          "title": "RevPi DIO documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-dio"
+        },
+        {
+          "title": "RevPi DIO front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-dio-aufbau.png"
+        },
+        {
+          "title": "RevPi DIO terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-dio-pinout.png"
+        },
+        {
+          "title": "RevPi AIO documentation",
+          "url": "https://revolutionpi.com/en/docs/revpi-aio"
+        },
+        {
+          "title": "RevPi AIO front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-aio-aufbau.png"
+        },
+        {
+          "title": "RevPi AIO terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-aio-pinout.png"
+        },
+        {
+          "title": "PiCtory",
+          "url": "https://revolutionpi.com/en/docs/pictory"
+        }
+      ],
+      "models": [
+        {
+          "id": "kunbus.revpi-io.dio",
+          "name": "RevPi DIO",
+          "order_code": "100197",
+          "size": {
+            "width": 22.5,
+            "height": 96,
+            "depth": 110.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge"
+            }
+          ],
+          "chip": null,
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "I/O (28 pins)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IN1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IN2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "IN3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "IN4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "IN5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "IN6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "IN7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "IN8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "IN9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "IN10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "IN11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "IN12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "IN13",
+                  "kind": "signal"
+                },
+                {
+                  "number": 14,
+                  "name": "IN14",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "OUT13",
+                  "kind": "signal"
+                },
+                {
+                  "number": 16,
+                  "name": "OUT14",
+                  "kind": "signal"
+                },
+                {
+                  "number": 17,
+                  "name": "OUT11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 18,
+                  "name": "OUT12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 19,
+                  "name": "OUT9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 20,
+                  "name": "OUT10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 21,
+                  "name": "OUT7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 22,
+                  "name": "OUT8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 23,
+                  "name": "OUT5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 24,
+                  "name": "OUT6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 25,
+                  "name": "OUT3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 26,
+                  "name": "OUT4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 27,
+                  "name": "OUT1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 28,
+                  "name": "OUT2",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X2 (supply of inputs and outputs)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "24V",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "not printed",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-io",
+            "params": {
+              "face": "dio"
+            }
+          },
+          "digital_inputs": 14,
+          "digital_outputs": 14,
+          "note": {
+            "tr": "Çıkışlar klemenste numara sırasıyla dizilmez: 15. uç OUT13, 27. uç OUT1’dir. Giriş ve çıkışlar X2 üzerinden ayrı beslenir.",
+            "en": "The outputs do not follow their numbers on the connector: contact 15 is OUT13, contact 27 is OUT1. Inputs and outputs are supplied separately through X2."
+          }
+        },
+        {
+          "id": "kunbus.revpi-io.aio",
+          "name": "RevPi AIO",
+          "order_code": "100250",
+          "size": {
+            "width": 22.5,
+            "height": 96,
+            "depth": 110.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 2,
+              "label": "PiBridge"
+            }
+          ],
+          "chip": null,
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "I/O (28 pins)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "OUT1 V+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "OUT2 V+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "OUT1 I+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "OUT2 I+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "OUT1 GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "OUT2 GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "OUT1 GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 8,
+                  "name": "OUT2 GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 9,
+                  "name": "RTD2 white (-) current",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RTD1 white (-) current",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "IN4 -",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "RTD1 white (-) sense",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "IN4 *",
+                  "kind": "signal"
+                },
+                {
+                  "number": 14,
+                  "name": "RTD1 red (+) sense",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "IN4 +",
+                  "kind": "signal"
+                },
+                {
+                  "number": 16,
+                  "name": "RTD1 red (+) current",
+                  "kind": "signal"
+                },
+                {
+                  "number": 17,
+                  "name": "IN3 -",
+                  "kind": "signal"
+                },
+                {
+                  "number": 18,
+                  "name": "RTD2 white (-) sense",
+                  "kind": "signal"
+                },
+                {
+                  "number": 19,
+                  "name": "IN3 *",
+                  "kind": "signal"
+                },
+                {
+                  "number": 20,
+                  "name": "RTD2 red (+) sense",
+                  "kind": "signal"
+                },
+                {
+                  "number": 21,
+                  "name": "IN3 +",
+                  "kind": "signal"
+                },
+                {
+                  "number": 22,
+                  "name": "RTD2 red (+) current",
+                  "kind": "signal"
+                },
+                {
+                  "number": 23,
+                  "name": "IN2 -",
+                  "kind": "signal"
+                },
+                {
+                  "number": 24,
+                  "name": "IN1 -",
+                  "kind": "signal"
+                },
+                {
+                  "number": 25,
+                  "name": "IN2 *",
+                  "kind": "signal"
+                },
+                {
+                  "number": 26,
+                  "name": "IN1 *",
+                  "kind": "signal"
+                },
+                {
+                  "number": 27,
+                  "name": "IN2 +",
+                  "kind": "signal"
+                },
+                {
+                  "number": 28,
+                  "name": "IN1 +",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "X4 (power)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "not printed",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-io",
+            "params": {
+              "face": "aio"
+            }
+          },
+          "note": {
+            "tr": "4 analog giriş, 2 analog çıkış ve 2 direnç termometresi (RTD) girişi. Akım ölçmek için * ile + uçları köprülenir; köprü yoksa giriş gerilim ölçer.",
+            "en": "4 analogue inputs, 2 analogue outputs and 2 inputs for resistance thermometers (RTD). Bridge * and + to measure current; without the bridge the input measures voltage."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün kendi ağ bağlantısı yoktur; RevPi ana cihazı üzerinden çalışır.",
+            "en": "The module has no network connection of its own; it works through the RevPi base device."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün kendi ağ bağlantısı yoktur; RevPi ana cihazı üzerinden çalışır.",
+            "en": "The module has no network connection of its own; it works through the RevPi base device."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün kendi ağ bağlantısı yoktur; RevPi ana cihazı üzerinden çalışır.",
+            "en": "The module has no network connection of its own; it works through the RevPi base device."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün kendi ağ bağlantısı yoktur; RevPi ana cihazı üzerinden çalışır.",
+            "en": "The module has no network connection of its own; it works through the RevPi base device."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülde kullanıcı programı yoktur; ayarları ana cihazdadır.",
+            "en": "The module holds no user program; its settings are in the base device."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülde kullanıcı programı yoktur; ayarları ana cihazdadır.",
+            "en": "The module holds no user program; its settings are in the base device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülde kullanıcı programı yoktur; ayarları ana cihazdadır.",
+            "en": "The module holds no user program; its settings are in the base device."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün ekranı yoktur.",
+            "en": "The module has no screen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kunbus.revpi-compact",
+      "name": "Revolution Pi Compact",
+      "class": "ipc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "Dijital ve analog giriş çıkışları kendi üzerinde olan Raspberry Pi modüllü bilgisayar. Üretimi durdurulmuştur; yazılım desteği sürer.",
+        "en": "Computer with a Raspberry Pi module and digital and analogue inputs and outputs of its own. It is discontinued; software support continues."
+      },
+      "tools": [
+        "PiCtory",
+        "Cockpit",
+        "piTest",
+        "CODESYS"
+      ],
+      "languages": [
+        "Python",
+        "Node-RED"
+      ],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "Cihazda açılmış olmalıdır.",
+            "en": "Has to be enabled on the device."
+          }
+        },
+        {
+          "name": "Cockpit, PiCtory",
+          "note": {
+            "tr": "Cihazın web sayfası; kullanıcı adı ve parola ister.",
+            "en": "Web page of the device; asks for user name and password."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız PiCtory’de Modbus sunucusu eklendiyse; güvenlik duvarında da açılmalıdır (08/2025 ve sonrası).",
+            "en": "Only if a Modbus server was added in PiCtory; the firewall has to allow it too (08/2025 and later)."
+          }
+        }
+      ],
+      "project_files": [
+        "rsc",
+        "py"
+      ],
+      "sources": [
+        {
+          "title": "RevPi Compact documentation (discontinued)",
+          "url": "https://revolutionpi.com/en/docs/revpi-compact"
+        },
+        {
+          "title": "RevPi Compact front picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-compact-aufbau.png"
+        },
+        {
+          "title": "RevPi Compact RS485 terminal picture",
+          "url": "https://revolutionpi.com/docu_static/img/revpi-compact-rs485-pinout.png"
+        },
+        {
+          "title": "RevPi Compact data sheet (distributor copy)",
+          "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1034/RevPi_Compact.pdf"
+        },
+        {
+          "title": "PiCtory",
+          "url": "https://revolutionpi.com/en/docs/pictory"
+        },
+        {
+          "title": "Cockpit",
+          "url": "https://revolutionpi.com/en/docs/cockpit"
+        },
+        {
+          "title": "Virtual Modbus TCP and RTU devices",
+          "url": "https://revolutionpi.com/en/docs/revpi-modbus"
+        },
+        {
+          "title": "Revolution Pi downloads",
+          "url": "https://revolutionpi.com/de/support/downloads"
+        }
+      ],
+      "models": [
+        {
+          "id": "kunbus.revpi-compact.compact",
+          "name": "RevPi Compact",
+          "order_code": "100272",
+          "size": {
+            "width": 160.6,
+            "height": 110,
+            "depth": 58,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "A, B"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": "USB"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "hdmi",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS485"
+            }
+          ],
+          "chip": "BCM2837B0",
+          "memory": "1 GB RAM, 8 GB",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "Analog Outputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "OUT 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "OUT 0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Analog Inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "IN 7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "IN 6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "IN 5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 8,
+                  "name": "IN 4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 10,
+                  "name": "IN 3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 12,
+                  "name": "IN 2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 14,
+                  "name": "IN 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 16,
+                  "name": "IN 0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Power Supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "FE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "FE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "24V",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "Digital Inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IN 7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IN 6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "IN 5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "IN 4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "IN 3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "IN 2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "IN 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "IN 0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "0V",
+                  "kind": "ground"
+                },
+                {
+                  "number": 10,
+                  "name": "FE",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "FE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "P",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Digital Outputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "OUT 7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "OUT 6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "OUT 5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "OUT 4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "OUT 3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "OUT 2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "OUT 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "OUT 0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "0V EX",
+                  "kind": "ground"
+                },
+                {
+                  "number": 10,
+                  "name": "24V EX",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kunbus-revpi-compact",
+            "params": {
+              "upper": [
+                [
+                  "Analog Outputs",
+                  33.1,
+                  53.3,
+                  [
+                    "0V",
+                    "OUT 1",
+                    "0V",
+                    "OUT 0"
+                  ]
+                ],
+                [
+                  "Analog Inputs",
+                  53.5,
+                  135,
+                  [
+                    "0V",
+                    "IN 7",
+                    "0V",
+                    "IN 6",
+                    "0V",
+                    "IN 5",
+                    "0V",
+                    "IN 4",
+                    "0V",
+                    "IN 3",
+                    "0V",
+                    "IN 2",
+                    "0V",
+                    "IN 1",
+                    "0V",
+                    "IN 0"
+                  ]
+                ],
+                [
+                  "Power Supply",
+                  135.2,
+                  155.6,
+                  [
+                    "FE",
+                    "FE",
+                    "0V",
+                    "24V"
+                  ]
+                ]
+              ],
+              "lower": [
+                [
+                  "Digital Inputs",
+                  33.1,
+                  83.8,
+                  [
+                    "IN 7",
+                    "IN 6",
+                    "IN 5",
+                    "IN 4",
+                    "IN 3",
+                    "IN 2",
+                    "IN 1",
+                    "IN 0",
+                    "0V",
+                    "FE"
+                  ]
+                ],
+                [
+                  "RS485",
+                  84,
+                  104.3,
+                  [
+                    "FE",
+                    "GND",
+                    "P",
+                    "N"
+                  ]
+                ],
+                [
+                  "Digital Outputs",
+                  104.5,
+                  155.4,
+                  [
+                    "OUT 7",
+                    "OUT 6",
+                    "OUT 5",
+                    "OUT 4",
+                    "OUT 3",
+                    "OUT 2",
+                    "OUT 1",
+                    "OUT 0",
+                    "0V EX",
+                    "24V EX"
+                  ]
+                ]
+              ]
+            }
+          },
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "8 analog giriş ve 2 analog çıkışı da vardır. Ölçü takılı klemensleri de içerir; kasa 160,6 × 90 mm. Kablo bağlamadan önce sırayı cihazın üzerindeki yazıyla karşılaştırın.",
+            "en": "It also has 8 analogue inputs and 2 analogue outputs. The size includes the plugged terminals; the housing is 160.6 × 90 mm. Compare the order of the terminals with the print on the device before wiring."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler RevPi süreç görüntüsünde durur; OTCenter bunu henüz okumaz.",
+            "en": "The terminals are part of the RevPi process image, which OTCenter does not read yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    }
+  ]
+}

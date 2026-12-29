@@ -4,9 +4,12 @@ mod account;
 pub(crate) mod areas;
 mod backups;
 mod bridges;
+mod brokers;
+mod cards;
 mod devices;
 mod events;
 mod history;
+mod load;
 mod screens;
 mod setup;
 
@@ -43,7 +46,10 @@ pub fn router(app: App) -> Router {
         .route("/auth/logout", post(account::logout))
         .route("/auth/password", post(account::change_own_password))
         .route("/users", get(account::list).post(account::create))
-        .route("/users/{id}", patch(account::update))
+        .route(
+            "/users/{id}",
+            patch(account::update).delete(account::remove),
+        )
         .route("/users/{id}/password", post(account::set_password))
         .route("/recovery-code", post(account::new_recovery_code))
         .route("/library", get(library))
@@ -61,6 +67,7 @@ pub fn router(app: App) -> Router {
         .route("/plans/{hash}", get(areas::plan))
         .route("/devices", get(devices::list).post(devices::create))
         .route("/devices/test", post(devices::test))
+        .route("/brokers/search", post(brokers::search))
         .route(
             "/devices/{id}",
             get(devices::one)
@@ -70,6 +77,7 @@ pub fn router(app: App) -> Router {
         .route("/devices/{id}/password", put(devices::set_password))
         .route("/devices/{id}/check", post(devices::check))
         .route("/devices/{id}/samples", get(devices::samples))
+        .route("/devices/{id}/io", get(devices::io))
         .route(
             "/devices/{id}/versions",
             get(history::list)
@@ -78,7 +86,13 @@ pub fn router(app: App) -> Router {
         )
         .route("/devices/{id}/backup", post(backups::start))
         .route("/devices/{id}/automatic", put(backups::automatic))
+        .route("/devices/{id}/settle", post(backups::settle))
         .route("/devices/{id}/watches", post(backups::add_watch))
+        .route("/devices/{id}/load", get(load::look).post(load::start))
+        .route("/devices/{id}/load/restart", post(load::restart))
+        .route("/devices/{id}/load/stop", post(load::stop))
+        .route("/devices/{id}/running", get(load::running))
+        .route("/load/trust", get(load::trust))
         .route(
             "/devices/{id}/screen",
             get(screens::one).put(screens::set).delete(screens::reset),
@@ -91,6 +105,16 @@ pub fn router(app: App) -> Router {
             "/screens/policy",
             get(screens::policy).put(screens::set_policy),
         )
+        .route("/cards", get(cards::list))
+        .route("/cards/{disk}", get(cards::look))
+        .route(
+            "/devices/{id}/card-images",
+            get(cards::images).post(cards::upload),
+        )
+        .route("/devices/{id}/card-images/copy", post(cards::copy))
+        .route("/card-images/{id}", patch(cards::update))
+        .route("/card-images/{id}/file", get(cards::file))
+        .route("/card-images/{id}/write", post(cards::write))
         .route("/versions/{id}", get(history::one).patch(history::update))
         .route("/versions/{id}/compare/{older}", get(history::compared))
         .route("/versions/{id}/text", get(history::text))
@@ -102,6 +126,7 @@ pub fn router(app: App) -> Router {
             get(backups::policy).put(backups::set_policy),
         )
         .route("/jobs", get(backups::job_list))
+        .route("/jobs/{id}/stop", post(cards::stop))
         .route("/watches", get(backups::watch_list))
         .route("/watches/{id}", delete(backups::remove_watch))
         .route("/network", get(bridges::network).put(bridges::set_network))
@@ -127,6 +152,7 @@ pub fn router(app: App) -> Router {
         .layer(DefaultBodyLimit::max(1024 * 1024));
     Router::new()
         .nest("/api/v1", api)
+        .route(crate::load::FILE_ROUTE, get(load::file))
         .fallback(web::ui)
         .layer(middleware::from_fn(web::protect))
         .with_state(app)

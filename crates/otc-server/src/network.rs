@@ -1,7 +1,7 @@
 //! Access from other computers: a second, encrypted listener that an administrator switches on.
 
 use std::{
-    net::{Ipv4Addr, SocketAddr},
+    net::{IpAddr, Ipv4Addr, SocketAddr},
     time::Duration,
 };
 
@@ -10,7 +10,7 @@ use axum_server::{Handle, tls_rustls::RustlsConfig};
 use otc_store::{StoreError, set_setting, setting};
 use rcgen::{CertificateParams, DnType, KeyPair, date_time_ymd};
 use serde::{Deserialize, Serialize};
-use tokio::sync::watch;
+use tokio::{net::UdpSocket, sync::watch};
 use ts_rs::TS;
 
 use crate::{App, error::ApiResult, web::Encrypted};
@@ -69,11 +69,11 @@ impl Default for Network {
 }
 
 #[derive(Serialize, Deserialize)]
-struct Certificate {
-    pem: String,
+pub struct Certificate {
+    pub pem: String,
     /// Id of the private key in the vault.
     key_id: String,
-    fingerprint: String,
+    pub fingerprint: String,
 }
 
 pub fn computer_name() -> String {
@@ -95,13 +95,36 @@ fn own_addresses() -> Vec<Ipv4Addr> {
     list
 }
 
-/// The certificate stays the same for as long as possible, because every bridge
-/// and every browser on the network remembers it.
+/// Our own address on the way to `host`. Nothing when `host` is this computer and it has
+/// several addresses, or none.
+pub async fn own_address_towards(host: &str) -> Option<Ipv4Addr> {
+    let socket = UdpSocket::bind((Ipv4Addr::UNSPECIFIED, 0)).await.ok()?;
+    // This sends nothing. It only asks the system for the way.
+    socket.connect((host, 9)).await.ok()?;
+    match socket.local_addr().ok()?.ip() {
+        IpAddr::V4(ip) if !ip.is_loopback() => Some(ip),
+        _ => match own_addresses()[..] {
+            [only] => Some(only),
+            _ => None,
+        },
+    }
+}
+
 async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
+    kept_certificate(app, CERTIFICATE, "OTCenter").await
+}
+
+/// The certificate stays the same for as long as possible, because every bridge
+/// and every browser on the network remembers it. `slot` is the setting that holds it.
+pub async fn kept_certificate(
+    app: &App,
+    slot: &'static str,
+    subject: &'static str,
+) -> Result<(Certificate, String), StoreError> {
     let vault = app.vault.clone();
     app.db
         .run(move |c| {
-            if let Some(known) = setting::<Certificate>(c, CERTIFICATE)? {
+            if let Some(known) = setting::<Certificate>(c, slot)? {
                 let key = vault.get(c, &known.key_id)?;
                 return Ok((known, key));
             }
@@ -113,9 +136,7 @@ async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
             let mut params = CertificateParams::new(names).map_err(failed)?;
             params.not_before = date_time_ymd(2026, 1, 1);
             params.not_after = date_time_ymd(2046, 1, 1);
-            params
-                .distinguished_name
-                .push(DnType::CommonName, "OTCenter");
+            params.distinguished_name.push(DnType::CommonName, subject);
             let key = KeyPair::generate().map_err(failed)?;
             let cert = params.self_signed(&key).map_err(failed)?;
             let tx = c.transaction()?;
@@ -124,7 +145,7 @@ async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
                 key_id: vault.put(&tx, &key.serialize_pem())?,
                 fingerprint: otc_core::sha256_hex(cert.der()),
             };
-            set_setting(&tx, CERTIFICATE, &made)?;
+            set_setting(&tx, slot, &made)?;
             tx.commit()?;
             Ok((made, key.serialize_pem()))
         })

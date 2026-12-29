@@ -1,57 +1,76 @@
 import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { api } from '../../api/client'
-import { useBridges, useCan, useChange, useWatches } from '../../api/queries'
+import { useBridges, useCan, useChange, useRetry, useWatches } from '../../api/queries'
 import type { Device, Watch } from '../../api/types'
 import { useI18n } from '../../i18n'
-import { Button, Confirm, ErrorNote, Field, IconButton, Input, Modal, Panel, Select } from '../../ui/base'
+import { Button, Confirm, ErrorNote, Field, Heading, IconButton, Input, Loading, Modal, Select } from '../../ui/base'
 import { Mark } from '../../ui/device'
 
 /** Project folders of the vendor's software that OTCenter keeps an eye on. */
 export function Watches({ device }: { device: Device }) {
   const { t, ago, error } = useI18n()
-  const list = useWatches().data?.filter((w) => w.device_id === device.id) ?? []
+  const { data: watches, error: unread } = useWatches()
+  const list = watches?.filter((w) => w.device_id === device.id)
+  const retry = useRetry()
   const bridges = useBridges().data ?? []
   const admin = useCan('admin')
   const engineer = useCan('engineer')
   const [adding, setAdding] = useState(false)
   const [removing, setRemoving] = useState<Watch>()
   const remove = useChange((id: string) => api('DELETE', `/watches/${id}`), 'watches', 'backups')
+  const bridgeOf = (w: Watch) => bridges.find((b) => b.id === w.bridge_id)
+  const silent = (w: Watch) => {
+    const bridge = bridgeOf(w)
+    return !!bridge && (bridge.last_seen ?? 0) < Date.now() - 5 * 60_000
+  }
   const detail = (w: Watch) => {
-    const bridge = bridges.find((b) => b.id === w.bridge_id)
-    if (bridge && (bridge.last_seen ?? 0) < Date.now() - 5 * 60_000) return t('bridge_silent', { name: bridge.name })
+    const bridge = bridgeOf(w)
+    if (silent(w)) return t('bridge_silent', { name: bridge?.name ?? '' })
     if (w.state === 'error' && w.detail === 'not_allowed') return t('watch_not_allowed', { name: bridge?.name ?? '' })
     if (w.state === 'new') return t('watch_new')
     if (w.state === 'waiting') return t(w.detail === 'in_use' ? 'watch_in_use' : 'watch_settling')
     if (w.state === 'error') return w.detail === 'empty' ? t('watch_empty') : t('watch_error', { detail: w.detail })
     return w.changed_at ? t('watch_changed', { t: ago(w.changed_at) }) : t('watch_ok')
   }
+  const may = admin || (engineer && bridges.length > 0)
   return (
-    <Panel
-      title={t('watches')}
-      actions={
-        (admin || (engineer && bridges.length > 0)) && (
-          <Button small onClick={() => setAdding(true)}>
-            <Plus size={14} />
-            {t('add')}
-          </Button>
+    <section>
+      <Heading
+        actions={
+          may && (
+            <Button small variant="quiet" onClick={() => setAdding(true)}>
+              <Plus size={14} />
+              {t('add')}
+            </Button>
+          )
+        }
+      >
+        {t('watches')}
+      </Heading>
+      {!list ? (
+        unread ? (
+          <ErrorNote error={unread} onRetry={retry} />
+        ) : (
+          <Loading className="px-0 py-3 sm:px-0" />
         )
-      }
-    >
-      {list.length ? (
-        <ul className="divide-y divide-line">
+      ) : list.length ? (
+        <ul className="divide-y divide-line border-y border-line">
           {list.map((w) => (
-            <li key={w.id} className="flex items-start gap-3 py-2.5 pr-2 pl-4">
-              <Mark c={w.state === 'error' ? 'warning' : w.state === 'ok' ? 'ok' : 'unknown'} className="mt-1" />
+            <li key={w.id} className="flex items-start gap-3 py-3">
+              <Mark
+                c={w.state === 'error' || silent(w) ? 'warning' : w.state === 'ok' ? 'ok' : 'unknown'}
+                className="mt-1"
+              />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-[13px] break-all">{w.path}</p>
-                <p className="text-[13px] text-ink-2">
-                  {[bridges.find((b) => b.id === w.bridge_id)?.name, w.pattern].filter(Boolean).map((x) => `${x} · `)}
+                <p className="font-mono text-[13px] leading-snug break-all">{w.path}</p>
+                <p className="mt-0.5 text-[13px] text-ink-2">
+                  {[bridgeOf(w)?.name, w.pattern].filter(Boolean).map((x) => `${x} · `)}
                   {detail(w)}
                 </p>
               </div>
               {engineer && (
-                <IconButton label={t('watch_remove')} onClick={() => setRemoving(w)}>
+                <IconButton label={t('watch_remove')} className="-mt-1" onClick={() => setRemoving(w)}>
                   <Trash2 size={15} />
                 </IconButton>
               )}
@@ -59,7 +78,7 @@ export function Watches({ device }: { device: Device }) {
           ))}
         </ul>
       ) : (
-        <p className="px-4 py-4 text-ink-2">{t('watches_none')}</p>
+        <p className="max-w-prose text-ink-2">{t('watches_none')}</p>
       )}
       {adding && <AddWatch device={device} onClose={() => setAdding(false)} />}
       {removing && (
@@ -73,7 +92,7 @@ export function Watches({ device }: { device: Device }) {
           onConfirm={() => remove.mutate(removing.id, { onSuccess: () => setRemoving(undefined) })}
         />
       )}
-    </Panel>
+    </section>
   )
 }
 

@@ -591,20 +591,20 @@
         },
         {
           "function": "fingerprint",
-          "access": "automatic",
+          "access": "none",
           "evidence": "unverified",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Networking needs an Ethernet option board or unit."
+            "tr": "Bu seride son değişiklik tarihinin nerede durduğu belgelerde bulunamadı.",
+            "en": "No document was found that tells where this series keeps the date of the last change."
           }
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "unverified",
           "note": {
-            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
-            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Networking needs an Ethernet option board or unit."
+            "tr": "CX-Programmer ile PLC'den alınır, proje dosyası içe aktarılır. FINS program komutunun bu seride çalıştığı belgelerde yazmıyor.",
+            "en": "Read from the PLC with CX-Programmer, then the project file is imported. No document says that the FINS program command works on this series."
           }
         },
         {
@@ -1061,12 +1061,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules. Types other than EL and EM need a network board."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Types other than EL and EM need a network board."
+            "tr": "CPU'daki son değişiklik tarihine bakılır. Tarihin bu seride de aynı yerde durduğu doğrulanmadı. EL ve EM dışındaki tiplerde ağ kartı gerekir.",
+            "en": "Looks at the date of the last change in the CPU. It is not confirmed that this series keeps the date in the same place. Types other than EL and EM need a network board."
           }
         },
         {
@@ -1140,6 +1149,16 @@
           "digital_inputs": 6,
           "digital_outputs": 4,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 6
+            },
+            {
+              "start": "CIO100.00",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1179,6 +1198,16 @@
           "digital_inputs": 8,
           "digital_outputs": 6,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 8
+            },
+            {
+              "start": "CIO100.00",
+              "count": 6
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1218,6 +1247,16 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1262,6 +1301,24 @@
           "digital_inputs": 18,
           "digital_outputs": 12,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 6
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1306,6 +1363,24 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1350,6 +1425,32 @@
           "digital_inputs": 36,
           "digital_outputs": 24,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 12
+            },
+            {
+              "start": "CIO2.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 8
+            },
+            {
+              "start": "CIO102.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1394,6 +1495,16 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1438,6 +1549,24 @@
           "digital_inputs": 18,
           "digital_outputs": 12,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 6
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1482,6 +1611,24 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1l",
             "params": {
@@ -1566,12 +1713,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız. Ethernet opsiyon kartı veya ünitesi gerekir.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules. Needs an Ethernet option board or unit."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Networking needs an Ethernet option board or unit."
+            "tr": "CPU'daki son değişiklik tarihine bakılır. Tarihin bu seride de aynı yerde durduğu doğrulanmadı. Ağ bağlantısı yalnızca Ethernet opsiyon kartı veya ünitesiyle olur.",
+            "en": "Looks at the date of the last change in the CPU. It is not confirmed that this series keeps the date in the same place. Networking needs an Ethernet option board or unit."
           }
         },
         {
@@ -1654,6 +1810,24 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1h",
             "params": {
@@ -1701,6 +1875,24 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 12
+            },
+            {
+              "start": "CIO1.00",
+              "count": 12
+            },
+            {
+              "start": "CIO100.00",
+              "count": 8
+            },
+            {
+              "start": "CIO101.00",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "omron-cp1h",
             "params": {
@@ -1748,6 +1940,32 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "CIO0.00",
+              "count": 2
+            },
+            {
+              "start": "CIO0.04",
+              "count": 2
+            },
+            {
+              "start": "CIO0.10",
+              "count": 2
+            },
+            {
+              "start": "CIO1.00",
+              "count": 6
+            },
+            {
+              "start": "CIO100.04",
+              "count": 4
+            },
+            {
+              "start": "CIO101.00",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "omron-cp1h",
             "params": {
@@ -1836,20 +2054,20 @@
         },
         {
           "function": "fingerprint",
-          "access": "automatic",
+          "access": "none",
           "evidence": "unverified",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+            "tr": "Bu seride son değişiklik tarihinin nerede durduğu belgelerde bulunamadı.",
+            "en": "No document was found that tells where this series keeps the date of the last change."
           }
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "unverified",
           "note": {
-            "tr": "FINS 0306 programı, 0201 parametreleri çalışırken okur. Okuma koruması açıksa reddedilir. Yalnızca Ethernet portlu N tiplerinde. Okunan komut belgesi CP2E adını ayrıca vermez.",
-            "en": "FINS 0306 reads the program and 0201 the parameters while running. Refused when read protection is on. Only on N types with Ethernet. The command manual read does not name CP2E separately."
+            "tr": "CX-Programmer ile PLC'den alınır, proje dosyası içe aktarılır. FINS program komutunun bu seride çalıştığı belgelerde yazmıyor.",
+            "en": "Read from the PLC with CX-Programmer, then the project file is imported. No document says that the FINS program command works on this series."
           }
         },
         {
@@ -2273,12 +2491,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. No built-in Ethernet; an ETN or EIP communication unit is needed."
+            "tr": "CPU'daki son değişiklik tarihine bakılır. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "Looks at the date of the last change in the CPU. No built-in Ethernet; an ETN or EIP communication unit is needed."
           }
         },
         {
@@ -2530,12 +2757,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. Types without a built-in port need a communication unit."
+            "tr": "CPU'daki son değişiklik tarihine bakılır. Tarihin bu seride de aynı yerde durduğu doğrulanmadı. Yerleşik portu olmayan tiplerde haberleşme ünitesi gerekir.",
+            "en": "Looks at the date of the last change in the CPU. It is not confirmed that this series keeps the date in the same place. Types without a built-in port need a communication unit."
           }
         },
         {
@@ -2860,12 +3096,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Program 0306 ile okunup blokların özeti karşılaştırılabilir. FINS 2140 son yazan ağ düğümünü gösterir; bu komutun modeldeki desteği denenmedi. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
-            "en": "The program can be read with 0306 and block hashes compared. FINS 2140 shows the last writing node; support on each model was not tried. No built-in Ethernet; an ETN or EIP communication unit is needed."
+            "tr": "CPU'daki son değişiklik tarihine bakılır. Yerleşik Ethernet yoktur; ETN veya EIP haberleşme ünitesi gerekir.",
+            "en": "Looks at the date of the last change in the CPU. No built-in Ethernet; an ETN or EIP communication unit is needed."
           }
         },
         {

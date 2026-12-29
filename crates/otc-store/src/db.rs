@@ -12,6 +12,9 @@ const MIGRATIONS: &[&str] = &[
     include_str!("schema/001_inventory.sql"),
     include_str!("schema/002_history.sql"),
     include_str!("schema/003_screen.sql"),
+    include_str!("schema/004_card_images.sql"),
+    include_str!("schema/005_boards.sql"),
+    include_str!("schema/006_seen_change.sql"),
 ];
 
 /// One SQLite connection shared by the whole process.

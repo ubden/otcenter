@@ -1,184 +1,149 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import type { LineRow, NumberedRung, RungRow, TextView as View } from '../api/types'
+import { memo, type Ref, useMemo } from 'react'
+import type { LineRow, TextView as View } from '../api/types'
 import { useI18n } from '../i18n'
 import { cx } from './base'
-import { differing, RungDrawing } from './ladder'
+import { changedWords, changeStarts, type Piece } from './diff'
+import { Rungs } from './Rungs'
+import { Gap, TONE } from './rows'
 
-const TONE = {
-  same: '',
-  gap: '',
-  changed: '',
-  added: 'bg-add-soft [--mark:color-mix(in_srgb,var(--add)_28%,transparent)]',
-  removed: 'bg-del-soft [--mark:color-mix(in_srgb,var(--del)_26%,transparent)]',
-}
-const SIGN = { same: '', gap: '', changed: '', added: '+', removed: '−' }
+/** Height of one line of text. */
+const LINE = 20
+/** So many lines are laid out together, and only when they come into view. */
+const TOGETHER = 300
+const TAB = 2
 
-/** Rows in groups that the browser only lays out when they come into view. */
-function chunks<T>(rows: T[], size: number) {
-  return Array.from({ length: Math.ceil(rows.length / size) }, (_, i) => rows.slice(i * size, (i + 1) * size))
-}
+const SIGN = { same: ' ', gap: ' ', changed: ' ', added: '+', removed: '−' }
 
-/** The part in the middle in which two lines differ, as positions in the first one. */
-export function middle(a: string, b: string): [number, number] {
-  let start = 0
-  while (start < a.length && start < b.length && a[start] === b[start]) start++
-  let end = 0
-  while (end < a.length - start && end < b.length - start && a.at(-1 - end) === b.at(-1 - end)) end++
-  return [start, a.length - end]
-}
-
-/** For every removed line the added line that replaced it, and the other way round. */
-export function partners(rows: LineRow[]) {
-  const out = new Map<LineRow, LineRow>()
-  for (let i = 0; i < rows.length; i++) {
-    if (rows[i]!.kind !== 'removed') continue
-    let added = i
-    while (rows[added]?.kind === 'removed') added++
-    let end = added
-    while (rows[end]?.kind === 'added') end++
-    if (added - i === end - added)
-      for (let k = 0; i + k < added; k++) {
-        out.set(rows[i + k]!, rows[added + k]!)
-        out.set(rows[added + k]!, rows[i + k]!)
-      }
-    i = end - 1
-  }
-  return out
+interface Props {
+  view: View
+  /** Asks for the unchanged part before the change with this number, counted from 0. */
+  onExpand: (before: number) => void
+  /** Rungs are written as in Logix. */
+  logix?: boolean
+  /** A name that stays marked wherever it is used. */
+  tag?: string
+  onTag?: (tag: string | undefined) => void
+  ref?: Ref<HTMLDivElement>
 }
 
-export function TextView({ view, onExpand }: { view: View; onExpand: () => void }) {
+/**
+ * A text of a version, alone or with what changed in it. Every changed stretch carries
+ * `data-mark` and the first row of it `data-change`, for the map and for stepping through.
+ */
+export function TextView({ view, onExpand, logix, tag, onTag, ref }: Props) {
   const { t } = useI18n()
   return (
-    <div className="overflow-x-auto">
+    <div ref={ref} className="overflow-x-auto">
       {view.type === 'lines' ? (
         <Lines rows={view.rows} onExpand={onExpand} />
       ) : (
-        <Rungs rows={view.rows} onExpand={onExpand} />
+        <Rungs rows={view.rows} onExpand={onExpand} logix={logix} tag={tag} onTag={onTag} />
       )}
-      {view.truncated && <p className="border-t border-line px-4 py-2 text-[13px] text-ink-2">{t('diff_truncated')}</p>}
+      {view.truncated && (
+        <p className="sticky left-0 border-t border-line px-4 py-3 text-[13px] text-ink-2">{t('diff_truncated')}</p>
+      )}
     </div>
   )
 }
 
-function Gap({ count, onExpand }: { count: number; onExpand: () => void }) {
+interface Run {
+  kind: LineRow['kind']
+  rows: LineRow[]
+  /** Number of the change that begins here. */
+  start?: number
+  /** Changes above this run. */
+  before: number
+}
+
+/** Neighbouring lines of one kind: they need one element instead of one for each line. */
+function runs(rows: LineRow[]) {
+  const out: Run[] = []
+  const starts = changeStarts(rows)
+  rows.forEach((r, i) => {
+    const last = out.at(-1)
+    if (last?.kind === r.kind && r.kind !== 'gap' && last.rows.length < TOGETHER) last.rows.push(r)
+    else out.push({ kind: r.kind, rows: [r], ...starts[i]! })
+  })
+  return out
+}
+
+const shownLength = (text: string) => text.length + (TAB - 1) * (text.split('\t').length - 1)
+
+function Lines({ rows, onExpand }: { rows: LineRow[]; onExpand: (before: number) => void }) {
   const { t } = useI18n()
+  const list = useMemo(() => runs(rows), [rows])
+  const marked = useMemo(() => changedWords(rows), [rows])
+  const compared = rows.some((r) => r.kind !== 'same')
+  const digits = String(rows.reduce((n, r) => Math.max(n, r.new ?? 0, r.old ?? 0), 0)).length
+  // Rows that are not laid out yet do not know their width, so it is said here.
+  const longest = rows.reduce((n, r) => Math.max(n, shownLength(r.text)), 0)
+  const beside = (compared ? 2 : 1) * (digits + 2) + 3
   return (
-    <button
-      type="button"
-      onClick={onExpand}
-      className="sticky left-0 block w-full border-y border-line bg-raised px-4 py-1 text-left font-sans text-[13px] text-ink-3 hover:text-ink"
+    <div
+      className="font-mono text-[12.5px]"
+      style={{ minWidth: `calc(${longest + beside}ch + 24px)`, lineHeight: `${LINE}px`, tabSize: TAB }}
     >
-      {t('diff_gap', { n: count })}
-    </button>
-  )
-}
-
-function Lines({ rows, onExpand }: { rows: LineRow[]; onExpand: () => void }) {
-  const pairs = partners(rows)
-  return (
-    <div className="min-w-max py-1 font-mono text-[12.5px] leading-5">
-      {chunks(rows, 200).map((part, i) => (
-        <div key={i} style={{ contentVisibility: 'auto', containIntrinsicSize: `auto ${part.length * 20}px` }}>
-          {part.map((r, k) =>
-            r.kind === 'gap' ? (
-              <Gap key={k} count={r.count} onExpand={onExpand} />
-            ) : (
-              <div key={k} className={cx('flex', TONE[r.kind])}>
-                <LineNumber n={r.old} />
-                <LineNumber n={r.new} />
-                <span className="w-5 shrink-0 text-center select-none">{SIGN[r.kind]}</span>
-                <span className="pr-4 whitespace-pre">
-                  <Line text={r.text} other={pairs.get(r)?.text} />
-                </span>
-              </div>
-            ),
-          )}
-        </div>
-      ))}
-    </div>
-  )
-}
-
-const LineNumber = ({ n }: { n: number | null }) => (
-  <span className="w-12 shrink-0 pr-2 text-right text-ink-3 tabular-nums select-none">{n}</span>
-)
-
-function Line({ text, other }: { text: string; other?: string }) {
-  if (other === undefined) return text || ' '
-  const [from, to] = middle(text, other)
-  return (
-    <>
-      {text.slice(0, from)}
-      <span className="rounded-[2px] bg-(--mark)">{text.slice(from, to)}</span>
-      {text.slice(to)}
-    </>
-  )
-}
-
-/** What stands beside a rung: number, sign and padding. */
-const BESIDE = 84
-
-function Rungs({ rows, onExpand }: { rows: RungRow[]; onExpand: () => void }) {
-  const frame = useRef<HTMLDivElement>(null)
-  const [room, setRoom] = useState(0)
-  useLayoutEffect(() => {
-    // The scrolling frame has the width that can be seen; this list grows with its longest rung.
-    const seen = frame.current?.parentElement
-    if (!seen) return
-    const measure = () => setRoom(Math.min(860, Math.max(300, seen.clientWidth - BESIDE)))
-    measure()
-    const watch = new ResizeObserver(measure)
-    watch.observe(seen)
-    return () => watch.disconnect()
-  }, [])
-  return (
-    <div ref={frame} className="min-w-max">
-      {rows.map((r, i) =>
-        r.kind === 'gap' ? (
-          <Gap key={i} count={r.count} onExpand={onExpand} />
+      {list.map((run, i) =>
+        run.kind === 'gap' ? (
+          <Gap key={i} label={t('diff_gap', { n: run.rows[0]!.count })} onClick={() => onExpand(run.before)} />
         ) : (
-          <div
-            key={i}
-            className="border-b border-line"
-            style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 84px' }}
-          >
-            {r.kind === 'changed' && r.old && r.new ? (
-              <>
-                <RungBlock r={r.old} room={room} tone="removed" marks={differing(r.old.rung, r.new.rung)} />
-                <RungBlock r={r.new} room={room} tone="added" marks={differing(r.new.rung, r.old.rung)} />
-              </>
-            ) : (
-              <RungBlock r={(r.new ?? r.old)!} room={room} tone={r.kind} />
-            )}
-          </div>
+          <RunOfLines key={i} run={run} marked={marked} compared={compared} digits={digits} />
         ),
       )}
     </div>
   )
 }
 
-interface BlockProps {
-  r: NumberedRung
-  room: number
-  tone: RungRow['kind']
-  marks?: Set<string>
-}
-
-function RungBlock({ r, room, tone, marks }: BlockProps) {
+const RunOfLines = memo(function RunOfLines({
+  run: { rows, kind, start },
+  marked,
+  compared,
+  digits,
+}: {
+  run: Run
+  marked: Map<LineRow, Piece[]>
+  compared: boolean
+  digits: number
+}) {
+  const { t } = useI18n()
+  const numbers = (of: 'old' | 'new') => (
+    <pre className="pr-[1ch] text-right" style={{ width: `${digits + 2}ch` }}>
+      {rows.map((r) => r[of] ?? '').join('\n')}
+    </pre>
+  )
   return (
-    <div className={cx('flex py-2 pr-4', TONE[tone])}>
-      <span className="w-12 shrink-0 pt-1 pr-2 text-right font-mono text-[12.5px] text-ink-3 select-none">
-        {r.number}
-      </span>
-      <span className="w-5 shrink-0 pt-0.5 text-center font-mono select-none">{SIGN[tone]}</span>
-      <div>
-        {r.rung.comment && (
-          <p className="mb-1 whitespace-pre-line text-ink-2" style={{ maxWidth: room }}>
-            {r.rung.comment}
-          </p>
-        )}
-        <RungDrawing rung={r.rung} room={room} marks={marks} />
+    <div
+      className={cx('flex', TONE[kind])}
+      data-mark={kind === 'same' ? undefined : kind}
+      data-change={start}
+      style={{ contentVisibility: 'auto', height: rows.length * LINE }}
+    >
+      <div aria-hidden="true" className="sticky left-0 flex shrink-0 bg-inherit text-ink-3 tabular-nums select-none">
+        {compared && numbers('old')}
+        {numbers('new')}
+        <pre className={cx('w-[3ch] text-center font-medium', kind === 'added' ? 'text-add' : 'text-del')}>
+          {rows.map(() => SIGN[kind]).join('\n')}
+        </pre>
       </div>
+      {(kind === 'added' || kind === 'removed') && <span className="sr-only">{t(`kind_${kind}`)}</span>}
+      <pre className="pr-6">
+        {kind === 'same'
+          ? rows.map((r) => r.text).join('\n')
+          : rows.map((r, k) => (
+              <span key={k}>
+                {marked.get(r)?.map((p, n) =>
+                  p.changed ? (
+                    <mark key={n} className="rounded-[3px] bg-(--mark) text-inherit">
+                      {p.text}
+                    </mark>
+                  ) : (
+                    p.text
+                  ),
+                ) ?? r.text}
+                {k < rows.length - 1 && '\n'}
+              </span>
+            ))}
+      </pre>
     </div>
   )
-}
+})

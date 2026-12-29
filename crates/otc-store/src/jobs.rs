@@ -14,6 +14,14 @@ use crate::{
 #[ts(export)]
 pub enum JobKind {
     Backup,
+    /// Copies a memory card into an image.
+    CardRead,
+    /// Writes an image to a memory card.
+    CardWrite,
+    /// Receives an image that was made with another program.
+    CardUpload,
+    /// Loads a stored program into a board.
+    Load,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -37,13 +45,17 @@ pub struct Job {
     /// Empty when OTCenter started it by itself.
     pub actor: String,
     pub state: JobState,
+    /// Megabytes for a memory card, bytes while a board fetches its program.
     pub done: u32,
     pub total: u32,
-    /// What is being worked on, such as a block name.
+    /// What is being worked on, such as a block name. For a memory card one of `check_image`,
+    /// `save_current`, `read`, `write` and `verify`; for a load one of `fetching`, `ready`,
+    /// `restarting` and `confirming`.
     pub step: String,
     pub error_kind: Option<ErrorKind>,
     pub error_text: Option<String>,
-    /// For a backup: `version` (id) and `number`, or `unchanged: true`.
+    /// For a backup: `version` (id) and `number`, or `unchanged: true`. For a memory card:
+    /// `CardWork`. For a load: `LoadWork`.
     pub result: serde_json::Value,
     pub created_at: i64,
     pub finished_at: Option<i64>,
@@ -98,13 +110,35 @@ fn row(r: &Row) -> rusqlite::Result<Job> {
     })
 }
 
+const COLUMNS: &str = "id, kind, device_id, reason, actor, state, done, total, step, error_kind, error_text, result, \
+                       created_at, finished_at";
+
+/// The newest backups and the newest other work. A copy that takes hours, or a card that was
+/// left half written, must not disappear behind the nightly backups of a large plant.
 pub fn jobs(c: &Connection, limit: u32) -> StoreResult<Vec<Job>> {
-    let mut q = c.prepare_cached(
-        "SELECT id, kind, device_id, reason, actor, state, done, total, step, error_kind, error_text, result, created_at,
-                finished_at
-         FROM job ORDER BY created_at DESC, id DESC LIMIT ?1",
-    )?;
+    let newest = |test: &str| {
+        format!(
+            "SELECT id FROM (SELECT id FROM job WHERE {test} ORDER BY created_at DESC, id DESC LIMIT ?1)"
+        )
+    };
+    let mut q = c.prepare_cached(&format!(
+        "SELECT {COLUMNS} FROM job WHERE id IN ({} UNION ALL {}) ORDER BY created_at DESC, id DESC",
+        newest("kind = 'backup'"),
+        newest("kind <> 'backup'"),
+    ))?;
     Ok(q.query_map([limit], row)?.collect::<Result<_, _>>()?)
+}
+
+/// Work of these kinds that ended with the server and not by itself.
+pub fn interrupted_jobs(c: &Connection, kinds: &[JobKind]) -> StoreResult<Vec<Job>> {
+    let mut q = c.prepare(&format!(
+        "SELECT {COLUMNS} FROM job WHERE error_text = 'interrupted'"
+    ))?;
+    let mut jobs = q
+        .query_map([], row)?
+        .collect::<Result<Vec<_>, rusqlite::Error>>()?;
+    jobs.retain(|j| kinds.contains(&j.kind));
+    Ok(jobs)
 }
 
 /// Closes jobs that a stopped server left open, and forgets very old ones.

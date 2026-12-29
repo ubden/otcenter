@@ -27,6 +27,9 @@ import {
   slider,
   statusLed,
   type Template,
+  type Terminal,
+  terminalLamp,
+  terminalLit,
   terminals,
   usb,
   vents,
@@ -88,14 +91,20 @@ interface IoStyle {
   row?: number
 }
 
-/** Input or output lamps with their numbers. They stay dark: their state is not read. */
-const ioLamps = (x: number, y: number, count: number, { pitch, per, color, off = '#5E6266', row }: IoStyle) =>
+/** Input or output lamps with their numbers, which begin again in every channel. */
+const ioLamps = (
+  x: number,
+  y: number,
+  count: number,
+  side: 'in' | 'out',
+  { pitch, per, color, off = '#5E6266', row }: IoStyle,
+) =>
   each(count, (i) => {
     const ch = Math.floor(i / per)
     const cx = x + (row ? i % per : i) * pitch + (row ? 0 : ch * 2.4)
     const cy = y + (row ? ch * row : 0)
     return (
-      led(cx, cy, false, 'yellow', { w: 1.9, h: 1.2, off }) +
+      led(cx, cy, false, 'yellow', { w: 1.9, h: 1.2, off, io: [side, i] }) +
       label(cx, cy - 1.3, String(i % per), { size: 1.5, color, anchor: 'middle' })
     )
   })
@@ -124,7 +133,7 @@ const cpm1a: Template = ({ w, h, model, lamps, param }) => {
     seam(1, 18.4, w - 1, 18.4) +
     seam(1, h - 18.4, w - 1, h - 18.4) +
     tag(26, 'IN') +
-    ioLamps(23, 25.3, di, { ...io, per: 12 }) +
+    ioLamps(23, 25.3, di, 'in', { ...io, per: 12 }) +
     lampRows(param('leds', ['PWR', 'RUN', 'ERR/ALM', 'COMM']), lamps)
       .map(([name, lit, color], i) => {
         const x = 23 + Math.floor(i / 2) * 11
@@ -136,7 +145,7 @@ const cpm1a: Template = ({ w, h, model, lamps, param }) => {
       })
       .join('') +
     tag(56, 'OUT') +
-    ioLamps(23, 55.3, dq, { ...io, per: 8 }) +
+    ioLamps(23, 55.3, dq, 'out', { ...io, per: 8 }) +
     (param('peripheral_port', true)
       ? cover(3, 47, 10.4, 20, '#CBCAC1') +
         box(5, 49.5, 6.4, 13, { stroke: '#8B8A82', sw: 0.3, r: 0.6 }) +
@@ -167,7 +176,7 @@ const cpm2a: Template = ({ w, h, model, lamps, param }) => {
     box(1.5, 20, w - 3, h - 40, { fill: '#C6C8C2', r: 0.8, stroke: '#6F726E', sw: 0.25 }) +
     box(x - 7, 21.4, 47, 47.4, { fill: '#D3D5CF', r: 0.8 }) +
     tag(25.8, 'IN') +
-    ioLamps(x, 25, di, { ...io, per: 12 }) +
+    ioLamps(x, 25, di, 'in', { ...io, per: 12 }) +
     seam(x - 6, 38.4, x + 39, 38.4) +
     lampRows(param('leds', ['PWR', 'RUN', 'COMM', 'ERR/ALM']), lamps)
       .map(
@@ -178,7 +187,7 @@ const cpm2a: Template = ({ w, h, model, lamps, param }) => {
       .join('') +
     seam(x - 6, 48.6, x + 39, 48.6) +
     tag(54.2, 'OUT') +
-    ioLamps(x, 53.4, dq, { ...io, per: 8 }) +
+    ioLamps(x, 53.4, dq, 'out', { ...io, per: 8 }) +
     dial(6, 25, 1.9, -30) +
     dial(12, 25, 1.9, 40) +
     (param('peripheral_port', true)
@@ -243,9 +252,9 @@ function cpBrick(
     label(5, 24, series, { size: 4.6, color: INK, weight: 700, max: 13.4 }) +
     label(19.4, 24, type, { size: 2.5, color: INK, max: 7.6 }) +
     label(IO_X - 2, 24.6, 'IN', { size: 1.8, color: SOFT, anchor: 'end' }) +
-    ioLamps(IO_X + 0.6, 24, di, { ...io, per: 12 }) +
+    ioLamps(IO_X + 0.6, 24, di, 'in', { ...io, per: 12 }) +
     label(IO_X - 2, h - 18.4, 'OUT', { size: 1.8, color: SOFT, anchor: 'end' }) +
-    ioLamps(IO_X + 0.6, h - 19, dq, { ...io, per: 8 }) +
+    ioLamps(IO_X + 0.6, h - 19, dq, 'out', { ...io, per: 8 }) +
     ledColumn(23, 30, 3.5, lampRows(param('leds', []), lamps), { size: 1.9, w: 2.2, h: 1.3, color: INK })
   )
 }
@@ -699,14 +708,17 @@ function springBlock(x: number, y: number, w: number, h: number, columns: number
   )
 }
 
-/** On NX1P2 the contact number itself is the lamp. Never lit: the state is not read. */
-const contactRow = (x: number, y: number, count: number, tag: string) =>
+/** On NX1P2 the contact number itself is the lamp. */
+const contactRow = (x: number, y: number, count: number, tag: 'IN' | 'OUT') =>
   label(x - 1.4, y + 0.8, tag, { size: 1.9, color: SOFT, anchor: 'end' }) +
   each(count, (i) => {
     const cx = x + i * 3.3 + Math.floor(i / 8) * 2 + 1.5
-    return (
+    const io: Terminal = [tag === 'IN' ? 'in' : 'out', i]
+    const color = terminalLit(io) ? LED.yellow : '#747A80'
+    return terminalLamp(
+      io,
       box(cx - 1.45, y - 1.5, 2.9, 3, { fill: '#17191B', r: 0.3 }) +
-      label(cx, y + 0.75, String(i).padStart(2, '0'), { size: 1.9, color: '#747A80', anchor: 'middle' })
+        label(cx, y + 0.75, String(i).padStart(2, '0'), { size: 1.9, color, anchor: 'middle' }),
     )
   })
 

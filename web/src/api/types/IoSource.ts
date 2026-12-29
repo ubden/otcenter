@@ -4,4 +4,4 @@
  * Where the values come from. The two can differ: a program sees its image, a
  * technician measures the terminal.
  */
-export type IoSource = "process_image" | "pin";
+export type IoSource = "process_image" | "pin" | "firmware";

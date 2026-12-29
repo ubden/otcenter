@@ -3,4 +3,8 @@
 /**
  * Connection data to try before saving a device.
  */
-export type ConnectionTest = { driver: string, host: string, port: number | null, options: { [key in string]: string }, username: string, password: string, };
+export type ConnectionTest = { driver: string, host: string, port: number | null, options: { [key in string]: string }, username: string, 
+/**
+ * Empty if the stored password of `device_id` is meant.
+ */
+password: string, device_id: string | null, };

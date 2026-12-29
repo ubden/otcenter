@@ -3,8 +3,10 @@
 //! from a real project or from a vendor tool.
 
 mod containers;
+mod firmware;
 mod hostile;
 mod l5x;
+mod node_red;
 mod schneider;
 mod sensitivity;
 mod simatic;

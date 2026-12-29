@@ -12,12 +12,19 @@ export type Job = { id: string, kind: JobKind, device_id: string | null, reason:
 /**
  * Empty when OTCenter started it by itself.
  */
-actor: string, state: JobState, done: number, total: number, 
+actor: string, state: JobState, 
 /**
- * What is being worked on, such as a block name.
+ * Megabytes for a memory card, bytes while a board fetches its program.
+ */
+done: number, total: number, 
+/**
+ * What is being worked on, such as a block name. For a memory card one of `check_image`,
+ * `save_current`, `read`, `write` and `verify`; for a load one of `fetching`, `ready`,
+ * `restarting` and `confirming`.
  */
 step: string, error_kind: ErrorKind | null, error_text: string | null, 
 /**
- * For a backup: `version` (id) and `number`, or `unchanged: true`.
+ * For a backup: `version` (id) and `number`, or `unchanged: true`. For a memory card:
+ * `CardWork`. For a load: `LoadWork`.
  */
 result: JsonValue, created_at: number, finished_at: number | null, };

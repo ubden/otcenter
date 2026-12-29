@@ -19,7 +19,8 @@ use crate::{
     auth::{Engineer, Operator, Viewer},
     error::{ApiError, ApiResult},
     live::Live,
-    monitor,
+    load, monitor,
+    pins::{self, LiveIo},
 };
 
 pub async fn list(State(app): State<App>, _: Viewer) -> ApiResult<Json<Vec<Device>>> {
@@ -47,6 +48,9 @@ fn validate(app: &App, d: &DeviceInput) -> ApiResult<()> {
         .is_some_and(|id| otc_drivers::by_id(id).is_none())
     {
         return Err(ApiError::invalid("invalid_driver"));
+    }
+    if let Some(io) = d.options.get(pins::OPTION).filter(|s| !s.trim().is_empty()) {
+        pins::parse(io)?;
     }
     Ok(())
 }
@@ -82,6 +86,8 @@ pub async fn update(
     Json(input): Json<DeviceInput>,
 ) -> ApiResult<Json<Device>> {
     validate(&app, &input)?;
+    load::idle(&app, &id)?;
+    let before = app.connection(&id).await;
     let d = app
         .db
         .run(move |c| {
@@ -92,6 +98,7 @@ pub async fn update(
             Ok(d)
         })
         .await?;
+    app.leave(before, &d.id).await;
     app.monitor.soon(&d.id);
     app.publish(Live::Inventory);
     Ok(Json(d))
@@ -102,6 +109,13 @@ pub async fn remove(
     Engineer(me): Engineer,
     Path(id): Path<String>,
 ) -> ApiResult<StatusCode> {
+    // What becomes of a card that is being written has to be stored somewhere.
+    if app.jobs.has_card_work(&id) {
+        return Err(ApiError::conflict("card_device_busy"));
+    }
+    load::idle(&app, &id)?;
+    let gone = id.clone();
+    let before = app.connection(&id).await;
     app.db
         .run(move |c| {
             let d = device(c, &id)?;
@@ -115,6 +129,8 @@ pub async fn remove(
             )
         })
         .await?;
+    app.leave(before, &gone).await;
+    app.monitor.forget(&gone);
     app.publish(Live::Inventory);
     Ok(StatusCode::NO_CONTENT)
 }
@@ -122,17 +138,54 @@ pub async fn remove(
 #[derive(Deserialize, TS)]
 #[ts(export)]
 pub struct DevicePassword {
-    /// `null` removes the stored password.
+    /// `null` removes the stored password, unless there is a device to take it `from`.
     pub password: Option<String>,
+    /// Another device that is reached at the same address with the same account, such as
+    /// the next board of a broker.
+    #[serde(default)]
+    pub from: Option<String>,
+}
+
+/// The stored password of a device, but only for the address and the account it was entered for.
+async fn stored_password(
+    app: &App,
+    from: String,
+    host: &str,
+    port: Option<u16>,
+    username: &str,
+) -> ApiResult<Option<String>> {
+    let d = app.db.run(move |c| device(c, &from)).await?;
+    let same = d.host.eq_ignore_ascii_case(host) && d.port == port && d.username == username;
+    let Some(secret) = d.secret_id.filter(|_| same) else {
+        return Ok(None);
+    };
+    let vault = app.vault.clone();
+    Ok(Some(app.db.run(move |c| vault.get(c, &secret)).await?))
 }
 
 pub async fn set_password(
     State(app): State<App>,
     Engineer(me): Engineer,
     Path(id): Path<String>,
-    Json(input): Json<DevicePassword>,
+    Json(mut input): Json<DevicePassword>,
 ) -> ApiResult<Json<Device>> {
+    load::idle(&app, &id)?;
+    if let Some(from) = input.from.take() {
+        let key = id.clone();
+        let d = app.db.run(move |c| device(c, &key)).await?;
+        let key = from.clone();
+        let lender = app.db.run(move |c| device(c, &key)).await?;
+        let sealed = |d: &Device| d.options.get("tls").is_some_and(|v| v == "on");
+        // What was only ever sent encrypted does not go over the wire in the open.
+        let known = if sealed(&lender) && !sealed(&d) {
+            None
+        } else {
+            stored_password(&app, from, &d.host, d.port, &d.username).await?
+        };
+        input.password = Some(known.ok_or_else(|| ApiError::conflict("password_elsewhere"))?);
+    }
     let vault = app.vault.clone();
+    let before = app.connection(&id).await;
     let d = app
         .db
         .run(move |c| {
@@ -153,6 +206,7 @@ pub async fn set_password(
             Ok(d)
         })
         .await?;
+    app.leave(before, &d.id).await;
     app.monitor.soon(&d.id);
     app.publish(Live::Inventory);
     Ok(Json(d))
@@ -163,7 +217,21 @@ pub async fn check(
     _: Operator,
     Path(id): Path<String>,
 ) -> ApiResult<Json<DeviceStatus>> {
+    let key = id.clone();
+    let d = app.db.run(move |c| device(c, &key)).await?;
+    if let Ok((driver, ep)) = app.endpoint(&d).await {
+        driver.try_again(&ep).await;
+    }
     monitor::check(&app, &id).await.map(Json)
+}
+
+/// What the terminals show right now.
+pub async fn io(
+    State(app): State<App>,
+    _: Viewer,
+    Path(id): Path<String>,
+) -> ApiResult<Json<LiveIo>> {
+    pins::read(&app, &id).await.map(Json)
 }
 
 pub async fn placements(State(app): State<App>, _: Viewer) -> ApiResult<Json<Vec<Placement>>> {
@@ -199,19 +267,53 @@ pub async fn samples(
     ))
 }
 
-/// Connection data to try before saving a device.
+/// Where to connect, before anything is saved.
 #[derive(Deserialize, TS)]
 #[ts(export)]
-pub struct ConnectionTest {
-    pub driver: String,
+pub struct Address {
     pub host: String,
     pub port: Option<u16>,
     #[serde(default)]
     pub options: std::collections::BTreeMap<String, String>,
     #[serde(default)]
     pub username: String,
+    /// Empty if the stored password of `device_id` is meant.
     #[serde(default)]
     pub password: String,
+    #[serde(default)]
+    pub device_id: Option<String>,
+}
+
+pub async fn endpoint(app: &App, mut a: Address) -> ApiResult<Endpoint> {
+    let host = a.host.trim();
+    if host.is_empty() {
+        return Err(ApiError::invalid("invalid_host"));
+    }
+    if a.password.is_empty()
+        && let Some(id) = a.device_id
+    {
+        let known = stored_password(app, id, host, a.port, &a.username).await?;
+        a.password = known.unwrap_or_default();
+    }
+    let mut ep = Endpoint::new(host);
+    ep.port = a.port;
+    ep.options = a.options;
+    if !a.username.is_empty() || !a.password.is_empty() {
+        ep.credentials = Some(Credentials {
+            username: a.username,
+            password: a.password,
+        });
+    }
+    Ok(ep)
+}
+
+/// Connection data to try before saving a device.
+#[derive(Deserialize, TS)]
+#[ts(export)]
+pub struct ConnectionTest {
+    pub driver: String,
+    #[serde(flatten)]
+    pub address: Address,
 }
 
 #[derive(Serialize, TS)]
@@ -229,20 +331,10 @@ pub async fn test(
 ) -> ApiResult<Json<ConnectionResult>> {
     let driver =
         otc_drivers::by_id(&t.driver).ok_or_else(|| ApiError::invalid("invalid_driver"))?;
-    if t.host.trim().is_empty() {
-        return Err(ApiError::invalid("invalid_host"));
-    }
-    let mut ep = Endpoint::new(t.host.trim());
-    ep.port = t.port;
-    ep.options = t.options;
-    if !t.username.is_empty() || !t.password.is_empty() {
-        ep.credentials = Some(Credentials {
-            username: t.username,
-            password: t.password,
-        });
-    }
+    let ep = endpoint(&app, t.address).await?;
     let lock = app.monitor.lock(&format!("test:{}", ep.host));
     let _guard = lock.lock().await;
+    driver.try_again(&ep).await;
     let started = Instant::now();
     let health = driver.health(&ep).await?;
     let latency_ms = started.elapsed().as_millis() as u32;

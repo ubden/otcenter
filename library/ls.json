@@ -604,7 +604,9 @@
         "XG5000"
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xgb"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -625,12 +627,21 @@
           }
         },
         {
-          "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
-            "en": "No way to detect a change over the network is confirmed."
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof."
           }
         },
         {
@@ -740,6 +751,16 @@
           "digital_inputs": 8,
           "digital_outputs": 8,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 8
+            },
+            {
+              "start": "P0020",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "ls-xbm",
             "params": {
@@ -778,6 +799,16 @@
           "digital_inputs": 8,
           "digital_outputs": 8,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 8
+            },
+            {
+              "start": "P0020",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "ls-xbm",
             "params": {
@@ -816,6 +847,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 16
+            },
+            {
+              "start": "P0020",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xbm",
             "params": {
@@ -864,6 +905,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 16
+            },
+            {
+              "start": "P0020",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xbm",
             "params": {
@@ -988,7 +1039,9 @@
         "XG5000"
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xgb"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -1009,12 +1062,21 @@
           }
         },
         {
-          "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
-            "en": "No way to detect a change over the network is confirmed."
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof."
           }
         },
         {
@@ -1161,6 +1223,16 @@
           "digital_inputs": 18,
           "digital_outputs": 12,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 18
+            },
+            {
+              "start": "P0040",
+              "count": 12
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1198,6 +1270,16 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 12
+            },
+            {
+              "start": "P0040",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1235,6 +1317,16 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 24
+            },
+            {
+              "start": "P0040",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1272,6 +1364,16 @@
           "digital_inputs": 36,
           "digital_outputs": 24,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 36
+            },
+            {
+              "start": "P0040",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1314,6 +1416,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 16
+            },
+            {
+              "start": "P0020",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1356,6 +1468,16 @@
           "digital_inputs": 32,
           "digital_outputs": 32,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 32
+            },
+            {
+              "start": "P0020",
+              "count": 32
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1403,6 +1525,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "P0000",
+              "count": 16
+            },
+            {
+              "start": "P0020",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xbc",
             "params": {
@@ -1430,7 +1562,9 @@
         "XG5000"
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xec"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -1451,12 +1585,21 @@
           }
         },
         {
-          "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
-            "en": "No way to detect a change over the network is confirmed."
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof."
           }
         },
         {
@@ -1568,6 +1711,16 @@
           "digital_inputs": 8,
           "digital_outputs": 6,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 8
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 6
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1605,6 +1758,16 @@
           "digital_inputs": 18,
           "digital_outputs": 12,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 18
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 12
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1642,6 +1805,16 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 12
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1679,6 +1852,16 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 24
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1716,6 +1899,16 @@
           "digital_inputs": 36,
           "digital_outputs": 24,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 36
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1758,6 +1951,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 16
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1796,6 +1999,16 @@
           "digital_inputs": 32,
           "digital_outputs": 32,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 32
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 32
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1839,6 +2052,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "%IX0.0.0",
+              "count": 16
+            },
+            {
+              "start": "%QX0.0.0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "ls-xec",
             "params": {
@@ -1882,7 +2105,9 @@
         }
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xgk"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -1903,12 +2128,21 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
-            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof."
           }
         },
         {
@@ -2207,7 +2441,9 @@
         }
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xgi"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -2228,12 +2464,21 @@
           }
         },
         {
-          "function": "fingerprint",
+          "function": "io",
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
-            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir. Sayacın bu serideki yeri belgeli değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof. The place of the counter in this series is not documented."
           }
         },
         {
@@ -2500,7 +2745,9 @@
         }
       ],
       "driver": "xgt",
-      "driver_options": {},
+      "driver_options": {
+        "family": "xgr"
+      },
       "capabilities": [
         {
           "function": "identify",
@@ -2521,12 +2768,21 @@
           }
         },
         {
-          "function": "fingerprint",
+          "function": "io",
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
-            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir. Sayacın bu serideki yeri belgeli değildir.",
+            "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof. The place of the counter in this series is not documented."
           }
         },
         {
@@ -2708,16 +2964,18 @@
           "name": "Modbus RTU"
         }
       ],
-      "driver": "xgt",
-      "driver_options": {},
+      "driver": "tcp",
+      "driver_options": {
+        "port": "2004"
+      },
       "capabilities": [
         {
           "function": "identify",
-          "access": "automatic",
+          "access": "none",
           "evidence": "unverified",
           "note": {
-            "tr": "FEnet durum isteğinin XMC üzerinde çalıştığı doğrulanmadı.",
-            "en": "It is not confirmed that the FEnet status request works on the XMC."
+            "tr": "Durum isteğinin XMC'de çalıştığını gösteren belge bulunamadı.",
+            "en": "No document was found that shows the status request working on an XMC."
           }
         },
         {
@@ -2725,8 +2983,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "FEnet durum isteğinin XMC üzerinde çalıştığı doğrulanmadı.",
-            "en": "It is not confirmed that the FEnet status request works on the XMC."
+            "tr": "Yalnızca FEnet portunun (2004) açık olduğu denetlenir; çalışma durumu okunmaz.",
+            "en": "Only checks that the FEnet port (2004) is open; the operating state is not read."
           }
         },
         {

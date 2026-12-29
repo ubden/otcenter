@@ -193,6 +193,18 @@ Kaynak program bu yolla okunamaz. Alınan şey, düzenlenemeyen [Ü M23 s.99] ve
 Dosya adı UTC zaman, modül adı, proje adı ve F-CPU'da F imzasını taşır [Ü M26 s.282]; örnek uzantı `.s7pbkp` [Ü M23 s.99]. Başlıktan gelen adı dosya yolu olarak kullanma [B].
 Uyum: web sunucusundan alınan yedek STEP 7 ile geri yüklenemez [Ü M23 s.97]. `restorable` açıklamasında "yalnız web sunucusu yoluyla" denmeli.
 
+### 3.5 Giriş ve çıkışlar
+**Sürücü okumaz; `read_io` `Unsupported` döner.** Nedeni adresleme:
+
+- `PlcProgram.Read` (`read_value` yetkisi; istek `{"var":"\"MotorSpeed\""}`, `mode` `simple` ya da `raw`) yalnız **projedeki adı** alır. Kılavuz iki biçim sayar: etiket tablosundaki ad ve veri bloğundaki ad [Ü M26 s.207, 214-215]. `%I0.0` ya da `%IW64` gibi mutlak adres belgelenmemiştir; denenmesi önerilmez.
+- Bir adın hangi klemense ait olduğunu yalnız `PlcProgram.Browse` söyler: etiketlerde `area` (`I`, `Q`, `M` …) ve `address` (belgedeki örnek `%MW43`) alanı vardır [Ü M26 s.208-211]. Bu yöntem 5. bölümde bilerek engellidir. Ad kullanıcıya sorulup okunsaydı, okunanın gerçekten giriş ya da çıkış olduğu denetlenemezdi.
+- Etikette "Accessible from HMI/OPC UA/Web API" seçili olmalıdır [Ü M26 s.208]; seçili olmayanlar görünmez, liste eksik kalabilir.
+- Web API'nin zorlanmış (force) değerleri bildirdiğine dair bir şey bulunamadı.
+
+İleride istenirse yol [B]: `PlcProgram.Browse` `{"mode":"children","type":["tags"]}`, yalnız `area` = `I` ya da `Q` olanlar, sonra aynı adlarla toplu `PlcProgram.Read`. Bunun için önce 5. bölümdeki karar değişmeli ve hesaba `read_value` yetkisi verilmelidir; bu yetki veri bloklarını da okutur. Bugün klemens durumu S7 iletişimi sürücüsüyle okunur.
+
+Kaynak: M26, bölüm 7.9, https://support.industry.siemens.com/cs/attachments/109977246/s71500_webserver_function_manual_en-US_en-US.pdf
+
 ## 4. Örnek çerçeveler
 `→` istek, `←` yanıt gövdesi. "Zarf elle kuruldu": `result` içeriği kaynaktan, `jsonrpc`/`id` sarmalı benden.
 

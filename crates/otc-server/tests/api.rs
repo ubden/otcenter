@@ -4,7 +4,7 @@ mod common;
 
 use std::time::Duration;
 
-use common::Server;
+use common::{Server, no_cards};
 use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -107,6 +107,7 @@ async fn roles_limit_what_a_user_can_do() {
         ("POST", &*format!("/devices/{id}/check"), Value::Null),
         ("GET", "/audit", Value::Null),
         ("GET", "/users", Value::Null),
+        ("DELETE", "/users/x", Value::Null),
         ("POST", "/recovery-code", Value::Null),
         ("POST", "/demo", Value::Null),
     ] {
@@ -139,6 +140,24 @@ async fn roles_limit_what_a_user_can_do() {
         (demoted.status, demoted.body["code"].as_str()),
         (409, Some("last_admin"))
     );
+    let all = users.as_array().unwrap();
+    assert!(all.iter().all(|u| u["last_login"].is_i64()), "{users}");
+    let other = all.iter().find(|u| u["username"] == "izleyen").unwrap();
+    let other = other["id"].as_str().unwrap();
+    for (id, status, code) in [
+        (me.as_str(), 409, "own_account"),
+        ("yok", 404, "not_found"),
+        (other, 204, ""),
+    ] {
+        let gone = s.send("DELETE", &format!("/users/{id}"), Value::Null).await;
+        assert_eq!(
+            (gone.status, gone.body["code"].as_str().unwrap_or_default()),
+            (status, code),
+            "{id}"
+        );
+    }
+    assert_eq!(s.login("izleyen", "baska-bir-parola").await.status, 401);
+    s.login("admin", "uzun-bir-parola").await;
     assert_eq!(s.get("/audit/verify").await.body["broken_at"], Value::Null);
 }
 
@@ -182,6 +201,20 @@ async fn the_demo_plant_is_monitored_live() {
     })
     .await;
 
+    // The virtual machine runs, so its terminals change while somebody looks.
+    let io = format!("/devices/{id}/io");
+    let first = s.get(&io).await.body["report"]["points"].clone();
+    assert_eq!(first.as_array().map(Vec::len), Some(32));
+    s.wait(&io, |v| v["report"]["points"] != first).await;
+
+    // So do those of the labelling machine, read with another protocol.
+    let mut all = devices.as_array().unwrap().iter();
+    let labeller = all.find(|d| d["host"] == "127.77.0.22").unwrap();
+    let io = format!("/devices/{}/io", labeller["id"].as_str().unwrap());
+    let first = s.get(&io).await.body["report"]["points"].clone();
+    assert_eq!(first.as_array().map(Vec::len), Some(32));
+    s.wait(&io, |v| v["report"]["points"] != first).await;
+
     s.send("POST", &format!("/demo/{host}"), json!("stop"))
         .await;
     s.wait("/status", condition(id.clone(), "warning")).await;
@@ -215,6 +248,47 @@ async fn the_demo_plant_is_monitored_live() {
         "{}",
         r.body
     );
+}
+
+/// Every device must be heard on the port that is stored for it, and by its own plant only.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn several_plants_run_on_one_computer() {
+    let (mut a, mut b) = (Server::start().await, Server::start().await);
+    let mut ports = vec![];
+    for s in [&mut a, &mut b] {
+        assert_eq!(s.set_up(true).await.status, 200);
+        ports.push(plant_ports(s).await);
+    }
+    // The same plant starts once more while its old ports are still taken.
+    let mut again = Server::start_in(a.dir.clone(), no_cards()).await;
+    again.cookie = a.cookie.clone();
+    ports.push(plant_ports(&again).await);
+
+    let all: Vec<_> = ports.concat();
+    let different: std::collections::HashSet<_> = all.iter().collect();
+    assert_eq!(different.len(), all.len(), "{all:?}");
+}
+
+/// Address and port of each virtual device, after all of them were started.
+async fn plant_ports(s: &Server) -> Vec<(String, u64)> {
+    let units = s.get("/demo").await.body.as_array().unwrap().len();
+    let devices = s.get("/devices").await.body;
+    let devices = devices.as_array().unwrap();
+    assert_eq!(units, devices.len(), "a virtual device did not start");
+    let mut out = vec![];
+    for d in devices {
+        let port = match d["port"].as_u64() {
+            Some(p) => p,
+            None => {
+                let screen = format!("/devices/{}/screen", d["id"].as_str().unwrap());
+                s.get(&screen).await.body["settings"]["port"]
+                    .as_u64()
+                    .unwrap()
+            }
+        };
+        out.push((d["host"].as_str().unwrap().into(), port));
+    }
+    out
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

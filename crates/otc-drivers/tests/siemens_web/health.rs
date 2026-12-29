@@ -1,0 +1,231 @@
+//! Mode, hardware status, alarms and what an old CPU cannot tell.
+
+use otc_core::{Condition, Driver, DriverError, RunMode, Severity};
+use otc_drivers::siemens_web::SiemensWebDriver;
+use otc_sim::siemens_web::{Alarm, Family};
+
+use super::plant::*;
+
+fn alarm(number: u32, is_active: bool, text: &str) -> Alarm {
+    Alarm {
+        number,
+        is_active,
+        text: text.into(),
+    }
+}
+
+#[tokio::test]
+async fn a_running_cpu_is_well() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    let report = look(&line).await;
+    assert_eq!(
+        (report.condition, report.mode),
+        (Condition::Ok, RunMode::Run)
+    );
+    assert_eq!(codes(&report), [""; 0]);
+    let metrics: Vec<_> = report
+        .metrics
+        .iter()
+        .map(|m| (m.id.as_str(), m.value, m.unit.as_str()))
+        .collect();
+    assert_eq!(
+        metrics,
+        [
+            ("scan_time", 4.0, "ms"),
+            ("scan_time_min", 1.0, "ms"),
+            ("scan_time_max", 12.5, "ms"),
+            ("load_memory_used", 25.0, "%"),
+            ("memory_card_worn", 2.0, "%"),
+        ]
+    );
+    line.assert_tidy();
+}
+
+#[tokio::test]
+async fn every_mode_is_reported_and_none_is_guessed() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    for (text, mode, condition) in [
+        ("run", RunMode::Run, Condition::Ok),
+        ("stop", RunMode::Stop, Condition::Warning),
+        ("stop_self_init", RunMode::Stop, Condition::Warning),
+        ("startup", RunMode::Startup, Condition::Ok),
+        ("hold", RunMode::Pause, Condition::Warning),
+        ("remote_unknown", RunMode::Unknown, Condition::Unknown),
+        ("unknown", RunMode::Unknown, Condition::Unknown),
+        ("something_new", RunMode::Unknown, Condition::Unknown),
+    ] {
+        line.change(|s| s.mode = text.into());
+        let report = look(&line).await;
+        assert_eq!((report.mode, report.condition), (mode, condition), "{text}");
+        let is_named = mode == RunMode::Unknown;
+        assert_eq!(codes(&report).contains(&"operating_mode"), is_named);
+        if is_named {
+            assert!(find(&report, "operating_mode").text.en.contains(text));
+        }
+    }
+}
+
+#[tokio::test]
+async fn a_stop_comes_with_the_switch_and_the_newest_events() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| {
+        (s.mode, s.selector) = ("stop".into(), "stop".into());
+        s.buffer = (1..=9).map(|n| format!("event {n}")).collect();
+    });
+    let report = look(&line).await;
+    assert_eq!(find(&report, "mode_selector").severity, Severity::Info);
+    let events: Vec<_> = report
+        .diagnostics
+        .iter()
+        .filter(|d| d.code == "2:16385")
+        .collect();
+    assert_eq!(events.len(), 5);
+    assert!(events[0].text.tr.ends_with("event 1"));
+    assert!(events.iter().all(|e| e.severity == Severity::Info));
+}
+
+#[tokio::test]
+async fn alarms_count_while_they_are_active() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| s.alarms = vec![alarm(37, false, "Kapak açıktı")]);
+    let report = look(&line).await;
+    assert_eq!((report.condition, codes(&report).len()), (Condition::Ok, 0));
+
+    line.change(|s| s.alarms.push(alarm(38, true, "Yağ basıncı düşük\u{202e}")));
+    let report = look(&line).await;
+    assert_eq!(report.condition, Condition::Warning);
+    let found = find(&report, "38");
+    assert_eq!(found.severity, Severity::Warning);
+    assert_eq!(found.text.tr, "Yağ basıncı düşük");
+    assert!(!codes(&report).contains(&"37"));
+
+    line.change(|s| s.alarms = (0..60).map(|n| alarm(n, true, "x")).collect());
+    let report = look(&line).await;
+    let more = find(&report, "more_alarms");
+    assert!(more.text.en.contains("60") && more.text.en.contains("50"));
+}
+
+#[tokio::test]
+async fn the_hardware_status_decides_about_a_fault() {
+    let line = start(cpu(Family::G2, 41)).await;
+    for (own, below, condition, code) in [
+        ("good", "error", Condition::Warning, "status_subordinate"),
+        ("error", "good", Condition::Fault, "status"),
+        ("maintenance_required", "good", Condition::Warning, "status"),
+        ("maintenance_demanded", "good", Condition::Warning, "status"),
+        ("something_new", "good", Condition::Ok, "status"),
+    ] {
+        line.change(|s| {
+            s.hardware = (own.into(), below.into());
+            s.messages = vec!["Module removed".into()];
+        });
+        let report = look(&line).await;
+        assert_eq!(report.condition, condition, "{own}/{below}");
+        find(&report, code);
+        assert_eq!(find(&report, "message").text.en, "Module removed");
+    }
+}
+
+#[tokio::test]
+async fn old_cpus_tell_what_they_can() {
+    for (family, version) in [(Family::S71500, 28), (Family::S71200, 45)] {
+        let line = start(cpu(family, version)).await;
+        let report = look(&line).await;
+        assert_eq!(report.condition, Condition::Reachable);
+        assert_eq!(report.mode, RunMode::Unknown);
+        // Without use for the password it is not sent.
+        assert_eq!(line.called(), ["Api.Browse"]);
+    }
+    for (family, version) in [
+        (Family::S71500, 29),
+        (Family::S71500, 30),
+        (Family::S71500, 31),
+        (Family::S71500, 40),
+        (Family::G2, 10),
+        (Family::Redundant, 40),
+    ] {
+        let line = start(cpu(family, version)).await;
+        line.change(|s| s.mode = "stop".into());
+        let report = look(&line).await;
+        let got = (report.mode, report.condition);
+        assert_eq!(got, (RunMode::Stop, Condition::Warning), "{version}");
+    }
+}
+
+#[tokio::test]
+async fn each_cpu_of_a_redundant_pair_is_asked_by_its_own_number() {
+    for (side, hwid) in [(1, "65149"), (2, "65349")] {
+        let line = start(cpu(Family::Redundant, 42)).await;
+        line.change(|s| {
+            s.side = side;
+            s.mode = "run_redundant".into();
+        });
+        let report = look(&line).await;
+        assert_eq!(
+            (report.condition, report.mode),
+            (Condition::Ok, RunMode::Run)
+        );
+        let bodies = line.bodies().concat();
+        let status = format!(r#""method":"Modules.ReadStatus","params":{{"hwid":{hwid},"#);
+        let mode =
+            format!(r#""method":"Plc.ReadOperatingMode","params":{{"redundancy_id":{side}}}"#);
+        assert!(
+            bodies.contains(&status) && bodies.contains(&mode),
+            "{bodies}"
+        );
+
+        line.change(|s| {
+            s.mode = "run".into();
+            s.system_state = "run_solo".into();
+        });
+        let report = look(&line).await;
+        assert_eq!(report.condition, Condition::Warning);
+        assert!(find(&report, "not_redundant").text.tr.contains("run_solo"));
+    }
+}
+
+#[tokio::test]
+async fn a_cpu_that_is_neither_of_the_pair_is_not_asked_further() {
+    let line = start(cpu(Family::Redundant, 42)).await;
+    let pair = "Redundancy.ReadSystemInformation";
+    line.change(|s| {
+        let answer = r#"{"connected_redundancy_id":3}"#;
+        s.raw.insert(pair.into(), answer.into());
+    });
+    let error = SiemensWebDriver.health(&line.ep).await.unwrap_err();
+    assert!(matches!(error, DriverError::Protocol(_)), "{error:?}");
+    let called = line.called();
+    assert_eq!(called[called.len() - 2..], [pair, "Api.Logout"]);
+    line.assert_tidy();
+}
+
+#[tokio::test]
+async fn weak_protection_of_the_cpu_is_pointed_out() {
+    let state = cpu(Family::S71500, 42);
+    let rights = ["read_diagnostics", "write_value", "change_operating_mode"];
+    let line = start(state.with_user("admin", "a", &rights)).await;
+    line.change(|s| (s.is_open, s.password_warning) = (true, true));
+    let ep = with_account(&line.ep, "admin", "a");
+    let report = SiemensWebDriver.health(&ep).await.unwrap();
+    assert_eq!(report.condition, Condition::Warning);
+    let severity = |code| find(&report, code).severity;
+    assert_eq!(severity("access_control_off"), Severity::Warning);
+    assert_eq!(severity("password_expires"), Severity::Warning);
+    assert_eq!(severity("account_rights"), Severity::Info);
+    let named = &find(&report, "account_rights").text.en;
+    assert!(
+        named.contains("(change_operating_mode, write_value)"),
+        "{named}"
+    );
+}
+
+#[tokio::test]
+async fn a_look_is_small_and_uses_one_connection() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    look(&line).await;
+    assert_eq!((line.sim.requests(), line.connections()), (5, 1));
+    // Before V4.1 the CPU ends the connection after each answer.
+    let line = start(cpu(Family::S71500, 40)).await;
+    look(&line).await;
+    assert_eq!((line.sim.requests(), line.connections()), (5, 5));
+}

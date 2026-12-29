@@ -31,6 +31,8 @@ Kaynaklar: Q [Ü Q-ETH s.54; Mitsubishi SSS 22608], L [Ü L-ETH s.38; SSS 22726]
 | iQ-R | Bağlantı ayarı gerektirmeden kendiliğinden açılan **UDP** kapısı: CPU 5005, RJ71EN71 5000 [Ü R-ETH s.25, 229]. TCP kapısı projede verilir | Projede açılan bağlantı kadar |
 | FX5 | Varsayılan yok; projede verilir. 5549–5569 sistemindir [Ü FX5-ETH] | Toplam 8, FTP ayrı; FX5-ENET 32 [Ü FX5-ETH] |
 
+**Onaltılık tuzağı:** GX Works2'nin "Open Setting" penceresi kapıyı onaltılık gösterir, `1000H` = 4096 [Ü L-ETH s.37, 68]; "Ethernet Conf." penceresi ondalıktır. Sürücü ondalık bekler ve yardım metni bunu söyler.
+
 Sürücü kapıyı kullanıcıdan almalı, 5000/5005/5007'yi kendiliğinden denememelidir: 5006 ve 5007 MELSOFT'undur, SLMP konuşmaz [Ü Q-ETH, R-ETH].
 
 **Cihazda açılması gerekenler**
@@ -83,7 +85,7 @@ Okuma kuralı [B]: önce 9 bayt oku, `D0 00` değilse `Protocol`; uzunluk 2'den 
 | 0055 (Q, L) | Çalışırken yazma kapalıyken yazma istendi. Okuyan sürücü bunu görürse **yanlış komut göndermiştir** | `Protocol`, günlüğe hata |
 | C050 | ASCII veri ikiliye çevrilemedi | `Precondition` (veri kodu ayarı) |
 | C051–C054 | Okuma noktası sayısı sınır dışı | `Protocol` |
-| C056 | En büyük adres aşıldı | `Protocol` |
+| C056; 4031 (CPU) | En büyük adres aşıldı; aygıt numarası yok ya da sınır dışı [Ü Q-ETH s.211-212] | `Unsupported`: istenen klemens bu CPU'da yok |
 | C059 | Komut ya da alt komut hatalı veya desteklenmiyor | `Unsupported` |
 | C057, C058 | İstek uzunluğu ile içerik uyuşmuyor | `Protocol` |
 | C05A (iQ-R), C05B | CPU bu aygıtı okuyamıyor | `Unsupported` |
@@ -110,7 +112,7 @@ Dosya ve kip kodları: 4004 sistem koruması, 4005 veri çok büyük, 4010 CPU R
 | 0003 | bit | 4 bayt | 2 bayt | yalnız iQ-R ve iQ-L |
 
 Veri: baş adres, aygıt kodu, nokta sayısı (2 bayt) [Ü SLMP s.34-49]. FX5 listesinde 0002/0003 yok [Ü FX5-SLMP]. 0080–0083 ayrı biçimdir, kullanılmaz.
-- Aygıt kodları: **SM 91, SD A9**, M 90, D A8, X 9C, Y 9D, B A0, W B4, R AF, ZR B0 [Ü SLMP]. İki baytlı biçimde `91 00`, `A9 00`. Sürücüye yalnız SM ve SD gerekir.
+- Aygıt kodları: **SM 91, SD A9**, M 90, D A8, X 9C, Y 9D, B A0, W B4, R AF, ZR B0 [Ü SLMP]. İki baytlı biçimde `91 00`, `A9 00`. Sürücü yalnız SM, SD, X ve Y okur (X ve Y: bölüm 3.9).
 - Sınır: kelime 960; bit 7168, FX5'te 3584 [Ü SLMP, FX5-SLMP].
 - Kelime yanıtı: nokta başına 2 bayt. Bit yanıtı: bayt başına iki nokta, **ilk nokta üst yarım bayt**; tek sayıda noktada son yarım bayt 0. Bit aygıtı kelimeyle okunursa kelimenin en düşük biti baş adrestir [Ü SLMP s.47-49].
 
@@ -154,10 +156,12 @@ FX5 kodları [Ü FX5-SLMP s.110].
 | SM203 STOP teması, SM204 PAUSE teması | Q [Ü Q-HW böl. 11]; L [T] | [Ü FX5-APP s.224] | [T osdes tablosu]; RnCPU belgesi okunamadı |
 | SD203 | b0–3: 0 RUN, 1 STEP-RUN, 2 STOP, 3 PAUSE; b4–7 neden [Ü Q-HW böl. 11] | **"b0 RUN, b2 STOP, b3 PAUSE" diye basılı** [Ü FX5-APP s.244] | Numara ve ad aynı [Ü FARK s.20]; değerler yalnız [T] |
 | SM8000 | — | RUN'da açık [Ü FX5-APP s.233] | — |
+| SM400 "Always ON" | Q [Ü Q-HW böl. 11]; L [T osdes] | [Ü FX5-APP s.224] | [Ü R-ETH s.79, program örneği] |
 
 - STOP/PAUSE nedeni (Q, b4–7): 0 anahtar, 1 uzak temas, 2 uzaktan işlem, 3 programdaki komut, 4 hata [Ü Q-HW]. L için aynı düzen [T].
-- **Kural (Q, L, FX5):** SM203 ve SM204'ü bit olarak okuyun. SM203=1 → `Stop`; SM204=1 → `Pause`; ikisi 0 → `Run`; ikisi 1 → `Unknown`. FX5'te SM8000 ile çapraz denetleyin, çelişirse `Unknown`. Böylece FX5'teki SD203 belirsizliğine bağımlı kalınmaz.
-- **iQ-R:** SD203'ün düşük dört biti 0, 2, 3 ise `Run`, `Stop`, `Pause`; kanıt `unverified`. SM203/SM204 topluluk tablosunda iQ-R için de vardır [T]; ikisi SD203 ile çelişirse `Unknown`. R-WIN'de aynı numara program durumunu değil Y çıkış durumunu taşır [Ü R-WIN s.286]; model R102WCPU ya da R12CCPU ise `Unknown`.
+- **Kural (Q, L, FX5):** SM203 ve SM204'ü bit olarak okuyun. SM203=1 → `Stop`; SM204=1 → `Pause`; ikisi 0 → `Run`; ikisi 1 → `Unknown`. İkinci kaynak çelişirse `Unknown`: Q ve L'de SD203 (0 ve 1 `Run`, 2 `Stop`, 3 `Pause`), FX5'te SM8000. Böylece FX5'teki SD203 belirsizliğine bağımlı kalınmaz.
+- **`Run` yalnız sıfırlardan çıkarılmaz [B].** SM203=0, SM204=0 ve SD203=0, bu numaraları başka anlamda kullanan bir cihazın yanıtı da olabilir. Bu yüzden dört ailede de `Run` için SM400'ün açık olması aranır; kapalıysa `Unknown`. SM400 aynı istekle okunur.
+- **iQ-R:** SD203'ün düşük dört biti 0, 2, 3 ise `Run`, `Stop`, `Pause`; kanıt `unverified`. SM203/SM204 topluluk tablosunda iQ-R için de vardır [T]; ikisi SD203 ile çelişirse `Unknown`. 1 (STEP-RUN) iQ-R için hiçbir kaynakta yok: `Unknown`. R-WIN'de aynı numara program durumunu değil Y çıkış durumunu taşır [Ü R-WIN s.286]; model R102WCPU ya da R12CCPU ise `Unknown`.
 - STEP-RUN → `Run` ve `extra` notu. `Monitor`, `Program`, `Startup` bu ailelerde karşılıksızdır [B].
 - Anahtar: SD200, Q'da b0–3: 0 RUN, 1 STOP, 2 L.CLR [Ü Q-HW]; FX5'te 0 RUN, 1 STOP [Ü FX5-APP s.244].
 
@@ -185,6 +189,7 @@ Okunan hiçbir belgede SLMP ya da FTP ile alınabilen **program sağlama toplam�
 | Aile | Kaynak | `parts` |
 |---|---|---|
 | Q, L | FTP `dir` (sürücü 0, 4, varsa 2) | dosya başına ad, boy, tarih, saat |
+| Q, L (Ethernet modülü üzerinden) | 1810/0000, sürücü 0 ve 4. **SLMP sürücüsü bunu kullanır**; yerleşik kapı C059 verdiği için orada `Unsupported` | aynı |
 | iQ-R | 1810/0040, sürücü 4, `$MELPRJ$` | dosya başına ad, boy, tarih, saat |
 | FX5 | **yok, burada durulur** | — |
 
@@ -216,7 +221,7 @@ Sonuç: iQ-R'de FTP yedeği eksiktir; `missing` içinde `.PRG`, `.PFB` bulunur, 
 
 - 1810/0040 kaydı: ad uzunluğu 2, ad UTF-16LE, öznitelik 2, yedek 7, yedek 2, saat 2, tarih 2, yedek 2, boy 4. Kök dışında `.` ve `..` da gelir, atlanır.
 - Saat: b15–11 saat, b10–5 dakika, b4–0 saniye/2. Tarih: b15–9 yıl−1980, b8–5 ay, b4–0 gün [Ü SLMP].
-- Sonraki sayfa (0040): baş no = son dosya no + 1. Bitiş: MCP s.211'e göre 0040'ta FFFF, 0000'da dosya sayısı 0; SLMP metni ikisini ayırmaz. Sürücü ikisini de, istenenden az kayıt gelmesini de bitiş saymalıdır.
+- Sonraki sayfa (0040): baş no = son dosya no + 1. Bitiş: MCP s.211'e göre 0040'ta FFFF, 0000'da dosya sayısı 0; SLMP metni ikisini ayırmaz. Sürücü 0040'ta FFFF'yi, dosya numarası taşımayan ya da geriye giden 0'ı bitiş sayar. **0 ile birlikte ileri bir son dosya no gelirse bitiş değildir:** silinmiş dosyalar numara tutar ama listelenmez [Ü SLMP s.162], yani o sayfa yalnız silinmiş dosyalardan oluşuyordur [B]; okuma son no + 1'den sürer. **0040'ta istenenden az kayıt gelmesi bitiş değildir:** uzun adlarda bir yanıta daha az kayıt sığar [Ü SLMP s.162]; orada durmak dosya kaçırır.
 - Öznitelik değerleri [Ü SLMP s.163, MCP s.204]: dosya 01 ya da 21 salt okunur, 00 ya da 20 okunur-yazılır; dizin 11 ya da 31 salt okunur, 10 ya da 30 okunur-yazılır. **Başka değer sistem dosyasıdır, ona erişilmez**; yalnız adı listelenir.
 - iQ-R sürücüleri: 2 SD kart, 3 aygıt/etiket belleği, 4 veri belleği. Program ve parametreler `$MELPRJ$` klasöründedir [Ü SLMP s.149].
 - **Yan etki:** 1827 dosyayı kilitler; kilit 182A'ya ya da CPU sıfırlanana dek sürer [Ü SLMP s.189, 198]. Bağlantı koparsa mühendisin yazması engellenebilir. İlk sürümde 1827, 1828 ve 182A **izin listesine alınmamalıdır**.
@@ -235,6 +240,24 @@ FX5: SLMP'de dosya komutu yok; FTP yalnız SD kartı gösterir [Ü FX5-SLMP; FX5
 | Okunamayan | `.OUT`, `.FON`, `.INI`, `.G2`, `.PRF` | bilinmiyor |
 
 Sunucu bellek kartındaki alarm geçmişi, reçete, ekran görüntüsü gibi kaynak verileri verir. **GOT proje yedeği FTP ile belgelenmemiştir; sürücü burada durur.** Model, sürüm ve sağlık bilgisi de bu yoldan gelmez. Okunan bültenlerde GOT sunucusu için FTPS geçmiyor; bağlantı şifresiz sayılmalıdır [B].
+
+### 3.9 Giriş ve çıkışlar
+Fiziksel girişler **X (9C)**, çıkışlar **Y (9D)** aygıtıdır. 0401/0000 ile, 16 noktalık kelimeler halinde okunur; kelimenin en düşük biti baş adrestir. **Bu iki aygıt izin listesine yalnız okumak için eklendi.** Programın gördüğü değer (proses görüntüsü) okunur, klemensteki gerilim değil [B].
+
+| Aile | Sayım | Aralık | Kaynak |
+|---|---|---|---|
+| Q | onaltılık: XF'den sonra X10 | X0–X1FFF, Y0–Y1FFF | [Ü Q-ETH s.56, 179] |
+| L | onaltılık | X0–X1FFF, Y0–Y1FFF | [Ü L-ETH s.39, 174] |
+| iQ-R | onaltılık | X0–X2FFF, Y0–Y2FFF | sayım [Ü SLMP s.35]; aralık CPU kılavuzunun yalnız arama özetinden [T] |
+| FX5 | **sekizlik: X7'den sonra X10** | X0–X1777, Y0–Y1777 (1024 nokta) | sayım [Ü FX5-SLMP s.66-67]; aralık [Ü FX5-APP s.95] |
+
+- **FX5'te ikili çerçevedeki numara.** Kural "ikili kodda onaltılık"tır [Ü FX5-SLMP s.67, dipnot 3], yani X20 (sekizlik) = 16 = `10 00 00`. 1E örneği buna uyar: Y100 için `40 00 00 00` (s.123-124). 3E örnekleri ise aynı X20 için `20 00 00`, Y160 için `60 01 00` basar (s.79-80, 86-88). Belge kendisiyle çelişir. Sürücü bu yüzden FX5'te **her zaman 0 numaradan** okur; 0 iki yorumda da aynıdır, sonraki noktalar sırayla gelir: kelimenin alt baytı X20–X27, üst baytı X30–X37'dir [Ü FX5-SLMP s.80]. En çok 64 kelime tutar.
+- Q, L ve iQ-R'de baş adres 16'nın katına indirilir. Kelime okumada 16'nın katı olmayan başlangıç hata sayılabilir [Ü Q-ETH s.64, 1E tablosu].
+- Sayım aileye bağlı olduğu için sürücü önce 0101 sorar. 0101 C059 dönerse Q/L sayılır. Tanınmayan model kodunda X/Y okunmaz (`Unsupported`), çünkü yanlış sayım yanlış klemensi gösterir.
+- Zorlanmış (forced) nokta: SLMP, FX5-SLMP, Q-ETH ve L-ETH metinlerinde bunu bildiren bir alan yok; `forced` boş kalır.
+- Analog modüllerin değeri X/Y'de değildir, bu sürücü okumaz.
+
+Kaynak adresleri: SLMP https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh080956eng/sh080956engl.pdf · FX5-SLMP https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d56001/jy997d56001k.pdf · Q-ETH https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh080811eng/sh080811engx.pdf · L-ETH https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh080891eng/sh080891engs.pdf · iQ-R aralığı https://manualslib.com/manual/2919238/Mitsubishi-Electric-Melsec-Iq-R-Series.html?page=453
 
 ## 4. Örnek çerçeveler
 "Basılı" veri bölümü kılavuzdan; başlıkla birleştirilmiş tam çerçeveler ve "elle kuruldu" yazanlar bu not için hesaplandı, uzunluk alanları betikle denetlendi. Gerçek cihaz kaydı değildir.
@@ -278,8 +301,11 @@ Denetim komut **ve** alt komut **ve** parametre düzeyinde yapılır; listede ol
 | İzinli | Koşul | Yan etki |
 |---|---|---|
 | 0101/0000 | veri boş | yok; bir bağlantı ve END işleminde süre kullanır |
-| 0401/0000, 0401/0001 | aygıt kodu yalnız 91 ya da A9 | aynı |
-| 1810/0040 (iQ-R), 1810/0000 (Q/L, Ethernet modülü) | sürücü 2 ya da 4; Q/L'de 0, 2, 4; istenen sayı 1–36; sabit baytlar aynen (3.6, 3.7) | yalnız okur; dosya kilidi yok [B; kılavuz söz etmiyor] |
+| 0401/0000 | aygıt kodu yalnız 91, A9, 9C ya da 9D; veri tam 6 bayt; 1–65 kelime; SM, X, Y'de baş adres 16'nın katı; bitiş SM/SD'de 8511'i, X/Y'de 2FFF'yi aşamaz | aynı |
+| 1810/0040 (iQ-R) | sürücü yalnız 4, yol yalnız `$MELPRJ$`, istenen sayı 1–36, sabit baytlar aynen (3.6) | yalnız okur; dosya kilidi yok [B; kılavuz söz etmiyor] |
+| 1810/0000 (Q/L, Ethernet modülü) | sürücü yalnız 0 ya da 4, istenen sayı 1–36, sabit baytlar aynen (3.7) | aynı |
+
+İzin listesi sürücünün gönderdiği istekler kadar dardır: 0401/0001 (bit okuma) listede yoktur, çünkü SM203 ve SM204 kelime içinde okunur ve böylece tek istek yeter (SM0–SM415, SM400 dahil). Sıra: 0101 · SM0–SM415 · FX5'te SM8000 · SD200–SD203 · SD0–SD3 (Q/L) ya da SD0–SD25 · SD520–SD527.
 
 | İlk sürümde kapalı, sonra ayrı kararla | Neden |
 |---|---|
@@ -339,7 +365,8 @@ Sürücü 4400–44FF aralığının tamamını `Protected` saymalıdır; tek te
 10. FTP `dir` satır biçimi, `quote status` yanıtının FTP kodu ve 555/556 metninin tam yazımı doğrulanmadı.
 11. PASV: bir GOT bülteni iQ-F'ye bağlanırken PASV, uzak parola ve yazmanın desteklenmediğini söyler; sınır GOT'tan mı FX5'ten mi geliyor belli değil. Q, L, iQ-R kılavuzlarında açık bir PASV ifadesi bulunamadı. İstemci iki kipi de desteklemeli.
 12. GOT1000 kılavuzu `.G1` için aynı sayfada hem "koşullu okunur" hem "okunmaz" der. GOT2000/3000 ekran tasarım kılavuzları okunamadı; bu diziler için dosya listesi, varsayılan kullanıcı ve bağlantı sayısı bilinmiyor.
-13. Önem eşlemesi, okuma aralığı, `DriverError` eşlemesi ve zaman aşımı davranışı tasarım önerisidir [B]. Hiçbir çerçeve gerçek cihaz kaydı değildir.
+13. **FX5'te X/Y numarasının ikili yazımı** kılavuzda çelişkilidir (3.9). Sürücü 0 numaradan okuyarak soruyu dolanır; ilk gerçek cihazda X10 ve X20 klemensleriyle sınanmalıdır.
+14. Önem eşlemesi, okuma aralığı, `DriverError` eşlemesi ve zaman aşımı davranışı tasarım önerisidir [B]. Hiçbir çerçeve gerçek cihaz kaydı değildir.
 
 ## Kaynaklar
 Üretici (Mitsubishi Electric; `DL` = https://dl.mitsubishielectric.com/dl/fa/document/manual):

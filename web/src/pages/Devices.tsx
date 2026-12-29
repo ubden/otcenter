@@ -1,241 +1,234 @@
-import { Download, Plus } from 'lucide-react'
-import { useMemo, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
-import { familyName, fullName, useAreas, useBackups, useCan, useDevices, useLibrary, useStatuses } from '../api/queries'
-import { type Key, useI18n } from '../i18n'
-import { matches } from '../text'
-import { Button, cx, Empty, Input, Panel, Select } from '../ui/base'
-import { DeviceArt, Mark, type Shown, StateLabel, shown, URGENCY } from '../ui/device'
+import { Download, HardDriveDownload, Plus, RefreshCw, X } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import { useAreas, useCan, useLibrary, useRetry } from '../api/queries'
+import { useI18n } from '../i18n'
+import { useAddress, useTypedText } from '../ui/address'
+import { Button, Chip, Empty, ErrorNote, IconButton, Loading, SearchInput, Select } from '../ui/base'
+import { Mark, URGENCY } from '../ui/device'
 import { PageHead } from '../ui/Shell'
 import { DeviceForm } from './device/DeviceForm'
-import { backupOf } from './device/HistoryTab'
-
-type Column = 'name' | 'model' | 'area' | 'address' | 'condition' | 'last_seen' | 'last_backup'
-const COLUMNS: Column[] = ['name', 'model', 'area', 'address', 'condition', 'last_seen', 'last_backup']
+import { downloadCsv } from './devices/csv'
+import { DeviceTable } from './devices/DeviceTable'
+import { FirstDevice } from './devices/FirstDevice'
+import { type Row, useRows } from './devices/rows'
+import { keyOf, type Task, useBatch } from './devices/useBatch'
+import { areaOptions } from './factory/areas'
 
 export function DevicesPage() {
-  const { t, ago, locale } = useI18n()
-  const go = useNavigate()
+  const { t } = useI18n()
   const engineer = useCan('engineer')
-  const [params, setParams] = useSearchParams()
-  const condition = params.get('durum') ?? ''
-  const [q, setQ] = useState('')
-  const [area, setArea] = useState('')
-  const [sort, setSort] = useState<{ by: Column; down: boolean }>({ by: 'name', down: false })
+  const [params, change] = useAddress()
+  const [q, setQ] = useTypedText('ara')
   const [adding, setAdding] = useState(false)
-  const devices = useDevices().data
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set())
+  const batch = useBatch()
+  const retry = useRetry()
   const areas = useAreas().data ?? []
-  const statuses = useStatuses()
-  const lib = useLibrary()
-  const backups = useBackups()
+  const { vendors } = useLibrary()
 
-  const rows = useMemo(() => {
-    const list = (devices ?? []).map((d) => {
-      const s = statuses.get(d.id)
-      const entry = lib.byId.get(d.model_id)
-      return {
-        d,
-        s,
-        entry,
-        c: shown(d, s),
-        name: d.name,
-        model: entry ? fullName(entry) : d.model_id,
-        area: areas.find((a) => a.id === d.area_id)?.name ?? '',
-        address: d.host + (d.port ? `:${d.port}` : ''),
-        backup: backupOf(backups.get(d.id)),
-      }
-    })
-    const seen = (x: (typeof list)[number]) => x.s?.last_seen ?? 0
-    const compare = (a: (typeof list)[number], b: (typeof list)[number]) => {
-      if (sort.by === 'condition') return URGENCY.indexOf(a.c) - URGENCY.indexOf(b.c)
-      if (sort.by === 'last_seen') return seen(b) - seen(a)
-      if (sort.by === 'last_backup') return b.backup.at - a.backup.at
-      return a[sort.by].localeCompare(b[sort.by], locale, { numeric: true })
-    }
-    return list
-      .filter((x) => (!condition || x.c === condition) && (!area || x.d.area_id === area))
-      .filter(
-        (x) =>
-          !q ||
-          matches(
-            q,
-            x.name,
-            x.model,
-            x.area,
-            x.address,
-            x.d.asset_tag,
-            x.s?.identity?.serial,
-            x.entry?.model.order_code,
-          ),
-      )
-      .sort((a, b) => compare(a, b) * (sort.down ? -1 : 1) || a.name.localeCompare(b.name, locale))
-  }, [devices, statuses, lib, backups, areas, condition, area, q, sort, locale])
+  const condition = params.get('durum') ?? ''
+  const area = params.get('bolum') ?? ''
+  const vendor = params.get('marka') ?? ''
+  const sort = params.get('sirala') ?? 'name'
+  const found = useRows({ q: q.trim(), condition, area, vendor, sort })
+  const { rows, total, ready, error } = found
 
-  const exportCsv = () => {
-    // A leading apostrophe keeps spreadsheets from running a cell as a formula.
-    const cell = (v: unknown) =>
-      `"${String(v ?? '')
-        .replace(/^[=+\-@\t\r]/, "'$&")
-        .replaceAll('"', '""')}"`
-    const head = [
-      'name',
-      'asset_tag',
-      'brand',
-      'model',
-      'area',
-      'address',
-      'condition',
-      'id_order_code',
-      'id_serial',
-      'id_firmware',
-      'last_backup',
-      'note',
-    ] as const
-    const lines = rows.map((x) =>
-      [
-        x.name,
-        x.d.asset_tag,
-        x.entry?.vendor.name,
-        x.entry?.model.name,
-        x.area,
-        x.address,
-        t(`c_${x.c}` as Key),
-        x.s?.identity?.order_code ?? x.entry?.model.order_code,
-        x.s?.identity?.serial,
-        x.s?.identity?.firmware,
-        x.backup.at ? new Date(x.backup.at).toISOString() : '',
-        x.d.note,
-      ]
-        .map(cell)
-        .join(';'),
-    )
-    const url = URL.createObjectURL(
-      new Blob([`\ufeff${[head.map((h) => cell(t(h))).join(';'), ...lines].join('\r\n')}`], { type: 'text/csv' }),
-    )
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'otcenter-envanter.csv' })
-    a.click()
-    URL.revokeObjectURL(url)
+  const pick = useCallback(
+    (ids: string[], on: boolean) =>
+      setPicked((old) => {
+        const next = new Set(old)
+        for (const id of ids) on ? next.add(id) : next.delete(id)
+        return next
+      }),
+    [],
+  )
+  // Only what is on screen: nothing hidden by a filter is ever started.
+  const chosen = useMemo(() => rows.filter((r) => picked.has(r.d.id)), [rows, picked])
+  const clear = () => {
+    setQ('')
+    change({ ara: '', durum: '', bolum: '', marka: '' })
   }
+  const all = [...found.states.values()].reduce((a, b) => a + b, 0)
 
   return (
     <>
-      <PageHead title={t('nav_devices')} sub={t('overview_n_devices', { n: rows.length })}>
-        <Button onClick={exportCsv} disabled={!rows.length}>
+      <PageHead
+        title={t('nav_devices')}
+        sub={
+          total !== undefined &&
+          (rows.length === total
+            ? t('overview_n_devices', { n: total })
+            : t('devices_of', { n: rows.length, all: total }))
+        }
+      >
+        <Button onClick={() => downloadCsv(rows, t)} disabled={!rows.length} title={t('export_csv')}>
           <Download size={16} />
-          {t('export_csv')}
+          <span className="max-sm:sr-only">{t('export_csv')}</span>
         </Button>
-        {engineer && (
+        {engineer && total !== 0 && (
           <Button variant="primary" onClick={() => setAdding(true)}>
             <Plus size={16} />
             {t('add_device')}
           </Button>
         )}
       </PageHead>
-      <div className="flex flex-wrap gap-2 px-5 pb-3">
-        <Input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={t('search')}
-          aria-label={t('search')}
-          type="search"
-          className="max-w-64"
-        />
-        <Select value={area} onChange={(e) => setArea(e.target.value)} aria-label={t('area')} className="max-w-48">
-          <option value="">
-            {t('areas')}: {t('all')}
-          </option>
-          {areas.map((a) => (
-            <option key={a.id} value={a.id}>
-              {a.name}
-            </option>
-          ))}
-        </Select>
-        <Select
-          value={condition}
-          onChange={(e) => setParams(e.target.value ? { durum: e.target.value } : {})}
-          aria-label={t('condition')}
-          className="max-w-48"
-        >
-          <option value="">
-            {t('condition')}: {t('all')}
-          </option>
-          {URGENCY.map((c: Shown) => (
-            <option key={c} value={c}>
-              {t(`c_${c}` as Key)}
-            </option>
-          ))}
-        </Select>
-      </div>
-      <div className="px-5 pb-6">
-        <Panel className="overflow-x-auto">
-          <table className="w-full text-left">
-            <thead className="text-[13px] text-ink-3">
-              <tr className="border-b border-line">
-                <th className="w-24" />
-                {COLUMNS.map((c) => (
-                  <th
-                    key={c}
-                    aria-sort={sort.by === c ? (sort.down ? 'descending' : 'ascending') : undefined}
-                    className="px-3 py-1 font-medium"
-                  >
-                    <button
-                      type="button"
-                      className={cx('py-1 text-left hover:text-ink', sort.by === c && 'text-ink')}
-                      onClick={() => setSort({ by: c, down: sort.by === c && !sort.down })}
-                    >
-                      {t(c)}
-                      {sort.by === c && (sort.down ? ' ↓' : ' ↑')}
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {rows.map((x) => (
-                <tr key={x.d.id} onClick={() => go(`/cihaz/${x.d.id}`)} className="cursor-pointer hover:bg-raised">
-                  <td className="py-1.5 pl-3">
-                    <span className="grid h-11 w-20 place-items-center">
-                      <DeviceArt model={x.entry?.model} status={x.s ?? null} fit={{ w: 80, h: 44 }} />
-                    </span>
-                  </td>
-                  <td className="px-3">
-                    <a
-                      href={`/cihaz/${x.d.id}`}
-                      onClick={(e) => {
-                        e.preventDefault()
-                        e.stopPropagation()
-                        go(`/cihaz/${x.d.id}`)
-                      }}
-                      className="font-medium"
-                    >
-                      {x.name}
-                    </a>
-                    <span className="block text-[13px] text-ink-3">{x.d.asset_tag}</span>
-                  </td>
-                  <td className="px-3">
-                    {x.model}
-                    <span className="block text-[13px] text-ink-3">{x.entry && familyName(x.entry)}</span>
-                  </td>
-                  <td className="px-3">{x.area}</td>
-                  <td className="px-3 font-mono text-[13px]">{x.address}</td>
-                  <td className="px-3 whitespace-nowrap">
-                    <StateLabel c={x.c} />
-                  </td>
-                  <td className="px-3 whitespace-nowrap text-ink-2">{x.s?.last_seen ? ago(x.s.last_seen) : '–'}</td>
-                  <td className="px-3 whitespace-nowrap text-ink-2">
-                    <span className="inline-flex items-center gap-1.5">
-                      {x.backup.failed && <Mark c="warning" />}
-                      {x.backup.at ? ago(x.backup.at) : t('none')}
-                    </span>
-                  </td>
-                </tr>
+      {error ? (
+        <div className="px-5 sm:px-8">
+          <ErrorNote error={error} onRetry={retry} />
+        </div>
+      ) : !ready ? (
+        <Loading />
+      ) : !total ? (
+        <>
+          {/* The rail that waits for the first device, as on the overview and in the areas */}
+          <div aria-hidden="true" className="relative mx-auto mt-14 grid h-26 max-w-lg place-items-center">
+            <span className="din-rail absolute inset-x-8 h-4" />
+            <span className="hatched relative h-full w-20 rounded-lg bg-sheet" />
+          </div>
+          <Empty title={t('overview_empty_h')}>
+            <FirstDevice />
+          </Empty>
+        </>
+      ) : (
+        <div className="px-5 pb-12 sm:px-8">
+          <div className="flex flex-wrap items-center gap-2">
+            <SearchInput value={q} onChange={setQ} placeholder={t('devices_search')} className="w-full sm:w-80" />
+            <Select
+              value={area}
+              onChange={(e) => change({ bolum: e.target.value })}
+              aria-label={t('area')}
+              className="max-w-52 max-sm:flex-1"
+            >
+              <option value="">
+                {t('areas')}: {t('all')}
+              </option>
+              {areaOptions(areas).map(({ area: a, depth }) => (
+                <option key={a.id} value={a.id}>
+                  {'\u2003'.repeat(depth) + a.name}
+                </option>
               ))}
-            </tbody>
-          </table>
-          {devices && !rows.length && <Empty title={t('devices_none')} />}
-        </Panel>
-      </div>
+            </Select>
+            <Select
+              value={vendor}
+              onChange={(e) => change({ marka: e.target.value })}
+              aria-label={t('brand')}
+              className="max-w-52 max-sm:flex-1"
+            >
+              <option value="">
+                {t('brand')}: {t('all')}
+              </option>
+              {vendors
+                .filter(({ vendor: v }) => v.id === vendor || found.vendors.has(v.id))
+                .map(({ vendor: v }) => (
+                  <option key={v.id} value={v.id}>
+                    {v.name} ({found.vendors.get(v.id) ?? 0})
+                  </option>
+                ))}
+            </Select>
+          </div>
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset cannot scroll its content */}
+          <div
+            role="group"
+            aria-label={t('condition')}
+            className="mt-3 mb-4 flex gap-1.5 max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none] sm:flex-wrap"
+          >
+            <Chip on={!condition} count={all} onClick={() => change({ durum: '' })}>
+              {t('all')}
+            </Chip>
+            {URGENCY.filter((c) => c === condition || found.states.has(c)).map((c) => (
+              <Chip
+                key={c}
+                on={c === condition}
+                count={found.states.get(c) ?? 0}
+                onClick={() => change({ durum: c === condition ? '' : c })}
+              >
+                <Mark c={c} size={12} className={c === condition ? 'text-current' : ''} />
+                {t(`c_${c}`)}
+              </Chip>
+            ))}
+          </div>
+          {rows.length ? (
+            <DeviceTable
+              rows={rows}
+              sort={sort}
+              onSort={(v) => change({ sirala: v === 'name' ? '' : v })}
+              picked={picked}
+              onPick={pick}
+              busy={batch.busy}
+              failed={batch.failed}
+              onRun={batch.run}
+              selection={<Selection chosen={chosen} batch={batch} onClear={() => setPicked(new Set())} />}
+            />
+          ) : (
+            <Empty title={t('devices_none')}>
+              <Button onClick={clear}>{t('filters_clear')}</Button>
+            </Empty>
+          )}
+        </div>
+      )}
       {adding && <DeviceForm onClose={() => setAdding(false)} />}
     </>
+  )
+}
+
+/** What can be done with the chosen devices, and how far it is. */
+function Selection({
+  chosen,
+  batch,
+  onClear,
+}: {
+  chosen: Row[]
+  batch: ReturnType<typeof useBatch>
+  onClear: () => void
+}) {
+  const { t } = useI18n()
+  const reachable = chosen.filter((r) => r.c !== 'none')
+  const readable = chosen.filter((r) => r.reads && !r.job)
+  const working = batch.busy.size > 0
+  const waits = (task: Task, list: Row[]) => list.length > 0 && list.every((r) => batch.busy.has(keyOf(task, r.d.id)))
+  const ids = (list: Row[]) => list.map((r) => r.d.id)
+  return (
+    <div className="flex h-full items-center gap-1.5 text-sm text-ink">
+      <span role="status" className="mr-2 truncate font-medium tabular-nums">
+        {working ? t('batch_progress', { n: batch.done, all: batch.total }) : t('picked_n', { n: chosen.length })}
+      </span>
+      <Button
+        small
+        disabled={!reachable.length}
+        busy={waits('check', reachable)}
+        onClick={() => batch.run('check', ids(reachable))}
+        aria-label={t('check_now')}
+        className="h-8"
+      >
+        <RefreshCw size={14} className={waits('check', reachable) ? 'animate-spin' : ''} />
+        <span className="max-sm:sr-only">{t('check_now')}</span>
+      </Button>
+      <Button
+        small
+        disabled={!readable.length}
+        busy={waits('backup', readable)}
+        title={t('backup_only', { n: readable.length, all: chosen.length })}
+        onClick={() => batch.run('backup', ids(readable))}
+        className="h-8"
+      >
+        <HardDriveDownload size={14} />
+        <span className="max-sm:sr-only">{t('backup_now')}</span>
+        <span className="text-ink-3 tabular-nums">{readable.length}</span>
+      </Button>
+      <span className="min-w-0 truncate text-[13px] text-ink-3 max-lg:hidden">
+        {readable.length < chosen.length && t('backup_only', { n: readable.length, all: chosen.length })}
+      </span>
+      <IconButton
+        label={t('pick_none')}
+        className="ml-auto"
+        onClick={(e) => {
+          // This bar goes away; the box that chooses all devices stands in the same line.
+          e.currentTarget.closest('tr')?.querySelector('input')?.focus()
+          onClear()
+        }}
+      >
+        <X size={16} />
+      </IconButton>
+    </div>
   )
 }

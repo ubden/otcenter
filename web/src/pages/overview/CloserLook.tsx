@@ -21,12 +21,13 @@ export function CloserLook({
   onClose: () => void
 }) {
   const { t } = useI18n()
-  const box = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLElement>(null)
 
   useEffect(() => box.current?.focus({ preventScroll: true }), [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (document.querySelector('dialog[open]')) return
+      // Alt with an arrow is the way back in the browser.
+      if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return
       if (e.key === 'Escape') onClose()
       if (e.key === 'ArrowLeft') onStep(-1)
       if (e.key === 'ArrowRight') onStep(1)
@@ -36,8 +37,9 @@ export function CloserLook({
   }, [onStep, onClose])
 
   return (
-    <div
+    <section
       ref={box}
+      aria-label={row.d.name}
       tabIndex={-1}
       className="relative z-2 flex flex-col px-5 pt-5 pb-9 outline-none sm:px-8"
       style={{ minHeight: tall }}
@@ -46,7 +48,9 @@ export function CloserLook({
         <IconButton label={t('look_previous')} onClick={() => onStep(-1)}>
           <ChevronLeft size={19} />
         </IconButton>
-        <span className="min-w-14 text-center text-[13px] text-ink-3 tabular-nums">{place}</span>
+        <span role="status" className="min-w-14 text-center text-[13px] text-ink-3 tabular-nums">
+          <span className="sr-only">{row.d.name}</span> {place}
+        </span>
         <IconButton label={t('look_next')} onClick={() => onStep(1)}>
           <ChevronRight size={19} />
         </IconButton>
@@ -55,7 +59,7 @@ export function CloserLook({
           {t('look_close')}
         </Button>
       </div>
-      <DeviceHero device={row.d} status={row.s} entry={row.entry} open />
-    </div>
+      <DeviceHero key={row.d.id} device={row.d} status={row.s} entry={row.entry} open />
+    </section>
   )
 }

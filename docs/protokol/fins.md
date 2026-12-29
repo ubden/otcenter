@@ -153,7 +153,7 @@ A310–A311 altı basamaklı üretim partisini tutar: A311 = `00yy`, A310 = `mmd
 
 Bit1 ve bit2 yalnız CS1-H, CJ1-H, CJ1M, CP1H, NSJ ve CS1D'de geçerlidir [Ü]; pil uyarısını bit2'den değil, aşağıdaki bit 4'ten üret.
 
-RunMode [B, alanlardan türetildi]: bit0=1 ve kip `04` → Run; bit0=1 ve `02` → Monitor; kip `00` → Program; kip `02`/`04` ama bit0=0 → Stop (hata durdurmuş; bit7=1 ise beklemede); başka değer → Unknown.
+RunMode [B, alanlardan türetildi]: bit0=1 ve kip `04` → Run; bit0=1 ve `02` → Monitor; bit0=0 ve `00` → Program; bit0=1 ama kip `00` çelişkidir → Unknown, çünkü çalışan makineye durdu denmez; kip `02`/`04` ama bit0=0 → Stop (hata durdurmuş; bit7=1 ise beklemede); başka değer → Unknown.
 
 Ölümcül hatalar, Severity **Fault** (word olarak; A401 ile aynı dizilim [Ü W339 s.433-441; K LF]):
 
@@ -262,7 +262,7 @@ NJ/NX: program yolu yok → `Unsupported`; Sysmac Studio ya da SD kart yedeği g
 | UM okuma koruması (parola) | A99 bit0 = 1. 0306 "Disabled" [Ü W342 s.153]. Beklenen kod **2002**, ikinci aday **2604**; W342 0306 için kodu adıyla yazmıyor | `Protected`. A99'un belgeli olduğu ailelerde (bölüm 5) bit0 = 1 ise 0306'yı gönderme; CP, CJ2 ve CJ3M'de kararı 0306'nın kodu verir |
 | "Karta kaydetme ve PLC'den aktarma yasak" ayarı | A99 bit3; 0306 yürütülemez [Ü W342 s.186] | `Protected` |
 | Görev okuma koruması | A99 bit1 | 0306'nın sonucu belgede yok. Gönderilir; 2002/2604 → `Protected`, başarı → korumayı yedeğin notuna yaz. İçerik çözülmeye çalışılmaz |
-| Parametre alanı | Tabloda UM okuma koruması 0201'i **engellemez** [Ü W342 s.153]. `docs/arastirma` notundaki aksi izlenim buna göre düzeltilmeli | Yapılandırma alınır, program `missing` olur |
+| Parametre alanı | Tabloda UM okuma koruması 0201'i **engellemez** [Ü W342 s.153]. `docs/arastirma` notundaki aksi izlenim buna göre düzeltilmeli | Komut izinlidir, ama program korumalıysa sürücü yedeği bütünüyle `Protected` ile bitirir: programsız dosyalar yedek sanılmasın |
 | DIP anahtarı 1, FINS yazma koruması | Yalnız yazmayı engeller (yazma 2102 alır); okuma etkilenmez [Ü W342 s.153-154] | Etkisi yok |
 | FINS/TCP IP listesi | TCP hata kodu 22, bağlantı kapanır [Ü W421] | Precondition: "cihaz bu adrese izin vermiyor" |
 | Başka cihaz erişim hakkını almış | 3001 [Ü]. İzinli komutların hepsi buna rağmen çalışır [Ü W342 s.153] | Precondition; 0C02 ile hak **alınmaz** |
@@ -327,7 +327,7 @@ Denetim MRC, SRC **ve parametre** üzerinde yapılır. DA2 yalnız `00`, DNA yal
 
 | Kod | İzinli biçim | Yan etki |
 |---|---|---|
-| 0101 | Yalnız alan `B3`, (`005A`,`00`, 10 word) ve (`0136`,`00`, 2 word) | yok |
+| 0101 | Yalnız alan `B3`, (`005A`,`00`, 10 word) ve (`0136`,`00`, 2 word); giriş ve çıkışlar için alan `F0`, `0000`–`03E7` arası, bir istekte en çok 64 word (bölüm 11) | yok |
 | 0201 | Alan `8010`, `8012`, `8013`, `8002` (ya da `8000`) | yok |
 | 0306 | `FFFF`, adres ve sayı dördün katı, sayı ≤ 992 | yok |
 | 0501 | Tam olarak `00` | yok |
@@ -378,10 +378,36 @@ Bütün izinli komutlar çevrim sonundaki haberleşme payını kullanır; CP1L-E
 
 **Henüz yazılmaması gerekenler:** NJ/NX için 0201, 0306, 2102, 2140, 2201, 2202 · CP2E için 0306, 0201, 220x (gerçek cihaz görülene kadar) · 0920 (aynı kod siler) · 27xx ve birim adresli her istek.
 
+## 11. Giriş ve çıkışlar
+2026-12-29'da eklendi; gerçek cihazda denenmedi.
+
+**Adres yazımı.** Kanal ve bit onluktur: `CIO0.00` … `CIO0.15`, sonra `CIO1.00` [Ü W461 s.104]. Bit iki hanelidir; `0.1` hem 01 hem 10 diye okunabileceği için kabul edilmez. `CIO` yazılmasa da olur (`100.07`).
+
+| Aile | Girişler | Çıkışlar | Kaynak |
+|---|---|---|---|
+| CP1L | CIO 0–99, ilki CPU'nun kendi klemensleri | CIO 100–199, ilki CPU'nun kendi klemensleri | [Ü W461 s.108] |
+| CP1H | aynı | aynı | [B]; W450 okunamadı |
+| CS, CJ | Raftaki birimin yerine göre CIO 0'dan başlar; ilk kanal 0–999 arasında ayarlanabilir | aynı alan, ayrı bölge yok | [Ü W394 s.305]; CJ2'nin öntanımlı alanı CIO 0–159 [Ü W472 bölüm 1-3-2] |
+| CP2E, NJ, NX | okunmaz | okunmaz | CP2E'de komut desteği bilinmiyor (bölüm 1); NJ/NX değişkenleri yalnız CIP ile okunur (bölüm 3.4) |
+
+- CPU'nun kapladığı kanallar: 10, 14 ve 20 noktalı CP1L'de 0 ve 100; 30 ve 40 noktalıda 0–1 ve 100–101; 60 noktalıda 0–2 ve 100–102. Genişleme birimleri takılış sırasıyla sonraki kanalları alır [Ü W461 s.108].
+- Klemensi olmayan bitler de okunur. Çıkış kanalının boş üst bitleri programda yardımcı röle olarak kullanılabilir [Ü W461 s.29]; bu yüzden yalnız klemensi olan adresler istenmelidir.
+- CS/CJ'de adres, noktanın giriş mi çıkış mı olduğunu söylemez. Sürücü yönü uydurmaz, `Other` verir.
+- **Komut:** 0101, alan `F0` = CIO, word, zorlama bilgisiyle. Word başına 4 bayt döner: önce zorlanmış bitler (15–8, 7–0; 1 = zorlanmış), sonra değerler (15–8, 7–0) [Ü W342 s.164-165]. Örnek adres: CIO 10 = `F0 000A 00` [Ü W342 s.168]. Okuma her kipte ve her koruma ayarında çalışır [Ü W342 s.171-172]; zorlamayı koyan ya da kaldıran 2301 ve 2302 gönderilmez.
+- Değerler program belleğindendir (`ProcessImage`), klemensin kendisi ölçülmez.
+- Okunmayanlar: analog değerler, CJ2M darbe modülünün CIO 2960–2963 kanalları [Ü W472 bölüm 1-3-2], özel G/Ç ve CPU bus birimlerinin alanları.
+
+```
+> 800002000000006300100101f00000000001   # elle kuruldu: CIO 0; 0.00 açık, 0.11 açık ve zorlanmış
+< c0000200630000c800100101000008000801
+```
+
 ## Kaynaklar
 - **W342-E1-18** (07/2023), CS/CJ/CP/NSJ Communications Commands Reference: https://files.omron.eu/downloads/latest/manual/en/w342_cs_cj_cp_nsj_communications_commands_reference_manual_en.pdf
 - **W421-E1-03**, Ethernet Units, Construction of Applications: https://archive.org/download/manualsonline-id-3178efcf-a594-4da9-b947-a945f757c868/
 - **W394-E1-16** (12/2018), CS/CJ/NSJ Programming Manual: https://files.omron.eu/downloads/latest/manual/en/w394_cs1_cj1_nsj_series_programmable_controllers_programming_manual_en.pdf
+- **W461**, CP1L/CP1E Introduction Manual (bölüm 11): https://files.omron.eu/downloads/latest/manual/en/w461_cp1e_cp1l_getting_started_guide_en.pdf
+- **W472** (bölüm 11 için yeniden açıldı): https://files.omron.eu/downloads/latest/manual/en/w472_cj2_cpu_units_hardware_users_manual_en.pdf
 - **W339-E1-22**, CS Series Operation Manual · **W472-E1-16**, CJ2 Hardware User's Manual · **P150-E1-02**, CP1E'den CP2E'ye geçiş (files.omron.eu)
 - **CP1L kataloğu**, SBCA-CN5-084C (2020, Çince, omron.com.cn)
 - **W518-E1-01** (05/2012), NJ FINS Technical Guide: https://assets.omron.com/m/7b1f867d19635636/original/Sysmac-NJ-FINS-Technical-Guide.pdf

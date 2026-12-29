@@ -2,39 +2,63 @@
 
 mod common;
 
-use common::{Reply, Server};
-use serde_json::{Value, json};
+use std::time::Duration;
 
-impl Server {
-    /// Uploads files the way a browser form does.
-    async fn upload(&self, path: &str, files: &[(&str, &[u8])], note: &str) -> Reply {
-        let mut body =
-            format!("--XX\r\nContent-Disposition: form-data; name=\"note\"\r\n\r\n{note}\r\n")
-                .into_bytes();
-        for (name, content) in files {
-            body.extend(
-                format!("--XX\r\nContent-Disposition: form-data; name=\"files\"; filename=\"{name}\"\r\n\r\n")
-                    .as_bytes(),
-            );
-            body.extend(*content);
-            body.extend(b"\r\n");
-        }
-        body.extend(b"--XX--\r\n");
-        let mut request = format!(
-            "POST /api/v1{path} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\nX-OTC: 1\r\nCookie: otc_session={}\r\n\
-             Content-Type: multipart/form-data; boundary=XX\r\nContent-Length: {}\r\n\r\n",
-            self.addr,
-            self.cookie,
-            body.len()
-        )
-        .into_bytes();
-        request.extend(body);
-        self.raw(request).await
-    }
-}
+use common::Server;
+use otc_store::Db;
+use serde_json::{Value, json};
+use tokio::{
+    io::AsyncWriteExt,
+    net::TcpStream,
+    time::{sleep, timeout},
+};
 
 fn id(v: &Value) -> &str {
     v["id"].as_str().unwrap()
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_lost_request_does_not_block_the_backups_of_a_device() {
+    let mut s = Server::start().await;
+    s.set_up(true).await;
+    let devices = s.get("/devices").await.body;
+    let plc = devices.as_array().unwrap().iter();
+    let plc = plc.clone().find(|d| d["name"] == "Dolum PLC").unwrap();
+    let list = format!("/devices/{}/versions", id(plc));
+    s.wait(&list, |v| v.as_array().is_some_and(|v| v.len() == 1))
+        .await;
+
+    let db = Db::open(&s.dir.path().join("otcenter.db")).unwrap();
+    let sql = |text: &'static str| db.run_blocking(|c| Ok(c.execute_batch(text)?)).unwrap();
+    sql("BEGIN IMMEDIATE");
+    let path = format!("/devices/{}/backup", id(plc));
+    let request = format!(
+        "POST /api/v1{path} HTTP/1.1\r\nHost: {}\r\nX-OTC: 1\r\nCookie: otc_session={}\r\n\
+         Content-Type: application/json\r\nContent-Length: 2\r\n\r\n{{}}",
+        s.addr, s.cookie
+    );
+    let mut lost = TcpStream::connect(s.addr).await.unwrap();
+    lost.write_all(request.as_bytes()).await.unwrap();
+    // The server has one connection to its database. It does not answer while a job waits there.
+    while timeout(Duration::from_millis(800), s.get("/jobs"))
+        .await
+        .is_ok()
+    {
+        sleep(Duration::from_millis(50)).await;
+    }
+    drop(lost);
+    sleep(Duration::from_millis(300)).await;
+    sql("ROLLBACK");
+
+    let done = |job: String| {
+        move |jobs: &Value| {
+            let mut jobs = jobs.as_array().unwrap().iter();
+            jobs.any(|j| j["id"] == job.as_str() && !j["finished_at"].is_null())
+        }
+    };
+    let next = s.send("POST", &path, json!({})).await;
+    assert_eq!(next.status, 200, "{}", next.body);
+    s.wait("/jobs", done(id(&next.body).to_string())).await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -62,6 +86,14 @@ async fn a_program_change_made_elsewhere_becomes_a_version() {
         (&json!("schedule"), &json!(""))
     );
     assert_eq!(first["identity"]["order_code"], "6ES7 315-2EH14-0AB0");
+
+    // The version is there a moment before its job ends, and until then a new request
+    // only gets the running job.
+    s.wait("/jobs", |v| {
+        let mut own = v.as_array().unwrap().iter();
+        own.all(|j| j["device_id"] != plc_id || !j["finished_at"].is_null())
+    })
+    .await;
 
     // An unchanged program makes no new version.
     let backup = format!("/devices/{plc_id}/backup");
@@ -269,4 +301,59 @@ async fn engineering_files_come_from_uploads_and_folders() {
     assert_eq!((r.status, &r.body["code"]), (409, &json!("file_damaged")));
     let r = s.get(&format!("/versions/{}/zip", id(&v[0]))).await;
     assert_eq!((r.status, &r.body["code"]), (409, &json!("file_damaged")));
+}
+
+/// The demonstration is useless if "another program" is now and then the same one.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn every_program_change_of_the_demo_plant_is_noticed() {
+    let mut s = Server::start().await;
+    s.set_up(true).await;
+    let devices = s.get("/devices").await.body;
+    let demo = s.get("/demo").await.body;
+    let drivers = s.get("/drivers").await.body;
+    // The others only tell that there is another program; see `seen.rs`.
+    let is_read = |host: &Value| {
+        let mut all = devices.as_array().unwrap().iter();
+        let driver = &all.find(|d| d["host"] == *host).unwrap()["driver"];
+        let mut drivers = drivers.as_array().unwrap().iter();
+        let driver = drivers.find(|d| d["id"] == *driver).unwrap();
+        let mut can = driver["capabilities"].as_array().unwrap().iter();
+        can.any(|c| c["function"] == "program_read" && c["access"] == "automatic")
+    };
+    let hosts: Vec<&str> = demo
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|u| u["actions"].to_string().contains("edit_program") && is_read(&u["host"]))
+        .map(|u| u["host"].as_str().unwrap())
+        .collect();
+    assert!(hosts.len() >= 4, "{demo}");
+    let watch = async |host: &str| {
+        let mut all = devices.as_array().unwrap().iter();
+        let device = all.find(|d| d["host"] == host).unwrap();
+        let path = |what| format!("/devices/{}/{what}", id(device));
+        for count in 1..=3 {
+            let v = s
+                .wait(&path("versions"), |v| {
+                    v.as_array().is_some_and(|v| v.len() >= count)
+                })
+                .await;
+            assert_eq!(v.as_array().unwrap().len(), count, "{}", device["name"]);
+            if count == 3 {
+                break;
+            }
+            let edit = s
+                .send("POST", &format!("/demo/{host}"), json!("edit_program"))
+                .await;
+            assert_eq!(edit.status, 204, "{}", edit.body);
+            s.wait("/jobs", |v| {
+                let mut jobs = v.as_array().unwrap().iter();
+                jobs.all(|j| j["device_id"] != device["id"] || !j["finished_at"].is_null())
+            })
+            .await;
+            let backup = s.send("POST", &path("backup"), json!({})).await;
+            assert_eq!(backup.status, 200, "{}", backup.body);
+        }
+    };
+    futures_util::future::join_all(hosts.into_iter().map(watch)).await;
 }

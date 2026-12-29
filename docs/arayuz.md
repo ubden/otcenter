@@ -38,12 +38,14 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 
 - `DeviceArt`: resim olarak, listeler ve yerleşim için. Aynı modeller tek resmi paylaşır.
 - `LiveDrawing`: konuşan çizim. Işıkların, girişlerin ve ekranın ne olduğunu ve ışığın o an ne anlattığını söyler; `picture` verilirse çizimin ekranında gösterir. Sayfada bir tane kullanılır.
+- `LiveBoard` ve `LiveFront`: giriş / çıkış sayfasındaki canlı kart ve canlı PLC. PLC'nin her giriş ve çıkış ışığı okunan değerle yanar; listedeki satır ile ışığı birbirini gösterir. Yeni bir şablonda giriş/çıkış ışığına `led(..., { io: ['in', sıra] })` verin; sıra 0'dan başlar ve cihazın kendi sırasıdır.
+- Hangi ışığın hangi klemens olduğu kesin değilse (elle girilmiş adres, çizimle uyuşmayan sayı) canlı PLC gösterilmez. Program çalışmıyorsa veya değerler eskiyse çizimdeki ve listedeki giriş/çıkış ışıkları söner, çizim soluklaşır. Yalnız hata değil, 7 saniye cevap gelmemesi de değerleri eski yapar.
 - Çizimler birbirine göre gerçek oranda durur. Aynı sırada farklı ölçek kullanılacaksa bu yazıyla söylenir.
 - OTCenter'ın bilmediği ışık yanmaz ve "okunamaz" der.
 
 ## Parçalar
 
-`ui/base.tsx`: `Button`, `IconButton`, `Field`, `Input`, `Select`, `SearchInput`, `Chip`, `Switch` (hemen etkili), `Tick` (formla birlikte gönderilen), `Segmented`, `Tabs`, `Heading`, `Facts`, `Panel`, `Modal` (`aside` ile yanında sahne), `Confirm`, `Menu`, `Empty`, `ErrorNote`, `Loading`.
+`ui/base.tsx`: `Button`, `IconButton`, `Field`, `Input`, `TextArea`, `Select`, `SearchInput`, `Chip`, `Switch` (hemen etkili), `Tick` (formla birlikte gönderilen), `Segmented`, `Tabs`, `Heading`, `Facts`, `Panel`, `Modal` (`aside` ile yanında sahne), `Confirm`, `Menu`, `Empty`, `ErrorNote`, `Loading`.
 `ui/stage.tsx`: `StageSurface`, `STAGE_ACTION`, `STAGE_PRIMARY`, `DISPLAY`. `ui/Timeline.tsx`: olay çizgisi. `ui/device.tsx`: `DeviceArt`, `Mark`, `StateLabel`.
 
 Ölçüler: köşe 10 px (denetim), 16–20 px (yüzey), tam yuvarlak (sahnedeki eylem ve süzgeç). Sayfa kenarı `px-5 sm:px-8`, bölümler arası `gap-12`.
@@ -53,5 +55,5 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 - 390 px genişlikte yatay taşma yok, dokunma alanı en az 32 px.
 - Yalnızca klavyeyle kullanılabilir; odak görünür; simge düğmesinin adı var.
 - Boş, yükleniyor, hata ve yetkisiz durumları da tasarlanmış.
-- 500 cihaz ve 789 modelle akıcı: uzun listeler yalnızca görünen kısmı çizer.
+- 500 cihaz ve 900 modelle akıcı: uzun listeler yalnızca görünen kısmı çizer. Canlı mesajlar 300 ms toplanıp bir kerede işlenir (`api/gather.ts`); bir satır yalnızca kendi verisi değişince yeniden çizilir. Yerleşimde yakınlaştırırken hazır görüntü büyür, çizimler kamera durunca netleşir. Ölçüm: 500 cihazlı deneme fabrikası.
 - Doğrulanmamış bir bilgi kesinmiş gibi yazılmaz.

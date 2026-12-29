@@ -112,7 +112,7 @@ Zarf (MBAP) büyük uçlu, UMAS gövdesi **küçük uçlu** [K PLC4X, PCAP].
 |---|---|---|---|
 | 0 | 2 | en büyük çerçeve | `FD 03` = 1021 (LIRAS 1022 yazar) |
 | 2 | 2 | "firmwareVersion" | `00 06` |
-| 4 | 4 | bilinmiyor | `00 32 00 00` |
+| 4 | 4 | bilinmiyor | `00 00 32 00` |
 | 8 | 4 | iç kod | `00 00 00 00` |
 | 12 | 1 | ad uzunluğu | `00` |
 | 13 | N | **rezervasyonu tutan istemcinin adı** [T LIRAS] | boş |
@@ -172,6 +172,7 @@ Zarf (MBAP) büyük uçlu, UMAS gövdesi **küçük uçlu** [K PLC4X, PCAP].
 
 ### 3.6 Program okuma
 **Yok, sürücü burada durur: `Unsupported`.** Uygulamayı PLC'den almak 33, 34, 35 dizisini ister; bu dizi rezervasyonlu oturumda yürür [T KASP, LIRAS]. Rezervasyon mühendisi dışarıda bırakır, yarım kalan aktarım PLC'de açık iş bırakabilir [B]. Ayrıca gelen şey `.APX` ikili uygulamasıdır; düzenlenebilir proje yalnız kullanıcı onu PLC'ye koymuşsa bulunur [B].
+- **İlk sürümde `capture` da PLC'ye sormadan `Unsupported` döner:** `ArtifactClass` içinde tanı eki sınıfı yok, programı içermeyen bir kayıt da yedek sanılabilir. Aşağıdaki satır böyle bir sınıf eklenirse geçerlidir.
 - `capture`: yalnız `identity` ve 02/03/04 ham yanıtları `Configuration` sınıfında değil, **tanı eki** olarak saklanır. `included` boş, `missing` = "program: Control Expert ile alınmalı", `restorable` = hayır.
 - Program için yol: kullanıcının Control Expert ile aldığı `.STU`/`.STA`/`.ZEF` dosyasının içe aktarılması [B].
 
@@ -288,6 +289,22 @@ Kural:
 
 **Henüz yazılmaması gerekenler:** 01 (özellikle M580) · `RunMode` alanı · M580 ve Premium için 02/03/04 çözümü (yalnız ham yanıt saklanır) · program okuma · yukarıdaki tablodaki bütün okuma işlevleri.
 
+## 8. Giriş ve çıkışlar
+**Sürücü okumaz; `read_io` PLC'ye sormadan `Unsupported` döner.**
+- İzinli dört yanıtta (02, 03/00, 04, 06) giriş ya da çıkış değeri taşıdığı bilinen bir alan yoktur.
+- UMAS'ta bellek ve değişken okuduğu bilinen işlevler 20, 22, 24 ve 28'dir. Hepsi yasaktır; 20, 24 ve 28 bir M580'i durdurabilir (bölüm 5).
+- Zorlanmış (force) değer de bu yüzden bilinmez.
+
+**Adresler** (ileride başka bir yol bulunursa kullanılacak yazım)
+| Yazım | Anlam | Kaynak |
+|---|---|---|
+| `%Ir.m.c` giriş, `%Qr.m.c` çıkış | r raf, m modülün yuvası, c kanal. Örnek: `%I0.3.5` = raf 0, yuva 3, kanal 5 | r, m, c tanımı ve `%I` yazımı [Ü M340E s.234]; `%Q` aynı kalıpla [B] |
+| `%IWr.m.c`, `%QWr.m.c` | sözcük değerleri; kanalın içinde sözcük ve bit numarası da gelebilir | [Ü M340E s.188, 190] |
+
+- Raf ve yuva 0'dan sayılır: kılavuzun örneğinde CPU `[0.0]`, ayrık G/Ç modülü `[0.3]` yerindedir; ilk sayı raf, ikincisi yuvadır [Ü M340E s.76, 256]. Kanalın da 0'dan başladığı ve sayıların onluk olduğu yalnız topluluk kaynaklarında açıkça yazar [T]; X80 modül kılavuzu (35012474) açılamadı.
+- Hangi adresin var olduğunu projedeki raf dizilimi belirler. M580'in yerel modülleri topolojik adresle ya da "Device DDT" ile tanımlanabilir, uzak raflar yalnız "Device DDT" kullanır [Ü FA241062]. Bu yüzden modellere fabrika adresi yazılamaz.
+- **Olası yol standart Modbus'tır, bu sürücü değil:** M340E s.345 giriş bitlerini okuyan 02 işlevini sayar ve `%I` ile `%IW`yi 1x ve 3x alanlarına eşler [Ü]. Topolojik adresli bir modülün bu alanda görünüp görünmediği ve gereken "State RAM" ayarı doğrulanmadı.
+
 ## Kaynaklar
 - **PLC4X**: Apache PLC4X, `protocols/umas` tanımı ile plc4py, plc4j ve plc4go UMAS sürücüleri, `develop` dalı. Apache-2.0. https://github.com/apache/plc4x
 - **PCAP**: znpa-umas (TU Eindhoven), `tests/traces/modbus_umas.pcap`, 2017-05-23 kaydı. BSD-3-Clause. https://github.com/Security-Cluster-TU-Eindhoven/znpa-umas
@@ -298,6 +315,8 @@ Kural:
 - **SIBER**: Schneider Electric, *Modicon Controller Systems Cybersecurity User Guide*, EIO0000001999.11, 11/2023, s.20-22, 99-101, 112. https://media.distributordatasolutions.com/228/schneider_synd_ca/f0b8d1c1bfdcab95d4aac9232d969e5165316f22.pdf
 - **FW580**: Schneider Electric, *Modicon M580 Firmware History*, RN0000000110.01, 01/2024, s.11. https://media.province-electric.com/schneider_synd_rework/2024q1/documents/2003e9ea40a53717ca9c96dad180c5534e0ef573.pdf
 - **TALOS**: Cisco Talos, Modicon M580 UMAS duyuruları TALOS-2018-0735…0738, TALOS-2019-0763…0770, 0806, 0807, 0866. Yalnız etki ve işlev kodu için kullanıldı. https://talosintelligence.com/vulnerability_reports/TALOS-2018-0738 ve öbürleri
+- **M340E**: Schneider Electric, *Modicon M340 for Ethernet*, 31007131.17, 10/2019, s.76, 188, 190, 234, 256, 345. https://media.distributordatasolutions.com/schneider2/2021q1/documents/1cc5ad5b22977f6727e3c49ee62e5bf890f45295.pdf
+- **FA241062**: Schneider Electric SSS, M580 yerel ve uzak G/Ç adresleme: https://www.se.com/us/en/faqs/FA241062/
 - **FAQ220396**: Schneider Electric SSS FAQ000220396 (M340 Modbus birim numarası), se.com
 - **Shadowserver**: Accessible Modbus raporu, örnek satırlar 2022-02-17: https://www.shadowserver.org/hp-rewrite/beb13b3f29740c6f27c875c8205201bb
 - Kod adları için ayrıca okundu: yanissec/umas-wireshark-dissector (MIT), kushfj/se-umas (GPL-3.0), biero-el-corridor ve CTM1 çözümleyicileri (lisans belirtilmemiş). Hiçbirinden kod alınmadı.

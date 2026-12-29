@@ -10,7 +10,7 @@ use serde_json::json;
 pub type ApiResult<T> = Result<T, ApiError>;
 
 /// An error the UI translates by its `code`; `detail` is technical and in English.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ApiError {
     pub status: StatusCode,
     pub code: String,

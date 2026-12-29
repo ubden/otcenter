@@ -14,6 +14,7 @@ use crate::{
     App,
     error::{ApiError, ApiResult},
     live::Live,
+    load::{self, PROGRAM},
 };
 
 /// Larger files are kept as they are but not read.
@@ -205,6 +206,7 @@ impl App {
         .map_err(|_| StoreError::Task)??;
         if let Some(v) = &version {
             self.announce(v).await?;
+            load::look_again(self, &v.device_id).await?;
         }
         Ok(version)
     }
@@ -264,6 +266,21 @@ impl App {
         self.record(entry, files).await
     }
 
+    async fn holds_program(&self, files: &[Original]) -> ApiResult<bool> {
+        let (archive, files) = (self.archive().await?, files.to_vec());
+        let found = tokio::task::spawn_blocking(move || {
+            for f in files.iter().filter(|f| f.size <= READ_LIMIT) {
+                if f.path.ends_with(".bin")
+                    && read(&f.path, &archive.blobs.get(&f.sha256)?).0.id == PROGRAM
+                {
+                    return Ok(true);
+                }
+            }
+            Ok::<_, StoreError>(false)
+        });
+        Ok(found.await.map_err(|_| StoreError::Task)??)
+    }
+
     /// Stores engineering files. With a `prefix` they replace everything below that folder;
     /// without one they are added to what is there. Other files of the project stay.
     pub async fn record_project(
@@ -285,12 +302,16 @@ impl App {
                 None => Ok(vec![]),
             })
             .await?;
+        let next = prefix.is_none() && self.holds_program(&files).await?;
+        // A board runs one program. The file of the next one takes the place of the last one,
+        // whatever its name; what lies in a folder came with that folder.
+        let replaced = |f: &VersionFile| next && f.format == PROGRAM && !f.path.contains('/');
         let inside = |path: &str| {
             prefix.is_some_and(|p| path.strip_prefix(p).is_some_and(|r| r.starts_with('/')))
         };
         let mut all: Vec<Original> = old
             .into_iter()
-            .filter(|f| !inside(&f.path) && !files.iter().any(|n| n.path == f.path))
+            .filter(|f| !inside(&f.path) && !replaced(f) && !files.iter().any(|n| n.path == f.path))
             .map(|f| Original {
                 path: f.path,
                 class: Some(f.class),

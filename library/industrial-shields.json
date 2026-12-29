@@ -1,0 +1,4422 @@
+{
+  "vendor": {
+    "id": "industrial-shields",
+    "name": "Industrial Shields",
+    "country": {
+      "tr": "İspanya",
+      "en": "Spain"
+    }
+  },
+  "families": [
+    {
+      "id": "industrial-shields.esp32-plc",
+      "name": "ESP32 PLC",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf"
+      ],
+      "summary": {
+        "tr": "DIN rayına takılan ESP32 tabanlı PLC ailesi. Gövde, giriş çıkış ya da röle bölümü eklendikçe genişler; hepsinde Ethernet, RS485, RS232 ve micro SD vardır.",
+        "en": "Family of ESP32 based PLCs for the DIN rail. The body grows with every input/output or relay section; all have Ethernet, RS485, RS232 and micro SD."
+      },
+      "sources": [
+        {
+          "title": "ESP32 PLC family datasheet, 2025-05-23",
+          "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8734/ESP32-PLC-Family-Datasheet.pdf"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "ESP32 PLC technical features",
+          "url": "https://www.industrialshields.com/technical-features-industrial-esp32-plc"
+        },
+        {
+          "title": "ESP32 PLC 19R+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-19r-2905"
+        },
+        {
+          "title": "ESP32 PLC 21+",
+          "url": "https://www.industrialshields.com/shop/034001000200-c-esp32-plc-21-core-11758"
+        },
+        {
+          "title": "ESP32 PLC 38R+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-38r-2906"
+        },
+        {
+          "title": "ESP32 PLC 42+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-42-2907"
+        },
+        {
+          "title": "ESP32 PLC 57R+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-57r-2908"
+        },
+        {
+          "title": "ESP32 PLC 58+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-58-2909"
+        },
+        {
+          "title": "ESP32 PLC 38AR+",
+          "url": "https://www.industrialshields.com/shop/esp32-plc-38ar-2910"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "industrial-shields.esp32-plc.19r",
+          "name": "ESP32 PLC 19R+",
+          "order_code": "034001000100",
+          "size": {
+            "width": 70.1,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R0.4-R0.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R0.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0, A0",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R0.1-R0.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "R"
+              ]
+            }
+          },
+          "digital_inputs": 6,
+          "digital_outputs": 11,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, haberleşme klemenslerinin olduğu yüzü gösterir; besleme, USB ve röle bölümünün girişleri karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the communication terminals; supply, USB and the inputs of the relay section are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.21",
+          "name": "ESP32 PLC 21+",
+          "order_code": "034001000200",
+          "size": {
+            "width": 70.1,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.5-I0.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I0.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0.0-Q0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A0.5-A0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A0.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "A"
+              ]
+            }
+          },
+          "digital_inputs": 13,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, girişlerin olduğu yüzü gösterir; çıkışlar, besleme ve USB karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the inputs; outputs, supply and USB are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.38r",
+          "name": "ESP32 PLC 38R+",
+          "order_code": "034001000300",
+          "size": {
+            "width": 94.7,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R0.4-R0.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R0.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0, A0",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R0.1-R0.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R1.4-R1.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R1.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q1, A1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R1.1-R1.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.0-I1.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "R",
+                "R"
+              ]
+            }
+          },
+          "digital_inputs": 12,
+          "digital_outputs": 22,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, haberleşme klemenslerinin olduğu yüzü gösterir; besleme, USB ve röle bölümünün girişleri karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the communication terminals; supply, USB and the inputs of the relay section are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.38ar",
+          "name": "ESP32 PLC 38AR+",
+          "order_code": "034001000700",
+          "size": {
+            "width": 94.7,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.5-I0.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I0.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0.0-Q0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A0.5-A0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A0.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R1.4-R1.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R1.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q1, A1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R1.1-R1.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.0-I1.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "A",
+                "R"
+              ]
+            }
+          },
+          "digital_inputs": 19,
+          "digital_outputs": 19,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, haberleşme klemenslerinin olduğu yüzü gösterir; besleme, USB ve röle bölümünün girişleri karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the communication terminals; supply, USB and the inputs of the relay section are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.42",
+          "name": "ESP32 PLC 42+",
+          "order_code": "034001000400",
+          "size": {
+            "width": 94.7,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.5-I0.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I0.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0.0-Q0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A0.5-A0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A0.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.5-I1.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I1.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I1.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I1.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.0-I1.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I1.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q1.0-Q1.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q1.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A1.5-A1.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A1.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "A",
+                "A"
+              ]
+            }
+          },
+          "digital_inputs": 26,
+          "digital_outputs": 16,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, girişlerin olduğu yüzü gösterir; çıkışlar, besleme ve USB karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the inputs; outputs, supply and USB are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.57r",
+          "name": "ESP32 PLC 57R+",
+          "order_code": "034001000500",
+          "size": {
+            "width": 119.3,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R0.4-R0.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R0.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0, A0",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R0.1-R0.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R0.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R1.4-R1.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R1.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q1, A1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R1.1-R1.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R1.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.0-I1.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "R2.4-R2.8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R2.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R2.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R2.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R2.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R2.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R2.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R2.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R2.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R2.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R2.4",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q2, A2",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A2.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "Q2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q2.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "QVdc",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "R2.1-R2.3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R2.1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I2.0-I2.5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "I2.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I2.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I2.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I2.1/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I2.0/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I2.0/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "R",
+                "R",
+                "R"
+              ]
+            }
+          },
+          "digital_inputs": 18,
+          "digital_outputs": 33,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, haberleşme klemenslerinin olduğu yüzü gösterir; besleme, USB ve röle bölümünün girişleri karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the communication terminals; supply, USB and the inputs of the relay section are on the opposite side. The antenna connector is on the top cover."
+          }
+        },
+        {
+          "id": "industrial-shields.esp32-plc.58",
+          "name": "ESP32 PLC 58+",
+          "order_code": "034001000600",
+          "size": {
+            "width": 119.3,
+            "height": 119.5,
+            "depth": 101,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "W5500"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "3.3 V, 5 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "Gnd",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "Gnd",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "I2C, TTL, VN, VP",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 2,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO21"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "TX1",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "RX1",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 6,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 7,
+                  "name": "TX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "RX2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "VN",
+                  "kind": "signal",
+                  "address": "GPIO39"
+                },
+                {
+                  "number": 10,
+                  "name": "VP",
+                  "kind": "signal",
+                  "address": "GPIO36"
+                }
+              ]
+            },
+            {
+              "id": "RS485, SPI, RS232",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "A+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "SO",
+                  "kind": "signal",
+                  "address": "GPIO19"
+                },
+                {
+                  "number": 5,
+                  "name": "SI",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 6,
+                  "name": "SCK",
+                  "kind": "signal",
+                  "address": "GPIO18"
+                },
+                {
+                  "number": 7,
+                  "name": "GPIO 0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 9,
+                  "name": "TX",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "RX",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.5-I0.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I0.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I0.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I0.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I0.0-I0.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I0.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q0.0-Q0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q0.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q0.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q0.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q0.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q0.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q0.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A0.5-A0.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A0.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A0.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A0.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.5-I1.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "I1.12",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.11",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "I1.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I1.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I1.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I1.0-I1.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I1.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I1.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q1.0-Q1.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q1.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q1.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q1.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q1.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q1.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q1.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A1.5-A1.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A1.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A1.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A1.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I2.5-I2.12",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 2,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 3,
+                  "name": "I2.10",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I2.9",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "I2.8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I2.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I2.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I2.6/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I2.5/INT",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I2.5/INT",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I2.0-I2.4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "(-) I2.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "I2.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "(-) I2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "I2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "(-) I2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "I2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "(-) I2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "I2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "(-) I2.0",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "I2.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "Q2.0-Q2.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "QVdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "COM(-)",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "Q2.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "Q2.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "Q2.5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "Q2.4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "Q2.3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "Q2.2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "Q2.1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "Q2.0",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "A2.5-A2.7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "A2.7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A2.6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "A2.5",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Vdc",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "industrial-shields-esp32-plc",
+            "params": {
+              "zones": [
+                "A",
+                "A",
+                "A"
+              ]
+            }
+          },
+          "digital_inputs": 37,
+          "digital_outputs": 24,
+          "note": {
+            "tr": "Giriş ve çıkışların bir bölümü analog olarak da kullanılır. Resim, girişlerin olduğu yüzü gösterir; çıkışlar, besleme ve USB karşı yüzdedir. Anten konnektörü üst kapaktadır.",
+            "en": "Some of the inputs and outputs also work as analog. The picture shows the side with the inputs; outputs, supply and USB are on the opposite side. The antenna connector is on the top cover."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1572 @@
+{
+  "vendor": {
+    "id": "waveshare",
+    "name": "Waveshare",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "waveshare.esp32-s3-relay",
+      "name": "ESP32-S3-Relay",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "DIN rayına takılan kutuda altı röleli ESP32-S3 cihazı. Yalıtımlı RS485 ve 7-36 V besleme girişi vardır.",
+        "en": "ESP32-S3 device with six relays in a case for the DIN rail. It has isolated RS485 and a 7-36 V supply input."
+      },
+      "sources": [
+        {
+          "title": "ESP32-S3-Relay-6CH wiki",
+          "url": "https://www.waveshare.com/wiki/ESP32-S3-Relay-6CH"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "ESP32-S3-Relay-6CH documentation",
+          "url": "https://docs.waveshare.com/ESP32-S3-Relay-6CH"
+        },
+        {
+          "title": "ESP32-S3-Relay-6CH product page",
+          "url": "https://www.waveshare.com/esp32-s3-relay-6ch.htm"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "waveshare.esp32-s3-relay.relay-6ch",
+          "name": "ESP32-S3-Relay-6CH",
+          "order_code": "ESP32-S3-Relay-6CH",
+          "size": {
+            "width": 145,
+            "height": 90,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "Pico"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "7-36 V DC, 5 V (USB)",
+          "pins": [
+            {
+              "id": "Pico header, left row",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "VSYS",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "IO10",
+                  "kind": "signal",
+                  "address": "GPIO10",
+                  "functions": [
+                    "RTC_GPIO10",
+                    "TOUCH10",
+                    "ADC1_CH9",
+                    "FSPICS0",
+                    "FSPIIO4",
+                    "SUBSPICS0"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "IO9",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 9,
+                  "name": "IO8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "IO7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 12,
+                  "name": "IO6",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 13,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 14,
+                  "name": "IO5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "IO4",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "RTC_GPIO4",
+                    "TOUCH4",
+                    "ADC1_CH3"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "IO40",
+                  "kind": "signal",
+                  "address": "GPIO40",
+                  "functions": [
+                    "MTDO",
+                    "CLK_OUT2"
+                  ]
+                },
+                {
+                  "number": 17,
+                  "name": "IO39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "MTCK",
+                    "CLK_OUT3",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 19,
+                  "name": "IO3",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "RTC_GPIO3",
+                    "TOUCH3",
+                    "ADC1_CH2"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 20,
+                  "name": "IO21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "RTC_GPIO21"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Pico header, right row",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "TXD",
+                  "kind": "signal",
+                  "address": "GPIO43",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "RXD",
+                  "kind": "signal",
+                  "address": "GPIO44",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "IO13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "RTC_GPIO13",
+                    "TOUCH13",
+                    "ADC2_CH2",
+                    "FSPIQ",
+                    "FSPIIO7",
+                    "SUBSPIQ"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "IO14",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "RTC_GPIO14",
+                    "TOUCH14",
+                    "ADC2_CH3",
+                    "FSPIWP",
+                    "FSPIDQS",
+                    "SUBSPIWP"
+                  ]
+                },
+                {
+                  "number": 6,
+                  "name": "IO15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "RTC_GPIO15",
+                    "U0RTS",
+                    "ADC2_CH4",
+                    "XTAL_32K_P"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "IO16",
+                  "kind": "signal",
+                  "address": "GPIO16",
+                  "functions": [
+                    "RTC_GPIO16",
+                    "U0CTS",
+                    "ADC2_CH5",
+                    "XTAL_32K_N"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 9,
+                  "name": "IO47",
+                  "kind": "signal",
+                  "address": "GPIO47",
+                  "functions": [
+                    "SPICLK_P",
+                    "SUBSPICLK_P_DIFF"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "IO48",
+                  "kind": "signal",
+                  "address": "GPIO48",
+                  "functions": [
+                    "SPICLK_N",
+                    "SUBSPICLK_N_DIFF"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "IO17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "RTC_GPIO17",
+                    "U1TXD",
+                    "ADC2_CH6"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "IO18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "RTC_GPIO18",
+                    "U1RXD",
+                    "ADC2_CH7",
+                    "CLK_OUT3"
+                  ]
+                },
+                {
+                  "number": 13,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 14,
+                  "name": "IO35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "SPIIO6",
+                    "FSPID",
+                    "SUBSPID"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "IO36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "SPIIO7",
+                    "FSPICLK",
+                    "SUBSPICLK"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "IO37",
+                  "kind": "signal",
+                  "address": "GPIO37",
+                  "functions": [
+                    "SPIDQS",
+                    "FSPIQ",
+                    "SUBSPIQ"
+                  ]
+                },
+                {
+                  "number": 17,
+                  "name": "IO38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "FSPIWP",
+                    "SUBSPIWP"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 19,
+                  "name": "IO11",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID"
+                  ]
+                },
+                {
+                  "number": 20,
+                  "name": "IO12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "RTC_GPIO12",
+                    "TOUCH12",
+                    "ADC2_CH1",
+                    "FSPICLK",
+                    "FSPIIO6",
+                    "SUBSPICLK"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "PE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A+",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "−",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "+",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "CH6 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "CH6 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "CH6 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "CH5 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "CH5 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "CH5 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "CH4 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "CH4 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "CH4 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "CH3 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "CH3 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "CH3 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "CH2 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 14,
+                  "name": "CH2 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "CH2 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 16,
+                  "name": "CH1 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 17,
+                  "name": "CH1 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 18,
+                  "name": "CH1 NC",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "waveshare-esp32-s3-relay",
+            "params": {
+              "face": "relay-6ch",
+              "accent": "#6FE82E"
+            }
+          },
+          "memory": "16 MB flash",
+          "digital_inputs": 0,
+          "digital_outputs": 6,
+          "note": {
+            "tr": "Röleler CH1-CH6 sırasıyla GPIO1, 2, 41, 42, 45 ve 46 ile sürülür. Pico başlığı kutunun içindedir. Resim kutunun üstten görünüşüdür; klemens vidaları bu yönden açılır.",
+            "en": "Relays CH1 to CH6 run from GPIO1, 2, 41, 42, 45 and 46. The Pico header is inside the case. The picture shows the case from above, the side with the screws of the terminals."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "waveshare.esp32-s3-industrial",
+      "name": "ESP32-S3 Industrial",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "DIN rayına takılan kutuda ESP32-S3 giriş çıkış cihazları: kablolu ağ, yalıtımlı RS485 ve 8 giriş ile 8 röle ya da 8 transistör çıkışı.",
+        "en": "ESP32-S3 input and output devices in a case for the DIN rail: wired Ethernet, isolated RS485 and 8 inputs with 8 relays or 8 transistor outputs."
+      },
+      "sources": [
+        {
+          "title": "ESP32-S3-ETH-8DI-8RO wiki",
+          "url": "https://www.waveshare.com/wiki/ESP32-S3-ETH-8DI-8RO"
+        },
+        {
+          "title": "Size drawing",
+          "url": "https://www.waveshare.com/w/upload/2/26/ESP32-S3-ETH-8DI-8RO-details-size-1.jpg"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "ESP32-S3-POE-ETH-8DI-8DO wiki",
+          "url": "https://www.waveshare.com/wiki/ESP32-S3-POE-ETH-8DI-8DO"
+        },
+        {
+          "title": "ESP32-S3-ETH-8DI-8RO documentation",
+          "url": "https://docs.waveshare.com/ESP32-S3-ETH-8DI-8RO"
+        },
+        {
+          "title": "ESP32-S3-POE-ETH-8DI-8DO documentation",
+          "url": "https://docs.waveshare.com/ESP32-S3-POE-ETH-8DI-8DO"
+        },
+        {
+          "title": "ESP32-S3-ETH-8DI-8RO product page",
+          "url": "https://www.waveshare.com/esp32-s3-eth-8di-8ro.htm"
+        },
+        {
+          "title": "ESP32-S3-POE-ETH-8DI-8DO product page",
+          "url": "https://www.waveshare.com/esp32-s3-poe-eth-8di-8do.htm"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "waveshare.esp32-s3-industrial.eth-8di-8ro",
+          "name": "ESP32-S3-ETH-8DI-8RO",
+          "order_code": "ESP32-S3-ETH-8DI-8RO",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "10/100"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32-S3",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "7-36 V DC, 5 V (USB)",
+          "pins": [
+            {
+              "id": "inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "DI8",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "DI7",
+                  "kind": "signal",
+                  "address": "GPIO10",
+                  "functions": [
+                    "RTC_GPIO10",
+                    "TOUCH10",
+                    "ADC1_CH9",
+                    "FSPICS0",
+                    "FSPIIO4",
+                    "SUBSPICS0"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "DI6",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "DI5",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "DI4",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 6,
+                  "name": "DI3",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "DI2",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "DI1",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "RTC_GPIO4",
+                    "TOUCH4",
+                    "ADC1_CH3"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "DGND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 10,
+                  "name": "COM",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "PE",
+                  "kind": "ground",
+                  "functions": [
+                    "protective earth"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "B-",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 B"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "A+",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 A"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "-",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "+",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "CH8 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "CH8 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "CH8 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "CH7 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "CH7 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "CH7 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "CH6 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "CH6 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "CH6 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "CH5 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "CH5 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "CH5 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "CH4 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 14,
+                  "name": "CH4 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "CH4 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 16,
+                  "name": "CH3 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 17,
+                  "name": "CH3 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 18,
+                  "name": "CH3 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 19,
+                  "name": "CH2 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 20,
+                  "name": "CH2 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 21,
+                  "name": "CH2 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 22,
+                  "name": "CH1 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 23,
+                  "name": "CH1 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 24,
+                  "name": "CH1 NC",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "waveshare-esp32-s3-industrial",
+            "params": {
+              "face": "8di-8ro",
+              "accent": "#4C9FF0"
+            }
+          },
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "Röleler bir G/Ç genişletici üzerinden sürülür, bu yüzden GPIO numaraları yoktur. Resim kutunun üstten görünüşüdür; klemens vidaları bu yönden açılır.",
+            "en": "The relays run through an I/O expander and have no GPIO number. The picture shows the case from above, the side with the screws of the terminals."
+          }
+        },
+        {
+          "id": "waveshare.esp32-s3-industrial.poe-eth-8di-8do",
+          "name": "ESP32-S3-POE-ETH-8DI-8DO",
+          "order_code": "ESP32-S3-POE-ETH-8DI-8DO",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "10/100 PoE"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "can",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32-S3",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "7-36 V DC, PoE, 5 V (USB)",
+          "pins": [
+            {
+              "id": "digital outputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "8",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO8 (expander EXIO8)"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "7",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO7 (expander EXIO7)"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "6",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO6 (expander EXIO6)"
+                  ]
+                },
+                {
+                  "number": 6,
+                  "name": "5",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO5 (expander EXIO5)"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "4",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO4 (expander EXIO4)"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "3",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO3 (expander EXIO3)"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "2",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO2 (expander EXIO2)"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "1",
+                  "kind": "signal",
+                  "functions": [
+                    "output DO1 (expander EXIO1)"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "digital inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "8",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "7",
+                  "kind": "signal",
+                  "address": "GPIO10",
+                  "functions": [
+                    "RTC_GPIO10",
+                    "TOUCH10",
+                    "ADC1_CH9",
+                    "FSPICS0",
+                    "FSPIIO4",
+                    "SUBSPICS0"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "6",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD"
+                  ]
+                },
+                {
+                  "number": 6,
+                  "name": "5",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "4",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "3",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "2",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "1",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "RTC_GPIO4",
+                    "TOUCH4",
+                    "ADC1_CH3"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "PE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "B-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "A+",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "CAN",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "PE",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "H",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "I2C, UART, GPIO",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "VCC",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO41"
+                },
+                {
+                  "number": 4,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO42"
+                },
+                {
+                  "number": 5,
+                  "name": "TXD",
+                  "kind": "signal",
+                  "address": "GPIO43"
+                },
+                {
+                  "number": 6,
+                  "name": "RXD",
+                  "kind": "signal",
+                  "address": "GPIO44"
+                },
+                {
+                  "number": 7,
+                  "name": "IO0",
+                  "kind": "signal",
+                  "address": "GPIO0"
+                },
+                {
+                  "number": 8,
+                  "name": "IO1",
+                  "kind": "signal",
+                  "address": "GPIO1"
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "+",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "−",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "waveshare-esp32-s3-industrial",
+            "params": {
+              "face": "8di-8do",
+              "accent": "#6FE82E"
+            }
+          },
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "Çıkışlar bir G/Ç genişletici üzerinden sürülür, bu yüzden GPIO numaraları yoktur. Resim kutunun üstten görünüşüdür; klemens vidaları bu yönden açılır.",
+            "en": "The outputs run through an I/O expander and have no GPIO number. The picture shows the case from above, the side with the screws of the terminals."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,13 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo } from 'react'
+import { useI18n } from '../i18n'
 import { ApiError, api } from './client'
+import type { Entry } from './names'
 import type {
+  Account,
   AppState,
   Area,
   AuditCheck,
-  AuditEntry,
   BackupPolicy,
   BackupState,
   Bridge,
@@ -16,22 +18,20 @@ import type {
   DeviceStatus,
   DriverInfo,
   Event,
-  Family,
   Job,
   LibraryData,
-  Model,
   NetworkState,
   Placement,
   Role,
   Sample,
   ScreenPolicy,
   TextView,
-  User,
-  Vendor,
   Version,
   VersionDetail,
   Watch,
 } from './types'
+
+export { type Entry, familyName, fullName } from './names'
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -57,12 +57,10 @@ export const useDrivers = () =>
 /** Names of the file formats by their id. */
 export const useFormats = () =>
   useQuery({ queryKey: ['formats'], queryFn: load<Record<string, string>>('/formats'), staleTime: Infinity })
-export const useUsers = () => useQuery({ queryKey: ['users'], queryFn: load<User[]>('/users') })
+export const useUsers = () => useQuery({ queryKey: ['users'], queryFn: load<Account[]>('/users') })
 export const useDemo = () => useQuery({ queryKey: ['demo'], queryFn: load<DemoDevice[]>('/demo') })
 export const useAuditCheck = () =>
   useQuery({ queryKey: ['audit', 'verify'], queryFn: load<AuditCheck>('/audit/verify'), staleTime: 0 })
-export const useAudit = () =>
-  useQuery({ queryKey: ['audit'], queryFn: load<AuditEntry[]>('/audit?limit=300'), staleTime: 0 })
 
 export const useEvents = (device?: string, limit = 200) =>
   useQuery({
@@ -77,18 +75,24 @@ export const useSamples = (device: string, hours: number) =>
     refetchInterval: 15_000,
   })
 
+export const useStatusList = () => useQuery({ queryKey: ['status'], queryFn: load<DeviceStatus[]>('/status') })
 export const useStatuses = () => {
-  const q = useQuery({ queryKey: ['status'], queryFn: load<DeviceStatus[]>('/status') })
-  return useMemo(() => new Map((q.data ?? []).map((s) => [s.device_id, s])), [q.data])
+  const { data } = useStatusList()
+  return useMemo(() => new Map((data ?? []).map((s) => [s.device_id, s])), [data])
 }
 
+/** The list itself, for places that have to tell "no backup" from "not known yet". */
+export const useBackupList = () => useQuery({ queryKey: ['backups'], queryFn: load<BackupState[]>('/backups') })
 export const useBackups = () => {
-  const q = useQuery({ queryKey: ['backups'], queryFn: load<BackupState[]>('/backups') })
-  return useMemo(() => new Map((q.data ?? []).map((b) => [b.device_id, b])), [q.data])
+  const { data } = useBackupList()
+  return useMemo(() => new Map((data ?? []).map((b) => [b.device_id, b])), [data])
 }
 export const useBackupPolicy = () =>
   useQuery({ queryKey: ['backup-policy'], queryFn: load<BackupPolicy>('/backups/policy') })
 export const useJobs = () => useQuery({ queryKey: ['jobs'], queryFn: load<Job[]>('/jobs') })
+/** The backup of a device that is waiting or running. Work with its memory card is something else. */
+export const useBackupJob = (device: string) =>
+  useJobs().data?.find((j) => j.kind === 'backup' && j.device_id === device && !j.finished_at)
 export const useWatches = () => useQuery({ queryKey: ['watches'], queryFn: load<Watch[]>('/watches') })
 export const useBridges = () => useQuery({ queryKey: ['bridges'], queryFn: load<Bridge[]>('/bridges') })
 export const useNetwork = () => useQuery({ queryKey: ['network'], queryFn: load<NetworkState>('/network') })
@@ -98,8 +102,8 @@ export const useScreenPolicy = () =>
   useQuery({ queryKey: ['screen-policy'], queryFn: load<ScreenPolicy>('/screens/policy') })
 export const useVersions = (device: string) =>
   useQuery({ queryKey: ['versions', device], queryFn: load<Version[]>(`/devices/${device}/versions`) })
-export const useVersion = (id: string) =>
-  useQuery({ queryKey: ['version', id], queryFn: load<VersionDetail>(`/versions/${id}`) })
+export const useVersion = (id: string | undefined) =>
+  useQuery({ queryKey: ['version', id], queryFn: load<VersionDetail>(`/versions/${id}`), enabled: !!id })
 
 /** Two stored versions never change, so neither does their difference. */
 export const useCompared = (id: string, older: string | undefined) =>
@@ -123,29 +127,34 @@ export const useVersionText = (id: string, q: { file: string; path: string; olde
     staleTime: Infinity,
   })
 
-export interface Entry {
-  vendor: Vendor
-  family: Family
-  model: Model
+function sorted(data: LibraryData | undefined, other: string) {
+  // The stand-ins carry a word in place of a brand, in one language.
+  const vendors = (data?.vendors ?? []).map((v) =>
+    v.vendor.id === 'generic' ? { ...v, vendor: { ...v.vendor, name: other } } : v,
+  )
+  const entries: Entry[] = vendors.flatMap((v) =>
+    v.families.flatMap((family) => family.models.map((model) => ({ vendor: v.vendor, family, model }))),
+  )
+  return { vendors, entries, byId: new Map(entries.map((e) => [e.model.id, e])) }
 }
 
-/** Brand and model, except for the stand-ins, which have no brand. */
-export const fullName = (e: Entry) => (e.vendor.id === 'generic' ? e.model.name : `${e.vendor.name} ${e.model.name}`)
-
-/** The family when it says more than the model name already does. */
-export const familyName = (e: Entry) =>
-  e.vendor.id === 'generic' || e.model.name.includes(e.family.name) ? '' : e.family.name
+let last: { data: LibraryData | undefined; other: string; index: ReturnType<typeof sorted> } | undefined
+/** Every device on a page asks for the library, so it is sorted once for all of them. */
+function indexed(data: LibraryData | undefined, other: string) {
+  if (!last || last.data !== data || last.other !== other) last = { data, other, index: sorted(data, other) }
+  return last.index
+}
 
 /** The library with an index by model id. */
 export function useLibrary() {
-  const q = useQuery({ queryKey: ['library'], queryFn: load<LibraryData>('/library'), staleTime: Infinity })
-  return useMemo(() => {
-    const vendors = q.data?.vendors ?? []
-    const entries: Entry[] = vendors.flatMap((v) =>
-      v.families.flatMap((family) => family.models.map((model) => ({ vendor: v.vendor, family, model }))),
-    )
-    return { ready: !!q.data, vendors, entries, byId: new Map(entries.map((e) => [e.model.id, e])) }
-  }, [q.data])
+  const { t } = useI18n()
+  const { data, error } = useQuery({
+    queryKey: ['library'],
+    queryFn: load<LibraryData>('/library'),
+    staleTime: Infinity,
+  })
+  const index = indexed(data, t('brand_other'))
+  return useMemo(() => ({ ready: !!data, error, ...index }), [data, error, index])
 }
 
 /** A change on the server that refreshes the named queries afterwards. */
@@ -155,6 +164,12 @@ export function useChange<In, Out = void>(run: (input: In) => Promise<Out>, ...r
     mutationFn: run,
     onSuccess: () => Promise.all(refresh.map((key) => client.invalidateQueries({ queryKey: [key] }))),
   })
+}
+
+/** Asks again for everything that could not be read. */
+export function useRetry() {
+  const client = useQueryClient()
+  return () => client.refetchQueries({ predicate: (q) => q.state.status === 'error' })
 }
 
 const RANK: Role[] = ['viewer', 'operator', 'engineer', 'admin']

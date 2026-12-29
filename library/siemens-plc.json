@@ -971,6 +971,15 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız. Okuma, S7 bağlantısıyla yapılır.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules. Read over the S7 connection."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "none",
           "evidence": "unverified",
@@ -1071,6 +1080,16 @@
           ],
           "digital_inputs": 12,
           "digital_outputs": 8,
+          "io": [
+            {
+              "start": "I0.0",
+              "count": 12
+            },
+            {
+              "start": "Q0.0",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "siemens-s7-200-smart",
             "params": {
@@ -1187,6 +1206,16 @@
               "label": ""
             }
           ],
+          "io": [
+            {
+              "start": "I0.0",
+              "count": 36
+            },
+            {
+              "start": "Q0.0",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "siemens-s7-200-smart",
             "params": {
@@ -1299,6 +1328,15 @@
           "note": {
             "tr": "Çalışma durumu ve tanılama SZL ile okunur.",
             "en": "Operating state and diagnostics are read from SZL."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -1692,6 +1730,15 @@
           "note": {
             "tr": "Çalışma durumu ve tanılama SZL ile okunur.",
             "en": "Operating state and diagnostics are read from SZL."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -2109,7 +2156,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",
@@ -2439,7 +2486,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",
@@ -2745,7 +2792,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",
@@ -3278,7 +3325,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",
@@ -3616,7 +3663,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",
@@ -3936,7 +3983,7 @@
           }
         }
       ],
-      "driver": "s7-web",
+      "driver": "siemens-web",
       "capabilities": [
         {
           "function": "identify",

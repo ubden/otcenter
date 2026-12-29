@@ -6,8 +6,9 @@ use axum::{
     http::StatusCode,
 };
 use otc_store::{
-    BackupPolicy, BackupState, Job, Reason, Role, Watch, WatchInput, audit, backup_states,
-    create_watch, delete_watch, device, set_automatic, set_setting, watch, watches,
+    BackupPolicy, BackupState, Job, Reason, Role, StoreError, Watch, WatchInput, audit,
+    backup_state, backup_states, create_watch, delete_watch, device, set_automatic, set_setting,
+    settle_change, watch, watches,
 };
 use serde::Deserialize;
 use serde_json::json;
@@ -92,6 +93,43 @@ pub async fn automatic(
                 "backup.automatic",
                 &name,
                 json!({ "on": input.automatic }),
+            )
+        })
+        .await?;
+    app.publish(Live::History(id));
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize, TS)]
+#[ts(export)]
+pub struct SettleInput {
+    /// The change the person looked at, from `BackupState`.
+    pub changed_at: i64,
+}
+
+/// An engineer says that the newest stored version is the program in the device.
+pub async fn settle(
+    State(app): State<App>,
+    Engineer(me): Engineer,
+    Path(id): Path<String>,
+    Json(input): Json<SettleInput>,
+) -> ApiResult<StatusCode> {
+    let key = id.clone();
+    app.db
+        .run(move |c| {
+            let name = device(c, &key)?.name;
+            let state = backup_state(c, &key)?;
+            // The numbers of both streams count on together; the interface offers the newest.
+            let Some(number) = state.project_version.max(state.device_version) else {
+                return Err(StoreError::Conflict("no_version"));
+            };
+            settle_change(c, &key, input.changed_at)?;
+            audit(
+                c,
+                &me.username,
+                "program.settle",
+                &name,
+                json!({ "version": number }),
             )
         })
         .await?;

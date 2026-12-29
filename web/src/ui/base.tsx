@@ -1,9 +1,13 @@
-import { ArrowRight, Check, Search, X } from 'lucide-react'
+import { ArrowRight, Check, RotateCw, Search, X } from 'lucide-react'
 import {
   type ButtonHTMLAttributes,
+  type ComponentProps,
   createContext,
-  type InputHTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+  type MouseEventHandler,
   type ReactNode,
+  type RefObject,
   type SelectHTMLAttributes,
   useContext,
   useEffect,
@@ -24,24 +28,33 @@ const VARIANTS = {
   danger: 'bg-fault text-white hover:brightness-110 dark:text-[#2a0b09]',
 }
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+/** For a link that stands among buttons. */
+export const buttonLook = (variant: keyof typeof VARIANTS = 'plain', small = false) =>
+  cx(
+    'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-progress aria-disabled:opacity-50',
+    small ? 'h-8 px-2.5 text-[13px]' : 'h-9 px-3.5',
+    VARIANTS[variant],
+  )
+
+interface ButtonProps extends ComponentProps<'button'> {
   variant?: keyof typeof VARIANTS
   small?: boolean
   busy?: boolean
 }
 
-export function Button({ variant = 'plain', small, busy, className, children, disabled, ...rest }: ButtonProps) {
+/** While a button works it only stops listening: `disabled` would throw the keyboard out of its place. */
+export const working = (busy: boolean | undefined, onClick?: MouseEventHandler<HTMLButtonElement>) => ({
+  'aria-disabled': busy || undefined,
+  onClick: busy ? (e: MouseEvent<HTMLButtonElement>) => e.preventDefault() : onClick,
+})
+
+export function Button({ variant, small, busy, className, children, onClick, ...rest }: ButtonProps) {
   return (
     <button
       type="button"
-      disabled={disabled || busy}
       aria-busy={busy || undefined}
-      className={cx(
-        'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
-        small ? 'h-7 px-2 text-[13px]' : 'h-9 px-3.5',
-        VARIANTS[variant],
-        className,
-      )}
+      className={cx(buttonLook(variant, small), className)}
+      {...working(busy, onClick)}
       {...rest}
     >
       {children}
@@ -65,7 +78,8 @@ export function IconButton({ label, className, ...rest }: Omit<ButtonProps, 'var
   )
 }
 
-const FieldId = createContext<string | undefined>(undefined)
+/** Ties a control to the label and the text of its field. */
+const FieldLinks = createContext<{ id?: string; 'aria-describedby'?: string; 'aria-invalid'?: true }>({})
 
 export function Field({
   label,
@@ -81,18 +95,28 @@ export function Field({
   className?: string
 }) {
   const id = useId()
+  const note = `${id}note`
+  const links = {
+    id,
+    'aria-describedby': error || hint ? note : undefined,
+    'aria-invalid': error ? (true as const) : undefined,
+  }
   return (
     <div className={cx('flex min-w-0 flex-col gap-1', className)}>
       <label htmlFor={id} className="text-[13px] font-medium text-ink-2">
         {label}
       </label>
-      <FieldId value={id}>{children}</FieldId>
+      <FieldLinks value={links}>{children}</FieldLinks>
       {error ? (
-        <p className="text-[13px] text-fault" role="alert">
+        <p id={note} className="text-[13px] text-fault" role="alert">
           {error}
         </p>
       ) : (
-        hint && <p className="text-[13px] text-ink-3">{hint}</p>
+        hint && (
+          <p id={note} className="text-[13px] text-ink-3">
+            {hint}
+          </p>
+        )
       )}
     </div>
   )
@@ -104,12 +128,22 @@ const CONTROL =
 /** Fields fill their row unless the caller gives them a width. */
 const width = (className = '') => (/(^|\s)w-/.test(className) ? '' : 'w-full')
 
-export function Input({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input id={useContext(FieldId)} className={cx(CONTROL, width(className), className)} {...rest} />
+export function Input({ className, ...rest }: ComponentProps<'input'>) {
+  return <input {...useContext(FieldLinks)} className={cx(CONTROL, width(className), className)} {...rest} />
 }
 
 export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select id={useContext(FieldId)} className={cx(CONTROL, width(className), 'pr-7', className)} {...rest} />
+  return <select {...useContext(FieldLinks)} className={cx(CONTROL, width(className), className)} {...rest} />
+}
+
+export function TextArea({ className, ...rest }: ComponentProps<'textarea'>) {
+  return (
+    <textarea
+      {...useContext(FieldLinks)}
+      className={cx(CONTROL, 'h-auto min-h-20 resize-y py-2', width(className), className)}
+      {...rest}
+    />
+  )
 }
 
 /** Text field for searching; Escape empties it. */
@@ -147,7 +181,7 @@ export function SearchInput({
           type="button"
           aria-label={t('clear')}
           onClick={() => onChange('')}
-          className="absolute right-1.5 grid size-6 place-items-center rounded-full text-ink-3 hover:bg-raised hover:text-ink"
+          className="absolute right-0.5 grid size-8 place-items-center rounded-lg text-ink-3 hover:bg-raised hover:text-ink"
         >
           <X size={14} />
         </button>
@@ -184,6 +218,29 @@ export function Chip({
   )
 }
 
+/** A row of chips. On a phone it scrolls sideways, and opens where the last chip is on. */
+export function Chips({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  const row = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const on = [...(row.current?.querySelectorAll<HTMLElement>('[aria-pressed=true]') ?? [])].at(-1)
+    if (on && row.current) row.current.scrollLeft = on.offsetLeft - 20
+  }, [])
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset cannot scroll its content
+    <div
+      ref={row}
+      role="group"
+      aria-label={label}
+      className={cx(
+        'relative flex gap-1.5 max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:[scrollbar-width:none] sm:flex-wrap',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
 /** On or off at once. For a choice that is sent together with a form use `Tick`. */
 export function Switch({
   on,
@@ -191,12 +248,14 @@ export function Switch({
   label,
   hint,
   disabled,
+  busy,
 }: {
   on: boolean
   onChange: (on: boolean) => void
   label: string
   hint?: string
   disabled?: boolean
+  busy?: boolean
 }) {
   const id = useId()
   return (
@@ -213,9 +272,9 @@ export function Switch({
         role="switch"
         aria-checked={on}
         disabled={disabled}
-        onClick={() => onChange(!on)}
+        {...working(busy, () => onChange(!on))}
         className={cx(
-          'relative mt-0.5 h-6 w-10.5 shrink-0 rounded-full transition-colors duration-200 disabled:opacity-50',
+          'relative mt-0.5 h-6 w-10.5 shrink-0 rounded-full transition-colors duration-200 disabled:opacity-50 aria-disabled:opacity-50',
           on ? 'bg-ink' : 'bg-line-strong',
         )}
       >
@@ -230,11 +289,7 @@ export function Switch({
   )
 }
 
-export function Tick({
-  label,
-  className,
-  ...rest
-}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode }) {
+export function Tick({ label, className, ...rest }: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode }) {
   return (
     <label className={cx('flex items-start gap-2.5', className)}>
       <span className="relative mt-px grid size-4.5 shrink-0 place-items-center">
@@ -305,6 +360,16 @@ export function Loading({ className }: { className?: string }) {
   )
 }
 
+/** Opens a dialog above everything else. */
+export function useShown(dialog: RefObject<HTMLDialogElement | null>) {
+  // A layout effect ends while the dialog is still in the page: only then the browser hands the focus back.
+  useLayoutEffect(() => {
+    const d = dialog.current
+    d?.showModal()
+    return () => d?.close()
+  }, [dialog])
+}
+
 export function Modal({
   title,
   onClose,
@@ -322,18 +387,22 @@ export function Modal({
   aside?: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const heading = useId()
   const { t } = useI18n()
+  useShown(ref)
   useEffect(() => {
-    const d = ref.current
-    if (!d || d.open) return
-    d.showModal()
-    // Straight to the first field instead of the close button.
-    d.querySelector<HTMLElement>('form input, form select, input[type=search]')?.focus()
+    // Straight to the first field instead of the close button, and among several choices to the chosen one.
+    const field = ref.current?.querySelector<HTMLElement>('[data-first], form input, form select, input[type=search]')
+    const chosen = field?.matches('[type=radio]') && ref.current?.querySelector<HTMLElement>('[type=radio]:checked')
+    ;(chosen || field)?.focus()
   }, [])
   return (
     <dialog
       ref={ref}
+      aria-labelledby={heading}
       onCancel={(e) => {
+        // Closing a window that chooses files sends the same event through here.
+        if (e.target !== e.currentTarget) return
         e.preventDefault()
         onClose()
       }}
@@ -351,7 +420,9 @@ export function Modal({
       )}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between gap-4 pt-4 pr-3 pb-1 pl-6">
-          <h2 className="text-lg font-semibold">{title}</h2>
+          <h2 id={heading} className="min-w-0 text-lg font-semibold break-words">
+            {title}
+          </h2>
           <IconButton label={t('close')} onClick={onClose}>
             <X size={18} />
           </IconButton>
@@ -419,10 +490,19 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void
   label: string
 }) {
+  const step = (e: KeyboardEvent<HTMLElement>) => {
+    const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (!by) return
+    e.preventDefault()
+    const to = (options.findIndex((o) => o.value === value) + by + options.length) % options.length
+    onChange(options[to]!.value)
+    e.currentTarget.querySelectorAll('button')[to]?.focus()
+  }
   return (
     <div
       role="radiogroup"
       aria-label={label}
+      onKeyDown={step}
       className="inline-flex h-9 items-center gap-0.5 rounded-[10px] border border-line bg-raised p-0.5"
     >
       {options.map((o) => (
@@ -432,6 +512,7 @@ export function Segmented<T extends string>({
           type="button"
           role="radio"
           aria-checked={o.value === value}
+          tabIndex={o.value === value ? 0 : -1}
           onClick={() => onChange(o.value)}
           className={cx(
             'inline-flex h-full items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium',
@@ -471,15 +552,15 @@ export function Tabs<T extends string>({
     if (on && on.offsetLeft < el.scrollLeft) el.scrollLeft = on.offsetLeft
     if (on && on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth)
       el.scrollLeft = on.offsetLeft + on.offsetWidth - el.clientWidth
+    // Not in the key handler: behind a view transition the tab is chosen a moment later.
+    if (el.contains(document.activeElement)) on?.focus({ preventScroll: true })
     const watcher = new ResizeObserver(measure)
     watcher.observe(el)
     return () => watcher.disconnect()
   }, [value, names])
   const step = (by: number) => {
     const next = tabs[(tabs.findIndex((x) => x.value === value) + by + tabs.length) % tabs.length]
-    if (!next) return
-    onChange(next.value)
-    requestAnimationFrame(() => list.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus())
+    if (next) onChange(next.value)
   }
   return (
     <div
@@ -544,21 +625,53 @@ export function Panel({
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-12 text-center">
-      <p className="font-semibold">{title}</p>
+    <div className="mx-auto flex max-w-md flex-col items-center gap-3 px-6 py-16 text-center">
+      <p className="text-lg font-semibold text-balance">{title}</p>
       {children}
     </div>
   )
 }
 
-export function ErrorNote({ error }: { error: unknown }) {
+/** For a button that disappears with its own work: the keyboard stays on the page. */
+export const focusPage = (from: Element) => from.closest('main')?.focus()
+
+/** What went wrong. Something that could not be read gets a way to ask for it again. */
+export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const i18n = useI18n()
   if (!error) return null
   return (
-    <p role="alert" className="rounded-md bg-fault-soft px-3 py-2 text-[13px] text-fault">
-      {i18n.error(error)}
-    </p>
+    <div
+      role="alert"
+      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[10px] bg-fault-soft py-2 pr-2 pl-3 text-[13px] text-fault"
+    >
+      <p className="min-w-0 [overflow-wrap:anywhere]">{i18n.error(error)}</p>
+      {onRetry && (
+        <Button
+          small
+          onClick={(e) => {
+            focusPage(e.currentTarget)
+            onRetry()
+          }}
+        >
+          <RotateCw size={14} />
+          {i18n.t('retry')}
+        </Button>
+      )}
+    </div>
   )
+}
+
+/** Browsers give the clipboard to https and localhost only, and plants often use plain http. */
+export async function copyText(text: string, from: HTMLElement) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text)
+  const field = document.createElement('textarea')
+  field.value = text
+  // Beside the button, because outside an open dialog nothing can be selected.
+  from.after(field)
+  field.select()
+  document.execCommand('copy')
+  field.remove()
+  from.focus()
 }
 
 export function CopyButton({ text }: { text: string }) {
@@ -567,8 +680,9 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <Button
       small
-      onClick={async () => {
-        await navigator.clipboard.writeText(text)
+      aria-live="polite"
+      onClick={async (e) => {
+        await copyText(text, e.currentTarget)
         setDone(true)
         setTimeout(() => setDone(false), 1600)
       }}
@@ -578,20 +692,31 @@ export function CopyButton({ text }: { text: string }) {
   )
 }
 
-/** A small menu that closes on any click outside. */
+/** A small menu below its trigger. It closes when one of its entries was used or the focus goes elsewhere. */
 export function Menu({
   trigger,
   children,
+  start,
+  up,
 }: {
   trigger: (open: boolean, toggle: () => void) => ReactNode
   children: ReactNode
+  /** Lines up with the left edge of its trigger, for menus at the left of a page. */
+  start?: boolean
+  /** Opens above its trigger, for bars at the bottom of a page. */
+  up?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const close = () => {
+    // The focus goes back to the trigger instead of disappearing with the entry.
+    if (ref.current?.contains(document.activeElement)) ref.current.querySelector('button')?.focus()
+    setOpen(false)
+  }
   useEffect(() => {
     if (!open) return
     const outside = (e: PointerEvent) => !ref.current?.contains(e.target as Node) && setOpen(false)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && close()
     addEventListener('pointerdown', outside)
     addEventListener('keydown', onKey)
     return () => {
@@ -599,15 +724,34 @@ export function Menu({
       removeEventListener('keydown', onKey)
     }
   }, [open])
+  const move = (e: KeyboardEvent<HTMLElement>) => {
+    const by = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+    if (!open || !by || (e.target as Element).closest('input, select')) return
+    e.preventDefault()
+    // The first button is the trigger.
+    const [, ...list] = e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled)')
+    const from = list.indexOf(document.activeElement as HTMLElement)
+    list[from < 0 && by < 0 ? list.length - 1 : (from + by + list.length) % list.length]?.focus()
+  }
   return (
-    <div ref={ref} className="relative">
+    // biome-ignore lint/a11y/noStaticElementInteractions: the arrow keys only move between the buttons inside
+    <div
+      ref={ref}
+      className="relative"
+      onKeyDown={move}
+      onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
+    >
       {trigger(open, () => setOpen(!open))}
       {open && (
         // biome-ignore lint/a11y/noStaticElementInteractions: only closes the menu after one of its buttons was used
         // biome-ignore lint/a11y/useKeyWithClickEvents: the buttons inside handle the keyboard
         <div
-          onClick={() => setOpen(false)}
-          className="absolute right-0 z-30 mt-1 flex min-w-48 flex-col rounded-xl border border-line bg-panel p-1 shadow-pop"
+          onClick={close}
+          className={cx(
+            'absolute z-30 flex min-w-48 flex-col rounded-xl border border-line bg-panel p-1 shadow-pop',
+            up ? 'bottom-full mb-2' : 'mt-1',
+            start ? 'left-0' : 'right-0',
+          )}
         >
           {children}
         </div>

@@ -91,11 +91,6 @@ fn use_available_driver(family: &mut Family) {
         return;
     }
     let port = match wanted {
-        "s7-web" => 443,
-        "fins" => 9600,
-        "cip" => 44818,
-        "umas" => 502,
-        "xgt" => 2004,
         "ftp" => 21,
         "vnc" => 5900,
         _ => family.protocols.iter().find_map(|p| p.port).unwrap_or(80),
@@ -106,6 +101,10 @@ fn use_available_driver(family: &mut Family) {
 
 #[cfg(test)]
 mod tests {
+    use std::time::Duration;
+
+    use otc_core::{DriverError, Endpoint};
+
     use super::*;
 
     #[test]
@@ -119,6 +118,57 @@ mod tests {
                     assert!(m.id.starts_with(&format!("{}.", f.id)), "{}", m.id);
                     assert!(m.size.width > 0.0 && m.size.height > 0.0, "{}", m.id);
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn families_give_their_driver_what_it_needs() {
+        let lib = Library::load().unwrap();
+        for f in lib.data.vendors.iter().flat_map(|v| &v.families) {
+            let Some(driver) = f.driver.as_deref().and_then(otc_drivers::by_id) else {
+                continue;
+            };
+            let options = driver.info().options;
+            for key in f.driver_options.keys() {
+                let known = key == "port" || options.iter().any(|o| o.key == *key);
+                assert!(known, "{}: {} has no option {key}", f.id, driver.info().id);
+            }
+            // Without these the driver cannot tell which protocol to speak.
+            for key in ["series", "family"] {
+                let asked = options.iter().any(|o| o.key == key);
+                assert!(
+                    !asked || f.driver_options.contains_key(key),
+                    "{}: {key}",
+                    f.id
+                );
+            }
+        }
+    }
+
+    /// Nobody answers here, so an address that the driver refuses is the only other error.
+    #[tokio::test]
+    async fn drivers_can_read_the_terminals_of_their_models() {
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let port = listener.local_addr().unwrap().port();
+        tokio::spawn(async move { while listener.accept().await.is_ok() {} });
+
+        let lib = Library::load().unwrap();
+        for f in lib.data.vendors.iter().flat_map(|v| &v.families) {
+            let models = f.models.iter().filter(|m| !m.io.is_empty());
+            for m in models {
+                let driver = f.driver.as_deref().and_then(otc_drivers::by_id);
+                let driver = driver.unwrap_or_else(|| panic!("{} has no driver", m.id));
+                let mut ep = Endpoint::new("127.0.0.1");
+                ep.port = Some(port);
+                ep.timeout = Duration::from_millis(50);
+                ep.options = f.driver_options.clone();
+                let error = driver.read_io(&ep, &m.io).await.unwrap_err();
+                let refused = matches!(
+                    error,
+                    DriverError::Precondition(_) | DriverError::Unsupported(_)
+                );
+                assert!(!refused, "{}: {error}", m.id);
             }
         }
     }

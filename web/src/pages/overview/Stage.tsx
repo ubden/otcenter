@@ -1,4 +1,13 @@
-import { type PointerEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useViewTransitionState } from 'react-router'
 import type { Entry } from '../../api/queries'
@@ -6,8 +15,9 @@ import type { Area, Device, DeviceStatus } from '../../api/types'
 import { MARGIN } from '../../drawings'
 import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
-import { DeviceArt, Mark, type Shown, STATE_COLOR } from '../../ui/device'
+import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, URGENCY } from '../../ui/device'
 import { StageSurface } from '../../ui/stage'
+import { useFlow } from '../library/flow'
 import { CloserLook } from './CloserLook'
 
 export interface Row {
@@ -24,7 +34,6 @@ const TALLEST = 232
 /** Devices this far outside the view are drawn already. */
 const AHEAD = 400
 
-const alarming = (c: Shown) => c === 'fault' || c === 'offline' || c === 'warning'
 const size = (r: Row) => ({
   w: (r.entry?.model.size.width ?? 60) + 2 * MARGIN,
   h: (r.entry?.model.size.height ?? 60) + 2 * MARGIN,
@@ -62,9 +71,10 @@ function build(groups: { area: Area; list: Row[] }[], scale: number) {
 export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; children: ReactNode }) {
   const [near, setNear] = useState<string>()
   /** The device that is on its way between the rail and the front. */
-  const [moving, setMoving] = useState<string>()
+  const [moving, flow] = useFlow<string>()
   const box = useRef<HTMLElement>(null)
   const [tall, setTall] = useState(0)
+  const back = useRef<Back>(undefined)
   const wall = useMemo(
     () =>
       areas.map((area) => ({ area, list: rows.filter((r) => r.d.area_id === area.id) })).filter((x) => x.list.length),
@@ -74,24 +84,20 @@ export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; c
   const index = order.findIndex((r) => r.d.id === near)
   const chosen = order[index]
 
-  /** Lets the browser carry the drawing from its old place to the new one. */
-  const glide = (id: string | undefined, next: string | undefined) => {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (still || !document.startViewTransition) return setNear(next)
-    flushSync(() => setMoving(id))
-    document.startViewTransition(() => flushSync(() => setNear(next))).finished.finally(() => setMoving(undefined))
-  }
+  const glide = (id: string | undefined, next: string | undefined) => flow(id, () => flushSync(() => setNear(next)))
 
   return (
     <StageSurface ref={box} alert={rows.some((r) => alarming(r.c))}>
       {chosen ? (
         <CloserLook
-          key={chosen.d.id}
           row={chosen}
           tall={tall}
           place={`${index + 1} / ${order.length}`}
           onStep={(by) => glide(undefined, order[(index + by + order.length) % order.length]?.d.id)}
-          onClose={() => glide(chosen.d.id, undefined)}
+          onClose={() => {
+            back.current = { left: back.current?.left ?? 0, id: chosen.d.id }
+            glide(chosen.d.id, undefined)
+          }}
         />
       ) : (
         <div className="relative pt-7 pb-6 sm:pt-9">
@@ -99,9 +105,11 @@ export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; c
           <Wall
             groups={wall}
             moving={moving}
-            onPick={(id) => {
+            back={back}
+            onPick={(id, left) => {
               // What stands below the stage keeps its place.
               setTall(box.current?.offsetHeight ?? 0)
+              back.current = { left, id }
               glide(id, id)
             }}
           />
@@ -111,14 +119,22 @@ export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; c
   )
 }
 
+/** The device that steps back into its place, and where the wall was scrolled to. */
+interface Back {
+  id: string
+  left: number
+}
+
 function Wall({
   groups,
   moving,
+  back,
   onPick,
 }: {
   groups: { area: Area; list: Row[] }[]
   moving?: string
-  onPick: (id: string) => void
+  back: RefObject<Back | undefined>
+  onPick: (id: string, left: number) => void
 }) {
   const view = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState(0)
@@ -144,14 +160,23 @@ function Wall({
     return { ...build(groups, scale), scale, tall: highest * scale }
   }, [groups, room])
 
-  // Whoever opens the page sees the device in trouble without searching.
+  // Whoever opens the page sees the device in trouble without searching, whoever comes back the one just left.
   const looked = useRef(false)
-  useEffect(() => {
-    if (looked.current || !room) return
+  useLayoutEffect(() => {
+    const el = view.current
+    if (looked.current || !room || !el) return
     looked.current = true
-    const first = sections.flatMap((s) => s.items).find((i) => alarming(i.row.c))
-    if (first && first.x + first.w > room - 64) view.current?.scrollTo({ left: first.x - room / 2 + first.w / 2 })
-  }, [sections, room])
+    const id = back.current?.id
+    const items = sections.flatMap((s) => s.items)
+    const first = id
+      ? items.find((i) => i.row.d.id === id)
+      : items.filter((i) => alarming(i.row.c)).sort((a, b) => URGENCY.indexOf(a.row.c) - URGENCY.indexOf(b.row.c))[0]
+    if (!first) return
+    el.scrollLeft = back.current?.left ?? 0
+    if (first.x < el.scrollLeft || first.x + first.w > el.scrollLeft + room - 64)
+      el.scrollLeft = first.x - room / 2 + first.w / 2
+    setLeft(el.scrollLeft)
+  }, [sections, room, back])
 
   const visible = (x: number, w: number) => x + w > left - AHEAD && x < left + room + AHEAD
   const wide = total > room - 64
@@ -216,7 +241,8 @@ function Wall({
                           tall={tall}
                           order={i}
                           moving={moving === item.row.d.id}
-                          onPick={onPick}
+                          back={back}
+                          onPick={(id) => onPick(id, left)}
                         />
                       ),
                   )}
@@ -246,16 +272,31 @@ function OnRail({
   tall,
   order,
   moving,
+  back,
   onPick,
-}: Placed & { scale: number; tall: number; order: number; moving: boolean; onPick: (id: string) => void }) {
+}: Placed & {
+  scale: number
+  tall: number
+  order: number
+  moving: boolean
+  back: RefObject<Back | undefined>
+  onPick: (id: string) => void
+}) {
   const { t } = useI18n()
   const { d, s, c, entry } = row
+  const link = useRef<HTMLAnchorElement>(null)
+  useEffect(() => {
+    if (back.current?.id !== d.id) return
+    back.current = undefined
+    link.current?.focus({ preventScroll: true })
+  }, [back, d.id])
   const alarm = alarming(c)
   // Coming back from the page of the device, its drawing returns to the rail.
   const leaving = useViewTransitionState(`/cihaz/${d.id}`)
   const timed = !alarm && c !== 'none' && c !== 'unknown' && s?.latency_ms != null
   return (
     <Link
+      ref={link}
       to={`/cihaz/${d.id}`}
       draggable={false}
       onClick={(e) => {

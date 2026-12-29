@@ -1,0 +1,225 @@
+{
+  "vendor": {
+    "id": "onlogic",
+    "name": "OnLogic",
+    "country": {
+      "tr": "ABD",
+      "en": "USA"
+    }
+  },
+  "families": [
+    {
+      "id": "onlogic.factor",
+      "name": "Factor 200",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Raspberry Pi modüllü, fansız küçük endüstriyel bilgisayar. Raya veya duvara takılır; iki Ethernet girişi ve bir seri klemensi vardır.",
+        "en": "Small fanless industrial computer with a Raspberry Pi module for the DIN rail or the wall. It has two Ethernet ports and one serial terminal."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "İşletim sisteminde açılmış olmalıdır.",
+            "en": "Has to be enabled in the operating system."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Raspberry Pi OS: remote access (SSH)",
+          "url": "https://www.raspberrypi.com/documentation/computers/remote-access.html"
+        },
+        {
+          "title": "FR201 product page",
+          "url": "https://www.onlogic.com/store/fr201/"
+        },
+        {
+          "title": "FR201 manual",
+          "url": "https://support.onlogic.com/product-documentation/industrial-products/factor-fr200-series/fr201"
+        }
+      ],
+      "models": [
+        {
+          "id": "onlogic.factor.fr201",
+          "name": "Factor 201",
+          "order_code": "FR201",
+          "size": {
+            "width": 129,
+            "height": 111.5,
+            "depth": 38,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN 2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB 3.0"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB 2.0"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "CONFIG"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "chip": "BCM2711 (Compute Module 4)",
+          "memory": "≤ 8 GB RAM, ≤ 32 GB eMMC",
+          "radio": "Wi-Fi, Bluetooth*",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "power (3 pins)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "chassis / earth",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "12-24V",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "COM (5 pins)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "TX- / D-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "RX-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "RX / TX+ / D+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "TX / RX+",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "onlogic-factor",
+            "params": {}
+          },
+          "note": {
+            "tr": "*Kablosuz bağlantı isteğe bağlıdır. COM klemensi RS232, RS422 veya RS485 olarak ayarlanır. Ölçü takılı klemensleri de içerir; kasa 129 × 102,5 mm.",
+            "en": "*Wireless is optional. The COM terminal is set to RS232, RS422 or RS485. The size includes the plugged terminals; the housing is 129 × 102.5 mm."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler üreticinin kendi sürücüsüyle okunur; OTCenter bunu henüz desteklemez.",
+            "en": "The terminals are read through a driver of the manufacturer, which OTCenter does not support yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    }
+  ]
+}

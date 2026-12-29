@@ -40,7 +40,7 @@ pub(crate) fn enum_from<T: DeserializeOwned>(s: String) -> rusqlite::Result<T> {
     })
 }
 
-fn json<T: DeserializeOwned>(s: String) -> rusqlite::Result<T> {
+pub(crate) fn json<T: DeserializeOwned>(s: String) -> rusqlite::Result<T> {
     serde_json::from_str(&s).map_err(|e| {
         rusqlite::Error::FromSqlConversionFailure(0, rusqlite::types::Type::Text, Box::new(e))
     })
@@ -78,6 +78,16 @@ pub fn status(c: &Connection, device_id: &str) -> StoreResult<Option<DeviceStatu
         row,
     )
     .optional()?)
+}
+
+/// The device is asked again who it is at the next check. For a change that OTCenter made
+/// itself, and that is therefore no news.
+pub fn forget_identity(c: &Connection, device_id: &str) -> StoreResult<()> {
+    c.execute(
+        "UPDATE device_status SET identity = NULL WHERE device_id = ?1",
+        [device_id],
+    )?;
+    Ok(())
 }
 
 /// Stores the state and one history point.

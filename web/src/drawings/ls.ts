@@ -13,6 +13,7 @@ import {
   led,
   ledColumn,
   line,
+  part,
   path,
   portCount,
   railClip,
@@ -68,11 +69,12 @@ const redTag = (x: number, y: number, w: number, h: number) =>
     max: w - 1.6,
   })
 
-/** Channel lamps with their hexadecimal numbers above. They are never lit: their state is not read. */
+/** Channel lamps with their hexadecimal numbers above. */
 const channels = (
   x: number,
   y: number,
   count: number,
+  side: 'in' | 'out',
   o: { perRow: number; pitch: number; row?: number; color?: string; off?: string },
 ) =>
   each(count, (i) => {
@@ -81,7 +83,7 @@ const channels = (
     const number = (i % 16).toString(16).toUpperCase()
     return (
       label(cx, cy - 1.1, number, { size: 1.5, color: o.color ?? INK, anchor: 'middle' }) +
-      led(cx, cy, false, 'green', { r: Math.min(0.7, o.pitch * 0.3), off: o.off })
+      led(cx, cy, false, 'green', { r: Math.min(0.7, o.pitch * 0.3), off: o.off, io: [side, i] })
     )
   })
 
@@ -197,9 +199,9 @@ function blockUnit(s: Scene, series: string) {
       .join('') +
     box(w * 0.425, 18.6, w * 0.44, h - 43, { fill: '#2B3C45', r: 1 }) +
     label(x - 2.2, 26.6, 'IN', { size: 1.9, color: '#86CBE6', anchor: 'end', weight: 700 }) +
-    channels(x, 26.6, di, { perRow, pitch, row: 5.6, color: WHITE, off: '#7B878E' }) +
+    channels(x, 26.6, di, 'in', { perRow, pitch, row: 5.6, color: WHITE, off: '#7B878E' }) +
     label(x - 2.2, outY, 'OUT', { size: 1.9, color: '#86CBE6', anchor: 'end', weight: 700 }) +
-    channels(x, outY, dq, { perRow, pitch, row: 5.6, color: WHITE, off: '#7B878E' }) +
+    channels(x, outY, dq, 'out', { perRow, pitch, row: 5.6, color: WHITE, off: '#7B878E' }) +
     label(w * 0.86, h - 18.4, 'LS', { size: 4, color: WHITE, weight: 700, anchor: 'end' }) +
     cover(w * 0.885, 21, w * 0.085, h - 42, '#334852') +
     vents(w * 0.885 + 1.4, 25, w * 0.085 - 2.8, h - 50, 9)
@@ -321,7 +323,11 @@ const xbmH: Template = ({ w, h, model, lamps, param }) => {
       each(8, (c) => {
         const channel = (r % 2) * 8 + c
         return channel < (r < 2 ? di : dq)
-          ? led(w - 21 + c * 2.6, 6.8 + r * 2.7, false, 'green', { r: 0.6, off: '#4F585E' })
+          ? led(w - 21 + c * 2.6, 6.8 + r * 2.7, false, 'green', {
+              r: 0.6,
+              off: '#4F585E',
+              io: [r < 2 ? 'in' : 'out', channel],
+            })
           : ''
       }),
     ) +
@@ -396,9 +402,9 @@ function xgbBlock(s: Scene) {
     ledColumn(name + 1.4, band + 16, 5.2, threeLamps(lamps), { size: 2.1, w: 2.6, h: 1.5, color: '#14181A' }) +
     box(field, band + 1.6, fieldW, h - 2 * band - 3.2, { fill: '#6F7573', r: 0.8 }) +
     label(from - 1.6, band + 6.6, 'IN', { size: 1.7, color: WHITE, anchor: 'end', weight: 700 }) +
-    channels(from, band + 6.6, di, { perRow, pitch, color: WHITE, off: '#525A5A' }) +
+    channels(from, band + 6.6, di, 'in', { perRow, pitch, color: WHITE, off: '#525A5A' }) +
     label(from - 1.6, h - band - 10.4, 'OUT', { size: 1.7, color: WHITE, anchor: 'end', weight: 700 }) +
-    channels(from, h - band - 10.4, dq, { perRow, pitch, color: WHITE, off: '#525A5A' }) +
+    channels(from, h - band - 10.4, dq, 'out', { perRow, pitch, color: WHITE, off: '#525A5A' }) +
     each(slots, (i) => {
       const sw = (w * 0.19) / slots
       return cover(w * 0.7 + i * sw, band + 2, sw - 1, h - 2 * band - 11, '#A3A7A5')
@@ -434,9 +440,9 @@ function xgbUltimate(s: Scene) {
       })
       .join('') +
     label(w * 0.61, 5.6, 'IN', { size: 1.9, color: WHITE, anchor: 'end' }) +
-    channels(w * 0.62, 5.2, di, { perRow: 16, pitch: 4, color: WHITE, off: '#4F585E' }) +
+    channels(w * 0.62, 5.2, di, 'in', { perRow: 16, pitch: 4, color: WHITE, off: '#4F585E' }) +
     label(w * 0.61, 11, 'OUT', { size: 1.9, color: WHITE, anchor: 'end' }) +
-    channels(w * 0.62, 10.6, dq, { perRow: 16, pitch: 4, color: WHITE, off: '#4F585E' }) +
+    channels(w * 0.62, 10.6, dq, 'out', { perRow: 16, pitch: 4, color: WHITE, off: '#4F585E' }) +
     cover(w * 0.39, h * 0.17, w * 0.23, h * 0.33, '#696D72') +
     openMark(w * 0.39 + 2.4, h * 0.17 + 5.4, WHITE, 2.4) +
     label(w * 0.39 + 2.4, h * 0.5 - 8, 'MODE S/W', { size: 2, color: WHITE }) +
@@ -687,17 +693,20 @@ const xpKeys: Template = (s) => {
     label(8, 10, 'XGT', { size: 4.4, color: '#2B3137', weight: 700 }) +
     label(w - 8, 10, 'LS', { size: 4, color: '#2B3137', weight: 700, anchor: 'end' }) +
     recess(x - 4, y - 4, lw + 8, lh + 8, '#23282C', 1.4) +
-    box(x, y, lw, lh, { fill: lit ? '#9DBB3C' : '#4F5A3A', r: 0.5 }) +
-    (lit
-      ? box(x + 3, y + 3, lw * 0.44, 3, { fill: '#27330F' }) +
-        each(3, (i) => box(x + 3, y + 10 + i * 6, lw * (0.34 - i * 0.05), 2.4, { fill: '#27330F', opacity: 0.8 })) +
-        each(3, (i) =>
-          box(x + lw * 0.56, y + 9.6 + i * 6, lw * 0.38, 3.2, { stroke: '#27330F', sw: 0.35, opacity: 0.8 }),
-        ) +
-        each(3, (i) =>
-          box(x + lw * 0.56, y + 9.6 + i * 6, lw * (0.28 - i * 0.07), 3.2, { fill: '#27330F', opacity: 0.8 }),
-        )
-      : '') +
+    part(
+      'screen',
+      box(x, y, lw, lh, { fill: lit ? '#9DBB3C' : '#4F5A3A', r: 0.5 }) +
+        (lit
+          ? box(x + 3, y + 3, lw * 0.44, 3, { fill: '#27330F' }) +
+            each(3, (i) => box(x + 3, y + 10 + i * 6, lw * (0.34 - i * 0.05), 2.4, { fill: '#27330F', opacity: 0.8 })) +
+            each(3, (i) =>
+              box(x + lw * 0.56, y + 9.6 + i * 6, lw * 0.38, 3.2, { stroke: '#27330F', sw: 0.35, opacity: 0.8 }),
+            ) +
+            each(3, (i) =>
+              box(x + lw * 0.56, y + 9.6 + i * 6, lw * (0.28 - i * 0.07), 3.2, { fill: '#27330F', opacity: 0.8 }),
+            )
+          : ''),
+    ) +
     each(4, (i) => roundKey(i < 2 ? 12 : w - 12, h * (i % 2 ? 0.55 : 0.29), 5, '#59626A', `F${i + 1}`, WHITE)) +
     bottom.map(([text, fill, color], i) => roundKey(8 + (i + 0.5) * step, h * 0.84, 5, fill, text, color)).join('') +
     panelLamp(w / 2, 8.4, 1, lamps)

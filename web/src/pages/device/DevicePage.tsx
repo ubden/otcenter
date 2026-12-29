@@ -9,47 +9,63 @@ import {
   useChange,
   useDevices,
   useDrivers,
-  useEvents,
   useLibrary,
+  useRetry,
   useStatuses,
 } from '../../api/queries'
 import type { Device, DeviceStatus } from '../../api/types'
-import { useI18n } from '../../i18n'
+import { type Key, useI18n } from '../../i18n'
 import { fold } from '../../text'
 import { Button, Confirm, cx, Empty, Facts, Heading, IconButton, Loading, Tabs } from '../../ui/base'
-import { DeviceArt, Mark, shown } from '../../ui/device'
-import { StageSurface } from '../../ui/stage'
+import { DeviceArt, Mark, type Shown, shown } from '../../ui/device'
+import { Failed } from '../../ui/Failed'
+import { StageLoading, StageSurface } from '../../ui/stage'
 import { Timeline } from '../../ui/Timeline'
 import { ModelDetails } from '../Library'
+import { CardsTab, useHasCards } from './cards/CardsTab'
 import { DeviceForm } from './DeviceForm'
 import { DeviceHero } from './DeviceHero'
 import { HistoryTab } from './HistoryTab'
+import { PinsTab, useReadsPins } from './pins/PinsTab'
 import { ResponseChart } from './ResponseChart'
 import { hasScreen, ScreenTab } from './ScreenTab'
 
-type Tab = 'status' | 'screen' | 'history' | 'connection' | 'model'
+const TABS = ['status', 'pins', 'screen', 'history', 'cards', 'connection', 'model'] as const
+type Tab = (typeof TABS)[number]
 
 export function DevicePage() {
   const { id = '' } = useParams()
   const { t, error: errorText } = useI18n()
   const go = useNavigate()
   const [params, setParams] = useSearchParams()
-  const tab = (params.get('sekme') ?? 'status') as Tab
-  const devices = useDevices().data
+  const tab = TABS.find((x) => x === params.get('sekme')) ?? 'status'
+  const { data: devices, error } = useDevices()
+  const retry = useRetry()
   const device = devices?.find((d) => d.id === id)
   const status = useStatuses().get(id)
   const lib = useLibrary()
   const engineer = useCan('engineer')
+  const readsPins = useReadsPins(device)
+  const hasCards = useHasCards(device, device && lib.byId.get(device.model_id))
   const [editing, setEditing] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const remove = useChange(() => api('DELETE', `/devices/${id}`), 'devices', 'placements')
 
-  if (!devices || !lib.ready) return <Loading />
+  if (!devices || !lib.ready) {
+    const failed = error ?? lib.error
+    if (failed) return <Failed error={failed} onRetry={retry} />
+    return (
+      <>
+        <StageLoading className={tab === 'status' ? 'min-h-[500px]' : 'min-h-52'} />
+        <Loading />
+      </>
+    )
+  }
   if (!device) {
     return (
       <Empty title={t('err_not_found')}>
-        <Link to="/cihazlar" className="text-accent hover:underline">
-          {t('nav_devices')}
+        <Link to="/cihazlar" className="font-medium text-accent hover:underline">
+          {t('look_close')}
         </Link>
       </Empty>
     )
@@ -86,8 +102,10 @@ export function DevicePage() {
               onChange={(v) => setParams({ sekme: v }, { replace: true, viewTransition: true })}
               tabs={[
                 { value: 'status', label: t('tab_status') },
+                ...(readsPins ? [{ value: 'pins' as const, label: t('tab_pins') }] : []),
                 ...(hasScreen(entry) ? [{ value: 'screen' as const, label: t('tab_screen') }] : []),
                 { value: 'history', label: t('tab_history') },
+                ...(hasCards ? [{ value: 'cards' as const, label: t('tab_cards') }] : []),
                 { value: 'connection', label: t('tab_connection') },
                 { value: 'model', label: t('tab_model') },
               ]}
@@ -95,10 +113,12 @@ export function DevicePage() {
           </div>
         </div>
       </StageSurface>
-      <div className="px-5 py-8 sm:px-8">
+      <div role="tabpanel" aria-label={t(`tab_${tab}`)} className="px-5 py-8 sm:px-8">
         {tab === 'status' && <StatusTab device={device} status={status} picked={entry && fullName(entry)} />}
+        {tab === 'pins' && <PinsTab key={device.id} device={device} status={status} model={entry?.model} />}
         {tab === 'screen' && <ScreenTab device={device} entry={entry} />}
         {tab === 'history' && <HistoryTab device={device} />}
+        {tab === 'cards' && <CardsTab key={device.id} device={device} entry={entry} />}
         {tab === 'connection' && <ConnectionTab device={device} status={status} entry={entry} />}
         {tab === 'model' && entry && (
           <div className="max-w-4xl">
@@ -124,6 +144,17 @@ export function DevicePage() {
 
 const IDENTITY = ['vendor', 'model', 'order_code', 'serial', 'firmware', 'hardware', 'name'] as const
 
+/** What an empty list of findings means depends on whether OTCenter could look. */
+const NO_FINDINGS = {
+  ok: 'findings_none',
+  warning: 'findings_none',
+  fault: 'findings_none',
+  reachable: 'findings_unseen',
+  offline: 'findings_silent',
+  unknown: 'c_unknown',
+  none: 'findings_unwatched',
+} as const satisfies Record<Shown, Key>
+
 /** True when the name the device gives for itself does not fit the chosen model. */
 function differs(seen: string, picked: string) {
   const plain = (s: string) => fold(s).replace(/[^a-z0-9]/g, '')
@@ -132,8 +163,9 @@ function differs(seen: string, picked: string) {
 }
 
 function StatusTab({ device, status, picked }: { device: Device; status?: DeviceStatus; picked?: string }) {
-  const { t, text } = useI18n()
-  const events = useEvents(device.id, 20).data ?? []
+  const { t, text, duration, locale } = useI18n()
+  const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+  const c = shown(device, status)
   const id = status?.identity
   const facts = IDENTITY.map((k) => [t(`id_${k}`), id?.[k]] as [string, string | null | undefined]).filter(([, v]) => v)
   return (
@@ -156,7 +188,7 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
               ))}
             </ul>
           ) : (
-            <p className="text-ink-2">{status?.last_seen ? t('findings_none') : t('never_seen')}</p>
+            <p className="text-ink-2">{t(NO_FINDINGS[c])}</p>
           )}
         </section>
         <section>
@@ -165,13 +197,19 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
         </section>
         <section>
           <Heading>{t('nav_events')}</Heading>
-          <Timeline events={events} hideDevice />
+          <Timeline device={device.id} limit={20} />
         </section>
       </div>
       <div className="flex min-w-0 flex-col gap-12">
         <section>
           <Heading>{t('identity')}</Heading>
-          {facts.length ? <Facts rows={facts} /> : <p className="text-ink-2">{t('identity_none')}</p>}
+          {facts.length ? (
+            <Facts rows={facts} />
+          ) : (
+            <p className="text-ink-2">
+              {t(status?.last_seen ? 'identity_none' : c === 'none' ? 'findings_unwatched' : 'identity_unseen')}
+            </p>
+          )}
           {id?.model && picked && differs(id.model, picked) && (
             <p className="mt-4 flex gap-2.5 rounded-xl bg-warn-soft px-4 py-3 text-[13px]">
               <Mark c="warning" className="mt-0.5" />
@@ -186,7 +224,7 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
               rows={status.metrics.map((m) => [
                 text(m.label),
                 <span key={m.id} className="font-medium tabular-nums">
-                  {m.value} {m.unit}
+                  {m.unit === 's' && m.value >= 60 ? duration(m.value * 1000) : `${amount.format(m.value)} ${m.unit}`}
                 </span>,
               ])}
             />
@@ -226,9 +264,9 @@ function ConnectionTab({ device, status, entry }: { device: Device; status?: Dev
           OTCenter
         </span>
         <span className="min-w-0 flex-1 text-center">
-          <span className="block truncate font-medium">
+          <span className="block font-medium text-balance">
             {driver?.name ?? t('no_monitoring')}
-            {port ? <span className="font-mono text-[13px] text-ink-3"> :{port}</span> : null}
+            {port ? <span className="font-mono text-[13px] whitespace-nowrap text-ink-3"> :{port}</span> : null}
           </span>
           <span
             className={cx(
@@ -259,7 +297,7 @@ function ConnectionTab({ device, status, entry }: { device: Device; status?: Dev
         </span>
       </section>
       <Facts rows={rows} />
-      <p className="mt-4 text-[13px] text-ink-2">{t('read_only_note')}</p>
+      {driver && <p className="mt-4 text-[13px] text-ink-2">{t('read_only_note')}</p>}
     </div>
   )
 }

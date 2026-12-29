@@ -13,6 +13,9 @@ export const shown = (d: Device, s: DeviceStatus | undefined): Shown =>
 export const URGENCY: Shown[] = ['fault', 'offline', 'warning', 'unknown', 'reachable', 'ok', 'none']
 export const worst = (list: Shown[]): Shown => URGENCY.find((c) => list.includes(c)) ?? 'none'
 
+/** Whether a device needs somebody. Every page counts by this. */
+export const alarming = (c: Shown) => c === 'fault' || c === 'offline' || c === 'warning'
+
 export const STATE_COLOR: Record<Shown, string> = {
   ok: 'text-ok',
   reachable: 'text-ink-3',
@@ -21,6 +24,15 @@ export const STATE_COLOR: Record<Shown, string> = {
   offline: 'text-offline',
   unknown: 'text-ink-3',
   none: 'text-ink-3',
+}
+
+/** Why a device is in its state: what it reports itself, or why it does not answer. */
+export function useReason() {
+  const { t, text } = useI18n()
+  return (s: DeviceStatus | undefined) => {
+    const found = s?.diagnostics.find((x) => x.severity !== 'info')
+    return found ? text(found.text) : s?.error_kind ? t(`err_device_${s.error_kind}`) : ''
+  }
 }
 
 /** Every state has its own shape, so colour is never the only signal. */

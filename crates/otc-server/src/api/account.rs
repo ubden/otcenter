@@ -5,8 +5,8 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use otc_store::{
-    Role, User, audit, create_user, end_session, start_session, update_user, user, users,
-    verify_login,
+    Account, Role, StoreError, User, accounts, audit, create_user, delete_user, end_session,
+    start_session, update_user, user, verify_login,
 };
 use serde::Deserialize;
 use serde_json::json;
@@ -101,8 +101,8 @@ pub async fn change_own_password(
         .into_response())
 }
 
-pub async fn list(State(app): State<App>, _: Admin) -> ApiResult<Json<Vec<User>>> {
-    Ok(Json(app.db.run(|c| users(c)).await?))
+pub async fn list(State(app): State<App>, _: Admin) -> ApiResult<Json<Vec<Account>>> {
+    Ok(Json(app.db.run(|c| accounts(c)).await?))
 }
 
 #[derive(Deserialize, TS)]
@@ -164,6 +164,29 @@ pub async fn update(
         })
         .await?;
     Ok(Json(changed))
+}
+
+pub async fn remove(
+    State(app): State<App>,
+    Admin(me): Admin,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    app.db
+        .run(move |c| {
+            if id == me.id {
+                return Err(StoreError::Conflict("own_account"));
+            }
+            let gone = delete_user(c, &id)?;
+            audit(
+                c,
+                &me.username,
+                "user.delete",
+                &gone.username,
+                json!({ "name": gone.name, "role": gone.role }),
+            )
+        })
+        .await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[derive(Deserialize, TS)]

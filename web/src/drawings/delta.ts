@@ -23,6 +23,7 @@ import {
   seam,
   statusLed,
   type Template,
+  type Terminal,
   terminals,
   usb,
   vents,
@@ -145,6 +146,8 @@ const letterTag = (x: number, y: number, text: string, s: { fill?: string; color
 
 const points = (m: Model) => m.name.match(/\d+/)?.[0] ?? ''
 const octal = (letter: string, count: number) => Array.from({ length: count }, (_, i) => letter + i.toString(8))
+/** The DVP counts in octal: X10 comes after X7. */
+const terminalOf = (name: string): Terminal => [/^[XI]/.test(name) ? 'in' : 'out', Number.parseInt(name.slice(1), 8)]
 const chunk = <T>(list: T[], size: number) =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size))
 
@@ -202,7 +205,11 @@ function plugColumn(
               line(x + w * 0.76 - r * 0.6, cy + r * 0.4, x + w * 0.76 + r * 0.6, cy - r * 0.4, '#3F4A44', 0.35) +
               label(mark, cy + size * 0.36, name, { size, color: PRINT, anchor: side === 'left' ? 'end' : 'start' }) +
               (dots && /^[XY]/.test(name)
-                ? led(side === 'left' ? x + w + 1.4 : x - 1.4, cy, false, 'red', { r: 0.55, off: POINT })
+                ? led(side === 'left' ? x + w + 1.4 : x - 1.4, cy, false, 'red', {
+                    r: 0.55,
+                    off: POINT,
+                    io: terminalOf(name),
+                  })
                 : '')
             )
           })
@@ -232,7 +239,7 @@ function pointMatrix(x: number, y: number, w: number, h: number, di: number, dq:
     head(0, inputs, 'IN') +
     head(inputs, columns.length - inputs, 'OUT') +
     columns
-      .map(({ names }, c) => {
+      .map(({ names, out }, c) => {
         const cx = x0 + (c + 0.5) * step
         return names
           .map((name, i) => {
@@ -243,7 +250,12 @@ function pointMatrix(x: number, y: number, w: number, h: number, di: number, dq:
                   ? ''
                   : label(x + 1.8, cy + 0.6, name, { size: 1.7, color: '#C9CED1', anchor: 'middle' })
                 : label(cx - 0.2, cy + 0.6, name, { size: 1.6, color: '#C9CED1', anchor: 'end' })) +
-              led(shared ? cx : cx + 1, cy, false, 'red', { w: shared ? 1.8 : 1.5, h: 1, off: POINT })
+              led(shared ? cx : cx + 1, cy, false, 'red', {
+                w: shared ? 1.8 : 1.5,
+                h: 1,
+                off: POINT,
+                io: out ? ['out', (c - inputs) * 8 + i] : ['in', c * 8 + i],
+              })
             )
           })
           .join('')
@@ -514,15 +526,20 @@ function pointRows(
   const group8 = Math.min((w - 5) / perLine, 29)
   const step = (group8 - 3.4) / 8
   const left = x + w - 5 - perLine * group8
-  const block = (count: number, top: number, name: string) =>
-    label(left, top + 0.8, name, { size: 2.1, color, weight: 700 }) +
+  const block = (count: number, top: number, side: 'in' | 'out') =>
+    label(left, top + 0.8, side.toUpperCase(), { size: 2.1, color, weight: 700 }) +
     each(count, (i) => {
       const k = Math.floor(i / 8)
       const gx = left + 5 + (k % perLine) * group8
       const cy = top + Math.floor(k / perLine) * pitch
       return (
         (i % 8 ? '' : label(gx + 2.6, cy + 0.6, (k * 8).toString(8), { size: 1.6, color, anchor: 'end' })) +
-        led(gx + 3.4 + (i % 8) * step + step / 2, cy, false, 'red', { w: Math.min(step * 0.66, 2.1), h: 1.3, off })
+        led(gx + 3.4 + (i % 8) * step + step / 2, cy, false, 'red', {
+          w: Math.min(step * 0.66, 2.1),
+          h: 1.3,
+          off,
+          io: [side, i],
+        })
       )
     })
   return (
@@ -533,8 +550,8 @@ function pointRows(
         anchor: 'middle',
       }),
     ) +
-    block(di, y + 3.6, 'IN') +
-    block(dq, y + 3.6 + (lines(di, perLine) + 0.4) * pitch, 'OUT')
+    block(di, y + 3.6, 'in') +
+    block(dq, y + 3.6 + (lines(di, perLine) + 0.4) * pitch, 'out')
   )
 }
 
@@ -1035,6 +1052,7 @@ const mc: Template = ({ w, h, model, lamps, param }) => {
               w: 2.4,
               h: 1.2,
               off: '#8D959A',
+              io: terminalOf(name),
             })
           : '',
       )
@@ -1069,12 +1087,12 @@ function asFront(s: Scene) {
   const di = model.digital_inputs ?? 0
   const dq = model.digital_outputs ?? 0
   const row = 3.15
-  const column = (x: number, count: number, name: string) =>
-    label(x, 33, name, { size: 1.9, color: INK, anchor: 'middle', weight: 700 }) +
+  const column = (x: number, count: number, side: 'in' | 'out') =>
+    label(x, 33, side.toUpperCase(), { size: 1.9, color: INK, anchor: 'middle', weight: 700 }) +
     each(
       count,
       (i) =>
-        led(x + 1.2, 35.6 + i * row, false, 'green', { w: 1.9, h: 1.2 }) +
+        led(x + 1.2, 35.6 + i * row, false, 'green', { w: 1.9, h: 1.2, io: [side, i] }) +
         label(x - 0.4, 36.2 + i * row, String(i), { size: 1.6, color: '#C6CBCE', anchor: 'end' }),
     )
   return (
@@ -1091,7 +1109,7 @@ function asFront(s: Scene) {
     box(6.4, 58.4, 9.4, 2.2, { fill: '#2C2E31', r: 1 }) +
     label(4.6, h - 21.6, 'Ethernet', { size: 1.9, color: INK }) +
     rj45(4.4, h - 20.6, { link: lamps.link, w: 14.6, h: 15 }) +
-    (di ? column(25.4, di, 'IN') + column(31, dq, 'OUT') : vents(23.4, 36, 8, 44, 11)) +
+    (di ? column(25.4, di, 'in') + column(31, dq, 'out') : vents(23.4, 36, 8, 44, 11)) +
     seam(34, 1, 34, h - 1)
   )
 }

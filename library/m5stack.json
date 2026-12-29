@@ -1,0 +1,4089 @@
+{
+  "vendor": {
+    "id": "m5stack",
+    "name": "M5Stack",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "m5stack.atom",
+      "name": "Atom",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "24 × 24 mm ölçüsünde, kutulu küçük ESP32 cihazları. Ön yüzün tamamı bir düğmedir; AtomS3 ve AtomS3R modellerinde düğmenin üstünde renkli ekran vardır.",
+        "en": "Small ESP32 devices in a case of 24 × 24 mm. The whole front is a button; on the AtomS3 and AtomS3R it carries a colour display."
+      },
+      "sources": [
+        {
+          "title": "ATOM Lite documentation",
+          "url": "https://docs.m5stack.com/en/core/ATOM%20Lite"
+        },
+        {
+          "title": "Pin map picture",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/673/C008_PinMap_01.jpg"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "AtomS3 Lite documentation",
+          "url": "https://docs.m5stack.com/en/core/AtomS3%20Lite"
+        },
+        {
+          "title": "Pin map picture",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/471/C124_PinMap_01.jpg"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "AtomS3 documentation",
+          "url": "https://docs.m5stack.com/en/core/AtomS3"
+        },
+        {
+          "title": "Pin map picture",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/472/C123_PinMap_01.jpg"
+        },
+        {
+          "title": "AtomS3R documentation",
+          "url": "https://docs.m5stack.com/en/core/AtomS3R"
+        },
+        {
+          "title": "Pin map picture",
+          "url": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1315/C126-V1B_AtomS3R_pinmap_note.png"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.atom.atom-lite",
+          "name": "ATOM Lite",
+          "order_code": "C008",
+          "size": {
+            "width": 24,
+            "height": 24,
+            "depth": 9.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            }
+          ],
+          "chip": "ESP32-PICO-D4",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "5 V (USB)",
+          "pins": [
+            {
+              "id": "left",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "G22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "G19",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "VSPIQ",
+                    "U0CTS",
+                    "EMAC_TXD0"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G23",
+                  "kind": "signal",
+                  "address": "GPIO23",
+                  "functions": [
+                    "VSPID",
+                    "HS1_STROBE"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "G33",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "G25",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "functions": [
+                    "ADC2_CH8",
+                    "DAC_1",
+                    "EMAC_RXD0"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-atom",
+            "params": {
+              "body": "#A3A6A9"
+            }
+          },
+          "note": {
+            "tr": "Pin yuvaları arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The pin sockets are on the back; the picture shows the front."
+          }
+        },
+        {
+          "id": "m5stack.atom.atoms3-lite",
+          "name": "AtomS3 Lite",
+          "order_code": "C124",
+          "size": {
+            "width": 24,
+            "height": 24,
+            "depth": 9.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "5 V (USB)",
+          "pins": [
+            {
+              "id": "left",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "G6",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "MTCK",
+                    "CLK_OUT3",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "G38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "FSPIWP",
+                    "SUBSPIWP"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-atom",
+            "params": {
+              "body": "#EDEEEF"
+            }
+          },
+          "note": {
+            "tr": "Pin yuvaları arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The pin sockets are on the back; the picture shows the front."
+          }
+        },
+        {
+          "id": "m5stack.atom.atoms3",
+          "name": "AtomS3",
+          "order_code": "C123",
+          "size": {
+            "width": 24,
+            "height": 24,
+            "depth": 12.9,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "5 V (USB)",
+          "pins": [
+            {
+              "id": "left",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "G6",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "MTCK",
+                    "CLK_OUT3",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "G38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "FSPIWP",
+                    "SUBSPIWP"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-atom",
+            "params": {
+              "body": "#EDEEEF",
+              "face": "screen"
+            }
+          },
+          "screen": {
+            "inches": 0.85,
+            "px_width": 128,
+            "px_height": 128
+          },
+          "note": {
+            "tr": "Pin yuvaları arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The pin sockets are on the back; the picture shows the front."
+          }
+        },
+        {
+          "id": "m5stack.atom.atoms3r",
+          "name": "AtomS3R",
+          "order_code": "C126",
+          "size": {
+            "width": 24,
+            "height": 24,
+            "depth": 12.9,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "8 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "5 V (USB)",
+          "pins": [
+            {
+              "id": "left",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "G6",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "MTCK",
+                    "CLK_OUT3",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "G38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "FSPIWP",
+                    "SUBSPIWP"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-atom",
+            "params": {
+              "body": "#C9CED1",
+              "face": "screen"
+            }
+          },
+          "screen": {
+            "inches": 0.85,
+            "px_width": 128,
+            "px_height": 128
+          },
+          "note": {
+            "tr": "Pin yuvaları arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The pin sockets are on the back; the picture shows the front."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.stick",
+      "name": "Stick",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Elde taşınan, pilli ve ekranlı ESP32 cihazı. Üst kenardaki yuvaya HAT ek kartları takılır.",
+        "en": "Handheld ESP32 device with a battery and a display. HAT add-on boards plug into the socket on its upper edge."
+      },
+      "sources": [
+        {
+          "title": "M5StickC PLUS2 documentation",
+          "url": "https://docs.m5stack.com/en/core/M5StickC%20PLUS2"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.stick.stickc-plus2",
+          "name": "M5StickC PLUS2",
+          "order_code": "K016-P2",
+          "size": {
+            "width": 24,
+            "height": 48,
+            "depth": 13.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "HAT"
+            }
+          ],
+          "chip": "ESP32-PICO-V3-02",
+          "memory": "8 MB flash, 2 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "5 V (USB), LiPo",
+          "pins": [
+            {
+              "id": "HAT",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V_OUT",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G36/G25",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 5,
+                  "name": "G0",
+                  "kind": "signal",
+                  "address": "GPIO0",
+                  "functions": [
+                    "ADC2_CH1",
+                    "TOUCH1",
+                    "CLK_OUT1",
+                    "EMAC_TX_CLK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 6,
+                  "name": "BAT",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 8,
+                  "name": "5V_IN",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G33",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-stick",
+            "params": {}
+          },
+          "screen": {
+            "inches": 1.14,
+            "px_width": 135,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "HAT yuvası üst kenardadır. Kablo bağlamadan önce pin sırasını cihazın üzerindeki yazıyla karşılaştırın.",
+            "en": "The HAT socket is on the upper edge. Compare the order of its pins with the print on the device before wiring."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.dial",
+      "name": "Dial",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Yuvarlak dokunmatik ekranlı, panele takılan döner düğme. Dış halka döner; ekranın arkasında 13,56 MHz kart okuyucu vardır.",
+        "en": "Rotary knob with a round touch display for mounting in a panel. The outer ring turns; behind the display is a 13.56 MHz card reader."
+      },
+      "sources": [
+        {
+          "title": "M5Stack Dial documentation",
+          "url": "https://docs.m5stack.com/en/core/M5Dial"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.dial.dial",
+          "name": "M5Stack Dial",
+          "order_code": "K130",
+          "size": {
+            "width": 51,
+            "height": 51,
+            "depth": 32.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.B"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "6-36 V DC, 5 V (USB)",
+          "pins": [
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "RTC_GPIO13",
+                    "TOUCH13",
+                    "ADC2_CH2",
+                    "FSPIQ",
+                    "FSPIIO7",
+                    "SUBSPIQ"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "RTC_GPIO15",
+                    "U0RTS",
+                    "ADC2_CH4",
+                    "XTAL_32K_P"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PORT.B",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-dial",
+            "params": {}
+          },
+          "screen": {
+            "inches": 1.28,
+            "px_width": 240,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "Besleme klemensi, USB ve portlar arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The supply terminal, USB and the ports are on the back; the picture shows the front."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.core",
+      "name": "Core",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "54 × 54 mm ölçüsünde, 2 inç ekranlı ESP32 denetleyicileri. Arkadaki M5-Bus üzerinden modüller üst üste takılır.",
+        "en": "ESP32 controllers of 54 × 54 mm with a 2 inch display. Modules stack on the M5-Bus at the back."
+      },
+      "sources": [
+        {
+          "title": "M5Stack Basic documentation",
+          "url": "https://docs.m5stack.com/en/core/basic"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "M5Stack Core2 documentation",
+          "url": "https://docs.m5stack.com/en/core/core2"
+        },
+        {
+          "title": "M5Stack CoreS3 documentation",
+          "url": "https://docs.m5stack.com/en/core/CoreS3"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.core.basic",
+          "name": "M5Stack Basic",
+          "order_code": "K001",
+          "size": {
+            "width": 54,
+            "height": 54,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "M5-Bus"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "5 V (USB), LiPo",
+          "pins": [
+            {
+              "id": "M5-Bus",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "G35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "ADC1_CH7",
+                    "VDET_2"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "G36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "RST",
+                  "kind": "control"
+                },
+                {
+                  "number": 7,
+                  "name": "G23",
+                  "kind": "signal",
+                  "address": "GPIO23",
+                  "functions": [
+                    "VSPID",
+                    "HS1_STROBE",
+                    "MOSI"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "G25",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "functions": [
+                    "ADC2_CH8",
+                    "DAC_1",
+                    "EMAC_RXD0"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "G19",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "VSPIQ",
+                    "U0CTS",
+                    "EMAC_TXD0",
+                    "MISO"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "G26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "G18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "VSPICLK",
+                    "HS1_DATA7",
+                    "SCK"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 13,
+                  "name": "G3",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2",
+                    "RXD0"
+                  ]
+                },
+                {
+                  "number": 14,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT3",
+                    "EMAC_RXD2",
+                    "TXD0"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "G16",
+                  "kind": "signal",
+                  "address": "GPIO16",
+                  "functions": [
+                    "U2RXD",
+                    "HS1_DATA4",
+                    "EMAC_CLK_OUT",
+                    "RXD2"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "U2TXD",
+                    "HS1_DATA5",
+                    "EMAC_CLK_OUT_180",
+                    "TXD2"
+                  ]
+                },
+                {
+                  "number": 17,
+                  "name": "G21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN",
+                    "SDA"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "G22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1",
+                    "SCL"
+                  ]
+                },
+                {
+                  "number": 19,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "ADC2_CH2",
+                    "TOUCH2",
+                    "HSPIWP",
+                    "HS2_DATA0"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 20,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "VSPICS0",
+                    "HS1_DATA6",
+                    "EMAC_RX_CLK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 21,
+                  "name": "G12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "ADC2_CH5",
+                    "TOUCH5",
+                    "MTDI",
+                    "HSPIQ",
+                    "HS2_DATA2",
+                    "EMAC_TXD3"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 22,
+                  "name": "G13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "ADC2_CH4",
+                    "TOUCH4",
+                    "MTCK",
+                    "HSPID",
+                    "HS2_DATA3",
+                    "EMAC_RX_ER"
+                  ]
+                },
+                {
+                  "number": 23,
+                  "name": "G15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 24,
+                  "name": "G0",
+                  "kind": "signal",
+                  "address": "GPIO0",
+                  "functions": [
+                    "ADC2_CH1",
+                    "TOUCH1",
+                    "CLK_OUT1",
+                    "EMAC_TX_CLK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 25,
+                  "name": "HPWR",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 26,
+                  "name": "G34",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "functions": [
+                    "ADC1_CH6",
+                    "VDET_1"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 27,
+                  "name": "HPWR",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 28,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 29,
+                  "name": "HPWR",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 30,
+                  "name": "BAT",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-core",
+            "params": {
+              "face": "basic"
+            }
+          },
+          "screen": {
+            "inches": 2,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "M5-Bus pinleri arka yüzdedir; resim ön yüzü gösterir.",
+            "en": "The M5-Bus pins are on the back; the picture shows the front."
+          }
+        },
+        {
+          "id": "m5stack.core.core2",
+          "name": "M5Stack Core2",
+          "order_code": "K010",
+          "size": {
+            "width": 54,
+            "height": 54,
+            "depth": 16.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "M5-Bus"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "5 V (USB), LiPo",
+          "pins": [
+            {
+              "id": "M5-Bus",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "G35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "ADC1_CH7",
+                    "VDET_2"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "G36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "RST",
+                  "kind": "control"
+                },
+                {
+                  "number": 7,
+                  "name": "G23",
+                  "kind": "signal",
+                  "address": "GPIO23",
+                  "functions": [
+                    "VSPID",
+                    "HS1_STROBE",
+                    "MOSI"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "G25",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "functions": [
+                    "ADC2_CH8",
+                    "DAC_1",
+                    "EMAC_RXD0"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "G38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "ADC1_CH2",
+                    "SENSOR_CAPN",
+                    "MISO"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 10,
+                  "name": "G26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "G18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "VSPICLK",
+                    "HS1_DATA7",
+                    "SCK"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 13,
+                  "name": "G3",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2",
+                    "RXD0"
+                  ]
+                },
+                {
+                  "number": 14,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT3",
+                    "EMAC_RXD2",
+                    "TXD0"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "G13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "ADC2_CH4",
+                    "TOUCH4",
+                    "MTCK",
+                    "HSPID",
+                    "HS2_DATA3",
+                    "EMAC_RX_ER",
+                    "RXD2"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "G14",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "ADC2_CH6",
+                    "TOUCH6",
+                    "MTMS",
+                    "HSPICLK",
+                    "HS2_CLK",
+                    "EMAC_TXD2",
+                    "TXD2"
+                  ]
+                },
+                {
+                  "number": 17,
+                  "name": "G21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN",
+                    "SDA"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "G22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1",
+                    "SCL"
+                  ]
+                },
+                {
+                  "number": 19,
+                  "name": "G32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ]
+                },
+                {
+                  "number": 20,
+                  "name": "G33",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ]
+                },
+                {
+                  "number": 21,
+                  "name": "G27",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "ADC2_CH7",
+                    "TOUCH7",
+                    "EMAC_RX_DV"
+                  ]
+                },
+                {
+                  "number": 22,
+                  "name": "G19",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "VSPIQ",
+                    "U0CTS",
+                    "EMAC_TXD0"
+                  ]
+                },
+                {
+                  "number": 23,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "ADC2_CH2",
+                    "TOUCH2",
+                    "HSPIWP",
+                    "HS2_DATA0",
+                    "I2S_DOUT"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 24,
+                  "name": "G0",
+                  "kind": "signal",
+                  "address": "GPIO0",
+                  "functions": [
+                    "ADC2_CH1",
+                    "TOUCH1",
+                    "CLK_OUT1",
+                    "EMAC_TX_CLK",
+                    "I2S_LRCK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 25,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 26,
+                  "name": "G34",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "functions": [
+                    "ADC1_CH6",
+                    "VDET_1",
+                    "I2S_DATA"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 27,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 28,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 29,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 30,
+                  "name": "BAT",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G33",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-core",
+            "params": {
+              "face": "core2"
+            }
+          },
+          "screen": {
+            "inches": 2,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "Ekranın altındaki üç kırmızı halka dokunmatik düğmedir. M5-Bus pinleri arka yüzdedir.",
+            "en": "The three red rings below the display are touch buttons. The M5-Bus pins are on the back."
+          }
+        },
+        {
+          "id": "m5stack.core.cores3",
+          "name": "M5Stack CoreS3",
+          "order_code": "K128",
+          "size": {
+            "width": 54,
+            "height": 69,
+            "depth": 31.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.B"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.C"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "M5-Bus"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "5 V (USB), 9-24 V DC",
+          "pins": [
+            {
+              "id": "M5-Bus",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "G10",
+                  "kind": "signal",
+                  "address": "GPIO10",
+                  "functions": [
+                    "RTC_GPIO10",
+                    "TOUCH10",
+                    "ADC1_CH9",
+                    "FSPICS0",
+                    "FSPIIO4",
+                    "SUBSPICS0"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "RST",
+                  "kind": "control"
+                },
+                {
+                  "number": 7,
+                  "name": "G37",
+                  "kind": "signal",
+                  "address": "GPIO37",
+                  "functions": [
+                    "SPIDQS",
+                    "FSPIQ",
+                    "SUBSPIQ",
+                    "MOSI"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "G35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "SPIIO6",
+                    "FSPID",
+                    "SUBSPID",
+                    "MISO"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "G9",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "G36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "SPIIO7",
+                    "FSPICLK",
+                    "SUBSPICLK",
+                    "SCK"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 13,
+                  "name": "G44",
+                  "kind": "signal",
+                  "address": "GPIO44",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2",
+                    "RXD0"
+                  ]
+                },
+                {
+                  "number": 14,
+                  "name": "G43",
+                  "kind": "signal",
+                  "address": "GPIO43",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT1",
+                    "TXD0"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "G18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "RTC_GPIO18",
+                    "U1RXD",
+                    "ADC2_CH7",
+                    "CLK_OUT3"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "RTC_GPIO17",
+                    "U1TXD",
+                    "ADC2_CH6"
+                  ]
+                },
+                {
+                  "number": 17,
+                  "name": "G12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "RTC_GPIO12",
+                    "TOUCH12",
+                    "ADC2_CH1",
+                    "FSPICLK",
+                    "FSPIIO6",
+                    "SUBSPICLK",
+                    "internal SDA"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "G11",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID",
+                    "internal SCL"
+                  ]
+                },
+                {
+                  "number": 19,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 20,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                },
+                {
+                  "number": 21,
+                  "name": "G6",
+                  "kind": "signal",
+                  "address": "GPIO6",
+                  "functions": [
+                    "RTC_GPIO6",
+                    "TOUCH6",
+                    "ADC1_CH5"
+                  ]
+                },
+                {
+                  "number": 22,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6"
+                  ]
+                },
+                {
+                  "number": 23,
+                  "name": "G13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "RTC_GPIO13",
+                    "TOUCH13",
+                    "ADC2_CH2",
+                    "FSPIQ",
+                    "FSPIIO7",
+                    "SUBSPIQ",
+                    "I2S_DOUT"
+                  ]
+                },
+                {
+                  "number": 24,
+                  "name": "G0",
+                  "kind": "signal",
+                  "address": "GPIO0",
+                  "functions": [
+                    "RTC_GPIO0",
+                    "I2S_MCLK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 25,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 26,
+                  "name": "G14",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "RTC_GPIO14",
+                    "TOUCH14",
+                    "ADC2_CH3",
+                    "FSPIWP",
+                    "FSPIDQS",
+                    "SUBSPIWP",
+                    "I2S_DIN"
+                  ]
+                },
+                {
+                  "number": 27,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 28,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 29,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 30,
+                  "name": "BAT",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PORT.B",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G9",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PORT.C",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "RTC_GPIO17",
+                    "U1TXD",
+                    "ADC2_CH6"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "RTC_GPIO18",
+                    "U1RXD",
+                    "ADC2_CH7",
+                    "CLK_OUT3"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-core",
+            "params": {
+              "face": "cores3"
+            }
+          },
+          "screen": {
+            "inches": 2,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "DIN rayı tabanıyla birlikte çizildi; tabansız ölçüsü 54 × 54 mm’dir. 9-24 V girişi ile PORT.B ve PORT.C tabandadır.",
+            "en": "Drawn with its DIN rail base; without it the size is 54 × 54 mm. The 9-24 V input, PORT.B and PORT.C are on the base."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.tab",
+      "name": "Tab",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "5 inç dokunmatik ekranlı ESP32-P4 cihazı. Kablosuz bağlantıyı içindeki ikinci yonga, ESP32-C6 sağlar.",
+        "en": "ESP32-P4 device with a 5 inch touch display. A second chip inside, an ESP32-C6, provides the radio."
+      },
+      "sources": [
+        {
+          "title": "M5Stack Tab5 documentation",
+          "url": "https://docs.m5stack.com/en/core/Tab5"
+        },
+        {
+          "title": "ESP32-P4 datasheet, pre-release v0.7",
+          "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.tab.tab5",
+          "name": "M5Stack Tab5",
+          "order_code": "C145",
+          "size": {
+            "width": 128,
+            "height": 80,
+            "depth": 12,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1
+            },
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "audio",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "M5-Bus"
+            }
+          ],
+          "chip": "ESP32-P4, ESP32-C6",
+          "memory": "16 MB flash, 32 MB PSRAM",
+          "radio": "Wi-Fi 6, Bluetooth 5 LE, 802.15.4",
+          "supply": "5 V (USB), 6-24 V DC",
+          "pins": [
+            {
+              "id": "M5-Bus",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "G16",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "RST",
+                  "kind": "control"
+                },
+                {
+                  "number": 7,
+                  "name": "G18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "MOSI"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "G45",
+                  "kind": "signal",
+                  "address": "GPIO45"
+                },
+                {
+                  "number": 9,
+                  "name": "G19",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "MISO"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "G52",
+                  "kind": "signal",
+                  "address": "GPIO52"
+                },
+                {
+                  "number": 11,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "SCK"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "3V3",
+                  "kind": "power"
+                },
+                {
+                  "number": 13,
+                  "name": "G38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "U0RXD"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 14,
+                  "name": "G37",
+                  "kind": "signal",
+                  "address": "GPIO37",
+                  "functions": [
+                    "U0TXD"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 15,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7"
+                },
+                {
+                  "number": 16,
+                  "name": "G6",
+                  "kind": "signal",
+                  "address": "GPIO6"
+                },
+                {
+                  "number": 17,
+                  "name": "G31",
+                  "kind": "signal",
+                  "address": "GPIO31",
+                  "functions": [
+                    "SDA"
+                  ]
+                },
+                {
+                  "number": 18,
+                  "name": "G32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "SCL"
+                  ]
+                },
+                {
+                  "number": 19,
+                  "name": "G3",
+                  "kind": "signal",
+                  "address": "GPIO3"
+                },
+                {
+                  "number": 20,
+                  "name": "G4",
+                  "kind": "signal",
+                  "address": "GPIO4"
+                },
+                {
+                  "number": 21,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2"
+                },
+                {
+                  "number": 22,
+                  "name": "G48",
+                  "kind": "signal",
+                  "address": "GPIO48"
+                },
+                {
+                  "number": 23,
+                  "name": "G47",
+                  "kind": "signal",
+                  "address": "GPIO47"
+                },
+                {
+                  "number": 24,
+                  "name": "G35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "caution": "boot"
+                },
+                {
+                  "number": 25,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 26,
+                  "name": "G51",
+                  "kind": "signal",
+                  "address": "GPIO51"
+                },
+                {
+                  "number": 27,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 28,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 29,
+                  "name": "HVIN",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 30,
+                  "name": "BAT",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G53",
+                  "kind": "signal",
+                  "address": "GPIO53"
+                },
+                {
+                  "number": 4,
+                  "name": "G54",
+                  "kind": "signal",
+                  "address": "GPIO54"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-tab",
+            "params": {}
+          },
+          "screen": {
+            "inches": 5,
+            "px_width": 1280,
+            "px_height": 720
+          },
+          "note": {
+            "tr": "RS485 ucu aynı zamanda 6-24 V besleme girişidir. Bağlantılar yan ve arka yüzdedir.",
+            "en": "The RS485 connector is also the 6-24 V supply input. The connectors are on the sides and the back."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.unit-poesp32",
+      "name": "Unit PoESP32",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Ağ kablosundan (PoE) beslenen küçük ESP32 cihazı. Kablolu ağı bir seri porta bağlar.",
+        "en": "Small ESP32 device powered through its network cable (PoE). It links wired Ethernet to a serial port."
+      },
+      "sources": [
+        {
+          "title": "Unit PoESP32 documentation",
+          "url": "https://docs.m5stack.com/en/unit/poesp32"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.unit-poesp32.poesp32",
+          "name": "Unit PoESP32",
+          "order_code": "U138",
+          "size": {
+            "width": 26,
+            "height": 72,
+            "depth": 19.2,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "10/100 PoE"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.C (UART)"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "4 MB flash",
+          "radio": null,
+          "supply": "PoE (802.3af)",
+          "pins": [
+            {
+              "id": "PORT.C",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17"
+                },
+                {
+                  "number": 4,
+                  "name": "G16",
+                  "kind": "signal",
+                  "address": "GPIO16"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-unit-poesp32",
+            "params": {}
+          },
+          "note": {
+            "tr": "Fabrikadan ESP-AT yazılımıyla gelir. Anteni yoktur; yalnız kablolu ağ kullanılır.",
+            "en": "Ships with the ESP-AT firmware. It has no antenna: only the wired network can be used."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m5stack.stamplc",
+      "name": "StamPLC",
+      "class": "microcontroller",
+      "lifecycle": "unknown",
+      "tools": [
+        "Arduino IDE",
+        "UiFlow2",
+        "ESP-IDF",
+        "PlatformIO",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "DIN rayına takılan ESP32-S3 denetleyicisi: 8 yalıtımlı giriş, 4 röle, 1,14 inç ekran, CAN ve RS485.",
+        "en": "ESP32-S3 controller for the DIN rail: 8 isolated inputs, 4 relays, a 1.14 inch display, CAN and RS485."
+      },
+      "sources": [
+        {
+          "title": "M5Stack StamPLC documentation",
+          "url": "https://docs.m5stack.com/en/core/StamPLC"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "m5stack.stamplc.stamplc",
+          "name": "StamPLC",
+          "order_code": "K141",
+          "size": {
+            "width": 72,
+            "height": 80,
+            "depth": 33.4,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "PWR-CAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PWR-485"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.A"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "PORT.C"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "StamPLC-Bus"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "6-36 V DC",
+          "pins": [
+            {
+              "id": "PORT.A",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PORT.C",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 2,
+                  "name": "5V",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "G5",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "RTC_GPIO5",
+                    "TOUCH5",
+                    "ADC1_CH4"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "G4",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "RTC_GPIO4",
+                    "TOUCH4",
+                    "ADC1_CH3"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "StamPLC-Bus",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "VIN",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 5,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 6,
+                  "name": "5V_OUT",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "G15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "RTC_GPIO15",
+                    "U0RTS",
+                    "ADC2_CH4",
+                    "XTAL_32K_P",
+                    "SCL"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "G13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "RTC_GPIO13",
+                    "TOUCH13",
+                    "ADC2_CH2",
+                    "FSPIQ",
+                    "FSPIIO7",
+                    "SUBSPIQ",
+                    "SDA"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "G3",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "RTC_GPIO3",
+                    "TOUCH3",
+                    "ADC1_CH2"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 10,
+                  "name": "G14",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "RTC_GPIO14",
+                    "TOUCH14",
+                    "ADC2_CH3",
+                    "FSPIWP",
+                    "FSPIDQS",
+                    "SUBSPIWP",
+                    "INT"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "G9",
+                  "kind": "signal",
+                  "address": "GPIO9",
+                  "functions": [
+                    "RTC_GPIO9",
+                    "TOUCH9",
+                    "ADC1_CH8",
+                    "FSPIHD",
+                    "SUBSPIHD",
+                    "MISO"
+                  ]
+                },
+                {
+                  "number": 12,
+                  "name": "G7",
+                  "kind": "signal",
+                  "address": "GPIO7",
+                  "functions": [
+                    "RTC_GPIO7",
+                    "TOUCH7",
+                    "ADC1_CH6",
+                    "SCK"
+                  ]
+                },
+                {
+                  "number": 13,
+                  "name": "G8",
+                  "kind": "signal",
+                  "address": "GPIO8",
+                  "functions": [
+                    "RTC_GPIO8",
+                    "TOUCH8",
+                    "ADC1_CH7",
+                    "SUBSPICS1",
+                    "MOSI"
+                  ]
+                },
+                {
+                  "number": 14,
+                  "name": "G11",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID",
+                    "CS"
+                  ]
+                },
+                {
+                  "number": 15,
+                  "name": "G40",
+                  "kind": "signal",
+                  "address": "GPIO40",
+                  "functions": [
+                    "MTDO",
+                    "CLK_OUT2"
+                  ]
+                },
+                {
+                  "number": 16,
+                  "name": "G41",
+                  "kind": "signal",
+                  "address": "GPIO41",
+                  "functions": [
+                    "MTDI",
+                    "CLK_OUT1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "+",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "−",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "C",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "IN1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "IN2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "IN3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "IN4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "IN5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "IN6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "IN7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "IN8",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "1 N.O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "1 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "1 N.C",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "2 N.O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "2 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "2 N.C",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "3 N.O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "3 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "3 N.C",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "4 N.O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "4 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "4 N.C",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "m5stack-stamplc",
+            "params": {}
+          },
+          "screen": {
+            "inches": 1.14,
+            "px_width": 240,
+            "px_height": 135
+          },
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "note": {
+            "tr": "Girişler ve röleler ESP32-S3’e bir G/Ç genişletici üzerinden bağlıdır, bu yüzden GPIO numaraları yoktur. PWR-CAN, PWR-485 ve besleme girişi yan yüzlerdedir.",
+            "en": "Inputs and relays are connected to the ESP32-S3 through an I/O expander and so have no GPIO number. PWR-CAN, PWR-485 and the supply input are on the sides."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

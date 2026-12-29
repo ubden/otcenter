@@ -1,0 +1,590 @@
+{
+  "models": [
+    {
+      "id": "omron.cp1l.l10dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 6,
+          "direction": "input",
+          "labels": "00-05 under CIO 0"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 4,
+          "direction": "output",
+          "labels": "00-03 under CIO 100"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits."
+    },
+    {
+      "id": "omron.cp1l.l14dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 8,
+          "direction": "input",
+          "labels": "00-07 under CIO 0"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 6,
+          "direction": "output",
+          "labels": "00-05 under CIO 100"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits. Also W461 p.29. The other positions on the block are NC."
+    },
+    {
+      "id": "omron.cp1l.l20dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits."
+    },
+    {
+      "id": "omron.cp1l.m30dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 6,
+          "direction": "input",
+          "labels": "00-05 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 4,
+          "direction": "output",
+          "labels": "00-03 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal."
+    },
+    {
+      "id": "omron.cp1l.m40dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal. P057 has two misprints for this type: the output row on p.32 repeats the input bits, and the drawings on p.38 print 05 twice and no 06 under CIO 101. The output table on p.38 (bits 04 to 07 of CIO 101 for 40 points) and SBCA-CN5-084C p.8 and p.10 give 101.00-101.07."
+    },
+    {
+      "id": "omron.cp1l.m60dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 1"
+        },
+        {
+          "start": "CIO2.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 2"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 101"
+        },
+        {
+          "start": "CIO102.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 102"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.32 (bit table), p.36 (input terminals), p.38 (output terminals), p.28 (words)",
+      "certain": true,
+      "note": "Second document: SBCA-CN5-084C (https://docs.rs-online.com/c925/A700000009832932.pdf) p.8-10 gives the same bits. Bits 12-15 of each input word and 08-15 of each output word have no terminal."
+    },
+    {
+      "id": "omron.cp1l.el20dr-d",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c925/A700000009832932.pdf",
+      "where": "SBCA-CN5-084C (Omron, Chinese, RS copy), p.7 (bit table), p.9 (input terminals), p.10 (output drawing names CP1L-EL20DR-D)",
+      "certain": true,
+      "note": "Second document: CSM_CP1L_DS_C_7_1 (https://docs.rs-online.com/672c/0900766b8138b6a4.pdf) p.7, p.10 and p.12 gives the same bits."
+    },
+    {
+      "id": "omron.cp1l.em30dr-d",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 6,
+          "direction": "input",
+          "labels": "00-05 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 4,
+          "direction": "output",
+          "labels": "00-03 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c925/A700000009832932.pdf",
+      "where": "SBCA-CN5-084C (Omron, Chinese, RS copy), p.7 (bit table), p.9 (input terminals), p.10 (output drawing names CP1L-EM30DR-D)",
+      "certain": true,
+      "note": "Second document: CSM_CP1L_DS_C_7_1 (https://docs.rs-online.com/672c/0900766b8138b6a4.pdf) p.7, p.10 and p.12 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal."
+    },
+    {
+      "id": "omron.cp1l.em40dr-d",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c925/A700000009832932.pdf",
+      "where": "SBCA-CN5-084C (Omron, Chinese, RS copy), p.7 (bit table), p.9 (input terminals), p.10 (output drawing names CP1L-EM40DR-D)",
+      "certain": true,
+      "note": "Second document: CSM_CP1L_DS_C_7_1 (https://docs.rs-online.com/672c/0900766b8138b6a4.pdf) p.7, p.10 and p.12 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal. The input drawing for 40 points DC in SBCA-CN5-084C p.9 is captioned 100 CH and 101 CH; that is a misprint, the same drawing in CSM_CP1L_DS_C_7_1 p.10 is captioned CIO 0 and CIO 1."
+    },
+    {
+      "id": "omron.cp1h.x40dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.34 (terminal arrangement X and XA), p.31 (bit table), p.28 (words and example)",
+      "certain": true,
+      "note": "Second document: CSM_CP1H_DS_C_7_1 (https://docs.rs-online.com/0982/0900766b8138b668.pdf) p.10 and p.22 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal."
+    },
+    {
+      "id": "omron.cp1h.xa40dr-a",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-11 under CIO 1"
+        },
+        {
+          "start": "CIO100.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 8,
+          "direction": "output",
+          "labels": "00-07 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.34 (terminal arrangement X and XA), p.31 (bit table), p.28 (words and example)",
+      "certain": true,
+      "note": "Second document: CSM_CP1H_DS_C_7_1 (https://docs.rs-online.com/0982/0900766b8138b668.pdf) p.10 and p.22 gives the same bits. Gap: 0.12-0.15 and 100.08-100.15 have no terminal. Digital terminals only. The built-in analog values are words, inputs CIO 200-203 and outputs CIO 210-211, and are not listed."
+    },
+    {
+      "id": "omron.cp1h.y20dt-d",
+      "ranges": [
+        {
+          "start": "CIO0.00",
+          "count": 2,
+          "direction": "input",
+          "labels": "00, 01 under CIO 0"
+        },
+        {
+          "start": "CIO0.04",
+          "count": 2,
+          "direction": "input",
+          "labels": "04, 05 under CIO 0"
+        },
+        {
+          "start": "CIO0.10",
+          "count": 2,
+          "direction": "input",
+          "labels": "10, 11 under CIO 0"
+        },
+        {
+          "start": "CIO1.00",
+          "count": 6,
+          "direction": "input",
+          "labels": "00-05 under CIO 1"
+        },
+        {
+          "start": "CIO100.04",
+          "count": 4,
+          "direction": "output",
+          "labels": "04-07 under CIO 100"
+        },
+        {
+          "start": "CIO101.00",
+          "count": 4,
+          "direction": "output",
+          "labels": "00-03 under CIO 101"
+        }
+      ],
+      "movable": false,
+      "source": "https://docs.rs-online.com/c395/0900766b81040b62.pdf",
+      "where": "P057-E1-08 (Omron, English, RS copy), printed p.35 (terminal arrangement and tables for CP1H-Y), p.39 (input bits of CP1H-Y)",
+      "certain": true,
+      "note": "Second document: CSM_CP1H_DS_C_7_1 (https://docs.rs-online.com/0982/0900766b8138b668.pdf) p.11 gives the same bits. Not contiguous: 0.02, 0.03, 0.06-0.09 and 100.00-100.03 have no terminal. The line driver terminals A0, B0, Z0, A1, B1, Z1 and CW0, CCW0, CW1, CCW1 cannot be used as normal inputs or outputs (p.35), have no CIO address in the drawing and are left out. The other CP1H types must not share this list."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5s-30m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 16,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 14,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.106 (terminal layout AC), p.110 (terminal layout DC), p.91 (16 inputs), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X17 and Y0-Y15 octal; Y16 and Y17 have no terminal. This is the only document found that prints the terminal numbers of the FX5S. The handbook SH(NA)-082703ENG-C p.22 has a row 'X10 to X15' for the FX5S-30M; the same text stands there for the FX5UJ-24M, where it is right, so it looks like a copying error. Catalogue L08837 also gives 16 inputs and 14 outputs."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uj-24m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 14,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 10,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.108 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X15 and Y0-Y11 octal. X16, X17 and Y12-Y17 are named as vacant (p.60). Second document: SH(NA)-082206ENG-B p.37."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uj-40m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 24,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.108 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X27 and Y0-Y17 octal. Second document: SH(NA)-082206ENG-B p.38."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uj-60m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 36,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 24,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.108 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X43 and Y0-Y27 octal. X44-X47 are named as vacant (p.60). Second document: SH(NA)-082206ENG-B p.38."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5u-32m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 16,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.109 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X17 and Y0-Y17 octal. Second document: JY997D55301F p.35."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5u-64m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 32,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 32,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.109 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X37 and Y0-Y37 octal. Second document: JY997D55301F p.36."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5u-80m",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 40,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 40,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.109 (terminal layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X47 and Y0-Y47 octal. Second document: JY997D55301F p.36."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uc-32mt-d",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 16,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.114 (I/O connector layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X17 and Y0-Y17 octal, on connectors. Second document: JY997D61501N (Chinese) p.30."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uc-32mt-ds-ts",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 16,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.115 (I/O terminal block layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X17 and Y0-Y17 octal. Second document: JY997D61501N (Chinese) p.31."
+    },
+    {
+      "id": "mitsubishi.iq-f.fx5uc-96mt-d",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 48,
+          "direction": "input"
+        },
+        {
+          "start": "Y0",
+          "count": 48,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engl.pdf",
+      "where": "SH(NA)-082452ENG-L (April 2025), printed p.114 (I/O connector layout), p.60 (octal numbering)",
+      "certain": true,
+      "note": "X0-X57 and Y0-Y57 octal, on three input and three output connectors. Second document: JY997D61501N (Chinese) p.31."
+    }
+  ],
+  "missing": [],
+  "notes": "All 22 models are confirmed (9 CP1L, 3 CP1H, 10 iQ-F). No address, count or direction of the first reader was wrong; none was removed.\n\nChanged: CP1L-L/M and CP1H now point to an English Omron catalogue, P057-E1-08, that the first reader had not used. It confirms the ranges, including the gaps of the CP1H-Y20DT-D. The labels now name the word as CIO, as in that catalogue; SBCA-CN5-084C and W461 write the same word as CH, and what is printed on the housing was not seen. Notes on misprints in the sources were added for CP1L-M40, CP1L-EM40 and FX5S-30M.\n\nChecked: the counts add up to digital_inputs and digital_outputs in the library and to the point number in the model name. Omron bits are decimal and split per word; FX5 is octal and contiguous from X0 and Y0.\n\nDoubtful or weaker: (1) FX5S-30M has only one document with terminal numbers (its AC and DC drawings agree). (2) CP1L-EL20, EM30 and EM40 rest on two Omron China documents, which probably share their drawings. (3) The operation manuals W450, W462 and W516 could not be opened: each is over the 10 MB limit of the page reader. (4) All PDFs were read as extracted text, not as images. (5) Fetched again in this review: SH-082452, SBCA-CN5-084C, CSM_CP1H_DS_C_7_1, and new P057-E1-08 and CSM_CP1L_DS_C_7_1. The other documents named in the notes (W461, SH-082206, SH-082703, L08837, JY997D55301, JY997D55401, JY997D61501) were read from text saved earlier, not fetched again.\n\nMovable is false for all. Omron: P057 p.28 and W461 p.108 say the CPU unit takes the first words itself. FX5: numbers are assigned automatically (SH-082452 p.60) and the parameter list in JY997D55401C appendix 4 has no start number for I/O. No document says in plain words that they cannot be changed."
+}

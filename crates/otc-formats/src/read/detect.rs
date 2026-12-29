@@ -8,7 +8,7 @@ use quick_xml::events::Event;
 use quick_xml::reader::Reader as XmlReader;
 
 use super::{mc7, text};
-use crate::{Format, Lang};
+use crate::{Format, Lang, esp, node_red};
 
 /// Which reader derives text from a file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,6 +26,8 @@ pub enum Reader {
     Xml,
     Text(Lang),
     Mc7,
+    Esp,
+    NodeRed(node_red::Kind),
     Zip,
     Cfb,
 }
@@ -126,6 +128,53 @@ const MC7: Known = known(
     &["mc7"],
 );
 
+/// Recognised by content only: `.bin` says nothing.
+const ESP: [Known; 3] = [
+    known("espprogram", "ESP program", "", Firmware, Reader::Esp, &[]),
+    known(
+        "esppartitions",
+        "ESP partition table",
+        "",
+        Configuration,
+        Reader::Esp,
+        &[],
+    ),
+    known(
+        "espflash",
+        "ESP flash copy",
+        "",
+        DeviceImage,
+        Reader::Esp,
+        &[],
+    ),
+];
+
+/// Recognised by content, because every one of them is called `.json` or `.js`.
+const NODE_RED: Known = known(
+    "nodered",
+    "Node-RED flows",
+    "",
+    EditableSource,
+    Reader::NodeRed(node_red::Kind::Flows),
+    &[],
+);
+const NODE_RED_MODULES: Known = known(
+    "noderedmodules",
+    "Node-RED modules",
+    "",
+    Configuration,
+    Reader::NodeRed(node_red::Kind::Modules),
+    &[],
+);
+const NODE_RED_SECRETS: Known = known(
+    "noderedsecrets",
+    "Node-RED passwords or settings",
+    "",
+    SecurityMetadata,
+    Reader::NodeRed(node_red::Kind::Secrets),
+    &[],
+);
+
 /// Formats known by their extension. The ones without a reader of their own are not documented.
 #[rustfmt::skip]
 const KNOWN: &[Known] = &[
@@ -209,6 +258,7 @@ enum Content {
     Sqlite,
     Xml,
     Mc7,
+    Esp(esp::Kind),
     Text,
     /// Nothing recognised, or nothing there.
     Other,
@@ -224,7 +274,15 @@ pub fn find(path: &str, bytes: &[u8]) -> (Format, Reader) {
     let content = content_of(bytes, head, root.is_some());
     let known = match content {
         Content::Mc7 => Some(&MC7),
+        Content::Esp(esp::Kind::Program) => Some(&ESP[0]),
+        Content::Esp(esp::Kind::Table) => Some(&ESP[1]),
+        Content::Esp(esp::Kind::Flash) => Some(&ESP[2]),
         Content::Xml => root.and_then(by_root),
+        Content::Text => node_red::kind(path, &text::decode(head)).map(|kind| match kind {
+            node_red::Kind::Flows => &NODE_RED,
+            node_red::Kind::Modules => &NODE_RED_MODULES,
+            node_red::Kind::Secrets => &NODE_RED_SECRETS,
+        }),
         _ => None,
     };
     match known.or_else(|| by_extension(path, content)) {
@@ -268,7 +326,9 @@ fn generic(content: Content) -> ((&'static str, &'static str, ArtifactClass), Re
         Content::Sqlite => (("sqlite", "SQLite database", Configuration), Opaque),
         Content::Xml => (("xml", "XML document", Configuration), Reader::Xml),
         Content::Text => (("text", "Text file", Configuration), Text(Lang::Plain)),
-        Content::Mc7 | Content::Other => (("unknown", "Unknown format", Configuration), Opaque),
+        Content::Mc7 | Content::Esp(_) | Content::Other => {
+            (("unknown", "Unknown format", Configuration), Opaque)
+        }
     }
 }
 
@@ -286,6 +346,8 @@ fn content_of(bytes: &[u8], head: &[u8], xml: bool) -> Content {
         *content
     } else if mc7::is_block(bytes) {
         Content::Mc7
+    } else if let Some(kind) = esp::kind(bytes) {
+        Content::Esp(kind)
     } else if xml {
         Content::Xml
     } else if !bytes.is_empty() && text::looks_like_text(head) {
@@ -354,6 +416,8 @@ pub fn names() -> impl Iterator<Item = (&'static str, &'static str)> {
     KNOWN
         .iter()
         .chain([&SIMATIC, &PLCOPEN])
+        .chain([&NODE_RED, &NODE_RED_MODULES, &NODE_RED_SECRETS])
+        .chain(&ESP)
         .map(|k| (k.id, k.name))
 }
 

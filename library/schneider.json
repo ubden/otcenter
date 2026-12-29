@@ -2375,8 +2375,8 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
-            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+            "tr": "UMAS 0x02, 0x03 ve 0x06 istekleri modeli, sürümü, proje adını ve hafıza kartını verir. Alan yerleşimi açık kaynak koddan ve tek bir kayıttan gelir, gerçek cihazda denenmedi.",
+            "en": "UMAS requests 0x02, 0x03 and 0x06 give model, version, project name and memory card. The field layout comes from open source code and one recording, and was not tested on a device."
           }
         },
         {
@@ -2384,8 +2384,8 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
-            "en": "The state is read with UMAS 0x04; not tested on a device."
+            "tr": "Yalnızca PLC'nin yanıt verip vermediği görülür. RUN/STOP bilgisini okuma yolu doğrulanmadı.",
+            "en": "Only shows whether the PLC answers. No confirmed way to read RUN/STOP."
           }
         },
         {
@@ -2393,8 +2393,8 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
-            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+            "tr": "UMAS 0x04 durum blokları ile projenin adı, sürümü ve tarihi karşılaştırılır. Yalnızca ipucudur; üretici bunu sağlama toplamı olarak belgelemez.",
+            "en": "Compares the UMAS 0x04 status blocks and the name, version and date of the project. Only a hint; the vendor does not document it as a checksum."
           }
         },
         {
@@ -2691,33 +2691,33 @@
           "port": 44818
         }
       ],
-      "driver": "umas",
+      "driver": "modbus",
       "capabilities": [
         {
           "function": "identify",
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
-            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+            "tr": "Modbus TCP üzerinden FC43/14 üretici, ürün kodu ve sürüm verir. Yanıt bir ağ modülünden de gelebilir.",
+            "en": "FC43/14 over Modbus TCP gives vendor, product code and revision. A network module may answer instead of the CPU."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
-            "en": "The state is read with UMAS 0x04; not tested on a device."
+            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
+            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
           }
         },
         {
           "function": "fingerprint",
-          "access": "automatic",
-          "evidence": "documented",
+          "access": "none",
+          "evidence": "unverified",
           "note": {
-            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
-            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+            "tr": "UMAS 0x04 durum bloklarının yerleşimi bu ailede bilinmiyor, bu yüzden değişiklik fark edilemez.",
+            "en": "The layout of the UMAS 0x04 status blocks is not known for this family, so a change cannot be noticed."
           }
         },
         {
@@ -3279,33 +3279,33 @@
           }
         }
       ],
-      "driver": "umas",
+      "driver": "modbus",
       "capabilities": [
         {
           "function": "identify",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "UMAS 0x02 isteği model ve sürümü verir. Alan yerleşimi açık kaynak koddan gelir, gerçek cihazda denenmedi.",
-            "en": "UMAS request 0x02 gives model and version. The field layout comes from open source code and was not tested on a device."
+            "tr": "Modbus FC43/14 denenir; bu ailede yanıt verdiği doğrulanmadı.",
+            "en": "Modbus FC43/14 is tried; not confirmed that this family answers it."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "Durum UMAS 0x04 ile okunur; gerçek cihazda denenmedi.",
-            "en": "The state is read with UMAS 0x04; not tested on a device."
+            "tr": "Yalnızca Modbus TCP erişimi kontrol edilir; çalışma durumunu okuma yolu doğrulanmadı.",
+            "en": "Only Modbus TCP reachability is checked; reading the run state is not confirmed."
           }
         },
         {
           "function": "fingerprint",
-          "access": "automatic",
-          "evidence": "documented",
+          "access": "none",
+          "evidence": "unverified",
           "note": {
-            "tr": "UMAS 0x04 durum bloklarının değişmesi yalnızca ipucudur. Üretici bunu sağlama toplamı olarak belgelemez.",
-            "en": "A change in the UMAS 0x04 status blocks is only a hint. The vendor does not document it as a checksum."
+            "tr": "UMAS 0x04 durum bloklarının yerleşimi bu ailede bilinmiyor, bu yüzden değişiklik fark edilemez.",
+            "en": "The layout of the UMAS 0x04 status blocks is not known for this family, so a change cannot be noticed."
           }
         },
         {

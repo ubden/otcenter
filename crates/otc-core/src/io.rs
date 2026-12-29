@@ -25,12 +25,16 @@ impl IoRange {
         }
     }
 
-    /// Upper-case letters in front of the first digit, and what follows them.
+    /// Upper-case letters in front of the first digit, and what follows them. Without a
+    /// digit it can only be one letter and a hexadecimal number, such as `XF`.
     pub fn split(&self) -> DriverResult<(String, &str)> {
         let start = self.start.trim().trim_start_matches('%');
-        let digits = start
-            .find(|c: char| c.is_ascii_digit())
-            .ok_or_else(|| self.invalid())?;
+        let hex = |s: &str| !s.is_empty() && s.chars().all(|c| c.is_ascii_hexdigit());
+        let digits = match start.find(|c: char| c.is_ascii_digit()) {
+            Some(at) => at,
+            None if start.get(1..).is_some_and(hex) => 1,
+            None => return Err(self.invalid()),
+        };
         Ok((
             start[..digits].trim().to_ascii_uppercase(),
             &start[digits..],
@@ -75,14 +79,24 @@ pub struct IoPoint {
     pub direction: Direction,
     /// Digital points are 0 or 1.
     pub analog: bool,
-    /// `None` when the device names the point but gives no value for it.
+    /// `None` when the device names the point but gives no value for it, for example
+    /// because the pin carries a bus or its input stage is switched off.
     pub value: Option<f64>,
+    /// Of an analog value, such as `mV`; empty when the device gives a bare number.
+    #[serde(default)]
+    pub unit: String,
     /// `None` when the protocol does not tell whether the value is forced.
     #[serde(default)]
     pub forced: Option<bool>,
     /// What the pin is set up for, such as `I2C SDA`; empty for plain inputs and outputs.
     #[serde(default)]
     pub function: String,
+    /// Name the device itself gives the point: a tag, a line or an entity.
+    #[serde(default)]
+    pub label: String,
+    /// Program or driver that holds the pin on a computer.
+    #[serde(default)]
+    pub holder: String,
 }
 
 impl IoPoint {
@@ -92,8 +106,20 @@ impl IoPoint {
             direction,
             analog: false,
             value: Some(f64::from(on)),
+            unit: String::new(),
             forced: None,
             function: String::new(),
+            label: String::new(),
+            holder: String::new(),
+        }
+    }
+
+    /// A point that is there but gives no level: a bus line, a switched-off input stage.
+    pub fn silent(address: impl Into<String>, direction: Direction, function: &str) -> Self {
+        Self {
+            value: None,
+            function: function.into(),
+            ..Self::digital(address, direction, false)
         }
     }
 
@@ -116,6 +142,8 @@ pub enum IoSource {
     ProcessImage,
     /// The level at the pin itself.
     Pin,
+    /// What the program in a board says about its pins; nobody else can ask them.
+    Firmware,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -134,7 +162,11 @@ mod tests {
         let of = |s: &str| IoRange::new(s, 1).split().map(|(a, b)| (a, b.to_string()));
         assert_eq!(of("I0.0"), Ok(("I".into(), "0.0".into())));
         assert_eq!(of(" %ix0.0.0 "), Ok(("IX".into(), "0.0.0 ".trim().into())));
-        assert!(of("motor").is_err());
+        assert_eq!(of("X1F"), Ok(("X".into(), "1F".into())));
+        assert_eq!(of("yA"), Ok(("Y".into(), "A".into())));
+        for bad in ["motor", "", "X", "%", "ü", "Xü"] {
+            assert!(of(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]

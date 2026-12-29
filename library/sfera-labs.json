@@ -1,0 +1,257 @@
+{
+  "vendor": {
+    "id": "sfera-labs",
+    "name": "Sfera Labs",
+    "country": {
+      "tr": "İtalya",
+      "en": "Italy"
+    }
+  },
+  "families": [
+    {
+      "id": "sfera-labs.strato-pi",
+      "name": "Strato Pi Max",
+      "class": "ipc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Raspberry Pi modüllü, raya takılan bilgisayar. Giriş ve çıkışlar kasanın içine takılan ek kartlarla gelir; beslemeyi ve watchdog’u RP2040 yönetir.",
+        "en": "Computer with a Raspberry Pi module for the DIN rail. Inputs and outputs come with expansion boards inside the housing; an RP2040 looks after the supply and the watchdog."
+      },
+      "tools": [],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "SSH",
+          "port": 22,
+          "note": {
+            "tr": "İşletim sisteminde açılmış olmalıdır.",
+            "en": "Has to be enabled in the operating system."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Raspberry Pi OS: remote access (SSH)",
+          "url": "https://www.raspberrypi.com/documentation/computers/remote-access.html"
+        },
+        {
+          "title": "Strato Pi Max kernel module",
+          "url": "https://github.com/sfera-labs/strato-pi-max-kernel-module"
+        },
+        {
+          "title": "Strato Pi Max product page",
+          "url": "https://www.sferalabs.cc/product/strato-pi-max/"
+        },
+        {
+          "title": "Strato Pi Max user guide",
+          "url": "https://sferalabs.cc/documentation/stratopimax-user-guide"
+        },
+        {
+          "title": "Strato Pi Max XL front picture",
+          "url": "https://sferalabs.cc/wp-content/uploads/Strato-Pi-Max-XL_front.png"
+        },
+        {
+          "title": "Strato Pi Max XS front picture",
+          "url": "https://sferalabs.cc/wp-content/uploads/Strato-Pi-Max-XS_front.png"
+        }
+      ],
+      "models": [
+        {
+          "id": "sfera-labs.strato-pi.max-xl",
+          "name": "Strato Pi Max XL",
+          "order_code": "SCMX10XL",
+          "size": {
+            "width": 160.2,
+            "height": 101.3,
+            "depth": 62,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB1, USB2"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 2
+            },
+            {
+              "kind": "expansion",
+              "count": 4,
+              "label": "X2"
+            }
+          ],
+          "chip": "BCM2712 / BCM2711, RP2040",
+          "memory": "2-8 GB RAM, 0-64 GB eMMC",
+          "radio": "Wi-Fi, Bluetooth 5.0*",
+          "supply": "10-50 V DC",
+          "pins": [
+            {
+              "id": "power",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "+",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "-",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sfera-labs-strato-pi",
+            "params": {
+              "slots": 4
+            }
+          },
+          "note": {
+            "tr": "Dört ek kart yuvası vardır; iki microSD yuvası kasanın içindedir. Compute Module 5 veya 4 ile satılır; Lite sürümlerinde eMMC yoktur. *Bazı sürümlerde kablosuz bağlantı yoktur. Ölçü takılı besleme klemensini de içerir; kasa 160,2 × 90,5 mm.",
+            "en": "It has four slots for expansion boards; two microSD slots are inside the housing. It is sold with a Compute Module 5 or 4; Lite variants have no eMMC. *Some variants have no wireless. The size includes the plugged supply terminal; the housing is 160.2 × 90.5 mm."
+          }
+        },
+        {
+          "id": "sfera-labs.strato-pi.max-xs",
+          "name": "Strato Pi Max XS",
+          "order_code": "SCMX10XS",
+          "size": {
+            "width": 106.5,
+            "height": 101.3,
+            "depth": 62,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB1, USB2"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "X2"
+            }
+          ],
+          "chip": "BCM2712 / BCM2711, RP2040",
+          "memory": "2-8 GB RAM, 0-64 GB eMMC",
+          "radio": "Wi-Fi, Bluetooth 5.0*",
+          "supply": "10-50 V DC",
+          "pins": [
+            {
+              "id": "power",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "+",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "-",
+                  "kind": "ground"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sfera-labs-strato-pi",
+            "params": {
+              "slots": 1
+            }
+          },
+          "note": {
+            "tr": "Bir ek kart yuvası vardır. Compute Module 5 veya 4 ile satılır; Lite sürümlerinde eMMC yoktur. *Bazı sürümlerde kablosuz bağlantı yoktur. Ölçü takılı besleme klemensini de içerir; kasa 106,5 × 90,5 mm.",
+            "en": "It has one slot for an expansion board. It is sold with a Compute Module 5 or 4; Lite variants have no eMMC. *Some variants have no wireless. The size includes the plugged supply terminal; the housing is 106.5 × 90.5 mm."
+          }
+        }
+      ],
+      "driver": "raspberry",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Düşük besleme gerilimi, sıcaklık, disk doluluğu ve çalışmayan servisler okunur.",
+            "en": "Reads undervoltage, temperature, disk usage and services that failed."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Klemensler üreticinin kendi sürücüsüyle okunur; OTCenter bunu henüz desteklemez.",
+            "en": "The terminals are read through a driver of the manufacturer, which OTCenter does not support yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Dosyalar geçmişten indirilir ve cihaza elle kopyalanır.",
+            "en": "Files are downloaded from the history and copied to the device by hand."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Depolama eMMC ise cihaz rpiboot ile USB’den disk olarak açılır, sonra kopyalanır. Kartlı tiplerde hafıza kartı kopyalanır.",
+            "en": "eMMC storage is opened as a USB disk with rpiboot and then copied. On types with a card, the memory card is copied."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Masaüstü kuruluysa VNC, cihazın kendi ayarlarından açılır.",
+            "en": "With a desktop installed, VNC is switched on in the settings of the device."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -30,6 +30,8 @@ pub enum Live {
     Job(Job),
     /// Versions, backup state or watched folders of this device changed.
     History(String),
+    /// Images of memory cards of this device changed.
+    CardImages(String),
     /// Settings, sessions or the last check of this device's screen changed.
     Screen(String),
     /// The device or area list changed; fetch it again.

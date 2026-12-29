@@ -9,13 +9,17 @@ const files = process.argv.slice(2).length
   : readdirSync(here).filter((f) => f.endsWith('.json')).map((f) => join(here, f))
 
 const oneOf = {
-  class: ['plc', 'safety_plc', 'motion', 'smart_relay', 'hmi', 'ipc', 'gateway', 'remote_io'],
+  class: ['plc', 'safety_plc', 'motion', 'smart_relay', 'hmi', 'ipc', 'gateway', 'remote_io', 'microcontroller',
+    'single_board'],
+  pin: ['signal', 'power', 'ground', 'control', 'unused'],
+  caution: ['boot', 'input_only', 'reserved'],
   lifecycle: ['active', 'legacy', 'discontinued', 'unknown'],
-  function: ['identify', 'health', 'fingerprint', 'program_read', 'program_write', 'image', 'screen'],
+  function: ['identify', 'health', 'io', 'fingerprint', 'program_read', 'program_write', 'image', 'screen'],
   access: ['automatic', 'bridge', 'assisted', 'none'],
   evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
   method: ['vnc', 'web', 'vendor_tool', 'none'],
-  driver: ['s7', 's7-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp'],
+  driver: ['s7', 'siemens-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp', 'otc-node',
+    'tasmota-mqtt', 'raspberry', 'node-red'],
   place: ['panel', 'project', 'computer'],
   port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
     'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],
@@ -27,7 +31,10 @@ const keys = {
     'capabilities', 'project_files', 'screen', 'sources', 'models'],
   screen: ['method', 'port', 'max_clients', 'evidence', 'setup', 'password', 'licence', 'note'],
   setup: ['place', 'title', 'steps', 'evidence', 'source'],
-  model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'drawing', 'note'],
+  model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'chip',
+    'memory', 'radio', 'pins', 'io', 'drawing', 'note'],
+  io: ['start', 'count'],
+  pin: ['number', 'name', 'kind', 'address', 'functions', 'caution', 'x', 'y'],
 }
 
 const problems = []
@@ -85,7 +92,7 @@ for (const file of files) {
     }
     const functions = (f.capabilities ?? []).map((c) => c.function)
     if (new Set(functions).size !== functions.length) at(w, 'a function is listed twice')
-    if (!generic) for (const fn of oneOf.function) functions.includes(fn) || at(w, `capability "${fn}" is missing`)
+    if (!generic) for (const fn of oneOf.function) fn === 'io' || functions.includes(fn) || at(w, `capability "${fn}" is missing`)
     for (const c of f.capabilities ?? []) {
       pick(c.function, 'function', w)
       pick(c.access, 'access', w)
@@ -125,6 +132,25 @@ for (const file of files) {
       for (const p of m.ports ?? []) {
         pick(p.kind, 'port', m.id)
         num(p.count, 1, 16, `${m.id}.ports`)
+      }
+      for (const r of m.io ?? []) {
+        known(r, keys.io, `${m.id}.io`)
+        if (!/^%?[A-Z]+[0-9]/.test(r.start ?? '')) at(m.id, `"${r.start}" is not an address`)
+        num(r.count, 1, 1024, `${m.id}.io.count`)
+      }
+      for (const row of m.pins ?? []) {
+        const w = `${m.id}.pins.${row.id}`
+        row.pins?.length || at(w, 'no pins')
+        const numbers = (row.pins ?? []).map((p) => p.number)
+        if (new Set(numbers).size !== numbers.length) at(w, 'a pin number is there twice')
+        for (const p of row.pins ?? []) {
+          known(p, keys.pin, w)
+          pick(p.kind, 'pin', w)
+          if (p.caution) pick(p.caution, 'caution', w)
+          if (!p.name) at(w, `pin ${p.number} has no name`)
+          if (p.address && p.kind !== 'signal') at(w, `pin ${p.number} has an address but is ${p.kind}`)
+          if ((p.x == null) !== (p.y == null)) at(w, `pin ${p.number} has only one coordinate`)
+        }
       }
       if (m.drawing?.template !== f.id.replaceAll('.', '-')) at(m.id, `template must be "${f.id.replaceAll('.', '-')}"`)
       text(m.note, `${m.id}.note`)

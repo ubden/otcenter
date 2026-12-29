@@ -6,14 +6,17 @@ use std::{
     time::{Duration, Instant},
 };
 
-use otc_core::{Condition, DriverError, DriverResult, HealthReport, Identity, RunMode, Severity};
+use otc_core::{
+    Condition, Contact, Diagnostic, DriverError, DriverResult, HealthReport, Identity, RunMode,
+    Severity,
+};
 use otc_store::{
     Device, DeviceStatus, device, devices, now_ms, prune_samples, save_status, status,
 };
 use serde_json::{Value, json};
 use tokio::sync::{Mutex as AsyncMutex, Semaphore};
 
-use crate::{App, error::ApiResult, live::Live};
+use crate::{App, error::ApiResult, live::Live, load};
 
 /// How many devices are contacted at the same time.
 const PARALLEL: usize = 32;
@@ -25,9 +28,37 @@ pub struct Monitor {
     /// One conversation per device at a time: many PLCs have few connections to give.
     locks: Mutex<HashMap<String, Arc<AsyncMutex<()>>>>,
     due: Mutex<HashMap<String, Instant>>,
+    /// Devices that cannot be asked because an MQTT broker or the like is down, with its
+    /// address.
+    cut_off: Mutex<HashMap<String, String>>,
 }
 
 impl Monitor {
+    /// Remembers whether the way to a device is down. Tells when a way fails for its first
+    /// device or works again for its last one: one alarm for the way, not one per device.
+    fn way(&self, device_id: &str, down: Option<String>) -> Option<(bool, String)> {
+        let mut cut_off = self.cut_off.lock().unwrap();
+        let before = match &down {
+            Some(way) => cut_off.insert(device_id.into(), way.clone()),
+            None => cut_off.remove(device_id),
+        };
+        let users = |way: &String| cut_off.values().filter(|w| *w == way).count();
+        match (down, before) {
+            (Some(way), before) if before.as_ref() != Some(&way) && users(&way) == 1 => {
+                Some((true, way))
+            }
+            (None, Some(way)) if users(&way) == 0 => Some((false, way)),
+            _ => None,
+        }
+    }
+
+    /// A removed device keeps no alarm alive.
+    pub fn forget(&self, device_id: &str) {
+        self.due.lock().unwrap().remove(device_id);
+        self.locks.lock().unwrap().remove(device_id);
+        self.cut_off.lock().unwrap().remove(device_id);
+    }
+
     pub fn lock(&self, device_id: &str) -> Arc<AsyncMutex<()>> {
         self.locks
             .lock()
@@ -124,11 +155,30 @@ pub async fn check(app: &App, id: &str) -> ApiResult<DeviceStatus> {
             && b.condition != Condition::Offline
             && now_ms() / IDENTITY_AGE_MS == b.checked_at / IDENTITY_AGE_MS
     });
-    let identity = if health.is_ok() && !fresh {
+    let heard = |h: &HealthReport| h.contact == Contact::Device;
+    let identity = if health.as_ref().is_ok_and(heard) && !fresh {
         driver.identify(&ep).await.ok()
     } else {
         None
     };
+
+    let answers = health.as_ref().is_ok_and(heard);
+    let is_new = identity.is_some();
+    let known = before.as_ref().and_then(|b| b.identity.as_ref());
+    let serial = known.and_then(|i| i.serial.clone());
+
+    let lost = health
+        .as_ref()
+        .ok()
+        .filter(|h| h.contact == Contact::WayLost);
+    let findings: Vec<_> = lost
+        .iter()
+        .flat_map(|h| &h.diagnostics)
+        .map(finding)
+        .collect();
+    let port = ep.port.unwrap_or(driver.info().default_port);
+    let way = lost.map(|_| format!("{}:{port}", d.host));
+    let way = app.monitor.way(&d.id, way);
 
     let (next, events) = merge(
         &d.id,
@@ -146,10 +196,25 @@ pub async fn check(app: &App, id: &str) -> ApiResult<DeviceStatus> {
     for (kind, severity, data) in events {
         app.event(Some(d.id.clone()), kind, severity, data).await?;
     }
+    if answers && let Err(e) = load::seen(app, &d, &ep, serial, is_new).await {
+        tracing::warn!("cannot note what {} runs: {} {}", d.name, e.code, e.detail);
+    }
+    if let Some((down, way)) = way {
+        let (kind, severity) = match down {
+            true => ("way.lost", Severity::Fault),
+            false => ("way.back", Severity::Info),
+        };
+        let data = json!({ "way": way, "findings": findings });
+        app.event(None, kind, severity, data).await?;
+    }
     Ok(next)
 }
 
 type Change = (&'static str, Severity, Value);
+
+fn finding(d: &Diagnostic) -> Value {
+    json!({ "code": d.code, "text": d.text })
+}
 
 /// Combines the previous state with a new answer and names what changed.
 fn merge(
@@ -174,7 +239,18 @@ fn merge(
         last_seen: before.and_then(|b| b.last_seen),
         since: now,
     };
+    let heard = !matches!(&out.health, Ok(h) if h.contact != Contact::Device);
     match out.health {
+        Ok(h) if !heard => {
+            next.diagnostics = h.diagnostics;
+            next.metrics = h.metrics;
+            // It was gone before, and nothing says that it came back.
+            if let Some(b) = before.filter(|b| b.condition == Condition::Offline) {
+                next.condition = Condition::Offline;
+                next.error_kind = b.error_kind;
+                next.error_text = b.error_text.clone();
+            }
+        }
         Ok(h) => {
             next.condition = h.condition;
             next.mode = h.mode;
@@ -201,11 +277,7 @@ fn merge(
     if before.condition == next.condition {
         next.since = before.since;
     } else {
-        let codes: Vec<_> = next
-            .diagnostics
-            .iter()
-            .map(|d| json!({ "code": d.code, "text": d.text }))
-            .collect();
+        let codes: Vec<_> = next.diagnostics.iter().map(finding).collect();
         match (before.condition, next.condition) {
             (_, Condition::Offline) => events.push((
                 "device.offline",
@@ -231,7 +303,7 @@ fn merge(
                 Severity::Fault,
                 json!({ "findings": codes }),
             )),
-            (Condition::Fault, _) => events.push((
+            (Condition::Fault, _) if heard => events.push((
                 "device.recovered",
                 Severity::Info,
                 json!({ "after_ms": now - before.since }),
@@ -310,6 +382,50 @@ mod tests {
         assert_eq!(e[0].2["after_ms"], 2000);
         let (_, e) = merge("d", Some(&d), outcome(Ok(running())), 5000);
         assert_eq!(kinds(&e), ["device.mode"]);
+    }
+
+    #[test]
+    fn a_device_that_was_not_heard_is_not_seen() {
+        let lost = || {
+            Ok(HealthReport::way_lost(Diagnostic {
+                severity: Severity::Info,
+                code: "mqtt.broker".into(),
+                text: otc_core::Text::new("sunucu yok", "no broker"),
+            }))
+        };
+        let (well, _) = merge("d", None, outcome(Ok(running())), 1000);
+        let (s, e) = merge("d", Some(&well), outcome(lost()), 2000);
+        assert_eq!((s.condition, s.last_seen), (Condition::Unknown, Some(1000)));
+        assert_eq!((s.latency_ms, s.diagnostics.len(), e.len()), (None, 1, 0));
+
+        let (gone, _) = merge("d", Some(&well), outcome(Err(DriverError::Timeout)), 2000);
+        let (s, e) = merge("d", Some(&gone), outcome(lost()), 3000);
+        assert_eq!((s.condition, s.since), (Condition::Offline, 2000));
+        assert_eq!((s.last_seen, s.error_kind), (Some(1000), gone.error_kind));
+        assert!(e.is_empty(), "a lost broker does not bring a device back");
+
+        let ill = HealthReport {
+            condition: Condition::Fault,
+            ..running()
+        };
+        let (ill, _) = merge("d", None, outcome(Ok(ill)), 1000);
+        let (_, e) = merge("d", Some(&ill), outcome(lost()), 2000);
+        assert!(e.is_empty(), "nobody knows whether the fault is over");
+    }
+
+    #[test]
+    fn a_lost_way_is_told_once_for_all_its_devices() {
+        let m = Monitor::default();
+        let way = || Some("10.0.0.9:1883".to_string());
+        assert_eq!(m.way("a", way()), Some((true, way().unwrap())));
+        assert_eq!(m.way("a", way()), None);
+        assert_eq!(m.way("b", way()), None);
+        assert_eq!(m.way("c", None), None);
+        assert_eq!(m.way("a", None), None);
+        assert_eq!(m.way("b", None), Some((false, way().unwrap())));
+        m.way("a", way());
+        m.forget("a");
+        assert_eq!(m.way("b", way()), Some((true, way().unwrap())));
     }
 
     #[test]

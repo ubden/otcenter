@@ -123,6 +123,34 @@ fn logins_sessions_and_the_last_admin() {
             session_user(c, &token)?.is_none(),
             "a new password ends old sessions"
         );
+
+        // Who signed in under a name before it was given away does not count for the next one.
+        let c = &*c;
+        let again = || create_user(c, "ayse", "Ayşe", PASSWORD, Role::Admin);
+        let last = || -> StoreResult<_> {
+            let all = accounts(c)?;
+            let own = all.into_iter().find(|a| a.user.username == "ayse");
+            Ok(own.map(|a| a.last_login))
+        };
+        let other = again()?;
+        assert_eq!(last()?, Some(None));
+        audit(c, "ayse", "login", "", json!({}))?;
+        let at = last()?.flatten().unwrap();
+        assert!(at >= other.created_at);
+        let token = start_session(c, &other.id)?;
+        delete_user(c, &other.id)?;
+        assert!(session_user(c, &token)?.is_none() && last()?.is_none());
+        while now_ms() <= at {}
+        again()?;
+        assert_eq!(last()?, Some(None));
+
+        let ayse = users(c)?.into_iter().find(|u| u.id != admin.id).unwrap();
+        update_user(c, &ayse.id, Role::Admin, true)?;
+        assert!(matches!(
+            delete_user(c, &admin.id),
+            Err(StoreError::Conflict("last_admin"))
+        ));
+        delete_user(c, &ayse.id)?;
         Ok(())
     })
     .unwrap();
@@ -235,6 +263,33 @@ fn vault_keeps_secrets_and_recovers_on_another_computer() {
     );
     assert_eq!(recovered.derive("repository"), vault.derive("repository"));
     assert_ne!(vault.derive("repository"), vault.derive("other"));
+}
+
+#[test]
+fn a_secret_of_the_installation_is_made_once() {
+    let dir = tempfile::tempdir().unwrap();
+    let vault = Vault::open(dir.path()).unwrap();
+    let path = dir.path().join("otcenter.db");
+    let db = Db::open(&path).unwrap();
+    let make = || Ok("-----BEGIN PRIVATE KEY-----".to_string());
+    let key = db.run_blocking(|c| vault.own(c, "a_key", make)).unwrap();
+    drop(db);
+    let db = Db::open(&path).unwrap();
+    let again = db.run_blocking(|c| vault.own(c, "a_key", || panic!("made again")));
+    assert_eq!(again.unwrap(), key);
+    // Neither the database nor a copy of it shows the secret.
+    db.run_blocking(|c| {
+        c.execute("VACUUM INTO ?1", [dir.path().join("copy.db").to_str()])?;
+        Ok(())
+    })
+    .unwrap();
+    for file in ["otcenter.db", "otcenter.db-wal", "copy.db"] {
+        let raw = std::fs::read(dir.path().join(file)).unwrap();
+        assert!(!raw.windows(11).any(|w| w == b"PRIVATE KEY"), "{file}");
+    }
+    // It belongs to this installation: with another master key it is lost, not replaced.
+    let other = Vault::open(&dir.path().join("other")).unwrap();
+    assert!(db.run_blocking(|c| other.own(c, "a_key", make)).is_err());
 }
 
 #[tokio::test]

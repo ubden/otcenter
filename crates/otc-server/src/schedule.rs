@@ -1,38 +1,49 @@
-//! Backs up devices every day and whenever their program changes.
+//! Backs up devices every day and whenever their program changes. Where the program cannot
+//! be read over the network, it at least notices that the device holds another one.
 
-use std::{collections::HashSet, sync::Arc, time::Duration};
-
-use jiff::{ToSpan, ZonedDateTime, civil::Time};
-use otc_core::{Access, Condition, Driver, ErrorKind, Function};
-use otc_store::{
-    BackupPolicy, BackupState, Device, Reason, backup_state, backup_states, devices, note_check,
-    now_ms, statuses,
+use std::{
+    collections::{HashMap, HashSet},
+    sync::{Arc, Mutex},
+    time::Duration,
 };
 
-use crate::{App, error::ApiResult, jobs};
+use jiff::{ToSpan, ZonedDateTime, civil::Time};
+use otc_core::{Access, Condition, Confidence, Driver, DriverError, ErrorKind, Function, Severity};
+use otc_store::{
+    BackupPolicy, BackupState, Device, Reason, backup_state, backup_states, devices, note_check,
+    note_look, now_ms, statuses,
+};
+use serde_json::json;
+
+use crate::{App, error::ApiResult, jobs, live::Live};
 
 const MINUTE_MS: i64 = 60 * 1000;
 const DAY_MS: i64 = 24 * 60 * MINUTE_MS;
 
+/// What a driver does while the machine runs and nobody is there. Reading a program that
+/// needs the controller in STOP is left to a person.
 pub fn can(driver: &dyn Driver, function: Function) -> bool {
-    driver
-        .info()
-        .capabilities
-        .iter()
-        .any(|c| c.function == function && c.access == Access::Automatic)
+    driver.info().capabilities.iter().any(|c| {
+        c.function == function && c.access == Access::Automatic && c.requires_stop != Some(true)
+    })
 }
+
+/// Devices that have no value to compare, and until when they are left alone. Some
+/// controllers write every sign-in into their diagnostic buffer.
+type Silent = Arc<Mutex<HashMap<String, i64>>>;
 
 pub async fn run(app: App) {
     let mut tick = tokio::time::interval(Duration::from_secs(15));
+    let silent = Silent::default();
     loop {
         tick.tick().await;
-        if let Err(e) = round(&app).await {
+        if let Err(e) = round(&app, &silent).await {
             tracing::error!("automatic backup: {} {}", e.code, e.detail);
         }
     }
 }
 
-async fn round(app: &App) -> ApiResult<()> {
+async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
     let (policy, list, states, answers) = app
         .db
         .run(|c| {
@@ -60,17 +71,28 @@ async fn round(app: &App) -> ApiResult<()> {
         let Some(state) = states.iter().find(|s| s.device_id == d.id) else {
             continue;
         };
-        if !state.automatic || !can(&*driver, Function::ProgramRead) || app.jobs.is_active(&d.id) {
+        if !state.automatic || app.jobs.is_active(&d.id) {
             continue;
         }
-        if backup_is_due(state, slot, now_ms()) {
-            jobs::start_backup(app, &d.id, Reason::Schedule, "", "").await?;
-        } else if state.fingerprint.is_some()
-            && state
-                .checked_at
-                .is_none_or(|t| now_ms() - t >= i64::from(policy.check_minutes) * MINUTE_MS)
+        let look_is_due = state
+            .checked_at
+            .is_none_or(|t| now_ms() - t >= i64::from(policy.check_minutes) * MINUTE_MS);
+        if can(&*driver, Function::ProgramRead) {
+            if backup_is_due(state, slot, now_ms()) {
+                jobs::start_backup(app, &d.id, Reason::Schedule, "", "").await?;
+            } else if state.fingerprint.is_some() && look_is_due {
+                tokio::spawn(look(app.clone(), driver, d.clone()));
+            }
+        } else if look_is_due
+            && can(&*driver, Function::Fingerprint)
+            && (state.checked_at.is_none()
+                || silent
+                    .lock()
+                    .unwrap()
+                    .get(&d.id)
+                    .is_none_or(|t| *t < now_ms()))
         {
-            tokio::spawn(look(app.clone(), driver, d.clone()));
+            tokio::spawn(notice(app.clone(), driver, d.clone(), silent.clone()));
         }
     }
     Ok(())
@@ -133,6 +155,72 @@ async fn look(app: App, driver: Arc<dyn Driver>, d: Device) {
     if changed && let Err(e) = jobs::start_backup(&app, &d.id, Reason::Change, "", "").await {
         tracing::warn!(
             "backup of {} did not start: {} {}",
+            d.name,
+            e.code,
+            e.detail
+        );
+    }
+}
+
+/// Looks at a device whose program OTCenter cannot read by itself and tells when it holds
+/// another one, for example after somebody loaded it with the software of the vendor.
+async fn notice(app: App, driver: Arc<dyn Driver>, d: Device, silent: Silent) {
+    let lock = app.monitor.lock(&d.id);
+    let Ok(guard) = lock.try_lock() else {
+        return;
+    };
+    let Ok((_, ep)) = app.endpoint(&d).await else {
+        return;
+    };
+    let print = driver.fingerprint(&ep).await;
+    drop(guard);
+    if matches!(print, Err(DriverError::Unsupported(_))) {
+        silent
+            .lock()
+            .unwrap()
+            .insert(d.id.clone(), now_ms() + DAY_MS);
+    }
+    let id = d.id.clone();
+    let noted = app
+        .db
+        .run(move |c| {
+            let Ok(print) = print else {
+                note_check(c, &id)?;
+                return Ok(None);
+            };
+            let was_open = backup_state(c, &id)?.changed_at.is_some();
+            Ok(note_look(c, &id, &print)?.map(|before| (before, print, was_open)))
+        })
+        .await;
+    let (before, print, was_open) = match noted {
+        Ok(Some(change)) => change,
+        Ok(None) => return,
+        Err(e) => {
+            tracing::warn!("cannot note the program of {}: {e}", d.name);
+            return;
+        }
+    };
+    app.publish(Live::History(d.id.clone()));
+    let sure = print.confidence == Confidence::Exact;
+    // A value that also moves for other reasons is told once, until somebody has looked.
+    if was_open && !sure {
+        return;
+    }
+    let parts: Vec<_> = print
+        .parts
+        .iter()
+        .filter(|(name, value)| before.parts.get(*name) != Some(value))
+        .map(|(name, _)| name)
+        .collect();
+    let (kind, severity) = if sure {
+        ("program.replaced", Severity::Warning)
+    } else {
+        ("program.maybe_replaced", Severity::Info)
+    };
+    let detail = json!({ "method": print.method, "parts": parts });
+    if let Err(e) = app.event(Some(d.id.clone()), kind, severity, detail).await {
+        tracing::warn!(
+            "cannot report the change of {}: {} {}",
             d.name,
             e.code,
             e.detail

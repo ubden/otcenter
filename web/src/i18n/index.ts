@@ -3,11 +3,10 @@ import { ApiError } from '../api/client'
 import type { Event, Text } from '../api/types'
 import { usePrefs } from '../prefs'
 import { en } from './en'
+import { fill, type Values } from './fill'
 import { type Key, tr } from './tr'
 
 export type { Key } from './tr'
-
-type Values = Record<string, string | number>
 
 /** Texts, dates and numbers in the language of the user. */
 export function useI18n() {
@@ -16,8 +15,7 @@ export function useI18n() {
     const words = lang === 'tr' ? tr : en
     const locale = lang === 'tr' ? 'tr-TR' : 'en-GB'
     const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style: 'short' })
-    const t = (key: Key, values?: Values) =>
-      values ? words[key].replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? '')) : words[key]
+    const t = (key: Key, values?: Values) => (values ? fill(words[key], values) : words[key])
     const has = (key: string): key is Key => key in words
 
     const unit = (ms: number): [number, 'second' | 'minute' | 'hour' | 'day'] => {
@@ -45,13 +43,16 @@ export function useI18n() {
     const event = (e: Event) => {
       const d = (e.data ?? {}) as Record<string, unknown>
       const mode = (m: unknown) => (has(`m_${m}`) ? t(`m_${m}` as Key) : String(m))
+      const told = ((d.findings ?? []) as { text: Text; code: string }[]).map((f) => text(f.text) || f.code)
       const values: Values = {
         t: typeof d.after_ms === 'number' ? duration(d.after_ms) : '',
-        list: ((d.findings ?? []) as { text: Text; code: string }[]).map((f) => text(f.text) || f.code).join(', '),
+        // Whole sentences stand after each other; names are listed.
+        list: told.join(told.some((s) => /[.!?]$/.test(s)) ? ' ' : ', '),
         from: e.kind === 'device.mode' ? mode(d.from) : String(d.from ?? ''),
         to: e.kind === 'device.mode' ? mode(d.to) : String(d.to ?? ''),
         field: has(`id_${d.field}`) ? t(`id_${d.field}` as Key) : String(d.field ?? ''),
         n: Number(d.number ?? 0),
+        way: String(d.way ?? ''),
         files: [...((d.files ?? []) as string[]), ...(Number(d.total) > 5 ? ['…'] : [])].join(', '),
         error: has(`err_device_${d.error}`) ? t(`err_device_${d.error}` as Key) : String(d.error ?? ''),
       }

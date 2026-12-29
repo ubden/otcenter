@@ -1,278 +1,113 @@
-import { Check, Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
-import { api } from '../api/client'
-import { queryClient, useAppState } from '../api/queries'
+import { useNavigate } from 'react-router'
+import { ApiError, api } from '../api/client'
+import { useAppState } from '../api/queries'
 import type { SetupResult } from '../api/types'
-import { type Key, useI18n } from '../i18n'
-import { usePrefs } from '../prefs'
-import { Button, CopyButton, cx, ErrorNote, Field, IconButton, Input, Segmented } from '../ui/base'
-import { Wordmark } from '../ui/Shell'
+import { useI18n } from '../i18n'
+import { Button, ErrorNote } from '../ui/base'
+import { Mark } from '../ui/device'
+import { DISPLAY } from '../ui/stage'
+import { type Answers, STEP_OF, STEPS } from './entry/answers'
+import { enter } from './entry/enter'
+import { Frame } from './entry/Frame'
+import { Growing } from './entry/Growing'
+import { Recovery, RecoveryPaper } from './entry/Recovery'
+import { AdminStep, differs, FirstStep, PlantStep, StorageStep } from './entry/steps'
 
-const STEPS: Key[] = ['setup_admin', 'setup_plant', 'setup_storage', 'setup_first']
-/** Fields of each step whose error sends the user back there. */
-const STEP_OF: Record<string, number> = {
-  invalid_username: 0,
-  invalid_password_too_short: 0,
-  invalid_name: 1,
-  invalid_storage: 2,
-}
+/** The server accepts the setup only from its own computer. */
+const HERE = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/.test(location.hostname)
 
 export function Setup() {
   const { t } = useI18n()
-  const { lang, set } = usePrefs()
+  const go = useNavigate()
   const suggested = useAppState().data?.suggested_storage ?? ''
-  const [step, setStep] = useState(0)
+  const [at, setAt] = useState(0)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<unknown>()
   const [result, setResult] = useState<SetupResult>()
-  const [f, setF] = useState({
+  const [a, setA] = useState<Answers>({
     name: '',
     username: 'admin',
     password: '',
     again: '',
     plant: '',
     areas: ['', ''],
-    storage: '',
+    storage: suggested,
     demo: true,
   })
-  const change = (c: Partial<typeof f>) => setF({ ...f, ...c })
-  const differs = f.again !== '' && f.again !== f.password
+  const change = (c: Partial<Answers>) => setA((old) => ({ ...old, ...c }))
+  // An empty folder means the suggested one, for the server too.
+  const known = { ...a, storage: a.storage || suggested }
+  const step = STEPS[at]!
+  const move = (to: number) => {
+    setError(undefined)
+    setAt(to)
+  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
+    if (step === 'admin' && differs(a)) return
+    if (at < STEPS.length - 1) return move(at + 1)
     setError(undefined)
-    if (differs) return
-    if (step < 3) return setStep(step + 1)
     setBusy(true)
     try {
-      const { again: _, ...input } = f
+      const { again: _, ...input } = a
       setResult(await api<SetupResult>('POST', '/setup', input))
     } catch (err) {
       setError(err)
-      const code = (err as { code?: string }).code ?? ''
-      if (code in STEP_OF) setStep(STEP_OF[code]!)
+      const wrong = err instanceof ApiError && STEP_OF[err.code]
+      if (wrong) setAt(STEPS.indexOf(wrong))
     }
     setBusy(false)
   }
 
-  if (result) return <Recovery code={result.recovery_code} plant={f.plant} />
+  if (result)
+    return (
+      <>
+        <Frame stage={<Growing a={known} step={STEPS.length} />}>
+          <Recovery
+            code={result.recovery_code}
+            onDone={() => {
+              // An empty plant begins where devices are added.
+              if (!a.demo) go('/fabrika')
+              enter()
+            }}
+          />
+        </Frame>
+        <RecoveryPaper code={result.recovery_code} plant={a.plant} />
+      </>
+    )
 
+  const elsewhere = error instanceof ApiError && error.code === 'forbidden'
   return (
-    <div className="grid min-h-full place-items-center p-4">
-      <div className="grid w-full max-w-3xl overflow-hidden rounded-xl border border-line bg-panel md:grid-cols-[220px_1fr]">
-        <aside className="flex flex-col gap-6 border-line bg-raised p-6 max-md:border-b md:border-r">
-          <Wordmark />
-          <ol className="flex gap-4 md:flex-col md:gap-3">
-            {STEPS.map((s, i) => (
-              <li
-                key={s}
-                aria-current={i === step ? 'step' : undefined}
-                className={cx('flex items-center gap-2.5', i === step ? 'font-semibold' : 'text-ink-3')}
-              >
-                <span
-                  className={cx(
-                    'grid size-6 place-items-center rounded-full border text-xs tabular-nums',
-                    i < step
-                      ? 'border-accent bg-accent text-accent-ink'
-                      : i === step
-                        ? 'border-accent text-accent'
-                        : 'border-line-strong',
-                  )}
-                >
-                  {i < step ? <Check size={14} strokeWidth={3} /> : i + 1}
-                </span>
-                <span className="max-md:hidden">{t(s)}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-auto max-md:hidden">
-            <Segmented
-              label={t('language')}
-              value={lang}
-              onChange={(v) => set({ lang: v })}
-              options={[
-                { value: 'tr', label: 'Türkçe' },
-                { value: 'en', label: 'English' },
-              ]}
-            />
-          </div>
-        </aside>
-        <form onSubmit={submit} className="flex min-h-[430px] flex-col gap-5 p-6 md:p-8">
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight">
-              {t((['setup_admin_h', 'setup_plant_h', 'setup_storage_h', 'setup_first_h'] as const)[step]!)}
-            </h1>
-            {step < 3 && (
-              <p className="mt-1 max-w-prose text-ink-2">
-                {t((['setup_admin_p', 'setup_plant_p', 'setup_storage_p'] as const)[step]!)}
-              </p>
-            )}
-          </div>
-
-          {step === 0 && (
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field label={t('full_name')}>
-                <Input
-                  value={f.name}
-                  onChange={(e) => change({ name: e.target.value })}
-                  autoComplete="name"
-                  required
-                  autoFocus
-                />
-              </Field>
-              <Field label={t('username')}>
-                <Input
-                  value={f.username}
-                  onChange={(e) => change({ username: e.target.value })}
-                  autoComplete="username"
-                  minLength={3}
-                  pattern="\S+"
-                  required
-                />
-              </Field>
-              <Field label={t('password')} hint={t('password_rule')}>
-                <Input
-                  type="password"
-                  value={f.password}
-                  onChange={(e) => change({ password: e.target.value })}
-                  autoComplete="new-password"
-                  minLength={10}
-                  required
-                />
-              </Field>
-              <Field label={t('password_again')} error={differs ? t('password_differs') : undefined}>
-                <Input
-                  type="password"
-                  value={f.again}
-                  onChange={(e) => change({ again: e.target.value })}
-                  autoComplete="new-password"
-                  required
-                />
-              </Field>
-            </div>
-          )}
-
-          {step === 1 && (
-            <>
-              <Field label={t('plant_name')}>
-                <Input
-                  value={f.plant}
-                  onChange={(e) => change({ plant: e.target.value })}
-                  placeholder={t('plant_example')}
-                  required
-                  autoFocus
-                />
-              </Field>
-              <fieldset className="flex flex-col gap-2">
-                <legend className="mb-1 text-[13px] font-medium text-ink-2">
-                  {t('areas')} <span className="font-normal text-ink-3">({t('optional')})</span>
-                </legend>
-                {f.areas.map((a, i) => (
-                  <div key={i} className="flex gap-1">
-                    <Input
-                      value={a}
-                      aria-label={`${t('area')} ${i + 1}`}
-                      placeholder={i === 0 ? t('area_example') : undefined}
-                      onChange={(e) => change({ areas: f.areas.map((x, k) => (k === i ? e.target.value : x)) })}
-                    />
-                    <IconButton
-                      label={t('remove')}
-                      className="size-9"
-                      onClick={() => change({ areas: f.areas.filter((_, k) => k !== i) })}
-                    >
-                      <X size={16} />
-                    </IconButton>
-                  </div>
-                ))}
-                <Button variant="quiet" className="self-start" onClick={() => change({ areas: [...f.areas, ''] })}>
-                  <Plus size={16} />
-                  {t('add_area')}
-                </Button>
-              </fieldset>
-            </>
-          )}
-
-          {step === 2 && (
-            <Field label={t('folder')} hint={t('folder_hint')}>
-              <Input
-                value={f.storage || suggested}
-                onChange={(e) => change({ storage: e.target.value })}
-                className="font-mono text-[13px]"
-                spellCheck={false}
-                autoFocus
-              />
-            </Field>
-          )}
-
-          {step === 3 && (
-            <div role="radiogroup" className="grid gap-3 sm:grid-cols-2">
-              {([true, false] as const).map((demo) => (
-                <label
-                  key={String(demo)}
-                  className={cx(
-                    'flex cursor-pointer flex-col gap-1 rounded-lg border p-4 has-focus-visible:outline-2 has-focus-visible:outline-accent',
-                    f.demo === demo ? 'border-accent bg-accent-soft' : 'border-line hover:border-line-strong',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="start"
-                    className="sr-only"
-                    checked={f.demo === demo}
-                    onChange={() => change({ demo })}
-                  />
-                  <span className="font-semibold">{t(demo ? 'setup_demo' : 'setup_empty')}</span>
-                  <span className="text-ink-2">{t(demo ? 'setup_demo_p' : 'setup_empty_p')}</span>
-                </label>
-              ))}
-            </div>
-          )}
-
-          <ErrorNote error={error} />
-          <div className="mt-auto flex justify-between pt-2">
-            <Button variant="quiet" className={step ? '' : 'invisible'} onClick={() => setStep(step - 1)}>
+    <Frame stage={<Growing a={known} step={at} onStep={busy ? undefined : move} />}>
+      <form key={step} onSubmit={submit} className="stage-in flex flex-col gap-6">
+        <div>
+          <h1 className={DISPLAY}>{t(`setup_${step}_h`)}</h1>
+          {step !== 'first' && <p className="mt-3 max-w-prose text-ink-2">{t(`setup_${step}_p`)}</p>}
+        </div>
+        {(!HERE && at === 0) || elsewhere ? (
+          <p role={elsewhere ? 'alert' : undefined} className="flex gap-2.5 text-[13px]">
+            <Mark c="warning" size={16} className="mt-0.5" />
+            {t('setup_elsewhere', { port: location.port || '80' })}
+          </p>
+        ) : null}
+        {step === 'plant' && <PlantStep a={a} change={change} />}
+        {step === 'admin' && <AdminStep a={a} change={change} />}
+        {step === 'storage' && <StorageStep a={a} change={change} suggested={suggested} />}
+        {step === 'first' && <FirstStep a={a} change={change} />}
+        {!elsewhere && <ErrorNote error={error} />}
+        <div className="mt-2 flex items-center gap-2">
+          <Button type="submit" variant="primary" busy={busy} className="h-11 px-6">
+            {t(step !== 'first' ? 'next' : busy ? 'setup_busy' : 'setup_finish')}
+          </Button>
+          {at > 0 && (
+            <Button variant="quiet" className="h-11" disabled={busy} onClick={() => move(at - 1)}>
               {t('back')}
             </Button>
-            <Button type="submit" variant="primary" busy={busy}>
-              {t(step < 3 ? 'next' : 'setup_finish')}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
-  )
-}
-
-function Recovery({ code, plant }: { code: string; plant: string }) {
-  const { t } = useI18n()
-  return (
-    <div className="grid min-h-full place-items-center p-4">
-      <div className="flex w-full max-w-lg flex-col gap-4 rounded-xl border border-line bg-panel p-8">
-        <Wordmark />
-        <h1 className="text-xl font-semibold tracking-tight">{t('recovery_h')}</h1>
-        <p className="text-ink-2">{t('recovery_p')}</p>
-        <div className="rounded-lg border border-line-strong bg-raised p-4 text-center font-mono text-lg leading-8 font-medium tracking-wide">
-          {code.split('-').slice(0, 4).join('-')}
-          <br />
-          {code.split('-').slice(4).join('-')}
+          )}
         </div>
-        <p className="text-[13px] text-ink-3">
-          {plant} · {new Date().toLocaleDateString()}
-        </p>
-        <div className="flex flex-wrap gap-2 print:hidden">
-          <CopyButton text={code} />
-          <Button small onClick={() => print()}>
-            {t('print')}
-          </Button>
-          <Button
-            variant="primary"
-            className="ml-auto"
-            onClick={() => queryClient.invalidateQueries({ queryKey: ['state'] })}
-          >
-            {t('recovery_done')}
-          </Button>
-        </div>
-      </div>
-    </div>
+      </form>
+    </Frame>
   )
 }

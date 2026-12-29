@@ -2,6 +2,11 @@
 
 export type DevicePassword = { 
 /**
- * `null` removes the stored password.
+ * `null` removes the stored password, unless there is a device to take it `from`.
  */
-password: string | null, };
+password: string | null, 
+/**
+ * Another device that is reached at the same address with the same account, such as
+ * the next board of a broker.
+ */
+from: string | null, };

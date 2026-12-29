@@ -1,0 +1,559 @@
+{
+  "vendor": {
+    "id": "norvi",
+    "name": "NORVI",
+    "country": {
+      "tr": "Sri Lanka",
+      "en": "Sri Lanka"
+    }
+  },
+  "families": [
+    {
+      "id": "norvi.iiot",
+      "name": "NORVI IIOT",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "DIN rayına takılan ESP32 denetleyicisi: 8 giriş, 6 röle, 2 transistör çıkışı, RS485 ve küçük bir OLED ekran.",
+        "en": "ESP32 controller for the DIN rail: 8 inputs, 6 relays, 2 transistor outputs, RS485 and a small OLED display."
+      },
+      "sources": [
+        {
+          "title": "NORVI IIOT-AE01-R datasheet",
+          "url": "https://norvi.io/docs/norvi-iiot-ae01-r-datasheet/"
+        },
+        {
+          "title": "User guide",
+          "url": "https://norvi.io/docs/norvi-iiot-ae01-r-user-guide/"
+        },
+        {
+          "title": "Series datasheet V11 (older)",
+          "url": "https://cdn.shopify.com/s/files/1/1913/0443/files/NORVI-IIOT-Series-V11.pdf"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "NORVI IIOT product page",
+          "url": "https://norvi.io/products/norvi-iiot-esp32-industrial-controller/"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "norvi.iiot.ae01-r",
+          "name": "IIOT-AE01-R",
+          "order_code": "IIOT-AE01-R",
+          "size": {
+            "width": 70,
+            "height": 90.5,
+            "depth": 56.6,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB-UART"
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "24 V DC",
+          "pins": [
+            {
+              "id": "top terminal",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "24+",
+                  "kind": "power",
+                  "functions": [
+                    "power"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "COM",
+                  "kind": "signal",
+                  "functions": [
+                    "common of the inputs"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "I.0",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "VSPICLK",
+                    "HS1_DATA7"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "I.1",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "ADC1_CH3",
+                    "SENSOR_VN"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 6,
+                  "name": "I.2",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "functions": [
+                    "ADC1_CH6",
+                    "VDET_1"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 7,
+                  "name": "I.3",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "ADC1_CH7",
+                    "VDET_2"
+                  ],
+                  "caution": "input_only"
+                },
+                {
+                  "number": 8,
+                  "name": "I.4",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "VSPIQ",
+                    "U0CTS",
+                    "EMAC_TXD0"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "I.5",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "I.6",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "I.7",
+                  "kind": "signal",
+                  "address": "GPIO23",
+                  "functions": [
+                    "VSPID",
+                    "HS1_STROBE"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bottom terminal",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "COM",
+                  "kind": "signal",
+                  "functions": [
+                    "common of the relays"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "Q.0",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "ADC2_CH6",
+                    "TOUCH6",
+                    "MTMS",
+                    "HSPICLK",
+                    "HS2_CLK",
+                    "EMAC_TXD2"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "Q.1",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "ADC2_CH5",
+                    "TOUCH5",
+                    "MTDI",
+                    "HSPIQ",
+                    "HS2_DATA2",
+                    "EMAC_TXD3"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 4,
+                  "name": "Q.2",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "ADC2_CH4",
+                    "TOUCH4",
+                    "MTCK",
+                    "HSPID",
+                    "HS2_DATA3",
+                    "EMAC_RX_ER"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "Q.3",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 6,
+                  "name": "Q.4",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "ADC2_CH2",
+                    "TOUCH2",
+                    "HSPIWP",
+                    "HS2_DATA0"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 7,
+                  "name": "Q.5",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ]
+                },
+                {
+                  "number": 8,
+                  "name": "T+",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 +"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "T-",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 -"
+                  ]
+                },
+                {
+                  "number": 10,
+                  "name": "P.0",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ]
+                },
+                {
+                  "number": 11,
+                  "name": "P.1",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "ADC2_CH7",
+                    "TOUCH7",
+                    "EMAC_RX_DV"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "expansion port",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IO25",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "functions": [
+                    "ADC2_CH8",
+                    "DAC_1",
+                    "EMAC_RXD0"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "TXD0",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT3",
+                    "EMAC_RXD2"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "NC",
+                  "kind": "unused"
+                },
+                {
+                  "number": 4,
+                  "name": "RXD0",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "BOOT",
+                  "kind": "signal",
+                  "address": "GPIO0",
+                  "functions": [
+                    "ADC2_CH1",
+                    "TOUCH1",
+                    "CLK_OUT1",
+                    "EMAC_TX_CLK"
+                  ],
+                  "caution": "boot"
+                },
+                {
+                  "number": 6,
+                  "name": "IO32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ]
+                },
+                {
+                  "number": 7,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 8,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "U2TXD",
+                    "HS1_DATA5",
+                    "EMAC_CLK_OUT_180"
+                  ]
+                },
+                {
+                  "number": 9,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 10,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO16",
+                  "functions": [
+                    "U2RXD",
+                    "HS1_DATA4",
+                    "EMAC_CLK_OUT"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "norvi-iiot",
+            "params": {}
+          },
+          "screen": {
+            "inches": 0.96,
+            "px_width": 128,
+            "px_height": 64
+          },
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "RS485, USB ile aynı seri portu kullanır (GPIO1 ve GPIO3). Kılavuzda Q.0-Q.5 olarak geçen röleler cihazın üzerinde R0-R5, P.0 ve P.1 ise T0.0 ve T0.1 yazılıdır.",
+            "en": "RS485 shares its serial port with USB (GPIO1 and GPIO3). The relays named Q.0 to Q.5 in the manual are printed R0 to R5 on the device, P.0 and P.1 are printed T0.0 and T0.1."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

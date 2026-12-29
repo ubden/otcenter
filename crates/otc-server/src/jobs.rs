@@ -1,7 +1,8 @@
-//! Backups that run in the background, one per device and a few at a time.
+//! Work in the background: backups, one per device and a few at a time, and the list of
+//! everything that is running.
 
 use std::{
-    collections::HashMap,
+    collections::{HashMap, hash_map::Entry},
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
@@ -14,14 +15,15 @@ use otc_store::{
 use serde_json::json;
 use tokio::sync::Semaphore;
 
-use crate::{App, error::ApiResult, live::Live};
+use crate::{ApiError, App, error::ApiResult, live::Live};
 
 const PARALLEL: usize = 4;
 /// How often a program that changes while it is being read is read again.
 const ATTEMPTS: usize = 3;
 
 pub struct Jobs {
-    /// Unfinished jobs by device. The database learns only about the beginning and the end.
+    /// Unfinished jobs; those of backups have the id of their device as key. The database
+    /// learns only about the beginning and the end.
     active: Mutex<HashMap<String, Job>>,
     slots: Arc<Semaphore>,
 }
@@ -36,15 +38,63 @@ impl Default for Jobs {
 }
 
 impl Jobs {
-    pub fn is_active(&self, device_id: &str) -> bool {
-        self.active.lock().unwrap().contains_key(device_id)
+    pub fn is_active(&self, key: &str) -> bool {
+        self.active.lock().unwrap().contains_key(key)
     }
 
-    fn change(&self, device_id: &str, f: impl FnOnce(&mut Job)) -> Option<Job> {
+    /// Whether work with a card or an image of this device is going on.
+    pub fn has_card_work(&self, device_id: &str) -> bool {
+        let active = self.active.lock().unwrap();
+        active.values().any(|j| {
+            !matches!(j.kind, JobKind::Backup | JobKind::Load)
+                && j.device_id.as_deref() == Some(device_id)
+        })
+    }
+
+    pub fn get(&self, key: &str) -> Option<Job> {
+        self.active.lock().unwrap().get(key).cloned()
+    }
+
+    pub fn change(&self, key: &str, f: impl FnOnce(&mut Job)) -> Option<Job> {
         let mut active = self.active.lock().unwrap();
-        let job = active.get_mut(device_id)?;
+        let job = active.get_mut(key)?;
         f(job);
         Some(job.clone())
+    }
+
+    /// Fails with the unfinished job that has this key already.
+    pub fn enter(&self, key: &str, job: Job) -> Result<(), Box<Job>> {
+        match self.active.lock().unwrap().entry(key.into()) {
+            Entry::Occupied(there) => Err(Box::new(there.get().clone())),
+            Entry::Vacant(place) => {
+                place.insert(job);
+                Ok(())
+            }
+        }
+    }
+
+    pub fn leave(&self, key: &str) -> Option<Job> {
+        self.active.lock().unwrap().remove(key)
+    }
+}
+
+/// A new job that has not begun.
+pub fn queued(kind: JobKind, device_id: &str, reason: Reason, actor: &str) -> Job {
+    Job {
+        id: new_id(),
+        kind,
+        device_id: Some(device_id.into()),
+        reason,
+        actor: actor.into(),
+        state: JobState::Queued,
+        done: 0,
+        total: 0,
+        step: String::new(),
+        error_kind: None,
+        error_text: None,
+        result: json!({}),
+        created_at: now_ms(),
+        finished_at: None,
     }
 }
 
@@ -72,49 +122,33 @@ pub async fn start_backup(
     let d = app.db.run(move |c| device(c, &id)).await?;
     // Says at once when the device has no driver or address.
     app.endpoint(&d).await?;
-    let job = {
-        let mut active = app.jobs.active.lock().unwrap();
-        if let Some(job) = active.get(device_id) {
-            return Ok(job.clone());
-        }
-        let job = Job {
-            id: new_id(),
-            kind: JobKind::Backup,
-            device_id: Some(device_id.into()),
-            reason,
-            actor: actor.into(),
-            state: JobState::Queued,
-            done: 0,
-            total: 0,
-            step: String::new(),
-            error_kind: None,
-            error_text: None,
-            result: json!({}),
-            created_at: now_ms(),
-            finished_at: None,
-        };
-        active.insert(device_id.into(), job.clone());
-        job
-    };
-    let stored = job.clone();
-    if let Err(e) = app.db.run(move |c| save_job(c, &stored)).await {
-        app.jobs.active.lock().unwrap().remove(device_id);
-        return Err(e.into());
-    }
-    app.publish(Live::Job(job.clone()));
+    let job = queued(JobKind::Backup, device_id, reason, actor);
     let (app, device_id, note) = (app.clone(), device_id.to_string(), note.to_string());
-    tokio::spawn(async move {
-        let _slot = app.jobs.slots.clone().acquire_owned().await;
-        let result = backup(&app, &device_id, note).await;
-        if let Err(e) = finish(&app, &device_id, result).await {
-            tracing::error!(
-                "cannot store the result of a backup: {} {}",
-                e.code,
-                e.detail
-            );
+    // Runs on its own: a browser that goes away in the middle must not leave the device busy.
+    let begun = tokio::spawn(async move {
+        if let Err(there) = app.jobs.enter(&device_id, job.clone()) {
+            return Ok(*there);
         }
+        let stored = job.clone();
+        if let Err(e) = app.db.run(move |c| save_job(c, &stored)).await {
+            app.jobs.leave(&device_id);
+            return Err(e.into());
+        }
+        app.publish(Live::Job(job.clone()));
+        tokio::spawn(async move {
+            let _slot = app.jobs.slots.clone().acquire_owned().await;
+            let result = backup(&app, &device_id, note).await;
+            if let Err(e) = finish(&app, &device_id, result).await {
+                tracing::error!(
+                    "cannot store the result of a backup: {} {}",
+                    e.code,
+                    e.detail
+                );
+            }
+        });
+        Ok(job)
     });
-    Ok(job)
+    begun.await.map_err(ApiError::internal)?
 }
 
 enum Failure {
@@ -238,7 +272,7 @@ async fn finish(
             }
         }
     });
-    let Some(job) = app.jobs.active.lock().unwrap().remove(device_id) else {
+    let Some(job) = app.jobs.leave(device_id) else {
         return Ok(());
     };
     let (stored, id, failure) = (job.clone(), device_id.to_string(), failed.clone());

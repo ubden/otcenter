@@ -800,6 +800,15 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "none",
           "evidence": "unverified",
@@ -894,6 +903,16 @@
           "digital_inputs": 8,
           "digital_outputs": 4,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 8
+            },
+            {
+              "start": "CO1280",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-se",
             "params": {
@@ -936,6 +955,16 @@
           "digital_inputs": 8,
           "digital_outputs": 4,
           "supply": "24 VDC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 8
+            },
+            {
+              "start": "CO1280",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-se",
             "params": {
@@ -2078,6 +2107,15 @@
           }
         },
         {
+          "function": "io",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "none",
           "evidence": "unverified",
@@ -2163,6 +2201,16 @@
           "digital_inputs": 8,
           "digital_outputs": 8,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 8
+            },
+            {
+              "start": "CO1280",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -2200,6 +2248,16 @@
           "digital_inputs": 16,
           "digital_outputs": 8,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 16
+            },
+            {
+              "start": "CO1280",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -2237,6 +2295,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 16
+            },
+            {
+              "start": "CO1280",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -2274,6 +2342,16 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 24
+            },
+            {
+              "start": "CO1280",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -2311,6 +2389,16 @@
           "digital_inputs": 36,
           "digital_outputs": 24,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 36
+            },
+            {
+              "start": "CO1280",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -2390,6 +2478,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 16
+            },
+            {
+              "start": "CO1280",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-es2",
             "params": {
@@ -3835,6 +3933,15 @@
           }
         },
         {
+          "function": "io",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "none",
           "evidence": "unverified",
@@ -3920,6 +4027,16 @@
           "digital_inputs": 8,
           "digital_outputs": 8,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 8
+            },
+            {
+              "start": "CO1280",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -3957,6 +4074,16 @@
           "digital_inputs": 12,
           "digital_outputs": 8,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 12
+            },
+            {
+              "start": "CO1280",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -3994,6 +4121,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 16
+            },
+            {
+              "start": "CO1280",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -4031,6 +4168,16 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 24
+            },
+            {
+              "start": "CO1280",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -4068,6 +4215,16 @@
           "digital_inputs": 24,
           "digital_outputs": 24,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 24
+            },
+            {
+              "start": "CO1280",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -4105,6 +4262,16 @@
           "digital_inputs": 32,
           "digital_outputs": 32,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 32
+            },
+            {
+              "start": "CO1280",
+              "count": 32
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {
@@ -4142,6 +4309,16 @@
           "digital_inputs": 40,
           "digital_outputs": 40,
           "supply": "100-240 VAC",
+          "io": [
+            {
+              "start": "DI1024",
+              "count": 40
+            },
+            {
+              "start": "CO1280",
+              "count": 40
+            }
+          ],
           "drawing": {
             "template": "delta-dvp-eh3",
             "params": {

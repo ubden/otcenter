@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import type { Area } from '../../api/types'
 import { matches } from '../../text'
-import { areaOptions, within } from './areas'
+import { areaOptions, trail, within } from './areas'
 
 const area = (id: string, parent_id: string | null) => ({ id, parent_id, name: id }) as Area
 // Children listed before their parents on purpose.
@@ -14,6 +14,10 @@ test('areas come in tree order', () => {
 test('an area contains itself and everything below it', () => {
   expect([...within(areas, 'b')].sort()).toEqual(['b', 'c'])
   expect(within(areas, 'a').size).toBe(4)
+})
+
+test('the way to an area starts at the plant', () => {
+  expect(trail(areas, 'c').map((a) => a.id)).toEqual(['a', 'b', 'c'])
 })
 
 test('search ignores case and Turkish letters', () => {

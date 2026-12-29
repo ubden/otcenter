@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest'
+import type { Claim, Device, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
+import { applies, lenderOf, settingsFor, unconfirmedKey, withOption } from './connection'
+
+const text = { tr: '', en: '' }
+const spec = (key: string, more: Partial<OptionSpec> = {}): OptionSpec => ({
+  key,
+  label: text,
+  help: text,
+  default: '',
+  ask: 'text',
+  only_with: null,
+  ...more,
+})
+const pin = spec('tls_sha256', { only_with: ['tls', 'on'] })
+const broker = [spec('device'), spec('tls', { default: 'off', ask: 'switch' }), pin]
+
+describe('options that depend on another one', () => {
+  it('appear with it, also when its value is only the default', () => {
+    expect(applies(pin, broker, {})).toBe(false)
+    expect(applies(pin, broker, { tls: 'on' })).toBe(true)
+    const node = spec('node', { only_with: ['transport', 'udp'] })
+    const fins = [spec('transport', { default: 'udp' }), node]
+    expect(applies(node, fins, {})).toBe(true)
+    expect(applies(node, fins, { transport: 'tcp' })).toBe(false)
+  })
+
+  it('are forgotten with it, and nothing else is', () => {
+    const before = { device: 'dolum-1', tls: 'on', tls_sha256: 'ab', io: 'I0.0:4' }
+    expect(withOption(broker, before, 'tls', 'off')).toEqual({ device: 'dolum-1', tls: 'off', io: 'I0.0:4' })
+    expect(withOption(broker, before, 'device', 'dolum-2')).toEqual({ ...before, device: 'dolum-2' })
+  })
+})
+
+describe('a board found at the broker', () => {
+  const claim = (more: Partial<Claim>): Claim => ({
+    kind: 'node',
+    id: 'x',
+    name: '',
+    maker: '',
+    model: '',
+    version: '',
+    address: '',
+    driver: null,
+    options: {},
+    ...more,
+  })
+
+  it('keeps the way to the broker and takes its own name', () => {
+    const c = claim({ driver: 'otc-node', options: { device: 'dolum-2' } })
+    expect(settingsFor(c, { tls: 'on', tls_sha256: 'ab', device: 'dolum-1', full_topic: '%topic%' })).toEqual({
+      driver: 'otc-node',
+      options: { tls: 'on', tls_sha256: 'ab', device: 'dolum-2' },
+    })
+  })
+
+  it('is read at its own address if it is a Shelly, without the account of the broker', () => {
+    const c = claim({ kind: 'shelly_gen1', address: '10.0.4.9' })
+    expect(settingsFor(c, { tls: 'on' })).toEqual({
+      driver: 'shelly',
+      host: '10.0.4.9',
+      port: null,
+      options: {},
+      username: '',
+    })
+    expect(settingsFor(claim({ kind: 'shelly_gen2' }), {})).toBeNull()
+    expect(settingsFor(claim({ kind: 'home_assistant', address: '10.0.4.9' }), {})).toBeNull()
+  })
+})
+
+describe('the key of a computer', () => {
+  const known = `SHA256:${'A'.repeat(42)}+`
+  const seen = `SHA256:${'B'.repeat(42)}+`
+  const status = (code: string, en: string) =>
+    ({ diagnostics: [{ severity: 'warning', code, text: { tr: '', en } }] }) as unknown as DeviceStatus
+
+  it('is taken from what the driver saw', () => {
+    expect(unconfirmedKey(status('ssh.host_key_unknown', `Seen: ${seen}. If …`))).toEqual({ seen, changed: false })
+    expect(unconfirmedKey(status('ssh.host_key_changed', `Expected: ${known}, seen: ${seen}.`))).toEqual({
+      seen,
+      changed: true,
+    })
+    expect(unconfirmedKey(status('ssh.other', seen))).toBeNull()
+    expect(unconfirmedKey(null)).toBeNull()
+  })
+})
+
+describe('the stored password of another board', () => {
+  const drivers = [
+    { id: 'otc-node', transport: 'mqtt' },
+    { id: 'tasmota-mqtt', transport: 'mqtt' },
+    { id: 'raspberry', transport: 'tcp' },
+  ] as DriverInfo[]
+  const way = { driver: 'otc-node', host: '10.0.0.5', port: null, username: 'otcenter', options: {} }
+  const board = { id: 'a', has_password: true, ...way } as Device
+  const lender = (f: Partial<typeof way>, d: Partial<Device> = {}) =>
+    lenderOf({ ...way, ...f }, [{ ...board, ...d }], drivers)?.id
+
+  it('serves the next one at the same broker, whatever program runs on it', () => {
+    expect(lender({})).toBe('a')
+    expect(lender({ driver: 'tasmota-mqtt', host: ' 10.0.0.5 ' })).toBe('a')
+  })
+
+  it('does not go over an open connection when it was entered for an encrypted one', () => {
+    expect(lender({}, { options: { tls: 'on' } })).toBeUndefined()
+    expect(lender({ options: { tls: 'on' } }, { options: { tls: 'on' } })).toBe('a')
+    expect(lender({ options: { tls: 'on' } })).toBe('a')
+  })
+
+  it('is not used for another broker, another account or a device of another kind', () => {
+    expect(lender({ host: '10.0.0.6' })).toBeUndefined()
+    expect(lender({ port: 8883 as unknown as null })).toBeUndefined()
+    expect(lender({ username: 'baska' })).toBeUndefined()
+    expect(lender({ driver: 'raspberry' })).toBeUndefined()
+    expect(lender({}, { has_password: false })).toBeUndefined()
+    expect(lender({ host: '' }, { host: '' })).toBeUndefined()
+  })
+})

@@ -174,7 +174,7 @@ pub async fn text(
     .await
 }
 
-fn attachment(name: &str) -> String {
+pub(super) fn attachment(name: &str) -> String {
     let safe: String = name
         .bytes()
         .map(|b| match b {

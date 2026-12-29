@@ -1,0 +1,1165 @@
+{
+  "models": [
+    {
+      "id": "delta.dvp-ss2.dvp14ss211r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SS2_Installation.pdf",
+      "where": "Terminals: DVP-0160030-02 (2024-02-21), PDF p. 4-5; addresses: [B1] p. 4-11; [B3] p. 4-15",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-ss2.dvp14ss211t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SS2_Installation.pdf",
+      "where": "Terminals: DVP-0160030-02 (2024-02-21), PDF p. 4-5; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-ss2.dvp12ss211s",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SS2_Installation.pdf",
+      "where": "Terminals: DVP-0160030-02 (2024-02-21), PDF p. 4-5; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP14SS211R/T and has one column for the series. The extra PWM and DA terminals are not part of the X/Y image."
+    },
+    {
+      "id": "delta.dvp-ss2.dvp28ss211r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SS2_Installation.pdf",
+      "where": "Terminals: DVP-0160030-02 (2024-02-21), PDF p. 4-5; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP14SS211R/T and has one column for the series."
+    },
+    {
+      "id": "delta.dvp-sa2.dvp12sa211r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.wolfautomation.com/content/delta-dvp-sa2-series-instruction-sheet.pdf",
+      "where": "Terminals: DVP-0180030-01 (2020-12-16), PDF p. 2, 4-5 and 7; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-sa2.dvp12sa211t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.wolfautomation.com/content/delta-dvp-sa2-series-instruction-sheet.pdf",
+      "where": "Terminals: DVP-0180030-01 (2020-12-16), PDF p. 2, 4-5 and 7; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-sa2.dvp28sa211r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.wolfautomation.com/content/delta-dvp-sa2-series-instruction-sheet.pdf",
+      "where": "Terminals: DVP-0180030-01 (2020-12-16), PDF p. 2, 4-5 and 7; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP12SA211R/T and has one column for the series."
+    },
+    {
+      "id": "delta.dvp-sx2.dvp20sx211r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/delta/dvp-sx2-programmable-logic-controllers-manual.pdf",
+      "where": "Terminals: DVP-SX2 instruction sheet, PDF p. 4; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The 20 in the name counts 4 analog inputs and 2 analog outputs too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-sx2.dvp20sx211t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/delta/dvp-sx2-programmable-logic-controllers-manual.pdf",
+      "where": "Terminals: DVP-SX2 instruction sheet, PDF p. 4; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The 20 in the name counts 4 analog inputs and 2 analog outputs too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-sx2.dvp20sx211s",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/delta/dvp-sx2-programmable-logic-controllers-manual.pdf",
+      "where": "Terminals: DVP-SX2 instruction sheet, PDF p. 4; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The 20 in the name counts 4 analog inputs and 2 analog outputs too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-se.dvp12se11r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SE_Installation.pdf",
+      "where": "Terminals: DVP-0360030-02 (2024-02-21), PDF p. 4-5 and 7; addresses: [B1] p. 4-11, column SA2/SE; [B3] p. 4-15",
+      "certain": true,
+      "note": "A later edition of [B1] notes an update of the SE addresses (2017-04-26); [B3] of 2024 still prints 101025 for X0 and 001281 for Y0 on DVP12SE11R."
+    },
+    {
+      "id": "delta.dvp-se.dvp12se11t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SE_Installation.pdf",
+      "where": "Terminals: DVP-0360030-02 (2024-02-21), PDF p. 4-5 and 7; addresses: [B1] p. 4-11, column SA2/SE",
+      "certain": true,
+      "note": "A later edition of [B1] notes an update of the SE addresses (2017-04-26); [B3] of 2024 still prints 101025 for X0 and 001281 for Y0 on DVP12SE11R."
+    },
+    {
+      "id": "delta.dvp-se.dvp26se11r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 14,
+          "direction": "input",
+          "labels": "X0-X7, X10-X15 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-SE_Installation.pdf",
+      "where": "Terminals: DVP-0360030-02 (2024-02-21), PDF p. 4-5 and 7; addresses: [B1] p. 4-11, column SA2/SE",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP12SE11R/T and has one column for the series. Inputs end at X15: the second group has 6 points."
+    },
+    {
+      "id": "delta.dvp-sv2.dvp28sv11r2",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/79ea9e166d20f0f315b5754023b7a35ae38b1babc5a3205c24c0090bbfbf9825.pdf",
+      "where": "Terminals: DVP-0290030-01 (2023-03-16), PDF p. 3-4; addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true,
+      "note": "The base manual also gives X0-X17 and Y0-Y13 for the 28SV body on p. 2-11."
+    },
+    {
+      "id": "delta.dvp-sv2.dvp28sv11t2",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/79ea9e166d20f0f315b5754023b7a35ae38b1babc5a3205c24c0090bbfbf9825.pdf",
+      "where": "Terminals: DVP-0290030-01 (2023-03-16), PDF p. 3-4; addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true,
+      "note": "The base manual also gives X0-X17 and Y0-Y13 for the 28SV body on p. 2-11."
+    },
+    {
+      "id": "delta.dvp-sv2.dvp28sv11s2",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/79ea9e166d20f0f315b5754023b7a35ae38b1babc5a3205c24c0090bbfbf9825.pdf",
+      "where": "Terminals: DVP-0290030-01 (2023-03-16), PDF p. 3-4; addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP28SV11R2/T2 and has one column for the series."
+    },
+    {
+      "id": "delta.dvp-sv2.dvp24sv11t2",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 10,
+          "direction": "input",
+          "labels": "X0-X7, X10-X11 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/79ea9e166d20f0f315b5754023b7a35ae38b1babc5a3205c24c0090bbfbf9825.pdf",
+      "where": "Terminals: DVP-0290030-01 (2023-03-16), PDF p. 3-4; addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": false,
+      "note": "The sheet names this model; the address manual lists only DVP28SV11R2/T2 and has one column for the series. Inputs end at X11: the sheet says X12-X17 do not exist on this type. The 24 in the name counts 2 analog inputs."
+    },
+    {
+      "id": "delta.dvp-es2.dvp16es200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 8; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-es2.dvp24es200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 8; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-es2.dvp32es200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 8; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-es2.dvp40es200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 8-9; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-es2.dvp60es200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 36,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27, X30-X37, X40-X43 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 24,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 9; addresses: [B1] p. 4-11",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-es2.dvp32es200rc",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3",
+      "where": "Terminals: figure DVP32ES2-C, sec. 7.4.4, p. 7-21 (PDF p. 677); model named on p. iv; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The figure carries the type family name DVP32ES2-C and shows the transistor commons; the relay sheet itself was not opened. X and Y numbers belong to the family."
+    },
+    {
+      "id": "delta.dvp-es2.dvp20es200re",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 12,
+          "direction": "input",
+          "labels": "X0-X7, X10-X13 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf4/dvp-es2-ex2_1155.pdf",
+      "where": "Terminals: DVP-ES2-E instruction sheet, PDF p. 2; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "[B1] names no type with the ending E; its address table has the column ES2/EX2."
+    },
+    {
+      "id": "delta.dvp-es2.dvp40es200re",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf4/dvp-es2-ex2_1155.pdf",
+      "where": "Terminals: DVP-ES2-E instruction sheet, PDF p. 2; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "[B1] names no type with the ending E; its address table has the column ES2/EX2."
+    },
+    {
+      "id": "delta.dvp-es2.dvp60es200re",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 36,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27, X30-X37, X40-X43 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 24,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf4/dvp-es2-ex2_1155.pdf",
+      "where": "Terminals: DVP-ES2-E instruction sheet, PDF p. 2; addresses: [B1] p. 4-11",
+      "certain": false,
+      "note": "[B1] names no type with the ending E; its address table has the column ES2/EX2."
+    },
+    {
+      "id": "delta.dvp-ex2.dvp20ex200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 9; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The 20 in the name counts 4 analog inputs and 2 analog outputs too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-ex2.dvp20ex200t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://manuals.plus/m/8144dfa2945059c5e64f8079d32b13aab635965a13426b7ad5c0ed0aa8617f43.pdf",
+      "where": "Terminals: DVP-ES2/EX2 instruction sheet, PDF p. 9; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "The 20 in the name counts 4 analog inputs and 2 analog outputs too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-ex2.dvp30ex200r",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 10,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y11 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://nn.cnc360.ru/files/327/dvp-30ex2_i_mul_20140224.pdf",
+      "where": "Terminals: DVP-30EX2 instruction sheet (2014-02-24), PDF p. 3 and 9; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "Outputs end at Y11. The 30 in the name counts 4 analog points too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-ex2.dvp30ex200t",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 10,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y11 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://nn.cnc360.ru/files/327/dvp-30ex2_i_mul_20140224.pdf",
+      "where": "Terminals: DVP-30EX2 instruction sheet (2014-02-24), PDF p. 3 and 9; addresses: [B1] p. 4-11",
+      "certain": true,
+      "note": "Outputs end at Y11. The 30 in the name counts 4 analog points too; they are not in the X/Y image."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp14ec00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.es.co.th/Documents/DVP-EC3.PDF",
+      "where": "Terminals: DVP-1120030-04 (2010-05-10), PDF p. 8; addresses: [B2] p. 2-149, column ES/EX/SS",
+      "certain": false,
+      "note": "[B2] does not name EC3. Column ES/EX/SS is used because the EC3 sheet (PDF p. 2) refers to the DVP-ES instructions and manual."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp24ec00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 12,
+          "direction": "input",
+          "labels": "X0-X7, X10-X13 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.es.co.th/Documents/DVP-EC3.PDF",
+      "where": "Terminals: DVP-1120030-04 (2010-05-10), PDF p. 8; addresses: [B2] p. 2-149, column ES/EX/SS",
+      "certain": false,
+      "note": "[B2] does not name EC3. Column ES/EX/SS is used because the EC3 sheet (PDF p. 2) refers to the DVP-ES instructions and manual."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp30ec00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 18,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X21 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y13 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.es.co.th/Documents/DVP-EC3.PDF",
+      "where": "Terminals: DVP-1120030-04 (2010-05-10), PDF p. 8; addresses: [B2] p. 2-149, column ES/EX/SS",
+      "certain": false,
+      "note": "[B2] does not name EC3. Column ES/EX/SS is used because the EC3 sheet (PDF p. 2) refers to the DVP-ES instructions and manual."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp40ec00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.es.co.th/Documents/DVP-EC3.PDF",
+      "where": "Terminals: DVP-1120030-04 (2010-05-10), PDF p. 9; addresses: [B2] p. 2-149, column ES/EX/SS",
+      "certain": false,
+      "note": "[B2] does not name EC3. Column ES/EX/SS is used because the EC3 sheet (PDF p. 2) refers to the DVP-ES instructions and manual."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp60ec00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 36,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27, X30-X37, X40-X43 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 24,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.es.co.th/Documents/DVP-EC3.PDF",
+      "where": "Terminals: DVP-1120030-04 (2010-05-10), PDF p. 9; addresses: [B2] p. 2-149, column ES/EX/SS",
+      "certain": false,
+      "note": "[B2] does not name EC3. Column ES/EX/SS is used because the EC3 sheet (PDF p. 2) refers to the DVP-ES instructions and manual."
+    },
+    {
+      "id": "delta.dvp-eh3.dvp16eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "DO1280",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true,
+      "note": "Extension units start at X20 and Y20 on this type, so the numbers after X7 and Y7 up to 17 stay unused."
+    },
+    {
+      "id": "delta.dvp-eh3.dvp20eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 12,
+          "direction": "input",
+          "labels": "X0-X7, X10-X13 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true,
+      "note": "Extension units start at X20 and Y20 on this type, so the numbers after X13 and Y7 up to 17 stay unused."
+    },
+    {
+      "id": "delta.dvp-eh3.dvp32eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 16,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-eh3.dvp40eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-eh3.dvp48eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 24,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-eh3.dvp64eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 32,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27, X30-X37 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 32,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27, Y30-Y37 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true
+    },
+    {
+      "id": "delta.dvp-eh3.dvp80eh00r3",
+      "ranges": [
+        {
+          "start": "DI1024",
+          "count": 40,
+          "direction": "input",
+          "labels": "X0-X7, X10-X17, X20-X27, X30-X37, X40-X47 (octal)"
+        },
+        {
+          "start": "DO1280",
+          "count": 40,
+          "direction": "output",
+          "labels": "Y0-Y7, Y10-Y17, Y20-Y27, Y30-Y37, Y40-Y47 (octal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf",
+      "where": "Terminals: table EH3 series MPU, p. 2-11 (PDF p. 40); addresses: [B2] p. 2-149, column EH2/SV/EH3/SV2",
+      "certain": true
+    }
+  ],
+  "missing": [
+    {
+      "id": "delta.dvp-es2.dvp80es200r",
+      "why": "Catalogues confirm 40 inputs and 40 outputs, but no opened document shows the terminals: the ES2 sheet that could be read ends at 60 points, the newer sheet answered 403."
+    },
+    {
+      "id": "delta.dvp-se2.dvp28se211t",
+      "why": "Only the count (16 inputs, 12 outputs) is confirmed by a catalogue. No terminal sheet and no Modbus table that names SE2 could be opened."
+    },
+    {
+      "id": "delta.dvp-se2.dvp28se211s",
+      "why": "Only the count (16 inputs, 12 outputs) is confirmed by a catalogue. No terminal sheet and no Modbus table that names SE2 could be opened."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp32ec500t",
+      "why": "Counts are confirmed by a catalogue. The EC5 sheet (5014150601, 2023-09-08) answered 403 and the programming manual that names EC5 (2023-02-10) could not be opened. EC3 is a different type and is no proof."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp48ec500t",
+      "why": "Counts are confirmed by a catalogue. The EC5 sheet (5014150601, 2023-09-08) answered 403 and the programming manual that names EC5 (2023-02-10) could not be opened. EC3 is a different type and is no proof."
+    },
+    {
+      "id": "delta.dvp-ec5.dvp60ec500t",
+      "why": "Counts are confirmed by a catalogue. The EC5 sheet (5014150601, 2023-09-08) answered 403 and the programming manual that names EC5 (2023-02-10) could not be opened. EC3 is a different type and is no proof."
+    },
+    {
+      "id": "delta.dvp-sv3.dvp28sv311r",
+      "why": "Terminals are known: X0-X7, X10-X17, Y0-Y7, Y10-Y13 (sheet 5014156302, 2023-12-01, PDF p. 1). The Modbus base is not: the ES3/EX3/SV3/SX3 manual, Appendix B, could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-sv3.dvp28sv311t",
+      "why": "Terminals are known: X0-X7, X10-X17, Y0-Y7, Y10-Y13 (sheet 5014156302, 2023-12-01, PDF p. 1). The Modbus base is not: the ES3/EX3/SV3/SX3 manual, Appendix B, could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-sv3.dvp28sv311s",
+      "why": "Terminals are known: X0-X7, X10-X17, Y0-Y7, Y10-Y13 (sheet 5014156302, 2023-12-01, PDF p. 1). The Modbus base is not: the ES3/EX3/SV3/SX3 manual, Appendix B, could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-sx3.dvp20sx311r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-sx3.dvp20sx311t",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-sx3.dvp20sx311s",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp32es300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp32es311t",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp48es300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp64es300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp80es300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp32es300tec",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp22ex300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp28ex300mt",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-es3.dvp36ex300r",
+      "why": "Sheet (403) and ES3/EX3/SV3/SX3 manual with Appendix B (over 10 MB) could not be opened. An HMI maker puts ES3 in the AS300 driver group, so 1024 and 1280 must not be assumed."
+    },
+    {
+      "id": "delta.dvp-mc.dvp15mc11t",
+      "why": "Motion controller with its own device model. Its operation manual (DVP15MC_OM_EN_20200113) is over 10 MB and could not be opened; no Modbus table seen."
+    },
+    {
+      "id": "delta.dvp-mc.dvp15mc11t-06",
+      "why": "Motion controller with its own device model. Its operation manual (DVP15MC_OM_EN_20200113) is over 10 MB and could not be opened; no Modbus table seen."
+    },
+    {
+      "id": "delta.dvp-mc.dvp50mc11t",
+      "why": "Motion controller with its own device model. Its operation manual (DVP15MC_OM_EN_20200113) is over 10 MB and could not be opened; no Modbus table seen."
+    },
+    {
+      "id": "delta.dvp-mc.dvp50mc11t-06",
+      "why": "Motion controller with its own device model. Its operation manual (DVP15MC_OM_EN_20200113) is over 10 MB and could not be opened; no Modbus table seen."
+    },
+    {
+      "id": "delta.dvp-pm.dvp10pm00m",
+      "why": "The PM manual (dvp-pm_1010) with the chapter on the PLC as Modbus slave is over 10 MB and could not be opened. The first reader reports gaps in the output numbers (10PM: Y0-Y3, then Y10-Y17), so a plain range would be wrong."
+    },
+    {
+      "id": "delta.dvp-pm.dvp20pm00d",
+      "why": "The PM manual (dvp-pm_1010) with the chapter on the PLC as Modbus slave is over 10 MB and could not be opened. The first reader reports gaps in the output numbers (10PM: Y0-Y3, then Y10-Y17), so a plain range would be wrong."
+    },
+    {
+      "id": "delta.dvp-pm.dvp20pm00m",
+      "why": "The PM manual (dvp-pm_1010) with the chapter on the PLC as Modbus slave is over 10 MB and could not be opened. The first reader reports gaps in the output numbers (10PM: Y0-Y3, then Y10-Y17), so a plain range would be wrong."
+    },
+    {
+      "id": "delta.as200.as228t-a",
+      "why": "Terminals known: X0.0-X0.15 and Y0.0-Y0.11 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as200.as228p-a",
+      "why": "Terminals known: X0.0-X0.15 and Y0.0-Y0.11 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as200.as228r-a",
+      "why": "Terminals known: X0.0-X0.15 and Y0.0-Y0.11 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as200.as218tx-a",
+      "why": "Terminals known: X0.0-X0.7 and Y0.0-Y0.5 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as200.as218px-a",
+      "why": "Terminals known: X0.0-X0.7 and Y0.0-Y0.5 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as200.as218rx-a",
+      "why": "Terminals known: X0.0-X0.7 and Y0.0-Y0.5 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as332t-a",
+      "why": "Terminals known: 16 inputs X0.0-X0.15 and 16 outputs Y0.0-Y0.15 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as332p-a",
+      "why": "Terminals known: 16 inputs X0.0-X0.15 and 16 outputs Y0.0-Y0.15 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as324mt-a",
+      "why": "Terminals known: X0.0-X0.11 and Y0.0-Y0.11, the first four of each are differential pairs (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as320t-b",
+      "why": "Terminals known: X0.0-X0.7 and Y0.0-Y0.11 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as320p-b",
+      "why": "Terminals known: X0.0-X0.7 and Y0.0-Y0.11 (AS Hardware Manual, 2018-02-09, p. 3-5 to 3-7). Modbus base not confirmed: 6000h for X0.0 and A000h for Y0.0 appeared only in a search excerpt; AS Operation Manual, Appendix B, could not be opened."
+    },
+    {
+      "id": "delta.as300.as300n-a",
+      "why": "No built-in inputs or outputs (AS Series Hardware Manual, 2018-02-09, note on p. 3-5)."
+    },
+    {
+      "id": "schneider.m221.tm221c16r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221c24r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221ce24r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221ce40r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221m16r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221me16r",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221m32tk",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.m221.tm221me32tk",
+      "why": "No terminals over Modbus without a mapping in the project: function codes 1 and 2 both return %M (Programming Guide EIO0000003297.04, p. 136; Schneider FAQ FA295250)."
+    },
+    {
+      "id": "schneider.twido.compact-10",
+      "why": "No terminals over Modbus without a mapping in the project: only %M and %MW can be read (TWD USE 10AE V3.2, p. 150)."
+    },
+    {
+      "id": "schneider.twido.compact-16",
+      "why": "No terminals over Modbus without a mapping in the project: only %M and %MW can be read (TWD USE 10AE V3.2, p. 150)."
+    },
+    {
+      "id": "schneider.twido.twdlcaa24drf",
+      "why": "No terminals over Modbus without a mapping in the project: only %M and %MW can be read (TWD USE 10AE V3.2, p. 150)."
+    },
+    {
+      "id": "schneider.twido.twdlcae40drf",
+      "why": "No terminals over Modbus without a mapping in the project: only %M and %MW can be read (TWD USE 10AE V3.2, p. 150)."
+    },
+    {
+      "id": "schneider.twido.modular-20",
+      "why": "No terminals over Modbus without a mapping in the project: only %M and %MW can be read (TWD USE 10AE V3.2, p. 150)."
+    },
+    {
+      "id": "schneider.m200.tm200c16r",
+      "why": "Programming Guide EIO0000002019 (23.7 MB) could not be opened. Same behaviour as M221 is only a guess."
+    },
+    {
+      "id": "schneider.m200.tm200c24r",
+      "why": "Programming Guide EIO0000002019 (23.7 MB) could not be opened. Same behaviour as M221 is only a guess."
+    },
+    {
+      "id": "schneider.m200.tm200ce24r",
+      "why": "Programming Guide EIO0000002019 (23.7 MB) could not be opened. Same behaviour as M221 is only a guess."
+    },
+    {
+      "id": "schneider.m200.tm200ce32r",
+      "why": "Programming Guide EIO0000002019 (23.7 MB) could not be opened. Same behaviour as M221 is only a guess."
+    },
+    {
+      "id": "schneider.m200.tm200ce40r",
+      "why": "Programming Guide EIO0000002019 (23.7 MB) could not be opened. Same behaviour as M221 is only a guess."
+    },
+    {
+      "id": "schneider.m241.tm241c24t",
+      "why": "Function code 1 reads %Q and 2 reads %I (Programming Guide EIO0000003059.07, p. 99 and 151), but no opened Schneider document gives the Modbus bit number of the built-in I/O, and its addresses belong to the I/O mapping of the project."
+    },
+    {
+      "id": "schneider.m241.tm241ce24t",
+      "why": "Function code 1 reads %Q and 2 reads %I (Programming Guide EIO0000003059.07, p. 99 and 151), but no opened Schneider document gives the Modbus bit number of the built-in I/O, and its addresses belong to the I/O mapping of the project."
+    },
+    {
+      "id": "schneider.m241.tm241cec24t",
+      "why": "Function code 1 reads %Q and 2 reads %I (Programming Guide EIO0000003059.07, p. 99 and 151), but no opened Schneider document gives the Modbus bit number of the built-in I/O, and its addresses belong to the I/O mapping of the project."
+    },
+    {
+      "id": "schneider.m241.tm241ce40t",
+      "why": "Function code 1 reads %Q and 2 reads %I (Programming Guide EIO0000003059.07, p. 99 and 151), but no opened Schneider document gives the Modbus bit number of the built-in I/O, and its addresses belong to the I/O mapping of the project."
+    }
+  ],
+  "notes": "Address manuals: [B1] ES2/EX2/SS2/SA2/SX2/SE Operation Manual - Programming, third edition 2012-05-31, sec. 4.4, PDF p. 613, https://archive.org/details/manualsonline-id-dcc780e2-02d8-4d73-ad47-dca17d60a0c3 . [B2] DVP-PLC Application Manual: Programming, 2012-04-16, sec. 2.12, PDF p. 178, https://www.rts.ua/catalog/delta/pdf/dvp-plc-program_o_en_20120416.pdf . [B3] Starter Kit Manual UT-14SS2-A / UT-12SE-A1, 2nd edition 2024-07-09, sec. 4.4.2, PDF p. 158, https://www.strategysrl.eu/wp-content/uploads/2024/09/DELTA_PLC_DVP-Manual_EN.pdf . Second reading, 42 of 104 models confirmed. No start, count, direction or label of the first list had to be corrected. Changed: (1) DVP-SE now rests on the newer sheet DVP-0360030-02 (2024-02-21). (2) [B3] was added as a second address source for DVP14SS211R and DVP12SE11R. (3) certain was lowered to false for 28SS211R, 12SS211S, 28SA211R, 26SE11R, 28SV11S2 and 24SV11T2. (4) The M221 reason now also cites FAQ FA295250. Meaning of certain: true when a document names the model for the terminals and the manual with the address table names it too. False means the terminals are read for this very model but the address base is documented for its series only; the EC3 types are the weakest, their base comes from the DVP-ES column by reference of the EC3 sheet. Addresses are zero based: X0 = 0400h = 1024 (function code 2), Y0 = 0500h = 1280 (function code 1). Labels are octal and the Modbus range has no gap between groups: X10 = 1032, X20 = 1040, Y10 = 1288, Y20 = 1296. Driver: crates/otc-drivers/src/modbus.rs accepts DI, CO, IR and HR and rejects DO. DO1280 of this list must be written as CO1280 there. movable is false for all DVP models: the manuals give X and Y of the main unit as fixed tables, and nothing in the sections read describes a way to move them; the word \"fixed\" itself was not found. Trap: M221 and Twido answer a read of discrete input 0, but the value is %M0 and not the terminal. Doubtful or open: the AS, ES3, EX3, SV3 and SX3 Modbus base, EC5, SE2, ES2 with 80 points, MC, PM, M200 and M241. The manuals are too large for the tool, answered 403 or sit behind the terms page of Delta, which was not accepted. Several documents are distributor copies of Delta sheets. PDF text was read as extracted text; pages could not be rendered, so drawings were checked by their labels only. Nothing was tested on a device."
+}

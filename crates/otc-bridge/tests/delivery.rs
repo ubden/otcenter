@@ -22,6 +22,7 @@ impl Server {
         let dir = tempfile::tempdir().unwrap();
         let app = App::open(ServerConfig {
             dir: dir.path().into(),
+            loads: Default::default(),
         })
         .await
         .unwrap();

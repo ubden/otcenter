@@ -43,6 +43,16 @@ pub struct User {
     pub created_at: i64,
 }
 
+/// A user as the administrator sees it.
+#[derive(Debug, Clone, Serialize, TS)]
+#[ts(export)]
+pub struct Account {
+    #[serde(flatten)]
+    pub user: User,
+    /// Last time somebody signed in with this account, as the audit trail says.
+    pub last_login: Option<i64>,
+}
+
 const COLUMNS: &str = "id, username, name, role, disabled, created_at";
 const SESSION_MS: i64 = 12 * 3600 * 1000;
 
@@ -85,6 +95,22 @@ pub fn users(c: &Connection) -> StoreResult<Vec<User>> {
     Ok(q.query_map([], row)?.collect::<Result<_, _>>()?)
 }
 
+pub fn accounts(c: &Connection) -> StoreResult<Vec<Account>> {
+    // A name can be given away again, so only what happened since counts.
+    let mut q = c.prepare(&format!(
+        "SELECT {COLUMNS}, (SELECT MAX(at) FROM audit WHERE action = 'login'
+             AND actor = user.username AND at >= user.created_at)
+         FROM user ORDER BY name"
+    ))?;
+    let found = q.query_map([], |r| {
+        Ok(Account {
+            user: row(r)?,
+            last_login: r.get(6)?,
+        })
+    })?;
+    Ok(found.collect::<Result<_, _>>()?)
+}
+
 pub fn create_user(
     c: &Connection,
     username: &str,
@@ -122,18 +148,28 @@ pub fn user(c: &Connection, id: &str) -> StoreResult<User> {
     .ok_or(StoreError::NotFound("user"))
 }
 
+/// Somebody has to be left who can manage the others.
+fn another_admin(c: &Connection, leaving: &User) -> StoreResult<()> {
+    if leaving.role != Role::Admin || leaving.disabled {
+        return Ok(());
+    }
+    let others: bool = c.query_row(
+        "SELECT EXISTS (SELECT 1 FROM user WHERE role = 'admin' AND disabled = 0 AND id <> ?1)",
+        [&leaving.id],
+        |r| r.get(0),
+    )?;
+    if others {
+        Ok(())
+    } else {
+        Err(StoreError::Conflict("last_admin"))
+    }
+}
+
 /// Changes role or access. The last active administrator cannot be removed from office.
 pub fn update_user(c: &Connection, id: &str, role: Role, disabled: bool) -> StoreResult<User> {
     let current = user(c, id)?;
-    if current.role == Role::Admin && !current.disabled && (role != Role::Admin || disabled) {
-        let others: i64 = c.query_row(
-            "SELECT COUNT(*) FROM user WHERE role = 'admin' AND disabled = 0 AND id <> ?1",
-            [id],
-            |r| r.get(0),
-        )?;
-        if others == 0 {
-            return Err(StoreError::Conflict("last_admin"));
-        }
+    if role != Role::Admin || disabled {
+        another_admin(c, &current)?;
     }
     c.execute(
         "UPDATE user SET role = ?2, disabled = ?3 WHERE id = ?1",
@@ -143,6 +179,14 @@ pub fn update_user(c: &Connection, id: &str, role: Role, disabled: bool) -> Stor
         c.execute("DELETE FROM session WHERE user_id = ?1", [id])?;
     }
     user(c, id)
+}
+
+/// Removes the account and ends its sessions. The audit trail keeps what this user did.
+pub fn delete_user(c: &Connection, id: &str) -> StoreResult<User> {
+    let gone = user(c, id)?;
+    another_admin(c, &gone)?;
+    c.execute("DELETE FROM user WHERE id = ?1", [id])?;
+    Ok(gone)
 }
 
 /// Sets a new password and ends every session of that user.

@@ -514,17 +514,34 @@ pub fn version_files(c: &Connection, version_id: &str) -> StoreResult<Vec<Versio
     let mut q = c.prepare_cached(
         "SELECT path, class, format, size, sha256, text_hash, protected FROM version_file WHERE version_id = ?1 ORDER BY path",
     )?;
-    let rows = q.query_map([version_id], |r| {
-        Ok(VersionFile {
-            path: r.get(0)?,
-            class: enum_from(r.get(1)?)?,
-            format: r.get(2)?,
-            size: r.get::<_, i64>(3)? as u64,
-            sha256: r.get(4)?,
-            text_hash: r.get(5)?,
-            protected: r.get(6)?,
-        })
-    })?;
+    Ok(q.query_map([version_id], file_row)?
+        .collect::<Result<_, _>>()?)
+}
+
+fn file_row(r: &Row) -> rusqlite::Result<VersionFile> {
+    Ok(VersionFile {
+        path: r.get(0)?,
+        class: enum_from(r.get(1)?)?,
+        format: r.get(2)?,
+        size: r.get::<_, i64>(3)? as u64,
+        sha256: r.get(4)?,
+        text_hash: r.get(5)?,
+        protected: r.get(6)?,
+    })
+}
+
+/// Every stored file of this format with its version, the newest version first.
+pub fn files_of_format(
+    c: &Connection,
+    device_id: &str,
+    format: &str,
+) -> StoreResult<Vec<(String, VersionFile)>> {
+    let mut q = c.prepare_cached(
+        "SELECT f.path, f.class, f.format, f.size, f.sha256, f.text_hash, f.protected, v.id
+         FROM version v JOIN version_file f ON f.version_id = v.id
+         WHERE v.device_id = ?1 AND f.format = ?2 ORDER BY v.number DESC, f.path",
+    )?;
+    let rows = q.query_map([device_id, format], |r| Ok((r.get(7)?, file_row(r)?)))?;
     Ok(rows.collect::<Result<_, _>>()?)
 }
 

@@ -16,4 +16,17 @@ verified_at: number | null, tried_at: number | null,
 /**
  * Failed attempts since the last success.
  */
-failures: number, error_kind: ErrorKind | null, error_text: string | null, device_version: number | null, device_version_at: number | null, project_version: number | null, project_version_at: number | null, watches: number, };
+failures: number, error_kind: ErrorKind | null, error_text: string | null, device_version: number | null, device_version_at: number | null, project_version: number | null, project_version_at: number | null, watches: number, 
+/**
+ * When the device was found with another program than before, as long as no version
+ * came since and nobody said which one it is.
+ */
+changed_at: number | null, 
+/**
+ * The device proves the change. Otherwise its program may be the same.
+ */
+change_is_sure: boolean, 
+/**
+ * There is a fingerprint to compare the device with, so another program will be noticed.
+ */
+is_watched: boolean, };

@@ -9,7 +9,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
+export async function api<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const raw = body instanceof Blob || body instanceof FormData
   let res: Response
   try {
@@ -17,6 +17,7 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
       method,
       headers: { 'X-OTC': '1', ...(body === undefined || raw ? {} : { 'Content-Type': 'application/json' }) },
       body: body === undefined ? undefined : raw ? body : JSON.stringify(body),
+      signal,
     })
   } catch (e) {
     throw new ApiError(0, 'server_unreachable', String(e))

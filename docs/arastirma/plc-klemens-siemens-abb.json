@@ -1,0 +1,365 @@
+{
+  "models": [
+    {
+      "id": "siemens.logo-8.12-24rce",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 8,
+          "direction": "input",
+          "labels": "I1-I8"
+        },
+        {
+          "start": "Q0.0",
+          "count": 4,
+          "direction": "output",
+          "labels": "Q1-Q4"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.winccoa.com/documentation/WinCCOA/latest/en_US/S7_Driver/topics/s7_address.html",
+      "where": "WinCC OA documentation, S7 driver, \"Defining the peripheral addresses\", Table 1 (LOGO!0BA8 mapping)",
+      "certain": false,
+      "note": "The source names the generation 0BA8, not this order code. The same bits are at DB1.DBX1024.0 (I1) and DB1.DBX1064.0 (Q1), which the s7 driver does not accept today, and in Modbus at DI0 x8 and CO8192 x4. Library count 8/4 fits. Not tested on a device. https://www.inventcom.net/support/plc-devices/machine-retrofit names the 12/24RCE and gives Modbus discrete inputs 1-24 and coils 8193-8212."
+    },
+    {
+      "id": "siemens.logo-8.230rce",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 8,
+          "direction": "input",
+          "labels": "I1-I8"
+        },
+        {
+          "start": "Q0.0",
+          "count": 4,
+          "direction": "output",
+          "labels": "Q1-Q4"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.winccoa.com/documentation/WinCCOA/latest/en_US/S7_Driver/topics/s7_address.html",
+      "where": "WinCC OA documentation, S7 driver, \"Defining the peripheral addresses\", Table 1 (LOGO!0BA8 mapping)",
+      "certain": false,
+      "note": "The source names the generation 0BA8, not this order code. The same bits are at DB1.DBX1024.0 (I1) and DB1.DBX1064.0 (Q1), which the s7 driver does not accept today, and in Modbus at DI0 x8 and CO8192 x4. Library count 8/4 fits. Not tested on a device. No opened source names the 230RCE."
+    },
+    {
+      "id": "siemens.logo-8.12-24rceo",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 8,
+          "direction": "input",
+          "labels": "I1-I8"
+        },
+        {
+          "start": "Q0.0",
+          "count": 4,
+          "direction": "output",
+          "labels": "Q1-Q4"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.winccoa.com/documentation/WinCCOA/latest/en_US/S7_Driver/topics/s7_address.html",
+      "where": "WinCC OA documentation, S7 driver, \"Defining the peripheral addresses\", Table 1 (LOGO!0BA8 mapping)",
+      "certain": false,
+      "note": "The source names the generation 0BA8, not this order code. The same bits are at DB1.DBX1024.0 (I1) and DB1.DBX1064.0 (Q1), which the s7 driver does not accept today, and in Modbus at DI0 x8 and CO8192 x4. Library count 8/4 fits. Not tested on a device. https://www.inventcom.net/support/plc-devices/machine-retrofit names the 12/24RCEO and gives Modbus discrete inputs 1-24 and coils 8193-8212."
+    },
+    {
+      "id": "siemens.s7-200-smart.cpu-sr20",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 12,
+          "direction": "input"
+        },
+        {
+          "start": "Q0.0",
+          "count": 8,
+          "direction": "output",
+          "labels": "Qa.0-Qa.7"
+        }
+      ],
+      "movable": false,
+      "source": "https://m.chuangshi.qq.com/read/44175240/9",
+      "where": "Book on S7-200 SMART, section 9.1.4 (names CPU SR20: I0.0-I1.3, Q0.0-Q0.3, Q0.4-Q0.7)",
+      "certain": true,
+      "note": "Third-party book. Siemens catalogue 09.2020 (https://www.visioncontrols.co.in/wp-content/uploads/2022/02/S7200.pdf) PDF p. 17 agrees: I0.0 to I1.3 (misprinted \"11.3\") and Qa.0-Qa.7, 12/8 points."
+    },
+    {
+      "id": "siemens.s7-200-smart.cpu-sr30",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 18,
+          "direction": "input"
+        },
+        {
+          "start": "Q0.0",
+          "count": 12,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://mnovel.book.qq.com/read/1029975208/11",
+      "where": "Book on S7-200 SMART, section 2.2.2 (example CPU ST30: IB0, IB1, I2.0, I2.1; QB0, Q1.0-Q1.3)",
+      "certain": false,
+      "note": "The book names the sister model ST30, so this is by analogy with it. Siemens catalogue (https://www.visioncontrols.co.in/wp-content/uploads/2022/02/S7200.pdf) PDF p. 19 gives 18/12 points for the SR30 but prints outputs up to Qb.7, a text shared with larger models. The two SR30 data sheets opened print no address."
+    },
+    {
+      "id": "siemens.s7-200-smart.cpu-st40",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 24,
+          "direction": "input"
+        },
+        {
+          "start": "Q0.0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://atta.szlcsc.com/upload/public/pdf/source/20251210/F96BB85B7A5397F180CCD9468A9AEC3F.pdf",
+      "where": "Siemens data sheet 6ES7288-1ST40-0AA1 (2025/10/5), sheet 2, input voltage: I0.0 to I2.7; 24 DI, 16 DQ",
+      "certain": false,
+      "note": "The outputs are not printed with an absolute address for this model: Siemens prints Qa.0-Qb.7 (catalogue PDF p. 21) and the start Q0.0 comes from the general CPU row of a textbook, table 2-6, printed p. 36 (https://oss0-cdn.changxianggu.com/book/chapter/5_9787111434429.pdf). The input line is weak too: the ST20 and ST30 data sheets repeat \"I2.7\"."
+    },
+    {
+      "id": "siemens.s7-200-smart.cpu-st60",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 36,
+          "direction": "input"
+        },
+        {
+          "start": "Q0.0",
+          "count": 24,
+          "direction": "output"
+        }
+      ],
+      "movable": false,
+      "source": "https://turll.com/manuals/Turll-Siemens-6ES7288-1ST60-0AA0-Datasheet.pdf",
+      "where": "Siemens data sheet 6ES7288-1ST60-0AA0, input voltage: I0.0 to I4.3. Outputs: book https://mwbook.novel.qq.com/read/1041806804/16 section 3.2 (ST60: Q0.0-Q2.7)",
+      "certain": true,
+      "note": "36 inputs and 24 outputs without gaps. Siemens catalogue in Chinese (https://img.jdzj.com/UserDocument/2017y/cobest2018/dn/zl7041.pdf) p. 23 prints outputs up to Qc.7, so three output bytes."
+    },
+    {
+      "id": "siemens.s7-200-smart.cpu-cr20s",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 12,
+          "direction": "input"
+        },
+        {
+          "start": "Q0.0",
+          "count": 8,
+          "direction": "output",
+          "labels": "DQa .0-.7"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.visioncontrols.co.in/wp-content/uploads/2022/02/S7200.pdf",
+      "where": "Siemens S7-200 SMART catalogue 09.2020, PDF p. 36 (12 DI / 8 DO) and p. 37 (I0.0 to I1.3)",
+      "certain": false,
+      "note": "Inputs are printed for this model. The output start Q0.0 comes only from the general CPU row in textbook table 2-6, printed p. 36 (https://oss0-cdn.changxianggu.com/book/chapter/5_9787111434429.pdf). The CPU has RS485 only and no Ethernet, so the s7 driver cannot reach it."
+    },
+    {
+      "id": "siemens.s7-1200.cpu-1211c",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 6,
+          "direction": "input",
+          "labels": "DI a.0-a.5"
+        },
+        {
+          "start": "Q0.0",
+          "count": 4,
+          "direction": "output",
+          "labels": "DQ a.0-a.3"
+        }
+      ],
+      "movable": true,
+      "source": "https://media.distrelec.com/Web/Downloads/nu/al/s71200_eng_manual.pdf",
+      "where": "A5E02486774-AF (Easy Book, 03/2014, English), p. 122 table 6-31 (inputs 0.x), p. 68-69 table 4-6 and p. 207 (outputs), p. 64 (changeable)",
+      "certain": true,
+      "note": "Default addresses. The CPU has no Q0.4-Q0.7. Its analog inputs are left out: no opened document prints their address."
+    },
+    {
+      "id": "siemens.s7-1200.cpu-1212c",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 8,
+          "direction": "input",
+          "labels": "DI a.0-a.7"
+        },
+        {
+          "start": "Q0.0",
+          "count": 6,
+          "direction": "output",
+          "labels": "DQ a.0-a.5"
+        }
+      ],
+      "movable": true,
+      "source": "https://media.distrelec.com/Web/Downloads/nu/al/s71200_eng_manual.pdf",
+      "where": "A5E02486774-AF (Easy Book, 03/2014, English), p. 123 table 6-32 (inputs 0.0-0.7), p. 68-69 table 4-6 and p. 207 (outputs), p. 64 (changeable)",
+      "certain": true,
+      "note": "Default addresses. The CPU has no Q0.6 and Q0.7. Analog inputs left out, address not printed in an opened document."
+    },
+    {
+      "id": "siemens.s7-1200.cpu-1214c",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 14,
+          "direction": "input",
+          "labels": "DI a.0-b.5"
+        },
+        {
+          "start": "Q0.0",
+          "count": 10,
+          "direction": "output",
+          "labels": "DQ a.0-b.1"
+        }
+      ],
+      "movable": true,
+      "source": "https://media.distrelec.com/Web/Downloads/nu/al/s71200_eng_manual.pdf",
+      "where": "A5E02486774-AF (Easy Book, 03/2014, English), p. 124 table 6-33 (inputs 0.0-0.7, 1.0-1.5), p. 207 (outputs 0.0-0.7, 1.0, 1.1), p. 64 (changeable)",
+      "certain": true,
+      "note": "Default addresses. Analog inputs left out, address not printed in an opened document."
+    },
+    {
+      "id": "siemens.s7-1200.cpu-1215c",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 14,
+          "direction": "input",
+          "labels": "DI a.0-b.5"
+        },
+        {
+          "start": "Q0.0",
+          "count": 10,
+          "direction": "output",
+          "labels": "DQ a.0-b.1"
+        }
+      ],
+      "movable": true,
+      "source": "https://media.distrelec.com/Web/Downloads/nu/al/s71200_eng_manual.pdf",
+      "where": "A5E02486774-AF (Easy Book, 03/2014, English), p. 124 table 6-33 (inputs 0.0-0.7, 1.0-1.5), p. 207 (outputs 0.0-0.7, 1.0, 1.1), p. 64 (changeable)",
+      "certain": true,
+      "note": "Default addresses. Analog inputs and outputs left out, address not printed in an opened document."
+    },
+    {
+      "id": "siemens.s7-1200.cpu-1217c",
+      "ranges": [
+        {
+          "start": "I0.0",
+          "count": 14,
+          "direction": "input",
+          "labels": "DI a.0-b.5"
+        },
+        {
+          "start": "Q0.0",
+          "count": 10,
+          "direction": "output",
+          "labels": "DQ a.0-b.1"
+        }
+      ],
+      "movable": true,
+      "source": "https://media.distrelec.com/Web/Downloads/nu/al/s71200_eng_manual.pdf",
+      "where": "A5E02486774-AF (Easy Book, 03/2014, English), p. 124 table 6-33 (inputs), p. 205-206 (outputs 0.0-0.3 differential, 0.4-0.7, 1.0, 1.1), p. 64 (changeable)",
+      "certain": true,
+      "note": "Default addresses. The first four outputs are differential pairs (.0+/.0- to .3+/.3-), one bit per pair. Analog terminals left out."
+    },
+    {
+      "id": "siemens.s7-300.cpu-313c",
+      "ranges": [
+        {
+          "start": "I124.0",
+          "count": 24,
+          "direction": "input"
+        },
+        {
+          "start": "Q124.0",
+          "count": 16,
+          "direction": "output"
+        }
+      ],
+      "movable": true,
+      "source": "https://cache.industry.siemens.com/dl/files/499/13008499/att_108151/v1/s7300_cpu_31xc_and_cpu_31x_operating_instructions_en-US_en-US.pdf",
+      "where": "A5E00105492-12 (03/2011), section 7.2, table 7-2, printed p. 133",
+      "certain": true,
+      "note": "Second document: data sheet 6ES7313-5BG04-0AB0 (https://static.mercateo.com/a6/585b11f7aee245c3bdbc3ecc0f108384/pdf/6ES73135BG040AB0_datasheet_de.pdf?v=75) p. 4: 124.0-126.7 and 124.0-125.7. Analog defaults are 752-761 (5 AI) and 752-755 (2 AQ); they are not listed as ranges because the process image is 128 bytes by default, so IW752 is outside it. The CPU has MPI only; S7 over TCP needs an Ethernet CP."
+    }
+  ],
+  "missing": [
+    {
+      "id": "siemens.logo-9.12-24rce",
+      "why": "No opened document prints Modbus or S7 addresses for 0BA3. The system manual (A5E55100103-AA, 04/2026) could not be fetched. Taking the LOGO! 8 values (DI0, CO8192) would be an analogy."
+    },
+    {
+      "id": "siemens.logo-9.230rce",
+      "why": "No opened document prints Modbus or S7 addresses for 0BA3. The system manual (A5E55100103-AA, 04/2026) could not be fetched. Taking the LOGO! 8 values (DI0, CO8192) would be an analogy."
+    },
+    {
+      "id": "siemens.logo-9.230rceo",
+      "why": "No opened document prints Modbus or S7 addresses for 0BA3. The system manual (A5E55100103-AA, 04/2026) could not be fetched. Taking the LOGO! 8 values (DI0, CO8192) would be an analogy."
+    },
+    {
+      "id": "siemens.s7-1200-g2.cpu-1212c",
+      "why": "The Siemens G2 pages opened print only Ia.0/Qa.0. \"Addressing the local and expansion I/O\" (docs.tia.siemens.cloud) says addresses are assigned automatically and can be changed; the start values are only in a picture. The system manual is above the 10 MB fetch limit. The first generation starts at I0.0/Q0.0, but that would be an analogy."
+    },
+    {
+      "id": "siemens.s7-1200-g2.cpu-1212fc",
+      "why": "The Siemens G2 pages opened print only Ia.0/Qa.0. \"Addressing the local and expansion I/O\" (docs.tia.siemens.cloud) says addresses are assigned automatically and can be changed; the start values are only in a picture. The system manual is above the 10 MB fetch limit. The first generation starts at I0.0/Q0.0, but that would be an analogy."
+    },
+    {
+      "id": "siemens.s7-1200-g2.cpu-1214c",
+      "why": "The Siemens G2 pages opened print only Ia.0/Qa.0. \"Addressing the local and expansion I/O\" (docs.tia.siemens.cloud) says addresses are assigned automatically and can be changed; the start values are only in a picture. The system manual is above the 10 MB fetch limit. The first generation starts at I0.0/Q0.0, but that would be an analogy. Count 14/10 is confirmed."
+    },
+    {
+      "id": "siemens.s7-1200-g2.cpu-1214fc",
+      "why": "The Siemens G2 pages opened print only Ia.0/Qa.0. \"Addressing the local and expansion I/O\" (docs.tia.siemens.cloud) says addresses are assigned automatically and can be changed; the start values are only in a picture. The system manual is above the 10 MB fetch limit. The first generation starts at I0.0/Q0.0, but that would be an analogy."
+    },
+    {
+      "id": "abb.ac500-eco.pm5012-t-eth",
+      "why": "Cannot be read without a project mapping. https://help.plc.abb.com/modbus_tcp_addresses_for_pm50xx.html names this CPU type, says inputs and outputs cannot be accessed directly by Modbus and gives only %MW0-2047. The Modbus TCP server must also be added in the project."
+    },
+    {
+      "id": "abb.ac500-eco.pm5032-t-eth",
+      "why": "Cannot be read without a project mapping. https://help.plc.abb.com/modbus_tcp_addresses_for_pm50xx.html names this CPU type, says inputs and outputs cannot be accessed directly by Modbus and gives only %MW0-8191. The Modbus TCP server must also be added in the project."
+    },
+    {
+      "id": "abb.ac500-eco.pm5052-r-eth",
+      "why": "Cannot be read without a project mapping. https://help.plc.abb.com/modbus_tcp_addresses_for_pm50xx.html names this CPU type, says inputs and outputs cannot be accessed directly by Modbus and gives only %MW0-8191. The Modbus TCP server must also be added in the project."
+    },
+    {
+      "id": "abb.ac500-eco.pm5072-t-2eth",
+      "why": "Cannot be read without a project mapping. https://help.plc.abb.com/modbus_tcp_addresses_for_pm50xx.html names this CPU type, says inputs and outputs cannot be accessed directly by Modbus and gives only %MW0-32767. The Modbus TCP server must also be added in the project."
+    },
+    {
+      "id": "abb.ac500-eco.pm554-tp-eth",
+      "why": "Cannot be read without a project mapping, as far as documented: 2CDC125036M0202 (V7, 08.2007) section 11.4.1, printed p. 168, says Modbus reaches only %M and not inputs or outputs. That document describes AC500 V2 and does not name this eCo type. Data sheet 3ADR010065 (rev. 11) p. 5 gives 2 kB of %M."
+    },
+    {
+      "id": "abb.ac500-eco.pm554-rp-ac",
+      "why": "Cannot be read without a project mapping, as far as documented: 2CDC125036M0202 (V7, 08.2007) section 11.4.1, printed p. 168, says Modbus reaches only %M and not inputs or outputs. That document describes AC500 V2 and does not name this eCo type. Data sheet 3ADR010065 (rev. 11) p. 5 gives 2 kB of %M. The library lists no Ethernet port for it."
+    },
+    {
+      "id": "abb.ac500-eco.pm564-tp-eth",
+      "why": "Cannot be read without a project mapping, as far as documented: 2CDC125036M0202 (V7, 08.2007) section 11.4.1, printed p. 168, says Modbus reaches only %M and not inputs or outputs. That document describes AC500 V2 and does not name this eCo type. Data sheet 3ADR010065 (rev. 11) p. 5 gives 2 kB of %M."
+    },
+    {
+      "id": "abb.ac500-eco.pm566-tp-eth",
+      "why": "Cannot be read without a project mapping, as far as documented: 2CDC125036M0202 (V7, 08.2007) section 11.4.1, printed p. 168, says Modbus reaches only %M and not inputs or outputs. That document describes AC500 V2 and does not name this eCo type. Data sheet 3ADR010065 (rev. 11) p. 5 gives 64 kB of %M."
+    }
+  ],
+  "notes": "CORRECTED. LOGO! 8: the first list said the present driver cannot read the terminals. The WinCC OA table gives I1 = I0.0 and Q1 = Q0.0 directly as well as through DB1, an HMS/Red Lion article shows the same with an S7-300/400 driver, and the node-red-contrib-s7 README reports rack 0 / slot 2 working on LOGO! 8.FS4, which is the driver default. S7-200 SMART: outputs added; the third output byte of the ST60 (Qc), which the first list called not printed, is in the Chinese catalogue. S7-1200: Q1.0 and Q1.1 are printed, not derived; outputs of the 1217C added; pages now refer to the English Easy Book. CPU 313C: analog ranges removed, because they lie outside the default 128-byte process image and the driver has no peripheral area.\nLOGO! BY GENERATION. 0BA7: I1 = DB1.DBX923.0, Q1 = DB1.DBX942.0. 0BA8 and the 8.x order codes 0BA0-0BA2: I1 = DB1.DBX1024.0, Q1 = DB1.DBX1064.0 (Weintek guide names 0BA0, 0BA1, 0BA2); Modbus DI0 x8 and CO8192 x4. No mapping in the user project is needed for these places, but access must be allowed: on 0BA2 \"Allow S7 access\" must be ticked, and Modbus needs a server connection in the project. 0BA3 (LOGO! 9): not found.\nDRIVER. If direct I/Q reading fails on a real LOGO! 8, the s7 driver needs area 0x84 with DB number 1 and byte.bit addresses, and probably free local and remote TSAPs (snap7 describes only DB1 with its own TSAPs). S7-200 SMART: the default remote TSAP 0x0102 (slot 2) is not documented for it. PLC4X uses 0x0200 for both TSAPs and a comment in s7netplus issue 312 suggests rack 0 / slot 0; both describe V memory (DB1), and I opened no source that shows I/Q read over S7 on this family. S7-1200: the library names driver s7-web, which I did not find in crates/otc-drivers; addresses are given in the I/Q notation of the s7 driver, and that way would need PUT/GET, which is off by default.\nABB. Over Modbus no terminal of the AC500-eCo family can be shown from a factory address (V3: documented for these CPUs; PM55x and PM56x: from the general V2 document). The project must copy the terminals to %M, so leave the terminal ranges empty for this family.\nDOUBTFUL. Nothing was tested on a device. The printed labels \"DI a.0\" and \"DQ a.0\" of the S7-1200 and \"DQa\" of the CR20s come from the first list; my documents print Ia.0, Qa.0 and, for the 1217C, DQa.0. The LOGO! 8 sources name the generation, not the order code. The S7-200 SMART outputs rest on third-party books because every system manual was above the 10 MB limit; the header row of textbook table 2-6 was read from damaged text, so the CPU column is taken from its order. SR30, ST40 and CR20s are therefore marked certain: false. S7-1200 analog inputs at IW64/IW66 appeared only in search excerpts and are left out. LOGO! 9: the library says Modbus port 502; the first reader read 510 in the Getting Started and I could not check it. The library has no point counts for SR30 (18/12), ST40 (24/16), ST60 (36/24), CR20s (12/8) and CPU 313C (24/16 plus 5 AI and 2 AQ)."
+}

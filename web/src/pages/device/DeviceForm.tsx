@@ -1,14 +1,21 @@
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { api } from '../../api/client'
-import { type Entry, useAreas, useChange, useDrivers, useLibrary } from '../../api/queries'
+import { type Entry, useAreas, useChange, useDevices, useDrivers, useLibrary, useStatuses } from '../../api/queries'
 import type { ConnectionResult, Device, DeviceInput } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, ErrorNote, Field, Input, Modal, Select } from '../../ui/base'
-import { DeviceArt, Mark } from '../../ui/device'
+import { STAGE_ACTION } from '../../ui/stage'
 import { useToasts } from '../../ui/Toasts'
+import { ConnectionFields } from '../devices/ConnectionFields'
+import { lenderOf, unconfirmedKey } from '../devices/connection'
+import { FormStage, statusOf, TestResult } from '../devices/FormStage'
+import { HostKey } from '../devices/HostKey'
 import { areaOptions } from '../factory/areas'
-import { LibraryBrowser } from '../Library'
+import { LibraryBrowser } from '../library/Browser'
+import { useFlow } from '../library/flow'
+import { recognise } from '../library/search'
 
 interface Props {
   /** Editing an existing device. */
@@ -27,21 +34,23 @@ function suggest(e: Entry) {
   return { driver: e.family.driver, options, port: port ? Number(port) : null }
 }
 
+const connectionOf = (d: DeviceInput) => JSON.stringify([d.driver, d.host, d.port, d.options, d.username])
+
 export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
-  const { t, text } = useI18n()
+  const { t } = useI18n()
   const go = useNavigate()
   const toast = useToasts((s) => s.show)
   const lib = useLibrary()
   const areas = useAreas().data ?? []
-  const drivers = useDrivers().data ?? []
+  const statuses = useStatuses()
   const [picking, setPicking] = useState(!device && !entry)
+  const [moving, flow] = useFlow<string>()
   const [password, setPassword] = useState('')
-  const firstArea = areaId ?? areas.find((a) => a.parent_id)?.id ?? areas[0]?.id ?? ''
   const [f, setF] = useState<DeviceInput>(() =>
     device
       ? { ...device }
       : {
-          area_id: firstArea,
+          area_id: areaId ?? '',
           model_id: entry?.model.id ?? '',
           name: '',
           asset_tag: '',
@@ -52,26 +61,40 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           ...(entry ? suggest(entry) : { driver: null, options: {}, port: null }),
         },
   )
-  const change = (c: Partial<DeviceInput>) => setF({ ...f, ...c })
+  const input = { ...f, area_id: f.area_id || (areas.find((a) => a.parent_id) ?? areas[0])?.id || '' }
+  const change = (c: Partial<DeviceInput>) => setF((old) => ({ ...old, ...c }))
   const picked = lib.byId.get(f.model_id)
-  const driver = drivers.find((d) => d.id === f.driver)
+  const devices = useDevices().data ?? []
+  const drivers = useDrivers().data ?? []
+  // Without a typed password the stored one of this device is meant.
+  const keeper = device?.has_password ? device : lenderOf(f, devices, drivers)
 
-  const test = useChange(() =>
+  const test = useChange((c: DeviceInput) =>
     api<ConnectionResult>('POST', '/devices/test', {
-      driver: f.driver,
-      host: f.host,
-      port: f.port,
-      options: f.options,
-      username: f.username,
+      driver: c.driver,
+      host: c.host,
+      port: c.port,
+      options: c.options,
+      username: c.username,
       password,
+      device_id: keeper?.id ?? null,
     }),
   )
+  /** What was tested is no longer what stands in the form. */
+  const connect = (c: Partial<DeviceInput>) => {
+    test.reset()
+    change(c)
+  }
+  // When only the password or the place fails, the device already exists and the next try must not make a second one.
+  const made = useRef(device?.id)
   const save = useChange(
     async () => {
-      const saved = device
-        ? await api<Device>('PUT', `/devices/${device.id}`, f)
-        : await api<Device>('POST', '/devices', f)
-      if (password) await api('PUT', `/devices/${saved.id}/password`, { password })
+      const saved = made.current
+        ? await api<Device>('PUT', `/devices/${made.current}`, input)
+        : await api<Device>('POST', '/devices', input)
+      made.current = saved.id
+      const secret = password ? { password } : keeper && keeper.id !== saved.id && { from: keeper.id }
+      if (secret) await api('PUT', `/devices/${saved.id}/password`, secret)
       if (at && areaId) await api('POST', '/placements', [{ area_id: areaId, device_id: saved.id, ...at }])
       return saved
     },
@@ -84,7 +107,8 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
     save.mutate(undefined, {
       onSuccess: (d) => {
         onClose()
-        toast({ title: d.name, text: t('saved'), to: `/cihaz/${d.id}` })
+        // From the plan nobody leaves; everywhere else the page of the device is open now.
+        toast({ title: d.name, text: t('saved'), to: at && `/cihaz/${d.id}` })
         if (!device && !at) go(`/cihaz/${d.id}`)
       },
     })
@@ -94,23 +118,75 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
     return (
       <Modal wide title={t('form_pick')} onClose={() => (f.model_id ? setPicking(false) : onClose())}>
         <LibraryBrowser
-          height="70vh"
-          onPick={(e) => {
-            change({ model_id: e.model.id, ...suggest(e) })
-            setPicking(false)
-          }}
+          height="72dvh"
+          moving={moving}
+          onPick={(e) =>
+            flow(e.model.id, () =>
+              flushSync(() => {
+                // The same model again keeps the settings that were typed in.
+                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, ...suggest(e) })
+                setPicking(false)
+              }),
+            )
+          }
         />
       </Modal>
     )
   }
 
-  const seen = test.data?.identity
-  const reachOnly = f.driver === 'tcp' || f.driver === 'ping'
+  const tested = test.data ? statusOf(test.data, test.submittedAt) : null
+  const known = device && connectionOf(device) === connectionOf(f) ? statuses.get(device.id) : null
+  const newKey = unconfirmedKey(tested ?? known)
+  const named = recognise(lib.entries, tested?.identity)
+  const stationName = !f.name && tested?.identity?.name
   return (
     <Modal
-      wide
       title={device ? device.name : t('add_device')}
       onClose={onClose}
+      aside={
+        <FormStage
+          entry={picked}
+          status={tested ?? known ?? null}
+          moving={!!moving && moving === picked?.model.id}
+          onChange={() => setPicking(true)}
+        >
+          <ErrorNote error={test.error} />
+          {newKey ? (
+            <HostKey
+              {...newKey}
+              onAccept={() => {
+                const options = { ...f.options, host_key: newKey.seen }
+                connect({ options })
+                test.mutate({ ...f, options })
+              }}
+            />
+          ) : (
+            tested && <TestResult status={tested} driver={f.driver} />
+          )}
+          {named && (
+            <div className="mt-2 pl-6 text-[13px]">
+              {named.model.id === f.model_id ? (
+                <p className="text-ink-2">{t('form_same_model')}</p>
+              ) : (
+                <>
+                  <p>{t('form_recognised', { name: named.model.name })}</p>
+                  <button
+                    type="button"
+                    className={`${STAGE_ACTION} mt-2`}
+                    // Only the model: the settings that just worked stay.
+                    onClick={() => change({ model_id: named.model.id })}
+                  >
+                    {t('form_take_model')}
+                  </button>
+                </>
+              )}
+            </div>
+          )}
+          {!tested && !test.error && !known && f.driver && (
+            <p className="text-center text-[13px] text-ink-3 max-md:hidden">{t('form_untested')}</p>
+          )}
+        </FormStage>
+      }
       footer={
         <>
           <Button onClick={onClose}>{t('cancel')}</Button>
@@ -120,171 +196,53 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
         </>
       }
     >
-      <form id="device-form" onSubmit={submit} className="grid gap-8 md:grid-cols-[260px_1fr]">
-        <div className="flex flex-col items-center gap-3 self-start rounded-lg bg-raised p-4">
-          <DeviceArt model={picked?.model} status={test.data ? undefined : null} fit={{ w: 225, h: 300, max: 2 }} />
-          <p className="text-center font-medium">
-            {picked?.vendor.name} {picked?.model.name}
-          </p>
-          <Button small onClick={() => setPicking(true)}>
-            {t('form_change')}
-          </Button>
-        </div>
-        <div className="flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={t('name')} hint={t('form_name_hint')}>
-              <Input value={f.name} onChange={(e) => change({ name: e.target.value })} required autoFocus />
-            </Field>
-            <Field label={t('area')}>
-              <Select value={f.area_id} onChange={(e) => change({ area_id: e.target.value })}>
-                {areaOptions(areas).map(({ area, depth }) => (
-                  <option key={area.id} value={area.id}>
-                    {'\u2003'.repeat(depth) + area.name}
-                  </option>
-                ))}
-              </Select>
-            </Field>
-            <Field label={`${t('asset_tag')} (${t('optional')})`}>
-              <Input value={f.asset_tag} onChange={(e) => change({ asset_tag: e.target.value })} />
-            </Field>
-            <Field label={`${t('note')} (${t('optional')})`}>
-              <Input value={f.note} onChange={(e) => change({ note: e.target.value })} />
-            </Field>
-          </div>
-
-          <h3 className="mt-2 border-t border-line pt-4 font-semibold">{t('connection')}</h3>
-          <Field label={t('protocol')} hint={t('read_only_note')}>
-            <Select
-              value={f.driver ?? ''}
-              onChange={(e) => change({ driver: e.target.value || null, options: {}, port: null })}
-            >
-              <option value="">{t('no_monitoring')}</option>
-              {drivers.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.name}
+      <form id="device-form" onSubmit={submit} className="flex flex-col gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={t('name')} hint={t('form_name_hint')}>
+            <Input value={f.name} onChange={(e) => change({ name: e.target.value })} required autoFocus />
+          </Field>
+          <Field label={t('area')}>
+            <Select value={input.area_id} onChange={(e) => change({ area_id: e.target.value })}>
+              {areaOptions(areas).map(({ area, depth }) => (
+                <option key={area.id} value={area.id}>
+                  {'\u2003'.repeat(depth) + area.name}
                 </option>
               ))}
             </Select>
           </Field>
-          {driver && (
-            <>
-              <div className="grid gap-4 sm:grid-cols-[1fr_110px]">
-                <Field label={t('host')}>
-                  <Input
-                    value={f.host}
-                    onChange={(e) => change({ host: e.target.value })}
-                    placeholder="192.168.0.10"
-                    className="font-mono"
-                    spellCheck={false}
-                  />
-                </Field>
-                {driver.default_port > 0 && (
-                  <Field label={t('port')}>
-                    <Input
-                      type="number"
-                      min={1}
-                      max={65535}
-                      value={f.port ?? ''}
-                      placeholder={String(driver.default_port)}
-                      onChange={(e) => change({ port: e.target.value ? Number(e.target.value) : null })}
-                    />
-                  </Field>
-                )}
-              </div>
-              <OptionFields
-                driver={driver}
-                values={f.options as Record<string, string>}
-                onChange={(options) => change({ options })}
-              />
-              {driver.needs_credentials && (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label={t('device_user')}>
-                    <Input
-                      value={f.username}
-                      onChange={(e) => change({ username: e.target.value })}
-                      autoComplete="off"
-                    />
-                  </Field>
-                  <Field label={t('device_password')} hint={device?.has_password ? t('password_kept') : undefined}>
-                    <Input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      autoComplete="new-password"
-                    />
-                  </Field>
-                </div>
-              )}
-              <Field label={`${t('poll')} (${t('seconds')})`} className="max-w-48">
-                <Input
-                  type="number"
-                  min={5}
-                  max={86400}
-                  value={f.poll_seconds}
-                  onChange={(e) => change({ poll_seconds: Number(e.target.value) })}
-                />
-              </Field>
-              <div className="flex flex-col gap-2">
-                <Button className="self-start" busy={test.isPending} disabled={!f.host} onClick={() => test.mutate()}>
-                  {t(test.isPending ? 'testing' : 'test_connection')}
-                </Button>
-                <div aria-live="polite">
-                  <ErrorNote error={test.error} />
-                  {test.data && (
-                    <div className="flex items-start gap-2 rounded-md bg-raised px-3 py-2">
-                      <Mark c={test.data.health.condition} className="mt-1" />
-                      <p>
-                        {t(f.driver === 'tcp' ? 'test_port' : f.driver === 'ping' ? 'test_ping' : 'test_ok')} (
-                        {test.data.latency_ms} ms)
-                        {!reachOnly && test.data.health.mode !== 'unknown' && `, ${t(`m_${test.data.health.mode}`)}`}
-                        {test.data.health.diagnostics.map((d) => (
-                          <span key={d.code} className="block text-[13px] text-ink-2">
-                            {text(d.text)}
-                          </span>
-                        ))}
-                        {seen && (
-                          <span className="block text-[13px] text-ink-2">
-                            {[seen.vendor, seen.model, seen.order_code, seen.firmware].filter(Boolean).join(' · ')}
-                          </span>
-                        )}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </>
+          {stationName && (
+            <Button
+              small
+              className="-mt-1 justify-self-start sm:col-span-2"
+              onClick={() => change({ name: stationName })}
+            >
+              {t('form_take_name', { name: stationName })}
+            </Button>
           )}
-          <ErrorNote error={save.error} />
+          <Field label={`${t('asset_tag')} (${t('optional')})`}>
+            <Input value={f.asset_tag} onChange={(e) => change({ asset_tag: e.target.value })} />
+          </Field>
+          <Field label={`${t('note')} (${t('optional')})`}>
+            <Input value={f.note} onChange={(e) => change({ note: e.target.value })} />
+          </Field>
         </div>
+        <h3 className="mt-2 border-t border-line pt-5 font-semibold">{t('connection')}</h3>
+        <ConnectionFields
+          f={f}
+          device={device}
+          keeper={keeper}
+          password={password}
+          testing={test.isPending}
+          onChange={(c) => (Object.keys(c).join() === 'poll_seconds' ? change(c) : connect(c))}
+          onPassword={(p) => {
+            test.reset()
+            setPassword(p)
+          }}
+          onTest={() => test.mutate(f)}
+          onBoard={(settings, claim) => connect({ ...settings, name: f.name || claim.name || claim.id })}
+        />
+        <ErrorNote error={save.error} />
       </form>
     </Modal>
-  )
-}
-
-function OptionFields({
-  driver,
-  values,
-  onChange,
-}: {
-  driver: {
-    options: { key: string; label: { tr: string; en: string }; default: string; help: { tr: string; en: string } }[]
-  }
-  values: Record<string, string>
-  onChange: (v: Record<string, string>) => void
-}) {
-  const { text } = useI18n()
-  if (!driver.options.length) return null
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {driver.options.map((o) => (
-        <Field key={o.key} label={text(o.label)} hint={text(o.help)}>
-          <Input
-            value={values[o.key] ?? ''}
-            placeholder={o.default}
-            onChange={(e) => onChange({ ...values, [o.key]: e.target.value })}
-          />
-        </Field>
-      ))}
-    </div>
   )
 }

@@ -1,14 +1,18 @@
 import { Link } from 'react-router'
-import { useDevices } from '../api/queries'
-import type { Event } from '../api/types'
+import { useDevices, useEvents, useRetry } from '../api/queries'
 import { useI18n } from '../i18n'
 import { eventMark } from '../pages/Events'
+import { ErrorNote, Loading } from './base'
 import { Mark } from './device'
 
-/** Events on a line, newest first. */
-export function Timeline({ events, hideDevice }: { events: Event[]; hideDevice?: boolean }) {
+/** The latest events of the plant or of one device on a line, newest first. */
+export function Timeline({ device: only, limit }: { device?: string; limit: number }) {
   const { t, ago, when, event } = useI18n()
   const devices = useDevices().data
+  const { data: events, error } = useEvents(only, limit)
+  const retry = useRetry()
+  if (error && !events) return <ErrorNote error={error} onRetry={retry} />
+  if (!events) return <Loading className="px-0 py-2 sm:px-0" />
   if (!events.length) return <p className="text-ink-2">{t('events_none')}</p>
   return (
     <ol className="relative before:absolute before:inset-y-3 before:left-[6.5px] before:w-px before:bg-line">
@@ -28,7 +32,7 @@ export function Timeline({ events, hideDevice }: { events: Event[]; hideDevice?:
             <span className="z-10 mt-0.5 h-5 shrink-0 bg-sheet py-[3px]">
               <Mark c={eventMark(e)} />
             </span>
-            {hideDevice ? (
+            {only ? (
               <p className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
                 <span>{event(e)}</span>
                 {time}

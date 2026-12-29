@@ -167,6 +167,7 @@ impl Driver for S7Driver {
                     label: Text::new("Raf", "Rack"),
                     default: "0".into(),
                     help: Text::new("Çoğu sistemde 0", "0 in most systems"),
+                    ..Default::default()
                 },
                 OptionSpec {
                     key: "slot".into(),
@@ -176,6 +177,7 @@ impl Driver for S7Driver {
                         "S7-300: 2, S7-400: 3, S7-1200/1500: 1",
                         "S7-300: 2, S7-400: 3, S7-1200/1500: 1",
                     ),
+                    ..Default::default()
                 },
             ],
             needs_credentials: false,

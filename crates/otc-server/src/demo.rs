@@ -1,17 +1,28 @@
 //! A small virtual plant to try OTCenter without hardware.
 
-use std::{collections::HashMap, io, net::SocketAddr, sync::Mutex};
+mod board;
+
+use std::{collections::HashMap, io, net::SocketAddr, sync::Mutex, time::Duration};
 
 use otc_core::{RunMode, ScreenMethod};
 use otc_sim::{
     Behavior, Sim,
+    enip::EnipDevice,
     modbus::ModbusDevice,
+    mqtt::{
+        FULL_TOPIC, LoadTrouble, MqttBroker, NodePace, NodePin, NodeState, Rules, TasmotaState,
+        VirtualNode, VirtualTasmota,
+    },
+    node_red::{NodeRed, NodeSet, Runtime},
+    raspberry::{PROGRAM_FOLDER, Raspberry, RaspberryModel, RaspberrySim},
     s7::S7Cpu,
+    siemens_web::{self, WebCpu},
+    tls::TlsFront,
     vnc::{PanelOptions, VncSim},
 };
 use otc_store::{
     Area, DeviceInput, Placement, ScreenInput, areas, create_area, create_device, devices,
-    place_devices, set_area_plan, set_screen, set_setting,
+    place_devices, set_area_plan, set_device_secret, set_port, set_screen, set_setting, setting,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -19,18 +30,42 @@ use ts_rs::TS;
 use crate::{
     App,
     api::areas::keep_plan,
+    cards,
     error::{ApiError, ApiResult},
+    network::{Certificate, kept_certificate},
+    pins,
 };
 
 enum Unit {
     S7(Sim<S7Cpu>),
     Modbus(Sim<ModbusDevice>),
+    Logix(Sim<EnipDevice>),
+    /// A controller and the encryption of its web server.
+    Web(
+        Sim<WebCpu>,
+        #[expect(dead_code, reason = "runs until it is dropped")] TlsFront,
+    ),
     Panel(VncSim),
+    /// A board and the broker it reports to. Both stop when they are dropped.
+    Node(
+        VirtualNode,
+        #[expect(dead_code, reason = "runs until it is dropped")] MqttBroker,
+    ),
+    Switch(VirtualTasmota, MqttBroker),
+    Computer(RaspberrySim),
+    /// With the modules that a fault takes away.
+    Flows(Sim<NodeRed>, Vec<NodeSet>),
 }
 
 /// Running virtual devices by their address, which stays the same between starts.
 #[derive(Default)]
 pub struct Demo(Mutex<HashMap<String, Unit>>);
+
+impl Demo {
+    pub fn has(&self, host: &str) -> bool {
+        self.0.lock().unwrap().contains_key(host)
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -46,6 +81,10 @@ pub enum DemoAction {
     EditProgram,
     Protect,
     Unprotect,
+    /// The board has no room for a new program.
+    RefuseLoad,
+    /// A new program does not hold, and the board goes back to its old one.
+    FallBack,
     /// The VNC server of a panel.
     ScreenOn,
     ScreenOff,
@@ -63,12 +102,34 @@ struct Spec {
     plan: (f64, f64),
 }
 
-const AREAS: [&str; 3] = ["Dolum hattı", "Paketleme", "Enerji merkezi"];
+const AREAS: [&str; 4] = [
+    "Dolum hattı",
+    "Paketleme",
+    "Enerji merkezi",
+    "Kartlar ve bilgisayarlar",
+];
+
+/// Setting with the number of virtual devices that were created. A plant from an older
+/// version gets the new ones once; devices that somebody removed do not come back.
+const CREATED: &str = "demo_devices";
+const FIRST_PLANT: usize = 7;
 
 /// The virtual panel is not a secret; real passwords are typed in by the user.
 const PANEL_PASSWORD: &str = "demo";
 
-const PLANT: [Spec; 7] = [
+/// Accounts of the virtual computers. They exist only on this machine.
+const PI_ACCOUNT: (&str, &str) = ("otcenter", "sim-raspberry");
+const FLOWS_ACCOUNT: (&str, &str) = ("izleme", "demo");
+const CPU_ACCOUNT: (&str, &str) = ("izleme", "sim-s7-1500");
+/// Setting with the certificate of the virtual controller.
+const CPU_CERTIFICATE: &str = "demo_certificate";
+const NODE_NAME: &str = "dolum-1";
+const SWITCH_NAME: &str = "pompa";
+
+/// Stands for the memory card of the virtual panel.
+const TRIAL_CARD: &str = "Deneme kartı (Dolum paneli)";
+
+const PLANT: [Spec; 13] = [
     Spec {
         host: "127.77.0.11",
         kind: "s7",
@@ -139,9 +200,122 @@ const PLANT: [Spec; 7] = [
         at: (520.0, 200.0),
         plan: (620.0, 1000.0),
     },
+    Spec {
+        host: "127.77.0.41",
+        kind: "otc-node",
+        model: "espressif.esp32.devkitc-v4",
+        name: "Dolum ölçüm kartı",
+        tag: "ESP-401",
+        area: 3,
+        at: (200.0, 200.0),
+        plan: (930.0, 480.0),
+    },
+    Spec {
+        host: "127.77.0.42",
+        kind: "tasmota-mqtt",
+        model: "nodemcu.devkit.v3",
+        name: "Pompa röle kartı",
+        tag: "ESP-402",
+        area: 3,
+        at: (520.0, 200.0),
+        plan: (380.0, 1010.0),
+    },
+    Spec {
+        host: "127.77.0.43",
+        kind: "raspberry",
+        model: "raspberry-pi.pi-4.model-b",
+        name: "Pres sayaç bilgisayarı",
+        tag: "PI-403",
+        area: 3,
+        at: (840.0, 200.0),
+        plan: (1480.0, 700.0),
+    },
+    Spec {
+        host: "127.77.0.44",
+        kind: "node-red",
+        model: "openjs.node-red.runtime",
+        name: "Dolum akışları",
+        tag: "NR-404",
+        area: 3,
+        at: (1160.0, 200.0),
+        plan: (930.0, 700.0),
+    },
+    Spec {
+        host: "127.77.0.23",
+        kind: "siemens-web",
+        model: "siemens.s7-1500.cpu-1516-3",
+        name: "Koli PLC",
+        tag: "PLC-203",
+        area: 1,
+        at: (840.0, 200.0),
+        plan: (1920.0, 700.0),
+    },
+    Spec {
+        host: "127.77.0.24",
+        kind: "cip",
+        model: "rockwell.compactlogix-5370.l24er-qb1b",
+        name: "Streç PLC",
+        tag: "PLC-204",
+        area: 1,
+        at: (1160.0, 200.0),
+        plan: (1700.0, 1000.0),
+    },
 ];
 
-/// Listens on the standard port, or on a high one where the system reserves low ports.
+/// Settings that the driver of a virtual device needs besides its address.
+fn options(spec: &Spec, certificate: &str) -> Vec<(String, String)> {
+    let of = |list: &[(&str, &str)]| {
+        list.iter()
+            .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+            .collect()
+    };
+    match spec.kind {
+        // As if one module with 16 inputs and 16 outputs were fitted.
+        "s7" => of(&[(pins::OPTION, "I0.0:16, Q0.0:16")]),
+        "otc-node" => of(&[("device", NODE_NAME)]),
+        "tasmota-mqtt" => of(&[("device", SWITCH_NAME)]),
+        "siemens-web" => of(&[("tls_sha256", certificate)]),
+        "raspberry" => of(&[
+            ("host_key", &Raspberry::new(RaspberryModel::Pi4).host_key()),
+            ("folders", PROGRAM_FOLDER),
+        ]),
+        _ => vec![],
+    }
+}
+
+fn account(spec: &Spec) -> Option<(&'static str, &'static str)> {
+    match spec.kind {
+        "raspberry" => Some(PI_ACCOUNT),
+        "node-red" => Some(FLOWS_ACCOUNT),
+        "siemens-web" => Some(CPU_ACCOUNT),
+        _ => None,
+    }
+}
+
+/// The board on the filling station: an ESP32 with sensors, valves and an I2C display.
+fn station_board() -> NodeState {
+    NodeState {
+        chip: "esp32",
+        revision: Some(301),
+        pins: vec![
+            NodePin::digital("GPIO32", "in", false, "Şişe sensörü"),
+            NodePin::digital("GPIO33", "in", true, "Kapak"),
+            NodePin::digital("GPIO27", "in", false, "Çıkış sensörü"),
+            NodePin::analog("GPIO34", "mV", 1650.0, "Basınç"),
+            NodePin::analog("GPIO35", "mV", 900.0, "Seviye"),
+            NodePin::digital("GPIO16", "out", false, "Bant"),
+            NodePin::digital("GPIO17", "out", false, "Vana"),
+            NodePin::digital("GPIO25", "out", true, "Yeşil lamba"),
+            NodePin::digital("GPIO26", "out", false, "Damla tutucu"),
+            NodePin::silent("GPIO21", "other", "I2C SDA"),
+            NodePin::silent("GPIO22", "other", "I2C SCL"),
+        ],
+        ..NodeState::filling()
+    }
+}
+
+/// Listens on the standard port, or on a high one where the system reserves low ports or
+/// another plant runs on this computer.
 async fn bind<W, F>(
     host: &str,
     port: u16,
@@ -151,31 +325,87 @@ async fn bind<W, F>(
 where
     F: Future<Output = io::Result<Sim<W>>>,
 {
+    first(host, port, |addr| open(addr, make())).await
+}
+
+/// Opens on the first port that the system gives away.
+async fn first<T, F>(host: &str, port: u16, open: impl Fn(SocketAddr) -> F) -> io::Result<T>
+where
+    F: Future<Output = io::Result<T>>,
+{
     let addr = |p: u16| {
         format!("{host}:{p}")
             .parse::<SocketAddr>()
             .map_err(io::Error::other)
     };
-    match open(addr(port)?, make()).await {
-        Ok(sim) => Ok(sim),
-        Err(_) => open(addr(port + 20_000)?, make()).await,
+    for port in [port, port + 20_000] {
+        if let Ok(it) = open(addr(port)?).await {
+            return Ok(it);
+        }
     }
+    open(addr(0)?).await
 }
 
-async fn launch(spec: &Spec) -> io::Result<(Unit, u16)> {
+async fn launch(
+    spec: &Spec,
+    (certificate, key): &(Certificate, String),
+) -> io::Result<(Unit, u16)> {
+    let broker = || first(spec.host, 1883, |a| MqttBroker::start(a, Rules::default()));
     Ok(match spec.kind {
+        "otc-node" => {
+            let broker = broker().await?;
+            let pace = NodePace {
+                health: Duration::from_secs(5),
+                ..NodePace::default()
+            };
+            let node = VirtualNode::start(broker.addr, NODE_NAME, None, station_board(), pace);
+            let port = broker.addr.port();
+            (Unit::Node(node, broker), port)
+        }
+        "tasmota-mqtt" => {
+            let broker = broker().await?;
+            let state = TasmotaState {
+                module: "Generic",
+                moving: true,
+                ..TasmotaState::relay_box()
+            };
+            let board = VirtualTasmota::start(broker.addr, SWITCH_NAME, FULL_TOPIC, None, state);
+            let port = broker.addr.port();
+            (Unit::Switch(board, broker), port)
+        }
+        "raspberry" => {
+            let open = |a| RaspberrySim::start(a, Raspberry::new(RaspberryModel::Pi4));
+            let sim = first(spec.host, 22, open).await?;
+            let port = sim.addr.port();
+            (Unit::Computer(sim), port)
+        }
+        "node-red" => {
+            let (user, password) = FLOWS_ACCOUNT;
+            let make = || NodeRed::new(Runtime::filling_line(user, password));
+            let sim = bind(spec.host, 1880, make, Sim::tcp).await?;
+            let port = sim.addr.port();
+            (Unit::Flows(sim, vec![]), port)
+        }
         "ping" => {
-            let open = async |port: u16| {
-                let addr = format!("{}:{port}", spec.host).parse::<SocketAddr>();
-                let options = PanelOptions::new(spec.name, PANEL_PASSWORD);
-                VncSim::start(addr.map_err(io::Error::other)?, options).await
-            };
-            let sim = match open(5900).await {
-                Ok(sim) => sim,
-                Err(_) => open(25900).await?,
-            };
+            let open = |a| VncSim::start(a, PanelOptions::new(spec.name, PANEL_PASSWORD));
+            let sim = first(spec.host, 5900, open).await?;
             let port = sim.addr.port();
             (Unit::Panel(sim), port)
+        }
+        "siemens-web" => {
+            let (user, password) = CPU_ACCOUNT;
+            let state = siemens_web::State::new(siemens_web::Family::S71500, 42);
+            let state = state.with_user(user, password, &["read_diagnostics", "backup_plc"]);
+            let cpu = Sim::tcp(([127, 0, 0, 1], 0), WebCpu::new(state)).await?;
+            let open = |a| TlsFront::start(a, cpu.addr, &certificate.pem, key);
+            let front = first(spec.host, 443, open).await?;
+            let port = front.addr.port();
+            (Unit::Web(cpu, front), port)
+        }
+        "cip" => {
+            let sim = bind(spec.host, 44818, EnipDevice::compactlogix, Sim::tcp).await?;
+            let port = sim.addr.port();
+            (Unit::Logix(sim), port)
         }
         "s7" => {
             let sim = bind(spec.host, 102, || S7Cpu::cpu_315(spec.name), Sim::tcp).await?;
@@ -200,11 +430,18 @@ async fn launch(spec: &Spec) -> io::Result<(Unit, u16)> {
     })
 }
 
+/// The ports of the virtual devices, and the certificate of the controller that has one.
+struct Started {
+    ports: HashMap<&'static str, u16>,
+    certificate: String,
+}
+
 /// Starts the virtual devices. One that cannot start simply appears offline.
-pub async fn start(app: &App) -> HashMap<&'static str, u16> {
+async fn start(app: &App) -> ApiResult<Started> {
+    let papers = kept_certificate(app, CPU_CERTIFICATE, "PLC-203").await?;
     let mut ports = HashMap::new();
     for spec in &PLANT {
-        match launch(spec).await {
+        match launch(spec, &papers).await {
             Ok((unit, port)) => {
                 app.demo.0.lock().unwrap().insert(spec.host.into(), unit);
                 ports.insert(spec.host, port);
@@ -212,7 +449,155 @@ pub async fn start(app: &App) -> HashMap<&'static str, u16> {
             Err(e) => tracing::warn!("virtual device {} did not start: {e}", spec.name),
         }
     }
-    ports
+    tokio::spawn(operate(app.clone()));
+    tokio::spawn(board::introduce(app.clone()));
+    cards::offer_trial(app, TRIAL_CARD).await;
+    Ok(Started {
+        ports,
+        certificate: papers.0.fingerprint,
+    })
+}
+
+/// Starts the plant of an existing installation, with the devices this version adds to it.
+pub async fn resume(app: &App) {
+    let started = match start(app).await {
+        Ok(started) => started,
+        Err(e) => {
+            tracing::warn!("the virtual plant did not start: {e:?}");
+            return;
+        }
+    };
+    if let Err(e) = follow(app, started.ports.clone()).await {
+        tracing::warn!("cannot store the ports of the virtual devices: {e:?}");
+    }
+    let created = app.db.run(|c| setting::<usize>(c, CREATED)).await;
+    let created = created.ok().flatten().unwrap_or(FIRST_PLANT);
+    if created < PLANT.len()
+        && let Err(e) = create(app, &started, created, None).await
+    {
+        tracing::warn!("cannot add the new virtual devices: {e:?}");
+    }
+    board::prepare(app).await;
+}
+
+/// The virtual devices may stand on other ports than at the last start.
+async fn follow(app: &App, ports: HashMap<&'static str, u16>) -> ApiResult<()> {
+    app.db
+        .run(move |c| {
+            for (host, port) in ports {
+                set_port(c, host, port)?;
+            }
+            Ok(())
+        })
+        .await?;
+    Ok(())
+}
+
+const LABELLER: &str = "127.77.0.22";
+
+/// Moves the machines, so that the terminals of the controllers show something.
+async fn operate(app: App) {
+    let mut tick = tokio::time::interval(Duration::from_millis(500));
+    let mut step = 0u32;
+    loop {
+        tick.tick().await;
+        step = step.wrapping_add(1);
+        for (host, unit) in app.demo.0.lock().unwrap().iter() {
+            match unit {
+                Unit::S7(sim) => {
+                    let mut state = sim.device.state.lock().unwrap();
+                    if state.mode == RunMode::Run {
+                        let (inputs, outputs) = filling(step);
+                        state.inputs[..2].copy_from_slice(&inputs);
+                        state.outputs[..2].copy_from_slice(&outputs);
+                    } else {
+                        // A stopped CPU switches its outputs off, and the belt no longer moves.
+                        state.outputs.fill(0);
+                    }
+                }
+                Unit::Modbus(sim) if *host == LABELLER => {
+                    // The terminals of a DVP lie at these Modbus addresses.
+                    let (inputs, outputs) = labelling(step);
+                    for n in 0..16 {
+                        sim.device.set_coil(1024 + n, inputs >> n & 1 == 1);
+                        sim.device.set_coil(1280 + n, outputs >> n & 1 == 1);
+                    }
+                }
+                Unit::Node(node, _) => node.set(|s| measure(s, step)),
+                Unit::Computer(sim) => {
+                    // A press: the part lies in, the press goes down, the counter gets its pulse.
+                    let place = step % 10;
+                    sim.device.set_pin(23, place < 7);
+                    sim.device.set_pin(17, (2..6).contains(&place));
+                    sim.device.set_pin(24, (3..6).contains(&place));
+                    sim.device.set_pin(27, place == 7);
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+/// The board sees the same station as the controller, with its own sensors.
+fn measure(state: &mut NodeState, step: u32) {
+    let ([inputs, _], [outputs, _]) = filling(step);
+    let bit = |byte: u8, n: u8| f64::from(byte >> n & 1);
+    let place = f64::from(step % 16);
+    for pin in &mut state.pins {
+        pin.value = match pin.address.as_str() {
+            "GPIO32" => Some(bit(inputs, 3)),
+            "GPIO33" => Some(bit(inputs, 1)),
+            "GPIO27" => Some(bit(inputs, 5)),
+            "GPIO16" => Some(bit(outputs, 0)),
+            "GPIO17" => Some(bit(outputs, 1)),
+            "GPIO25" => Some(bit(outputs, 4)),
+            "GPIO26" => Some(bit(outputs, 2)),
+            // The pressure drops a little while the valve is open, the level rises with it.
+            "GPIO34" => Some(1650.0 - 180.0 * bit(outputs, 1) + 6.0 * (place - 8.0)),
+            "GPIO35" => Some(420.0 + 260.0 * (place - 4.0).clamp(0.0, 7.0)),
+            _ => pin.value,
+        };
+    }
+}
+
+/// A filling station in cycles of eight seconds: a bottle arrives, is filled and leaves.
+fn filling(step: u32) -> ([u8; 2], [u8; 2]) {
+    let place = step % 16;
+    let bit = |on: bool, n: u8| u8::from(on) << n;
+    let (arrives, fills, leaves) = (place < 4, (4..11).contains(&place), place >= 12);
+    let inputs = bit(true, 0) // main switch
+        | bit(true, 1) // guard closed
+        | bit(arrives && place > 1, 2) // light barrier in front of the station
+        | bit((4..12).contains(&place), 3) // bottle under the nozzle
+        | bit(place > 9 && !leaves, 4) // level reached
+        | bit(leaves && place > 13, 5); // light barrier behind the station
+    let outputs = bit(arrives || leaves, 0) // belt
+        | bit(fills, 1) // valve
+        | bit(place == 11, 2) // drip catcher
+        | bit(true, 4); // green lamp
+    ([inputs, (step / 16 % 24) as u8], [outputs, 0])
+}
+
+/// A labelling machine in cycles of six seconds, with a second lane half a cycle later.
+fn labelling(step: u32) -> (u16, u16) {
+    let bit = |on: bool, n: u8| u16::from(on) << n;
+    let lane = |step: u32| {
+        let place = step % 12;
+        let inputs = bit((2..5).contains(&place), 0) // bottle in front of the station
+            | bit((5..9).contains(&place), 1) // bottle in the station
+            | bit(place == 7, 2) // mark on the label tape
+            | bit(place > 9, 3); // bottle behind the station
+        let outputs = bit(!(6..8).contains(&place), 0) // belt
+            | bit((5..8).contains(&place), 1) // label motor
+            | bit((7..9).contains(&place), 2); // pressing roller
+        (inputs, outputs)
+    };
+    let ((in_1, out_1), (in_2, out_2)) = (lane(step), lane(step.wrapping_add(6)));
+    let always = bit(true, 14) | bit(true, 15); // guard closed, main switch
+    (
+        in_1 | in_2 << 8 | always,
+        out_1 | out_2 << 8 | bit(true, 15),
+    ) // green lamp
 }
 
 /// Creates the demo areas and devices and starts them.
@@ -228,9 +613,17 @@ pub async fn install(app: &App) -> ApiResult<()> {
     if exists {
         return Err(ApiError::conflict("demo_exists"));
     }
-    let ports = start(app).await;
+    let started = start(app).await?;
     let plan = keep_plan(app, include_bytes!("../assets/demo-plan.png")).await?;
-    let known: Vec<_> = PLANT
+    create(app, &started, 0, Some(plan)).await?;
+    board::prepare(app).await;
+    Ok(())
+}
+
+/// Creates the devices of the plant from number `from` on, with the areas they stand in.
+async fn create(app: &App, started: &Started, from: usize, plan: Option<String>) -> ApiResult<()> {
+    let (ports, certificate) = (started.ports.clone(), started.certificate.clone());
+    let known: Vec<_> = PLANT[from..]
         .iter()
         .map(|s| {
             app.library
@@ -253,12 +646,14 @@ pub async fn install(app: &App) -> ApiResult<()> {
             for name in AREAS {
                 places.push(match existing.iter().find(|a| a.name == name) {
                     Some(a) => a.clone(),
+                    // An area that a person removed or renamed is not needed for its old devices.
                     None => create_area(&tx, Some(&plant.id), name)?,
                 });
             }
-            for (spec, model) in PLANT.iter().zip(known) {
-                let (model_id, options) =
+            for (spec, model) in PLANT[from..].iter().zip(known) {
+                let (model_id, defaults) =
                     model.unwrap_or_else(|| ("generic.plc.compact".into(), Default::default()));
+                let login = account(spec);
                 let d = create_device(
                     &tx,
                     &DeviceInput {
@@ -273,15 +668,21 @@ pub async fn install(app: &App) -> ApiResult<()> {
                             .get(spec.host)
                             .copied()
                             .filter(|_| spec.kind != "ping"),
-                        options: if spec.kind == "s7" {
-                            options
-                        } else {
-                            Default::default()
+                        options: match spec.kind {
+                            "modbus" | "ping" => Default::default(),
+                            _ => defaults
+                                .into_iter()
+                                .chain(options(spec, &certificate))
+                                .collect(),
                         },
-                        username: String::new(),
+                        username: login.map(|(user, _)| user.into()).unwrap_or_default(),
                         poll_seconds: 5,
                     },
                 )?;
+                if let Some((_, password)) = login {
+                    let secret = vault.put(&tx, password)?;
+                    set_device_secret(&tx, &d.id, Some(&secret))?;
+                }
                 if spec.kind == "ping" {
                     panels.push((d.id.clone(), ports.get(spec.host).copied()));
                 }
@@ -295,10 +696,11 @@ pub async fn install(app: &App) -> ApiResult<()> {
                     });
                 }
             }
-            if plant.plan_image.is_none() {
+            if let Some(plan) = plan.filter(|_| plant.plan_image.is_none()) {
                 set_area_plan(&tx, &plant.id, Some((&plan, 2400.0, 1350.0)))?;
             }
             set_setting(&tx, "demo", &true)?;
+            set_setting(&tx, CREATED, &PLANT.len())?;
             tx.commit()?;
             place_devices(c, &spots)?;
             for (id, port) in panels {
@@ -347,6 +749,16 @@ pub fn list(app: &App) -> Vec<DemoDevice> {
                     Connect,
                 ],
                 Unit::Modbus(_) => vec![Disconnect, Connect],
+                Unit::Logix(_) | Unit::Web(..) => {
+                    vec![Run, Stop, Fault, Clear, EditProgram, Disconnect, Connect]
+                }
+                Unit::Node(..) => {
+                    vec![Fault, RefuseLoad, FallBack, Clear, Disconnect, Connect]
+                }
+                Unit::Switch(..) => vec![Fault, Clear, Disconnect, Connect],
+                Unit::Computer(_) | Unit::Flows(..) => {
+                    vec![Fault, Clear, EditProgram, Disconnect, Connect]
+                }
                 Unit::Panel(_) => vec![ScreenOff, ScreenOn],
             },
         })
@@ -357,17 +769,102 @@ pub fn list(app: &App) -> Vec<DemoDevice> {
 
 pub fn act(app: &App, host: &str, action: DemoAction) -> ApiResult<()> {
     use DemoAction::*;
-    let units = app.demo.0.lock().unwrap();
+    let mut units = app.demo.0.lock().unwrap();
     let unit = units
-        .get(host)
+        .get_mut(host)
         .ok_or_else(|| ApiError::not_found("virtual device"))?;
     match (unit, action) {
         (Unit::S7(s), Disconnect) => s.set_behavior(Behavior::Silent),
         (Unit::S7(s), Connect) => s.set_behavior(Behavior::Normal),
+        (Unit::Logix(s), Disconnect) => s.set_behavior(Behavior::Silent),
+        (Unit::Logix(s), Connect) => s.set_behavior(Behavior::Normal),
+        (Unit::Logix(s), EditProgram) => s.device.edit_tags(),
+        // The status word: 6 is RUN and 7 PROGRAM in bits 4 to 7, bit 10 a major fault.
+        (Unit::Logix(s), action @ (Run | Stop | Fault | Clear)) => {
+            s.device.set_status(match action {
+                Stop => 0x3070,
+                Fault => 0x3450,
+                _ => 0x3060,
+            })
+        }
+        (Unit::Web(s, _), Disconnect) => s.set_behavior(Behavior::Silent),
+        (Unit::Web(s, _), Connect) => s.set_behavior(Behavior::Normal),
+        (Unit::Web(s, _), action @ (Run | Stop | Fault | Clear | EditProgram)) => {
+            let mut cpu = s.device.state();
+            match action {
+                Run => {
+                    if !cpu.go_to_run() {
+                        return Err(ApiError::conflict("demo_backup_runs"));
+                    }
+                }
+                Stop => cpu.mode = "stop".into(),
+                Fault => {
+                    cpu.hardware.1 = "error".into();
+                    cpu.alarms = vec![siemens_web::Alarm {
+                        number: 7,
+                        is_active: true,
+                        text: "Koli itici: servo sürücüsü yanıt vermiyor".into(),
+                    }];
+                }
+                Clear => {
+                    cpu.hardware.1 = "good".into();
+                    cpu.alarms.clear();
+                }
+                _ => cpu.edit_limit(),
+            }
+        }
         (Unit::Modbus(s), Disconnect) => s.set_behavior(Behavior::Silent),
         (Unit::Modbus(s), Connect) => s.set_behavior(Behavior::Normal),
         (Unit::Panel(s), ScreenOff) => s.switch_off(),
         (Unit::Panel(s), ScreenOn) => s.switch_on()?,
+        (Unit::Node(node, _), Fault) => node.set(NodeState::brown_out),
+        (Unit::Node(node, _), Clear) => node.set(NodeState::recover),
+        (Unit::Node(node, _), RefuseLoad) => {
+            node.set(|s| s.loading = LoadTrouble::Refuses("space"));
+        }
+        (Unit::Node(node, _), FallBack) => node.set(|s| s.loading = LoadTrouble::FallsBack),
+        // The board loses its power; its broker keeps running.
+        (Unit::Node(node, _), Disconnect) => node.unplug(),
+        (Unit::Node(node, _), Connect) => node.plug_in(),
+        (Unit::Switch(board, _), Fault) => board.set(TasmotaState::crash),
+        (Unit::Switch(board, _), Clear) => board.set(TasmotaState::recover),
+        // Here the broker goes away, and the board with it.
+        (Unit::Switch(_, broker), Disconnect) => {
+            broker.set_behavior(Behavior::Refusing);
+            broker.cut_connections();
+        }
+        (Unit::Switch(_, broker), Connect) => broker.set_behavior(Behavior::Normal),
+        (Unit::Computer(s), Fault) => s.device.set_undervoltage(true),
+        (Unit::Computer(s), Clear) => s.device.set_undervoltage(false),
+        (Unit::Computer(s), EditProgram) => {
+            let changes = s.device.state().files.values().map(|f| f.modified).max();
+            s.device
+                .load_program(&format!("1.{}.0", changes.unwrap_or(0) % 100));
+        }
+        (Unit::Computer(s), Disconnect) => s.set_behavior(Behavior::Silent),
+        (Unit::Computer(s), Connect) => s.set_behavior(Behavior::Normal),
+        (Unit::Flows(s, gone), Fault) => {
+            if gone.is_empty() {
+                *gone = s.device.with(|r| r.uninstall("node-red-dashboard"));
+            }
+        }
+        (Unit::Flows(s, gone), Clear) => {
+            let back = std::mem::take(gone);
+            s.device.with(|r| r.install(back));
+        }
+        (Unit::Flows(s, _), EditProgram) => s.device.with(|r| {
+            const NODE: &str = "d100000000000003";
+            let code = r.flows.iter().find(|n| n["id"] == NODE);
+            let code = code.and_then(|n| n["func"].as_str()).unwrap_or_default();
+            // Always another limit than the one in the program, or nothing would change.
+            let (first, rest) = code.split_once(";\n").unwrap_or_default();
+            let limit = first.rsplit(' ').next().and_then(|n| n.parse().ok());
+            let next = limit.filter(|n| *n < 9.0).unwrap_or(5.0) + 0.1;
+            let code = format!("const limit = {next:.1};\n{rest}");
+            r.edit(NODE, "func", code);
+        }),
+        (Unit::Flows(s, _), Disconnect) => s.set_behavior(Behavior::Silent),
+        (Unit::Flows(s, _), Connect) => s.set_behavior(Behavior::Normal),
         (Unit::S7(s), EditProgram) => {
             let current = {
                 let state = s.device.state.lock().unwrap();

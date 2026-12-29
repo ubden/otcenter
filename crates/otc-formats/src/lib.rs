@@ -3,7 +3,9 @@
 //! The text exists only to compare versions. A device is always restored from the
 //! original bytes. All input is untrusted: a file from a plant can be damaged or hostile.
 
+pub mod esp;
 pub mod ladder;
+mod node_red;
 mod read;
 
 use otc_core::ArtifactClass;
@@ -12,7 +14,7 @@ use ts_rs::TS;
 
 /// Raise this when the derived text of an unchanged file would look different, so that
 /// a new OTCenter version is not mistaken for a changed program.
-pub const READER_VERSION: u32 = 1;
+pub const READER_VERSION: u32 = 2;
 
 /// What a file is, judged by its content first and its extension second.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]

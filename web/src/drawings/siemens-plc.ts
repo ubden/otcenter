@@ -180,11 +180,11 @@ const s71200: Template = ({ w, h, model, lamps, param }) => {
   const dq = model.digital_outputs ?? 6
   const board = { w: 38, h: 46 }
   const bx = (w - board.w) / 2 + (w > 100 ? 4 : 8)
-  const rows = (count: number, y: number, name: string) =>
+  const rows = (count: number, y: number, name: 'DI' | 'DQ') =>
     each(count, (i) => {
       const x = w - 7 - (count - 1 - i) * 3.6 - (i < 8 && count > 8 ? 2.6 : 0)
       return (
-        led(x, y, false, 'green', { r: 0.75 }) +
+        led(x, y, false, 'green', { r: 0.75, io: [name === 'DI' ? 'in' : 'out', i] }) +
         label(x, y - 1.7, String(i % 8), { size: 1.6, color: '#333B41', anchor: 'middle' })
       )
     }) +
@@ -266,8 +266,12 @@ const s71200g2: Template = ({ w, h, model, lamps, param }) => {
         vents(bx + 3.5 + i * 16.5, 78, 8, 12, 5),
     ) +
     recess(5, 62, bx - 9, 32, '#2B3135') +
-    each(14, (i) => led(9 + (i % 7) * ((bx - 17) / 6), 68 + Math.floor(i / 7) * 6, false, 'green', { r: 0.75 })) +
-    each(10, (i) => led(9 + (i % 5) * ((bx - 17) / 6), 83 + Math.floor(i / 5) * 6, false, 'green', { r: 0.75 })) +
+    each(14, (i) =>
+      led(9 + (i % 7) * ((bx - 17) / 6), 68 + Math.floor(i / 7) * 6, false, 'green', { r: 0.75, io: ['in', i] }),
+    ) +
+    each(10, (i) =>
+      led(9 + (i % 5) * ((bx - 17) / 6), 83 + Math.floor(i / 5) * 6, false, 'green', { r: 0.75, io: ['out', i] }),
+    ) +
     label(6.5, 66, 'DI', { size: 1.7, color: INK }) +
     label(6.5, 81, 'DQ', { size: 1.7, color: INK }) +
     cover(3, 98, w - 6, 24, '#4A5157') +
@@ -434,9 +438,11 @@ const s7200: Template = (s) => {
     label(6, 10, 'S7-200', { size: 4, color: INK, weight: 600 }) +
     label(w - 6, 10, model.name, { size: 3.6, color: INK, anchor: 'end', max: w * 0.45 }) +
     ledColumn(8, 25, 5, statusLeds(['SF/DIAG', 'RUN', 'STOP'], lamps), { size: 2.4, w: 3, h: 1.8, color: '#262D32' }) +
-    each(di, (i) => led(w * 0.36 + (i * (w * 0.4)) / 24 + (i * 26) / di, 26, false, 'green', { r: 0.8 })) +
+    each(di, (i) =>
+      led(w * 0.36 + (i * (w * 0.4)) / 24 + (i * 26) / di, 26, false, 'green', { r: 0.8, io: ['in', i] }),
+    ) +
     each(Math.round(di * 0.7), (i) =>
-      led(w * 0.36 + (i * (w * 0.4)) / 24 + (i * 26) / di, 37, false, 'green', { r: 0.8 }),
+      led(w * 0.36 + (i * (w * 0.4)) / 24 + (i * 26) / di, 37, false, 'green', { r: 0.8, io: ['out', i] }),
     ) +
     label(w * 0.36 - 2, 30.6, 'I', { size: 2.2, color: '#262D32' }) +
     label(w * 0.36 - 2, 41.6, 'Q', { size: 2.2, color: '#262D32' }) +
@@ -467,8 +473,10 @@ const smart: Template = (s) => {
         box(w * 0.36 + 5, 34, 28, 6, { fill: '#C9CFD2', r: 0.8 }) +
         vents(w * 0.36 + 7, 50, 24, 11, 4, { color: '#6C767C' })
       : '') +
-    each(model.digital_inputs ?? 12, (i) => led(w * 0.36 + i * 3.4, 25, false, 'green', { r: 0.75 })) +
-    each(model.digital_outputs ?? 8, (i) => led(w * 0.36 + i * 3.4, h - 25, false, 'green', { r: 0.75 })) +
+    each(model.digital_inputs ?? 12, (i) => led(w * 0.36 + i * 3.4, 25, false, 'green', { r: 0.75, io: ['in', i] })) +
+    each(model.digital_outputs ?? 8, (i) =>
+      led(w * 0.36 + i * 3.4, h - 25, false, 'green', { r: 0.75, io: ['out', i] }),
+    ) +
     dsub(6, h - 38, 9, { length: 26 })
   )
 }

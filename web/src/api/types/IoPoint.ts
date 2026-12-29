@@ -14,9 +14,14 @@ address: string, direction: Direction,
  */
 analog: boolean, 
 /**
- * `None` when the device names the point but gives no value for it.
+ * `None` when the device names the point but gives no value for it, for example
+ * because the pin carries a bus or its input stage is switched off.
  */
 value: number | null, 
+/**
+ * Of an analog value, such as `mV`; empty when the device gives a bare number.
+ */
+unit: string, 
 /**
  * `None` when the protocol does not tell whether the value is forced.
  */
@@ -24,4 +29,12 @@ forced: boolean | null,
 /**
  * What the pin is set up for, such as `I2C SDA`; empty for plain inputs and outputs.
  */
-function: string, };
+function: string, 
+/**
+ * Name the device itself gives the point: a tag, a line or an entity.
+ */
+label: string, 
+/**
+ * Program or driver that holds the pin on a computer.
+ */
+holder: string, };

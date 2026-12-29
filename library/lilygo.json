@@ -1,0 +1,4125 @@
+{
+  "vendor": {
+    "id": "lilygo",
+    "name": "LilyGO",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "lilygo.t-display",
+      "name": "T-Display",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Üzerinde renkli ekran bulunan küçük ESP32 kartları. USB ile beslenir, arkada LiPo pil soketi vardır.",
+        "en": "Small ESP32 boards with a colour display. They run from USB and have a socket for a LiPo battery at the back."
+      },
+      "sources": [
+        {
+          "title": "T-Display wiki",
+          "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/"
+        },
+        {
+          "title": "Pin picture",
+          "url": "https://wiki.lilygo.cc/products/t-display-series/t-display/index/image/t-display-pinout.jpg"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "T-Display-S3 repository",
+          "url": "https://github.com/Xinyuan-LilyGO/T-Display-S3"
+        },
+        {
+          "title": "T-Display-S3 wiki",
+          "url": "https://wiki.lilygo.cc/products/t-display-series/t-display-s3/"
+        },
+        {
+          "title": "ESP32-S3 datasheet v2.2",
+          "url": "https://documentation.espressif.com/esp32-s3_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "lilygo.t-display.t-display",
+          "name": "T-Display V1.1",
+          "order_code": "Q224-A",
+          "size": {
+            "width": 25,
+            "height": 51.5,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-UART"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "5 V (USB), LiPo",
+          "pins": [
+            {
+              "id": "left",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 0.88,
+                  "y": 7.46
+                },
+                {
+                  "number": 2,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 0.88,
+                  "y": 10
+                },
+                {
+                  "number": 3,
+                  "name": "21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "VSPIHD",
+                    "EMAC_TX_EN",
+                    "SDA"
+                  ],
+                  "x": 0.88,
+                  "y": 12.54
+                },
+                {
+                  "number": 4,
+                  "name": "22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1",
+                    "SCL"
+                  ],
+                  "x": 0.88,
+                  "y": 15.08
+                },
+                {
+                  "number": 5,
+                  "name": "17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "U2TXD",
+                    "HS1_DATA5",
+                    "EMAC_CLK_OUT_180"
+                  ],
+                  "x": 0.88,
+                  "y": 17.62
+                },
+                {
+                  "number": 6,
+                  "name": "2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "ADC2_CH2",
+                    "TOUCH2",
+                    "HSPIWP",
+                    "HS2_DATA0"
+                  ],
+                  "caution": "boot",
+                  "x": 0.88,
+                  "y": 20.16
+                },
+                {
+                  "number": 7,
+                  "name": "15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3"
+                  ],
+                  "caution": "boot",
+                  "x": 0.88,
+                  "y": 22.7
+                },
+                {
+                  "number": 8,
+                  "name": "13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "ADC2_CH4",
+                    "TOUCH4",
+                    "MTCK",
+                    "HSPID",
+                    "HS2_DATA3",
+                    "EMAC_RX_ER"
+                  ],
+                  "x": 0.88,
+                  "y": 25.24
+                },
+                {
+                  "number": 9,
+                  "name": "12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "ADC2_CH5",
+                    "TOUCH5",
+                    "MTDI",
+                    "HSPIQ",
+                    "HS2_DATA2",
+                    "EMAC_TXD3"
+                  ],
+                  "caution": "boot",
+                  "x": 0.88,
+                  "y": 27.78
+                },
+                {
+                  "number": 10,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 0.88,
+                  "y": 30.32
+                },
+                {
+                  "number": 11,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 0.88,
+                  "y": 32.86
+                },
+                {
+                  "number": 12,
+                  "name": "3V",
+                  "kind": "power",
+                  "x": 0.88,
+                  "y": 35.4
+                }
+              ]
+            },
+            {
+              "id": "right",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V",
+                  "kind": "power",
+                  "x": 23.8,
+                  "y": 7.46
+                },
+                {
+                  "number": 2,
+                  "name": "36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only",
+                  "x": 23.8,
+                  "y": 10
+                },
+                {
+                  "number": 3,
+                  "name": "37",
+                  "kind": "signal",
+                  "address": "GPIO37",
+                  "functions": [
+                    "ADC1_CH1",
+                    "SENSOR_CAPP"
+                  ],
+                  "caution": "input_only",
+                  "x": 23.8,
+                  "y": 12.54
+                },
+                {
+                  "number": 4,
+                  "name": "38",
+                  "kind": "signal",
+                  "address": "GPIO38",
+                  "functions": [
+                    "ADC1_CH2",
+                    "SENSOR_CAPN"
+                  ],
+                  "caution": "input_only",
+                  "x": 23.8,
+                  "y": 15.08
+                },
+                {
+                  "number": 5,
+                  "name": "39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "ADC1_CH3",
+                    "SENSOR_VN"
+                  ],
+                  "caution": "input_only",
+                  "x": 23.8,
+                  "y": 17.62
+                },
+                {
+                  "number": 6,
+                  "name": "32",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ],
+                  "x": 23.8,
+                  "y": 20.16
+                },
+                {
+                  "number": 7,
+                  "name": "33",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ],
+                  "x": 23.8,
+                  "y": 22.7
+                },
+                {
+                  "number": 8,
+                  "name": "25",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "functions": [
+                    "ADC2_CH8",
+                    "DAC_1",
+                    "EMAC_RXD0"
+                  ],
+                  "x": 23.8,
+                  "y": 25.24
+                },
+                {
+                  "number": 9,
+                  "name": "26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ],
+                  "x": 23.8,
+                  "y": 27.78
+                },
+                {
+                  "number": 10,
+                  "name": "27",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "ADC2_CH7",
+                    "TOUCH7",
+                    "EMAC_RX_DV"
+                  ],
+                  "x": 23.8,
+                  "y": 30.32
+                },
+                {
+                  "number": 11,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 23.8,
+                  "y": 32.86
+                },
+                {
+                  "number": 12,
+                  "name": "5V",
+                  "kind": "power",
+                  "x": 23.8,
+                  "y": 35.4
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "lilygo-t-display",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 0,
+                "w": 25,
+                "h": 51.5,
+                "color": "#16191B",
+                "corners": [
+                  [
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    25,
+                    0,
+                    1
+                  ],
+                  [
+                    25,
+                    49.5,
+                    0.3
+                  ],
+                  [
+                    23,
+                    51.5,
+                    0.3
+                  ],
+                  [
+                    2,
+                    51.5,
+                    0.3
+                  ],
+                  [
+                    0,
+                    49.5,
+                    0.3
+                  ]
+                ]
+              },
+              "parts": [
+                {
+                  "k": "usb_c",
+                  "x": 8.3,
+                  "y": 45.8,
+                  "w": 8.8,
+                  "h": 7.3,
+                  "side": "bottom"
+                },
+                {
+                  "k": "button",
+                  "x": 2.5,
+                  "y": 46.2,
+                  "w": 3.3,
+                  "h": 5,
+                  "t": "BOOT",
+                  "c": "#EFECE2"
+                },
+                {
+                  "k": "button",
+                  "x": 18.95,
+                  "y": 46.2,
+                  "w": 3.3,
+                  "h": 5,
+                  "t": "KEY",
+                  "c": "#EFECE2"
+                },
+                {
+                  "k": "button",
+                  "x": 22.2,
+                  "y": 37,
+                  "w": 2.2,
+                  "h": 5.6,
+                  "t": "RST",
+                  "side": "right"
+                },
+                {
+                  "k": "regulator",
+                  "x": 0.6,
+                  "y": 41.2,
+                  "w": 2.6,
+                  "h": 2.8
+                },
+                {
+                  "k": "regulator",
+                  "x": 4.1,
+                  "y": 41.2,
+                  "w": 2.6,
+                  "h": 2.8
+                },
+                {
+                  "k": "chip",
+                  "x": 8.6,
+                  "y": 41,
+                  "w": 4.4,
+                  "h": 2.5,
+                  "side": "top",
+                  "n": 5
+                },
+                {
+                  "k": "regulator",
+                  "x": 14.2,
+                  "y": 40.3,
+                  "w": 2.6,
+                  "h": 2.8
+                },
+                {
+                  "k": "small",
+                  "x": 17.6,
+                  "y": 40.3,
+                  "w": 1.6,
+                  "h": 0.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 17.6,
+                  "y": 41.9,
+                  "w": 1.6,
+                  "h": 0.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 19.6,
+                  "y": 40.8,
+                  "w": 0.8,
+                  "h": 1.6
+                },
+                {
+                  "k": "small",
+                  "x": 20.8,
+                  "y": 43.2,
+                  "w": 1.6,
+                  "h": 0.8
+                },
+                {
+                  "k": "small",
+                  "x": 7.2,
+                  "y": 41.4,
+                  "w": 0.8,
+                  "h": 1.6
+                },
+                {
+                  "k": "block",
+                  "x": 6.2,
+                  "y": 1.3,
+                  "w": 12.6,
+                  "h": 4.2,
+                  "c": "#E9EBEA"
+                },
+                {
+                  "k": "text",
+                  "x": 8.6,
+                  "y": 2.1,
+                  "w": 8.6,
+                  "h": 2.7,
+                  "t": "TTGO",
+                  "c": "#1B1F22"
+                },
+                {
+                  "k": "display",
+                  "x": 3.9,
+                  "y": 7.4,
+                  "w": 17.7,
+                  "h": 32.2
+                }
+              ],
+              "holes": [],
+              "rows": {
+                "left": "bare",
+                "right": "bare"
+              },
+              "print": [
+                [
+                  2.75,
+                  45.6,
+                  "BOOT",
+                  1
+                ],
+                [
+                  19.55,
+                  45.6,
+                  "KEY",
+                  1
+                ]
+              ]
+            }
+          },
+          "screen": {
+            "inches": 1.14,
+            "px_width": 135,
+            "px_height": 240
+          },
+          "note": {
+            "tr": "16 MB flash bellekli sürümü de vardır.",
+            "en": "A version with 16 MB flash exists as well."
+          }
+        },
+        {
+          "id": "lilygo.t-display.t-display-s3",
+          "name": "T-Display-S3",
+          "order_code": "H569",
+          "size": {
+            "width": 25.3,
+            "height": 60.4,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "QWIIC"
+            }
+          ],
+          "chip": "ESP32-S3",
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 5 LE",
+          "supply": "5 V (USB), LiPo",
+          "pins": [
+            {
+              "id": "P1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 1.28,
+                  "y": 8.87
+                },
+                {
+                  "number": 2,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 1.28,
+                  "y": 11.41
+                },
+                {
+                  "number": 3,
+                  "name": "43",
+                  "kind": "signal",
+                  "address": "GPIO43",
+                  "functions": [
+                    "U0TXD",
+                    "CLK_OUT1"
+                  ],
+                  "x": 1.28,
+                  "y": 13.95
+                },
+                {
+                  "number": 4,
+                  "name": "44",
+                  "kind": "signal",
+                  "address": "GPIO44",
+                  "functions": [
+                    "U0RXD",
+                    "CLK_OUT2"
+                  ],
+                  "x": 1.28,
+                  "y": 16.49
+                },
+                {
+                  "number": 5,
+                  "name": "18",
+                  "kind": "signal",
+                  "address": "GPIO18",
+                  "functions": [
+                    "RTC_GPIO18",
+                    "U1RXD",
+                    "ADC2_CH7",
+                    "CLK_OUT3",
+                    "SDA of the vendor"
+                  ],
+                  "x": 1.28,
+                  "y": 19.03
+                },
+                {
+                  "number": 6,
+                  "name": "17",
+                  "kind": "signal",
+                  "address": "GPIO17",
+                  "functions": [
+                    "RTC_GPIO17",
+                    "U1TXD",
+                    "ADC2_CH6",
+                    "SCL of the vendor"
+                  ],
+                  "x": 1.28,
+                  "y": 21.57
+                },
+                {
+                  "number": 7,
+                  "name": "21",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "RTC_GPIO21"
+                  ],
+                  "x": 1.28,
+                  "y": 24.11
+                },
+                {
+                  "number": 8,
+                  "name": "16",
+                  "kind": "signal",
+                  "address": "GPIO16",
+                  "functions": [
+                    "RTC_GPIO16",
+                    "U0CTS",
+                    "ADC2_CH5",
+                    "XTAL_32K_N"
+                  ],
+                  "x": 1.28,
+                  "y": 26.65
+                },
+                {
+                  "number": 9,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 1.28,
+                  "y": 29.19
+                },
+                {
+                  "number": 10,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 1.28,
+                  "y": 31.73
+                },
+                {
+                  "number": 11,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 1.28,
+                  "y": 34.27
+                },
+                {
+                  "number": 12,
+                  "name": "3V",
+                  "kind": "power",
+                  "x": 1.28,
+                  "y": 36.81
+                }
+              ]
+            },
+            {
+              "id": "P2",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V",
+                  "kind": "power",
+                  "x": 24.06,
+                  "y": 8.87
+                },
+                {
+                  "number": 2,
+                  "name": "1",
+                  "kind": "signal",
+                  "address": "GPIO1",
+                  "functions": [
+                    "RTC_GPIO1",
+                    "TOUCH1",
+                    "ADC1_CH0"
+                  ],
+                  "x": 24.06,
+                  "y": 11.41
+                },
+                {
+                  "number": 3,
+                  "name": "2",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "RTC_GPIO2",
+                    "TOUCH2",
+                    "ADC1_CH1"
+                  ],
+                  "x": 24.06,
+                  "y": 13.95
+                },
+                {
+                  "number": 4,
+                  "name": "3",
+                  "kind": "signal",
+                  "address": "GPIO3",
+                  "functions": [
+                    "RTC_GPIO3",
+                    "TOUCH3",
+                    "ADC1_CH2"
+                  ],
+                  "caution": "boot",
+                  "x": 24.06,
+                  "y": 16.49
+                },
+                {
+                  "number": 5,
+                  "name": "10",
+                  "kind": "signal",
+                  "address": "GPIO10",
+                  "functions": [
+                    "RTC_GPIO10",
+                    "TOUCH10",
+                    "ADC1_CH9",
+                    "FSPICS0",
+                    "FSPIIO4",
+                    "SUBSPICS0"
+                  ],
+                  "x": 24.06,
+                  "y": 19.03
+                },
+                {
+                  "number": 6,
+                  "name": "11",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "functions": [
+                    "RTC_GPIO11",
+                    "TOUCH11",
+                    "ADC2_CH0",
+                    "FSPID",
+                    "FSPIIO5",
+                    "SUBSPID"
+                  ],
+                  "x": 24.06,
+                  "y": 21.57
+                },
+                {
+                  "number": 7,
+                  "name": "12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "RTC_GPIO12",
+                    "TOUCH12",
+                    "ADC2_CH1",
+                    "FSPICLK",
+                    "FSPIIO6",
+                    "SUBSPICLK"
+                  ],
+                  "x": 24.06,
+                  "y": 24.11
+                },
+                {
+                  "number": 8,
+                  "name": "13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "RTC_GPIO13",
+                    "TOUCH13",
+                    "ADC2_CH2",
+                    "FSPIQ",
+                    "FSPIIO7",
+                    "SUBSPIQ"
+                  ],
+                  "x": 24.06,
+                  "y": 26.65
+                },
+                {
+                  "number": 9,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 24.06,
+                  "y": 29.19
+                },
+                {
+                  "number": 10,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 24.06,
+                  "y": 31.73
+                },
+                {
+                  "number": 11,
+                  "name": "G",
+                  "kind": "ground",
+                  "x": 24.06,
+                  "y": 34.27
+                },
+                {
+                  "number": 12,
+                  "name": "+5V",
+                  "kind": "power",
+                  "x": 24.06,
+                  "y": 36.81
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "lilygo-t-display",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 0,
+                "w": 25.3,
+                "h": 59,
+                "r": 1,
+                "color": "#16191B"
+              },
+              "parts": [
+                {
+                  "k": "block",
+                  "x": 3.4,
+                  "y": 49,
+                  "w": 18.5,
+                  "h": 2.3,
+                  "c": "#2B5FA8"
+                },
+                {
+                  "k": "block",
+                  "x": 3,
+                  "y": 51.2,
+                  "w": 19.3,
+                  "h": 1.6,
+                  "c": "#6B4A2B"
+                },
+                {
+                  "k": "usb_c",
+                  "x": 8.3,
+                  "y": 53,
+                  "w": 8.8,
+                  "h": 7.4,
+                  "side": "bottom"
+                },
+                {
+                  "k": "button",
+                  "x": 1,
+                  "y": 55.3,
+                  "w": 5.8,
+                  "h": 3.4,
+                  "t": "BOOT",
+                  "c": "#EFECE2"
+                },
+                {
+                  "k": "button",
+                  "x": 18.4,
+                  "y": 55.3,
+                  "w": 5.8,
+                  "h": 3.4,
+                  "t": "KEY",
+                  "c": "#EFECE2"
+                },
+                {
+                  "k": "button",
+                  "x": 0.3,
+                  "y": 48.9,
+                  "w": 2,
+                  "h": 3.4,
+                  "t": "RST",
+                  "side": "left"
+                },
+                {
+                  "k": "display",
+                  "x": 0.2,
+                  "y": 4.2,
+                  "w": 24.9,
+                  "h": 45
+                }
+              ],
+              "holes": [
+                [
+                  3,
+                  2.1,
+                  2.5
+                ],
+                [
+                  22.3,
+                  2.1,
+                  2.5
+                ]
+              ],
+              "rows": {
+                "P1": "bare",
+                "P2": "bare"
+              },
+              "names": false,
+              "ring_width": 0.4,
+              "print": [
+                [
+                  6.77,
+                  3.2,
+                  "LILYGO",
+                  2.8
+                ],
+                [
+                  2.22,
+                  54.7,
+                  "BOOT",
+                  1.2
+                ],
+                [
+                  20.04,
+                  54.7,
+                  "KEY",
+                  1.2
+                ]
+              ]
+            }
+          },
+          "screen": {
+            "inches": 1.9,
+            "px_width": 170,
+            "px_height": 320
+          },
+          "note": {
+            "tr": "Pinler ekranın arkasında kalır; adları kartın arka yüzünde yazılıdır.",
+            "en": "The pins are hidden behind the display; their names are printed on the back of the board."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lilygo.t-relay",
+      "name": "T-Relay",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Sekiz röleli, 12-24 V ile beslenen açık ESP32 kartı. Kullanılmayan pinler ortadaki 22 pinli sıradadır.",
+        "en": "Open ESP32 board with eight relays and a 12-24 V supply. The unused pins are on the 22-pin row in the middle."
+      },
+      "sources": [
+        {
+          "title": "T-Relay wiki",
+          "url": "https://wiki.lilygo.cc/products/t-relay-series/t-relay/"
+        },
+        {
+          "title": "Pin picture",
+          "url": "https://wiki.lilygo.cc/products/t-relay-series/t-relay/index/image/t-relay-pinout.jpg"
+        },
+        {
+          "title": "Size picture",
+          "url": "https://wiki.lilygo.cc/products/t-relay-series/t-relay/index/image/t-relay-3.jpg"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "lilygo.t-relay.t-relay-8",
+          "name": "T-Relay 8",
+          "size": {
+            "width": 85,
+            "height": 176.9,
+            "depth": 18,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "T-U2T"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": "4 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12-24 V DC",
+          "pins": [
+            {
+              "id": "expansion",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IO22",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "VSPIWP",
+                    "U0RTS",
+                    "EMAC_TXD1"
+                  ],
+                  "x": 54.6,
+                  "y": 80.8
+                },
+                {
+                  "number": 2,
+                  "name": "IO26",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "ADC2_CH9",
+                    "DAC_2",
+                    "EMAC_RXD1"
+                  ],
+                  "x": 57.16,
+                  "y": 80.8
+                },
+                {
+                  "number": 3,
+                  "name": "IO34",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "functions": [
+                    "ADC1_CH6",
+                    "VDET_1"
+                  ],
+                  "caution": "input_only",
+                  "x": 59.72,
+                  "y": 80.8
+                },
+                {
+                  "number": 4,
+                  "name": "IO39",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "ADC1_CH3",
+                    "SENSOR_VN"
+                  ],
+                  "caution": "input_only",
+                  "x": 62.28,
+                  "y": 80.8
+                },
+                {
+                  "number": 5,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 64.84,
+                  "y": 80.8
+                },
+                {
+                  "number": 6,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 67.4,
+                  "y": 80.8
+                },
+                {
+                  "number": 7,
+                  "name": "IO35",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "ADC1_CH7",
+                    "VDET_2"
+                  ],
+                  "caution": "input_only",
+                  "x": 69.96,
+                  "y": 80.8
+                },
+                {
+                  "number": 8,
+                  "name": "IO15",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3"
+                  ],
+                  "caution": "boot",
+                  "x": 72.52,
+                  "y": 80.8
+                },
+                {
+                  "number": 9,
+                  "name": "IO14",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "ADC2_CH6",
+                    "TOUCH6",
+                    "MTMS",
+                    "HSPICLK",
+                    "HS2_CLK",
+                    "EMAC_TXD2"
+                  ],
+                  "x": 75.08,
+                  "y": 80.8
+                },
+                {
+                  "number": 10,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 77.64,
+                  "y": 80.8
+                },
+                {
+                  "number": 11,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 80.2,
+                  "y": 80.8
+                },
+                {
+                  "number": 12,
+                  "name": "IO23",
+                  "kind": "signal",
+                  "address": "GPIO23",
+                  "functions": [
+                    "VSPID",
+                    "HS1_STROBE"
+                  ],
+                  "x": 54.6,
+                  "y": 83.4
+                },
+                {
+                  "number": 13,
+                  "name": "IO27",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "ADC2_CH7",
+                    "TOUCH7",
+                    "EMAC_RX_DV"
+                  ],
+                  "x": 57.16,
+                  "y": 83.4
+                },
+                {
+                  "number": 14,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 59.72,
+                  "y": 83.4
+                },
+                {
+                  "number": 15,
+                  "name": "IO36",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only",
+                  "x": 62.28,
+                  "y": 83.4
+                },
+                {
+                  "number": 16,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 64.84,
+                  "y": 83.4
+                },
+                {
+                  "number": 17,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 67.4,
+                  "y": 83.4
+                },
+                {
+                  "number": 18,
+                  "name": "NC",
+                  "kind": "unused",
+                  "x": 69.96,
+                  "y": 83.4
+                },
+                {
+                  "number": 19,
+                  "name": "IO04",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "ADC2_CH0",
+                    "TOUCH0",
+                    "HSPIHD",
+                    "HS2_DATA1",
+                    "EMAC_TX_ER"
+                  ],
+                  "x": 72.52,
+                  "y": 83.4
+                },
+                {
+                  "number": 20,
+                  "name": "IO02",
+                  "kind": "signal",
+                  "address": "GPIO2",
+                  "functions": [
+                    "ADC2_CH2",
+                    "TOUCH2",
+                    "HSPIWP",
+                    "HS2_DATA0"
+                  ],
+                  "caution": "boot",
+                  "x": 75.08,
+                  "y": 83.4
+                },
+                {
+                  "number": 21,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 77.64,
+                  "y": 83.4
+                },
+                {
+                  "number": 22,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 80.2,
+                  "y": 83.4
+                }
+              ]
+            },
+            {
+              "id": "K1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K1 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 11.4
+                },
+                {
+                  "number": 2,
+                  "name": "K1 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 16.95
+                },
+                {
+                  "number": 3,
+                  "name": "K1 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 22.5
+                }
+              ]
+            },
+            {
+              "id": "K2",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K2 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 32.85
+                },
+                {
+                  "number": 2,
+                  "name": "K2 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 38.4
+                },
+                {
+                  "number": 3,
+                  "name": "K2 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 43.95
+                }
+              ]
+            },
+            {
+              "id": "K3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K3 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 54.3
+                },
+                {
+                  "number": 2,
+                  "name": "K3 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 59.85
+                },
+                {
+                  "number": 3,
+                  "name": "K3 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 65.4
+                }
+              ]
+            },
+            {
+              "id": "K4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K4 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 75.75
+                },
+                {
+                  "number": 2,
+                  "name": "K4 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 81.3
+                },
+                {
+                  "number": 3,
+                  "name": "K4 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 86.85
+                }
+              ]
+            },
+            {
+              "id": "K5",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K5 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 97.2
+                },
+                {
+                  "number": 2,
+                  "name": "K5 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 102.75
+                },
+                {
+                  "number": 3,
+                  "name": "K5 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 108.3
+                }
+              ]
+            },
+            {
+              "id": "K6",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K6 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 118.65
+                },
+                {
+                  "number": 2,
+                  "name": "K6 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 124.2
+                },
+                {
+                  "number": 3,
+                  "name": "K6 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 129.75
+                }
+              ]
+            },
+            {
+              "id": "K7",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K7 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 140.1
+                },
+                {
+                  "number": 2,
+                  "name": "K7 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 145.65
+                },
+                {
+                  "number": 3,
+                  "name": "K7 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 151.2
+                }
+              ]
+            },
+            {
+              "id": "K8",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K8 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 161.55
+                },
+                {
+                  "number": 2,
+                  "name": "K8 COM",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 167.1
+                },
+                {
+                  "number": 3,
+                  "name": "K8 NO/NC",
+                  "kind": "signal",
+                  "x": 8,
+                  "y": 172.65
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "DC+",
+                  "kind": "power",
+                  "x": 75,
+                  "y": 167.3
+                },
+                {
+                  "number": 2,
+                  "name": "DC-",
+                  "kind": "ground",
+                  "x": 75,
+                  "y": 172.9
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "lilygo-t-relay",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 6.9,
+                "w": 85,
+                "h": 170,
+                "r": 1,
+                "color": "#16191B"
+              },
+              "parts": [
+                {
+                  "k": "module",
+                  "x": 58.8,
+                  "y": 0,
+                  "w": 19.7,
+                  "h": 32.9,
+                  "t": "ESP32-WROVER-E",
+                  "side": "top"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 8.5,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 8.9,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 8.8,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K1"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 11.9,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 12.8,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 19.5,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 24.3,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 24.3,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K1",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 29.95,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 30.35,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 30.25,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K2"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 33.35,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 34.25,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 40.95,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 45.75,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 45.75,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K2",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 51.4,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 51.8,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 51.7,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K3"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 54.8,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 55.7,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 62.4,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 67.2,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 67.2,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K3",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 72.85,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 73.25,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 73.15,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K4"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 76.25,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 77.15,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 83.85,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 88.65,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 88.65,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K4",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 94.3,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 94.7,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 94.6,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K5"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 97.7,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 98.6,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 105.3,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 110.1,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 110.1,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K5",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 115.75,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 116.15,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 116.05,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K6"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 119.15,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 120.05,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 126.75,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 131.55,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 131.55,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K6",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 137.2,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 137.6,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 137.5,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K7"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 140.6,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 141.5,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 148.2,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 153,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 153,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K7",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 3.2,
+                  "y": 158.65,
+                  "w": 11.6,
+                  "h": 16.9,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 3.2,
+                  "y": 159.05,
+                  "w": 1,
+                  "h": 16.1,
+                  "n": 3,
+                  "c": "#0A0C0D"
+                },
+                {
+                  "k": "relay",
+                  "x": 15.3,
+                  "y": 158.95,
+                  "w": 22.7,
+                  "h": 16.2,
+                  "c": "#24282B",
+                  "t": "K8"
+                },
+                {
+                  "k": "block",
+                  "x": 36.6,
+                  "y": 162.05,
+                  "w": 0.9,
+                  "h": 10,
+                  "c": "#E3E6E8"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 162.95,
+                  "w": 2.2,
+                  "h": 5.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 39.8,
+                  "y": 169.65,
+                  "w": 2.6,
+                  "h": 3
+                },
+                {
+                  "k": "small",
+                  "x": 39,
+                  "y": 174.45,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "led",
+                  "x": 40.7,
+                  "y": 174.45,
+                  "w": 1.1,
+                  "h": 2,
+                  "t": "K8",
+                  "c": "red"
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 30.2,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 30.5,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 32.8,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 36.5,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 36.8,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 39.1,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 58,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 58.3,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 60.6,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 64.6,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 64.9,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 67.2,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 115.6,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 115.9,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 118.2,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 122.2,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 122.5,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 124.8,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 143.1,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 143.4,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 145.7,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "chip",
+                  "x": 45.6,
+                  "y": 149.8,
+                  "w": 4.8,
+                  "h": 4.4,
+                  "side": "left",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 52.4,
+                  "y": 150.1,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "button",
+                  "x": 48.1,
+                  "y": 9.4,
+                  "w": 6,
+                  "h": 6,
+                  "t": "Reset"
+                },
+                {
+                  "k": "frame",
+                  "x": 53.3,
+                  "y": 75.5,
+                  "w": 28.4,
+                  "h": 12.5
+                },
+                {
+                  "k": "capacitor",
+                  "x": 58.6,
+                  "y": 143.7,
+                  "w": 6.8,
+                  "h": 6.8
+                },
+                {
+                  "k": "capacitor",
+                  "x": 54.7,
+                  "y": 166.7,
+                  "w": 6.8,
+                  "h": 6.8
+                },
+                {
+                  "k": "inductor",
+                  "x": 57.9,
+                  "y": 150.9,
+                  "w": 7.8,
+                  "h": 7.5,
+                  "t": "220"
+                },
+                {
+                  "k": "chip",
+                  "x": 53,
+                  "y": 152.6,
+                  "w": 4,
+                  "h": 4.9,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 72.5,
+                  "y": 153,
+                  "w": 5,
+                  "h": 3,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 63.7,
+                  "y": 161.1,
+                  "w": 5,
+                  "h": 3,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 63.7,
+                  "y": 164.9,
+                  "w": 5,
+                  "h": 3,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 69,
+                  "y": 141.5,
+                  "w": 3,
+                  "h": 3.4
+                },
+                {
+                  "k": "small",
+                  "x": 68.2,
+                  "y": 147.5,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 68.2,
+                  "y": 149.3,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 72.4,
+                  "y": 145.9,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 74,
+                  "y": 145.9,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 60.5,
+                  "y": 35.9,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 62.3,
+                  "y": 35.9,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 74,
+                  "y": 35.9,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 75.8,
+                  "y": 35.9,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "usb_c",
+                  "x": 77,
+                  "y": 139.1,
+                  "w": 8.6,
+                  "h": 8.7,
+                  "side": "right",
+                  "t": "T-U2T"
+                },
+                {
+                  "k": "led",
+                  "x": 82.1,
+                  "y": 154.3,
+                  "w": 1.8,
+                  "h": 2.8,
+                  "t": "LED",
+                  "c": "red"
+                },
+                {
+                  "k": "block",
+                  "x": 70.4,
+                  "y": 164.1,
+                  "w": 9.8,
+                  "h": 12.6,
+                  "c": "#24282B"
+                },
+                {
+                  "k": "pads",
+                  "x": 79.2,
+                  "y": 164.7,
+                  "w": 1,
+                  "h": 11.4,
+                  "n": 2,
+                  "c": "#0A0C0D"
+                }
+              ],
+              "holes": [
+                [
+                  50.1,
+                  24.5,
+                  4.2
+                ],
+                [
+                  48.1,
+                  80.80000000000001,
+                  4.2
+                ],
+                [
+                  48,
+                  165.5,
+                  4.2
+                ]
+              ],
+              "rows": {
+                "expansion": "header",
+                "supply": "screw",
+                "K1": "screw",
+                "K2": "screw",
+                "K3": "screw",
+                "K4": "screw",
+                "K5": "screw",
+                "K6": "screw",
+                "K7": "screw",
+                "K8": "screw"
+              },
+              "ring_width": 0.5,
+              "print": [
+                [
+                  10,
+                  17.4,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  38.85,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  60.3,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  81.75,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  103.2,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  124.65,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  146.1,
+                  "COM",
+                  1.5
+                ],
+                [
+                  10,
+                  167.55,
+                  "COM",
+                  1.5
+                ],
+                [
+                  55.1,
+                  79.1,
+                  "IO22",
+                  1.2,
+                  -90
+                ],
+                [
+                  57.66,
+                  79.1,
+                  "IO26",
+                  1.2,
+                  -90
+                ],
+                [
+                  60.22,
+                  79.1,
+                  "IO34",
+                  1.2,
+                  -90
+                ],
+                [
+                  62.78,
+                  79.1,
+                  "IO39",
+                  1.2,
+                  -90
+                ],
+                [
+                  65.34,
+                  79.1,
+                  "NC",
+                  1.2,
+                  -90
+                ],
+                [
+                  67.9,
+                  79.1,
+                  "NC",
+                  1.2,
+                  -90
+                ],
+                [
+                  70.46,
+                  79.1,
+                  "IO35",
+                  1.2,
+                  -90
+                ],
+                [
+                  73.02,
+                  79.1,
+                  "IO15",
+                  1.2,
+                  -90
+                ],
+                [
+                  75.58,
+                  79.1,
+                  "IO14",
+                  1.2,
+                  -90
+                ],
+                [
+                  78.14,
+                  79.1,
+                  "GND",
+                  1.2,
+                  -90
+                ],
+                [
+                  80.7,
+                  79.1,
+                  "GND",
+                  1.2,
+                  -90
+                ],
+                [
+                  55.1,
+                  87.65,
+                  "IO23",
+                  1.2,
+                  -90
+                ],
+                [
+                  57.66,
+                  87.65,
+                  "IO27",
+                  1.2,
+                  -90
+                ],
+                [
+                  60.22,
+                  87.12,
+                  "GND",
+                  1.2,
+                  -90
+                ],
+                [
+                  62.78,
+                  87.65,
+                  "IO36",
+                  1.2,
+                  -90
+                ],
+                [
+                  65.34,
+                  86.28,
+                  "NC",
+                  1.2,
+                  -90
+                ],
+                [
+                  67.9,
+                  86.28,
+                  "NC",
+                  1.2,
+                  -90
+                ],
+                [
+                  70.46,
+                  86.28,
+                  "NC",
+                  1.2,
+                  -90
+                ],
+                [
+                  73.02,
+                  87.65,
+                  "IO04",
+                  1.2,
+                  -90
+                ],
+                [
+                  75.58,
+                  87.65,
+                  "IO02",
+                  1.2,
+                  -90
+                ],
+                [
+                  78.14,
+                  86.81,
+                  "3V3",
+                  1.2,
+                  -90
+                ],
+                [
+                  80.7,
+                  86.81,
+                  "3V3",
+                  1.2,
+                  -90
+                ],
+                [
+                  61.2,
+                  104.4,
+                  "LILYGO",
+                  4
+                ],
+                [
+                  61.2,
+                  108.60000000000001,
+                  "ESP32 Relay-8",
+                  2.4
+                ],
+                [
+                  61.2,
+                  111.60000000000001,
+                  "2022-03-29",
+                  1.8
+                ],
+                [
+                  61.2,
+                  114.60000000000001,
+                  "V1.1",
+                  1.8
+                ],
+                [
+                  48.72,
+                  18.3,
+                  "Reset",
+                  1.6
+                ],
+                [
+                  81.2,
+                  167.9,
+                  "DC+",
+                  1.5
+                ],
+                [
+                  81.2,
+                  173.5,
+                  "DC-",
+                  1.5
+                ]
+              ],
+              "quiet": [
+                "K1",
+                "K2",
+                "K3",
+                "K4",
+                "K5",
+                "K6",
+                "K7",
+                "K8",
+                "supply"
+              ]
+            }
+          },
+          "digital_inputs": 0,
+          "digital_outputs": 8,
+          "note": {
+            "tr": "Her klemensin ortası COM’dur; NO ve NC sırasını kartın yazısından okuyun. K4 (GPIO12) ve K8 (GPIO5) ESP32’nin açılışta okuduğu pinlerdedir. USB-C ucu yalnız T-U2T programlama adaptörü içindir. Kart 85 × 170 mm.",
+            "en": "The middle of each terminal is COM; read the order of NO and NC from the print on the board. K4 (GPIO12) and K8 (GPIO5) are on pins that the ESP32 reads at start. The USB-C socket is only for the T-U2T programming adapter. The board is 85 × 170 mm."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    },
+    {
+      "id": "lilygo.t-can485",
+      "name": "T-CAN485",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESP-IDF",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py"
+      ],
+      "summary": {
+        "tr": "Yalıtımlı CAN ve RS485, kablolu ağ ve 7-24 V besleme girişi olan açık ESP32-C5 kartı.",
+        "en": "Open ESP32-C5 board with isolated CAN and RS485, wired Ethernet and a 7-24 V supply input."
+      },
+      "sources": [
+        {
+          "title": "T-CAN485-C5 wiki",
+          "url": "https://wiki.lilygo.cc/products/industrial-series/t-can485-c5/"
+        },
+        {
+          "title": "Pin picture",
+          "url": "https://wiki.lilygo.cc/products/industrial-series/t-can485-c5/index/image/t-can485-c5-pin.jpg"
+        },
+        {
+          "title": "ESP32-C5 datasheet v1.5",
+          "url": "https://documentation.espressif.com/esp32-c5_datasheet_en.pdf"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "lilygo.t-can485.t-can485-c5",
+          "name": "T-CAN485-C5",
+          "size": {
+            "width": 128,
+            "height": 67.7,
+            "depth": 17,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "10/100"
+            },
+            {
+              "kind": "can",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "usb_c",
+              "count": 1
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "QWIIC"
+            }
+          ],
+          "chip": "ESP32-C5",
+          "memory": "16 MB flash, 8 MB PSRAM",
+          "radio": "Wi-Fi 6 (2.4/5 GHz), Bluetooth 5 LE, 802.15.4",
+          "supply": "7-24 V DC, 5 V (USB)",
+          "pins": [
+            {
+              "id": "ADC 0-10 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 1.55,
+                  "y": 3
+                },
+                {
+                  "number": 2,
+                  "name": "IN+",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "x": 4.3,
+                  "y": 3
+                }
+              ]
+            },
+            {
+              "id": "INPUT 3.3-24 V",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IN+",
+                  "kind": "signal",
+                  "address": "GPIO24",
+                  "x": 1.65,
+                  "y": 58.9
+                },
+                {
+                  "number": 2,
+                  "name": "DGND",
+                  "kind": "ground",
+                  "x": 4.55,
+                  "y": 58.9
+                }
+              ]
+            },
+            {
+              "id": "QWIIC",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "RXD",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "x": 124.6,
+                  "y": 26.6
+                },
+                {
+                  "number": 2,
+                  "name": "TXD",
+                  "kind": "signal",
+                  "address": "GPIO11",
+                  "x": 124.6,
+                  "y": 27.87
+                },
+                {
+                  "number": 3,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 124.6,
+                  "y": 29.14
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 124.6,
+                  "y": 30.41
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "+",
+                  "kind": "power",
+                  "x": 113.6,
+                  "y": 57
+                },
+                {
+                  "number": 2,
+                  "name": "−",
+                  "kind": "ground",
+                  "x": 118.8,
+                  "y": 57
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "lilygo-t-can485",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 0,
+                "w": 128,
+                "h": 62,
+                "r": 1,
+                "color": "#16191B"
+              },
+              "parts": [
+                {
+                  "k": "module",
+                  "x": 107.7,
+                  "y": 1,
+                  "w": 19.7,
+                  "h": 21.4,
+                  "t": "ESP32-C5-WROOM-1U",
+                  "side": "top",
+                  "c": "none"
+                },
+                {
+                  "k": "block",
+                  "x": 0,
+                  "y": 0,
+                  "w": 5.8,
+                  "h": 6,
+                  "c": "#2E9E5B"
+                },
+                {
+                  "k": "pads",
+                  "x": 0.3,
+                  "y": 0,
+                  "w": 5.2,
+                  "h": 0.8,
+                  "n": 2,
+                  "c": "#14261B"
+                },
+                {
+                  "k": "block",
+                  "x": 0,
+                  "y": 56,
+                  "w": 6.2,
+                  "h": 6,
+                  "c": "#2E9E5B"
+                },
+                {
+                  "k": "pads",
+                  "x": 0.3,
+                  "y": 61.2,
+                  "w": 5.6,
+                  "h": 0.8,
+                  "n": 2,
+                  "c": "#14261B"
+                },
+                {
+                  "k": "small",
+                  "x": 6.6,
+                  "y": 0.3,
+                  "w": 3,
+                  "h": 6.2,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "chip",
+                  "x": 1.4,
+                  "y": 20.5,
+                  "w": 3,
+                  "h": 11.5,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 1,
+                  "y": 10.4,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 2.6,
+                  "y": 10.4,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 4.2,
+                  "y": 10.4,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 1,
+                  "y": 14,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 2.6,
+                  "y": 14,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 1.6,
+                  "y": 36,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 1.6,
+                  "y": 38,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 1.6,
+                  "y": 46,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 1.6,
+                  "y": 48.4,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "led",
+                  "x": 35.3,
+                  "y": 0.7,
+                  "w": 3,
+                  "h": 3,
+                  "c": "rgb",
+                  "t": "RGB"
+                },
+                {
+                  "k": "chip",
+                  "x": 12.9,
+                  "y": 8,
+                  "w": 3,
+                  "h": 7.2,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "chip",
+                  "x": 18.2,
+                  "y": 13.8,
+                  "w": 3,
+                  "h": 7.4,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "block",
+                  "x": 25.3,
+                  "y": 5.1,
+                  "w": 5.9,
+                  "h": 19.9,
+                  "c": "#17191C"
+                },
+                {
+                  "k": "pads",
+                  "x": 26,
+                  "y": 25.2,
+                  "w": 4.6,
+                  "h": 0.8,
+                  "n": 3,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "small",
+                  "x": 10.5,
+                  "y": 23.9,
+                  "w": 3.6,
+                  "h": 4.8,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 14.6,
+                  "y": 24.4,
+                  "w": 2.5,
+                  "h": 3.6,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 18.2,
+                  "y": 24.2,
+                  "w": 2.8,
+                  "h": 4,
+                  "c": "#5B646B"
+                },
+                {
+                  "k": "small",
+                  "x": 16.7,
+                  "y": 31,
+                  "w": 6.2,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 12.4,
+                  "y": 35.2,
+                  "w": 6.4,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 20,
+                  "y": 35.2,
+                  "w": 6.4,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 15.8,
+                  "y": 39.4,
+                  "w": 3.4,
+                  "h": 4.6,
+                  "c": "#2F6B4A"
+                },
+                {
+                  "k": "small",
+                  "x": 19.9,
+                  "y": 39.4,
+                  "w": 3.4,
+                  "h": 4.6,
+                  "c": "#2F6B4A"
+                },
+                {
+                  "k": "block",
+                  "x": 13.4,
+                  "y": 44.7,
+                  "w": 6,
+                  "h": 3.4,
+                  "c": "#E9E8E0"
+                },
+                {
+                  "k": "block",
+                  "x": 20,
+                  "y": 44.7,
+                  "w": 6.1,
+                  "h": 3.4,
+                  "c": "#E9E8E0"
+                },
+                {
+                  "k": "chip",
+                  "x": 41.5,
+                  "y": 8,
+                  "w": 3,
+                  "h": 7.2,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "chip",
+                  "x": 46.8,
+                  "y": 13.8,
+                  "w": 3,
+                  "h": 7.4,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "block",
+                  "x": 53.9,
+                  "y": 5.1,
+                  "w": 5.9,
+                  "h": 19.9,
+                  "c": "#17191C"
+                },
+                {
+                  "k": "pads",
+                  "x": 54.6,
+                  "y": 25.2,
+                  "w": 4.6,
+                  "h": 0.8,
+                  "n": 3,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "small",
+                  "x": 39.1,
+                  "y": 23.9,
+                  "w": 3.6,
+                  "h": 4.8,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 43.2,
+                  "y": 24.4,
+                  "w": 2.5,
+                  "h": 3.6,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 46.8,
+                  "y": 24.2,
+                  "w": 2.8,
+                  "h": 4,
+                  "c": "#5B646B"
+                },
+                {
+                  "k": "small",
+                  "x": 45.3,
+                  "y": 31,
+                  "w": 6.2,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 41,
+                  "y": 35.2,
+                  "w": 6.4,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 48.6,
+                  "y": 35.2,
+                  "w": 6.4,
+                  "h": 3.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 44.4,
+                  "y": 39.4,
+                  "w": 3.4,
+                  "h": 4.6,
+                  "c": "#2F6B4A"
+                },
+                {
+                  "k": "small",
+                  "x": 48.5,
+                  "y": 39.4,
+                  "w": 3.4,
+                  "h": 4.6,
+                  "c": "#2F6B4A"
+                },
+                {
+                  "k": "block",
+                  "x": 42,
+                  "y": 44.7,
+                  "w": 6,
+                  "h": 3.4,
+                  "c": "#E9E8E0"
+                },
+                {
+                  "k": "block",
+                  "x": 48.6,
+                  "y": 44.7,
+                  "w": 6.1,
+                  "h": 3.4,
+                  "c": "#E9E8E0"
+                },
+                {
+                  "k": "small",
+                  "x": 40.6,
+                  "y": 0.9,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 40.6,
+                  "y": 2.7,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 44,
+                  "y": 0.9,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 20,
+                  "y": 3,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 20,
+                  "y": 5,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 48,
+                  "y": 0.9,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "block",
+                  "x": 10,
+                  "y": 49.3,
+                  "w": 16.6,
+                  "h": 18.5,
+                  "c": "#1B1D20"
+                },
+                {
+                  "k": "block",
+                  "x": 11.2,
+                  "y": 66.6,
+                  "w": 14.2,
+                  "h": 1.2,
+                  "c": "#050607"
+                },
+                {
+                  "k": "block",
+                  "x": 40.2,
+                  "y": 49.3,
+                  "w": 15.9,
+                  "h": 18.5,
+                  "c": "#1B1D20"
+                },
+                {
+                  "k": "block",
+                  "x": 41.4,
+                  "y": 66.6,
+                  "w": 13.5,
+                  "h": 1.2,
+                  "c": "#050607"
+                },
+                {
+                  "k": "button",
+                  "x": 69.9,
+                  "y": 0.3,
+                  "w": 4.5,
+                  "h": 2.7,
+                  "t": "BOOT",
+                  "side": "top"
+                },
+                {
+                  "k": "button",
+                  "x": 80.9,
+                  "y": 0.3,
+                  "w": 4.5,
+                  "h": 2.7,
+                  "t": "RST",
+                  "side": "top"
+                },
+                {
+                  "k": "card",
+                  "x": 87.3,
+                  "y": 0,
+                  "w": 14.8,
+                  "h": 14.8,
+                  "side": "top",
+                  "t": "microSD"
+                },
+                {
+                  "k": "crystal",
+                  "x": 77.9,
+                  "y": 13.3,
+                  "w": 3.8,
+                  "h": 3.2
+                },
+                {
+                  "k": "chip",
+                  "x": 77.7,
+                  "y": 21.7,
+                  "w": 6.3,
+                  "h": 6.5,
+                  "t": "W5500"
+                },
+                {
+                  "k": "small",
+                  "x": 70.8,
+                  "y": 21.4,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 70.8,
+                  "y": 25,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 72.6,
+                  "y": 21.4,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 72.6,
+                  "y": 25,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 74.4,
+                  "y": 21.4,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 74.4,
+                  "y": 25,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 87,
+                  "y": 21.6,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 87,
+                  "y": 23.4,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 87,
+                  "y": 25.2,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 78.6,
+                  "y": 31,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 80.4,
+                  "y": 31,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 82.2,
+                  "y": 31,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 103.4,
+                  "y": 3,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 103.4,
+                  "y": 7,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 105.2,
+                  "y": 3,
+                  "w": 0.9,
+                  "h": 1.8
+                },
+                {
+                  "k": "small",
+                  "x": 105.2,
+                  "y": 7,
+                  "w": 0.9,
+                  "h": 1.8,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "inductor",
+                  "x": 109.9,
+                  "y": 25.5,
+                  "w": 5.6,
+                  "h": 5.5,
+                  "t": "100"
+                },
+                {
+                  "k": "inductor",
+                  "x": 94.5,
+                  "y": 35.7,
+                  "w": 3.5,
+                  "h": 3.2,
+                  "t": "2R2"
+                },
+                {
+                  "k": "small",
+                  "x": 105.8,
+                  "y": 31.8,
+                  "w": 4.6,
+                  "h": 2.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 105.8,
+                  "y": 35.2,
+                  "w": 4.6,
+                  "h": 2.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 105.6,
+                  "y": 38.6,
+                  "w": 2.6,
+                  "h": 5.6,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "regulator",
+                  "x": 112.2,
+                  "y": 33.4,
+                  "w": 3.3,
+                  "h": 3.5,
+                  "n": 6
+                },
+                {
+                  "k": "small",
+                  "x": 117,
+                  "y": 35.3,
+                  "w": 4.6,
+                  "h": 3.4,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "regulator",
+                  "x": 94.6,
+                  "y": 40.1,
+                  "w": 2.7,
+                  "h": 2.8,
+                  "n": 5
+                },
+                {
+                  "k": "capacitor",
+                  "x": 111.9,
+                  "y": 40.3,
+                  "w": 11,
+                  "h": 11
+                },
+                {
+                  "k": "regulator",
+                  "x": 106,
+                  "y": 45.6,
+                  "w": 2.6,
+                  "h": 2.8
+                },
+                {
+                  "k": "small",
+                  "x": 100,
+                  "y": 37,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "small",
+                  "x": 100,
+                  "y": 39,
+                  "w": 1.8,
+                  "h": 0.9,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 100,
+                  "y": 41,
+                  "w": 1.8,
+                  "h": 0.9
+                },
+                {
+                  "k": "plug",
+                  "x": 123.1,
+                  "y": 25.3,
+                  "w": 4.9,
+                  "h": 6.4,
+                  "side": "right",
+                  "n": 4
+                },
+                {
+                  "k": "ethernet",
+                  "x": 74,
+                  "y": 46.1,
+                  "w": 16.7,
+                  "h": 21.7,
+                  "side": "bottom",
+                  "t": "RJ45 10/100"
+                },
+                {
+                  "k": "usb_c",
+                  "x": 96.9,
+                  "y": 55.2,
+                  "w": 8.9,
+                  "h": 8.5,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 124.9,
+                  "y": 53.5,
+                  "w": 2.9,
+                  "h": 4.8,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "block",
+                  "x": 110.3,
+                  "y": 52,
+                  "w": 11.8,
+                  "h": 10.3,
+                  "c": "#2E9E5B"
+                },
+                {
+                  "k": "pads",
+                  "x": 110.8,
+                  "y": 61.2,
+                  "w": 10.8,
+                  "h": 1,
+                  "n": 2,
+                  "c": "#14261B"
+                }
+              ],
+              "holes": [],
+              "rows": {
+                "ADC 0-10 V": "screw",
+                "INPUT 3.3-24 V": "screw",
+                "QWIIC": "bare",
+                "supply": "screw"
+              },
+              "cuts": [
+                [
+                  6.3,
+                  10,
+                  3.8,
+                  12.9
+                ],
+                [
+                  6.3,
+                  29.3,
+                  3.8,
+                  24
+                ],
+                [
+                  29.6,
+                  26.6,
+                  7.3,
+                  31.7
+                ],
+                [
+                  59.1,
+                  26.6,
+                  8.1,
+                  31.7
+                ]
+              ],
+              "print": [
+                [
+                  14.91,
+                  1.36,
+                  "ADC",
+                  2.2,
+                  180
+                ],
+                [
+                  2.1,
+                  8.6,
+                  "GND",
+                  1.1,
+                  -90
+                ],
+                [
+                  4.7,
+                  8.6,
+                  "IN+",
+                  1.1,
+                  -90
+                ],
+                [
+                  73.68,
+                  5.15,
+                  "BOT",
+                  1.5,
+                  180
+                ],
+                [
+                  84.68,
+                  5.15,
+                  "RST",
+                  1.5,
+                  180
+                ],
+                [
+                  8.7,
+                  61.4,
+                  "INPUT",
+                  2.2,
+                  -90
+                ],
+                [
+                  2.1,
+                  55.4,
+                  "IN+",
+                  1.1,
+                  -90
+                ],
+                [
+                  4.9,
+                  55.4,
+                  "DGND",
+                  1.1,
+                  -90
+                ],
+                [
+                  29.2,
+                  61.4,
+                  "CAN",
+                  2.2,
+                  -90
+                ],
+                [
+                  58.7,
+                  61.4,
+                  "RS485A",
+                  2.2,
+                  -90
+                ],
+                [
+                  71.6,
+                  61.4,
+                  "RJ45",
+                  2.2,
+                  -90
+                ],
+                [
+                  95.9,
+                  61.4,
+                  "USB",
+                  2.2,
+                  -90
+                ],
+                [
+                  107.9,
+                  61.6,
+                  "+",
+                  2.4
+                ]
+              ],
+              "quiet": [
+                "ADC 0-10 V",
+                "INPUT 3.3-24 V",
+                "QWIIC",
+                "supply"
+              ]
+            }
+          },
+          "digital_inputs": 1,
+          "digital_outputs": 0,
+          "note": {
+            "tr": "CAN ve RS485 modüler (RJ) jaklardadır; uç sırası üreticinin sayfasında yazmaz, bağlamadan önce ölçün. Kart 128 × 62 mm’dir, jaklar dışarı taşar.",
+            "en": "CAN and RS485 are on modular (RJ) jacks; the vendor page does not give the order of their contacts: measure before wiring. The board is 128 × 62 mm, the jacks stand out."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -76,13 +76,13 @@ const lampGrid = (x: number, y: number, names: string[], on: Lamps, o: GridStyle
     })
     .join('')
 
-/** One row of input or output lamps with their numbers. They are never lit. */
-const ioRow = (x: number, y: number, count: number, name: string, pitch = 4, color = INK) =>
+/** One row of input or output lamps with their numbers. */
+const ioRow = (x: number, y: number, count: number, name: 'I' | 'IN' | 'Q' | 'OUT', pitch = 4, color = INK) =>
   label(x - 1.8, y + 0.7, name, { size: 2, color, anchor: 'end', weight: 600 }) +
   each(
     count,
     (i) =>
-      led(x + i * pitch, y, false, 'green', { w: 1.4, h: 1.4, off: LENS }) +
+      led(x + i * pitch, y, false, 'green', { w: 1.4, h: 1.4, off: LENS, io: [name[0] === 'I' ? 'in' : 'out', i] }) +
       label(x + i * pitch, y - 1.4, String(i), { size: 1.5, color, anchor: 'middle', max: pitch - 0.6 }),
   )
 
@@ -261,7 +261,12 @@ function twidoModular({ w, h, lamps, param }: Scene) {
     each(io, (i) => {
       const out = i >= di
       const k = out ? i - di : i
-      return led(4.4 + k * 2.3, out ? 14.6 : 11.8, false, 'green', { w: 1.2, h: 1.2, off: LENS })
+      return led(4.4 + k * 2.3, out ? 14.6 : 11.8, false, 'green', {
+        w: 1.2,
+        h: 1.2,
+        off: LENS,
+        io: [out ? 'out' : 'in', k],
+      })
     }) +
     label(3.4, 21.6, 'Twido', { size: 3.6, weight: 700, color: DARK_INK, max: 18 }) +
     cover(3, 24, w - 15.5, 26, '#E3E2DA', 1) +
@@ -319,7 +324,12 @@ const twido: Template = (s) => {
     lampGrid(px + 3, flap + 7, ['PWR', 'RUN', 'ERR', 'STAT'], lamps, { cols: 4, dx: (pw - 3) / 4, dy: 4 }) +
     each(rows, (r) =>
       each(Math.min(perRow, di - r * perRow), (i) =>
-        led(px + 8 + i * pitch, flap + 12.4 + r * 3, false, 'green', { w: 1.4, h: 1.4, off: LENS }),
+        led(px + 8 + i * pitch, flap + 12.4 + r * 3, false, 'green', {
+          w: 1.4,
+          h: 1.4,
+          off: LENS,
+          io: ['in', r * perRow + i],
+        }),
       ),
     ) +
     label(px + 2, flap + 13.1, 'IN', { size: 1.8, color: INK }) +
@@ -328,6 +338,7 @@ const twido: Template = (s) => {
         w: 1.4,
         h: 1.4,
         off: LENS,
+        io: ['out', i],
       }),
     ) +
     label(px + 2, flap + 21.7, 'OUT', { size: 1.8, color: INK, max: 4.4 }) +

@@ -1,7 +1,7 @@
 use std::{net::SocketAddr, path::PathBuf};
 
 use clap::{Parser, Subcommand};
-use otc_server::{App, Config, router};
+use otc_server::{App, Config, LoadPace, router};
 use otc_store as store;
 use tracing_subscriber::EnvFilter;
 
@@ -63,9 +63,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             if !listen.ip().is_loopback() {
                 return Err("this address is only for the server computer itself, use 127.0.0.1; access from the network is switched on in the settings and is encrypted".into());
             }
-            let app = App::open(Config { dir }).await?;
-            app.start().await;
+            // First of all: OTCenter that is started twice has to end here, before it takes
+            // the running work of the other one for leftovers.
             let listener = tokio::net::TcpListener::bind(listen).await?;
+            let app = App::open(Config {
+                dir,
+                loads: LoadPace::default(),
+            })
+            .await?;
+            app.start().await;
             tracing::info!("OTCenter is ready at http://{}", listener.local_addr()?);
             axum::serve(
                 listener,

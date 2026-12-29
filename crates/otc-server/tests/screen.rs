@@ -53,7 +53,7 @@ impl Server {
             .send(
                 "POST",
                 "/devices",
-                json!({ "area_id": area, "model_id": "siemens.comfort.tp900", "name": "Panel",
+                json!({ "area_id": area, "model_id": "siemens.unified-comfort.mtp1000", "name": "Panel",
                         "driver": "ping", "host": "127.0.0.1" }),
             )
             .await;

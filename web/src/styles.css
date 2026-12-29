@@ -10,7 +10,8 @@
  * High performance HMI palette: a healthy plant is grey. Colour is kept for
  * what needs a person, and every state also has its own shape.
  */
-:root {
+:root,
+[data-theme="light"] {
   --bg: oklch(0.925 0.006 225);
   --sheet: oklch(0.978 0.003 225);
   --panel: #ffffff;
@@ -255,8 +256,10 @@ a:focus-visible > .stage-spot > .stage-device {
     display: inline-flex;
     align-items: center;
   }
+  /* The same arrow as in the rest of the program. An image takes no colour; this grey fits both themes. */
   select::picker-icon {
-    color: var(--ink-3);
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%237d8a91' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    height: 15px;
     transition: rotate 200ms ease;
   }
   select:open::picker-icon {
@@ -295,16 +298,23 @@ a:focus-visible > .stage-spot > .stage-device {
 }
 
 /* Something that is not there yet. */
+/* A stored program that is no longer the one in the device, or perhaps not. */
+.outdated {
+  background-image: linear-gradient(135deg, var(--warn) 0 50%, var(--ink) 50%);
+}
+.outdated-maybe {
+  background-image: linear-gradient(135deg, var(--warn) 0 26%, var(--ink) 26%);
+}
 .hatched {
-  background: repeating-linear-gradient(-45deg, var(--line-strong) 0 1.5px, transparent 1.5px 5px);
+  background-image: repeating-linear-gradient(-45deg, var(--line-strong) 0 1.5px, transparent 1.5px 5px);
   box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* React Flow in the colours of the program. */
 .react-flow {
   --xy-background-color: transparent;
-  --xy-selectionrect-border: 1px solid var(--accent);
-  --xy-selectionrect-background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  --xy-selection-border: 1px solid var(--accent);
+  --xy-selection-background-color: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .react-flow__attribution {
   background: transparent;
@@ -313,14 +323,6 @@ a:focus-visible > .stage-spot > .stage-device {
 }
 .react-flow__attribution a {
   color: inherit;
-}
-.react-flow__node.selected .device-frame {
-  outline: calc(2px * var(--inv, 1)) solid var(--accent);
-  outline-offset: calc(3px * var(--inv, 1));
-}
-/* Captions keep their size on the screen while the drawing is zoomed. */
-.device-caption {
-  font-size: calc(12px * var(--inv, 1));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -419,4 +421,650 @@ a:focus-visible > .stage-spot > .stage-device {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  /* The star does not reach these. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Library: the shelves of the showroom, with a front edge that carries the names. */
+.shelf {
+  background: linear-gradient(
+    transparent var(--art),
+    var(--line-strong) var(--art) calc(var(--art) + 1px),
+    var(--panel) calc(var(--art) + 1px) calc(var(--art) + 47px),
+    oklch(0 0 0 / 0.17) calc(var(--art) + 47px),
+    transparent calc(var(--art) + 60px)
+  );
+}
+.shelf-device {
+  transition:
+    transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 320ms ease;
+}
+.shelf-item:hover .shelf-device,
+.shelf-item:focus-visible .shelf-device {
+  transform: translateY(-7px);
+  filter: drop-shadow(0 12px 9px oklch(0 0 0 / 0.28));
+}
+
+/* Plant page: the plan with its devices, and the rails of the sections. */
+.plan-floor {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+}
+/* The building stays in the background, so that the devices on it stand out. */
+.plan-image {
+  opacity: 0.6;
+}
+[data-theme="dark"] .plan-image {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+.plan-device {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.plan-device .device-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.plan-device img {
+  width: 100%;
+  height: 100%;
+}
+/* Names and marks keep their size on the screen while the drawing is zoomed. */
+.plan-name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  max-width: 190px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--sheet) 78%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  transform-origin: 0 0;
+  transform: scale(var(--inv, 1)) translate(-50%, 4px);
+}
+.plan-near {
+  display: none;
+}
+[data-near="true"] .plan-near {
+  display: block;
+}
+.plan-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: var(--shadow-pop);
+  transform-origin: 100% 0;
+  transform: scale(var(--inv, 1)) translate(50%, -50%);
+}
+.plan-beacon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 110px * var(--inv, 1));
+  height: calc(100% + 110px * var(--inv, 1));
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, currentColor 46%, transparent) 30%, transparent);
+}
+/* With trouble everywhere the glows would run together and hide the plan. */
+.plan-canvas[data-many="true"] .plan-beacon {
+  width: calc(100% + 26px * var(--inv, 1));
+  height: calc(100% + 26px * var(--inv, 1));
+  animation: none;
+}
+.plan-speck {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  transform-origin: 0 0;
+  transform: scale(var(--inv, 1)) translate(-50%, -50%);
+}
+[data-far="true"] .plan-device[data-alarm="false"] :is(.plan-name, .plan-mark),
+.react-flow__node.crowded:not(.selected, :hover, :focus-visible) .plan-name {
+  display: none;
+}
+[data-far="true"] .plan-device[data-alarm="false"] .plan-speck {
+  display: block;
+}
+[data-far="true"] .plan-mark {
+  top: 50%;
+  right: 50%;
+  transform-origin: 100% 0;
+}
+.react-flow__node:is(.selected, :hover, :focus-visible) {
+  z-index: 5 !important;
+}
+.react-flow__node:focus-visible {
+  outline: none;
+}
+.react-flow__node:focus-visible .device-frame {
+  outline: calc(2px * var(--inv, 1)) dashed var(--accent);
+  outline-offset: calc(3px * var(--inv, 1));
+}
+.react-flow__node.selected .device-frame {
+  outline: calc(2px * var(--inv, 1)) solid var(--accent);
+  outline-offset: calc(3px * var(--inv, 1));
+  border-radius: calc(3px * var(--inv, 1));
+}
+.plan-canvas[data-loaded="true"] .react-flow__pane,
+.plan-canvas[data-loaded="true"] .react-flow__node {
+  cursor: crosshair;
+}
+.react-flow__node.dragging .device-frame {
+  filter: drop-shadow(0 calc(10px * var(--inv, 1)) calc(10px * var(--inv, 1)) oklch(0 0 0 / 0.3));
+}
+.plan-guide {
+  position: absolute;
+  z-index: 6;
+  background: var(--accent);
+}
+.plan-map {
+  overflow: hidden;
+}
+.plan-map svg {
+  display: block;
+}
+/* The bar of a scale with its length written above it, as on a map. */
+.plan-scale {
+  position: relative;
+  height: 5px;
+  translate: 0 6px;
+  border: 1.5px solid var(--ink-2);
+  border-top: 0;
+}
+.plan-scale::before {
+  content: attr(data-length);
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  translate: -50% 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.plan-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 14px 12px oklch(0 0 0 / 0.35));
+}
+.plan-ghost[data-covered="true"] {
+  opacity: 0.55;
+}
+.plan-side {
+  width: auto;
+  transition:
+    transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 240ms ease;
+}
+@media (width >= 48rem) {
+  .plan-side {
+    width: var(--side);
+  }
+}
+.plan-side[data-open="false"] {
+  transform: translateY(24px);
+  opacity: 0;
+}
+@media (width >= 48rem) {
+  .plan-side[data-open="false"] {
+    transform: translateX(40px);
+  }
+}
+@starting-style {
+  .plan-side {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+.fade-x {
+  mask-image: linear-gradient(90deg, transparent, black 14px, black calc(100% - 14px), transparent);
+}
+/* The empty plan is drawn like the ground plan it is going to be: walls with a door. */
+.house {
+  outline: 3px solid var(--ink-2);
+  outline-offset: 0;
+  background: color-mix(in oklab, var(--panel) 55%, transparent);
+}
+.house .room + .room::before {
+  content: "";
+  position: absolute;
+  background: linear-gradient(var(--ink-2) 0 16%, transparent 16% 42%, var(--ink-2) 42%);
+  inset: 0 auto 0 -1.5px;
+  width: 3px;
+}
+.house .room + .room::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  right: 100%;
+  height: 26%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-width: 1px 0 1px 1px;
+  border-top-left-radius: 100%;
+}
+@media (width < 48rem) {
+  .house .room + .room::before {
+    background: linear-gradient(90deg, var(--ink-2) 0 58%, transparent 58% 84%, var(--ink-2) 84%);
+    inset: -1.5px 0 auto;
+    width: auto;
+    height: 3px;
+  }
+  .house .room + .room::after {
+    display: none;
+  }
+}
+.section-row {
+  transition: background-color 160ms ease;
+}
+.section-row + .section-row {
+  border-top: 1px solid var(--line);
+}
+.section-row[data-over="true"] {
+  background: var(--accent-soft);
+}
+/* One background draws the rail of every row of devices. */
+.rails {
+  --mid: calc(var(--art) / 2);
+  background:
+    linear-gradient(
+      transparent calc(var(--mid) - 8px),
+      var(--rail-dark) calc(var(--mid) - 8px) calc(var(--mid) - 6px),
+      var(--rail) calc(var(--mid) - 6px) calc(var(--mid) - 2px),
+      color-mix(in srgb, var(--rail) 78%, white) calc(var(--mid) - 2px) var(--mid),
+      var(--rail) var(--mid) calc(var(--mid) + 6px),
+      var(--rail-dark) calc(var(--mid) + 6px) calc(var(--mid) + 8px),
+      transparent calc(var(--mid) + 8px)
+    )
+    0 0 / 100% var(--row) repeat-y;
+}
+.section-place {
+  content-visibility: auto;
+}
+@media (hover: hover) {
+  .section-place:not(:hover, :focus-within) .section-more,
+  .section-row:not(:hover, :focus-within) .section-tools {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plan-beacon {
+    animation: breathe 2.8s ease-in-out infinite;
+  }
+  .dock-in {
+    animation: toast-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* Program history: ladder drawings, the current change and the maps of the parts. */
+.ladder [data-tag] {
+  cursor: pointer;
+}
+.ladder .tag-back {
+  fill: transparent;
+  stroke: transparent;
+  transition:
+    fill 140ms ease,
+    stroke 140ms ease;
+}
+/* Only parts of a changed rung are different, so it is tinted lighter than a new or removed one. */
+.rung-half[data-tone="added"] {
+  background: color-mix(in srgb, var(--add-soft) 42%, var(--panel));
+}
+.rung-half[data-tone="removed"] {
+  background: color-mix(in srgb, var(--del-soft) 42%, var(--panel));
+}
+[data-change] {
+  position: relative;
+}
+/* Shown for the current change only: the page gives that one its content. */
+[data-change]::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+}
+
+/* Events, audit trail and settings */
+/* A line that was dealt with folds away before it leaves. */
+.seen-line {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 160ms ease;
+}
+.seen-line[data-leaving="true"] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+/* The glow of a device whose trouble goes on. */
+.case-halo {
+  position: absolute;
+  inset: -14px -18px;
+  background: radial-gradient(closest-side, color-mix(in oklab, currentColor 26%, transparent), transparent);
+}
+/* The time without an answer, dashed like the wire without one. */
+.band-gap {
+  background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 7px);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.log-day {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+/* Runs behind the marks of one day. */
+.past-line::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(2.75rem + 0.75rem + 7.5px);
+  width: 1px;
+  background: var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-halo {
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+  .jump-mark[data-found] {
+    animation: found 1.8s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jump-mark[data-found] {
+    background-color: var(--accent-soft);
+  }
+}
+@keyframes found {
+  from,
+  45% {
+    background-color: var(--accent-soft);
+  }
+}
+
+/* Screens of panels */
+/* The wire between two stops: across in a wide place, down in a narrow one. */
+.chain-wire {
+  position: absolute;
+  top: 34px;
+  bottom: -10px;
+  left: 29px;
+  width: 2px;
+  background: repeating-linear-gradient(180deg, currentColor 0 4px, transparent 4px 9px);
+}
+.chain-whole {
+  background: currentColor;
+}
+.chain-ground {
+  background: var(--sheet);
+}
+@container (min-width: 42rem) {
+  .chain-wire {
+    top: 21px;
+    bottom: auto;
+    left: calc(50% + 15px);
+    width: calc(100% - 30px);
+    height: 2px;
+    background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 9px);
+  }
+  .chain-whole {
+    background: currentColor;
+  }
+}
+/* On a stage there is no sheet behind the stops. */
+.stage .chain-ground {
+  background: var(--panel);
+}
+.steps {
+  position: relative;
+}
+.steps > li {
+  position: relative;
+}
+.steps > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 30px;
+  bottom: 2px;
+  left: 14px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.steps-node {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 999px;
+}
+/* The display of a drawn panel, dark until the real one can be seen. */
+.door {
+  background: #0b0d10;
+  transition: background-color 240ms ease;
+}
+.door[data-open="true"] {
+  background: linear-gradient(160deg, #2b3645, #171c24 70%);
+}
+.door:hover {
+  background-color: #14181e;
+}
+.door-play {
+  transition: scale 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.door:hover .door-play {
+  scale: 1.1;
+}
+.screen-room .stage {
+  border-radius: 0;
+}
+.panel-picture[data-moves="true"] {
+  transition:
+    left 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    top 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* noVNC follows a new size one frame later and would show scrollbars until then. */
+.panel-picture > div {
+  overflow: hidden !important;
+}
+/* Touches are real: the picture and the whole window say it. */
+.panel-picture[data-marked="true"] {
+  outline: 3px solid var(--warn);
+  outline-offset: 2px;
+}
+.control-light {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 4px var(--warn),
+    inset 0 0 90px color-mix(in oklab, var(--warn) 34%, transparent);
+}
+/* The bar of a session unfolds sideways out of its sign, on a phone upwards. */
+.screen-bar {
+  display: flex;
+  max-width: 100%;
+}
+.screen-tools {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+.screen-tools > * {
+  min-width: 0;
+}
+.screen-bar[data-open="false"] .screen-tools {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+.screen-bar[data-open="false"] .screen-tools > * {
+  overflow: hidden;
+  padding: 0;
+}
+@media (max-width: 639px) {
+  .screen-bar {
+    width: 100%;
+    flex-direction: column-reverse;
+  }
+  .screen-tools {
+    grid-template-rows: 1fr;
+  }
+  .screen-bar[data-open="false"] {
+    width: auto;
+  }
+  .screen-bar[data-open="false"] .screen-tools {
+    grid-template-rows: 0fr;
+  }
+  .screen-bar[data-open="false"] .screen-tools > * {
+    min-height: 0;
+  }
+  /* Menus of the bar take its width instead of hanging over the edge. */
+  .screen-tools .relative {
+    position: static;
+  }
+  .screen-tools .relative > .absolute {
+    right: 8px;
+    left: 8px;
+  }
+  .screen-tools .relative > .absolute > * {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chain-stop {
+    animation: stage-in 320ms calc(var(--i) * 90ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .screen-tools {
+    transition:
+      grid-template-columns 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      grid-template-rows 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 200ms ease;
+  }
+  .reaching {
+    animation: reach 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+@keyframes reach {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 300% 0;
+  }
+}
+
+/* Entry: sign-in and first setup */
+.rail-in {
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rail-in {
+    animation: rail-in 560ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes rail-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media print {
+  /* A stage would print as a black page. */
+  body {
+    background: white;
+  }
+}
+
+/* Notifications */
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 380px;
+}
+@media (max-width: 767px) {
+  /* They take room at the lower edge instead of lying over the buttons of the page. */
+  .toasts {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+  .toasts:not(:empty) {
+    padding: 8px;
+  }
+}
+/* Beside the name of the panel, left of which one goes back. A touch meant for the panel must not land here. */
+.toasts[data-place="strip"] {
+  position: fixed;
+  inset: 8px 12px auto auto;
+  width: min(420px, calc(100vw - 76px));
+  padding: 0;
+}
+
+/* Memory cards. The drawing is dark in both themes; its label is a map of the content. */
+.card-art {
+  filter: drop-shadow(0 12px 12px oklch(0 0 0 / 0.32));
+}
+.card-lit {
+  stop-color: color-mix(in oklab, var(--line-strong) 80%, var(--ink-3));
+}
+.card-shade {
+  stop-color: var(--line);
+}
+.card-edge {
+  stroke: color-mix(in oklab, var(--ink) 34%, transparent);
+  stroke-width: 1;
+}
+.card-hole {
+  fill: var(--bg);
+}
+.card-print {
+  fill: var(--ink-2);
+}
+.card-cell {
+  fill: color-mix(in oklab, var(--bg) 62%, transparent);
+  transition: fill 420ms ease;
+}
+.card-cell[data-cell="half"] {
+  fill: color-mix(in oklab, var(--ink) 38%, transparent);
+}
+.card-cell[data-cell="on"] {
+  fill: var(--ink);
+}
+.card-bad {
+  fill: none;
+  stroke: var(--warn);
+  stroke-linecap: round;
 }

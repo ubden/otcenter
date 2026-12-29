@@ -1,138 +1,224 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import type { Element, Rung } from '../api/types'
+import type { Instruction, Marks } from './diff'
+import { isTag, operand } from './operands'
 
-/** Width of one character at the size used here. */
-const CH = 7.25
-const FONT = { fontFamily: 'var(--font-mono)', fontSize: 12, fill: 'var(--ink)' }
-const WIRE = { stroke: 'var(--ink-2)', strokeWidth: 1.4, fill: 'none' }
+/** Width of one character of the names. */
+const CH = 7.2
+/** Height of one line of names, and of one operand in a box. */
+const LINE = 14
+const ROW = 17
+/** Half the height of a contact. */
+const BAR = 8
+/** Half the height of the title of a box; the wire enters there. */
+const HEAD = 11
+/** From the corner of a branch to its first element. */
 const EDGE = 12
+/** Between the lines of a rung that is too long for one. */
+const FOLD = 16
+/** Room for the sign that a folded rung goes on. */
+const TURN = 18
 
-/** A measured part of a rung. `wire` is the height at which the current passes through it. */
+const WIRE = { stroke: 'var(--ink-3)', strokeWidth: 1, fill: 'none' }
+const METAL = { stroke: 'var(--ink)', strokeWidth: 2, fill: 'none' }
+const NAME = { fontSize: 12, fontWeight: 500, fill: 'var(--ink)' }
+const SMALL = { fontSize: 11, fill: 'var(--ink-3)' }
+
+export type Tone = 'added' | 'removed'
+
+/** A measured part of a rung. `y` is always the height of the wire that runs through it. */
 interface Part {
   w: number
-  h: number
-  wire: number
+  up: number
+  down: number
   draw: (x: number, y: number) => ReactNode
 }
 
-type Instruction = Extract<Element, { type: 'instruction' }>
-
-const signature = (e: Instruction) => `${e.op}(${e.args.join(',')})`
-
-function* leaves(series: Element[]): Generator<Instruction> {
-  for (const e of series) {
-    if (e.type === 'instruction') yield e
-    else for (const b of e.branches) yield* leaves(b)
-  }
+interface Look {
+  marks: Marks | undefined
+  tone: Tone | undefined
+  logix: boolean
 }
 
-/** Instructions of one rung that the other rung does not have. */
-export function differing(rung: Rung, other: Rung): Set<string> {
-  const known = new Set([...leaves(other.series)].map(signature))
-  return new Set([...leaves(rung.series)].map(signature).filter((s) => !known.has(s)))
+/** Breaks a long name where its parts meet. */
+function broken(name: string, max: number): string[] {
+  if (name.length <= max) return [name]
+  const at = Math.max(...['.', '_', ' ', ',', '+', '-', '*', '/'].map((c) => name.lastIndexOf(c, max - 1))) + 1
+  const cut = at > max / 3 ? at : max
+  return [name.slice(0, cut), ...broken(name.slice(cut), max)]
 }
 
-function box(e: Instruction, marked: boolean): Part {
-  const w = Math.max(64, Math.max(e.op.length, ...e.args.map((a) => a.length)) * CH + 18)
-  const h = 24 + e.args.length * 16 + (e.args.length ? 4 : 0)
-  return {
-    w: w + 12,
-    h,
-    wire: 12,
-    draw: (x, y) => (
-      <>
-        <path d={`M${x} ${y + 12}h6M${x + w + 6} ${y + 12}h6`} {...WIRE} />
-        <rect
-          x={x + 6}
-          y={y + 0.5}
-          width={w}
-          height={h - 1}
-          rx="2"
-          fill={marked ? 'var(--mark)' : 'var(--raised)'}
-          stroke="var(--ink-2)"
-          strokeWidth="1.2"
-        />
-        <text x={x + 6 + w / 2} y={y + 16} textAnchor="middle" {...FONT} fontWeight="500">
-          {e.op}
-        </text>
-        {e.args.map((a, i) => (
-          <text key={i} x={x + 15} y={y + 33 + i * 16} {...FONT} fill="var(--ink-2)">
-            {a}
-          </text>
-        ))}
-      </>
-    ),
-  }
+const longest = (lines: string[]) => Math.max(...lines.map((x) => x.length)) * CH
+const even = (n: number) => Math.ceil(n / 2) * 2
+
+/** New parts stand in a full frame, removed ones in a dashed one: not only the colour tells them apart. */
+function Frame({ x, y, w, h, tone }: { x: number; y: number; w: number; h: number; tone: Tone }) {
+  const color = tone === 'added' ? 'var(--add)' : 'var(--del)'
+  return (
+    <rect
+      x={x + 0.75}
+      y={y + 0.75}
+      width={w - 1.5}
+      height={h - 1.5}
+      rx="5"
+      fill={`color-mix(in srgb, ${color} 13%, transparent)`}
+      stroke={color}
+      strokeWidth="1.5"
+      strokeDasharray={tone === 'removed' ? '5 3.5' : undefined}
+    />
+  )
 }
 
-function symbol(e: Instruction, marked: boolean): Part {
-  if (e.shape === 'box') return box(e, marked)
-  const label = e.args.join(' ') || e.op
-  const w = Math.max(56, label.length * CH + 14)
+/** Contacts and coils: the name above, a second name such as the address below. */
+function symbol(e: Instruction, look: Look): Part {
+  const [first = e.op, second] = e.args
+  const names = broken(second ?? first, 20)
+  const w = even(Math.max(44, longest(names) + 16, second ? first.length * 6.6 + 16 : 0))
+  const up = BAR + 6 + names.length * LINE
+  const down = second ? BAR + 18 : BAR + 4
   const contact = e.shape === 'open' || e.shape === 'closed'
-  const letter = e.shape === 'set' ? 'S' : e.shape === 'reset' ? 'R' : ''
-  const r = contact ? 5 : 9
+  const half = contact ? 5 : 8
+  // Rockwell latches and unlatches, the others set and reset.
+  const letter =
+    e.shape === 'set' ? (e.op === 'OTL' ? 'L' : 'S') : e.shape === 'reset' ? (e.op === 'OTU' ? 'U' : 'R') : ''
   return {
     w,
-    h: 42,
-    wire: 29,
+    up,
+    down,
     draw: (x, y) => {
       const c = x + w / 2
-      const m = y + 29
       return (
-        <>
-          <title>{signature(e)}</title>
-          {marked && <rect x={x + 1} y={y} width={w - 2} height="42" rx="3" fill="var(--mark)" />}
-          <text x={c} y={y + 13} textAnchor="middle" {...FONT}>
-            {label}
-          </text>
-          <path d={`M${x} ${m}H${c - r}M${c + r} ${m}H${x + w}`} {...WIRE} />
-          {contact ? (
-            <path
-              d={`M${c - r} ${m - 9}v18M${c + r} ${m - 9}v18${e.shape === 'closed' ? `M${c - r - 3} ${m + 9}L${c + r + 3} ${m - 9}` : ''}`}
-              {...WIRE}
-              strokeWidth="1.8"
-            />
-          ) : (
-            <path d={`M${c - 5} ${m - 9}q-8 9 0 18M${c + 5} ${m - 9}q8 9 0 18`} {...WIRE} strokeWidth="1.8" />
+        <g data-tag={first}>
+          <title>{`${e.op} ${e.args.join(' ')}`}</title>
+          {look.marks?.has(e) && look.tone && <Frame x={x + 1} y={y - up} w={w - 2} h={up + down} tone={look.tone} />}
+          <rect className="tag-back" x={x + 3} y={y - up + 2} width={w - 6} height={names.length * LINE + 1} rx="4" />
+          {names.map((line, i) => (
+            <text key={i} x={c} y={y - up + 13 + i * LINE} textAnchor="middle" {...NAME}>
+              {line}
+            </text>
+          ))}
+          <path d={`M${x} ${y + 0.5}H${c - half}M${c + half} ${y + 0.5}H${x + w}`} {...WIRE} />
+          <path
+            d={
+              contact
+                ? `M${c - 5} ${y - BAR}V${y + BAR}M${c + 5} ${y - BAR}V${y + BAR}`
+                : `M${c - 5} ${y - BAR}A10.5 10.5 0 0 0 ${c - 5} ${y + BAR}M${c + 5} ${y - BAR}A10.5 10.5 0 0 1 ${c + 5} ${y + BAR}`
+            }
+            {...METAL}
+          />
+          {e.shape === 'closed' && (
+            <path d={`M${c - 9} ${y + BAR}L${c + 9} ${y - BAR}`} {...METAL} strokeWidth="1.5" strokeLinecap="round" />
           )}
           {letter && (
-            <text x={c} y={m + 4} textAnchor="middle" {...FONT} fontSize="11">
+            <text x={c} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="500" fill="var(--ink)">
               {letter}
             </text>
           )}
+          {second && (
+            <text x={c} y={y + BAR + 13} textAnchor="middle" {...SMALL}>
+              {first}
+            </text>
+          )}
+        </g>
+      )
+    },
+  }
+}
+
+/** Everything else: a box with its name and operands. */
+function box(e: Instruction, look: Look): Part {
+  const rows = e.args.map((arg, i) => {
+    const [name, value] = operand(e.op, arg, i, look.logix)
+    return { name, lines: broken(value, 30) }
+  })
+  const names = Math.max(0, ...rows.map((r) => r.name.length)) * 6.6
+  const values = Math.max(0, ...rows.map((r) => longest(r.lines)))
+  const inner = even(Math.max(56, e.op.length * CH + 24, names + values + (names ? 34 : 20)))
+  const down = HEAD + rows.reduce((h, r) => h + r.lines.length * ROW, 0) + (rows.length ? 6 : 0)
+  const differs = look.marks?.get(e)
+  const color = look.tone === 'added' ? 'var(--add)' : 'var(--del)'
+  return {
+    w: inner + 24,
+    up: HEAD + (differs ? 5 : 1),
+    down: down + (differs ? 5 : 1),
+    draw: (x, y) => {
+      const left = x + 12
+      let at = y + HEAD + 3
+      return (
+        <>
+          <path d={`M${x} ${y + 0.5}H${left}M${left + inner} ${y + 0.5}h12`} {...WIRE} />
+          {differs && look.tone && (
+            <Frame x={left - 4} y={y - HEAD - 4} w={inner + 8} h={HEAD + down + 8} tone={look.tone} />
+          )}
+          <rect x={left} y={y - HEAD} width={inner} height={HEAD + down} rx="2" fill="var(--panel)" />
+          <rect x={left} y={y - HEAD} width={inner} height={2 * HEAD} rx="2" fill="var(--raised)" />
+          <path d={`M${left} ${y + HEAD + 0.5}h${inner}`} stroke="var(--line-strong)" />
+          <rect x={left} y={y - HEAD} width={inner} height={HEAD + down} rx="2" {...METAL} strokeWidth="1.5" />
+          <text x={left + inner / 2} y={y + 4} textAnchor="middle" {...NAME} fontWeight="600">
+            {e.op}
+          </text>
+          {rows.map((r, i) => {
+            const top = at
+            const h = r.lines.length * ROW
+            at += h
+            return (
+              <g key={i} data-tag={isTag(e.args[i]!) ? e.args[i] : undefined}>
+                <rect
+                  className="tag-back"
+                  x={left + 4}
+                  y={top}
+                  width={inner - 8}
+                  height={h}
+                  rx="4"
+                  style={differs?.has(i) ? { fill: `color-mix(in srgb, ${color} 30%, transparent)` } : undefined}
+                />
+                {r.name && (
+                  <text x={left + 10} y={top + 12} {...SMALL}>
+                    {r.name}
+                  </text>
+                )}
+                {r.lines.map((line, k) => (
+                  <text
+                    key={k}
+                    x={names ? left + inner - 10 : left + 10}
+                    y={top + 12 + k * ROW}
+                    textAnchor={names ? 'end' : 'start'}
+                    {...NAME}
+                    fontWeight="400"
+                  >
+                    {line}
+                  </text>
+                ))}
+              </g>
+            )
+          })}
         </>
       )
     },
   }
 }
 
-function parallel(branches: Element[][], marks: Set<string>): Part {
-  const parts = branches.map((b) => row(b, marks))
+function parallel(branches: Element[][], look: Look): Part {
+  const parts = branches.map((b) => row(b.map((e) => part(e, look))))
   const inner = Math.max(24, ...parts.map((p) => p.w))
-  const tops: number[] = []
-  let h = 0
-  for (const p of parts) {
-    tops.push(h)
-    h += p.h + 8
-  }
-  h -= 8
-  const wires = parts.map((p, i) => tops[i]! + p.wire)
   const w = inner + 2 * EDGE
+  const wires = [0]
+  for (let i = 1; i < parts.length; i++) wires.push(wires[i - 1]! + parts[i - 1]!.down + 6 + parts[i]!.up)
+  const last = wires.at(-1)!
   return {
     w,
-    h,
-    wire: wires[0]!,
+    up: parts[0]!.up,
+    down: last + parts.at(-1)!.down,
     draw: (x, y) => (
       <>
         <path
-          d={`M${x} ${y + wires[0]!}h${EDGE}M${x + w - EDGE} ${y + wires[0]!}h${EDGE}M${x + EDGE} ${y + wires[0]!}V${y + wires.at(-1)!}M${x + w - EDGE} ${y + wires[0]!}V${y + wires.at(-1)!}`}
+          d={`M${x} ${y + 0.5}h${EDGE}M${x + w - EDGE} ${y + 0.5}h${EDGE}M${x + EDGE + 0.5} ${y}V${y + last + 1}M${x + w - EDGE - 0.5} ${y}V${y + last + 1}`}
           {...WIRE}
         />
         {parts.map((p, i) => (
           <g key={i}>
-            {p.draw(x + EDGE, y + tops[i]!)}
-            <path d={`M${x + EDGE + p.w} ${y + wires[i]!}H${x + w - EDGE}`} {...WIRE} />
+            {p.draw(x + EDGE, y + wires[i]!)}
+            {p.w < inner && <path d={`M${x + EDGE + p.w} ${y + wires[i]! + 0.5}H${x + w - EDGE}`} {...WIRE} />}
           </g>
         ))}
       </>
@@ -140,22 +226,24 @@ function parallel(branches: Element[][], marks: Set<string>): Part {
   }
 }
 
-function row(series: Element[], marks: Set<string>): Part {
-  if (!series.length) return { w: 24, h: 24, wire: 12, draw: (x, y) => <path d={`M${x} ${y + 12}h24`} {...WIRE} /> }
-  const parts = series.map((e) =>
-    e.type === 'parallel' ? parallel(e.branches, marks) : symbol(e, marks.has(signature(e))),
-  )
-  const wire = Math.max(...parts.map((p) => p.wire))
+const part = (e: Element, look: Look): Part =>
+  e.type === 'parallel' ? parallel(e.branches, look) : e.shape === 'box' ? box(e, look) : symbol(e, look)
+
+const width = (parts: Part[]) => parts.reduce((n, p) => n + p.w, 0)
+
+/** Parts one after the other on the same wire. */
+function row(parts: Part[]): Part {
+  if (!parts.length) return { w: 24, up: 10, down: 6, draw: (x, y) => <path d={`M${x} ${y + 0.5}h24`} {...WIRE} /> }
   return {
-    w: parts.reduce((sum, p) => sum + p.w, 0),
-    h: wire + Math.max(...parts.map((p) => p.h - p.wire)),
-    wire,
+    w: width(parts),
+    up: Math.max(...parts.map((p) => p.up)),
+    down: Math.max(...parts.map((p) => p.down)),
     draw: (x, y) => {
       let at = x
       return parts.map((p, i) => {
         const left = at
         at += p.w
-        return <g key={i}>{p.draw(left, y + wire - p.wire)}</g>
+        return <g key={i}>{p.draw(left, y)}</g>
       })
     },
   }
@@ -166,27 +254,72 @@ const acts = (e: Element): boolean =>
     ? e.branches.every((b) => b.length > 0 && b.every(acts))
     : e.shape !== 'open' && e.shape !== 'closed'
 
+const PAD = 10
+
 /**
- * Draws one rung between two rails, with its outputs on the right as in every ladder editor.
- * It becomes wider than `room` only when its elements need more.
+ * The parts of a rung in the lines they need: outputs stand at the right rail as in every
+ * ladder editor, and what does not fit goes on in the next line.
  */
-export function RungDrawing({ rung, room, marks = new Set() }: { rung: Rung; room: number; marks?: Set<string> }) {
-  if (!rung.series.length)
-    return <pre className="px-2 py-1 font-mono text-[12.5px] whitespace-pre-wrap">{rung.text}</pre>
+export function layout(rung: Rung, room: number, look: Look = { marks: undefined, tone: undefined, logix: false }) {
   let split = rung.series.length
   while (split > 0 && acts(rung.series[split - 1]!)) split--
-  const left = row(rung.series.slice(0, split), marks)
-  const right = row(rung.series.slice(split), marks)
-  const wire = Math.max(left.wire, right.wire)
-  const h = wire + Math.max(left.h - left.wire, right.h - right.wire)
-  const width = Math.max(room, left.w + right.w + 48)
-  const end = width - 12 - right.w
+  const parts = rung.series.map((e) => part(e, look))
+  const lines: { left: Part[]; right: Part[] }[] = [{ left: [], right: [] }]
+  const free = () => room - 2 * PAD - TURN * Math.min(1, lines.length - 1) - TURN
+  parts.forEach((p, i) => {
+    const line = lines.at(-1)!
+    const used = width(line.left) + width(line.right)
+    if (used && used + p.w > free()) lines.push({ left: [], right: [] })
+    lines.at(-1)![i < split ? 'left' : 'right'].push(p)
+  })
+  let h = 0
+  const rows = lines.map(({ left, right }, i) => {
+    const whole = row([...left, ...right])
+    const wire = h + whole.up + (i ? FOLD : 6)
+    h = wire + whole.down + 6
+    return { left: left.length ? row(left) : undefined, right: right.length ? row(right) : undefined, wire }
+  })
+  return { rows, h, w: Math.max(room, ...lines.map((l) => width(l.left) + width(l.right) + 2 * PAD + 2 * TURN)) }
+}
+
+/** One rung between two rails, which the surroundings draw. Wider than `room` only when a single part is. */
+export function RungDrawing({
+  rung,
+  room,
+  marks,
+  tone,
+  logix = false,
+}: {
+  rung: Rung
+  room: number
+  marks?: Marks
+  tone?: Tone
+  /** The operands follow Rockwell's notation. */
+  logix?: boolean
+}) {
+  const { rows, h, w } = useMemo(() => layout(rung, room, { marks, tone, logix }), [rung, room, marks, tone, logix])
+  if (!rung.series.length)
+    return <pre className="px-4 py-2 font-mono text-[12.5px] whitespace-pre-wrap">{rung.text}</pre>
   return (
-    <svg width={width} height={h + 14} role="img" aria-label={rung.text} className="block">
-      <path d={`M4 0v${h + 14}M${width - 4} 0v${h + 14}`} stroke="var(--ink-3)" strokeWidth="2.4" />
-      <path d={`M4 ${wire + 7}h8M${12 + left.w} ${wire + 7}H${end}M${width - 12} ${wire + 7}h8`} {...WIRE} />
-      {left.draw(12, wire + 7 - left.wire)}
-      {right.draw(end, wire + 7 - right.wire)}
+    <svg width={w} height={h} role="img" aria-label={rung.text} className="block font-mono">
+      {rows.map(({ left, right, wire }, i) => {
+        const start = i ? TURN : 0
+        const end = i < rows.length - 1 ? w - TURN : w
+        const from = start + PAD
+        const to = end - PAD - (right?.w ?? 0)
+        return (
+          <g key={wire}>
+            <path
+              d={`M${start} ${wire + 0.5}H${from}M${from + (left?.w ?? 0)} ${wire + 0.5}H${to}M${end - PAD} ${wire + 0.5}H${end}`}
+              {...WIRE}
+            />
+            {i > 0 && <path d={`M${TURN - 8} ${wire - 4}l8 4.5l-8 4.5z`} fill="var(--ink-3)" />}
+            {end < w && <path d={`M${end} ${wire - 4}l8 4.5l-8 4.5z`} fill="var(--ink-3)" />}
+            {left?.draw(from, wire)}
+            {right?.draw(to, wire)}
+          </g>
+        )
+      })}
     </svg>
   )
 }

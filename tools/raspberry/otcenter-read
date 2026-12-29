@@ -1,0 +1,47 @@
+#!/bin/sh
+# Lets an SSH account read the state of this computer and do nothing else.
+#
+# sshd runs this file instead of whatever the other side asks for, because the line of
+# the key in authorized_keys says command="/usr/local/lib/otcenter/read". What was asked
+# for stands in SSH_ORIGINAL_COMMAND. It is only compared with the list below and never
+# given to a shell: a request that differs in a single sign is refused.
+#
+# The file must belong to root, or the account could rewrite its own limits.
+# README.md in the same folder tells how to install it.
+
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+LC_ALL=C.UTF-8
+export PATH LC_ALL
+
+case "${SSH_ORIGINAL_COMMAND-}" in
+    # The first question is always this one. The answer names the version of the list.
+    "uname -s") echo 'otcenter-read 1' ;;
+    "pinctrl get") exec pinctrl get ;;
+    "gpioinfo") exec gpioinfo ;;
+    "grep -Has '' /etc/os-release /etc/hostname /etc/rpi-issue /proc/sys/kernel/osrelease /proc/device-tree/model /proc/device-tree/serial-number /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name /sys/class/dmi/id/product_version") exec grep -Has '' /etc/os-release /etc/hostname /etc/rpi-issue /proc/sys/kernel/osrelease /proc/device-tree/model /proc/device-tree/serial-number /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name /sys/class/dmi/id/product_version ;;
+    "grep -Has '' /proc/uptime /proc/loadavg /proc/meminfo /proc/mounts /etc/fstab /proc/sys/kernel/osrelease /proc/device-tree/model /sys/class/thermal/thermal_zone0/temp /run/reboot-required /sys/class/hwmon/hwmon0/name /sys/class/hwmon/hwmon0/in0_lcrit_alarm /sys/class/hwmon/hwmon1/name /sys/class/hwmon/hwmon1/in0_lcrit_alarm /sys/class/hwmon/hwmon2/name /sys/class/hwmon/hwmon2/in0_lcrit_alarm /sys/class/hwmon/hwmon3/name /sys/class/hwmon/hwmon3/in0_lcrit_alarm") exec grep -Has '' /proc/uptime /proc/loadavg /proc/meminfo /proc/mounts /etc/fstab /proc/sys/kernel/osrelease /proc/device-tree/model /sys/class/thermal/thermal_zone0/temp /run/reboot-required /sys/class/hwmon/hwmon0/name /sys/class/hwmon/hwmon0/in0_lcrit_alarm /sys/class/hwmon/hwmon1/name /sys/class/hwmon/hwmon1/in0_lcrit_alarm /sys/class/hwmon/hwmon2/name /sys/class/hwmon/hwmon2/in0_lcrit_alarm /sys/class/hwmon/hwmon3/name /sys/class/hwmon/hwmon3/in0_lcrit_alarm ;;
+    "df -Pk / /var /home") exec df -Pk / /var /home ;;
+    "systemctl list-units --state=failed --plain --no-legend --no-pager --full") exec systemctl list-units --state=failed --plain --no-legend --no-pager --full ;;
+    "timedatectl show") exec timedatectl show ;;
+    "ls -1 /lib/modules") exec ls -1 /lib/modules ;;
+    "vcgencmd get_throttled") exec vcgencmd get_throttled ;;
+    "vcgencmd pmic_read_adc") exec vcgencmd pmic_read_adc ;;
+    "apt-mark showmanual") exec apt-mark showmanual ;;
+    "dpkg-query -W") exec dpkg-query -W ;;
+    "systemctl list-unit-files --state=enabled --plain --no-legend --no-pager --full") exec systemctl list-unit-files --state=enabled --plain --no-legend --no-pager --full ;;
+    "vcgencmd bootloader_version") exec vcgencmd bootloader_version ;;
+    "vcgencmd bootloader_config") exec vcgencmd bootloader_config ;;
+    # Files travel over the file transfer of SSH. -R refuses every change; what the
+    # account may read is decided by the rights of the files.
+    "/usr/lib/openssh/sftp-server" | "/usr/libexec/openssh/sftp-server" | "/usr/lib/ssh/sftp-server" | "internal-sftp")
+        for server in /usr/lib/openssh/sftp-server /usr/libexec/openssh/sftp-server /usr/lib/ssh/sftp-server; do
+            [ -x "$server" ] && exec "$server" -R
+        done
+        echo 'otcenter-read: no sftp-server on this computer' >&2
+        exit 77
+        ;;
+    *)
+        echo 'otcenter-read: not on the list' >&2
+        exit 77
+        ;;
+esac

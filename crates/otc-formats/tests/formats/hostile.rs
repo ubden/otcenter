@@ -8,6 +8,12 @@ fn samples() -> Vec<(&'static str, Vec<u8>)> {
     let station = include_bytes!("../fixtures/station.XEF");
     let l5k = "(*\n Exported := now\n*)\nCONTROLLER x\nENCODED_DATA (x)\nabc\nEND_ENCODED_DATA\n";
     vec![
+        ("program.bin", firmware::program("1")),
+        ("board.bin", firmware::flash()),
+        (
+            "pump.json",
+            include_bytes!("../fixtures/pump.flows.json").to_vec(),
+        ),
         ("line.L5X", include_bytes!("../fixtures/line.L5X").to_vec()),
         ("line.L5K", l5k.into()),
         (

@@ -1,0 +1,633 @@
+{
+  "models": [
+    {
+      "id": "ls.xbm.xbm-dr16s",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 8,
+          "direction": "input",
+          "labels": "00-07"
+        },
+        {
+          "start": "P0020",
+          "count": 8,
+          "direction": "output",
+          "labels": "20-27"
+        }
+      ],
+      "movable": false,
+      "source": "https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf",
+      "where": "XGB Main unit (XBM-S, XBC-H) manual V2.2, 2023.06, p.6-12 (allocation), 7-8 (input terminals), 7-13 (output terminals)",
+      "certain": true,
+      "note": "Second document: LS edition V1.8 (2015.07) has the same allocation table; the XGB positioning manual gives P0020 as the first output word."
+    },
+    {
+      "id": "ls.xbm.xbm-dn16s",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 8,
+          "direction": "input",
+          "labels": "00-07"
+        },
+        {
+          "start": "P0020",
+          "count": 8,
+          "direction": "output",
+          "labels": "20-27"
+        }
+      ],
+      "movable": false,
+      "source": "https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf",
+      "where": "XGB Main unit (XBM-S, XBC-H) manual V2.2, 2023.06, p.6-12, 7-9, 7-14",
+      "certain": true,
+      "note": "Second document: LS edition V1.8 (2015.07) has the same allocation table; the XGB positioning manual gives P0020 as the first output word."
+    },
+    {
+      "id": "ls.xbm.xbm-dn32s",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 16,
+          "direction": "input",
+          "labels": "00-0F (hexadecimal)"
+        },
+        {
+          "start": "P0020",
+          "count": 16,
+          "direction": "output",
+          "labels": "20-2F (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf",
+      "where": "XGB Main unit (XBM-S, XBC-H) manual V2.2, 2023.06, p.6-12, 7-10, 7-15",
+      "certain": true,
+      "note": "Second document: LS edition V1.8 (2015.07) has the same allocation table; the XGB positioning manual gives P0020 as the first output word."
+    },
+    {
+      "id": "ls.xbm.xbm-dn32h",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 16,
+          "direction": "input",
+          "labels": "contacts 00-0F on connector pins B20-B5"
+        },
+        {
+          "start": "P0020",
+          "count": 16,
+          "direction": "output",
+          "labels": "contacts 20-2F on connector pins A20-A5"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.dalroad.com/wp-content/uploads/2015/04/10310001563_Users-Manual_XBC-DN32H_V1.0_EN_170302_0_.pdf",
+      "where": "XGB Main unit (XBM-H type) manual V1.0, 2017.03, p.2-25 (allocation), 3-4 (input), 3-5 (output)",
+      "certain": true,
+      "note": "Source changed to the manual of this model. The slot 0 row of the allocation table prints XBC-DN32H, but the picture and the manual are for XBM-H. Second documents: 2020.03 catalogue p.57 (names XBM-DN32H, same contacts) and XBM-DN32HP manual V2.0 p.2-23 and pdf p.172 (same allocation and contacts)."
+    },
+    {
+      "id": "ls.xbc.xbc-dr14e",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 8,
+          "direction": "input",
+          "labels": "00-07"
+        },
+        {
+          "start": "P0040",
+          "count": 6,
+          "direction": "output",
+          "labels": "40-43 printed; 44 and 45 derived"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/wp-content/uploads/2015/05/XBC-DR20SU_T24_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XBC Standard/Economic manual V2.0, 2022.09, p.6-11, 7-8, 7-16",
+      "certain": false,
+      "note": "DOUBTFUL: P0044 and P0045 are not printed for this model. The output table prints NC at TB11 and TB12 in V1.0, V2.0 and the 2015.10 and 2020.03 catalogues. The same page says 6 outputs, 4 points per COM, and its circuit drawing takes the COM2 group to TB12. Sister models print 44 on TB11 and 45 on TB12 (XBC-DN14E, p.7-20) and Q04/Q05 there (XEC-DR14E). Check on a device before showing terminal positions of 44 and 45."
+    },
+    {
+      "id": "ls.xbc.xbc-dr30e",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 18,
+          "direction": "input",
+          "labels": "00-0F, 10, 11 (hexadecimal)"
+        },
+        {
+          "start": "P0040",
+          "count": 12,
+          "direction": "output",
+          "labels": "40-4B (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/wp-content/uploads/2015/05/XBC-DR20SU_T24_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XBC Standard/Economic manual V2.0, 2022.09, p.6-11, 7-10, 7-18",
+      "certain": true,
+      "note": "P000F is followed by P0010. Second documents: LS editions V1.0 and V2.1 have the same allocation; the 2015.10 and 2020.03 catalogues print the same contacts in their legends."
+    },
+    {
+      "id": "ls.xbc.xbc-dr20su",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 12,
+          "direction": "input",
+          "labels": "00-0B (hexadecimal)"
+        },
+        {
+          "start": "P0040",
+          "count": 8,
+          "direction": "output",
+          "labels": "40-47"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/wp-content/uploads/2015/05/XBC-DR20SU_T24_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XBC Standard/Economic manual V2.0, 2022.09, p.6-11, 7-11, 7-27",
+      "certain": true,
+      "note": "Second documents: LS editions V1.0 and V2.1 have the same allocation; the 2015.10 and 2020.03 catalogues print the same contacts in their legends."
+    },
+    {
+      "id": "ls.xbc.xbc-dr40su",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 24,
+          "direction": "input",
+          "labels": "00-0F, 10-17 (hexadecimal)"
+        },
+        {
+          "start": "P0040",
+          "count": 16,
+          "direction": "output",
+          "labels": "40-4F (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/wp-content/uploads/2015/05/XBC-DR20SU_T24_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XBC Standard/Economic manual V2.0, 2022.09, p.6-11, 7-13, 7-29",
+      "certain": true,
+      "note": "P000F is followed by P0010. Second documents: LS editions V1.0 and V2.1 have the same allocation; the 2015.10 and 2020.03 catalogues print the same contacts in their legends."
+    },
+    {
+      "id": "ls.xbc.xbc-dr60su",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 36,
+          "direction": "input",
+          "labels": "00-0F, 10-1F, 20-23 (hexadecimal)"
+        },
+        {
+          "start": "P0040",
+          "count": 24,
+          "direction": "output",
+          "labels": "40-4F, 50-57 (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/wp-content/uploads/2015/05/XBC-DR20SU_T24_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XBC Standard/Economic manual V2.0, 2022.09, p.6-11, 7-14, 7-30",
+      "certain": true,
+      "note": "P0020-P0023 are inputs on this model, not outputs. Second documents: LS editions V1.0 and V2.1 have the same allocation; the 2015.10 and 2020.03 catalogues print the same contacts in their legends."
+    },
+    {
+      "id": "ls.xbc.xbc-dn32h",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 16,
+          "direction": "input",
+          "labels": "00-0F (hexadecimal)"
+        },
+        {
+          "start": "P0020",
+          "count": 16,
+          "direction": "output",
+          "labels": "20-2F (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf",
+      "where": "XGB Main unit (XBM-S, XBC-H) manual V2.2, 2023.06, p.6-13, 7-11, 7-20, 7-21",
+      "certain": true,
+      "note": "Second document: LS edition V1.8 (2015.07) has the same allocation table; the XGB positioning manual gives P0020 as the first output word. The catalogue legend for H types prints the output range as P21-P3F; its first number is a misprint."
+    },
+    {
+      "id": "ls.xbc.xbc-dn64h",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 32,
+          "direction": "input",
+          "labels": "00-0F, 10-1F (hexadecimal)"
+        },
+        {
+          "start": "P0020",
+          "count": 32,
+          "direction": "output",
+          "labels": "20-2F, 30-3F (hexadecimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://baa.vn/document/xbc-and-xec-h-series-ls-plc-loai-hieu-suat-cao-6756-manual.pdf",
+      "where": "XGB Main unit (XBM-S, XBC-H) manual V2.2, 2023.06, p.6-13, 7-12, 7-22, 7-23",
+      "certain": true,
+      "note": "Second document: LS edition V1.8 (2015.07) has the same allocation table; the XGB positioning manual gives P0020 as the first output word. The catalogue legend for H types prints the output range as P21-P3F; its first number is a misprint."
+    },
+    {
+      "id": "ls.xbc.xbc-dn32u",
+      "ranges": [
+        {
+          "start": "P0000",
+          "count": 16,
+          "direction": "input",
+          "labels": "0-9, A-F on the input block"
+        },
+        {
+          "start": "P0020",
+          "count": 16,
+          "direction": "output",
+          "labels": "0-9, A-F on the output block (the word is not printed)"
+        }
+      ],
+      "movable": false,
+      "source": "https://sol.ls-electric.com/uploads/document/16868807757830/XBM_XBC_Basic_Tutorial.pdf",
+      "where": "LS XGB Basic Tutorial, pdf p.9 (names XBC-DN32U as U type), pdf p.29-30 (I/O address table of the U type)",
+      "certain": true,
+      "note": "The table reserves P0000-P001F and P0020-P003F; 16 points of each exist. Contacts from the 2015.10 and 2020.03 catalogues p.23. The XBC-U hardware manual itself was not found."
+    },
+    {
+      "id": "ls.xec.xec-dr14e",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 8,
+          "direction": "input",
+          "labels": "I00-I07"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 6,
+          "direction": "output",
+          "labels": "Q00-Q05"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/product/ls-xbc-xec-plc/xec-dr20su_t24_manual_v1-7_202209_en",
+      "where": "XGB XEC Standard/Economic manual V1.7, 2022.09, p.6-11, 7-8, 7-16",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dr30e",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 18,
+          "direction": "input",
+          "labels": "I00-I17 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 12,
+          "direction": "output",
+          "labels": "Q00-Q11 (decimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/product/ls-xbc-xec-plc/xec-dr20su_t24_manual_v1-7_202209_en",
+      "where": "XGB XEC Standard/Economic manual V1.7, 2022.09, p.6-11, 7-10, 7-18",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dr20su",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 12,
+          "direction": "input",
+          "labels": "I00-I11 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 8,
+          "direction": "output",
+          "labels": "Q00-Q07"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/product/ls-xbc-xec-plc/xec-dr20su_t24_manual_v1-7_202209_en",
+      "where": "XGB XEC Standard/Economic manual V1.7, 2022.09, p.6-11, 7-11, 7-27",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dr40su",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 24,
+          "direction": "input",
+          "labels": "I00-I23 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 16,
+          "direction": "output",
+          "labels": "Q00-Q15 (decimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/product/ls-xbc-xec-plc/xec-dr20su_t24_manual_v1-7_202209_en",
+      "where": "XGB XEC Standard/Economic manual V1.7, 2022.09, p.6-11, 7-13, 7-29",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dr60su",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 36,
+          "direction": "input",
+          "labels": "I00-I35 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 24,
+          "direction": "output",
+          "labels": "Q00-Q23 (decimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://dalroad.com/product/ls-xbc-xec-plc/xec-dr20su_t24_manual_v1-7_202209_en",
+      "where": "XGB XEC Standard/Economic manual V1.7, 2022.09, p.6-11, 7-14, 7-30",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dn32h",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 16,
+          "direction": "input",
+          "labels": "00-15 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 16,
+          "direction": "output",
+          "labels": "00-15 (decimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.dalroad.com/wp-content/uploads/2015/05/XEC-DN32H_T9_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XEC-H manual V2.0, 2022.09, p.6-11, 7-7, 7-11",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dn64h",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 32,
+          "direction": "input",
+          "labels": "00-31 (decimal)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 32,
+          "direction": "output",
+          "labels": "00-31 (decimal)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.dalroad.com/wp-content/uploads/2015/05/XEC-DN32H_T9_Manual_V2.0_202209_EN.pdf",
+      "where": "XGB XEC-H manual V2.0, 2022.09, p.6-11, 7-8, 7-13",
+      "certain": true,
+      "note": "Bits are decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "ls.xec.xec-dn32u",
+      "ranges": [
+        {
+          "start": "%IX0.0.0",
+          "count": 16,
+          "direction": "input",
+          "labels": "0-9, A-F (label A is bit 10, F is bit 15)"
+        },
+        {
+          "start": "%QX0.0.0",
+          "count": 16,
+          "direction": "output",
+          "labels": "0-9, A-F (label A is bit 10, F is bit 15)"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.dalroad.com/wp-content/uploads/2015/05/XEC-DN32U_T18_Manual_V1.6_202209_EN.pdf",
+      "where": "XEC-DN32U manual V1.6, 2022.09, main part p.2-19 (allocation: actual input %IX0.0.0-0.0.15, actual output %QX0.0.0-0.0.15), 3-8 (input), 3-9 (output)",
+      "certain": true,
+      "note": "Trap: the terminal labels are hexadecimal, the address bits decimal. The manual does not print the word 'fixed' for the main unit; slot 0 is always the main unit."
+    },
+    {
+      "id": "fatek.fbs.fbs-10ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 6,
+          "direction": "input",
+          "labels": "X0-X5"
+        },
+        {
+          "start": "Y0",
+          "count": 4,
+          "direction": "output",
+          "labels": "Y0-Y3"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-11 (terminal diagram of FBs-10MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2)."
+    },
+    {
+      "id": "fatek.fbs.fbs-14ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 8,
+          "direction": "input",
+          "labels": "X0-X7"
+        },
+        {
+          "start": "Y0",
+          "count": 6,
+          "direction": "output",
+          "labels": "Y0-Y5"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-11 (terminal diagram of FBs-14MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2)."
+    },
+    {
+      "id": "fatek.fbs.fbs-20ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 12,
+          "direction": "input",
+          "labels": "X0-X11"
+        },
+        {
+          "start": "Y0",
+          "count": 8,
+          "direction": "output",
+          "labels": "Y0-Y7"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-11 (terminal diagram of FBs-20MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2). The library has no point counts for this model, so only the diagram and the model name (inputs plus outputs) support the count."
+    },
+    {
+      "id": "fatek.fbs.fbs-24ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 14,
+          "direction": "input",
+          "labels": "X0-X13"
+        },
+        {
+          "start": "Y0",
+          "count": 10,
+          "direction": "output",
+          "labels": "Y0-Y9"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-11 (terminal diagram of FBs-24MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2). The library has no point counts for this model, so only the diagram and the model name (inputs plus outputs) support the count."
+    },
+    {
+      "id": "fatek.fbs.fbs-32ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 20,
+          "direction": "input",
+          "labels": "X0-X19"
+        },
+        {
+          "start": "Y0",
+          "count": 12,
+          "direction": "output",
+          "labels": "Y0-Y11"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-12 (terminal diagram of FBs-32MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2)."
+    },
+    {
+      "id": "fatek.fbs.fbs-40ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 24,
+          "direction": "input",
+          "labels": "X0-X23"
+        },
+        {
+          "start": "Y0",
+          "count": 16,
+          "direction": "output",
+          "labels": "Y0-Y15"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-12 (terminal diagram of FBs-40MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2)."
+    },
+    {
+      "id": "fatek.fbs.fbs-60ma",
+      "ranges": [
+        {
+          "start": "X0",
+          "count": 36,
+          "direction": "input",
+          "labels": "X0-X35"
+        },
+        {
+          "start": "Y0",
+          "count": 24,
+          "direction": "output",
+          "labels": "Y0-Y23"
+        }
+      ],
+      "movable": false,
+      "source": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_1.pdf",
+      "where": "FBs-PLC hardware manual, chapter 1, section 1.7.2, p.H1-12 (terminal diagram of FBs-60MA)",
+      "certain": true,
+      "note": "Decimal numbers; the printed number is the address (chapter 3, p.H3-1, H3-2)."
+    }
+  ],
+  "missing": [
+    {
+      "id": "ls.xbm.xbm-dn16h2",
+      "why": "No opened document gives the addresses of this model. The right one is the XBM-H2(HP) manual V2.9 (2025.12), linked from https://sol.ls-electric.com/us/en/dlcenter/document/11789; it is a 36 MB file that is only served as a download, which needs the permission of the user. The XBM-DN32HP manual V2.0 covers the 32-point types only. The installation guide 10310001549 V5.8 names the model but gives no addresses. P0000 and P0020 of XBM-DN32H would be a guess by analogy."
+    },
+    {
+      "id": "ls.xbm.xbm-dr14h2",
+      "why": "No opened document gives the addresses of this model. The right one is the XBM-H2(HP) manual V2.9 (2025.12), linked from https://sol.ls-electric.com/us/en/dlcenter/document/11789; it is a 36 MB file that is only served as a download, which needs the permission of the user. The XBM-DN32HP manual V2.0 covers the 32-point types only. The installation guide 10310001549 V5.8 names the model but gives no addresses. P0000 and P0020 of XBM-DN32H would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-10mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-14mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-20mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-24mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-40mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy."
+    },
+    {
+      "id": "fatek.b1.b1-60mr",
+      "why": "No opened document shows the terminals or addresses of this model. The B1/B1z wiring manual on fatek.com sits behind a member check, which was not tried. The B1/B1z catalogue and model list give point counts and general figures only. X0/Y0 as on FBs would be a guess by analogy. The point count is in conflict too: the FATEK model list (2020-09) prints 28 inputs and 20 outputs for the 60-point type, the catalogue and the library 36 and 24; only 36+24 fits the name."
+    }
+  ],
+  "notes": "Second reading of 27 models; 8 stay in missing. Corrected: no start address, count or direction of the first reader had to change. XBM-DN32H now cites the manual of that model (V1.0, p.2-25, 3-4, 3-5) instead of a catalogue and a sister manual. The label note of XBC-DR14E now says which labels are printed and which are derived. Re-read: the allocation or address table and the terminal or contact page of every listed LS model, and the terminal diagram of every FBs model. The counts match the model names and, where the library has counts, the library (FBs-20MA and FBs-24MA have none there). Output start differs by type: P0020 on XBM-S, XBM-H, XBC-H and XBC-U; P0040 on XBC-SU and XBC-E; %QX0.0.0 on every XEC. XBC and XBM bits are hexadecimal (P000F, then P0010); XEC and FATEK numbers are decimal. Doubtful: (1) XBC-DR14E outputs P0044 and P0045 are derived, the manual prints NC at TB11 and TB12; certain is false, check on a device. (2) XBC-DN32U rests on the LS tutorial for the addresses and on the catalogue for the contacts; its hardware manual was not found. movable is false everywhere: the XBC and XBM manuals mark the main unit as fixed. For XEC, XBC-DN32U and FBs this rests on the slot table or the printed terminal number, not on a sentence that says 'fixed'. Several manuals are distributor copies of LS and FATEK documents. Nothing was tested on a device."
+}

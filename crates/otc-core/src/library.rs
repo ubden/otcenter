@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use crate::{Capability, Evidence, Text};
+use crate::{Capability, Evidence, IoRange, Text};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -17,6 +17,10 @@ pub enum DeviceClass {
     Ipc,
     Gateway,
     RemoteIo,
+    /// ESP and other boards that run one program without an operating system.
+    Microcontroller,
+    /// Raspberry Pi and other boards with an operating system.
+    SingleBoard,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, TS)]
@@ -166,9 +170,75 @@ pub struct Model {
     pub digital_outputs: Option<u16>,
     #[serde(default)]
     pub supply: Option<String>,
+    /// Processor or controller of a board, such as `ESP32-S3`.
+    #[serde(default)]
+    pub chip: Option<String>,
+    #[serde(default)]
+    pub memory: Option<String>,
+    #[serde(default)]
+    pub radio: Option<String>,
+    /// Pin headers and terminals whose assignment is documented.
+    #[serde(default)]
+    pub pins: Vec<PinRow>,
+    /// Built-in inputs and outputs at their factory addresses, for the live view.
+    #[serde(default)]
+    pub io: Vec<IoRange>,
     pub drawing: Drawing,
     #[serde(default)]
     pub note: Text,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct PinRow {
+    /// Name on the board, such as `J1` or `GPIO`.
+    pub id: String,
+    pub pins: Vec<Pin>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Pin {
+    pub number: u16,
+    /// As printed next to it.
+    pub name: String,
+    pub kind: PinKind,
+    /// Address in a live report, such as `GPIO4`. Empty when there is nothing to read.
+    #[serde(default)]
+    pub address: Option<String>,
+    /// Other uses, in the wording of the data sheet.
+    #[serde(default)]
+    pub functions: Vec<String>,
+    #[serde(default)]
+    pub caution: Option<PinCaution>,
+    /// Centre on the drawing in millimetres; templates with a housing place their terminals themselves.
+    #[serde(default)]
+    pub x: Option<f32>,
+    #[serde(default)]
+    pub y: Option<f32>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum PinKind {
+    Signal,
+    Power,
+    Ground,
+    /// Reset, enable and similar contacts of the board itself.
+    Control,
+    Unused,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum PinCaution {
+    /// Its level at power-up decides how the chip starts.
+    Boot,
+    InputOnly,
+    /// Wired to the memory or another part of the board.
+    Reserved,
 }
 
 /// Front view in millimetres.

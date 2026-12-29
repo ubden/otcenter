@@ -1,0 +1,174 @@
+[
+    {
+        "id": "f1a0000000000001",
+        "type": "tab",
+        "label": "Pompa 2",
+        "disabled": false,
+        "info": "Dolum pompası.\nBasınç sınırı aşılırsa vana kapanır.",
+        "env": [
+            { "name": "LIMIT", "value": "6.5", "type": "num" },
+            { "name": "TOKEN", "value": "do-not-show-1", "type": "cred" }
+        ]
+    },
+    {
+        "id": "f1a0000000000002",
+        "type": "tab",
+        "label": "Raporlar",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "5b00000000000001",
+        "type": "subflow",
+        "name": "Ortalama",
+        "info": "",
+        "category": "",
+        "in": [{ "x": 60, "y": 80, "wires": [{ "id": "5b00000000000002" }] }],
+        "out": [{ "x": 420, "y": 80, "wires": [{ "id": "5b00000000000002", "port": 0 }] }],
+        "env": [{ "name": "COUNT", "type": "num", "value": "10" }],
+        "color": "#DDAA99"
+    },
+    {
+        "id": "5b00000000000002",
+        "type": "function",
+        "z": "5b00000000000001",
+        "name": "mean",
+        "func": "const n = env.get(\"COUNT\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "initialize": "",
+        "finalize": "",
+        "x": 240,
+        "y": 80,
+        "wires": [[]]
+    },
+    {
+        "id": "a100000000000001",
+        "type": "mqtt in",
+        "z": "f1a0000000000001",
+        "g": "a100000000000009",
+        "name": "basınç",
+        "topic": "dolum/pompa2/basinc",
+        "qos": "1",
+        "broker": "c000000000000001",
+        "x": 110,
+        "y": 100,
+        "wires": [["a100000000000002"]]
+    },
+    {
+        "id": "a100000000000002",
+        "type": "subflow:5b00000000000001",
+        "z": "f1a0000000000001",
+        "g": "a100000000000009",
+        "name": "",
+        "env": [{ "name": "COUNT", "value": "20", "type": "num" }],
+        "x": 270,
+        "y": 100,
+        "wires": [["a100000000000003"]]
+    },
+    {
+        "id": "a100000000000003",
+        "type": "function",
+        "z": "f1a0000000000001",
+        "name": "limit",
+        "func": "if (msg.payload > env.get(\"LIMIT\")) {\n    msg.payload = \"close\";\n    return [msg, null];\n}\nreturn [null, msg];",
+        "outputs": 2,
+        "timeout": 0,
+        "initialize": "context.set(\"n\", 0);",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 100,
+        "wires": [["a100000000000004", "a100000000000005"], ["a100000000000006"]]
+    },
+    {
+        "id": "a100000000000004",
+        "type": "mqtt out",
+        "z": "f1a0000000000001",
+        "name": "vana",
+        "topic": "dolum/pompa2/vana",
+        "qos": "1",
+        "retain": "false",
+        "broker": "c000000000000001",
+        "x": 610,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "a100000000000005",
+        "type": "link out",
+        "z": "f1a0000000000001",
+        "name": "rapor",
+        "mode": "link",
+        "links": ["a200000000000001"],
+        "x": 595,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "a100000000000006",
+        "type": "change",
+        "z": "f1a0000000000001",
+        "name": "",
+        "rules": [
+            { "t": "set", "p": "payload", "pt": "msg", "to": "open", "tot": "str" },
+            { "t": "set", "p": "headers.authorization", "pt": "msg", "to": "do-not-show-2", "tot": "cred" }
+        ],
+        "x": 620,
+        "y": 180,
+        "wires": [["a100000000000004"]]
+    },
+    {
+        "id": "a100000000000009",
+        "type": "group",
+        "z": "f1a0000000000001",
+        "name": "Ölçüm",
+        "style": { "label": true },
+        "nodes": ["a100000000000001", "a100000000000002"],
+        "x": 14,
+        "y": 59,
+        "w": 342,
+        "h": 82
+    },
+    {
+        "id": "a200000000000001",
+        "type": "link in",
+        "z": "f1a0000000000002",
+        "name": "olay",
+        "links": ["a100000000000005"],
+        "x": 105,
+        "y": 80,
+        "wires": [["a200000000000002"]]
+    },
+    {
+        "id": "a200000000000002",
+        "type": "template",
+        "z": "f1a0000000000002",
+        "name": "satır",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "{{payload}} bar\n",
+        "output": "str",
+        "x": 250,
+        "y": 80,
+        "wires": [[]]
+    },
+    {
+        "id": "c000000000000001",
+        "type": "mqtt-broker",
+        "name": "fabrika",
+        "broker": "10.0.0.5",
+        "port": "1883",
+        "usetls": false,
+        "keepalive": "60",
+        "credentials": { "user": "dolum", "password": "do-not-show-3" }
+    },
+    {
+        "id": "c000000000000002",
+        "type": "global-config",
+        "env": [],
+        "modules": { "node-red-dashboard": "3.6.6", "@flowfuse/node-red-dashboard": "1.30.2" }
+    }
+]

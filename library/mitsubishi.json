@@ -1457,6 +1457,15 @@
           }
         },
         {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
+          }
+        },
+        {
           "function": "fingerprint",
           "access": "none",
           "evidence": "unverified",
@@ -1556,6 +1565,16 @@
           "digital_inputs": 16,
           "digital_outputs": 14,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 16
+            },
+            {
+              "start": "Y0",
+              "count": 14
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1597,6 +1616,16 @@
           "digital_inputs": 14,
           "digital_outputs": 10,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 14
+            },
+            {
+              "start": "Y0",
+              "count": 10
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1637,6 +1666,16 @@
           "digital_inputs": 24,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 24
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1677,6 +1716,16 @@
           "digital_inputs": 36,
           "digital_outputs": 24,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 36
+            },
+            {
+              "start": "Y0",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1718,6 +1767,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 16
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1759,6 +1818,16 @@
           "digital_inputs": 32,
           "digital_outputs": 32,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 32
+            },
+            {
+              "start": "Y0",
+              "count": 32
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1800,6 +1869,16 @@
           "digital_inputs": 40,
           "digital_outputs": 40,
           "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 40
+            },
+            {
+              "start": "Y0",
+              "count": 40
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1841,6 +1920,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 16
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1883,6 +1972,16 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 16
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -1925,6 +2024,16 @@
           "digital_inputs": 48,
           "digital_outputs": 48,
           "supply": "24 V DC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 48
+            },
+            {
+              "start": "Y0",
+              "count": 48
+            }
+          ],
           "drawing": {
             "template": "mitsubishi-iq-f",
             "params": {
@@ -2000,10 +2109,19 @@
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
-            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+            "tr": "Çalışma durumu ve son hata özel yazmaçlardan (SD203, SD0) okunur. Kaydedilen hata PLC'de silinene kadar görünür.",
+            "en": "The operating state and the last error are read from special registers (SD203, SD0). A recorded error stays until it is cleared in the PLC."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -2011,17 +2129,17 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. Yerleşik Ethernet portu veya Ethernet modülü gerekir.",
-            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. Needs a built-in Ethernet port or an Ethernet module."
+            "tr": "Dosyaların adı, boyu ve tarihi SLMP 1810 ile karşılaştırılır; ipucudur, kanıt değildir. Yalnızca Ethernet modülü üzerinden çalışır, CPU'daki port dosya listesi vermez.",
+            "en": "Compares name, size and date of the files with SLMP 1810: a hint, not proof. Only works through an Ethernet module; the port of the CPU gives no file list."
           }
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. Yerleşik Ethernet portu veya Ethernet modülü gerekir.",
-            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. Needs a built-in Ethernet port or an Ethernet module."
+            "tr": "GX Works2 ile PLC'den okunur, proje dosyası içe alınır. SLMP dosya komutları dosyayı CPU'da kilitlediği için kullanılmaz.",
+            "en": "Read from the PLC with GX Works2, then the project file is imported. The SLMP file commands are not used because they lock the file in the CPU."
           }
         },
         {
@@ -2353,8 +2471,17 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
-            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+            "tr": "Çalışma durumu ve son hata özel yazmaçlardan (SD203, SD0) okunur. Kaydedilen hata PLC'de silinene kadar görünür. Bu seride RUN/STOP bilgisinin yeri üretici belgesinden doğrulanmadı.",
+            "en": "The operating state and the last error are read from special registers (SD203, SD0). A recorded error stays until it is cleared in the PLC. For this series no manufacturer document has confirmed where RUN/STOP is stored."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -2362,17 +2489,17 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. L02SCPU tipinde yerleşik Ethernet yoktur.",
-            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. L02SCPU has no built-in Ethernet."
+            "tr": "Dosyaların adı, boyu ve tarihi SLMP 1810 ile karşılaştırılır; ipucudur, kanıt değildir. Yalnızca Ethernet modülü üzerinden çalışır, CPU'daki port dosya listesi vermez.",
+            "en": "Compares name, size and date of the files with SLMP 1810: a hint, not proof. Only works through an Ethernet module; the port of the CPU gives no file list."
           }
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. L02SCPU tipinde yerleşik Ethernet yoktur.",
-            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. L02SCPU has no built-in Ethernet."
+            "tr": "GX Works2 ile PLC'den okunur, proje dosyası içe alınır. SLMP dosya komutları dosyayı CPU'da kilitlediği için kullanılmaz.",
+            "en": "Read from the PLC with GX Works2, then the project file is imported. The SLMP file commands are not used because they lock the file in the CPU."
           }
         },
         {
@@ -2647,8 +2774,17 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Durum özel yazmaçlardan (SD203, SD0) okunur. Adresler CPU kılavuzuyla karşılaştırılmadı.",
-            "en": "State is read from special registers (SD203, SD0). The addresses were not checked against the CPU manual."
+            "tr": "Çalışma durumu ve son hata özel yazmaçlardan (SD203, SD0) okunur. Kaydedilen hata PLC'de silinene kadar görünür. Bu seride RUN/STOP bilgisinin yeri üretici belgesinden doğrulanmadı.",
+            "en": "The operating state and the last error are read from special registers (SD203, SD0). A recorded error stays until it is cleared in the PLC. For this series no manufacturer document has confirmed where RUN/STOP is stored."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -2656,17 +2792,17 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP 1810 dosya adı, tarih ve boyut verir. Kuşkulu değişiklik içerik özetiyle doğrulanmalıdır. Bazı dosya türlerine erişilemez; $MELPRJ$ dosyaları birlikte saklanmalıdır.",
-            "en": "SLMP 1810 returns file name, date and size. A suspected change must be confirmed with a content hash. Some file types cannot be reached; the $MELPRJ$ files must be kept together."
+            "tr": "Dosyaların adı, boyu ve tarihi SLMP 1810 ile karşılaştırılır; ipucudur, kanıt değildir.",
+            "en": "Compares name, size and date of the files with SLMP 1810: a hint, not proof."
           }
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "documented",
           "note": {
-            "tr": "SLMP dosya komutlarıyla okunur. Parolalı dosyalar okunamaz. Gerçek cihazda denenmedi. Bazı dosya türlerine erişilemez; $MELPRJ$ dosyaları birlikte saklanmalıdır.",
-            "en": "Read with the SLMP file commands. Password-protected files cannot be read. Not tried on a real device. Some file types cannot be reached; the $MELPRJ$ files must be kept together."
+            "tr": "GX Works3 ile PLC'den okunur, proje dosyası içe alınır. SLMP dosya komutları dosyayı CPU'da kilitlediği için kullanılmaz.",
+            "en": "Read from the PLC with GX Works3, then the project file is imported. The SLMP file commands are not used because they lock the file in the CPU."
           }
         },
         {

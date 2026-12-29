@@ -10,16 +10,18 @@ import {
   Search,
   Server,
   Settings,
+  X,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { useEffect, useRef, useState } from 'react'
+import { matchPath, NavLink, Outlet, useLocation } from 'react-router'
 import { api } from '../api/client'
 import { useLive } from '../api/live'
 import { queryClient, useAppState, useCan, useDevices, useStatuses } from '../api/queries'
 import { type Key, useI18n } from '../i18n'
-import { cx, IconButton } from './base'
-import { shown } from './device'
+import { Button, cx, IconButton } from './base'
+import { alarming, shown } from './device'
 import { Palette } from './Palette'
+import { usePageScroll } from './scroll'
 import { Toasts } from './Toasts'
 
 export function Wordmark({ className }: { className?: string }) {
@@ -38,12 +40,13 @@ export function Shell() {
   const user = useAppState().data?.user
   const devices = useDevices().data ?? []
   const statuses = useStatuses()
-  const troubled = devices.filter((d) => ['fault', 'offline'].includes(shown(d, statuses.get(d.id)))).length
+  const troubles = devices.map((d) => shown(d, statuses.get(d.id))).filter(alarming)
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
+  const page = usePageScroll()
+  const opener = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => setMenu(false), [pathname])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -55,8 +58,8 @@ export function Shell() {
     return () => removeEventListener('keydown', onKey)
   }, [])
 
-  const items: [string, Key, LucideIcon, number?][] = [
-    ['/', 'nav_overview', LayoutDashboard, troubled],
+  const items: [string, Key, LucideIcon][] = [
+    ['/', 'nav_overview', LayoutDashboard],
     ['/fabrika', 'nav_factory', Factory],
     ['/cihazlar', 'nav_devices', Server],
     ['/kutuphane', 'nav_library', Library],
@@ -65,25 +68,64 @@ export function Shell() {
     ['/ayarlar', 'nav_settings', Settings],
   ]
 
+  const here = matchPath('/cihaz/:id/*', pathname)?.params.id
+  const title = here
+    ? devices.find((d) => d.id === here)?.name
+    : items.filter(([to]) => to === pathname).map(([, key]) => t(key))[0]
+  useEffect(() => {
+    // The number is seen even while another tab is open.
+    document.title = [troubles.length > 0 && `(${troubles.length})`, title && `${title} ·`, 'OTCenter']
+      .filter(Boolean)
+      .join(' ')
+    // The sign-in page tells nobody which device was open.
+    return () => {
+      document.title = 'OTCenter'
+    }
+  }, [title, troubles.length])
+
+  // The link that led here is often gone. The keys for scrolling and Tab then begin in the new page.
+  const last = useRef(pathname)
+  useEffect(() => {
+    if (last.current === pathname) return
+    last.current = pathname
+    setMenu(false)
+    const at = document.activeElement
+    if (at === document.body || menu) page.current?.focus({ preventScroll: true })
+  }, [pathname, menu, page])
+
   const logout = async () => {
     await api('POST', '/auth/logout')
-    queryClient.clear()
+    // Who is signed in is asked again, not forgotten: the way to the sign-in page hangs on that answer.
+    await queryClient.invalidateQueries({ queryKey: ['state'] })
+    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'state' })
   }
 
   return (
     <div className="flex h-full flex-col bg-bg md:flex-row">
+      <Button
+        className="fixed top-3 left-3 z-50 not-focus:sr-only"
+        onClick={() => page.current?.focus({ preventScroll: true })}
+      >
+        {t('skip')}
+      </Button>
       <div className="flex items-center justify-between border-b border-line bg-sheet px-3 py-2 md:hidden">
         <Wordmark />
         <div className="flex">
           <IconButton label={t('search')} onClick={() => setSearching(true)}>
             <Search size={18} />
           </IconButton>
-          <IconButton label="Menü" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-            <MenuIcon size={18} />
+          <IconButton ref={opener} label={t('nav_menu')} aria-expanded={menu} onClick={() => setMenu(!menu)}>
+            {menu ? <X size={18} /> : <MenuIcon size={18} />}
           </IconButton>
         </div>
       </div>
       <nav
+        aria-label={t('nav_menu')}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !menu) return
+          opener.current?.focus()
+          setMenu(false)
+        }}
         className={cx(
           'w-full shrink-0 flex-col px-3 pb-3 max-md:border-b max-md:border-line max-md:bg-sheet md:flex md:w-58',
           menu ? 'flex' : 'hidden',
@@ -102,24 +144,35 @@ export function Shell() {
           <kbd className="ml-auto font-mono text-[11px]">Ctrl K</kbd>
         </button>
         <ul className="flex flex-col gap-0.5">
-          {items.map(([to, key, Icon, count]) => (
+          {items.map(([to, key, Icon]) => (
             <li key={to}>
               <NavLink
                 to={to}
                 viewTransition
                 end={to === '/'}
+                onClick={() => setMenu(false)}
                 className={({ isActive }) =>
                   cx(
                     'flex h-9.5 items-center gap-3 rounded-[10px] px-2.5 font-medium transition-colors',
-                    isActive ? 'bg-panel text-ink shadow-panel' : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
+                    isActive || (here && to === '/cihazlar')
+                      ? 'bg-panel text-ink shadow-panel'
+                      : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
                   )
                 }
               >
                 <Icon size={17} strokeWidth={1.8} />
                 {t(key)}
-                {!!count && (
-                  <span className="ml-auto min-w-5 rounded-full bg-fault px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums dark:text-[#2a0b09]">
-                    {count}
+                {to === '/' && troubles.length > 0 && (
+                  <span
+                    className={cx(
+                      'ml-auto min-w-5 rounded-full px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums dark:text-[#2a0b09]',
+                      troubles.every((c) => c === 'warning') ? 'bg-warn' : 'bg-fault',
+                    )}
+                  >
+                    <span aria-hidden="true">{troubles.length}</span>
+                    <span className="sr-only">
+                      {t(troubles.length === 1 ? 'hl_warning_one' : 'hl_warning', { n: troubles.length })}
+                    </span>
                   </span>
                 )}
               </NavLink>
@@ -135,14 +188,19 @@ export function Shell() {
           </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-medium">{user?.name}</p>
-            <p className="text-[13px] text-ink-3">{user && t(`r_${user.role}`)}</p>
+            <p className="text-[13px] text-ink-2">{user && t(`r_${user.role}`)}</p>
           </div>
           <IconButton label={t('logout')} onClick={logout}>
             <LogOut size={17} />
           </IconButton>
         </div>
       </nav>
-      <main className="relative min-h-0 min-w-0 flex-1 overflow-y-auto bg-sheet md:my-2 md:mr-2 md:rounded-[20px] md:shadow-panel">
+      <main
+        ref={page}
+        tabIndex={-1}
+        aria-label={title}
+        className="relative outline-none min-h-0 min-w-0 flex-1 overflow-y-auto bg-sheet md:my-2 md:mr-2 md:rounded-[20px] md:shadow-panel"
+      >
         {!connected && (
           <p
             role="status"
@@ -159,7 +217,7 @@ export function Shell() {
   )
 }
 
-const initials = (name: string) =>
+export const initials = (name: string) =>
   name
     .split(/\s+/)
     .filter(Boolean)

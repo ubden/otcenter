@@ -1,9 +1,9 @@
 //! A server on a free port and a small HTTP client for it.
 #![allow(dead_code)] // Each test program uses a different part.
 
-use std::{net::SocketAddr, time::Duration};
+use std::{net::SocketAddr, sync::Arc, time::Duration};
 
-use otc_server::{App, Config, router};
+use otc_server::{App, CardAccess, Config, LoadPace, router};
 use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -13,7 +13,7 @@ use tokio::{
 pub struct Server {
     pub addr: SocketAddr,
     pub cookie: String,
-    pub dir: tempfile::TempDir,
+    pub dir: Arc<tempfile::TempDir>,
 }
 
 pub struct Reply {
@@ -23,14 +23,30 @@ pub struct Reply {
     pub bytes: Vec<u8>,
 }
 
+/// The disks of the computer that runs the tests are nobody's business.
+pub fn no_cards() -> CardAccess {
+    CardAccess {
+        tool: Some("no-such-program".into()),
+        trial_only: true,
+    }
+}
+
 impl Server {
     pub async fn start() -> Self {
-        let dir = tempfile::tempdir().unwrap();
-        let app = App::open(Config {
+        Self::start_in(tempfile::tempdir().unwrap().into(), no_cards()).await
+    }
+
+    /// A server on data that may be there already.
+    pub async fn start_in(dir: Arc<tempfile::TempDir>, cards: CardAccess) -> Self {
+        Self::start_at(dir, cards, LoadPace::default()).await
+    }
+
+    pub async fn start_at(dir: Arc<tempfile::TempDir>, cards: CardAccess, loads: LoadPace) -> Self {
+        let config = Config {
             dir: dir.path().into(),
-        })
-        .await
-        .unwrap();
+            loads,
+        };
+        let app = App::open_with(config, cards).await.unwrap();
         app.start().await;
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();
@@ -54,16 +70,15 @@ impl Server {
         s.write_all(request.as_ref()).await.unwrap();
         let mut out = Vec::new();
         let complete = |out: &[u8]| {
-            let text = String::from_utf8_lossy(out);
-            let Some((head, _)) = text.split_once("\r\n\r\n") else {
+            let Some(end) = out.windows(4).position(|w| w == b"\r\n\r\n") else {
                 return false;
             };
-            let length = head
+            let length = String::from_utf8_lossy(&out[..end])
                 .to_lowercase()
                 .split("content-length: ")
                 .nth(1)
                 .and_then(|l| l.lines().next()?.parse::<usize>().ok());
-            length.is_some_and(|n| out.len() >= head.len() + 4 + n)
+            length.is_some_and(|n| out.len() >= end + 4 + n)
         };
         let _ = tokio::time::timeout(Duration::from_secs(20), async {
             while !complete(&out) && s.read_buf(&mut out).await.is_ok_and(|n| n > 0) {}
@@ -97,6 +112,32 @@ impl Server {
             body.len()
         ))
         .await
+    }
+
+    /// Uploads files the way a browser form does.
+    pub async fn upload(&self, path: &str, files: &[(&str, &[u8])], note: &str) -> Reply {
+        let mut body =
+            format!("--XX\r\nContent-Disposition: form-data; name=\"note\"\r\n\r\n{note}\r\n")
+                .into_bytes();
+        for (name, content) in files {
+            body.extend(
+                format!("--XX\r\nContent-Disposition: form-data; name=\"files\"; filename=\"{name}\"\r\n\r\n")
+                    .as_bytes(),
+            );
+            body.extend(*content);
+            body.extend(b"\r\n");
+        }
+        body.extend(b"--XX--\r\n");
+        let mut request = format!(
+            "POST /api/v1{path} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\nX-OTC: 1\r\nCookie: otc_session={}\r\n\
+             Content-Type: multipart/form-data; boundary=XX\r\nContent-Length: {}\r\n\r\n",
+            self.addr,
+            self.cookie,
+            body.len()
+        )
+        .into_bytes();
+        request.extend(body);
+        self.raw(request).await
     }
 
     pub async fn get(&self, path: &str) -> Reply {

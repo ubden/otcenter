@@ -76,13 +76,69 @@ impl fmt::Debug for Credentials {
 }
 
 /// A connection option the UI has to ask for.
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct OptionSpec {
     pub key: String,
     pub label: Text,
     pub default: String,
     pub help: Text,
+    pub ask: Ask,
+    /// Key and value of the option that must be set before this one has a meaning.
+    pub only_with: Option<(String, String)>,
+}
+
+impl OptionSpec {
+    /// The value is `on` or `off`.
+    pub fn switch(mut self) -> Self {
+        self.ask = Ask::Switch;
+        self
+    }
+
+    pub fn lines(mut self) -> Self {
+        self.ask = Ask::Lines;
+        self
+    }
+
+    pub fn only_with(mut self, key: &str, value: &str) -> Self {
+        self.only_with = Some((key.into(), value.into()));
+        self
+    }
+}
+
+/// How a person gives the value of an option.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum Ask {
+    #[default]
+    Text,
+    /// Several lines, as a certificate has them.
+    Lines,
+    /// `on` or `off`.
+    Switch,
+    OneOf(Vec<Choice>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Choice {
+    pub value: String,
+    pub label: Text,
+}
+
+impl Ask {
+    /// Value, Turkish name, English name.
+    pub fn one_of<const N: usize>(choices: [(&str, &str, &str); N]) -> Self {
+        Self::OneOf(
+            choices
+                .map(|(value, tr, en)| Choice {
+                    value: value.into(),
+                    label: Text::new(tr, en),
+                })
+                .into(),
+        )
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -104,6 +160,8 @@ pub enum Transport {
     Tcp,
     Udp,
     Icmp,
+    /// The address is that of a broker; the device itself is never called.
+    Mqtt,
 }
 
 /// Reports long-running work to whoever started it.
@@ -135,6 +193,16 @@ pub trait Driver: Send + Sync {
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity>;
 
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport>;
+
+    /// A person wants another attempt. Drivers that stop after one refused sign-in, so
+    /// that they do not lock the account, forget the refusal here.
+    async fn try_again(&self, _ep: &Endpoint) {}
+
+    /// The device is removed or gets another address or account. Drivers that stay signed
+    /// in give their sign-in back here.
+    async fn leave(&self, _ep: &Endpoint) -> DriverResult<()> {
+        Ok(())
+    }
 
     async fn fingerprint(&self, _ep: &Endpoint) -> DriverResult<Fingerprint> {
         Err(DriverError::Unsupported("online change detection".into()))

@@ -51,7 +51,8 @@
       ],
       "driver": "fatek",
       "driver_options": {
-        "station": "1"
+        "station": "1",
+        "series": "fbs"
       },
       "capabilities": [
         {
@@ -70,6 +71,15 @@
           "note": {
             "tr": "40 numaralı komut RUN durumunu ve hata bitlerini, 53 numaralı komut pil durumunu verir. 41 numaralı komut RUN/STOP yapar ve gönderilmez.",
             "en": "Command 40 gives the RUN state and error bits, command 53 the battery state. Command 41 changes RUN/STOP and is never sent."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Gövdedeki klemensler fabrika adresleriyle hazır gelir; ek modüllerin adreslerini siz yazarsınız.",
+            "en": "The built-in terminals come ready with their factory addresses; you enter the addresses of further modules."
           }
         },
         {
@@ -155,6 +165,16 @@
           ],
           "digital_inputs": 6,
           "digital_outputs": 4,
+          "io": [
+            {
+              "start": "X0",
+              "count": 6
+            },
+            {
+              "start": "Y0",
+              "count": 4
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -184,6 +204,16 @@
           ],
           "digital_inputs": 8,
           "digital_outputs": 6,
+          "io": [
+            {
+              "start": "X0",
+              "count": 8
+            },
+            {
+              "start": "Y0",
+              "count": 6
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -211,6 +241,16 @@
               "label": "PORT0"
             }
           ],
+          "io": [
+            {
+              "start": "X0",
+              "count": 12
+            },
+            {
+              "start": "Y0",
+              "count": 8
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -236,6 +276,16 @@
               "kind": "rs232",
               "count": 1,
               "label": "PORT0"
+            }
+          ],
+          "io": [
+            {
+              "start": "X0",
+              "count": 14
+            },
+            {
+              "start": "Y0",
+              "count": 10
             }
           ],
           "drawing": {
@@ -267,6 +317,16 @@
           ],
           "digital_inputs": 20,
           "digital_outputs": 12,
+          "io": [
+            {
+              "start": "X0",
+              "count": 20
+            },
+            {
+              "start": "Y0",
+              "count": 12
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -296,6 +356,16 @@
           ],
           "digital_inputs": 24,
           "digital_outputs": 16,
+          "io": [
+            {
+              "start": "X0",
+              "count": 24
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -325,6 +395,16 @@
           ],
           "digital_inputs": 36,
           "digital_outputs": 24,
+          "io": [
+            {
+              "start": "X0",
+              "count": 36
+            },
+            {
+              "start": "Y0",
+              "count": 24
+            }
+          ],
           "drawing": {
             "template": "fatek-fbs",
             "params": {
@@ -379,25 +459,35 @@
       ],
       "driver": "fatek",
       "driver_options": {
-        "station": "1"
+        "station": "1",
+        "series": "b1"
       },
       "capabilities": [
         {
           "function": "identify",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "FATEK protokolünün 53 numaralı komutu ana birim türünü, nokta sayısını ve işletim sistemi sürümünü verir. Ethernet kartı veya modülü gerekir.",
-            "en": "Command 53 of the FATEK protocol gives the main unit type, point count and system version. An Ethernet board or module is needed."
+            "tr": "FATEK protokolünün 53 numaralı komutu ana birim türünü, nokta sayısını ve işletim sistemi sürümünü verir. Ethernet kartı veya modülü gerekir. B1'in FBs ile aynı yanıtı verdiği belgelerden doğrulanmadı.",
+            "en": "Command 53 of the FATEK protocol gives the main unit type, point count and system version. An Ethernet board or module is needed. No document confirms that a B1 answers like an FBs."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "documented",
+          "evidence": "unverified",
           "note": {
-            "tr": "40 numaralı komut RUN durumunu ve hata bitlerini, 53 numaralı komut pil durumunu verir. 41 numaralı komut RUN/STOP yapar ve gönderilmez.",
-            "en": "Command 40 gives the RUN state and error bits, command 53 the battery state. Command 41 changes RUN/STOP and is never sent."
+            "tr": "40 numaralı komut RUN durumunu ve hata bitlerini, 53 numaralı komut pil durumunu verir. 41 numaralı komut RUN/STOP yapar ve gönderilmez. B1'in FBs ile aynı yanıtı verdiği belgelerden doğrulanmadı.",
+            "en": "Command 40 gives the RUN state and error bits, command 53 the battery state. Command 41 changes RUN/STOP and is never sent. No document confirms that a B1 answers like an FBs."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -938,24 +1028,33 @@
           }
         }
       ],
-      "driver": "tcp",
+      "driver": "fatek",
       "capabilities": [
         {
           "function": "identify",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "İkili protokolde 53H durum komutu listelenir, ancak cevap düzeni belgede yoktur.",
-            "en": "The binary protocol lists status command 53H, but the document lacks the layout of its answer."
+            "tr": "Model kodu R35366 yazmacından okunur ve olduğu gibi gösterilir; kodların hangi modele ait olduğu belgelerde yok. Port PLC'deki ayardan girilir.",
+            "en": "The model code is read from register R35366 and shown as it is; no document tells which model a code stands for. The port is entered from the settings of the PLC."
           }
         },
         {
           "function": "health",
           "access": "automatic",
-          "evidence": "unverified",
+          "evidence": "documented",
           "note": {
-            "tr": "Yalnızca erişilebilirlik denetlenir. RUN ve hata bitleri 40H komutuyla belgelenmiştir, bu çerçeve henüz desteklenmez.",
-            "en": "Only reachability is checked. RUN and error bits are documented for command 40H, but this framing is not supported yet."
+            "tr": "Çalışma kipi ve hata bitleri okunur. Dış çıkışların kapatılmış olduğu (M9121) görünmez.",
+            "en": "Reads the operating mode and the error bits. Disabled external outputs (M9121) do not show."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Hangi modülün hangi adreste olduğu projede yazar; okunacak adresleri siz yazarsınız.",
+            "en": "The project says which module has which address; you enter the addresses to read."
           }
         },
         {
@@ -1104,7 +1203,11 @@
             "en": "Advanced motion class. Full order codes, sizes and ports could not be read; the size is a rough estimate. A brochure excerpt names Ethernet, RS485, SD card, USB-C and a RUN/STOP switch for the series, but not which model has them."
           }
         }
-      ]
+      ],
+      "driver_options": {
+        "station": "1",
+        "series": "m"
+      }
     },
     {
       "id": "fatek.p5",

@@ -22,6 +22,7 @@ import {
   slider,
   statusLeds,
   type Template,
+  type Terminal,
   terminals,
   usb,
   vents,
@@ -84,21 +85,22 @@ function blocks(w: number, h: number, upper: string[], lower: string[], o: { col
   return side(upper, h * 0.03, true) + side(lower, h * 0.97 - BLOCK_H, false)
 }
 
-/** Point lamps in rows; they are never lit. */
+/** Point lamps in rows, counted in decimal. */
 function pointLamps(
   x: number,
   y: number,
   count: number,
   cols: number,
   pitch: number,
-  letter: string,
+  letter: 'X' | 'Y',
   s: { ink: string; round?: boolean; off?: string },
 ) {
   return each(count, (i) => {
     const cx = x + (i % cols) * pitch
     const cy = y + Math.floor(i / cols) * 5.2
+    const io: Terminal = [letter === 'X' ? 'in' : 'out', i]
     return (
-      led(cx, cy, false, 'red', s.round ? { r: 0.95, off: s.off } : { w: 1.9, h: 1.9, off: s.off }) +
+      led(cx, cy, false, 'red', s.round ? { r: 0.95, off: s.off, io } : { w: 1.9, h: 1.9, off: s.off, io }) +
       label(cx, cy - 1.5, i ? String(i) : `${letter}0`, { size: 1.6, color: s.ink, anchor: 'middle' })
     )
   })

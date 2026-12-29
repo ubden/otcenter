@@ -33,6 +33,19 @@ the number in a vendor document or on a distributor's product page, and name tha
 `usb_micro`, `usb_c`, `sd`, `micro_sd`, `cf`, `can`, `profibus`, `mpi`, `expansion`, `audio`, `hdmi`.
 `label` is the text printed next to the port, such as `X1 P1` or `COM1`.
 
+## Inputs, outputs and pins
+
+`io` lists the built-in inputs and outputs at their factory addresses, in the notation of the driver, such as
+`[{ "start": "I0.0", "count": 14 }, { "start": "Q0.0", "count": 10 }]`. OTCenter reads exactly these when
+somebody opens the live view. Leave it out when the project of the user decides the addresses.
+
+`chip`, `memory` and `radio` describe a board (`microcontroller`, `single_board`). `pins` lists its headers:
+one row per connector, every contact with its printed `name` and its `kind` (`signal`, `power`, `ground`,
+`control`, `unused`). `address` is the name in a live report, such as `GPIO17`. `caution` marks contacts that
+decide how the chip starts (`boot`), cannot drive anything (`input_only`) or belong to a part of the board
+(`reserved`). `x` and `y` are the centre in millimetres from the upper left corner. A wrong pin can destroy
+a board: take the order from the vendor's drawing, never from memory.
+
 ## Drawing
 
 `drawing.template` is the family id with the dots replaced by dashes, such as `siemens-s7-1500`.
@@ -47,14 +60,18 @@ the model and must not be repeated.
 | id | protocol | options |
 |---|---|---|
 | `s7` | S7 communication, TCP 102 | `rack`, `slot` |
-| `s7-web` | SIMATIC S7-1200/1500 Web API, HTTPS 443 | |
-| `slmp` | MELSEC SLMP / MC protocol 3E | `network`, `station` |
-| `fins` | Omron FINS, UDP or TCP 9600 | `node` |
+| `siemens-web` | SIMATIC S7-1200/1500 Web API, HTTPS 443 | `tls_sha256` |
+| `slmp` | MELSEC SLMP / MC protocol 3E, TCP | `port`: there is no usual one, the user enters it |
+| `fins` | Omron FINS, UDP or TCP 9600 | `transport` (`udp`, `tcp`), `node` |
 | `cip` | EtherNet/IP, TCP 44818 | `slot` |
 | `umas` | Schneider UMAS over Modbus TCP 502 | |
 | `modbus` | Modbus TCP, 502 | `unit` |
-| `fatek` | FATEK communication protocol, TCP/UDP 500 | `station` |
-| `xgt` | LS XGT FEnet, TCP 2004 | |
+| `fatek` | FATEK communication protocol, TCP 500; the M series has no usual port | `series` (`fbs`, `b1`, `m`), `station` |
+| `xgt` | LS XGT FEnet, TCP 2004 | `family` (`xgk`, `xgi`, `xgr`, `xgb`, `xec`) |
+| `otc-node` | OTCenter node library on a board, over an MQTT broker, TCP 1883 | `device` |
+| `tasmota-mqtt` | Tasmota over an MQTT broker, TCP 1883 | `device`, `full_topic` |
+| `raspberry` | Raspberry Pi and other Linux computers over SSH, TCP 22 | `host_key`, `folders` |
+| `node-red` | Node-RED Admin API, HTTP 1880 | `root`, `tls`, `tls_sha256` |
 | `ftp` | FTP or FTPS | |
 | `ping` | Only checks whether the device answers on the network; the usual choice for panels | |
 | `tcp` | Only checks whether a TCP port is open | |
@@ -73,7 +90,7 @@ connection fails.
 
 ## Capabilities
 
-One entry per function: `identify`, `health`, `fingerprint`, `program_read`, `program_write`,
+One entry per function: `identify`, `health`, `io` (optional), `fingerprint`, `program_read`, `program_write`,
 `image`, `screen`. `access` is `automatic` (OTCenter does it over the network), `bridge` (helper
 on the engineering PC), `assisted` (step-by-step instructions, the file is picked up) or `none`.
 `docs/arastirma/` holds what has been established; do not claim more than it does.

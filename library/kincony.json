@@ -1,0 +1,6014 @@
+{
+  "vendor": {
+    "id": "kincony",
+    "name": "KinCony",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "kincony.kc868",
+      "name": "KC868",
+      "class": "microcontroller",
+      "lifecycle": "active",
+      "tools": [
+        "Arduino IDE",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "C/C++",
+        "MicroPython"
+      ],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız yüklü program kullanıyorsa; kart MQTT sunucusuna bağlanır.",
+            "en": "Only if the loaded program uses it; the board connects to the MQTT broker."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Yalnız yüklü program bir web sayfası sunuyorsa.",
+            "en": "Only if the loaded program serves a web page."
+          }
+        },
+        {
+          "name": "Arduino OTA",
+          "port": 3232,
+          "note": {
+            "tr": "UDP. Yalnız yüklü programda açıldıysa.",
+            "en": "UDP. Only if the loaded program has it enabled."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "ino",
+        "bin",
+        "elf",
+        "py",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Vidalı klemensli açık ESP32 giriş çıkış kartları. 12 V ile beslenir; istenirse DIN rayı kutusuyla satılır.",
+        "en": "Open ESP32 input and output boards with screw terminals. They run on 12 V and are also sold in a case for the DIN rail."
+      },
+      "sources": [
+        {
+          "title": "KC868-A16 hardware page",
+          "url": "https://www.kincony.com/esp32-board-16-channel-relay-hardware.html"
+        },
+        {
+          "title": "Vendor picture, board version 1.4",
+          "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/a16-pcb-top.jpg"
+        },
+        {
+          "title": "ESPHome device page (GPIO numbers, reported)",
+          "url": "https://devices.esphome.io/devices/KinCony-KC868-A16"
+        },
+        {
+          "title": "ESP32 datasheet v5.3",
+          "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+        },
+        {
+          "title": "KC868-A6 hardware design details",
+          "url": "https://www.kincony.com/kc868-a6-hardware-design-details.html"
+        },
+        {
+          "title": "A6v3 page (size of the later version)",
+          "url": "https://www.kincony.com/a6v3-esp32-s3-lora-relay-module.html"
+        },
+        {
+          "title": "ESPHome device page (expander addresses, reported)",
+          "url": "https://devices.esphome.io/devices/KinCony-KC868-A6"
+        },
+        {
+          "title": "ESPHome native API",
+          "url": "https://esphome.io/components/api/"
+        },
+        {
+          "title": "Arduino core for the ESP32",
+          "url": "https://github.com/espressif/arduino-esp32"
+        },
+        {
+          "title": "ArduinoOTA source (port 3232)",
+          "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/ArduinoOTA/src/ArduinoOTA.cpp"
+        },
+        {
+          "title": "ESP-IDF",
+          "url": "https://github.com/espressif/esp-idf"
+        },
+        {
+          "title": "MicroPython for the ESP32",
+          "url": "https://github.com/micropython/micropython/blob/master/ports/esp32/README.md"
+        },
+        {
+          "title": "esptool documentation",
+          "url": "https://docs.espressif.com/projects/esptool/en/latest/"
+        }
+      ],
+      "models": [
+        {
+          "id": "kincony.kc868.a16",
+          "name": "KC868-A16",
+          "order_code": "KC868-A16",
+          "size": {
+            "width": 186,
+            "height": 142.8,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "10/100"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-UART"
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            }
+          ],
+          "chip": "ESP32",
+          "memory": null,
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12 V DC",
+          "pins": [
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "B",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 B"
+                  ],
+                  "x": 102.48,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "A",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 A"
+                  ],
+                  "x": 98.42,
+                  "y": 4.38
+                }
+              ]
+            },
+            {
+              "id": "analog",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 108.58,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "CH1",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "functions": [
+                    "ADC1_CH0",
+                    "SENSOR_VP"
+                  ],
+                  "caution": "input_only",
+                  "x": 112.42,
+                  "y": 4.38
+                },
+                {
+                  "number": 3,
+                  "name": "CH2",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "functions": [
+                    "ADC1_CH6",
+                    "VDET_1"
+                  ],
+                  "caution": "input_only",
+                  "x": 116.26,
+                  "y": 4.38
+                },
+                {
+                  "number": 4,
+                  "name": "CH3",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "functions": [
+                    "ADC1_CH7",
+                    "VDET_2"
+                  ],
+                  "caution": "input_only",
+                  "x": 120.1,
+                  "y": 4.38
+                },
+                {
+                  "number": 5,
+                  "name": "CH4",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "functions": [
+                    "ADC1_CH3",
+                    "SENSOR_VN"
+                  ],
+                  "caution": "input_only",
+                  "x": 123.94,
+                  "y": 4.38
+                }
+              ]
+            },
+            {
+              "id": "sensors",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 130.02,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "HT1",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "ADC1_CH4",
+                    "TOUCH9",
+                    "XTAL_32K_P"
+                  ],
+                  "x": 134.02,
+                  "y": 4.38
+                },
+                {
+                  "number": 3,
+                  "name": "HT2",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "ADC1_CH5",
+                    "TOUCH8",
+                    "XTAL_32K_N"
+                  ],
+                  "x": 138.02,
+                  "y": 4.38
+                },
+                {
+                  "number": 4,
+                  "name": "HT3",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "ADC2_CH6",
+                    "TOUCH6",
+                    "MTMS",
+                    "HSPICLK",
+                    "HS2_CLK",
+                    "EMAC_TXD2"
+                  ],
+                  "x": 142.02,
+                  "y": 4.38
+                },
+                {
+                  "number": 5,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 146.02,
+                  "y": 4.38
+                }
+              ]
+            },
+            {
+              "id": "outputs Y16-Y9",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Y16",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 12.19,
+                  "y": 136.35
+                },
+                {
+                  "number": 2,
+                  "name": "Y15",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 17.55,
+                  "y": 136.35
+                },
+                {
+                  "number": 3,
+                  "name": "Y14",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 22.91,
+                  "y": 136.35
+                },
+                {
+                  "number": 4,
+                  "name": "Y13",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 28.27,
+                  "y": 136.35
+                },
+                {
+                  "number": 5,
+                  "name": "Y12",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 33.63,
+                  "y": 136.35
+                },
+                {
+                  "number": 6,
+                  "name": "Y11",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 38.99,
+                  "y": 136.35
+                },
+                {
+                  "number": 7,
+                  "name": "Y10",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 44.35,
+                  "y": 136.35
+                },
+                {
+                  "number": 8,
+                  "name": "Y9",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x25"
+                  ],
+                  "x": 49.71,
+                  "y": 136.35
+                },
+                {
+                  "number": 9,
+                  "name": "12V",
+                  "kind": "power",
+                  "x": 55.07,
+                  "y": 136.35
+                }
+              ]
+            },
+            {
+              "id": "outputs Y8-Y1",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "Y8",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 67.27,
+                  "y": 136.58
+                },
+                {
+                  "number": 2,
+                  "name": "Y7",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 72.6,
+                  "y": 136.58
+                },
+                {
+                  "number": 3,
+                  "name": "Y6",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 77.93,
+                  "y": 136.58
+                },
+                {
+                  "number": 4,
+                  "name": "Y5",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 83.26,
+                  "y": 136.58
+                },
+                {
+                  "number": 5,
+                  "name": "Y4",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 88.59,
+                  "y": 136.58
+                },
+                {
+                  "number": 6,
+                  "name": "Y3",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 93.92,
+                  "y": 136.58
+                },
+                {
+                  "number": 7,
+                  "name": "Y2",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 99.25,
+                  "y": 136.58
+                },
+                {
+                  "number": 8,
+                  "name": "Y1",
+                  "kind": "signal",
+                  "functions": [
+                    "MOSFET output, I2C expander 0x24"
+                  ],
+                  "x": 104.58,
+                  "y": 136.58
+                },
+                {
+                  "number": 9,
+                  "name": "12V",
+                  "kind": "power",
+                  "x": 109.91,
+                  "y": 136.58
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 163.09,
+                  "y": 138.17
+                },
+                {
+                  "number": 2,
+                  "name": "12V",
+                  "kind": "power",
+                  "x": 168.99,
+                  "y": 138.17
+                }
+              ]
+            },
+            {
+              "id": "inputs X01-X08",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "X01",
+                  "kind": "signal",
+                  "x": 12.42,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "X02",
+                  "kind": "signal",
+                  "x": 16.39,
+                  "y": 4.38
+                },
+                {
+                  "number": 3,
+                  "name": "X03",
+                  "kind": "signal",
+                  "x": 20.36,
+                  "y": 4.38
+                },
+                {
+                  "number": 4,
+                  "name": "X04",
+                  "kind": "signal",
+                  "x": 24.33,
+                  "y": 4.38
+                },
+                {
+                  "number": 5,
+                  "name": "X05",
+                  "kind": "signal",
+                  "x": 28.3,
+                  "y": 4.38
+                },
+                {
+                  "number": 6,
+                  "name": "X06",
+                  "kind": "signal",
+                  "x": 32.27,
+                  "y": 4.38
+                },
+                {
+                  "number": 7,
+                  "name": "X07",
+                  "kind": "signal",
+                  "x": 36.24,
+                  "y": 4.38
+                },
+                {
+                  "number": 8,
+                  "name": "X08",
+                  "kind": "signal",
+                  "x": 40.21,
+                  "y": 4.38
+                },
+                {
+                  "number": 9,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 44.18,
+                  "y": 4.38
+                }
+              ]
+            },
+            {
+              "id": "inputs X09-X16",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "X09",
+                  "kind": "signal",
+                  "x": 55.08,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "X10",
+                  "kind": "signal",
+                  "x": 59,
+                  "y": 4.38
+                },
+                {
+                  "number": 3,
+                  "name": "X11",
+                  "kind": "signal",
+                  "x": 62.92,
+                  "y": 4.38
+                },
+                {
+                  "number": 4,
+                  "name": "X12",
+                  "kind": "signal",
+                  "x": 66.84,
+                  "y": 4.38
+                },
+                {
+                  "number": 5,
+                  "name": "X13",
+                  "kind": "signal",
+                  "x": 70.76,
+                  "y": 4.38
+                },
+                {
+                  "number": 6,
+                  "name": "X14",
+                  "kind": "signal",
+                  "x": 74.68,
+                  "y": 4.38
+                },
+                {
+                  "number": 7,
+                  "name": "X15",
+                  "kind": "signal",
+                  "x": 78.6,
+                  "y": 4.38
+                },
+                {
+                  "number": 8,
+                  "name": "X16",
+                  "kind": "signal",
+                  "x": 82.52,
+                  "y": 4.38
+                },
+                {
+                  "number": 9,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 86.44,
+                  "y": 4.38
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kincony-kc868",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 15.8,
+                "w": 186,
+                "h": 106,
+                "color": "#12804A",
+                "corners": [
+                  [
+                    4.8,
+                    0,
+                    0.8
+                  ],
+                  [
+                    179,
+                    0,
+                    0.8
+                  ],
+                  [
+                    179,
+                    24.8,
+                    0.5
+                  ],
+                  [
+                    186,
+                    24.8,
+                    0.8
+                  ],
+                  [
+                    186,
+                    82,
+                    0.8
+                  ],
+                  [
+                    178.6,
+                    82,
+                    0.5
+                  ],
+                  [
+                    178.6,
+                    106,
+                    0.8
+                  ],
+                  [
+                    5.4,
+                    106,
+                    0.8
+                  ],
+                  [
+                    5.4,
+                    81.2,
+                    0.5
+                  ],
+                  [
+                    0,
+                    81.2,
+                    0.8
+                  ],
+                  [
+                    0,
+                    24.8,
+                    0.8
+                  ],
+                  [
+                    4.8,
+                    24.8,
+                    0.5
+                  ]
+                ]
+              },
+              "parts": [
+                {
+                  "k": "module",
+                  "x": 158.8,
+                  "y": 48.8,
+                  "w": 26.9,
+                  "h": 20.3,
+                  "t": "ESP32-WROOM-32",
+                  "side": "right"
+                },
+                {
+                  "k": "block",
+                  "x": 9.7,
+                  "y": 0,
+                  "w": 38.2,
+                  "h": 19.6,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 9.9,
+                  "y": 8,
+                  "w": 37.8,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 10.3,
+                  "y": 0,
+                  "w": 37,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 11.1,
+                  "y": 19.2,
+                  "w": 35.4,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 52.7,
+                  "y": 0,
+                  "w": 36.6,
+                  "h": 19.6,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 52.9,
+                  "y": 8,
+                  "w": 36.2,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 53.3,
+                  "y": 0,
+                  "w": 35.4,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 54.1,
+                  "y": 19.2,
+                  "w": 33.8,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 95.6,
+                  "y": 0,
+                  "w": 9,
+                  "h": 19.6,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 95.8,
+                  "y": 8,
+                  "w": 8.6,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 96.2,
+                  "y": 0,
+                  "w": 7.8,
+                  "h": 1.2,
+                  "n": 2,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 97,
+                  "y": 19.2,
+                  "w": 6.2,
+                  "h": 1.2,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 105.7,
+                  "y": 0,
+                  "w": 21,
+                  "h": 19.6,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 105.9,
+                  "y": 8,
+                  "w": 20.6,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 106.3,
+                  "y": 0,
+                  "w": 19.8,
+                  "h": 1.2,
+                  "n": 5,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 107.1,
+                  "y": 19.2,
+                  "w": 18.2,
+                  "h": 1.2,
+                  "n": 5,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 127.2,
+                  "y": 0,
+                  "w": 21.2,
+                  "h": 19.6,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 127.4,
+                  "y": 8,
+                  "w": 20.8,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 127.8,
+                  "y": 0,
+                  "w": 20,
+                  "h": 1.2,
+                  "n": 5,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 128.6,
+                  "y": 19.2,
+                  "w": 18.4,
+                  "h": 1.2,
+                  "n": 5,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 9.5,
+                  "y": 117.9,
+                  "w": 50,
+                  "h": 24,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 9.7,
+                  "y": 131.9,
+                  "w": 49.6,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 10.1,
+                  "y": 140.7,
+                  "w": 48.8,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 10.9,
+                  "y": 117.1,
+                  "w": 47.2,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 65,
+                  "y": 117.9,
+                  "w": 47.6,
+                  "h": 24,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 65.2,
+                  "y": 131.9,
+                  "w": 47.2,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 65.6,
+                  "y": 140.7,
+                  "w": 46.4,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 66.4,
+                  "y": 117.1,
+                  "w": 44.8,
+                  "h": 1.2,
+                  "n": 9,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 158.6,
+                  "y": 118,
+                  "w": 15,
+                  "h": 25,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 158.8,
+                  "y": 131,
+                  "w": 14.6,
+                  "h": 0.5,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 159.2,
+                  "y": 141.8,
+                  "w": 13.8,
+                  "h": 1.2,
+                  "n": 2,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "pads",
+                  "x": 160,
+                  "y": 117.2,
+                  "w": 12.2,
+                  "h": 1.2,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "small",
+                  "x": 7.67,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 8.58,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 8.35,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 8.58,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 13.34,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 14.24,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 14.02,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 14.24,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 19.01,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 19.91,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 19.68,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 19.91,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 24.67,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 25.58,
+                  "y": 26.99,
+                  "w": 2.7,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 25.35,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 25.58,
+                  "y": 39.32,
+                  "w": 2.7,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 30.34,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 31.24,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 31.02,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 31.24,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 36,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 36.91,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 36.68,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 36.91,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 41.67,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 42.57,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 42.35,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 42.57,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 47.34,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 48.24,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 48.01,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 48.24,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 53,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 53.91,
+                  "y": 26.99,
+                  "w": 2.7,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 53.68,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 53.91,
+                  "y": 39.32,
+                  "w": 2.7,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 58.67,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 59.57,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 59.35,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 59.57,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 64.33,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 65.24,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 65.01,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 65.24,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 70,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 70.9,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 70.68,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 70.9,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 75.67,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 76.57,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 76.34,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 76.57,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 81.33,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 82.23,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 82.01,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 82.23,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 87,
+                  "y": 23.56,
+                  "w": 4.51,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 87.9,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 87.67,
+                  "y": 31.78,
+                  "w": 3.17,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 87.9,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "small",
+                  "x": 92.66,
+                  "y": 23.56,
+                  "w": 4.52,
+                  "h": 2.29
+                },
+                {
+                  "k": "small",
+                  "x": 93.57,
+                  "y": 26.99,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "chip",
+                  "x": 93.34,
+                  "y": 31.78,
+                  "w": 3.16,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 93.57,
+                  "y": 39.32,
+                  "w": 2.71,
+                  "h": 1.59
+                },
+                {
+                  "k": "chip",
+                  "x": 30.93,
+                  "y": 47.08,
+                  "w": 10.6,
+                  "h": 7.76,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "chip",
+                  "x": 71.33,
+                  "y": 47.08,
+                  "w": 10.16,
+                  "h": 7.76,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "chip",
+                  "x": 50.34,
+                  "y": 63.97,
+                  "w": 10.38,
+                  "h": 7.99,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "chip",
+                  "x": 95.94,
+                  "y": 63.52,
+                  "w": 10.15,
+                  "h": 7.99,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "small",
+                  "x": 9.03,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 8.58,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 8.58,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 8.35,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 13.54,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 7.22,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 7.45,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 17.99,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 17.54,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 17.54,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 17.31,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 22.51,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 16.19,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 16.41,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 26.95,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 26.5,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 26.5,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 26.28,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 31.47,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 25.15,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 25.37,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 35.91,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 35.46,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 35.46,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 35.24,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 40.43,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 34.11,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 34.33,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 44.88,
+                  "y": 76.07,
+                  "w": 2.7,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 44.42,
+                  "y": 78.13,
+                  "w": 3.62,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 44.42,
+                  "y": 85.21,
+                  "w": 3.62,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 44.2,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 49.39,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 43.07,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 43.3,
+                  "y": 102.56,
+                  "w": 5.86,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 53.84,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 53.39,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 53.39,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 53.16,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 58.35,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 52.03,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 52.26,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 62.8,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 62.35,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 62.35,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 62.12,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 67.31,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 60.99,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 61.22,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 71.76,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 71.31,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 71.31,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 71.08,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 76.28,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 69.95,
+                  "y": 89.54,
+                  "w": 6.33,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 70.18,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 80.72,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 80.27,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 80.27,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 80.05,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 85.24,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 78.92,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 79.14,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 89.68,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 89.23,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 89.23,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 89.01,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 94.2,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 87.88,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 88.1,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 98.65,
+                  "y": 76.07,
+                  "w": 2.7,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 98.19,
+                  "y": 78.13,
+                  "w": 3.62,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 98.19,
+                  "y": 85.21,
+                  "w": 3.62,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 97.97,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 103.16,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 96.84,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 97.07,
+                  "y": 102.56,
+                  "w": 5.86,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 107.61,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 107.16,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 107.16,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 106.93,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 112.12,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 105.8,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 106.03,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 116.57,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 116.12,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 116.12,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 115.89,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 121.08,
+                  "y": 81.33,
+                  "w": 1.81,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 114.76,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 114.99,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 125.53,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 125.08,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 125.08,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 124.85,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 130.05,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 123.72,
+                  "y": 89.54,
+                  "w": 6.33,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 123.95,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 134.49,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 134.04,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 134.04,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 133.81,
+                  "y": 79.27,
+                  "w": 4.07,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 139.01,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 132.69,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 132.91,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 143.45,
+                  "y": 76.07,
+                  "w": 2.71,
+                  "h": 1.37
+                },
+                {
+                  "k": "pads",
+                  "x": 143,
+                  "y": 78.13,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "pads",
+                  "x": 143,
+                  "y": 85.21,
+                  "w": 3.61,
+                  "h": 1.37,
+                  "n": 2,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "block",
+                  "x": 142.78,
+                  "y": 79.27,
+                  "w": 4.06,
+                  "h": 6.16,
+                  "c": "#ECEBE3"
+                },
+                {
+                  "k": "small",
+                  "x": 147.97,
+                  "y": 81.33,
+                  "w": 1.8,
+                  "h": 4.56,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "regulator",
+                  "x": 141.65,
+                  "y": 89.54,
+                  "w": 6.32,
+                  "h": 11.88,
+                  "side": "bottom"
+                },
+                {
+                  "k": "small",
+                  "x": 141.87,
+                  "y": 102.56,
+                  "w": 5.87,
+                  "h": 2.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 16.7,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 16.59,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y16",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 21.76,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 21.65,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y15",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 26.82,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 26.7,
+                  "y": 111.01,
+                  "w": 1.25,
+                  "h": 2.28,
+                  "t": "Y14",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 31.87,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 31.76,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y13",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 36.93,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 36.82,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y12",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 41.99,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 41.87,
+                  "y": 111.01,
+                  "w": 1.25,
+                  "h": 2.28,
+                  "t": "Y11",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 47.04,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 46.93,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y10",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 52.1,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 51.99,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y9",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 68.85,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 68.74,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y8",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 73.91,
+                  "y": 108.27,
+                  "w": 1.12,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 73.79,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y7",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 78.96,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 78.85,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y6",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 84.02,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 83.91,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y5",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 89.07,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 88.96,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y4",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 94.13,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 94.02,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y3",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 99.19,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 99.07,
+                  "y": 111.01,
+                  "w": 1.25,
+                  "h": 2.28,
+                  "t": "Y2",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 104.24,
+                  "y": 108.27,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "led",
+                  "x": 104.13,
+                  "y": 111.01,
+                  "w": 1.24,
+                  "h": 2.28,
+                  "t": "Y1",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 100,
+                  "y": 23.79,
+                  "w": 4.97,
+                  "h": 3.43,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 97.97,
+                  "y": 29.27,
+                  "w": 3.61,
+                  "h": 5.94,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 103.16,
+                  "y": 29.27,
+                  "w": 3.84,
+                  "h": 5.94,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 98.19,
+                  "y": 37.03,
+                  "w": 4.07,
+                  "h": 2.06
+                },
+                {
+                  "k": "small",
+                  "x": 103.61,
+                  "y": 37.03,
+                  "w": 4.52,
+                  "h": 2.06
+                },
+                {
+                  "k": "small",
+                  "x": 100.45,
+                  "y": 40,
+                  "w": 4.06,
+                  "h": 1.83
+                },
+                {
+                  "k": "chip",
+                  "x": 101.35,
+                  "y": 44.57,
+                  "w": 6.32,
+                  "h": 4.11,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "regulator",
+                  "x": 110.61,
+                  "y": 45.94,
+                  "w": 2.93,
+                  "h": 2.97
+                },
+                {
+                  "k": "small",
+                  "x": 95.49,
+                  "y": 46.39,
+                  "w": 2.7,
+                  "h": 2.29,
+                  "n": 2,
+                  "c": "#B08D5F",
+                  "side": "top"
+                },
+                {
+                  "k": "chip",
+                  "x": 118.96,
+                  "y": 29.73,
+                  "w": 3.16,
+                  "h": 9.36,
+                  "side": "left",
+                  "n": 7
+                },
+                {
+                  "k": "small",
+                  "x": 109.93,
+                  "y": 23.33,
+                  "w": 1.13,
+                  "h": 2.29,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 111.51,
+                  "y": 26.53,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "small",
+                  "x": 113.54,
+                  "y": 23.33,
+                  "w": 1.13,
+                  "h": 2.29,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 115.12,
+                  "y": 26.53,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "small",
+                  "x": 117.16,
+                  "y": 23.33,
+                  "w": 1.12,
+                  "h": 2.29,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 118.74,
+                  "y": 26.53,
+                  "w": 1.12,
+                  "h": 2.28
+                },
+                {
+                  "k": "small",
+                  "x": 120.77,
+                  "y": 23.33,
+                  "w": 1.13,
+                  "h": 2.29,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 122.35,
+                  "y": 26.53,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "small",
+                  "x": 124.38,
+                  "y": 23.33,
+                  "w": 1.13,
+                  "h": 2.29,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 125.96,
+                  "y": 26.53,
+                  "w": 1.13,
+                  "h": 2.28
+                },
+                {
+                  "k": "small",
+                  "x": 110.84,
+                  "y": 30.64,
+                  "w": 4.06,
+                  "h": 7.31,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 124.38,
+                  "y": 32.01,
+                  "w": 3.61,
+                  "h": 4.11,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 128.89,
+                  "y": 24.93,
+                  "w": 1.13,
+                  "h": 2.51
+                },
+                {
+                  "k": "small",
+                  "x": 132.05,
+                  "y": 24.93,
+                  "w": 1.13,
+                  "h": 2.51
+                },
+                {
+                  "k": "small",
+                  "x": 135.21,
+                  "y": 24.93,
+                  "w": 1.13,
+                  "h": 2.51
+                },
+                {
+                  "k": "small",
+                  "x": 138.37,
+                  "y": 24.93,
+                  "w": 1.13,
+                  "h": 2.51
+                },
+                {
+                  "k": "small",
+                  "x": 141.53,
+                  "y": 24.93,
+                  "w": 1.13,
+                  "h": 2.51
+                },
+                {
+                  "k": "small",
+                  "x": 144.7,
+                  "y": 24.93,
+                  "w": 1.12,
+                  "h": 2.51
+                },
+                {
+                  "k": "regulator",
+                  "x": 129.35,
+                  "y": 28.81,
+                  "w": 2.7,
+                  "h": 2.97
+                },
+                {
+                  "k": "regulator",
+                  "x": 133.41,
+                  "y": 31.33,
+                  "w": 2.93,
+                  "h": 2.96
+                },
+                {
+                  "k": "regulator",
+                  "x": 129.35,
+                  "y": 34.29,
+                  "w": 2.7,
+                  "h": 2.97
+                },
+                {
+                  "k": "regulator",
+                  "x": 133.86,
+                  "y": 36.8,
+                  "w": 2.93,
+                  "h": 2.97
+                },
+                {
+                  "k": "ethernet",
+                  "x": 152.6,
+                  "y": 7.58,
+                  "w": 20.09,
+                  "h": 23.06,
+                  "side": "top",
+                  "t": "RJ45 10/100"
+                },
+                {
+                  "k": "chip",
+                  "x": 155.53,
+                  "y": 39.32,
+                  "w": 4.52,
+                  "h": 5.02,
+                  "t": ""
+                },
+                {
+                  "k": "small",
+                  "x": 148.76,
+                  "y": 34.75,
+                  "w": 3.16,
+                  "h": 12.79,
+                  "n": 7,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 153.27,
+                  "y": 34.52,
+                  "w": 9.94,
+                  "h": 2.51,
+                  "n": 6,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 164.56,
+                  "y": 38.86,
+                  "w": 4.51,
+                  "h": 6.39,
+                  "n": 3,
+                  "side": "left",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 176.75,
+                  "y": 44.34,
+                  "w": 4.51,
+                  "h": 2.51,
+                  "n": 2,
+                  "side": "top",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 154.18,
+                  "y": 47.31,
+                  "w": 2.7,
+                  "h": 1.82
+                },
+                {
+                  "k": "led",
+                  "x": 148.08,
+                  "y": 18.77,
+                  "w": 1.58,
+                  "h": 2.51,
+                  "t": "POWER",
+                  "on": "power",
+                  "c": "red"
+                },
+                {
+                  "k": "capacitor",
+                  "x": 123.25,
+                  "y": 63.75,
+                  "w": 7.22,
+                  "h": 7.3
+                },
+                {
+                  "k": "capacitor",
+                  "x": 140.63,
+                  "y": 63.97,
+                  "w": 7.23,
+                  "h": 7.31
+                },
+                {
+                  "k": "capacitor",
+                  "x": 159.14,
+                  "y": 77.67,
+                  "w": 7.23,
+                  "h": 7.31
+                },
+                {
+                  "k": "capacitor",
+                  "x": 178.78,
+                  "y": 84.98,
+                  "w": 7.45,
+                  "h": 7.53
+                },
+                {
+                  "k": "regulator",
+                  "x": 131.15,
+                  "y": 63.06,
+                  "w": 7.68,
+                  "h": 7.99,
+                  "side": "top"
+                },
+                {
+                  "k": "inductor",
+                  "x": 168.62,
+                  "y": 74.93,
+                  "w": 9.26,
+                  "h": 7.54
+                },
+                {
+                  "k": "small",
+                  "x": 180.81,
+                  "y": 74.93,
+                  "w": 3.61,
+                  "h": 6.4,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "chip",
+                  "x": 171.33,
+                  "y": 86.35,
+                  "w": 4.74,
+                  "h": 5.71,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "chip",
+                  "x": 150.56,
+                  "y": 96.39,
+                  "w": 7.23,
+                  "h": 8.45,
+                  "side": "top",
+                  "n": 8
+                },
+                {
+                  "k": "regulator",
+                  "x": 163.21,
+                  "y": 95.02,
+                  "w": 2.93,
+                  "h": 3.2
+                },
+                {
+                  "k": "regulator",
+                  "x": 163.21,
+                  "y": 99.82,
+                  "w": 2.93,
+                  "h": 3.19
+                },
+                {
+                  "k": "small",
+                  "x": 167.27,
+                  "y": 95.94,
+                  "w": 2.71,
+                  "h": 8.22,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 160.05,
+                  "y": 98.22,
+                  "w": 2.25,
+                  "h": 3.2,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 165.24,
+                  "y": 105.98,
+                  "w": 6.54,
+                  "h": 3.66,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 149.66,
+                  "y": 107.81,
+                  "w": 3.16,
+                  "h": 3.65,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 156.88,
+                  "y": 92.51,
+                  "w": 3.17,
+                  "h": 1.6
+                },
+                {
+                  "k": "button",
+                  "x": 121.44,
+                  "y": 114.89,
+                  "w": 6.33,
+                  "h": 5.02,
+                  "t": "RESET"
+                },
+                {
+                  "k": "button",
+                  "x": 133.41,
+                  "y": 114.89,
+                  "w": 6.54,
+                  "h": 5.02,
+                  "t": "DOWNLOAD"
+                },
+                {
+                  "k": "small",
+                  "x": 121.9,
+                  "y": 112.6,
+                  "w": 3.16,
+                  "h": 1.6
+                },
+                {
+                  "k": "small",
+                  "x": 134.31,
+                  "y": 112.6,
+                  "w": 3.16,
+                  "h": 1.6
+                },
+                {
+                  "k": "usb_c",
+                  "x": 146.5,
+                  "y": 114.66,
+                  "w": 8.8,
+                  "h": 9.36,
+                  "side": "bottom"
+                },
+                {
+                  "k": "header",
+                  "x": 1.58,
+                  "y": 57.12,
+                  "w": 5.64,
+                  "h": 10.73,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "header",
+                  "x": 5.19,
+                  "y": 46.62,
+                  "w": 9.48,
+                  "h": 3.2,
+                  "n": 4
+                },
+                {
+                  "k": "regulator",
+                  "x": 9.93,
+                  "y": 58.72,
+                  "w": 2.94,
+                  "h": 2.97
+                },
+                {
+                  "k": "small",
+                  "x": 9.26,
+                  "y": 65.8,
+                  "w": 2.7,
+                  "h": 3.2,
+                  "n": 2,
+                  "side": "left",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 10.16,
+                  "y": 52.33,
+                  "w": 2.71,
+                  "h": 1.6
+                },
+                {
+                  "k": "frame",
+                  "x": 70.2,
+                  "y": 60.32,
+                  "w": 12.42,
+                  "h": 5.71
+                },
+                {
+                  "k": "holes",
+                  "x": 71.33,
+                  "y": 61.23,
+                  "w": 10.16,
+                  "h": 2.54
+                },
+                {
+                  "k": "small",
+                  "x": 76.52,
+                  "y": 66.71,
+                  "w": 4.52,
+                  "h": 3.43,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 45.82,
+                  "y": 64.89,
+                  "w": 3.16,
+                  "h": 4.56,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 61.85,
+                  "y": 66.03,
+                  "w": 3.39,
+                  "h": 3.65,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 91.42,
+                  "y": 64.89,
+                  "w": 2.94,
+                  "h": 4.56,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 107.22,
+                  "y": 66.03,
+                  "w": 3.16,
+                  "h": 3.65,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 42.66,
+                  "y": 55.07,
+                  "w": 2.71,
+                  "h": 1.6,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 83.3,
+                  "y": 55.07,
+                  "w": 2.7,
+                  "h": 1.6,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 35.89,
+                  "y": 58.72,
+                  "w": 1.81,
+                  "h": 3.43,
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 74.27,
+                  "y": 57.58,
+                  "w": 3.16,
+                  "h": 1.83
+                },
+                {
+                  "k": "small",
+                  "x": 53.95,
+                  "y": 57.58,
+                  "w": 3.16,
+                  "h": 1.83
+                },
+                {
+                  "k": "small",
+                  "x": 97.74,
+                  "y": 57.58,
+                  "w": 3.16,
+                  "h": 1.83
+                },
+                {
+                  "k": "round",
+                  "x": 24.38,
+                  "y": 52.33,
+                  "w": 2.26,
+                  "h": 2.28,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "round",
+                  "x": 48.08,
+                  "y": 50.73,
+                  "w": 2.26,
+                  "h": 2.28,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "round",
+                  "x": 21.67,
+                  "y": 62.6,
+                  "w": 2.26,
+                  "h": 2.29,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "round",
+                  "x": 99.1,
+                  "y": 51.64,
+                  "w": 2.25,
+                  "h": 2.29,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "round",
+                  "x": 123.93,
+                  "y": 43.88,
+                  "w": 2.26,
+                  "h": 2.29,
+                  "c": "#D5DADD"
+                },
+                {
+                  "k": "round",
+                  "x": 129.8,
+                  "y": 43.88,
+                  "w": 2.25,
+                  "h": 2.29,
+                  "c": "#D5DADD"
+                }
+              ],
+              "holes": [
+                [
+                  7.8,
+                  20.4,
+                  3.2
+                ],
+                [
+                  176,
+                  20.4,
+                  3.2
+                ],
+                [
+                  8.4,
+                  116.8,
+                  3.2
+                ],
+                [
+                  175.6,
+                  116.8,
+                  3.2
+                ]
+              ],
+              "rows": {
+                "inputs X01-X08": "screw",
+                "inputs X09-X16": "screw",
+                "RS485": "screw",
+                "analog": "screw",
+                "sensors": "screw",
+                "outputs Y16-Y9": "screw",
+                "outputs Y8-Y1": "screw",
+                "supply": "screw"
+              },
+              "ring": "none",
+              "print": [
+                [
+                  15.32,
+                  21.71,
+                  "X01",
+                  1.35,
+                  180
+                ],
+                [
+                  19.3,
+                  21.71,
+                  "X02",
+                  1.35,
+                  180
+                ],
+                [
+                  23.14,
+                  21.71,
+                  "X03",
+                  1.35,
+                  180
+                ],
+                [
+                  26.97,
+                  21.71,
+                  "X04",
+                  1.35,
+                  180
+                ],
+                [
+                  30.81,
+                  21.71,
+                  "X05",
+                  1.35,
+                  180
+                ],
+                [
+                  34.65,
+                  21.71,
+                  "X06",
+                  1.35,
+                  180
+                ],
+                [
+                  38.49,
+                  21.71,
+                  "X07",
+                  1.35,
+                  180
+                ],
+                [
+                  42.32,
+                  21.71,
+                  "X08",
+                  1.35,
+                  180
+                ],
+                [
+                  46.34,
+                  21.71,
+                  "GND",
+                  1.35,
+                  180
+                ],
+                [
+                  57.9,
+                  21.71,
+                  "X09",
+                  1.35,
+                  180
+                ],
+                [
+                  61.57,
+                  21.71,
+                  "X10",
+                  1.35,
+                  180
+                ],
+                [
+                  65.25,
+                  21.71,
+                  "X11",
+                  1.35,
+                  180
+                ],
+                [
+                  69.2,
+                  21.71,
+                  "X12",
+                  1.35,
+                  180
+                ],
+                [
+                  73.02,
+                  21.71,
+                  "X13",
+                  1.35,
+                  180
+                ],
+                [
+                  76.83,
+                  21.71,
+                  "X14",
+                  1.35,
+                  180
+                ],
+                [
+                  80.65,
+                  21.71,
+                  "X15",
+                  1.35,
+                  180
+                ],
+                [
+                  84.46,
+                  21.71,
+                  "X16",
+                  1.35,
+                  180
+                ],
+                [
+                  88.6,
+                  21.71,
+                  "GND",
+                  1.35,
+                  180
+                ],
+                [
+                  99.43,
+                  21.53,
+                  "A",
+                  1.6,
+                  180
+                ],
+                [
+                  103.49,
+                  21.53,
+                  "B",
+                  1.6,
+                  180
+                ],
+                [
+                  110.22,
+                  21.94,
+                  "GND",
+                  1.35,
+                  180
+                ],
+                [
+                  113.9,
+                  21.94,
+                  "CH1",
+                  1.35,
+                  180
+                ],
+                [
+                  117.94,
+                  21.94,
+                  "CH2",
+                  1.35,
+                  180
+                ],
+                [
+                  121.85,
+                  21.94,
+                  "CH3",
+                  1.35,
+                  180
+                ],
+                [
+                  125.75,
+                  21.94,
+                  "CH4",
+                  1.35,
+                  180
+                ],
+                [
+                  130.99,
+                  21.94,
+                  "GND",
+                  1.35,
+                  180
+                ],
+                [
+                  134.6,
+                  21.94,
+                  "HT1",
+                  1.35,
+                  180
+                ],
+                [
+                  138.58,
+                  21.94,
+                  "HT2",
+                  1.35,
+                  180
+                ],
+                [
+                  142.41,
+                  21.94,
+                  "HT3",
+                  1.35,
+                  180
+                ],
+                [
+                  146.16,
+                  21.94,
+                  "3V3",
+                  1.35,
+                  180
+                ],
+                [
+                  15.94,
+                  115.34,
+                  "Y16",
+                  1.5
+                ],
+                [
+                  20.99,
+                  115.34,
+                  "Y15",
+                  1.5
+                ],
+                [
+                  26.05,
+                  115.34,
+                  "Y14",
+                  1.5
+                ],
+                [
+                  31.11,
+                  115.34,
+                  "Y13",
+                  1.5
+                ],
+                [
+                  36.16,
+                  115.34,
+                  "Y12",
+                  1.5
+                ],
+                [
+                  41.38,
+                  115.34,
+                  "Y11",
+                  1.5
+                ],
+                [
+                  46.27,
+                  115.34,
+                  "Y10",
+                  1.5
+                ],
+                [
+                  51.6,
+                  115.34,
+                  "Y9",
+                  1.5
+                ],
+                [
+                  68.35,
+                  115.34,
+                  "Y8",
+                  1.5
+                ],
+                [
+                  73.41,
+                  115.34,
+                  "Y7",
+                  1.5
+                ],
+                [
+                  78.46,
+                  115.34,
+                  "Y6",
+                  1.5
+                ],
+                [
+                  83.52,
+                  115.34,
+                  "Y5",
+                  1.5
+                ],
+                [
+                  88.58,
+                  115.34,
+                  "Y4",
+                  1.5
+                ],
+                [
+                  93.63,
+                  115.34,
+                  "Y3",
+                  1.5
+                ],
+                [
+                  98.69,
+                  115.34,
+                  "Y2",
+                  1.5
+                ],
+                [
+                  103.91,
+                  115.34,
+                  "Y1",
+                  1.5
+                ],
+                [
+                  56.4,
+                  113.75,
+                  "12V",
+                  1.7
+                ],
+                [
+                  108.32,
+                  113.75,
+                  "12V",
+                  1.7
+                ],
+                [
+                  122.12,
+                  54.84,
+                  "KC868-A16  REV:1.4",
+                  2.6
+                ],
+                [
+                  121.44,
+                  58.04,
+                  "Designed By  KINCONY",
+                  2.6
+                ],
+                [
+                  123.59,
+                  48.45,
+                  "12V",
+                  1.8
+                ],
+                [
+                  129.04,
+                  48.45,
+                  "GND",
+                  1.8
+                ],
+                [
+                  24.37,
+                  51.64,
+                  "5V",
+                  1.8
+                ],
+                [
+                  20.91,
+                  67.17,
+                  "GND",
+                  1.8
+                ],
+                [
+                  47.64,
+                  55.07,
+                  "GND",
+                  1.5
+                ],
+                [
+                  98.57,
+                  55.98,
+                  "3V3",
+                  1.8
+                ],
+                [
+                  141.45,
+                  114.43,
+                  "USB",
+                  1.8
+                ],
+                [
+                  159.17,
+                  114.43,
+                  "GND",
+                  1.9
+                ],
+                [
+                  165.27,
+                  114.43,
+                  "12V",
+                  1.9
+                ],
+                [
+                  121.76,
+                  121.51,
+                  "RESET",
+                  1.5
+                ],
+                [
+                  132.37,
+                  121.51,
+                  "DOWNLOAD",
+                  1.5
+                ],
+                [
+                  117.43,
+                  115.12,
+                  "S1",
+                  1.6
+                ],
+                [
+                  129.68,
+                  115.12,
+                  "S2",
+                  1.6
+                ],
+                [
+                  151.24,
+                  21.96,
+                  "POWER",
+                  1.4,
+                  -90
+                ],
+                [
+                  95.26,
+                  21.28,
+                  "RS485",
+                  1.3,
+                  -90
+                ],
+                [
+                  83.3,
+                  63.06,
+                  "3V3 GND",
+                  1.1
+                ],
+                [
+                  83.3,
+                  64.89,
+                  "SCL SDA",
+                  1.1
+                ]
+              ]
+            }
+          },
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "note": {
+            "tr": "Ölçü dışarı taşan parçaları da içerir; kart 186 × 106 mm",
+            "en": "The size includes parts that stand out; the board is 186 × 106 mm"
+          }
+        },
+        {
+          "id": "kincony.kc868.a6",
+          "name": "KC868-A6",
+          "order_code": "KC868-A6",
+          "size": {
+            "width": 148,
+            "height": 126.5,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-UART"
+            },
+            {
+              "kind": "rs232",
+              "count": 1
+            },
+            {
+              "kind": "rs485",
+              "count": 1
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "LoRa, nRF24"
+            }
+          ],
+          "chip": "ESP32",
+          "memory": null,
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "supply": "12 V DC",
+          "pins": [
+            {
+              "id": "OLED",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 88.93,
+                  "y": 38.18
+                },
+                {
+                  "number": 2,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 91.47,
+                  "y": 38.18
+                },
+                {
+                  "number": 3,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3",
+                    "SCL"
+                  ],
+                  "caution": "boot",
+                  "x": 94.01,
+                  "y": 38.18
+                },
+                {
+                  "number": 4,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "ADC2_CH0",
+                    "TOUCH0",
+                    "HSPIHD",
+                    "HS2_DATA1",
+                    "EMAC_TX_ER",
+                    "SDA"
+                  ],
+                  "x": 96.55,
+                  "y": 38.18
+                }
+              ]
+            },
+            {
+              "id": "P4",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 64.35,
+                  "y": 61.39
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 66.89,
+                  "y": 61.39
+                },
+                {
+                  "number": 3,
+                  "name": "SCL",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "ADC2_CH3",
+                    "TOUCH3",
+                    "MTDO",
+                    "HSPICS0",
+                    "HS2_CMD",
+                    "EMAC_RXD3",
+                    "SCL"
+                  ],
+                  "caution": "boot",
+                  "x": 69.43,
+                  "y": 61.39
+                },
+                {
+                  "number": 4,
+                  "name": "SDA",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "ADC2_CH0",
+                    "TOUCH0",
+                    "HSPIHD",
+                    "HS2_DATA1",
+                    "EMAC_TX_ER",
+                    "SDA"
+                  ],
+                  "x": 71.97,
+                  "y": 61.39
+                }
+              ]
+            },
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 133.4,
+                  "y": 116.48
+                },
+                {
+                  "number": 2,
+                  "name": "12V",
+                  "kind": "power",
+                  "x": 138.7,
+                  "y": 116.48
+                }
+              ]
+            },
+            {
+              "id": "RS485",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A",
+                  "kind": "signal",
+                  "x": 49.16,
+                  "y": 11.6
+                },
+                {
+                  "number": 2,
+                  "name": "B",
+                  "kind": "signal",
+                  "x": 53.46,
+                  "y": 11.6
+                }
+              ]
+            },
+            {
+              "id": "inputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 59.66,
+                  "y": 11.6
+                },
+                {
+                  "number": 2,
+                  "name": "DI6",
+                  "kind": "signal",
+                  "x": 63.73,
+                  "y": 11.6
+                },
+                {
+                  "number": 3,
+                  "name": "DI5",
+                  "kind": "signal",
+                  "x": 67.8,
+                  "y": 11.6
+                },
+                {
+                  "number": 4,
+                  "name": "DI4",
+                  "kind": "signal",
+                  "x": 71.87,
+                  "y": 11.6
+                },
+                {
+                  "number": 5,
+                  "name": "DI3",
+                  "kind": "signal",
+                  "x": 75.94,
+                  "y": 11.6
+                },
+                {
+                  "number": 6,
+                  "name": "DI2",
+                  "kind": "signal",
+                  "x": 80.01,
+                  "y": 11.6
+                },
+                {
+                  "number": 7,
+                  "name": "DI1",
+                  "kind": "signal",
+                  "x": 84.08,
+                  "y": 11.6
+                }
+              ]
+            },
+            {
+              "id": "sensors and DAC",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 89.87,
+                  "y": 11.6
+                },
+                {
+                  "number": 2,
+                  "name": "DAC2",
+                  "kind": "signal",
+                  "address": "GPIO25",
+                  "x": 93.94,
+                  "y": 11.6
+                },
+                {
+                  "number": 3,
+                  "name": "DAC1",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "x": 98.01,
+                  "y": 11.6
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 102.08,
+                  "y": 11.6
+                },
+                {
+                  "number": 5,
+                  "name": "HT2",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "x": 106.15,
+                  "y": 11.6
+                },
+                {
+                  "number": 6,
+                  "name": "HT1",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "x": 110.22,
+                  "y": 11.6
+                },
+                {
+                  "number": 7,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 114.29,
+                  "y": 11.6
+                }
+              ]
+            },
+            {
+              "id": "analog",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 120.08,
+                  "y": 11.6
+                },
+                {
+                  "number": 2,
+                  "name": "A1",
+                  "kind": "signal",
+                  "address": "GPIO36",
+                  "x": 124.21,
+                  "y": 11.6
+                },
+                {
+                  "number": 3,
+                  "name": "A2",
+                  "kind": "signal",
+                  "address": "GPIO39",
+                  "x": 128.34,
+                  "y": 11.6
+                },
+                {
+                  "number": 4,
+                  "name": "A3",
+                  "kind": "signal",
+                  "address": "GPIO34",
+                  "x": 132.47,
+                  "y": 11.6
+                },
+                {
+                  "number": 5,
+                  "name": "A4",
+                  "kind": "signal",
+                  "address": "GPIO35",
+                  "x": 136.6,
+                  "y": 11.6
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "K1 NO",
+                  "kind": "signal",
+                  "x": 12.76,
+                  "y": 115.16
+                },
+                {
+                  "number": 2,
+                  "name": "K1 COM",
+                  "kind": "signal",
+                  "x": 18.09,
+                  "y": 115.16
+                },
+                {
+                  "number": 3,
+                  "name": "K1 NC",
+                  "kind": "signal",
+                  "x": 23.42,
+                  "y": 115.16
+                },
+                {
+                  "number": 4,
+                  "name": "K2 NO",
+                  "kind": "signal",
+                  "x": 28.75,
+                  "y": 115.16
+                },
+                {
+                  "number": 5,
+                  "name": "K2 COM",
+                  "kind": "signal",
+                  "x": 34.08,
+                  "y": 115.16
+                },
+                {
+                  "number": 6,
+                  "name": "K2 NC",
+                  "kind": "signal",
+                  "x": 39.41,
+                  "y": 115.16
+                },
+                {
+                  "number": 7,
+                  "name": "K3 NO",
+                  "kind": "signal",
+                  "x": 44.74,
+                  "y": 115.16
+                },
+                {
+                  "number": 8,
+                  "name": "K3 COM",
+                  "kind": "signal",
+                  "x": 50.07,
+                  "y": 115.16
+                },
+                {
+                  "number": 9,
+                  "name": "K3 NC",
+                  "kind": "signal",
+                  "x": 55.4,
+                  "y": 115.16
+                },
+                {
+                  "number": 10,
+                  "name": "K4 NO",
+                  "kind": "signal",
+                  "x": 60.73,
+                  "y": 115.16
+                },
+                {
+                  "number": 11,
+                  "name": "K4 COM",
+                  "kind": "signal",
+                  "x": 66.06,
+                  "y": 115.16
+                },
+                {
+                  "number": 12,
+                  "name": "K4 NC",
+                  "kind": "signal",
+                  "x": 71.39,
+                  "y": 115.16
+                },
+                {
+                  "number": 13,
+                  "name": "K5 NO",
+                  "kind": "signal",
+                  "x": 76.72,
+                  "y": 115.16
+                },
+                {
+                  "number": 14,
+                  "name": "K5 COM",
+                  "kind": "signal",
+                  "x": 82.05,
+                  "y": 115.16
+                },
+                {
+                  "number": 15,
+                  "name": "K5 NC",
+                  "kind": "signal",
+                  "x": 87.38,
+                  "y": 115.16
+                },
+                {
+                  "number": 16,
+                  "name": "K6 NO",
+                  "kind": "signal",
+                  "x": 92.71,
+                  "y": 115.16
+                },
+                {
+                  "number": 17,
+                  "name": "K6 COM",
+                  "kind": "signal",
+                  "x": 98.04,
+                  "y": 115.16
+                },
+                {
+                  "number": 18,
+                  "name": "K6 NC",
+                  "kind": "signal",
+                  "x": 103.37,
+                  "y": 115.16
+                }
+              ]
+            },
+            {
+              "id": "P3",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "GND",
+                  "kind": "ground",
+                  "x": 110.13,
+                  "y": 40.07
+                },
+                {
+                  "number": 2,
+                  "name": "3V3",
+                  "kind": "power",
+                  "x": 112.73,
+                  "y": 40.07
+                },
+                {
+                  "number": 3,
+                  "name": "IO12",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "x": 115.33,
+                  "y": 40.07
+                },
+                {
+                  "number": 4,
+                  "name": "IO13",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "x": 117.93,
+                  "y": 40.07
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "kincony-kc868",
+            "params": {
+              "board": {
+                "x": 0,
+                "y": 9.5,
+                "w": 148,
+                "h": 106,
+                "color": "#12804A",
+                "corners": [
+                  [
+                    9.4,
+                    0,
+                    0.8
+                  ],
+                  [
+                    138.8,
+                    0,
+                    0.8
+                  ],
+                  [
+                    138.8,
+                    24.8,
+                    0.5
+                  ],
+                  [
+                    148,
+                    24.8,
+                    0.8
+                  ],
+                  [
+                    148,
+                    80.5,
+                    0.8
+                  ],
+                  [
+                    138.8,
+                    80.5,
+                    0.5
+                  ],
+                  [
+                    138.8,
+                    106,
+                    0.8
+                  ],
+                  [
+                    9.4,
+                    106,
+                    0.8
+                  ],
+                  [
+                    9.4,
+                    81,
+                    0.5
+                  ],
+                  [
+                    0,
+                    81,
+                    0.8
+                  ],
+                  [
+                    0,
+                    24.8,
+                    0.8
+                  ],
+                  [
+                    9.4,
+                    24.8,
+                    0.5
+                  ]
+                ]
+              },
+              "parts": [
+                {
+                  "k": "module",
+                  "x": 122,
+                  "y": 34.9,
+                  "w": 24.7,
+                  "h": 20,
+                  "t": "ESP32-WROOM-32",
+                  "side": "right"
+                },
+                {
+                  "k": "dsub",
+                  "x": 11,
+                  "y": 0,
+                  "w": 33.4,
+                  "h": 19.7,
+                  "side": "top",
+                  "t": "RS232"
+                },
+                {
+                  "k": "block",
+                  "x": 12.4,
+                  "y": 5,
+                  "w": 4.4,
+                  "h": 5.8,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "block",
+                  "x": 38.6,
+                  "y": 5,
+                  "w": 4.4,
+                  "h": 5.8,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "block",
+                  "x": 45.6,
+                  "y": 3.3,
+                  "w": 9.7,
+                  "h": 13,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 45.8,
+                  "y": 8.3,
+                  "w": 9.3,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 47.01,
+                  "y": 9.8,
+                  "w": 8.6,
+                  "h": 3.6,
+                  "n": 2,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "block",
+                  "x": 45.8,
+                  "y": 14.5,
+                  "w": 9.3,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "block",
+                  "x": 56.8,
+                  "y": 3.3,
+                  "w": 29,
+                  "h": 13,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 57,
+                  "y": 8.3,
+                  "w": 28.6,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 57.63,
+                  "y": 9.8,
+                  "w": 28.49,
+                  "h": 3.6,
+                  "n": 7,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "block",
+                  "x": 57,
+                  "y": 14.5,
+                  "w": 28.6,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "block",
+                  "x": 86.7,
+                  "y": 3.3,
+                  "w": 29.3,
+                  "h": 13,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 86.9,
+                  "y": 8.3,
+                  "w": 28.9,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 87.84,
+                  "y": 9.8,
+                  "w": 28.49,
+                  "h": 3.6,
+                  "n": 7,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "block",
+                  "x": 86.9,
+                  "y": 14.5,
+                  "w": 28.9,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "block",
+                  "x": 116.6,
+                  "y": 3.3,
+                  "w": 21.9,
+                  "h": 13,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "block",
+                  "x": 116.8,
+                  "y": 8.3,
+                  "w": 21.5,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "pads",
+                  "x": 118.02,
+                  "y": 9.8,
+                  "w": 20.65,
+                  "h": 3.6,
+                  "n": 5,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "block",
+                  "x": 116.8,
+                  "y": 14.5,
+                  "w": 21.5,
+                  "h": 0.4,
+                  "c": "#24613B"
+                },
+                {
+                  "k": "small",
+                  "x": 58.16,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 59.1,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 53.66,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 54.22,
+                  "y": 35.16,
+                  "w": 2.25,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 63.15,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 64.09,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 59.7,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 60.26,
+                  "y": 35.16,
+                  "w": 2.25,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 68.14,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 69.08,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 65.74,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 66.3,
+                  "y": 35.16,
+                  "w": 2.26,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 73.13,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 74.07,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 71.78,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 72.35,
+                  "y": 35.16,
+                  "w": 2.25,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 78.12,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 79.06,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 77.82,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 78.39,
+                  "y": 35.16,
+                  "w": 2.25,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 83.11,
+                  "y": 19.5,
+                  "w": 4.13,
+                  "h": 2.08
+                },
+                {
+                  "k": "small",
+                  "x": 84.05,
+                  "y": 22.14,
+                  "w": 2.25,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 83.86,
+                  "y": 27.42,
+                  "w": 3.38,
+                  "h": 4.72,
+                  "side": "top",
+                  "n": 2
+                },
+                {
+                  "k": "small",
+                  "x": 84.43,
+                  "y": 35.16,
+                  "w": 2.25,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 49.72,
+                  "y": 18.93,
+                  "w": 5.25,
+                  "h": 3.97,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 32.83,
+                  "y": 22.52,
+                  "w": 5.26,
+                  "h": 3.77,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 40.9,
+                  "y": 22.52,
+                  "w": 5.63,
+                  "h": 3.77,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 34.71,
+                  "y": 27.42,
+                  "w": 3.75,
+                  "h": 1.89
+                },
+                {
+                  "k": "small",
+                  "x": 34.71,
+                  "y": 30.25,
+                  "w": 3.75,
+                  "h": 1.89
+                },
+                {
+                  "k": "small",
+                  "x": 39.96,
+                  "y": 27.24,
+                  "w": 1.88,
+                  "h": 4.9,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "chip",
+                  "x": 19.51,
+                  "y": 23.27,
+                  "w": 9.95,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 8
+                },
+                {
+                  "k": "small",
+                  "x": 19.32,
+                  "y": 31.2,
+                  "w": 9.76,
+                  "h": 1.88,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 16.32,
+                  "y": 23.27,
+                  "w": 1.69,
+                  "h": 6.61,
+                  "n": 2
+                },
+                {
+                  "k": "chip",
+                  "x": 44.47,
+                  "y": 26.86,
+                  "w": 6.37,
+                  "h": 5.66,
+                  "side": "left",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 39.96,
+                  "y": 34.41,
+                  "w": 8.63,
+                  "h": 2.45,
+                  "n": 6,
+                  "side": "top"
+                },
+                {
+                  "k": "regulator",
+                  "x": 49.72,
+                  "y": 34.03,
+                  "w": 2.06,
+                  "h": 2.64
+                },
+                {
+                  "k": "chip",
+                  "x": 26.83,
+                  "y": 36.48,
+                  "w": 5.06,
+                  "h": 4.34,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "crystal",
+                  "x": 23.83,
+                  "y": 35.54,
+                  "w": 1.87,
+                  "h": 3.77
+                },
+                {
+                  "k": "small",
+                  "x": 20.45,
+                  "y": 35.16,
+                  "w": 2.44,
+                  "h": 4.15,
+                  "n": 2,
+                  "side": "left",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 25.7,
+                  "y": 42.14,
+                  "w": 7.51,
+                  "h": 1.51,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 35.08,
+                  "y": 34.03,
+                  "w": 2.26,
+                  "h": 9.43,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 38.46,
+                  "y": 38.56,
+                  "w": 3,
+                  "h": 6.79,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "chip",
+                  "x": 30.58,
+                  "y": 48.56,
+                  "w": 6.76,
+                  "h": 4.52,
+                  "side": "top",
+                  "n": 8
+                },
+                {
+                  "k": "small",
+                  "x": 24.2,
+                  "y": 47.99,
+                  "w": 3,
+                  "h": 4.91,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "chip",
+                  "x": 29.27,
+                  "y": 57.8,
+                  "w": 9.75,
+                  "h": 4.53,
+                  "side": "top",
+                  "n": 8
+                },
+                {
+                  "k": "small",
+                  "x": 24.58,
+                  "y": 61.76,
+                  "w": 2.62,
+                  "h": 1.7,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "chip",
+                  "x": 45.22,
+                  "y": 42.9,
+                  "w": 9.94,
+                  "h": 8.49,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "chip",
+                  "x": 63.04,
+                  "y": 42.9,
+                  "w": 9.76,
+                  "h": 8.86,
+                  "side": "top",
+                  "n": 8,
+                  "t": "PCF8574"
+                },
+                {
+                  "k": "small",
+                  "x": 57.6,
+                  "y": 43.65,
+                  "w": 3.19,
+                  "h": 3.59,
+                  "n": 4,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 74.3,
+                  "y": 51.01,
+                  "w": 2.81,
+                  "h": 1.51,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 60.23,
+                  "y": 55.54,
+                  "w": 2.62,
+                  "h": 1.7,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 63.98,
+                  "y": 55.54,
+                  "w": 10.13,
+                  "h": 1.7,
+                  "n": 3,
+                  "side": "left"
+                },
+                {
+                  "k": "capacitor",
+                  "x": 51.03,
+                  "y": 57.99,
+                  "w": 7.13,
+                  "h": 7.17
+                },
+                {
+                  "k": "block",
+                  "x": 10.13,
+                  "y": 33.46,
+                  "w": 3.19,
+                  "h": 3.78,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "block",
+                  "x": 10.13,
+                  "y": 51.39,
+                  "w": 3.19,
+                  "h": 3.96,
+                  "c": "#C9CFD3"
+                },
+                {
+                  "k": "round",
+                  "x": 3,
+                  "y": 36.86,
+                  "w": 15.95,
+                  "h": 15.28,
+                  "c": "#7A3B30"
+                },
+                {
+                  "k": "round",
+                  "x": 4.5,
+                  "y": 38.56,
+                  "w": 12.95,
+                  "h": 12.07,
+                  "c": "#8F4A3C"
+                },
+                {
+                  "k": "block",
+                  "x": 9.38,
+                  "y": 39.69,
+                  "w": 4.32,
+                  "h": 10.19,
+                  "c": "#D9B45B"
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 56.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K6",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 56.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 58.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K5",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 58.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 60.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K4",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 60.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 62.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K3",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 62.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 64.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K2",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 64.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "led",
+                  "x": 2.25,
+                  "y": 66.1,
+                  "w": 3,
+                  "h": 1.32,
+                  "t": "K1",
+                  "c": "red"
+                },
+                {
+                  "k": "small",
+                  "x": 6.19,
+                  "y": 66.1,
+                  "w": 2.63,
+                  "h": 1.32
+                },
+                {
+                  "k": "chip",
+                  "x": 93.25,
+                  "y": 25.92,
+                  "w": 4.69,
+                  "h": 5.09,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 93.62,
+                  "y": 20.07,
+                  "w": 3.75,
+                  "h": 2.07,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 89.87,
+                  "y": 24.22,
+                  "w": 1.87,
+                  "h": 3.02,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 99.44,
+                  "y": 26.1,
+                  "w": 2.81,
+                  "h": 3.59,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 103.19,
+                  "y": 20.07,
+                  "w": 8.07,
+                  "h": 2.07,
+                  "n": 5,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 105.63,
+                  "y": 26.1,
+                  "w": 4.5,
+                  "h": 1.89,
+                  "n": 2,
+                  "side": "top",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 107.5,
+                  "y": 29.5,
+                  "w": 2.07,
+                  "h": 3.02,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 113.51,
+                  "y": 19.69,
+                  "w": 1.87,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 117.26,
+                  "y": 19.69,
+                  "w": 1.88,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 120.83,
+                  "y": 19.69,
+                  "w": 1.87,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 124.39,
+                  "y": 19.69,
+                  "w": 1.88,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 128.33,
+                  "y": 19.69,
+                  "w": 1.88,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 131.89,
+                  "y": 19.69,
+                  "w": 1.88,
+                  "h": 2.45,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "chip",
+                  "x": 115.95,
+                  "y": 23.84,
+                  "w": 4.5,
+                  "h": 8.11,
+                  "side": "left",
+                  "n": 7
+                },
+                {
+                  "k": "regulator",
+                  "x": 124.58,
+                  "y": 23.84,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "regulator",
+                  "x": 128.52,
+                  "y": 23.84,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "regulator",
+                  "x": 124.58,
+                  "y": 28.56,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "regulator",
+                  "x": 128.52,
+                  "y": 28.56,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "small",
+                  "x": 134.15,
+                  "y": 30.63,
+                  "w": 3.37,
+                  "h": 3.02,
+                  "n": 2,
+                  "side": "top",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "plug",
+                  "x": 107.5,
+                  "y": 36.86,
+                  "w": 14.08,
+                  "h": 6.79,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 113.13,
+                  "y": 35.16,
+                  "w": 3.01,
+                  "h": 1.51
+                },
+                {
+                  "k": "small",
+                  "x": 113.51,
+                  "y": 48.75,
+                  "w": 2.63,
+                  "h": 3.2,
+                  "n": 2,
+                  "side": "left"
+                },
+                {
+                  "k": "frame",
+                  "x": 78.8,
+                  "y": 37.8,
+                  "w": 27.77,
+                  "h": 27.74
+                },
+                {
+                  "k": "frame",
+                  "x": 81.99,
+                  "y": 46.29,
+                  "w": 21.39,
+                  "h": 10.95
+                },
+                {
+                  "k": "plug",
+                  "x": 61.73,
+                  "y": 58.56,
+                  "w": 13.13,
+                  "h": 5.66,
+                  "side": "bottom",
+                  "n": 4
+                },
+                {
+                  "k": "header",
+                  "x": 125.52,
+                  "y": 57.8,
+                  "w": 4.31,
+                  "h": 16.04,
+                  "side": "left",
+                  "n": 8
+                },
+                {
+                  "k": "header",
+                  "x": 141.46,
+                  "y": 57.42,
+                  "w": 2.44,
+                  "h": 16.23,
+                  "side": "left",
+                  "n": 8
+                },
+                {
+                  "k": "header",
+                  "x": 132.27,
+                  "y": 58.56,
+                  "w": 6.19,
+                  "h": 11.69,
+                  "side": "left",
+                  "n": 8
+                },
+                {
+                  "k": "capacitor",
+                  "x": 110.51,
+                  "y": 57.8,
+                  "w": 6.56,
+                  "h": 6.79
+                },
+                {
+                  "k": "capacitor",
+                  "x": 130.02,
+                  "y": 75.16,
+                  "w": 6.94,
+                  "h": 6.98
+                },
+                {
+                  "k": "capacitor",
+                  "x": 132.27,
+                  "y": 93.84,
+                  "w": 7.32,
+                  "h": 7.17
+                },
+                {
+                  "k": "regulator",
+                  "x": 112.2,
+                  "y": 65.92,
+                  "w": 6.94,
+                  "h": 8.49,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 120.83,
+                  "y": 58.93,
+                  "w": 2.81,
+                  "h": 6.8,
+                  "n": 4,
+                  "side": "left"
+                },
+                {
+                  "k": "small",
+                  "x": 119.89,
+                  "y": 67.99,
+                  "w": 3.75,
+                  "h": 2.26,
+                  "n": 2,
+                  "side": "top",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 144.47,
+                  "y": 60.07,
+                  "w": 1.87,
+                  "h": 3.01,
+                  "n": 2
+                },
+                {
+                  "k": "inductor",
+                  "x": 126.08,
+                  "y": 82.52,
+                  "w": 9,
+                  "h": 8.11
+                },
+                {
+                  "k": "small",
+                  "x": 138.84,
+                  "y": 77.8,
+                  "w": 3.94,
+                  "h": 6.42,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 137.52,
+                  "y": 86.48,
+                  "w": 3.38,
+                  "h": 1.7
+                },
+                {
+                  "k": "chip",
+                  "x": 125.14,
+                  "y": 92.9,
+                  "w": 4.69,
+                  "h": 6.79,
+                  "side": "top",
+                  "n": 4
+                },
+                {
+                  "k": "small",
+                  "x": 126.45,
+                  "y": 101.2,
+                  "w": 6.2,
+                  "h": 3.96,
+                  "c": "#1D2124"
+                },
+                {
+                  "k": "small",
+                  "x": 135.27,
+                  "y": 105.73,
+                  "w": 3.38,
+                  "h": 1.51,
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "chip",
+                  "x": 113.13,
+                  "y": 84.78,
+                  "w": 7.51,
+                  "h": 8.3,
+                  "side": "top",
+                  "n": 8
+                },
+                {
+                  "k": "regulator",
+                  "x": 112.38,
+                  "y": 78.56,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "regulator",
+                  "x": 117.82,
+                  "y": 78.56,
+                  "w": 2.44,
+                  "h": 2.64
+                },
+                {
+                  "k": "small",
+                  "x": 110.13,
+                  "y": 79.31,
+                  "w": 1.5,
+                  "h": 2.27
+                },
+                {
+                  "k": "small",
+                  "x": 121.01,
+                  "y": 76.29,
+                  "w": 5.26,
+                  "h": 1.51,
+                  "n": 2,
+                  "side": "left",
+                  "c": "#B08D5F"
+                },
+                {
+                  "k": "small",
+                  "x": 115.2,
+                  "y": 96.29,
+                  "w": 3.19,
+                  "h": 2.64,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 120.26,
+                  "y": 97.8,
+                  "w": 3,
+                  "h": 2.64,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 115.01,
+                  "y": 103.27,
+                  "w": 3.38,
+                  "h": 2.65,
+                  "n": 2,
+                  "side": "top"
+                },
+                {
+                  "k": "small",
+                  "x": 121.76,
+                  "y": 84.22,
+                  "w": 1.88,
+                  "h": 2.64
+                },
+                {
+                  "k": "button",
+                  "x": 108.26,
+                  "y": 96.86,
+                  "w": 5.25,
+                  "h": 6.79,
+                  "t": "S1"
+                },
+                {
+                  "k": "button",
+                  "x": 108.26,
+                  "y": 107.24,
+                  "w": 5.25,
+                  "h": 6.79,
+                  "t": "S2"
+                },
+                {
+                  "k": "usb_c",
+                  "x": 114.63,
+                  "y": 108.18,
+                  "w": 8.63,
+                  "h": 9.06,
+                  "side": "bottom"
+                },
+                {
+                  "k": "relay",
+                  "x": 0,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K1"
+                },
+                {
+                  "k": "relay",
+                  "x": 18.39,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K2"
+                },
+                {
+                  "k": "relay",
+                  "x": 38.09,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K3"
+                },
+                {
+                  "k": "relay",
+                  "x": 57.04,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K4"
+                },
+                {
+                  "k": "relay",
+                  "x": 75.61,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K5"
+                },
+                {
+                  "k": "relay",
+                  "x": 92.87,
+                  "y": 70.82,
+                  "w": 16.32,
+                  "h": 19.81,
+                  "c": "#1D2022",
+                  "t": "K6"
+                },
+                {
+                  "k": "block",
+                  "x": 10.32,
+                  "y": 107.24,
+                  "w": 95.68,
+                  "h": 11.69,
+                  "c": "#F08A24"
+                },
+                {
+                  "k": "block",
+                  "x": 10.69,
+                  "y": 111.76,
+                  "w": 94.94,
+                  "h": 0.38,
+                  "c": "#A85B10"
+                },
+                {
+                  "k": "pads",
+                  "x": 10.09,
+                  "y": 108.37,
+                  "w": 95.94,
+                  "h": 3,
+                  "n": 18,
+                  "c": "#3A1F07"
+                },
+                {
+                  "k": "block",
+                  "x": 125.52,
+                  "y": 107.99,
+                  "w": 16.88,
+                  "h": 20.38,
+                  "c": "#3FA462"
+                },
+                {
+                  "k": "pads",
+                  "x": 130.75,
+                  "y": 113.27,
+                  "w": 10.6,
+                  "h": 6,
+                  "n": 2,
+                  "c": "#12241A"
+                },
+                {
+                  "k": "block",
+                  "x": 125.7,
+                  "y": 122.33,
+                  "w": 16.51,
+                  "h": 0.57,
+                  "c": "#24613B"
+                }
+              ],
+              "holes": [
+                [
+                  81.24,
+                  39.88,
+                  3
+                ],
+                [
+                  104.88,
+                  39.88,
+                  3
+                ],
+                [
+                  81.24,
+                  63.08,
+                  3
+                ],
+                [
+                  104.88,
+                  63.08,
+                  3
+                ],
+                [
+                  12.6,
+                  111.5,
+                  3
+                ]
+              ],
+              "rows": {
+                "RS485": "screw",
+                "inputs": "screw",
+                "sensors and DAC": "screw",
+                "analog": "screw",
+                "relays": "screw",
+                "P3": "bare",
+                "OLED": "socket",
+                "P4": "bare",
+                "supply": "screw"
+              },
+              "ring": "none",
+              "print": [
+                [
+                  52.53,
+                  94.59,
+                  "KC868-A6-V1.3",
+                  2.4
+                ],
+                [
+                  49.16,
+                  97.8,
+                  "Designed By",
+                  2
+                ],
+                [
+                  62.48,
+                  98.18,
+                  "KINCONY",
+                  3.2
+                ],
+                [
+                  82.86,
+                  52.52,
+                  "OLED0.9-SS1306",
+                  2.4
+                ],
+                [
+                  89.43,
+                  43.95,
+                  "GND",
+                  1.4,
+                  -90
+                ],
+                [
+                  91.97,
+                  43.59,
+                  "3V3",
+                  1.4,
+                  -90
+                ],
+                [
+                  94.51,
+                  43.95,
+                  "SCL",
+                  1.4,
+                  -90
+                ],
+                [
+                  97.05,
+                  43.95,
+                  "SDA",
+                  1.4,
+                  -90
+                ],
+                [
+                  53.85,
+                  57.42,
+                  "3V3",
+                  1.4,
+                  -90
+                ],
+                [
+                  55.75,
+                  57.42,
+                  "GND",
+                  1.4,
+                  -90
+                ],
+                [
+                  57.65,
+                  57.42,
+                  "SCL",
+                  1.4,
+                  -90
+                ],
+                [
+                  59.55,
+                  57.42,
+                  "SDA",
+                  1.4,
+                  -90
+                ],
+                [
+                  110.63,
+                  47.53,
+                  "GND",
+                  1.4,
+                  -90
+                ],
+                [
+                  113.23,
+                  47.17,
+                  "3V3",
+                  1.4,
+                  -90
+                ],
+                [
+                  115.83,
+                  47.85,
+                  "IO12",
+                  1.4,
+                  -90
+                ],
+                [
+                  118.43,
+                  47.85,
+                  "IO13",
+                  1.4,
+                  -90
+                ],
+                [
+                  125.71,
+                  107.42,
+                  "GND",
+                  1.6
+                ],
+                [
+                  131.16,
+                  107.42,
+                  "12V",
+                  1.6
+                ],
+                [
+                  110.19,
+                  96.29,
+                  "S1",
+                  1.3
+                ],
+                [
+                  110.05,
+                  106.67,
+                  "S2",
+                  1.3
+                ],
+                [
+                  144.28,
+                  65.73,
+                  "CS",
+                  1.4
+                ],
+                [
+                  144.28,
+                  67.71,
+                  "CK",
+                  1.4
+                ],
+                [
+                  144.28,
+                  69.69,
+                  "SI",
+                  1.4
+                ],
+                [
+                  144.28,
+                  71.67,
+                  "SO",
+                  1.4
+                ],
+                [
+                  144.28,
+                  73.65,
+                  "GD",
+                  1.4
+                ],
+                [
+                  9.57,
+                  57.42,
+                  "6",
+                  1.4
+                ],
+                [
+                  9.57,
+                  59.42,
+                  "5",
+                  1.4
+                ],
+                [
+                  9.57,
+                  61.42,
+                  "4",
+                  1.4
+                ],
+                [
+                  9.57,
+                  63.42,
+                  "3",
+                  1.4
+                ],
+                [
+                  9.57,
+                  65.42,
+                  "2",
+                  1.4
+                ],
+                [
+                  9.57,
+                  67.42,
+                  "1",
+                  1.4
+                ]
+              ]
+            }
+          },
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "note": {
+            "tr": "Klemens adları üreticinin V1.3 devre şemasındandır; bağlamadan önce karttaki yazıyla karşılaştırın. Ölçü dışarı taşan parçaları da içerir, kart 148 × 106 mm.",
+            "en": "The terminal names come from the vendor’s circuit diagram of V1.3: compare them with the print on the board before wiring. The size includes parts that stand out; the board is 148 × 106 mm."
+          }
+        }
+      ],
+      "driver": "otc-node",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Karttaki programda OTCenter düğüm kitaplığı olmalıdır. Kartta Tasmota yüklüyse Tasmota sürücüsü seçilir.",
+            "en": "The program on the board has to contain the OTCenter node library. For a board with Tasmota choose the Tasmota driver."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified"
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Karttan yalnızca derlenmiş program okunabilir. Kaynak kodu geri alınamaz; proje klasörünü izletin, her değişiklik geçmişe yazılır.",
+            "en": "Only the compiled program can be read from the board, never the source. Let OTCenter watch the project folder; it records every change."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
+            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Flash belleğin tamamı esptool ile USB üzerinden okunur, dosya OTCenter’da saklanır. Flash şifreliyse okunan içerik başka kartta çalışmaz.",
+            "en": "esptool reads the whole flash over USB and OTCenter keeps the file. If the flash is encrypted, its content does not run on another board."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Kart, ekranını ağ üzerinden göstermez.",
+            "en": "The board does not show a screen over the network."
+          }
+        }
+      ]
+    }
+  ]
+}

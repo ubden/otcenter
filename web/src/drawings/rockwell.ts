@@ -75,12 +75,16 @@ const lampGrid = (
     })
     .join('')
 
-/** Lamps of inputs or outputs with their numbers; never lit. */
-const pointLamps = (x: number, y: number, pitch: number, count: number, first = 0) =>
+/** Lamps of inputs or outputs with their numbers. */
+const pointLamps = (x: number, y: number, pitch: number, count: number, side?: 'in' | 'out', first = 0) =>
   each(
     count,
     (i) =>
-      led(x + i * pitch, y, false, 'yellow', { w: Math.min(1.9, pitch * 0.55), h: 1.2 }) +
+      led(x + i * pitch, y, false, 'yellow', {
+        w: Math.min(1.9, pitch * 0.55),
+        h: 1.2,
+        io: side && [side, first + i],
+      }) +
       label(x + i * pitch, y + 2.9, String(first + i), {
         size: Math.min(1.7, pitch * 0.5),
         color: DIM,
@@ -340,9 +344,9 @@ function micrologix1500(s: Scene, di: number, dq: number) {
     box(cpu + 1, y, w - cpu - 3, mid, { fill: ML_FACE, r: 1 }) +
     recess(cpu + 6, y + 6, w - cpu - 13, mid - 12, PIT) +
     label(cpu + 10, y + 13, 'IN', { size: 2.2, color: INK, weight: 600 }) +
-    pointLamps(cpu + 20, y + 12.2, 6.4, di) +
+    pointLamps(cpu + 20, y + 12.2, 6.4, di, 'in') +
     label(cpu + 10, y + 23, 'OUT', { size: 2.2, color: INK, weight: 600 }) +
-    pointLamps(cpu + 20, y + 22.2, 6.4, dq) +
+    pointLamps(cpu + 20, y + 22.2, 6.4, dq, 'out') +
     line(cpu + 9, y + 30, w - 10, y + 30, '#FFFFFF', 0.25, 0.25) +
     lampGrid(cpu + 12, y + 38, 3, 29, 9, param<string[]>('leds', []), lamps, { size: 2.6 })
   )
@@ -387,11 +391,11 @@ const micrologix: Template = (s) => {
       miniDin(13, cy + 1, 5.6) +
       label(13, cy + 11.6, 'COMM', { size: 1.9, color: DIM, anchor: 'middle' }) +
       label(lx, 24, 'IN', { size: 2.1, color: INK, weight: 600 }) +
-      pointLamps(lx + 7, 23.3, lp, di) +
+      pointLamps(lx + 7, 23.3, lp, di, 'in') +
       label(lx, cy + 2, name, { size: 4.6, color: INK, weight: 600 }) +
       label(lx, cy + 6.4, model.order_code ?? '', { size: 2.3, color: DIM }) +
       label(lx, h - 21, 'OUT', { size: 2.1, color: INK, weight: 600 }) +
-      pointLamps(lx + 7, h - 21.7, lp, dq) +
+      pointLamps(lx + 7, h - 21.7, lp, dq, 'out') +
       recess(w - 25, 20.5, 19, h - 41, PIT) +
       lampGrid(w - 21.6, 26, 1, 17, (h - 52) / 3, leds, lamps, { size: 2.2 })
     )
@@ -415,9 +419,9 @@ const micrologix: Template = (s) => {
     const ww = w - 5 - wx
     const cols = di > 14 ? 12 : Math.min(di, 7)
     const lp = Math.min(4.6, (ww - 7) / cols)
-    const rows = (count: number, y: number) =>
+    const rows = (count: number, y: number, side: 'in' | 'out') =>
       each(Math.ceil(count / cols), (r) =>
-        pointLamps(wx + 5, y + r * 5, lp, Math.min(cols, count - r * cols), r * cols),
+        pointLamps(wx + 5, y + r * 5, lp, Math.min(cols, count - r * cols), side, r * cols),
       )
     return (
       base +
@@ -429,9 +433,9 @@ const micrologix: Template = (s) => {
       label(mx + mw / 2, cy + 1, 'MEMORY / RTC', { size: 2, color: DIM, anchor: 'middle', max: mw - 5 }) +
       recess(wx, 21.6, ww, h - 43.2, PIT) +
       label(wx + 2, 25.2, 'IN', { size: 1.8, color: INK, weight: 600 }) +
-      rows(di, 27.6) +
+      rows(di, 27.6, 'in') +
       label(wx + 2, 40.2, 'OUT', { size: 1.8, color: INK, weight: 600 }) +
-      rows(dq, 42.6) +
+      rows(dq, 42.6, 'out') +
       line(wx + 2, 53, wx + ww - 2, 53, '#FFFFFF', 0.25, 0.25) +
       lampGrid(wx + 4, 57.4, 2, ww / 2, 5.6, leds, lamps, { size: 2.1 })
     )
@@ -456,9 +460,9 @@ const micrologix: Template = (s) => {
         label(41.5, 50, 'CH 2', { size: 1.9, color: INK, anchor: 'middle' })
       : '') +
     label(dx - 1, 22.9, 'IN', { size: 1.7, color: INK, anchor: 'end', weight: 600 }) +
-    pointLamps(dx + 2, 21.6, lp, di) +
+    pointLamps(dx + 2, 21.6, lp, di, 'in') +
     label(dx - 1, h - 21.7, 'OUT', { size: 1.7, color: INK, anchor: 'end', weight: 600 }) +
-    pointLamps(dx + 2, h - 23.6, lp, dq) +
+    pointLamps(dx + 2, h - 23.6, lp, dq, 'out') +
     lcd(dx, dy, dw, dh, [name, '', mode(lamps)], lamps.power, big ? { back: '#3C78C8', ink: '#F4F8FF' } : {}) +
     (big
       ? cursorPad(dx + dw + 17, 38, 7, keys) +
@@ -551,7 +555,7 @@ const micro800: Template = ({ w, h, model, lamps, param }) => {
       : '') +
     (x0 - px > 36 ? vents(px + 20, 26, x0 - px - 24, h - 52, 9) : '') +
     label(x0 + 1, 18.8, name, { size: 2.7, color: INK, weight: 600 }) +
-    pointLamps(x0 + 18 > w - 6 - di * lamps0 ? w - 4 - di * lamps0 : x0 + 18, 17.4, lamps0, di) +
+    pointLamps(x0 + 18 > w - 6 - di * lamps0 ? w - 4 - di * lamps0 : x0 + 18, 17.4, lamps0, di, 'in') +
     each(plugins, (i) => {
       const x = x0 + i * pw
       return (
@@ -567,7 +571,7 @@ const micro800: Template = ({ w, h, model, lamps, param }) => {
         })
       )
     }) +
-    pointLamps(w - 4 - dq * lamps0, h - 21, lamps0, dq)
+    pointLamps(w - 4 - dq * lamps0, h - 21, lamps0, dq, 'out')
   )
 }
 
@@ -619,12 +623,13 @@ function ioColumn(x: number, y: number, w: number, h: number, name: string, poin
   const window = wide ? 16 : 19.4
   const start = window + 9.2
   const count = Math.floor((h - start - 7) / 5)
+  const side = name.endsWith('IN') ? 'in' : name.endsWith('OUT') ? 'out' : undefined
   return (
     cover(x, y, w, h, '#44494D', 1) +
     label(x + w / 2, y + 4.4, name, { size: 2.3, color: INK, anchor: 'middle', weight: 600, max: w - 3 }) +
     recess(x + 1.6, y + 6.4, w - 3.2, window, PIT) +
     each(Math.ceil(points / cols), (r) =>
-      pointLamps(x + 3 + dx / 2, y + (wide ? 10 : 8.8) + r * dy, dx, Math.min(cols, points - r * cols), r * cols),
+      pointLamps(x + 3 + dx / 2, y + (wide ? 10 : 8.8) + r * dy, dx, Math.min(cols, points - r * cols), side, r * cols),
     ) +
     group(
       x + w / 2 + 8,

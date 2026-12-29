@@ -216,8 +216,8 @@ function fxBody({ w, h }: Scene, look: FxLook, top: string[], bottom: string[]) 
   )
 }
 
-/** Input or output lamps in groups of eight. They are never lit: their state is not read. */
-function ioLamps(x: number, y: number, w: number, count: number, name: string, look: FxLook) {
+/** Input or output lamps in groups of eight, numbered in octal. */
+function ioLamps(x: number, y: number, w: number, count: number, name: 'IN' | 'OUT', look: FxLook) {
   const groups = Math.ceil(count / 8)
   const perRow = Math.max(1, Math.min(groups, Math.floor((w - 5.5) / 20)))
   const gw = Math.min((w - 5.5) / perRow, 29)
@@ -240,7 +240,7 @@ function ioLamps(x: number, y: number, w: number, count: number, name: string, l
         (i % 8
           ? ''
           : label(gx + 1.8, cy + 0.55, g ? `${g.toString(8)}0` : '', { size: 1.5, color: look.ink, anchor: 'end' })) +
-        led(gx + 3.4 + (i % 8) * pitch, cy, false, 'red', { r, off: look.lens })
+        led(gx + 3.4 + (i % 8) * pitch, cy, false, 'red', { r, off: look.lens, io: [name === 'IN' ? 'in' : 'out', i] })
       )
     })
   )
@@ -325,6 +325,7 @@ function fxNarrow(s: Scene, look: FxLook, leds: string[], panel: string) {
           led(x + sw / 2 + ((k % 8) - 3.5) * lens, 37.6 + Math.floor(k / 8) * 1.9, false, 'red', {
             r: lens * 0.33,
             off: look.lens,
+            io: [input ? 'in' : 'out', (i % half) * 16 + k],
           }),
         ) +
         pinSocket(x, 42.6, sw, h - 53, 20)
@@ -542,6 +543,7 @@ const fx5uc: Template = (s) => {
           led(x + sw / 2 + ((k % 8) - 3.5) * lens, 41.4 + Math.floor(k / 8) * 1.8, false, 'green', {
             r: lens * 0.32,
             off: GREEN_LENS,
+            io: [input ? 'in' : 'out', (i % half) * 16 + k],
           }),
         ) +
         (spring
@@ -1126,7 +1128,11 @@ const mxF: Template = ({ w, h, model, lamps, param }) => {
       return (
         label(x + 6, 18.4, i ? 'OUT' : 'IN', { size: 2.3, color: INK, anchor: 'middle', weight: 600 }) +
         each(16, (k) =>
-          led(x + 1.4 + (k % 8) * 1.32, 21 + Math.floor(k / 8) * 2.2, false, 'green', { r: 0.45, off: GREEN_LENS }),
+          led(x + 1.4 + (k % 8) * 1.32, 21 + Math.floor(k / 8) * 2.2, false, 'green', {
+            r: 0.45,
+            off: GREEN_LENS,
+            io: [i ? 'out' : 'in', k],
+          }),
         ) +
         pinSocket(x, 27.4, 12, h - 34, 20)
       )

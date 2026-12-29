@@ -7,6 +7,13 @@ export function areaOptions(areas: Area[], parent: string | null = null, depth =
     .flatMap((area) => [{ area, depth }, ...areaOptions(areas, area.id, depth + 1)])
 }
 
+/** The way from the plant down to an area, both included. */
+export function trail(areas: Area[], id: string): Area[] {
+  const area = areas.find((a) => a.id === id)
+  if (!area) return []
+  return [...(area.parent_id ? trail(areas, area.parent_id) : []), area]
+}
+
 /** The area itself and everything below it. */
 export function within(areas: Area[], id: string): Set<string> {
   const out = new Set([id])

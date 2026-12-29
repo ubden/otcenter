@@ -2,7 +2,9 @@
 
 Denetim: 2026-12-29, ikinci okuma. ASCII çerçeve, komutlar, sınırlar, hata kodları ve 53 yerleşimi EK1 ve FACON ile; R/M numaraları ve bitleri R/M ile, R4049 kodları ayrıca DON ile; port, kip ve bağlantı sayısı ETH, CBEH, CBES ile; ikili çerçeve ve komutlar M-BIN ile; M yazmaçları M-REG sayfasının ham metniyle karşılaştırıldı; bütün LRC ve CRC değerleri yeniden hesaplandı. Gerçek cihaz kullanılmadı. B1 sürücü listesi, FBs-W2C ve parola istemi sayfası yeniden açılmadı.
 
-Hedef: FATEK PLC'leri yalnız okuyan sürücü ile benzeticisi. Okuma tarihi: 2026-12-29. Gerçek cihazda hiçbir şey denenmedi; bu nota dayanan kanıt düzeyi en çok `documented` olabilir.
+Sürücü incelemesi: 2026-12-29. EK1, M-BIN, R/M, DON3, ETH ve M-REG yeniden açıldı ve kodla karşılaştırıldı. Eklenenler: acil durdurmada kip (4.1), sistem sağlaması bitleri (4.3), B1'in sürüm hanesi (3.1), yinelenen yanıt (2.1).
+
+Hedef: FATEK PLC'leri yalnız okuyan sürücü ile benzeticisi. Okuma tarihi: 2026-12-29. Gerçek cihazda hiçbir şey denenmedi; bu nota dayanan kanıt düzeyi en çok `documented` olabilir. Sürücü (`fatek`) ve benzeticisi 2026-12-29'da yazıldı; benzeticiye karşı sınanan kimlik, sağlık ve G/Ç okuma `simulated` sayılır.
 
 Bu dosyanın adında "xgt" geçse de içerik yalnız FATEK'tir. LS ELECTRIC XGT notu ayrıdır: `ls-xgt.md`.
 
@@ -31,7 +33,7 @@ EK1 s.6, 17, 18 ve FACON s.17 sayfa görüntüsü olarak da görüldü; öbür t
 
 **Seri hat.** Varsayılan 9600, 7 veri biti, çift eşlik, 1 dur biti [Ü FBs bölüm 12]. Port 0 yalnız FATEK konuşur; port 1–4 Modbus'a çevrilmiş olabilir [Ü]. İlk sürüm yalnız Ethernet.
 
-**Aile seçimi.** Sürücü aileyi kullanıcıdan alır: `ascii` (FB/FBs/B1) ya da `binary` (M). Yanlış protokolü sırayla deneyerek bulmak yalnız tek bir 40 isteğiyle yapılabilir; cihazın yabancı çerçeveye tepkisi belgede yoktur [B].
+**Aile seçimi.** Sürücü aileyi kullanıcıdan alır, `series` seçeneği: `fbs`, `b1` (ikisi de ASCII) ya da `m` (ikili). Boşsa ASCII konuşur ve ailesi "FBs/B1" gösterilir; FBs model adı yalnız `fbs` seçilince verilir. Yanlış protokolü sırayla deneyerek bulmak yalnız tek bir 40 isteğiyle yapılabilir; cihazın yabancı çerçeveye tepkisi belgede yoktur [B].
 
 ## 2. Çerçeve
 ### 2.1 FB, FBs, B1: ASCII [Ü EK1 s.1-1..1-3]
@@ -48,6 +50,7 @@ EK1 s.6, 17, 18 ve FACON s.17 sayfa görüntüsü olarak da görüldü; öbür t
 - Onaltılık harfler büyüktür. Yazmaç değeri 4 karakter, yüksek hane önce; 32 bitlik değer 8 karakter.
 - Uzunluk alanı yoktur: TCP akışında `02`'den `03`'e kadar oku. En uzun yanıt yaklaşık 509 bayttır.
 - **Yanıt eşleme:** sıra numarası yoktur. LRC, istasyon ve komut tutmalı; aynı anda tek istek. Zaman aşımından sonra bağlantıyı kapat, yoksa geç gelen yanıt sonraki isteğe karışır [B]. JF aynı denetimleri yapar: STX, ETX, en az 8 bayt, LRC, istasyon, komut [K].
+- **Yanıt adresi tekrarlamaz:** aynı adette iki 44 isteğinin (ör. önce X, sonra Y) yanıtları birbirinden ayırt edilemez. İstekten önce bağlantıda bekleyen bayt varsa sürücü hata verir ve bağlantıyı kapatır. İstek gittikten sonra gelen yinelenmiş bir yanıt yine de fark edilemez; protokolde bunu gösteren bir alan yoktur.
 - **İstisna:** 4E yanıtı isteğin aynısıdır, hata karakteri yoktur [Ü].
 - Zaman aşımı: modülün 300 ms beklemesinden uzun olmalı; öneri 3 sn, en çok 2 yineleme [B]. JF 5 sn kullanır [K].
 
@@ -103,7 +106,7 @@ Adres biçimi: ayrık 5 karakter (`M1912`), 16 bit yazmaç 6 karakter (`R04049`,
 | 7–28 | Çift bayt: DI, DO, AI, AO, M, S, L, R, D, zamanlayıcı, sayıcı adetleri |
 | 29–64 | ayrılmış |
 
-- `firmware` = "V4.0x" gibi, son hane bilinmediğini gösterecek biçimde. STATUS4'ün üst hanesi 3 ise aile FB, 4 ve üstü ise FBs/B1 [B].
+- `firmware` = "V4.0x" gibi, son hane bilinmediğini gösterecek biçimde. STATUS4'ün üst hanesi 3 ise aile FB, 4 ve üstü ise FBs/B1 [B]. B1'in STATUS4 değeri belgelenmemiştir: kullanıcı `b1` seçmişse aile B1 kalır, başka bir hane de FB sayılmaz. 4'ün altında özel yazmaçlar okunmaz.
 - STATUS3 = 3 ve üstü için FBs'te R4167 kullanılır.
 
 **R4167, FBs modeli** [Ü R/M s.2-18]. Alt bayt: 0=10, 1=14, 2=20, 3=24, 4=32, 5=40, 6=60 nokta, 7=44 (yalnız MN). Üst bayt: 0 MA, 1 MC, 2 MN. Örnek `0102` → "FBs-20MC". Çıkış türü (röle, transistör) ve besleme okunamaz; tam sipariş kodu üretme.
@@ -130,12 +133,13 @@ Adres biçimi: ayrık 5 karakter (`M1912`), 16 bit yazmaç 6 karakter (`R04049`,
 | 2 | program sağlama hatası | aynı | Fault | Program sağlaması bozuk | Program checksum error |
 | 3 | bellek paketi kullanılıyor | SD kart takılı | Info | Bellek kartı takılı | Memory card in use |
 | 4 | WDT zaman aşımı | aynı | Fault | Bekçi zamanlayıcı aştı | Watchdog timeout |
-| 5 | kimlik (ID) ayarlı | **çelişkili**, bölüm 9 | Info | Program kimliği ayarlı | Program ID set |
+| 5 | kimlik (ID) ayarlı | **çelişkili**, bölüm 9 | Info | Kimlik (ID) ayarlı | An ID is set |
 | 6 | acil durdurma | aynı | Fault | Acil durdurma etkin | Emergency stop active |
 | 7 | ayrılmış | ayrılmış | — | — | — |
 
 STATUS2: FACON'da kapasite kodu (`FF` FB 8K, `53` FBE 8K, `54` FBE 13K, `55` FBN 8K, `56` FBN 13K); FBs'te ayrılmış. STATUS3 ayrılmış.
 `RunMode`: bit0=1 → `Run`, 0 → `Stop`. Başka kip yoktur.
+**Acil durdurma:** M1912 (M'de M9120) PLC'yi durdurur ama STOP kipine geçirmez [Ü R/M s.2-3; M-REG "PLC Stop"]. RUN biti bu durumda programın çalıştığını kanıtlamaz: STATUS1 bit 6, R4139 bit 7, M1912 ya da CPU_STATUS bit 7 kuruluysa kip `Unknown`, sonuç Fault olur ve tarama süresi gösterilmez. Bit 0 = 0 ise kip yine `Stop`tur.
 
 ### 4.2 FBs özel yazmaçları [Ü R/M s.2-3..2-18; DON s.H8-3]
 Tek 48 isteğiyle okunur: R4049, R4136, R4137, R4138, R4139, R4157, R4167 (bölüm 5, örnek 4).
@@ -164,7 +168,7 @@ FB/FBE/FBN'de bu yazmaçlar doğrulanmadı: orada yalnız 40 ve 53 kullan.
 ### 4.3 M serisi özel yazmaçları [Ü M-REG]
 46 ile R35360'tan 7 yazmaç okunur.
 - **R35360** (8A20) hata bitleri: 0 genişleme modülü algılama, 1 modül yapılandırma dosyası, 2 modül sayısı projeden farklı, 3 G/Ç noktası fazla, 4 geçersiz bellek kartı, 5 kart işlem hatası, 6 PLC kimliği ≠ program kimliği, 7 hareket kuyruğu, 8 hareket taşması, 9 hareket acil durdurma, 10 deneme çalıştırmasında güç kesilmesi. Hepsi Fault; 4, 5 ve 10 Warning [ağırlıklar B].
-- **R35361** alt, **R35362** üst sözcük = CPU_STATUS: 0 RUN, 2 sağlama hatası, 3 kart hazır, 4 bekçi nedeniyle yeniden başlama, 6 kimlik koruması, 7 acil durdurma, 8 modül fazla, 9 yığın, 11 uygulama CPU'yu aşıyor, 15 sistem hizmeti hatası, 16 PLC kimliği ayarlı, 17 program kimliği ayarlı, **18 ana program parolası, 19 altprogram parolası, 20 yükleme (upload) parolası, 21 indirme (download) parolası**, 25–29 sağlama hatası ayrıntısı.
+- **R35361** alt, **R35362** üst sözcük = CPU_STATUS: 0 RUN, 2 **sistem** sağlaması hatası (program sağlaması 40'ın bit 2'sindedir), 3 kart hazır, 4 bekçi nedeniyle yeniden başlama, 6 kimlik koruması, 7 acil durdurma, 8 modül fazla, 9 yığın, 11 uygulama CPU'yu aşıyor, 15 sistem hizmeti hatası, 16 PLC kimliği ayarlı, 17 program kimliği ayarlı, **18 ana program parolası, 19 altprogram parolası, 20 yükleme (upload) parolası, 21 indirme (download) parolası**, 25–29 sistem sağlaması hataları. Sayfanın hata tablosu 25–29'u (R35362 / `3E00`) ayrı bir hata olarak verir ve iki hata ışığını da yaktığını yazar; bit 2 kurulu olmasa da Fault'tur.
   Alt/üst sözcük sırası, tek tek verilen maskelerle 32 bitlik listenin karşılaştırılmasından doğrulandı. **Okuma tuzağı:** sayfa R35360 için bit listesi vermez, yalnız maske tablosu verir ve orada ad maskeden **önce** gelir; bir satır kaydırılırsa bütün bitler yanlış olur. Sıra, dört R35361 maskesinin (0010, 0100, 0800, 8000) CPU_STATUS bitleri 4, 8, 11, 15 ile tutmasından kesinleşti.
 - R35368 güç kesilme sayacı; R35370, R35371, R35372 anlık, en uzun, en kısa tarama; R35312–R35317 saat; R35689–R35754 hata dökümü (yerleşimi yok, okuma).
 
@@ -240,8 +244,12 @@ Denetim komut **ve** parametre üzerinde yapılır; liste dışındaki her şey 
 | ASCII | 46, 48 | yalnız R4019, R4025–R4028, R4049, R4057, R4128–R4139, R4157, R4167 | yok |
 | ASCII | 44 | yalnız M1912, M1913, M1924–M1933, M1954 | yok |
 | ASCII | 4E | en çok 16 karakter, yalnız bağlantı sınaması | yok |
+| ASCII | 44 | yalnız okumak için X0–X255, Y0–Y255 (bölüm 10) | yok |
 | İkili (M) | 40 | veri yok | yok |
 | İkili (M) | 46 | yalnız R35312–R35318, R35360–R35372, R35484–R35486, R35687–R35688 | yok |
+| İkili (M) | 44 | yalnız okumak için X0–X1023, Y0–Y1023 (bölüm 10) | yok |
+
+Sürücü bu listenin tamamını kullanmaz, gönderebildiği daha dardır. ASCII: 40, 53, bölüm 5 örnek 4'teki 48 isteği (yalnız o yedi yazmaç, o sırayla), 44 ile `02M1912` (M1912 ve M1913) ve X/Y. M: 40, 46 ile R35360'tan 13 yazmaç ve 44 ile X/Y. ASCII'de 46 ve 4E, M'de 48 ve 4E `Blocked` döner.
 
 Bu komutların hiçbiri oturum, dosya tutamacı ya da kilit açmaz; protokolde böyle bir kavram yoktur [Ü EK1, M-BIN]. Tek kaynak tüketimi TCP bağlantısıdır (CBE'de 8'den biri): cihaz başına bir bağlantı aç, iş bitince kapat. UDP bağlantı tüketmez.
 
@@ -253,7 +261,7 @@ Bu komutların hiçbiri oturum, dosya tutamacı ya da kilit açmaz; protokolde b
 | 45, 47, 49 | nokta, yazmaç, karışık **yazma** |
 | 50 | program **yazma** (FACON) |
 | 4F | program okuma: bölüm 6'daki nedenle kapalı |
-| 43 | okuma komutudur ama gereksizdir; listede yok |
+| 43 | okuma komutudur ama gereksizdir; listede yok (kilitli noktaları gösterirdi, bölüm 10) |
 
 - İstasyon `00` (yayın) her komutta yasak: yanıt gelmez, bütün PLC'leri etkiler. İstasyon `FF` (255), numarası bilinmeyen PLC'ye bağlanmak için programlama yazılımının iç protokolünde kullanılır [Ü bölüm 12 s.12-17]; Ethernet modülünün sanal sunucusu da 255'tir. Sürücü kullanmaz.
 - Belgelerde adı geçmeyen kodlar (`4A`–`4D`, `51`, `52`, `54` ve üstü; M'de ayrıca `4F`, `50`, `53`) **denenmez**: işlevleri bilinmiyor.
@@ -283,14 +291,45 @@ Bu komutların hiçbiri oturum, dosya tutamacı ya da kilit açmaz; protokolde b
 12. R4157'nin biçimi, R35365'in bayt bölünmesi, R35366'nın kodları.
 13. Aile tahmini (STATUS4 üst hanesi 3 ya da 4) kendi çıkarımımdır.
 14. Zaman aşımı, yineleme ve "hata sonrası bağlantıyı kapat" kuralları kendi önerimdir.
-15. Bölüm 4.2'deki M1912/M1913 tanıları belgeden türetildi; M1912 etkinken 40'ın RUN mu STOP mu gösterdiği gerçek cihazda görülmedi. STATUS1 bit 6 ile M1912'nin aynı şeyi gösterip göstermediği yazmaz.
+15. Bölüm 4.2'deki M1912/M1913 tanıları belgeden türetildi; M1912 etkinken 40'ın RUN mu STOP mu gösterdiği gerçek cihazda görülmedi. STATUS1 bit 6 ile M1912'nin aynı şeyi gösterip göstermediği yazmaz. Bu yüzden herhangi biri yeterli sayılır ve kip `Unknown` olur.
 16. JF'nin davranışı kaynak dosyalarından okundu; JF yalnız 40'ı belgeler, 53 içermeyebilir.
+17. M'de X ve Y aralığı ile birim başına nokta sayısı üreticinin web sayfasından, özetleme aracıyla okundu [Ü-ö]. Küçük bir CPU'nun kendi sınırının üstündeki adrese `A` mı, 0 mı döndürdüğü yazmaz.
+18. M'de R35370–R35372'nin birimi ayrıca yazılmaz; sayfadaki ±1 ms hata payından ms olduğu çıkarıldı [B]. FBs'te R4136–R4138 için de belge yalnız bu hata payını yazar.
+19. M'de dış çıkışların kapatıldığı (M9121) okunmaz, çünkü izin listesinde M röleleri yoktur. Sürücünün açıklaması bunu söyler.
+
+## 10. Giriş ve çıkışlar
+2026-12-29'da eklendi; gerçek cihazda denenmedi.
+
+**Adres yazımı.** Girişler **X**, çıkışlar **Y**'dir ve sayım **onluktur**: X9'dan sonra X10 gelir. FBs klemenslerinde X8, X9, X10 art arda basılıdır [Ü DON3 s.H3-1]. İkili protokolün örneği de bunu gösterir: X50 telde `00 32` olarak gider [Ü M-BIN 2.5.5].
+
+| Aile | Girişler | Çıkışlar | Kaynak |
+|---|---|---|---|
+| FBs | X0–X255 | Y0–Y255 | [Ü DON3 bölüm 3.1.1] |
+| FB, FBE, FBN | X0–X255 | Y0–Y255 | [Ü EK1 s.1-3]; daha küçük modelde olmayan adres `A` döndürebilir |
+| B1 | FBs gibi denenir | FBs gibi denenir | [B] |
+| M | X0–X1023 | Y0–Y1023 | [Ü-ö M-GÇ]; MA1I4 gibi büyük CPU'larda 1024 nokta, öbürlerinde 512 ya da 256 [Ü-ö M donanım] |
+
+- **Genişleme modülleri.** Ana birimin üstündeki numara gerçek adrestir. Modülün üstündeki numara 1'den başlar ve yalnız sırayı gösterir; gerçek adres, önceki birimlerin nokta sayısı eklenerek bulunur [Ü DON3 s.H3-1, H3-2]. FBS-40M'de ana birim X0–X23 ve Y0–Y15'tir, ilk modülün 1 numaralı girişi X24 olur.
+- **Komut:** 44, nokta başına bir karakter (M'de bir bayt), bir istekte en çok 256 nokta [Ü EK1 s.1-10; M-BIN 2.5.5]. Daha uzun aralık birkaç istekte okunur. 0 ve 1 dışında bir değer hata sayılır.
+- Değerler PLC belleğindendir (`ProcessImage`), klemensin kendisi ölçülmez. M1913 = 1 iken dış çıkışlar kapalıdır ama Y0–Y255 programdaki değerini gösterir [Ü R/M s.2-3]: Y'nin 1 olması klemenste gerilim olduğunu kanıtlamaz.
+- **Kilitli (zorlanmış) noktalar.** 43 komutu bir noktanın "Disable" durumunu okur [Ü EK1 s.1-9], ama izin listesinde değildir (bölüm 7). `forced` bu yüzden boş kalır; bu "zorlanmış nokta yok" demek değildir.
+- Okunmayanlar: analog değerler (FBs'te R3840–R3903 giriş, R3904–R3967 çıkış [Ü R/M]).
+
+Örnek, X50–X55 (X51, X53, X54 açık). ASCII karşılığı EK1 s.1-10'da basılıdır; oradaki bayt satırlarında LRC'nin son hanesi yanlıştır (`4D`, `1D`), okunur satırlar doğrudur.
+```
+> 01 44 06 X0050 4E        02 30 31 34 34 30 36 58 30 30 35 30 34 45 03
+< 01 44 0 010110 1E        02 30 31 34 34 30 30 31 30 31 31 30 31 45 03
+> 51 10 00 06 01 44 06 58 00 32 D7 5B 55 AA                # CRC elle hesaplandı
+< 52 10 00 09 01 44 00 00 01 00 01 01 00 B3 08 55 AA       # CRC elle hesaplandı
+```
 
 ## Kaynaklar
 - **EK1** FBs-Series PLC Kullanım Kılavuzu, Appendix 1 "FATEK Communication Protocol": https://www.esea.cz/support/fatek/FBs_Manual/Manual_2/Appendix1.pdf
 - **FACON** Facon PLC Communication Protocol, Ver 1.1, 2001-03-16: https://www.esea.cz/support/fatek/facon-protocol.pdf
 - **R/M** FBs Instruction, Chapter 2: https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/instruction/Chapter_2.pdf
 - **DON** FBs Hardware, Chapter 8: https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_8.pdf
+- **DON3** FBs Hardware, Chapter 3 (G/Ç numaraları): https://www.esea.cz/support/fatek/FBs_Manual/Manual_1/hardware/Chapter_3.pdf
+- **M-GÇ** M serisi aygıt aralıkları: https://resource.fatek.com/index.php/2026/11/17/mplc-m10-en-01/ ; birim başına nokta sayısı "M donanım" sayfasında: https://resource.fatek.com/index.php/2026/11/17/mplc-m01-en-06/
 - FBs Manual 2, Chapter 12: https://www.esea.cz/support/fatek/FBs_Manual/Manual_2/Chapter_12.pdf
 - **ETH** FBs-CM25E/CM55E/CBE Ethernet kılavuzu V2.1, 2004-07-01: https://www.esea.cz/support/fatek/Ethermet%20Module/fbs-ether-enu.pdf
 - **CBEH** FBs-CBEH kullanım kılavuzu: https://www.esea.cz/support/fatek/FBs_CBEH/FBs_CBEH_UM_EN.pdf

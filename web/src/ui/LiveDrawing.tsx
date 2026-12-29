@@ -1,4 +1,4 @@
-import { type PointerEvent, type ReactNode, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type PointerEvent, type ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { DeviceStatus, Model } from '../api/types'
 import {
   drawParts,
@@ -61,7 +61,7 @@ export function LiveDrawing({
   const box = useRef<HTMLDivElement>(null)
   const [parts, setParts] = useState<Part[]>([])
   const [active, setActive] = useState<number>()
-  const tip = useId()
+  const tip = useRef<HTMLSpanElement>(null)
 
   // A new drawing has new parts
   useLayoutEffect(() => {
@@ -87,6 +87,19 @@ export function LiveDrawing({
       }),
     )
   }, [art, signals])
+
+  // The words of a part at the edge are not cut off. Reckoned and not measured: with reduced
+  // motion every change is a very short transition, so the box still stands at its last place here.
+  useLayoutEffect(() => {
+    const el = tip.current
+    const p = active === undefined ? undefined : parts[active]
+    if (!el || !box.current || !p) return
+    const all = box.current.getBoundingClientRect()
+    const edge = (el.closest('.overflow-hidden') ?? document.documentElement).getBoundingClientRect()
+    const middle = all.left + (p.x + p.w / 2) * all.width
+    const half = el.offsetWidth / 2 + 8
+    el.style.marginLeft = `${Math.max(edge.left + half, Math.min(edge.right - half, middle)) - middle}px`
+  }, [active, parts])
 
   const screen = parts.find((p) => p.kind === 'screen')
   const readable = parts.flatMap((p, i) => (p.signals.length ? [i] : []))
@@ -175,7 +188,7 @@ export function LiveDrawing({
               }}
             />
             <span
-              id={tip}
+              ref={tip}
               role="tooltip"
               className="pointer-events-none absolute z-20 w-max max-w-60 rounded-xl bg-ink px-3 py-2 text-[13px] leading-snug text-panel shadow-pop"
               style={{
