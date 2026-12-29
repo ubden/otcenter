@@ -611,7 +611,7 @@ fn drop_part(files: &CardFiles, id: &str) {
 }
 
 async fn finish(app: &App, key: &str, ended: Result<(), Failure>) {
-    let job = app.jobs.change(key, |j| {
+    app.jobs.change(key, |j| {
         j.finished_at = Some(now_ms());
         j.step.clear();
         j.state = match &ended {
@@ -627,7 +627,10 @@ async fn finish(app: &App, key: &str, ended: Result<(), Failure>) {
             }
         };
     });
-    let Some(job) = job else { return };
+    // The place is free before anybody can read that the work has ended.
+    let Some(job) = app.jobs.leave(key) else {
+        return;
+    };
     let stored = job.clone();
     let saved = app
         .db
@@ -659,7 +662,6 @@ async fn finish(app: &App, key: &str, ended: Result<(), Failure>) {
     if let Err(e) = saved {
         tracing::error!("cannot store the result of work with a card: {e}");
     }
-    app.jobs.leave(key);
     if let Some(device_id) = &job.device_id {
         app.publish(Live::CardImages(device_id.clone()));
     }

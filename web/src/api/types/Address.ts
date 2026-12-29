@@ -7,4 +7,8 @@ export type Address = { host: string, port: number | null, options: { [key in st
 /**
  * Empty if the stored password of `device_id` is meant.
  */
-password: string, device_id: string | null, };
+password: string, device_id: string | null, 
+/**
+ * The way to the program of that device is meant.
+ */
+program: boolean, };

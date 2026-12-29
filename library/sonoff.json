@@ -1,0 +1,2123 @@
+{
+  "vendor": {
+    "id": "sonoff",
+    "name": "SONOFF",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "sonoff.basic",
+      "name": "BASIC",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Kablo arasına bağlanan tek röleli Wi-Fi anahtarı. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi switch with one relay that is wired into a cable. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "BASICR4 user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_BASICR4_EN.pdf"
+        },
+        {
+          "title": "BASIC R2 user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/BASIC-R2_User_Manual.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff BASICR2",
+          "url": "https://templates.blakadder.com/sonoff_BASICR2.html"
+        },
+        {
+          "title": "Tasmota template, Sonoff BASICR4",
+          "url": "https://raw.githubusercontent.com/blakadder/templates/master/_templates/sonoff_BASICR4"
+        },
+        {
+          "title": "Tasmota device page, Sonoff Basic",
+          "url": "https://tasmota.github.io/docs/devices/Sonoff-Basic/"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.basic.basicr2",
+          "name": "BASICR2",
+          "order_code": "BASICR2",
+          "size": {
+            "width": 88,
+            "height": 39,
+            "depth": 24,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "ESP8266",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "input",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N In",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L In",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "output",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N Out",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "Relay1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-basic",
+            "params": {
+              "wifi": "green",
+              "lines": [
+                "Input: 100-240V~ 50/60Hz",
+                "Output: 100-240V~ 50/60Hz",
+                "Max. Load: 10A"
+              ]
+            }
+          },
+          "note": {
+            "tr": "10 A. Klemensler iki uçtaki vidalı kapakların altındadır. Düğme GPIO0’dadır. Üreticinin mağazasında artık yer almaz.",
+            "en": "10 A. The terminals are under the screwed covers at both ends. The button is on GPIO0. The shop of the maker no longer lists it."
+          }
+        },
+        {
+          "id": "sonoff.basic.basicr4",
+          "name": "BASICR4",
+          "order_code": "BASICR4",
+          "size": {
+            "width": 88,
+            "height": 39,
+            "depth": 24,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "ESP32-C3",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "input",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N In",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L In",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "output",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N Out",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "Relay1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-basic",
+            "params": {
+              "lines": [
+                "Input: 100-240V~ 50/60Hz",
+                "Output: 100-240V~ 50/60Hz",
+                "Max. Load: 10A"
+              ]
+            }
+          },
+          "note": {
+            "tr": "10 A. Klemensler iki uçtaki vidalı kapakların altındadır. Düğme GPIO9’dadır. Kartın GND hattı şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya algılayıcı takılmaz.",
+            "en": "10 A. The terminals are under the screwed covers at both ends. The button is on GPIO9. The GND of the board is connected to mains; never attach a serial adapter or a sensor while mains voltage is on."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.mini",
+      "name": "MINI",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Duvar anahtarının arkasındaki kutuya sığan, anahtar girişli tek röleli Wi-Fi modülü. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi module with one relay and a switch input that fits into the box behind a wall switch. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "MINIR2 user manual V1.2",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_MINIR2_V1.2.pdf"
+        },
+        {
+          "title": "MINIR4 user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/user_manual_MINIR4.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff MINIR2",
+          "url": "https://templates.blakadder.com/sonoff_MINIR2.html"
+        },
+        {
+          "title": "Tasmota template, Sonoff MINIR4",
+          "url": "https://templates.blakadder.com/sonoff_MINIR4"
+        },
+        {
+          "title": "ESPHome device page, Sonoff MINIR4 (GPIO table)",
+          "url": "https://devices.esphome.io/devices/sonoff-minir4-extreme/"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.mini.minir2",
+          "name": "MINIR2",
+          "order_code": "MINIR2",
+          "size": {
+            "width": 42.6,
+            "height": 42.6,
+            "depth": 20,
+            "confirmed": true
+          },
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "ESP8266",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N In",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N In",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "S2",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-mini",
+            "params": {
+              "shape": "r2"
+            }
+          },
+          "note": {
+            "tr": "10 A. S1 ve S2 yalnız kuru bir duvar anahtarı içindir, N veya L bağlanmaz. Anahtar girişi GPIO4’tür. Üreticinin mağazasında tükenmiş görünür.",
+            "en": "10 A. S1 and S2 are only for a dry wall switch; never connect N or L to them. The switch input is GPIO4. The shop of the maker shows it as sold out."
+          }
+        },
+        {
+          "id": "sonoff.mini.minir4",
+          "name": "MINIR4",
+          "order_code": "MINIR4",
+          "size": {
+            "width": 39.5,
+            "height": 33,
+            "depth": 16.8,
+            "confirmed": true
+          },
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "ESP32",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO26",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "Switch1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-mini",
+            "params": {}
+          },
+          "note": {
+            "tr": "10 A. Duvar anahtarı S1 ile S2 arasına veya L ile S2 arasına bağlanır; ikinci durumda S1 boş kalır. S1 ve S2 uçlarında şebeke gerilimi olabilir. Bu uçlara N veya toprak bağlanmaz.",
+            "en": "10 A. The wall switch goes between S1 and S2, or between L and S2 with S1 left empty. S1 and S2 can carry mains voltage. Never connect N or earth to them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.4ch",
+      "name": "4CH",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "DIN rayına veya vidayla takılan dört röleli Wi-Fi anahtarı. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi switch with four relays, mounted on a DIN rail or with screws. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "4CHR3 and 4CHPROR3 user manual V1.3",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_4CHR3_4CHPROR3_V1.3.pdf"
+        },
+        {
+          "title": "4CHR3 and 4CHPROR3 product page",
+          "url": "https://sonoff.tech/en-tr/products/sonoff-4chr3-4chpror3-4-gang-wi-fi-smart-switch-with-rf-control"
+        },
+        {
+          "title": "Tasmota template, Sonoff 4CHR3",
+          "url": "https://templates.blakadder.com/sonoff_4CHR3.html"
+        },
+        {
+          "title": "Tasmota template, Sonoff 4CHPROR3",
+          "url": "https://templates.blakadder.com/sonoff_4CHPROR3.html"
+        },
+        {
+          "title": "Tasmota device page, Sonoff 4CH Pro",
+          "url": "https://tasmota.github.io/docs/devices/Sonoff-4CH-Pro/"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.4ch.4chr3",
+          "name": "4CHR3",
+          "order_code": "4CHR3",
+          "size": {
+            "width": 145,
+            "height": 90,
+            "depth": 34,
+            "confirmed": true
+          },
+          "digital_outputs": 4,
+          "supply": "100-240 V AC",
+          "chip": "ESP8266",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "L In",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L1 Out",
+                  "kind": "signal",
+                  "address": "GPIO12",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "L2 Out",
+                  "kind": "signal",
+                  "address": "GPIO5",
+                  "functions": [
+                    "Relay2"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "L3 Out",
+                  "kind": "signal",
+                  "address": "GPIO4",
+                  "functions": [
+                    "Relay3"
+                  ]
+                },
+                {
+                  "number": 4,
+                  "name": "L4 Out",
+                  "kind": "signal",
+                  "address": "GPIO15",
+                  "functions": [
+                    "Relay4"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-4ch",
+            "params": {
+              "lines": [
+                "Model: 4CHR3",
+                "Wi-Fi: IEEE 802.11 b/g/n 2.4GHz",
+                "Rating: 100-240V~ 50/60Hz 10A/Gang",
+                "16A Total Max Resistance Load"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 16 A. Çıkışlar şebeke gerilimi verir. Düğmeler GPIO0, 9, 10 ve 14’tedir.",
+            "en": "10 A per channel, 16 A in total. The outputs carry mains voltage. The buttons are on GPIO0, 9, 10 and 14."
+          }
+        },
+        {
+          "id": "sonoff.4ch.4chpror3",
+          "name": "4CHPROR3",
+          "order_code": "4CHPROR3",
+          "size": {
+            "width": 145,
+            "height": 90,
+            "depth": 34,
+            "confirmed": true
+          },
+          "digital_outputs": 4,
+          "supply": "100-240 V AC, 9-23 V DC",
+          "chip": "ESP8266",
+          "radio": "Wi-Fi 2.4 GHz, RF 433 MHz",
+          "pins": [
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "R1 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "R1 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "R1 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "R2 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "R2 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "R2 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "R3 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "R3 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "R3 NC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "R4 NO",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "R4 COM",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "R4 NC",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-4ch",
+            "params": {
+              "contacts": "dry",
+              "lines": [
+                "Model: 4CHPROR3   RF: 433.92MHz",
+                "Wi-Fi: IEEE 802.11 b/g/n 2.4GHz",
+                "Input: 9-23V DC or 100-240V~ 50/60Hz 40A Max",
+                "Output: 100-240V~ 50/60Hz 10A/Gang 40A Total"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 40 A; kontaklar kurudur. R1-R4 röleleri sırasıyla GPIO12, 5, 4 ve 15 ile sürülür. 9-23 V DC girişi alt kenardaki yuvadır.",
+            "en": "10 A per channel, 40 A in total; the contacts are dry. Relays R1 to R4 run from GPIO12, 5, 4 and 15. The 9-23 V DC input is the socket at the lower edge."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.dual",
+      "name": "DUAL",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "İki röleli, güç ölçen Wi-Fi modülü; panjur motoru da sürer. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi module with two relays and power metering that also drives a shutter motor. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "DUALR3 and DUALR3 Lite user manual V1.3",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_DUALR3_DUALR3_Lite_V1.3.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff DUALR3",
+          "url": "https://templates.blakadder.com/sonoff_DUALR3.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz. Ölçülen güç ve akım gösterilmez.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay. Measured power and current are not shown."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.dual.dualr3",
+          "name": "DUALR3",
+          "order_code": "DUALR3",
+          "size": {
+            "width": 54,
+            "height": 49,
+            "depth": 24,
+            "confirmed": true
+          },
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "100-240 V AC",
+          "chip": "ESP32",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "switches",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "GPIO33",
+                  "functions": [
+                    "Switch2"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "S1",
+                  "kind": "signal",
+                  "address": "GPIO32",
+                  "functions": [
+                    "Switch1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N In",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L Out 2",
+                  "kind": "signal",
+                  "address": "GPIO14",
+                  "functions": [
+                    "Relay2"
+                  ]
+                },
+                {
+                  "number": 5,
+                  "name": "L Out 1",
+                  "kind": "signal",
+                  "address": "GPIO27",
+                  "functions": [
+                    "Relay1"
+                  ]
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-dual",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 15 A. S1 ve S2 anahtarları doğrudan faz hattından değil, modülün L In ucundan beslenir; bu uçlarda şebeke gerilimi olur. Kartın GND hattı da şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya algılayıcı takılmaz.",
+            "en": "10 A per channel, 15 A in total. The switches on S1 and S2 are fed from the L In terminal of the module, not straight from the live wire; these terminals carry mains voltage. The GND of the board is connected to mains too; never attach a serial adapter or a sensor while mains voltage is on."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.pow",
+      "name": "POW",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Göstergeli, güç ölçen tek röleli Wi-Fi anahtarı; DIN rayına takılabilir. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi switch with one relay, power metering and a display; it can be mounted on a DIN rail. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "POW Origin and Elite user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/user_manual_POW_Elite.pdf"
+        },
+        {
+          "title": "POW Origin and Elite specification",
+          "url": "https://cdn.shopify.com/s/files/1/0187/3720/1252/files/POW-Origin-Elite-V1.0-20220617.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff POWR316D",
+          "url": "https://templates.blakadder.com/sonoff_POWR316D.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz. Ölçülen güç ve akım gösterilmez.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay. Measured power and current are not shown."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazdaki gösterge ağ üzerinden izlenemez.",
+            "en": "The display on the device cannot be watched over the network."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.pow.powr316d",
+          "name": "POW Elite 16A",
+          "order_code": "POWR316D",
+          "size": {
+            "width": 54,
+            "height": 98,
+            "depth": 31,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "ESP32",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO13",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-pow",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. 20 A sürümü (POWR320D) aynı kutudadır.",
+            "en": "16 A. The picture shows it without the cover of the terminals at the bottom. The 20 A version (POWR320D) has the same housing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.th",
+      "name": "TH",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Sıcaklık ve nem algılayıcısı takılan, göstergeli Wi-Fi anahtarı; DIN rayına takılabilir. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi switch with a display and a socket for a temperature and humidity sensor; it can be mounted on a DIN rail. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "TH Origin and Elite user manual V1.4",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_TH_Elite_V1.4.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff THR316D",
+          "url": "https://templates.blakadder.com/sonoff_THR316D.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz. Sıcaklık ve nem gösterilmez.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay. Temperature and humidity are not shown."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazdaki gösterge ağ üzerinden izlenemez.",
+            "en": "The display on the device cannot be watched over the network."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.th.thr316d",
+          "name": "TH Elite 16A",
+          "order_code": "THR316D",
+          "size": {
+            "width": 54,
+            "height": 98,
+            "depth": 31,
+            "confirmed": true
+          },
+          "digital_outputs": 2,
+          "supply": "100-240 V AC",
+          "chip": "ESP32",
+          "radio": "Wi-Fi 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "GPIO21",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-th",
+            "params": {
+              "auto": true
+            }
+          },
+          "note": {
+            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. Üst kenarda algılayıcı yuvası (GPIO25) ve 5-30 V, 1 A kuru kontak (GPIO4) vardır. 20 A sürümü (THR320D) aynı kutudadır.",
+            "en": "16 A. The picture shows it without the cover of the terminals at the bottom. The sensor socket (GPIO25) and a dry contact for 5-30 V, 1 A (GPIO4) are at the upper edge. The 20 A version (THR320D) has the same housing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.s26",
+      "name": "S26",
+      "class": "remote_io",
+      "lifecycle": "unknown",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Prize takılan Wi-Fi akıllı priz. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wi-Fi smart plug for a wall socket. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "S26R2 user manual V1.3",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_S26R2_V1.3.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff S26R2",
+          "url": "https://templates.blakadder.com/sonoff_S26R2.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.s26.s26r2tpf",
+          "name": "S26R2 (EU)",
+          "order_code": "S26R2TPF",
+          "size": {
+            "width": 56,
+            "height": 97.5,
+            "depth": 35,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "250 V AC",
+          "chip": "ESP8266",
+          "radio": "Wi-Fi 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-s26",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 A, 4000 W. Röle GPIO12 ile sürülür. Düğmenin çevresindeki halka Wi-Fi için mavi, röle için kırmızı yanar. Başka ülkelerin fişleri için ayrı sürümleri vardır.",
+            "en": "16 A, 4000 W. The relay runs from GPIO12. The ring around the button lights blue for Wi-Fi and red for the relay. There are other versions for the plugs of other countries."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.nspanel",
+      "name": "NSPanel",
+      "class": "hmi",
+      "lifecycle": "active",
+      "tools": [
+        "eWeLink",
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Dokunmatik ekranlı, iki düğmeli ve iki röleli duvar paneli. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "en": "Wall panel with a touch display, two buttons and two relays. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
+      },
+      "sources": [
+        {
+          "title": "NSPanel user manual V1.1",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_NSPanel_V1.1.pdf"
+        },
+        {
+          "title": "NSPanel EU quick guide V2.3",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/Quick_Guide_NSPanel_EU_V2.3.pdf"
+        },
+        {
+          "title": "Tasmota template, Sonoff NSPanel",
+          "url": "https://templates.blakadder.com/sonoff_NSPanel.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        },
+        {
+          "title": "Tasmota getting started (safety and flashing)",
+          "url": "https://tasmota.github.io/docs/Getting-Started/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Satıldığı hâliyle cihazda üreticinin kendi yazılımı çalışır; OTCenter bunu okuyamaz. Önce Tasmota veya ESPHome yüklenmelidir. Bunun için kutu açılır, garanti çoğu durumda sona erer. Cihaz şebeke geriliminden tamamen ayrılmadan açılmaz ve programlanmaz. Parola ağdan şifresiz geçer.",
+            "en": "As sold the device runs the maker's own firmware, which OTCenter cannot read. Tasmota or ESPHome has to be installed first. This means opening the housing and ends the guarantee in most cases. Never open or flash the device before it is disconnected from mains voltage. The password crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazdaki gösterge ağ üzerinden izlenemez.",
+            "en": "The display on the device cannot be watched over the network."
+          }
+        }
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "documented",
+        "note": {
+          "tr": "Panel, ekranını ağ üzerinden vermez.",
+          "en": "The panel does not offer its display over the network."
+        }
+      },
+      "models": [
+        {
+          "id": "sonoff.nspanel.eu",
+          "name": "NSPanel (EU)",
+          "order_code": "NSPanel-EU",
+          "size": {
+            "width": 86,
+            "height": 86,
+            "depth": 40,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.5,
+            "px_width": 480,
+            "px_height": 320
+          },
+          "digital_outputs": 2,
+          "supply": "100-240 V AC",
+          "chip": "ESP32",
+          "radio": "Wi-Fi 2.4 GHz, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L2",
+                  "kind": "signal",
+                  "address": "GPIO19",
+                  "functions": [
+                    "Relay2"
+                  ]
+                },
+                {
+                  "number": 2,
+                  "name": "L1",
+                  "kind": "signal",
+                  "address": "GPIO22",
+                  "functions": [
+                    "Relay1"
+                  ]
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-nspanel",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kanal başına 2 A, toplam 4 A. Klemensler arkadadır; sıra arkadan bakışa göre soldan sağadır, en soldaki uç boştur. Beyaz sürümü de vardır.",
+            "en": "2 A per channel, 4 A in total. The terminals are at the back; their order is from left to right as seen from behind, the leftmost one is not used. There is also a white version."
+          }
+        }
+      ]
+    }
+  ]
+}

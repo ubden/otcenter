@@ -9,7 +9,7 @@ const files = process.argv.slice(2).length
   : readdirSync(here).filter((f) => f.endsWith('.json')).map((f) => join(here, f))
 
 const oneOf = {
-  class: ['plc', 'safety_plc', 'motion', 'smart_relay', 'hmi', 'ipc', 'gateway', 'remote_io', 'microcontroller',
+  class: ['plc', 'safety_plc', 'motion', 'smart_relay', 'hmi', 'ipc', 'gateway', 'remote_io', 'microcontroller', 'sensor',
     'single_board'],
   pin: ['signal', 'power', 'ground', 'control', 'unused'],
   caution: ['boot', 'input_only', 'reserved'],
@@ -19,7 +19,9 @@ const oneOf = {
   evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
   method: ['vnc', 'web', 'vendor_tool', 'none'],
   driver: ['s7', 'siemens-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp', 'otc-node',
-    'tasmota-mqtt', 'raspberry', 'node-red', 'schneider-m2x1', 'schneider-m221', 'delta-dvp', 'weintek', 'fatek-fbs'],
+    'tasmota-mqtt', 'tasmota', 'esphome', 'shelly', 'raspberry', 'node-red', 'schneider-m2x1', 'schneider-m221',
+    'delta-dvp', 'weintek', 'fatek-fbs',
+    'schneider-ftp', 'omron-ftp', 'hmi-ftp'],
   place: ['panel', 'project', 'computer'],
   port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
     'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],

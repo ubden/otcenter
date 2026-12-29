@@ -62,6 +62,7 @@ pub(super) struct LoadCommand {
 #[derive(Debug, Clone, Deserialize)]
 struct Job {
     device: String,
+    mac: String,
     chip: String,
     project: String,
     version: String,
@@ -146,7 +147,7 @@ impl Bay {
             .map_err(|_| "signature")?;
         let job: Job = serde_json::from_str(&command.job).map_err(|_| "signature")?;
         match () {
-            () if job.device != name => Err("device"),
+            () if job.device != name || job.mac != state.mac => Err("device"),
             () if job.chip != state.chip => Err("chip"),
             () if is_over(state, job.until) => Err("expired"),
             () if job.n <= state.taken => Err("replayed"),

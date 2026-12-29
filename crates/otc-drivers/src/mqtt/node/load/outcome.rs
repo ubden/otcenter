@@ -61,8 +61,8 @@ impl Refusal {
                 "The board did not accept the signature of the job. It may know the key of another OTCenter; prepare it again with the key of this server.",
             ),
             Self::Device => (
-                "İş başka bir kart için hazırlanmış. Cihazın ayarlarındaki kart adını denetleyin.",
-                "The job was made for another board. Check the name of the board in the settings of the device.",
+                "İş başka bir kart için hazırlanmış. Cihazın ayarlarındaki kart adını ve iki karta aynı adın verilip verilmediğini denetleyin.",
+                "The job was made for another board. Check the name of the board in the settings of the device and whether two boards have the same name.",
             ),
             Self::Chip => (
                 "Program başka bir yonga için derlenmiş. Bu kartın yongası için derlenmiş bir sürüm seçin.",
@@ -132,7 +132,7 @@ pub enum Stopped {
     Unreadable,
     /// The running program is itself still waiting to be confirmed.
     OnTrial,
-    /// A board with another MAC address, chip or revision answers under this name.
+    /// A board with another MAC address or chip answers under this name.
     OtherBoard,
     /// Since the check another program was loaded.
     ProgramChanged,

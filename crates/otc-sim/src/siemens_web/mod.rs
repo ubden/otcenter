@@ -5,6 +5,7 @@
 //! HTTP here; a test puts the encryption in front of it. Everything a monitoring program
 //! must not ask for is noted in `State::strange` instead of being carried out.
 
+mod look;
 mod methods;
 mod rpc;
 
@@ -105,6 +106,14 @@ pub struct State {
     pub failing: BTreeMap<String, Vec<i64>>,
     /// Results that are sent as they are written here instead of the real ones.
     pub raw: BTreeMap<String, String>,
+    /// Requests that hold this method are turned down with this HTTP state.
+    pub turning_down: Option<(String, u16)>,
+    /// The operating mode that somebody sets right before the next backup is asked for.
+    pub mode_before_backup: Option<String>,
+    /// The state of a ticket after its download.
+    pub after_download: &'static str,
+    /// So many bytes of the file get lost on their way without anybody noticing.
+    pub lost_bytes: usize,
     pub sign_ins: u32,
     pub failed_sign_ins: u32,
     /// Methods and requests that change something or that nobody needs who only looks.
@@ -145,6 +154,10 @@ impl State {
                 .collect(),
             failing: BTreeMap::new(),
             raw: BTreeMap::new(),
+            turning_down: None,
+            mode_before_backup: None,
+            after_download: "completed",
+            lost_bytes: 0,
             sign_ins: 0,
             failed_sign_ins: 0,
             strange: vec![],
@@ -291,6 +304,12 @@ impl WebCpu {
         let mut state = self.state();
         // Before V4.1 every request needs a new connection.
         let keeps_alive = state.version >= 41 && state.family != Family::S71200;
+        let body = String::from_utf8_lossy(&request.body);
+        if let Some((method, status)) = &state.turning_down
+            && body.contains(method)
+        {
+            return chunked(*status, "", b"", keeps_alive);
+        }
         let (status, header, body) = match (request.method.as_str(), request.path.as_str()) {
             ("POST", "/api/jsonrpc") if request.header("content-type") == "application/json" => {
                 let body = rpc::answer(&mut state, request);
@@ -312,11 +331,12 @@ impl State {
         // Each ticket is good for one download.
         match ticket.filter(|t| t.state == "created") {
             Some(ticket) if self.version >= 30 => {
-                ticket.state = "completed";
+                ticket.state = self.after_download;
                 ticket.bytes = self.image.len();
                 let name = "2026-01-15_08-00-00_PLC_1_Project1.s7pbkp";
                 let header = format!("Content-Disposition: attachment; filename=\"{name}\"\r\n");
-                (200, header, self.image.clone())
+                let arriving = self.image.len() - self.lost_bytes;
+                (200, header, self.image[..arriving].to_vec())
             }
             _ => (404, String::new(), vec![]),
         }

@@ -317,6 +317,40 @@ async fn the_machines_of_the_demo_plant_obey() {
     assert!(driven >= 9, "{driven} machines");
 }
 
+/// Each virtual device has an address of its own, and its program must come from there, too.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn every_program_of_the_demo_plant_can_be_read() {
+    let mut s = Server::start().await;
+    s.set_up(true).await;
+    // This one gives its backup only in STOP.
+    let r = s.send("POST", "/demo/127.77.0.23", json!("stop")).await;
+    assert_eq!(r.status, 204, "{}", r.body);
+    let mut read = vec![];
+    for d in s.get("/devices").await.body.as_array().unwrap() {
+        let path = format!("/devices/{}/backup", d["id"].as_str().unwrap());
+        let name = d["name"].as_str().unwrap().to_string();
+        let r = s.send("POST", &path, json!({})).await;
+        match r.status {
+            200 => read.push((d["id"].clone(), name)),
+            _ => assert_eq!(r.body["code"], "program_not_read", "{name}"),
+        }
+    }
+    let ended = |jobs: &Value| {
+        let mut jobs = jobs.as_array().unwrap().iter();
+        jobs.all(|j| !["queued", "running"].contains(&j["state"].as_str().unwrap()))
+    };
+    let jobs = s.wait("/jobs", ended).await;
+    for (id, name) in &read {
+        let mut jobs = jobs.as_array().unwrap().iter();
+        let job = jobs.find(|j| j["device_id"] == *id).unwrap();
+        assert_eq!(job["state"], "done", "{name}: {job}");
+    }
+    for name in ["Tartım PLC", "Koli PLC"] {
+        assert!(read.iter().any(|(_, n)| n == name), "{name}: {read:?}");
+    }
+    assert!(read.len() >= 4, "{read:?}");
+}
+
 /// Every device must be heard on the port that is stored for it, and by its own plant only.
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn several_plants_run_on_one_computer() {
@@ -353,7 +387,10 @@ async fn plant_ports(s: &Server) -> Vec<(String, u64)> {
                     .unwrap()
             }
         };
-        out.push((d["host"].as_str().unwrap().into(), port));
+        let second = d["program"]["port"].as_u64();
+        for port in [Some(port), second].into_iter().flatten() {
+            out.push((d["host"].as_str().unwrap().into(), port));
+        }
     }
     out
 }

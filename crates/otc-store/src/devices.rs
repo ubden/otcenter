@@ -6,7 +6,7 @@ use ts_rs::TS;
 
 use crate::{StoreError, StoreResult, areas::clean_name, new_id, now_ms};
 
-#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct Device {
     pub id: String,
@@ -23,11 +23,47 @@ pub struct Device {
     pub username: String,
     pub has_password: bool,
     pub poll_seconds: u32,
+    pub program: Option<ProgramWay>,
     pub created_at: i64,
     pub updated_at: i64,
     #[serde(skip)]
     #[ts(skip)]
     pub secret_id: Option<String>,
+}
+
+impl Device {
+    /// The driver that backs up the program and notices when it changed.
+    pub fn program_driver(&self) -> Option<&str> {
+        let own = self.program.as_ref().map(|p| p.driver.as_str());
+        own.or(self.driver.as_deref())
+    }
+}
+
+/// A second way into a device, only for its program: some controllers show their state over
+/// one protocol and hand out their program over another.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ProgramWay {
+    pub driver: String,
+    #[serde(default)]
+    pub port: Option<u16>,
+    #[serde(default)]
+    pub options: BTreeMap<String, String>,
+    #[serde(default)]
+    pub username: String,
+    /// Only an answer. The password travels separately, like that of the device.
+    #[serde(default)]
+    pub has_password: bool,
+    #[serde(skip)]
+    #[ts(skip)]
+    pub secret_id: Option<String>,
+}
+
+/// Which of the two ways into a device is meant.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Way {
+    Device,
+    Program,
 }
 
 /// Fields a user can set. The password travels separately because it is never read back.
@@ -53,6 +89,8 @@ pub struct DeviceInput {
     pub username: String,
     #[serde(default = "default_poll")]
     pub poll_seconds: u32,
+    #[serde(default)]
+    pub program: Option<ProgramWay>,
 }
 
 fn default_poll() -> u32 {
@@ -60,10 +98,12 @@ fn default_poll() -> u32 {
 }
 
 const COLUMNS: &str = "id, area_id, model_id, name, asset_tag, note, driver, host, port, options, username, secret_id, \
-                       poll_seconds, created_at, updated_at";
+                       poll_seconds, created_at, updated_at, program, program_secret_id";
 
 fn row(r: &Row) -> rusqlite::Result<Device> {
     let secret_id: Option<String> = r.get(11)?;
+    let program: Option<String> = r.get(15)?;
+    let program_secret: Option<String> = r.get(16)?;
     Ok(Device {
         id: r.get(0)?,
         area_id: r.get(1)?,
@@ -78,6 +118,13 @@ fn row(r: &Row) -> rusqlite::Result<Device> {
         username: r.get(10)?,
         has_password: secret_id.is_some(),
         poll_seconds: r.get(12)?,
+        program: program
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .map(|p| ProgramWay {
+                has_password: program_secret.is_some(),
+                secret_id: program_secret,
+                ..p
+            }),
         created_at: r.get(13)?,
         updated_at: r.get(14)?,
         secret_id,
@@ -99,7 +146,16 @@ impl DeviceInput {
         if !(5..=86_400).contains(&self.poll_seconds) {
             return Err(StoreError::Invalid("poll_seconds"));
         }
+        // Whether the device answers is only known over its first way.
+        if self.program.is_some() && self.driver.is_none() {
+            return Err(StoreError::Invalid("program"));
+        }
         Ok(())
+    }
+
+    fn program_json(&self) -> StoreResult<Option<String>> {
+        let text = self.program.as_ref().map(serde_json::to_string);
+        Ok(text.transpose()?)
     }
 }
 
@@ -124,8 +180,8 @@ pub fn create_device(c: &Connection, d: &DeviceInput) -> StoreResult<Device> {
     let (id, now) = (new_id(), now_ms());
     c.execute(
         "INSERT INTO device (id, area_id, model_id, name, asset_tag, note, driver, host, port, options, username,
-                             poll_seconds, created_at, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?13)",
+                             poll_seconds, created_at, updated_at, program)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?13, ?14)",
         params![
             id,
             d.area_id,
@@ -139,7 +195,8 @@ pub fn create_device(c: &Connection, d: &DeviceInput) -> StoreResult<Device> {
             serde_json::to_string(&d.options)?,
             d.username,
             d.poll_seconds,
-            now
+            now,
+            d.program_json()?
         ],
     )?;
     device(c, &id)
@@ -150,7 +207,7 @@ pub fn update_device(c: &Connection, id: &str, d: &DeviceInput) -> StoreResult<D
     crate::area(c, &d.area_id)?;
     let changed = c.execute(
         "UPDATE device SET area_id = ?2, model_id = ?3, name = ?4, asset_tag = ?5, note = ?6, driver = ?7, host = ?8,
-                port = ?9, options = ?10, username = ?11, poll_seconds = ?12, updated_at = ?13
+                port = ?9, options = ?10, username = ?11, poll_seconds = ?12, updated_at = ?13, program = ?14
          WHERE id = ?1",
         params![
             id,
@@ -165,11 +222,15 @@ pub fn update_device(c: &Connection, id: &str, d: &DeviceInput) -> StoreResult<D
             serde_json::to_string(&d.options)?,
             d.username,
             d.poll_seconds,
-            now_ms()
+            now_ms(),
+            d.program_json()?
         ],
     )?;
     if changed == 0 {
         return Err(StoreError::NotFound("device"));
+    }
+    if d.program.is_none() {
+        set_device_secret(c, id, Way::Program, None)?;
     }
     // After a move the device leaves the drawings of areas it no longer belongs to.
     c.execute(
@@ -191,6 +252,16 @@ pub fn set_port(c: &Connection, host: &str, port: u16) -> StoreResult<()> {
         "UPDATE screen SET port = ?2 WHERE device_id IN
             (SELECT id FROM device WHERE host = ?1 AND port IS NULL)",
         at,
+    )?;
+    Ok(())
+}
+
+/// The same for the way to their program.
+pub fn set_program_port(c: &Connection, host: &str, port: u16) -> StoreResult<()> {
+    c.execute(
+        "UPDATE device SET program = json_set(program, '$.port', ?2)
+         WHERE host = ?1 AND program IS NOT NULL",
+        params![host, port],
     )?;
     Ok(())
 }
@@ -276,10 +347,26 @@ pub fn place_devices(c: &mut Connection, list: &[Placement]) -> StoreResult<()> 
     Ok(())
 }
 
-pub fn set_device_secret(c: &Connection, id: &str, secret_id: Option<&str>) -> StoreResult<()> {
-    let old = device(c, id)?.secret_id;
+pub fn set_device_secret(
+    c: &Connection,
+    id: &str,
+    way: Way,
+    secret_id: Option<&str>,
+) -> StoreResult<()> {
+    let column = match way {
+        Way::Device => "secret_id",
+        Way::Program => "program_secret_id",
+    };
+    let old: Option<String> = c
+        .query_row(
+            &format!("SELECT {column} FROM device WHERE id = ?1"),
+            [id],
+            |r| r.get(0),
+        )
+        .optional()?
+        .ok_or(StoreError::NotFound("device"))?;
     c.execute(
-        "UPDATE device SET secret_id = ?2 WHERE id = ?1",
+        &format!("UPDATE device SET {column} = ?2 WHERE id = ?1"),
         params![id, secret_id],
     )?;
     if let Some(old) = old {
@@ -289,10 +376,8 @@ pub fn set_device_secret(c: &Connection, id: &str, secret_id: Option<&str>) -> S
 }
 
 pub fn delete_device(c: &Connection, id: &str) -> StoreResult<()> {
-    let d = device(c, id)?;
+    set_device_secret(c, id, Way::Device, None)?;
+    set_device_secret(c, id, Way::Program, None)?;
     c.execute("DELETE FROM device WHERE id = ?1", [id])?;
-    if let Some(s) = d.secret_id {
-        c.execute("DELETE FROM secret WHERE id = ?1", [s])?;
-    }
     Ok(())
 }

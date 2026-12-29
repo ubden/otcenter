@@ -19,6 +19,7 @@ fn input(area: &Area, name: &str) -> DeviceInput {
         options: BTreeMap::from([("slot".into(), "2".into())]),
         username: String::new(),
         poll_seconds: 15,
+        program: None,
     }
 }
 
@@ -47,6 +48,72 @@ fn devices_round_trip_and_reject_unsafe_hosts() {
         ));
         delete_device(c, &d.id)?;
         delete_area(c, &area.id)
+    })
+    .unwrap();
+}
+
+#[test]
+fn a_device_can_have_a_way_of_its_own_to_its_program() {
+    let dir = tempfile::tempdir().unwrap();
+    let vault = Vault::open(dir.path()).unwrap();
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let area = create_area(c, None, "Dolum")?;
+        let plain = input(&area, "Dolum PLC");
+        let both = DeviceInput {
+            program: Some(ProgramWay {
+                driver: "ftp".into(),
+                username: "oku".into(),
+                // Nobody can claim a password that was never stored.
+                has_password: true,
+                ..ProgramWay::default()
+            }),
+            ..plain.clone()
+        };
+        let d = create_device(c, &both)?;
+        assert!(d.program.as_ref().is_some_and(|p| !p.has_password));
+        assert_eq!(d.program_driver(), Some("ftp"));
+        assert_eq!(create_device(c, &plain)?.program_driver(), Some("s7"));
+
+        let secrets = |c: &rusqlite::Connection| {
+            c.query_row("SELECT count(*) FROM secret", [], |r| r.get::<_, u32>(0))
+        };
+        for (way, password) in [(Way::Device, "bir"), (Way::Program, "iki")] {
+            let id = vault.put(c, password)?;
+            set_device_secret(c, &d.id, way, Some(&id))?;
+        }
+        set_program_port(c, "10.0.0.5", 2121)?;
+        let d = device(c, &d.id)?;
+        let way = d.program.unwrap();
+        assert_eq!(
+            (way.port, d.port, way.has_password),
+            (Some(2121), None, true)
+        );
+        assert_eq!(vault.get(c, &way.secret_id.unwrap())?, "iki");
+        assert_eq!(vault.get(c, &d.secret_id.unwrap())?, "bir");
+
+        // Another name keeps both passwords, and a way that is gone takes its own along.
+        assert!(
+            update_device(c, &d.id, &both)?
+                .program
+                .unwrap()
+                .has_password
+        );
+        assert_eq!(secrets(c)?, 2);
+        assert!(update_device(c, &d.id, &plain)?.program.is_none());
+        assert_eq!(secrets(c)?, 1);
+        delete_device(c, &d.id)?;
+        assert_eq!(secrets(c)?, 0);
+
+        let alone = DeviceInput {
+            driver: None,
+            ..both
+        };
+        assert!(matches!(
+            create_device(c, &alone),
+            Err(StoreError::Invalid("program"))
+        ));
+        Ok(())
     })
     .unwrap();
 }

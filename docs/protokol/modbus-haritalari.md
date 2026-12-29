@@ -1,5 +1,6 @@
 # Modbus TCP kayıt haritaları (genel sürücü)
 **Denetim:** 2026-12-29, ikinci okuma. 60000 bloğu M241 (2014 ve .07), M251 (.03) ve M262 (.00 ve .08) System Library kılavuzlarıyla; M221 satırları EIO0000003297.04 ile; DVP adres ve özel aygıtları ES2 kılavuzuyla; Fatek ve Weintek özel yazmaçları kendi belgeleriyle; ABB V2 hata kodları 2CDC125036 ile; M580 yanıt örnekleri EIO0000001578.07 ile karşılaştırıldı. Bütün örnek çerçevelerin uzunluğu, bayt sayısı ve onluk/onaltılık çiftleri betikle yeniden hesaplandı. LS XGK F0000 bitleri, Omron kartının eşlemesi ve AH500 SM/SR anlamları kendi kılavuzlarında yeniden bulundu. AS, AX ve DPA kaynaklı satırlar yeniden doğrulanmadı.
+**Sürücü incelemesi:** 2026-12-29. M241, M221, DVP (ES2 ve eski kılavuz), Fatek ve Weintek tabloları yeniden açıldı ve kodla karşılaştırıldı. Değişenler: kimliği belirsiz cihazda `2` (4.1, 4.2), M1068 kaydı (4.3), D1142/D1143 (3.5), istasyon denetimi (3.6), Fatek dereceleri (4.5). M262 System Library o gün açılamadı (bağlantı 404); 60012 değerleri yalnız üreticinin yardım sayfasının arama özetinde görüldü.
 
 Hedef: markaya göre yazmaç haritası kullanan, yalnız okuyan genel Modbus TCP sürücüsü ile benzeticisi. Okuma tarihi: 2026-12-29. Gerçek cihazda hiçbir şey denenmedi; bu nota dayanan kanıt düzeyi en çok `documented` olabilir.
 
@@ -124,7 +125,7 @@ FC43 yanıtı dışında ağdan okunan kimlik yok. Sürüm (%SW14–%SW16) için
 | 5098 | 13EA | D1002 | program kapasitesi, adım: SS2 7920; ES2/EX2/SA2/SX2 15872; EH 15872; SA 7920; ES 3792 [Ü DVP s.2-39 ve 2-56; DVPA s.2-52]. EH3/SV2 30000 [T] |
 | 5217 | 1461 | D1121 | istasyon no |
 | 5236 | 1474 | D1140 | sağdaki birim sayısı |
-| 5238, 5239 | 1476, 1477 | D1142, D1143 | X ve Y nokta sayısı |
+| 5238, 5239 | 1476, 1477 | D1142, D1143 | **genişleme birimlerindeki** X ve Y nokta sayısı; ana birimin noktaları içinde değildir [Ü DVP; DVPA s.2-95] |
 | 5241 | 1479 | D1145 | soldaki birim sayısı (SA2/SX2) |
 
 **Model kodu, seri no ve ad yazmacı yoktur** [Ü]. Model kullanıcı seçiminden gelir; D1002 yalnız tutarlılık denetimidir.
@@ -156,7 +157,7 @@ HMI adı (LW-10884, 16 word) ve proje sağlaması (LW-12752, 16 word) Modbus ara
 | 4055 | 0FD7 | istasyon no |
 | 3968 | 0F80 | `A55A` ise kullanıcı haritayı değiştirmiştir: **bu tablo geçersiz**, yalnız `Reachable` |
 
-Seri no, ad ve işletim sistemi sürümü yazmacı yoktur. 3968 her oturumda ilk okunur; özel haritada bu adres de yanlış olabilir, o yüzden 4167'nin geçerli bir kod vermesi ayrıca aranır [B]. `0000` hem FBs-10MA'dır hem de tanımsız yazmaçların olağan değeridir: o durumda 4055'in düşük baytı da 0'dan farklı olmalıdır, istasyon numarası 0 olamaz [B].
+Seri no, ad ve işletim sistemi sürümü yazmacı yoktur. 3968 her oturumda ilk okunur; özel haritada bu adres de yanlış olabilir, o yüzden 4167'nin geçerli bir kod vermesi ayrıca aranır [B]. Model kodları küçük sayılardır, başka cihazlarda da rastlanır (`0000` hem FBs-10MA'dır hem de tanımsız yazmaçların olağan değeri). Bu yüzden 4055'in düşük baytı her zaman 0'dan farklı olmalıdır: istasyon no 1–254'tür [Ü FBS13].
 
 ### 3.7 Önce programda eşleme isteyenler (`user-map`)
 | Marka | Ulaşılan alan | Sabit kimlik ya da durum |
@@ -180,7 +181,7 @@ Profil yoksa ya da durum alanı yoksa: yanıt geldiyse `Reachable`, kip `Unknown
 
 | Adres | hex | Değer → sonuç |
 |---|---|---|
-| 60012 kip | EA6C | 0 uygulama yok → `Stop` + Warning · 1 → `Stop` · 2 → `Run` · 4 HALT → `Stop` + **Fault** · 8 kesme noktası → `Pause` + Warning · başka → `Unknown` |
+| 60012 kip | EA6C | 0 uygulama yok → `Stop` + Warning · 1 → `Stop` · 2 → `Run`, ama yalnız aile biliniyorsa (aşağıda) · 4 HALT → `Stop` + **Fault** · 8 kesme noktası → `Pause` + Warning · başka → `Unknown` |
 | 60013 boot uygulaması | EA6D | `FFFF` aynı · 0 yok → Warning · 1 yazılıyor → Info · 2 bellektekinden farklı → Warning (elektrik kesilince eski program döner [B]) |
 | 60014 son durma nedeni | EA6E | 0 bilinmiyor, 1 donanım bekçisi, 2 sıfırlama, 3 istisna, 4 kullanıcı, 5 program, 6 uygulama silme, 7 hata ayıklama, 0A ağ isteği, 0B giriş, 0C anahtar, 0D kalıcı değişken uyuşmazlığı, 0E boot uyuşmazlığı, 0F güç kesintisi. Kip `Run` değilse Info |
 | 60015 son uygulama hatası | EA6F | 0 yok; değilse kip HALT iken **Fault**, öbür durumda geçmiş kaydıdır → Info |
@@ -188,6 +189,8 @@ Profil yoksa ya da durum alanı yoksa: yanıt geldiyse `Reachable`, kip `Unknown
 | 60020 (4 word) | EA74 | yalnız 60024 = 3 iken: 0 olan bit, kısa devre görülen çıkış grubu. Bit–grup eşlemesi baskılar arasında farklıdır (2014: 0 ve 1 PTO blokları; yeni: 0–4 çıkış grupları): hangi grup olduğu yazılmaz, ham değer gösterilir. M251'de yok |
 | 60024 yerleşik G/Ç, 60025 TM3 | EA78, EA79 | `FFFF` iyi · 1 hazırlanmadı → Info · 2 ayar hatası, 3 kısa devre, 4 besleme → Warning. M251'de 60024 yok |
 | 60026 saat pili | EA7A | 0–100 %; 0 → Warning "pili değiştir". **M262'de geçersiz** [Ü M262S s.18] |
+
+**`2` için aile koşulu:** `101A` yalnız üreticiyi söyler, `2` ise M221'de *durdu* demektir. FC43 ürün kodu ya da yayımlanmış bir M262 ürün numarası (60001) yoksa kip `Unknown` + Info olur. Üç ailenin üçü de FC43'ü TCP'de yanıtlar (3.1).
 
 60015 kodları (hex): 0010 görev bekçisi · 0011 sistem bekçisi · 0012 G/Ç ayarı · 0018 tanımsız işlev · 0025 görev ayarı · 0026 hedef uyuşmuyor (M262) · 0050 geçersiz komut · 0051 bellek ihlali · 0102 tamsayı sıfıra bölme · 0105 işlemci aşırı yük · 0152 gerçel sıfıra bölme · 4E20 çok fazla olay · 4E21 sürüm uyuşmuyor · FFFF bilinmiyor.
 
@@ -210,24 +213,25 @@ Word sırası belgede yok: düşük word 60016 varsayılır [B]. Denetim: tanım
 
 ### 4.2 `schneider-m221` (FC03, unit 255) [Ü M221P s.176]
 60012 (`EA6C`), u16: 0 uygulama yok → `Stop` + Warning · **2 → `Stop`** · **3 → `Run`** · 4 HALT → `Stop` + Fault · 5 güçsüz → `Unknown`. Başka hiçbir %SW ya da %S ağdan görünmez. 60000–60011 bu profilde okunmaz: M221 belgesi orada bir şey tanımlamıyor.
+Bu profilin denetim değeri yoktur. FC43 ürün kodunu verirse ya da 01 istisnası gelirse (M241, M251, M262 bu işlevi bilir) `2` = `Stop`'tur. FC43 **yanıtsız** kalırsa ya da ürün kodu yoksa cihaz susan bir M241 olabilir: `2` için kip `Unknown` + Info.
 
 ### 4.3 `delta-dvp` [Ü DVP s.2-12, 2-39, 2-70]
 | İstek | Alan | Sonuç |
 |---|---|---|
 | FC01 `0BE8`, 10 bit | M1000–M1009 | M1000 (bit 0): 1 → `Run`, 0 → `Stop`. M1004 söz dizimi hatası → Fault. M1008 bekçi → Fault. M1009 24 V düşük → Warning |
-| FC01 `0C28`, 5 bit | M1064–M1068 | işlenen, söz dizimi, döngü hatası → Fault; M1067 yürütme hatası → Warning; M1068 kilitli yürütme hatası → Warning |
+| FC01 `0C28`, 5 bit | M1064–M1068 | işlenen, söz dizimi, döngü hatası → Fault; M1067 yürütme hatası → Warning; yalnız M1068 → Warning "daha önce hata vermiş" |
 | FC01 `0C33`, 1 bit | M1075 | flash yazma hatası → Fault |
 | FC03 `13EC`, 1 | D1004 | söz dizimi hata kodu, 0 = yok |
 | FC03 `13F2`, 3 | D1010–D1012 | çevrim süresi şimdi, en az, en çok; 0,1 ms |
 | FC03 `142B`, 2 | D1067, D1068 | hata kodu ve adımı: `0E18` BCD çevirme, `0E19` sıfıra bölme, `0E1A` aygıt aralık dışı, `0E1B` negatif karekök, `0E1C` FROM/TO |
 
-Eski SA/EH ailesinde D1010–D1012 ve M1000 aynı yerdedir [Ü DVPA]. Kip `Stop` iken M1067/M1068 eskiden kalmış olabilir [B].
+Eski SA/EH ailesinde D1010–D1012 ve M1000 aynı yerdedir [Ü DVPA]. M1067 ve D1067, STOP'tan RUN'a geçişte silinir; **M1068 ve D1068 birisi silene kadar kalır** ve D1068 ilk hatanın adımını tutar [Ü DVP; DVPA]. Yalnız M1068 kuruluysa hata geçmiştedir: D1067'nin `0000` değeri kod diye gösterilmez.
 
 ### 4.4 `weintek`
 9025 (`2341`) işlemci yükü % · 9072, 9074, 9076 (`2370`, `2372`, `2374`; u32) panel, SD, USB1 boş alanı KB · bobin 9035–9038 (`234B`’den 4 bit) HMI, SD, USB1, USB2 yeri az → Warning. Depolama kayıtları yalnız SD yuvası ya da iki USB'si olan modellerde vardır [Ü WT-SR]: 0 boş alan **uyarı üretmez**, uyarı yalnız bobinden gelir. HMI'da RUN/STOP yoktur, kip `Unknown`, koşul `Reachable`. Saat 9017–9022 (sn, dk, saat, gün, ay, yıl). 9008 pil gerilimi (f32, yalnız eMT; 2,8 V altı) ilk sürümde okunmaz.
 
 ### 4.5 `fatek-fbs` (FC03) [Ü FBSR s.3-5..3-20]
-**4139 (`102B`):** bit 0 = 1 → `Run`, 0 → `Stop`. Fault: 2 ladder sağlaması, 4 bekçi, 9 yığın, 10 donanım (ASIC), 11 desteklenmeyen işlev. Warning: 7 acil duruş, 8 anlık G/Ç aralık dışı. Info: 3 bellek paketi takılı, 6 kimlik koruması. 5 ve 15 ana birim türü, 13 ve 14 kart ve saat bilgisidir, sorun değildir.
+**4139 (`102B`):** bit 0 = 1 → `Run`, 0 → `Stop`. Fault: 2 ladder sağlaması, 4 bekçi, 9 yığın, 10 donanım (ASIC), 11 desteklenmeyen işlev, 7 acil duruş, 8 anlık G/Ç aralık dışı (son ikisi `fatek-xgt.md` ile aynı derece). Bit 7 kuruluyken RUN biti programın çalıştığını kanıtlamaz: kip `Unknown`, çevrim süresi gösterilmez. Info: 3 bellek paketi takılı, 6 kimlik koruması. 5 ve 15 ana birim türü, 13 ve 14 kart ve saat bilgisidir, sorun değildir.
 **4049 (`0FD1`)** duruş nedeni, kip `Stop` iken: 0 olağan · 1 desteklenmeyen işlev · 2 PLC kimliği programınkiyle uyuşmuyor · 3 ladder sağlaması · 4 yığın · 5 bekçi · 6 anlık G/Ç · 7 söz dizimi · 8 fazla birim · 9 fazla nokta · 10 sistem flash CRC. 0 dışı → Fault.
 **4136–4138 (`1028`)** çevrim süresi önceki, en çok, en az. Birim açıkça yazmıyor (hata "< ±1 ms"): ms varsay [B]. **4128–4134 (`1020`)** sn, dk, saat, gün, ay, yıl, haftanın günü.
 
@@ -370,7 +374,7 @@ Her istek cihazın haberleşme payını ve bir bağlantısını kullanır; M580 
 2. %MW60000'in protokol adresinin tam 60000 olduğu. Belge sütunu "Modbus Address" der ve 60000 yazar, ama bir çerçeve örneği vermez. 60000 = `101A` denetimi bunu yakalar.
 3. M221 imzasında 7 word'ün %SW94/%SW95 ile ilişkisi; belge yalnız aralığı ve bir örnek değer verir. M241 düzeni 8 word'dür (60035 dahil).
 4. M221'in FC43'ü TCP'de yanıtladığı; yalnız seri tabloda yazıyor. M340 için ağdan alınmış gerçek örnek var (3.1), ama kaynağı üretici belgesi değil, internet tarama raporudur. Hangi M340 modelinde CPU'nun, hangisinde ağ modülünün yanıtladığı bilinmiyor; 02 numaralı UMAS yanıtıyla karşılaştırılır.
-5. Weintek portu: aynı belgede ayar tablosu 502, metin "HMI portu ile aynı, varsayılan 8000" der. Bir dağıtıcı notu cMT için 502 der [T]. Seçenek kullanıcıya açık olmalı; önce 8000, sonra 502 denenir.
+5. Weintek portu: aynı belgede ayar tablosu 502, metin "HMI portu ile aynı, varsayılan 8000" der. Bir dağıtıcı notu cMT için 502 der [T]. Seçenek kullanıcıya açık olmalı; önce 8000 denenir, bağlantı kurulamazsa 502.
 6. M241 ve M251'de Modbus sunucusunun varsayılanı: aynı paragraf hem "etkin değil" hem "ayarsız destekler" der. M262 belgesi yalnız ikincisini söyler.
 7. DVP D1003'ün hangi değişikliği kaçırdığı; toplamın yöntemi yazmıyor. ES2 kılavuzu varsayılanı 15872 (artı), eski kılavuz −15873 verir. [B]
 8. DVP EH3/SV2: taban adresler ve D1002 = 30000 yalnız arama özetinden. [T]
@@ -384,7 +388,7 @@ Her istek cihazın haberleşme payını ve bir bağlantısını kullanır; M580 
 16. LS: taban adresin F alanı olabileceği ve F0044 sonrasındaki bayrak numaraları (tablolar kaymış).
 17. ABB V3'te FC43'ün olmadığı: işlev listesinde geçmiyor, ama "yok" diye de yazmıyor. PM56xx %M boyutları karışık okundu, tabloya alınmadı.
 18. CP2E için bir blog yerleşik Modbus TCP'den söz ediyor [T]; Omron veri sayfası bunu desteklemiyor. W614 okunamadı.
-19. 4.1 ve 4.3'teki Info/Warning/Fault dereceleri bizim seçimimizdir; üreticiler derece vermez. [B]
+19. 4.1, 4.3 ve 4.5'teki Info/Warning/Fault dereceleri bizim seçimimizdir; üreticiler derece vermez. [B]
 20. M241/M251/M262'de "hepsi meşgulse yeni bağlantı reddedilir" ile "en eskisi kapatılır" ayrımının hangi zaman ölçeğinde işlediği yazmıyor: tek bir ek bağlantının SCADA'yı düşürmeyeceği **varsayılamaz**.
 
 **Henüz yazılmaması gerekenler:** `delta-as`, `delta-ah` ve AX yazmaçları · M580 unit 100 tanı alanı · `schneider-m2x1` seri no ve 60016 bit çözümü, sürüm karşılaştırması (3.3) geçmeden · DVP M1069'dan `Protected` üretmek · EH3/SV2 için `delta-dvp` haritası.
@@ -394,7 +398,7 @@ Her istek cihazın haberleşme payını ve bir bağlantısını kullanır; M580 
 - **MBTCP** Modbus Messaging on TCP/IP Implementation Guide V1.0b (24.10.2006): https://millenia.cars.aps.anl.gov/software/epics/Modbus_Messaging_Implementation_Guide_V1_0b.pdf
 - **M241S** M241 PLCSystem Library Guide EIO0000003065.07 (04/2026): https://media.distributordatasolutions.com/228/schneider_synd_us_xlsx/944f88d7a982d97396fc161705784531ce1cf4c9.pdf ; 2014 baskısı EIO0000001438.02 aynı adresleri verir
 - **M251S** M251 PLCSystem Library Guide EIO0000003095.03, M251 User Guide EIO0000004273.02 içinde: https://images.vanegmond.nl/b0f8dc02-c353-402c-91bc-d052e33f0097/1122338
-- **M262S** M262 System Library Guide EIO0000003667.08 (10/2025): https://rexel-cdn.com/products/fc803f0dbc1811285cbfe4e7ebafec9efa7b371c.pdf
+- **M262S** M262 System Library Guide EIO0000003667.08 (10/2025): https://rexel-cdn.com/products/fc803f0dbc1811285cbfe4e7ebafec9efa7b371c.pdf (sonraki denemede 404)
 - **M241P** M241 Programming Guide EIO0000003059.07 (12/2023): https://jgautomatisatie.be/wp-content/uploads/2024/02/Schneider-Modicon_M241-Programming-Guide-EN-EIO0000003059-07.pdf
 - **M251P** M251 Programming Guide EIO0000003089.11: https://download.se.com/files?p_Doc_Ref=EIO0000003089&p_enDocType=User+guide
 - **M262P** M262 Programming Guide EIO0000003651 (05/2020): https://daxautomacao.com.br/wp-content/uploads/2020/09/M262-Guia-de-Programacao_compressed.pdf

@@ -122,6 +122,22 @@ async fn a_switch_that_is_turned_in_between_is_respected() {
 }
 
 #[tokio::test]
+async fn no_backup_is_made_in_run_when_the_switch_was_faster() {
+    for (version, tickets) in [(41, 0), (42, 1)] {
+        let line = stopped(Family::S71500, version).await;
+        line.change(|s| s.mode_before_backup = Some("run".into()));
+        let error = capture(&line.ep).await.unwrap_err();
+        let fits = matches!(&error, DriverError::Precondition(why) if why.contains("in STOP"));
+        assert!(fits, "{error:?}");
+        assert_eq!(line.count("Plc.CreateBackup"), 1);
+        assert_eq!(line.count("Api.CloseTicket"), tickets);
+        assert!(!line.seen().iter().any(|s| s.path == "/api/ticket"));
+        assert_eq!(line.state().mode, "run");
+        line.assert_tidy();
+    }
+}
+
+#[tokio::test]
 async fn half_a_file_is_no_backup() {
     let line = stopped(Family::S71500, 42).await;
     line.trouble(Trouble::Cut);
@@ -164,6 +180,72 @@ async fn the_cpu_has_to_confirm_the_file() {
 }
 
 #[tokio::test]
+async fn a_file_that_is_shorter_than_the_cpu_says_is_no_backup() {
+    let line = stopped(Family::S71500, 42).await;
+    let all = line.state().image.len();
+    for lost in [1, all] {
+        line.change(|s| s.lost_bytes = lost);
+        let error = capture(&line.ep).await.unwrap_err();
+        let fits = matches!(&error, DriverError::Protocol(why) if why.contains("not complete"));
+        assert!(fits, "{error:?}");
+        line.assert_tidy();
+    }
+}
+
+#[tokio::test]
+async fn a_ticket_that_is_never_done_ends_the_backup() {
+    let line = stopped(Family::S71500, 42).await;
+    for (state, least) in [("active", 3), ("failed", 0), ("something_new", 0)] {
+        line.change(|s| s.after_download = state);
+        let started = Instant::now();
+        let error = capture(&hurried(&line.ep, 200)).await.unwrap_err();
+        let fits = matches!(&error, DriverError::Protocol(why) if why.contains("not confirm"));
+        assert!(fits, "{error:?}");
+        assert!((least..6).contains(&started.elapsed().as_secs()), "{state}");
+        line.assert_tidy();
+        assert!(line.state().go_to_run());
+        line.change(|s| s.mode = "stop".into());
+    }
+}
+
+#[tokio::test]
+async fn a_busy_cpu_does_not_cost_a_complete_file() {
+    let line = stopped(Family::S71500, 42).await;
+    line.change(|s| {
+        s.failing.insert("Api.BrowseTickets".into(), vec![3, 1, 3]);
+    });
+    assert!(capture(&hurried(&line.ep, 600)).await.is_ok());
+    assert_eq!(line.count("Api.BrowseTickets"), 4);
+    line.assert_tidy();
+}
+
+#[tokio::test]
+async fn a_download_that_only_trickles_is_given_up() {
+    let line = stopped(Family::S71500, 42).await;
+    line.change(|s| s.image = vec![7; 8 << 20]);
+    line.trouble(Trouble::Slow(Duration::from_millis(10)));
+    let ep = line.ep.clone();
+    let job = tokio::spawn(async move { capture(&ep).await });
+    while !line.seen().iter().any(|s| s.path == "/api/ticket") {
+        tokio::time::sleep(Duration::from_millis(5)).await;
+    }
+    // Something always arrives before the silence is too long.
+    let mut steps = 0;
+    while !job.is_finished() && steps < 90 {
+        tokio::time::pause();
+        tokio::time::advance(Duration::from_secs(50)).await;
+        tokio::time::resume();
+        tokio::time::sleep(Duration::from_millis(30)).await;
+        steps += 1;
+    }
+    let error = job.await.unwrap().unwrap_err();
+    let fits = matches!(&error, DriverError::Precondition(why) if why.contains("an hour"));
+    assert!(fits, "{error:?}");
+    assert_eq!(line.count("Api.CloseTicket"), 1);
+    line.assert_tidy();
+}
+
+#[tokio::test]
 async fn a_busy_ticket_is_closed_later() {
     let line = stopped(Family::S71500, 42).await;
     line.change(|s| {
@@ -177,15 +259,24 @@ async fn a_busy_ticket_is_closed_later() {
 
 #[tokio::test]
 async fn a_ticket_that_stays_open_is_reported() {
-    let line = stopped(Family::S71500, 42).await;
-    line.change(|s| {
-        s.failing.insert("Api.CloseTicket".into(), vec![3; 1000]);
-    });
-    // A minute with the usual limit of three seconds, 4 s with this one.
-    let ep = hurried(&line.ep, 200);
-    let backup = capture(&ep).await.unwrap();
-    assert!(backup.missing[0].en.contains("could not be closed"));
-    assert!(backup.missing[0].tr.contains("RUN"));
+    for is_busy in [true, false] {
+        let line = stopped(Family::S71500, 42).await;
+        line.change(|s| {
+            let close = "Api.CloseTicket".to_owned();
+            if is_busy {
+                s.failing.insert(close, vec![3; 1000]);
+            } else {
+                // Only `true` means closed.
+                s.raw.insert(close, "false".into());
+            }
+        });
+        // A minute with the usual limit of three seconds, 4 s with this one.
+        let ep = hurried(&line.ep, 200);
+        let backup = capture(&ep).await.unwrap();
+        assert!(backup.missing[0].en.contains("could not be closed"));
+        assert!(backup.missing[0].tr.contains("RUN"));
+        assert_eq!(line.state().open_tickets(), 1);
+    }
 }
 
 #[tokio::test]

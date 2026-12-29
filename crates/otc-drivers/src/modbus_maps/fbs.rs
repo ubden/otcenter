@@ -1,6 +1,6 @@
 //! FATEK FBs with an Ethernet board as a Modbus server.
 
-use otc_core::Severity::{Fault, Info, Warning};
+use otc_core::Severity::{Fault, Info};
 use otc_core::{Endpoint, Identity, RunMode};
 
 use super::{
@@ -52,8 +52,9 @@ const STATUS_BITS: [Bit; 9] = [
             "The program is protected by an ID",
         ),
     ),
-    (7, Warning, ("Acil durdurma etkin", "Emergency stop active")),
-    (8, Warning, IMMEDIATE),
+    // It stops the program and turns all outputs off.
+    (7, Fault, ("Acil durdurma etkin", "Emergency stop active")),
+    (8, Fault, IMMEDIATE),
     (9, Fault, STACK),
     (10, Fault, ("ASIC arızası", "ASIC failure")),
     (11, Fault, NOT_OFFERED),
@@ -103,17 +104,17 @@ pub async fn verify(c: &mut MapClient) -> Checked<(u16, String)> {
     // With another map R3968 may be somewhere else, so the model has to be a real one.
     let [code] = c.key(MODEL).await?;
     let name = model(code).ok_or_else(|| Trouble::Foreign(format!("R4167 = {code:04X}")))?;
-    // 0 is an FBs-10MA, but also what other devices give for registers without a meaning.
-    // No PLC has the station number 0.
-    if code == 0 && c.key(STATION).await?.map(|n: u16| n & 0xFF) == [0] {
-        return Err(Trouble::Foreign("R4167 = 0000, R4055 = 0000".into()));
+    // The codes are small numbers, which other devices have too. No PLC has station 0.
+    let [station] = c.key(STATION).await?;
+    if station & 0xFF == 0 {
+        return Err(Trouble::Foreign(format!("R4055 = {station:04X}")));
     }
     Ok((code, name))
 }
 
 pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Identity> {
-    let (mut c, id) = introduce(ep, profile).await?;
-    let mut id = id.unwrap_or_default();
+    let (mut c, told) = introduce(ep, profile).await?;
+    let mut id = told.identity();
     let (code, name) = verify(&mut c).await?;
     id.vendor.get_or_insert_with(|| profile.vendor.into());
     id.model = Some(name);

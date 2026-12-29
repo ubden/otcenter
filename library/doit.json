@@ -837,6 +837,29 @@
         }
       ],
       "driver": "otc-node",
+      "other_drivers": [
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        },
+        {
+          "driver": "tasmota",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyorsa. OTCenter karta doğrudan bağlanır; parola ağdan şifresiz geçer.",
+            "en": "If the board runs Tasmota. OTCenter connects to the board itself; the password crosses the network unencrypted."
+          }
+        },
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -873,11 +896,11 @@
         },
         {
           "function": "program_write",
-          "access": "assisted",
-          "evidence": "documented",
+          "access": "automatic",
+          "evidence": "unverified",
           "note": {
-            "tr": "Arduino IDE veya esptool ile USB üzerinden yüklenir. OTCenter’dan uzaktan yükleme henüz yoktur.",
-            "en": "Loaded over USB with the Arduino IDE or esptool. Loading from OTCenter over the network does not exist yet."
+            "tr": "OTCenter kütüphanesiyle derlenen program, geçmişten ağ üzerinden yüklenir. Yeni programı onaylayamayan kart eskisine döner. İlk program USB ile yüklenir.",
+            "en": "A program built with the OTCenter library is loaded from the history over the network. A board that cannot confirm the new program goes back to the old one. The first program goes in over USB."
           }
         },
         {

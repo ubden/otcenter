@@ -15,6 +15,11 @@ pub const HALT: Words = (
     "Uygulama hata nedeniyle durdu (HALT)",
     "An error has halted the application (HALT)",
 );
+/// Mode 2 of a controller that has not told which one it is.
+pub const RUN_OR_STOP: Words = (
+    "Cihaz modelini bildirmedi. Bu değer M241, M251 ve M262'de RUN, M221'de STOP demektir; bu yüzden kip gösterilmiyor",
+    "The device did not tell its model. This value means RUN on M241, M251 and M262 but STOP on M221, so the mode is not shown",
+);
 pub const BREAKPOINT: Words = (
     "Program kesme noktasında bekliyor",
     "The program is waiting at a breakpoint",
@@ -120,7 +125,7 @@ pub const OTHER_ERROR: Words = (
 /// Register 60015.
 pub const APPLICATION_ERRORS: [(u16, Words); 14] = [
     (0x0010, ("görev bekçisi (watchdog)", "task watchdog")),
-    (0x0011, ("donanım bekçisi (watchdog)", "hardware watchdog")),
+    (0x0011, ("sistem bekçisi (watchdog)", "system watchdog")),
     (0x0012, ("G/Ç ayarı yanlış", "wrong I/O configuration")),
     (0x0018, ("tanımsız işlev", "undefined function")),
     (0x0025, ("görev ayarı yanlış", "wrong task configuration")),

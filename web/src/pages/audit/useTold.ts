@@ -44,7 +44,12 @@ export function useTold() {
         case 'device.delete':
           return [model(d.model), text(d.host)]
         case 'device.update': {
-          const list = [changed('name', d.name), changed('address', d.host), changed('protocol', d.driver, driver)]
+          const list = [
+            changed('name', d.name),
+            changed('address', d.host),
+            changed('protocol', d.driver, driver),
+            changed('program_way', d.program, driver),
+          ]
           return list.some(Boolean) ? list : [t('audit_device_same')]
         }
         case 'watch.create':

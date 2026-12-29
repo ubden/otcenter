@@ -1,4 +1,15 @@
-import type { Claim, Device, DeviceInput, DeviceStatus, DriverInfo, Family, OptionSpec, Text } from '../../api/types'
+import { ApiError } from '../../api/client'
+import type {
+  Claim,
+  Device,
+  DeviceInput,
+  DeviceStatus,
+  DriverInfo,
+  Family,
+  OptionSpec,
+  ProgramWay,
+  Text,
+} from '../../api/types'
 
 export type Options = Record<string, string>
 
@@ -23,6 +34,23 @@ export function otherWays(
   const ways = known ? others : [{ settings: settingsOf(family) }, ...others]
   return ways.filter(({ settings: { driver } }) => driver && driver !== chosen)
 }
+
+/** Whether a driver gets the program out of a device without the software of the vendor. */
+export const readsProgram = (d: DriverInfo | undefined) =>
+  !!d?.capabilities.some((c) => c.function === 'program_read' && c.access === 'automatic')
+
+/** A second way beside the chosen connection, before anybody typed an account. */
+export const programWay = ({ driver, options, port }: Settings): ProgramWay => ({
+  driver: driver ?? '',
+  options,
+  port,
+  username: '',
+  has_password: false,
+})
+
+/** The second way that is left once the first one changes to `driver`. */
+export const programLeft = (way: ProgramWay | null, driver: string | null) =>
+  !driver || way?.driver === driver ? null : way
 
 /** What an option stands at while nothing was entered. */
 export const standing = (o: OptionSpec, options: Options) => options[o.key] ?? o.default
@@ -79,6 +107,10 @@ export function lenderOf(
       (sealed(f.options) || !sealed(d.options)),
   )
 }
+
+/** The certificate a controller presented in a test and nobody has confirmed yet. */
+export const unknownCertificate = (e: unknown) =>
+  e instanceof ApiError ? e.detail.match(/SHA-256 is ([\dA-Fa-f:]{64,95})\b/)?.[1] : undefined
 
 /** The key a computer presented and nobody has confirmed yet. */
 export function unconfirmedKey(status: DeviceStatus | null | undefined) {

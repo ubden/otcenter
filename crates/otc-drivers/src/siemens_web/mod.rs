@@ -121,6 +121,18 @@ impl Driver for SiemensWebDriver {
         session::forget_refusal(ep);
     }
 
+    /// Only up to V3.0 a session waits for the next look.
+    async fn leave(&self, ep: &Endpoint) -> DriverResult<()> {
+        let Some(cpu) = session::rested(ep) else {
+            return Ok(());
+        };
+        to_the_end(async move {
+            cpu.leave().await;
+            Ok(())
+        })
+        .await
+    }
+
     async fn fingerprint(&self, ep: &Endpoint) -> DriverResult<Fingerprint> {
         let ep = ep.clone();
         to_the_end(async move {

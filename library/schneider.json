@@ -1400,6 +1400,15 @@
         "CFC"
       ],
       "driver": "schneider-m2x1",
+      "other_drivers": [
+        {
+          "driver": "schneider-ftp",
+          "when": {
+            "tr": "Programı yedeklemek için. Kontrolcüde dosya okuma hakkı olan bir kullanıcı gerekir. RUN/STOP ve arızalar bu bağlantıyla görünmez.",
+            "en": "To back up the program. Needs a user in the controller who may read files. RUN/STOP and faults are not visible over this connection."
+          }
+        }
+      ],
       "project_files": [
         "project",
         "projectarchive"
@@ -1456,8 +1465,8 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "FTPS ile /usr/App/Application.crc okunur. Dosya, önyükleme uygulaması yenilenmeden yapılan çevrimiçi değişikliği göstermeyebilir.",
-            "en": "/usr/App/Application.crc is read over FTPS. It may not show an online change made without renewing the boot application."
+            "tr": "Uygulama imzası sistem kelimelerinden okunur, dosya bağlantısında Application.crc karşılaştırılır. Aynı programın yeniden derlenmesi de imzayı değiştirebilir.",
+            "en": "The application signature is read from the system words; over the file connection Application.crc is compared. Compiling the same program again may change the signature too."
           }
         },
         {
@@ -1465,8 +1474,8 @@
           "access": "automatic",
           "evidence": "documented",
           "note": {
-            "tr": "Önyükleme uygulaması FTPS ile kopyalanır. Kaynak proje yalnızca önceden yüklenmişse Archive.prj olarak bulunur. Kullanıcı hakları gerekir.",
-            "en": "The boot application is copied over FTPS. The source is present as Archive.prj only if it was stored before. User rights are needed."
+            "tr": "Derlenmiş açılış uygulaması dosya sunucusundan kopyalanır (FTPS). Kaynak proje yalnızca önceden cihaza konmuşsa Archive.prj olarak bulunur. Kullanıcı hakları gerekir.",
+            "en": "The compiled boot application is copied from the file server (FTPS). The source project is only there as Archive.prj if somebody stored it before. User rights are needed."
           }
         },
         {
@@ -1768,6 +1777,15 @@
         "CFC"
       ],
       "driver": "schneider-m2x1",
+      "other_drivers": [
+        {
+          "driver": "schneider-ftp",
+          "when": {
+            "tr": "Programı yedeklemek için. Kontrolcüde dosya okuma hakkı olan bir kullanıcı gerekir. RUN/STOP ve arızalar bu bağlantıyla görünmez.",
+            "en": "To back up the program. Needs a user in the controller who may read files. RUN/STOP and faults are not visible over this connection."
+          }
+        }
+      ],
       "project_files": [
         "project",
         "projectarchive"
@@ -1822,11 +1840,11 @@
         },
         {
           "function": "program_read",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Machine Expert kurulu bilgisayarda betikle kaynak arşivi alınabilir; yalnızca arşiv önceden cihaza yüklenmişse bulunur.",
-            "en": "A script on a PC with Machine Expert can fetch the source archive, which exists only if it was stored on the device before."
+            "tr": "Derlenmiş açılış uygulaması dosya sunucusundan kopyalanır (FTPS). Kaynak proje yalnızca önceden cihaza konmuşsa Archive.prj olarak bulunur. Kullanıcı hakları gerekir.",
+            "en": "The compiled boot application is copied from the file server (FTPS). The source project is only there as Archive.prj if somebody stored it before. User rights are needed."
           }
         },
         {
@@ -2011,6 +2029,15 @@
         "CFC"
       ],
       "driver": "schneider-m2x1",
+      "other_drivers": [
+        {
+          "driver": "schneider-ftp",
+          "when": {
+            "tr": "Programı yedeklemek için. Kontrolcüde dosya okuma hakkı olan bir kullanıcı gerekir. RUN/STOP ve arızalar bu bağlantıyla görünmez.",
+            "en": "To back up the program. Needs a user in the controller who may read files. RUN/STOP and faults are not visible over this connection."
+          }
+        }
+      ],
       "project_files": [
         "project",
         "projectarchive"
@@ -2065,11 +2092,11 @@
         },
         {
           "function": "program_read",
-          "access": "bridge",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Machine Expert kurulu bilgisayarda betikle kaynak arşivi alınabilir; yalnızca arşiv önceden cihaza yüklenmişse bulunur.",
-            "en": "A script on a PC with Machine Expert can fetch the source archive, which exists only if it was stored on the device before."
+            "tr": "Derlenmiş açılış uygulaması dosya sunucusundan kopyalanır (FTPS). Kaynak proje yalnızca önceden cihaza konmuşsa Archive.prj olarak bulunur. Kullanıcı hakları gerekir. Dosya yolları yeni yazılım sürümlerinde doğrulanmadı.",
+            "en": "The compiled boot application is copied from the file server (FTPS). The source project is only there as Archive.prj if somebody stored it before. User rights are needed. The file paths are not confirmed for newer firmware."
           }
         },
         {

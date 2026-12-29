@@ -2,7 +2,8 @@
 //! the whole flash memory.
 //!
 //! Layout after the esptool page "Firmware Image Format", `esp_app_format.h`,
-//! `esp_app_desc.h` and `gen_esp32part.py` of ESP-IDF, read on 2026-12-29.
+//! `esp_app_desc.h` and `gen_esp32part.py` of ESP-IDF, and after `tools/elf2bin.py` 3.1.2 of
+//! the Arduino core for the ESP8266, all read on 2026-12-29.
 
 use otc_core::sha256_hex;
 use serde::Serialize;
@@ -18,6 +19,13 @@ const DESCRIPTION: usize = EXTENDED_HEADER + 8;
 const DESCRIPTION_MAGIC: u32 = 0xABCD_5432;
 const DESCRIPTION_SIZE: usize = 256;
 
+const ESP8266: &str = "esp8266";
+/// Files for the ESP8266 begin with a start program. The program proper lies here, and in it
+/// the length of the whole file and a CRC over it.
+const SECOND_IMAGE: usize = 0x1000;
+const LENGTH: usize = 0x1010;
+const CRC: usize = 0x1014;
+
 const TABLE_OFFSET: usize = 0x8000;
 const TABLE_SIZE: usize = 0xC00;
 const ENTRY: usize = 32;
@@ -32,12 +40,17 @@ const BOOTLOADERS: [usize; 3] = [0x1000, 0, 0x2000];
 pub struct EspProgram {
     /// `esp32`, `esp32s3`, …, `esp8266`; `unknown 0x…` for a chip newer than this list.
     pub chip: String,
+    /// Chip revisions that it was built for, as major * 100 + minor. Without a limit upwards
+    /// the highest is `null`.
+    pub lowest: u16,
+    pub highest: Option<u16>,
     /// Up to the end of checksum and hash. A signature or padding may follow.
     #[ts(type = "number")]
     pub size: usize,
     /// Of exactly `size` bytes.
     pub sha256: String,
-    /// The file carries a hash of its own and it fits. ESP8266 programs only have a checksum.
+    /// The file carries a hash or a CRC over all of its bytes and it fits. Otherwise only the
+    /// checksum of its first program was compared.
     pub hash_checked: bool,
     /// Missing in bootloaders and in all ESP8266 programs.
     pub description: Option<EspDescription>,
@@ -115,8 +128,8 @@ pub(crate) fn kind(bytes: &[u8]) -> Option<Kind> {
     if has_flash_layout(bytes) {
         Some(Kind::Flash)
     } else if bytes.first() == Some(&IMAGE_MAGIC) {
-        // A description proves what the file is even when the rest of it is damaged.
-        (has_description(bytes) || program(bytes).is_ok()).then_some(Kind::Program)
+        // Either proves what the file is, even when the rest of it is damaged.
+        (has_description(bytes) || first_image(bytes).is_some()).then_some(Kind::Program)
     } else {
         let table = bytes.starts_with(&ENTRY_MAGIC) && bytes.len() <= 0x1000;
         (table && partitions(bytes).is_ok()).then_some(Kind::Table)
@@ -128,37 +141,80 @@ pub fn program(bytes: &[u8]) -> Result<EspProgram, String> {
     if bytes.first() != Some(&IMAGE_MAGIC) {
         return Err("not a program for an Espressif chip".into());
     }
-    let described = has_description(bytes);
-    let esp32 = extended(bytes);
-    // The two generations share the first byte. The checksum tells which layout is meant.
-    let (chip, end, hashed) = match esp32.and_then(|(chip, hashed)| {
-        let end = body_end(bytes, EXTENDED_HEADER)?;
-        Some((chip, end, hashed))
-    }) {
-        Some(found) => found,
-        None if described => return Err(DAMAGED.into()),
-        None => match body_end(bytes, HEADER) {
-            Some(end) => ("esp8266".into(), end, false),
-            None => return Err(DAMAGED.into()),
-        },
-    };
-    let size = if hashed { end + 32 } else { end };
-    if hashed {
-        let stored = bytes.get(end..size).ok_or(DAMAGED)?;
+    let (chip, end, hashed) = first_image(bytes).ok_or(DAMAGED)?;
+    let (size, hash_checked) = if hashed {
+        let stored = bytes.get(end..end + 32).ok_or(DAMAGED)?;
         if hex(stored) != sha256_hex(&bytes[..end]) {
             return Err("damaged program: its own SHA-256 does not fit".into());
         }
-    }
+        (end + 32, true)
+    } else if chip == ESP8266 && end <= SECOND_IMAGE && bytes.len() > SECOND_IMAGE {
+        (second_image(bytes).ok_or(DAMAGED)?, true)
+    } else {
+        (end, false)
+    };
+    let (lowest, highest) = revisions(&chip, bytes);
     Ok(EspProgram {
         chip,
+        lowest,
+        highest,
         size,
         sha256: sha256_hex(&bytes[..size]),
-        hash_checked: hashed,
-        description: described.then(|| description(bytes)).flatten(),
+        hash_checked,
+        description: description(bytes),
     })
 }
 
 const DAMAGED: &str = "damaged or cut program: length or checksum does not fit";
+
+/// Chip, end and "a hash follows" of the program at the beginning, when its checksum fits.
+fn first_image(bytes: &[u8]) -> Option<(String, usize, bool)> {
+    // The two generations share the first byte. The checksum tells which layout is meant.
+    let esp32 = extended(bytes).and_then(|(chip, hashed)| {
+        let end = body_end(bytes, EXTENDED_HEADER)?;
+        Some((chip, end, hashed))
+    });
+    match esp32 {
+        None if !has_description(bytes) => Some((ESP8266.into(), body_end(bytes, HEADER)?, false)),
+        found => found,
+    }
+}
+
+/// Length of a file with two programs, when its CRC fits. The checksum of the second one does
+/// not: length and CRC are written into it afterwards.
+fn second_image(bytes: &[u8]) -> Option<usize> {
+    let length = le32(bytes, LENGTH)? as usize;
+    let stored = le32(bytes, CRC)?;
+    let file = bytes.get(..length)?;
+    let (head, rest) = (file.get(..LENGTH)?, file.get(CRC + 4..)?);
+    let sum = [head, &[0; 8], rest].into_iter().fold(u32::MAX, crc);
+    (head[SECOND_IMAGE] == IMAGE_MAGIC && sum == stored).then_some(length)
+}
+
+/// CRC-32 as the start program of the ESP8266 computes it: highest bit first, not inverted.
+fn crc(sum: u32, bytes: &[u8]) -> u32 {
+    bytes.iter().fold(sum, |sum, byte| {
+        (0..8).fold(sum ^ u32::from(*byte) << 24, |sum, _| {
+            (sum << 1) ^ if sum >> 31 == 1 { 0x04C1_1DB7 } else { 0 }
+        })
+    })
+}
+
+/// `min_chip_rev_full` and `max_chip_rev_full` of `esp_image_header_t`. Programs from before
+/// these fields only have `min_chip_rev`: the minor revision on the ESP32-C3, the major one
+/// everywhere else.
+fn revisions(chip: &str, bytes: &[u8]) -> (u16, Option<u16>) {
+    let Some(header) = bytes.get(..EXTENDED_HEADER).filter(|_| chip != ESP8266) else {
+        return (0, None);
+    };
+    let number = |at: usize| u16::from_le_bytes([header[at], header[at + 1]]);
+    let old = u16::from(header[0x0E]) * if chip == "esp32c3" { 1 } else { 100 };
+    let lowest = Some(number(0x0F)).filter(|n| *n > 0).unwrap_or(old);
+    (
+        lowest,
+        Some(number(0x11)).filter(|n| !matches!(n, 0 | 0xFFFF)),
+    )
+}
 
 /// Entries of a partition table, which may be followed by padding.
 pub fn partitions(bytes: &[u8]) -> Result<Vec<Partition>, String> {
@@ -249,7 +305,8 @@ fn body_end(bytes: &[u8], start: usize) -> Option<usize> {
 }
 
 fn description(bytes: &[u8]) -> Option<EspDescription> {
-    let d = bytes.get(DESCRIPTION..DESCRIPTION + DESCRIPTION_SIZE)?;
+    let d = bytes.get(DESCRIPTION..DESCRIPTION + DESCRIPTION_SIZE);
+    let d = d.filter(|_| has_description(bytes))?;
     let elf = &d[144..176];
     let built = format!("{} {}", string(&d[96..112]), string(&d[80..96]));
     Some(EspDescription {

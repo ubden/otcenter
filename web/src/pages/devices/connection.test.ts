@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import type { Claim, Device, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
-import { applies, lenderOf, otherWays, settingsFor, settingsOf, unconfirmedKey, withOption } from './connection'
+import { ApiError } from '../../api/client'
+import type { Capability, Claim, Device, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
+import {
+  applies,
+  lenderOf,
+  otherWays,
+  programLeft,
+  programWay,
+  readsProgram,
+  settingsFor,
+  settingsOf,
+  unconfirmedKey,
+  unknownCertificate,
+  withOption,
+} from './connection'
 
 const text = { tr: '', en: '' }
 const spec = (key: string, more: Partial<OptionSpec> = {}): OptionSpec => ({
@@ -49,6 +62,41 @@ describe('the ways that the library knows', () => {
     const names = (chosen: string | null) => otherWays(family, chosen).map((w) => w.settings.driver)
     expect([names('ping'), names('map'), names('modbus')]).toEqual([['map'], [], ['ping', 'map']])
     expect(otherWays({ driver: null, driver_options: {}, other_drivers: [] }, 'modbus')).toEqual([])
+  })
+})
+
+describe('a second way for the program', () => {
+  it('is worth it only for a driver that reads the program by itself', () => {
+    const driver = (access: Capability['access']) =>
+      ({ capabilities: [{ function: 'program_read', access }] }) as DriverInfo
+    expect(readsProgram(driver('automatic'))).toBe(true)
+    expect(readsProgram(driver('none'))).toBe(false)
+    expect(readsProgram({ capabilities: [] as Capability[] } as DriverInfo)).toBe(false)
+    expect(readsProgram(undefined)).toBe(false)
+  })
+
+  it('starts as the library writes it and ends with the first way', () => {
+    const way = programWay({ driver: 'ftp', options: { tls: 'on' }, port: 2121 })
+    expect(way).toEqual({ driver: 'ftp', options: { tls: 'on' }, port: 2121, username: '', has_password: false })
+    expect(programLeft(way, 'map')).toBe(way)
+    expect(programLeft(way, 'ftp')).toBeNull()
+    expect(programLeft(way, null)).toBeNull()
+  })
+})
+
+describe('a certificate that nobody confirmed', () => {
+  const sha = 'a1'.repeat(32)
+  const refused = (detail: string) => new ApiError(502, 'device_precondition', detail)
+
+  it('is found in the answer of the server', () => {
+    const text = `the certificate of the device is not known here or was renewed. Its SHA-256 is ${sha}. Compare it`
+    expect(unknownCertificate(refused(text))).toBe(sha)
+  })
+
+  it('is not guessed from other errors', () => {
+    expect(unknownCertificate(refused('the user has no rights'))).toBeUndefined()
+    expect(unknownCertificate(refused('option tls_sha256: a SHA-256 fingerprint has 64 digits'))).toBeUndefined()
+    expect(unknownCertificate(new Error(`SHA-256 is ${sha}`))).toBeUndefined()
   })
 })
 

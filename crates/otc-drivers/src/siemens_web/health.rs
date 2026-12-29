@@ -70,14 +70,15 @@ pub async fn read(cpu: &mut Cpu) -> DriverResult<HealthReport> {
         return Err(refusal(MODE, DENIED));
     }
     let mode: String = answers.need(MODE)?;
-    let selector: Option<Selector> = answers.spare(SELECTOR)?;
-    let system: Option<SystemState> = answers.spare(SYSTEM)?;
-    let card: Option<CardInfo> = answers.spare(CARD)?;
-    let runtime: Option<Runtime> = answers.spare(RUNTIME)?;
-    let languages: Option<Languages> = answers.take(LANGUAGES)?;
+    let selector: Option<Selector> = answers.spare(SELECTOR);
+    let card: Option<CardInfo> = answers.spare(CARD);
+    let runtime: Option<Runtime> = answers.spare(RUNTIME);
+    let languages: Option<Languages> = answers.spare(LANGUAGES);
+    let system = answers.take(SYSTEM).map(|s| s.map(about_pair));
 
     let mut findings = about_access(cpu, TOO_MUCH.into_iter().filter(|r| has(r)).collect());
-    findings.extend(about_mode(&mode, selector, system));
+    findings.extend(about_mode(&mode, selector));
+    findings.extend(or_unread(system, "Yedeklilik durumu", "The redundancy"));
 
     let language = json!(language_of(languages));
     let status = vec![("hwid", json!(cpu.hwid())), ("language", language.clone())];
@@ -87,18 +88,16 @@ pub async fn read(cpu: &mut Cpu) -> DriverResult<HealthReport> {
     };
     let calls = vec![Call::with(STATUS, status), list(ALARMS, MOST_ENTRIES)];
     let mut answers = cpu.ask(calls).await?;
-    if let Some(status) = answers.take(STATUS)? {
-        findings.extend(about_status(status));
-    }
-    if let Some(alarms) = answers.take(ALARMS)? {
-        findings.extend(about_alarms(alarms));
-    }
+    let status = answers.take(STATUS).map(|s| s.map(about_status));
+    findings.extend(or_unread(status, "Donanım durumu", "The hardware status"));
+    let alarms = answers.take(ALARMS).map(|a| a.map(about_alarms));
+    findings.extend(or_unread(alarms, "Alarm listesi", "The list of alarms"));
 
     let metrics = metrics(card, runtime);
     let mut report = HealthReport::assess(run_mode(&mode), findings, metrics);
     // The history is worth another request only when somebody will look for a reason.
     if report.condition != Condition::Ok {
-        let buffer: Option<Events> = cpu.ask(vec![list(BUFFER, NEWEST)]).await?.take(BUFFER)?;
+        let buffer: Option<Events> = cpu.ask(vec![list(BUFFER, NEWEST)]).await?.spare(BUFFER);
         let events = buffer.into_iter().flat_map(|b| b.entries);
         report.diagnostics.extend(events.map(|e| {
             let code = format!("{}:{}", e.event.textlist_id, e.event.text_id);
@@ -109,7 +108,7 @@ pub async fn read(cpu: &mut Cpu) -> DriverResult<HealthReport> {
     Ok(report)
 }
 
-/// Every text that is not in the manual stays unknown.
+/// Texts of the manual, and `stop_fwupdate` of the vendor's own client. Others stay unknown.
 pub fn run_mode(text: &str) -> RunMode {
     match text {
         "run" | "run_redundant" | "run_syncup" => RunMode::Run,
@@ -118,6 +117,19 @@ pub fn run_mode(text: &str) -> RunMode {
         "hold" => RunMode::Pause,
         _ => RunMode::Unknown,
     }
+}
+
+/// The mode is worth telling even if this could not be read, but silence about it would
+/// pass for good news.
+fn or_unread(found: DriverResult<Option<Vec<Diagnostic>>>, tr: &str, en: &str) -> Vec<Diagnostic> {
+    let unread = |_| {
+        let (tr, en) = (
+            format!("{tr} okunamadı."),
+            format!("{en} could not be read."),
+        );
+        vec![finding(Severity::Warning, "not_read", tr, en)]
+    };
+    found.map_or_else(unread, Option::unwrap_or_default)
 }
 
 /// The device's own words, in the language of its project.
@@ -160,11 +172,7 @@ fn about_access(cpu: &Cpu, too_much: Vec<&str>) -> Vec<Diagnostic> {
     found
 }
 
-fn about_mode(
-    mode: &str,
-    selector: Option<Selector>,
-    system: Option<SystemState>,
-) -> Vec<Diagnostic> {
+fn about_mode(mode: &str, selector: Option<Selector>) -> Vec<Diagnostic> {
     let mut found = vec![];
     let run_mode = run_mode(mode);
     if run_mode == RunMode::Unknown {
@@ -184,16 +192,20 @@ fn about_mode(
             "The mode selector is at STOP.",
         ));
     }
-    if let Some(system) = system.filter(|s| s.state != "run_redundant") {
-        let state = clean(&system.state, 40);
-        found.push(finding(
-            Severity::Warning,
-            "not_redundant",
-            format!("R/H sistemi yedekli çalışmıyor ({state})."),
-            format!("The R/H system does not run redundantly ({state})."),
-        ));
-    }
     found
+}
+
+fn about_pair(system: SystemState) -> Vec<Diagnostic> {
+    if system.state == "run_redundant" {
+        return vec![];
+    }
+    let state = clean(&system.state, 40);
+    vec![finding(
+        Severity::Warning,
+        "not_redundant",
+        format!("R/H sistemi yedekli çalışmıyor ({state})."),
+        format!("The R/H system does not run redundantly ({state})."),
+    )]
 }
 
 /// `own` can be good while the CPU is in STOP: it is about the hardware.

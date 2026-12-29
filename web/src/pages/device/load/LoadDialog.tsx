@@ -97,7 +97,7 @@ export function LoadDialog({
           old={{ number: work ? work.before : looked.data?.running?.number, name: named(old) }}
           next={{ number: version.number, name: work?.program || named(looked.data?.program) }}
           job={job}
-          seen={!!look?.board}
+          look={look}
         />
       }
       footer={

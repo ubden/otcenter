@@ -15,7 +15,7 @@ use otc_core::*;
 
 pub use wire::UmasClient;
 
-use cpu::{Cpu, Project, Status, memory_card};
+use cpu::{Cpu, Project, memory_card, program_blocks};
 use permit::{CARD_INFO, PLC_IDENT, PLC_STATUS, PROJECT_INFO};
 
 pub struct UmasDriver;
@@ -56,8 +56,8 @@ impl Driver for UmasDriver {
                 cap(
                     Function::Fingerprint,
                     Evidence::Simulated,
-                    "Yalnızca M340. Durum blokları ile projenin adı, sürümü ve tarihi karşılaştırılır. Değişmemeleri programın aynı kaldığını kanıtlamaz.",
-                    "M340 only. Compares status blocks and the name, version and date of the project. If they stay the same, that does not prove that the program did.",
+                    "Yalnızca M340. İki durum bloğu ile projenin adı, sürümü ve tarihleri karşılaştırılır. Değişmemeleri programın aynı kaldığını kanıtlamaz.",
+                    "M340 only. Compares two status blocks and the name, version and dates of the project. If they stay the same, that does not prove that the program did.",
                 ),
             ],
         }
@@ -89,17 +89,11 @@ impl Driver for UmasDriver {
                 extra("umas_03", e.to_string());
             }
         }
-        match status.and_then(|body| Status::parse(&body)) {
-            Ok(s) => {
-                if let Some(running) = s.unverified_running {
-                    let state = if running { "running" } else { "stopped" };
-                    extra("unverified_state", state.into());
-                }
-            }
-            Err(e) => {
-                extra("umas_04", e.to_string());
-            }
-        }
+        // Kept as bytes for a test in the field. One source reads RUN and STOP out of them,
+        // but an identity is rarely renewed: an old "stopped" could send somebody to a
+        // machine that runs.
+        let status = status.map_or_else(|e| e.to_string(), |body| wire::hex(&body));
+        extra("umas_04", status);
         if let Some(card) = card.ok().and_then(|body| memory_card(&body)) {
             extra("memory_card", card);
         }
@@ -123,32 +117,23 @@ impl Driver for UmasDriver {
                     .into(),
             ));
         };
-        let blocks = Status::parse(&c.request(PLC_STATUS).await??)?.blocks;
+        let [block3, block4] = program_blocks(&c.request(PLC_STATUS).await??)?;
         let project = Project::parse(&c.request(PROJECT_INFO).await??)?;
-        let [_, _, _, third, fourth, ..] = &blocks[..] else {
-            return Err(DriverError::Unsupported(format!(
-                "online change detection: the PLC gives only {} status blocks",
-                blocks.len()
-            )));
-        };
-        let [first_stamp, stamp] = project.stamps;
-        // Nobody knows whether the other blocks keep still while the program runs, so
-        // they are shown but do not count.
-        let joined = [third, fourth, &stamp, &project.version, &project.name].map(String::as_str);
-        let value = sha256_hex(joined.join("\n").as_bytes());
-        let mut parts: BTreeMap<_, _> = (0..)
-            .zip(blocks)
-            .map(|(i, block)| (format!("block{i}"), block))
-            .collect();
-        parts.extend([
+        let [stamp1, stamp2] = project.stamps;
+        // Two fingerprints are equal only if all their parts are. Nobody knows whether the
+        // other blocks keep still while the program runs, so they are left out.
+        let parts: BTreeMap<String, _> = BTreeMap::from([
+            ("block3".into(), block3),
+            ("block4".into(), block4),
             ("project_name".into(), project.name),
+            ("project_stamp1".into(), stamp1),
+            ("project_stamp2".into(), stamp2),
             ("project_version".into(), project.version),
-            ("project_stamp1".into(), first_stamp),
-            ("project_stamp2".into(), stamp),
         ]);
+        let joined: Vec<_> = parts.values().map(String::as_str).collect();
         Ok(Fingerprint {
             method: "umas-status-blocks+project-info".into(),
-            value,
+            value: sha256_hex(joined.join("\n").as_bytes()),
             confidence: Confidence::Hint,
             parts,
         })

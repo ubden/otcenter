@@ -209,7 +209,6 @@ async fn all_functions_together_send_only_permitted_requests() {
                 .map(|c| sim.device.set_coil(c, true))
                 .into_iter()
                 .collect(),
-            "fatek-fbs" => sim.device.set(4167, &[0]),
             _ => {}
         }
         let before = {
@@ -222,7 +221,7 @@ async fn all_functions_together_send_only_permitted_requests() {
         if id == "fatek-fbs" {
             sim.device.set(4139, &[0]);
             d.health(&ep).await.unwrap();
-            sim.device.set(4139, &[1]);
+            sim.device.set(4139, &[before.0[&4139]]);
         }
         let _ = d.fingerprint(&ep).await;
         for start in ["X0", "Y0"] {

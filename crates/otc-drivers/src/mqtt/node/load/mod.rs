@@ -33,7 +33,7 @@ use link::{Link, News};
 use permit::{Command, Rights};
 
 pub use board::{Running, can_return, running};
-pub use job::{Job, Order};
+pub use job::{Job, Order, is_mac};
 pub use outcome::{Failed, Refusal, Stopped};
 
 /// Longer than any download; an `until` further away changes nothing.
@@ -135,6 +135,11 @@ impl Loader {
         Self { patience, ..self }
     }
 
+    /// Name of the board, for the job.
+    pub fn board(&self) -> &str {
+        &self.rights.board
+    }
+
     async fn connect(&self) -> Result<Link, Fault> {
         Link::open(&self.settings, &self.rights.board, self.patience.answer).await
     }
@@ -164,6 +169,9 @@ impl Loader {
         let load = new_id();
         let command = Command::Load(offer.order).packet(&self.rights.board, &load);
         let command = self.rights.allow(permit, command)?;
+        if job.mac != offer.board.mac {
+            return Err(Stopped::OtherBoard);
+        }
         if job.chip != offer.board.chip {
             return Err(Stopped::OtherChip);
         }

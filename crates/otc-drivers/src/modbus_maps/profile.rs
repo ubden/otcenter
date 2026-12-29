@@ -237,8 +237,8 @@ pub static WEINTEK: Profile = Profile {
         (
             Function::Health,
             (
-                "İşlemci yükü ve boş bellek okunur. Port yazılmazsa önce 8000, sonra 502 denenir.",
-                "Reads processor load and free memory. Without a port, 8000 is tried first, then 502.",
+                "İşlemci yükü ve boş bellek okunur. Port yazılmazsa önce 8000, bağlantı kurulamazsa 502 denenir.",
+                "Reads processor load and free memory. Without a port, 8000 is tried, and 502 if that gives no connection.",
             ),
         ),
         (

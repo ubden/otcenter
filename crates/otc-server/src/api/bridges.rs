@@ -54,8 +54,12 @@ pub async fn set_network(
     let mut state = app.network.state.subscribe();
     state.mark_unchanged();
     app.network.changed.send_replace(());
-    // The page should show whether it worked, not only that it was asked for.
-    let _ = tokio::time::timeout(Duration::from_secs(6), state.changed()).await;
+    // The page should show whether it worked, not only that it was asked for. While the
+    // server starts, news about the setting before this one may still come in.
+    let answered = async {
+        while state.changed().await.is_ok() && state.borrow_and_update().access != access {}
+    };
+    let _ = tokio::time::timeout(Duration::from_secs(6), answered).await;
     Ok(Json(app.network.state.borrow().clone()))
 }
 

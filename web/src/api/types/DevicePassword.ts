@@ -9,4 +9,8 @@ password: string | null,
  * Another device that is reached at the same address with the same account, such as
  * the next board of a broker.
  */
-from: string | null, };
+from: string | null, 
+/**
+ * The password belongs to the way to the program.
+ */
+program: boolean, };

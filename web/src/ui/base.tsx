@@ -17,6 +17,7 @@ import {
   useState,
 } from 'react'
 import { Link } from 'react-router'
+import { ApiError } from '../api/client'
 import { useI18n } from '../i18n'
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
@@ -635,6 +636,20 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 /** For a button that disappears with its own work: the keyboard stays on the page. */
 export const focusPage = (from: Element) => from.closest('main')?.focus()
 
+/** Errors whose own sentence says what to do. For the others the words of the driver matter. */
+const CLEAR = new Set(['timeout', 'unreachable', 'auth', 'blocked'])
+
+/** What a driver found out about an error. Drivers write English only. */
+export function DriverSays({ kind, words }: { kind: string | null | undefined; words: string | null | undefined }) {
+  const said = words?.replace(/^[^:]+: /, '')
+  if (!kind || !said || CLEAR.has(kind)) return null
+  return (
+    <span lang="en" className="mt-0.5 block text-[13px] text-ink-2 [overflow-wrap:anywhere]">
+      {said}
+    </span>
+  )
+}
+
 /** What went wrong. Something that could not be read gets a way to ask for it again. */
 export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
   const i18n = useI18n()
@@ -644,7 +659,12 @@ export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => 
       role="alert"
       className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[10px] bg-fault-soft py-2 pr-2 pl-3 text-[13px] text-fault"
     >
-      <p className="min-w-0 [overflow-wrap:anywhere]">{i18n.error(error)}</p>
+      <p className="min-w-0 [overflow-wrap:anywhere]">
+        {i18n.error(error)}
+        {error instanceof ApiError && error.code.startsWith('device_') && (
+          <DriverSays kind={error.code.slice(7)} words={error.detail} />
+        )}
+      </p>
       {onRetry && (
         <Button
           small

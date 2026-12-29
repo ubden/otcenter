@@ -55,22 +55,22 @@ pub async fn read(cpu: &mut Cpu) -> DriverResult<Identity> {
         ..Identity::default()
     };
     let shown = |text: String| cleaned(&Some(text), 100);
-    if let Some(kind) = answers.spare::<CpuType>(TYPE)? {
+    if let Some(kind) = answers.spare::<CpuType>(TYPE) {
         id.model = shown(kind.product_name);
         id.order_code = shown(kind.order_number);
     }
-    if let Some(Plate { data }) = answers.spare(PLATE)? {
+    if let Some(Plate { data }) = answers.spare(PLATE) {
         let v = data.software_revision;
         id.order_code = shown(data.order_number).or(id.order_code);
         id.serial = shown(data.serial_number);
         id.hardware = data.hardware_revision.map(|n| n.to_string());
         id.firmware = shown(format!("{}{}.{}.{}", v.kind, v.major, v.minor, v.patch));
     }
-    let station: Option<StationName> = answers.spare(STATION)?;
+    let station: Option<StationName> = answers.spare(STATION);
     id.name = station.and_then(|s| shown(s.station_name));
-    let module: Option<ModuleName> = answers.spare(MODULE)?;
+    let module: Option<ModuleName> = answers.spare(MODULE);
     let mut extra = vec![("module_name", module.map(|m| m.module_name))];
-    if let Some(project) = answers.spare::<Project>(PROJECT)? {
+    if let Some(project) = answers.spare::<Project>(PROJECT) {
         extra.push(("project", project.project_name));
         for v in project.versions {
             match v.source.as_str() {
@@ -102,14 +102,14 @@ async fn plate_of(cpu: &mut Cpu) -> DriverResult<Option<u16>> {
     if cpu.side.is_some() || !cpu.has(PLATE) || !cpu.has(NODES) {
         return Ok(Some(hwid));
     }
-    let roots: Option<Nodes> = cpu.ask(vec![Call::plain(NODES)]).await?.spare(NODES)?;
+    let roots: Option<Nodes> = cpu.ask(vec![Call::plain(NODES)]).await?.spare(NODES);
     let mut roots = roots.into_iter().flat_map(|r| r.nodes);
     let Some(rack) = roots.find(|n| n.subtype.as_deref() == Some("central_device")) else {
         return Ok(None);
     };
     let params = vec![("hwid", json!(rack.hwid)), ("mode", json!("children"))];
     let mut answers = cpu.ask(vec![Call::with(NODES, params)]).await?;
-    let below: Option<Nodes> = answers.spare(NODES)?;
+    let below: Option<Nodes> = answers.spare(NODES);
     let modules = below.into_iter().flat_map(|b| b.nodes);
     let is_cpu = |n: Node| n.hwid == hwid && n.subtype.as_deref() == Some("cpu");
     Ok(modules.flat_map(|n| n.children).any(is_cpu).then_some(hwid))
@@ -147,20 +147,32 @@ pub async fn fingerprint(cpu: &mut Cpu) -> DriverResult<Fingerprint> {
         }
     }
     let has_blocks = !parts.is_empty();
+    let is_failsafe = safety.is_some();
     // Missing while the safety mode is off.
     let program = safety.and_then(|s| s.parameters);
     let has_safety = program.is_some();
     if let Some(program) = program {
         let signature = match program.collective_signature {
             Value::String(text) => text,
+            Value::Null => String::new(),
             other => other.to_string(),
         };
-        parts.insert("safety_program".into(), signature);
-        let changed = program.last_f_program_modification;
-        parts.insert("safety_changed".into(), changed);
+        for (name, value) in [
+            ("safety_program", signature),
+            ("safety_changed", program.last_f_program_modification),
+        ] {
+            if !(1..=64).contains(&value.len()) {
+                return Err(DriverError::protocol("the CPU gave no usable F signature"));
+            }
+            parts.insert(name.to_owned(), value);
+        }
     }
     let method = match (has_blocks, has_safety) {
         (true, true) => "TIA Portal checksums of blocks and text lists, F signature",
+        (true, false) if is_failsafe => {
+            "TIA Portal checksums of blocks and text lists; the safety mode is off and the \
+             safety program not covered"
+        }
         (true, false) => "TIA Portal checksums of blocks and text lists",
         (false, true) => "F signature; standard blocks are not covered",
         (false, false) => {

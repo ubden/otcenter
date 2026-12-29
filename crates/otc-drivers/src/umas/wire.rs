@@ -27,8 +27,8 @@ pub fn hex(bytes: &[u8]) -> String {
 pub fn frame(transaction: u16, request: &[u8]) -> Vec<u8> {
     let mut f = transaction.to_be_bytes().to_vec();
     f.extend([0, 0]);
-    // The allow-list compares this with the real length, so an overflow cannot pass.
-    f.extend((request.len() as u16 + 1).to_be_bytes());
+    // The allow-list compares this with the real length, so one that wrapped cannot pass.
+    f.extend((request.len() as u16).wrapping_add(1).to_be_bytes());
     // An M340 has no unit number, and nothing is known about others than 0 on an M580.
     f.push(0);
     f.extend(request);
@@ -145,10 +145,14 @@ impl UmasClient {
             .link
             .take()
             .ok_or_else(|| DriverError::protocol("connection was closed after a failure"))?;
+        // A PLC that has answered before did let this computer in.
+        let hung_up = |e| {
+            if transaction == 1 { turned_away(e) } else { e }
+        };
         let exchange = async {
-            link.send(&frame).await.map_err(turned_away)?;
+            link.send(&frame).await.map_err(hung_up)?;
             // Only an end before the first byte is a hang-up; later it is a cut answer.
-            let mut header = link.receive(|_| Some(1)).await.map_err(turned_away)?;
+            let mut header = link.receive(|_| Some(1)).await.map_err(hung_up)?;
             header.extend(link.receive(|_| Some(HEADER - 1)).await?);
             let len = open_header(&header, transaction)?;
             // Bytes behind the answer belong to no request of ours; length 0 is refused.

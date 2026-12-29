@@ -179,6 +179,16 @@ async fn nothing_is_sent_while_a_gate_is_closed() {
     assert_eq!(p.load().await["result"]["end"], "done");
 }
 
+/// Everything that lies in the data folder of the server.
+fn on_disk(dir: &std::path::Path) -> Vec<Vec<u8>> {
+    let entries = std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path());
+    let read = |path: std::path::PathBuf| match path.is_dir() {
+        true => on_disk(&path),
+        false => vec![std::fs::read(&path).unwrap()],
+    };
+    entries.flat_map(read).collect()
+}
+
 /// The board reports a change of its state by itself, a moment later.
 async fn closed_after_news(p: &Plant, code: &str) {
     for _ in 0..40 {
@@ -312,12 +322,19 @@ async fn the_address_of_a_file_works_once_in_time_and_encrypted() {
     assert_eq!((status, &file[..]), (200, &program("esp32s3", NEW)[..]));
     assert_eq!(get(&url).await.0, 404, "twice");
 
-    // Nobody can read the address anywhere.
+    // Nobody can read the address anywhere, or the key that has signed it.
     let token = url.rsplit('/').next().unwrap();
-    for path in ["/jobs", "/audit", "/events", "/network"] {
+    for path in ["/jobs", "/audit", "/events", "/network", "/load/trust"] {
         let text = p.server.get(path).await.body.to_string();
         assert!(!text.contains(token), "{path}");
+        assert!(!text.contains("PRIVATE KEY"), "{path}");
     }
+    let data = on_disk(p.server.dir.path());
+    let holds = |text: &str| {
+        let is_there = |f: &Vec<u8>| f.windows(text.len()).any(|w| w == text.as_bytes());
+        data.iter().any(is_there)
+    };
+    assert!(holds(NAME) && !holds(token) && !holds("PRIVATE KEY"));
     p.say("stop", &job).await;
     p.ended(&job).await;
     p.replug().await;
@@ -436,6 +453,40 @@ async fn of_two_loads_at_the_same_time_one_is_refused() {
     assert_eq!(answers, [204, 409]);
     assert_eq!(p.ended(job).await["result"]["end"], "done");
     assert_eq!(p.topics(), COMMANDS);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_device_that_is_changed_during_the_checks_is_not_loaded() {
+    let p = Plant::new(NodeState::filling(), quick()).await;
+    let path = format!("/devices/{}", p.id);
+    let devices = p.server.get("/devices").await.body;
+    let mut device = devices.as_array().unwrap()[0].clone();
+    for delay in 0..24 {
+        device["name"] = json!(format!("Boş kart {delay}"));
+        let change = async {
+            sleep(Duration::from_millis(delay)).await;
+            p.server.send("PUT", &path, device.clone()).await
+        };
+        let (begun, changed) = tokio::join!(p.start(&p.new, json!({})), change);
+        // The typed name belongs to the record that the person saw. Either the load begins
+        // and the record stays, or the other way round.
+        let both = (begun.status, changed.status);
+        assert!(
+            matches!(both, (200, 409) | (409 | 422, 200)),
+            "{delay} ms: {both:?} {}",
+            begun.body
+        );
+        if let Some(job) = begun.body["id"].as_str() {
+            assert_eq!(changed.body["code"], "load_busy");
+            p.say("stop", job).await;
+            p.ended(job).await;
+            p.board.set(|s| s.taken = 0);
+        }
+        device["name"] = json!(NAME);
+        while p.server.send("PUT", &path, device.clone()).await.status != 200 {
+            sleep(Duration::from_millis(20)).await;
+        }
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

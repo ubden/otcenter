@@ -7,20 +7,17 @@
 
 use std::pin::pin;
 
-use otc_core::{
-    Artifact, ArtifactClass, Capture, DriverError, DriverResult, Progress, RunMode, Text,
-};
-use serde::de::DeserializeOwned;
-use serde_json::json;
+use otc_core::{Artifact, ArtifactClass, Capture, DriverError, DriverResult, Progress, Text};
+use serde_json::{Value, json};
 use tokio::{
     sync::oneshot::{Receiver, error::TryRecvError},
-    time::{Instant, interval_at, sleep},
+    time::{Duration, Instant, interval_at, sleep},
 };
 
 use super::{
     answer::{Answers, BACKUP, CardInfo, Named, TicketInfo, Tickets, refusal},
     client::{Client, DENIED},
-    health::{CARD, MODE, RIGHTS, run_mode},
+    health::{CARD, MODE, RIGHTS},
     identity,
     permit::{Call, Errand, is_ticket},
     session::Cpu,
@@ -32,6 +29,8 @@ const CLOSE: &str = "Api.CloseTicket";
 const FILE: &str = "cpu.s7pbkp";
 /// It is held in memory. A card with more is one with recipes and logs.
 const LARGEST: u64 = 512 << 20;
+/// The machine stands still all the time, so a download that only trickles is given up.
+const LONGEST: Duration = Duration::from_secs(3600);
 
 /// `caller` ends when nobody waits for the result any more.
 pub async fn read(
@@ -62,11 +61,7 @@ pub async fn read(
 
     progress.step(0, 100, FILE);
     let ticket = create(cpu).await?;
-    let image = fetch(cpu, &mut second, &ticket, expected, progress, caller).await;
-    let image = match image {
-        Ok(image) => confirm(cpu, &ticket, image).await,
-        Err(error) => Err(error),
-    };
+    let image = obtain(cpu, &mut second, &ticket, expected, progress, caller).await;
     let is_closed = close(cpu, &ticket).await;
     let image = match image {
         Err(error) if !is_closed => return Err(may_be_locked(&error)),
@@ -91,7 +86,7 @@ async fn check(cpu: &mut Cpu) -> DriverResult<Option<u64>> {
     if !rights.iter().any(|r| r.name == BACKUP) {
         return Err(refusal(CREATE, DENIED));
     }
-    let card: Option<CardInfo> = answers.spare(CARD)?;
+    let card: Option<CardInfo> = answers.spare(CARD);
     let used = card.and_then(|c| c.load_memory).and_then(|c| c.used());
     if used.is_some_and(|used| used > LARGEST) {
         return Err(DriverError::Precondition(format!(
@@ -99,9 +94,14 @@ async fn check(cpu: &mut Cpu) -> DriverResult<Option<u64>> {
             LARGEST >> 20
         )));
     }
-    let mode: String = answers.need(MODE)?;
-    match run_mode(&mode) {
-        RunMode::Stop if mode == "stop" => Ok(used),
+    require_stop(&mut answers)?;
+    Ok(used)
+}
+
+/// The other kinds of STOP are states in which the CPU is busy with itself.
+fn require_stop(answers: &mut Answers) -> DriverResult<()> {
+    match answers.need::<String>(MODE)?.as_str() {
+        "stop" => Ok(()),
         _ => Err(DriverError::Precondition(
             "the CPU is not in STOP. Put it there only if the machine allows it, then start \
              the backup again; nothing was changed"
@@ -133,6 +133,22 @@ fn may_be_locked(error: &DriverError) -> DriverError {
     ))
 }
 
+/// Everything between the ticket and its closing.
+async fn obtain(
+    cpu: &mut Cpu,
+    second: &mut Client,
+    ticket: &str,
+    expected: Option<u64>,
+    progress: &Progress,
+    caller: &mut Receiver<()>,
+) -> DriverResult<Vec<u8>> {
+    // Somebody may have turned the switch just before the ticket was made. From V4.2 on the
+    // CPU then makes its backup in RUN.
+    require_stop(&mut cpu.ask(vec![Call::plain(MODE)]).await?)?;
+    let image = fetch(cpu, second, ticket, expected, progress, caller).await?;
+    confirm(cpu, ticket, image).await
+}
+
 /// Downloads over one connection and looks at the ticket over the other: without a call
 /// that carries the token, the session ends in the middle of a long download.
 async fn fetch(
@@ -152,7 +168,8 @@ async fn fetch(
     };
     let download = cpu.client.download(ticket, LARGEST, patience, received);
     let mut download = pin!(download);
-    let mut beat = interval_at(Instant::now() + patience, patience);
+    let started = Instant::now();
+    let mut beat = interval_at(started + patience, patience);
     loop {
         tokio::select! {
             image = &mut download => return image,
@@ -160,6 +177,11 @@ async fn fetch(
                 return Err(cancelled());
             }
             _ = beat.tick() => {
+                if started.elapsed() > LONGEST {
+                    return Err(DriverError::Precondition(
+                        "the backup took more than an hour and was given up".into(),
+                    ));
+                }
                 // Whether this works does not matter: the download shows how it goes.
                 let _ = look(second, ticket, &token).await;
             }
@@ -176,18 +198,22 @@ async fn confirm(cpu: &mut Cpu, ticket: &str, image: Vec<u8>) -> DriverResult<Ve
     let token = cpu.token().to_owned();
     let until = Instant::now() + cpu.client.patience();
     while Instant::now() < until {
-        let now = look(&mut cpu.client, ticket, &token).await?;
-        match now.state.as_str() {
-            "completed" => {
-                let sent = now.data.and_then(|d| d.bytes_processed);
+        let now = match look(&mut cpu.client, ticket, &token).await {
+            // The file is here already, so this is worth asking again.
+            Err(error) if error.is_transient() => None,
+            now => now?,
+        };
+        match now.as_ref().map(|t| t.state.as_str()) {
+            Some("completed") => {
+                let sent = now.and_then(|t| t.data?.bytes_processed);
                 let is_whole = sent.is_none_or(|n| n == image.len() as u64);
                 return match is_whole && !image.is_empty() {
                     true => Ok(image),
                     false => Err(DriverError::protocol("the backup file is not complete")),
                 };
             }
-            "created" | "active" => sleep(cpu.pause()).await,
-            _ => break,
+            None | Some("created" | "active") => sleep(cpu.pause()).await,
+            Some(_) => break,
         }
     }
     Err(DriverError::protocol(
@@ -195,10 +221,21 @@ async fn confirm(cpu: &mut Cpu, ticket: &str, image: Vec<u8>) -> DriverResult<Ve
     ))
 }
 
-async fn look(client: &mut Client, ticket: &str, token: &str) -> DriverResult<TicketInfo> {
-    let tickets: Tickets = with_ticket(client, BROWSE, ticket, token).await?;
-    let own = tickets.tickets.into_iter().find(|t| t.id == ticket);
-    own.ok_or_else(|| DriverError::protocol("the CPU does not know the ticket of the backup"))
+/// `None` while the CPU is too busy to say.
+async fn look(client: &mut Client, ticket: &str, token: &str) -> DriverResult<Option<TicketInfo>> {
+    let calls = vec![Call::with(BROWSE, vec![("id", json!(ticket))])];
+    let outcomes = client.call(Errand::Ticket(ticket), calls, token).await?;
+    let mut answers = Answers::new([BROWSE].into_iter().zip(outcomes));
+    if matches!(answers.code(BROWSE), Some(1 | 3)) {
+        return Ok(None);
+    }
+    let tickets: Tickets = answers.need(BROWSE)?;
+    match tickets.tickets.into_iter().find(|t| t.id == ticket) {
+        None => Err(DriverError::protocol(
+            "the CPU does not know the ticket of the backup",
+        )),
+        own => Ok(own),
+    }
 }
 
 /// Tries for a minute, because an open ticket keeps the CPU out of RUN.
@@ -210,24 +247,13 @@ async fn close(cpu: &mut Cpu, ticket: &str) -> bool {
         let errand = Errand::Ticket(ticket);
         match cpu.client.call(errand, calls, &token).await.as_deref() {
             // 400: there is no such ticket any more.
-            Ok([Ok(_) | Err(400)]) => return true,
+            Ok([Ok(Value::Bool(true)) | Err(400)]) => return true,
             // The session is gone, so there is no way to the ticket.
             Ok([Err(DENIED)]) => return false,
             _ => sleep(cpu.pause()).await,
         }
     }
     false
-}
-
-async fn with_ticket<T: DeserializeOwned>(
-    client: &mut Client,
-    method: &'static str,
-    ticket: &str,
-    token: &str,
-) -> DriverResult<T> {
-    let calls = vec![Call::with(method, vec![("id", json!(ticket))])];
-    let outcomes = client.call(Errand::Ticket(ticket), calls, token).await?;
-    Answers::new([method].into_iter().zip(outcomes)).need(method)
 }
 
 fn missing(is_closed: bool) -> Vec<Text> {

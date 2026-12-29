@@ -6,7 +6,7 @@ import { useRunning } from '../../../api/load'
 import { useBackups, useCan, useChange, useCompared } from '../../../api/queries'
 import type { Device, RunningProgram, Stream, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
-import { Button, ErrorNote } from '../../../ui/base'
+import { Button, DriverSays, ErrorNote } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
 import { approvedOf, newestOf, type Places, shortName, touchedBy } from './life'
 import { backupOf, useBackupNow, type Way } from './way'
@@ -85,7 +85,7 @@ function OnBoard({
         {running === undefined ? '…' : t(title, { n: running?.number ?? '' })}
       </h2>
       <p className="mt-1 max-w-prose text-ink-2">
-        {running?.elf && `${t('looked', { t: ago(running.at) })}. `}
+        {running?.elf && `${t('now_board_asked', { t: ago(running.at) })}. `}
         {project.number !== running?.number && `${t('now_project', { n: project.number })}, ${ago(project.at)}.`}
       </p>
       <Failed device={device} />
@@ -176,10 +176,9 @@ export function Failed({ device }: { device: Device }) {
         )
       }
     >
-      <span title={state.error_text ?? undefined}>
-        {t('backup_failed', { t: state.tried_at ? ago(state.tried_at) : '' })}{' '}
-        {state.error_kind && t(`err_device_${state.error_kind}`)}
-      </span>
+      {t('backup_failed', { t: state.tried_at ? ago(state.tried_at) : '' })}{' '}
+      {state.error_kind && t(`err_device_${state.error_kind}`)}
+      <DriverSays kind={state.error_kind} words={state.error_text} />
       <ErrorNote error={again.error} />
       {again.question}
     </Notice>

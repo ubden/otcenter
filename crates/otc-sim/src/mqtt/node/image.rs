@@ -14,6 +14,11 @@ const DESCRIPTION_MAGIC: [u8; 4] = [0x32, 0x54, 0xCD, 0xAB];
 const VERSION: usize = 0x30;
 const PROJECT: usize = 0x50;
 const ELF: usize = 0xB0;
+/// On an ESP8266 the program proper lies here, behind a start program. In it stand the
+/// length of the file and a CRC over the file with zeros in both places.
+const SECOND: usize = 0x1000;
+const LENGTH: usize = 0x1010;
+const CRC: usize = 0x1014;
 
 /// A program as the board knows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -84,39 +89,66 @@ pub fn program_file(
     program: &NodeProgram,
     filling: usize,
 ) -> Vec<u8> {
-    let mut content = Vec::new();
-    let mut file = vec![MAGIC, 1, 2, 0x20, 0, 0, 8, 0x40];
-    let number = chip_number(chip);
-    if let Some(number) = number {
-        file.resize(SEGMENT, 0);
-        file[CHIP..CHIP + 2].copy_from_slice(&number.to_le_bytes());
-        file[LOWEST..LOWEST + 2].copy_from_slice(&revisions.0.to_le_bytes());
-        file[HIGHEST..HIGHEST + 2].copy_from_slice(&revisions.1.to_le_bytes());
-        // The hash follows behind the checksum.
-        file[SEGMENT - 1] = 1;
-        content.resize(256, 0);
-        let mut put = |at: usize, bytes: &[u8]| {
-            let bytes = &bytes[..bytes.len().min(32)];
-            content[at - DESCRIPTION..][..bytes.len()].copy_from_slice(bytes);
-        };
-        put(DESCRIPTION, &DESCRIPTION_MAGIC);
-        put(VERSION, program.version.as_bytes());
-        put(PROJECT, program.project.as_bytes());
-        put(ELF, &bytes_of(&program.elf));
-    }
     // Differs from version to version, as machine code does.
     let code = program.version.bytes().chain([0x5A]).cycle();
-    content.extend(code.take(filling.next_multiple_of(4)));
+    let code = code.take(filling.next_multiple_of(4));
+    let start = [MAGIC, 1, 2, 0x20, 0, 0, 8, 0x40];
+    let Some(number) = chip_number(chip) else {
+        let mut file = image(start.into(), vec![0x5A; 64]);
+        file.resize(SECOND, 0xAA);
+        file.extend(image(
+            start.into(),
+            [0; 8].into_iter().chain(code).collect(),
+        ));
+        let (length, sum) = (file.len() as u32, crc(&file));
+        file[LENGTH..CRC].copy_from_slice(&length.to_le_bytes());
+        file[CRC..CRC + 4].copy_from_slice(&sum.to_le_bytes());
+        return file;
+    };
+    let mut header = start.to_vec();
+    header.resize(SEGMENT, 0);
+    header[CHIP..CHIP + 2].copy_from_slice(&number.to_le_bytes());
+    header[LOWEST..LOWEST + 2].copy_from_slice(&revisions.0.to_le_bytes());
+    header[HIGHEST..HIGHEST + 2].copy_from_slice(&revisions.1.to_le_bytes());
+    // The hash follows behind the checksum.
+    header[SEGMENT - 1] = 1;
+    let mut content = vec![0; 256];
+    let mut put = |at: usize, bytes: &[u8]| {
+        let bytes = &bytes[..bytes.len().min(32)];
+        content[at - DESCRIPTION..][..bytes.len()].copy_from_slice(bytes);
+    };
+    put(DESCRIPTION, &DESCRIPTION_MAGIC);
+    put(VERSION, program.version.as_bytes());
+    put(PROJECT, program.project.as_bytes());
+    put(ELF, &bytes_of(&program.elf));
+    content.extend(code);
+    let mut file = image(header, content);
+    file.extend(bytes_of(&sha256_hex(&file)));
+    file
+}
+
+/// One segment and the checksum behind the header.
+fn image(header: Vec<u8>, content: Vec<u8>) -> Vec<u8> {
+    let mut file = header;
     file.extend(0x3F40_0020_u32.to_le_bytes());
     file.extend((content.len() as u32).to_le_bytes());
     let sum = content.iter().fold(0xEF, |sum, b| sum ^ b);
     file.extend(content);
     file.resize(file.len() | 15, 0);
     file.push(sum);
-    if number.is_some() {
-        file.extend(bytes_of(&sha256_hex(&file)));
-    }
     file
+}
+
+/// The CRC that `tools/elf2bin.py` of the Arduino core writes.
+fn crc(bytes: &[u8]) -> u32 {
+    let mut crc = u32::MAX;
+    for byte in bytes {
+        for bit in (0..8).rev() {
+            let differs = crc >> 31 != u32::from(byte >> bit & 1);
+            crc = crc << 1 ^ if differs { 0x04C1_1DB7 } else { 0 };
+        }
+    }
+    crc
 }
 
 fn bytes_of(hex: &str) -> Vec<u8> {

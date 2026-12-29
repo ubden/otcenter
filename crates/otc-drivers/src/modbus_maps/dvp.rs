@@ -8,7 +8,7 @@ use super::{
     permit::Block,
     profile::Profile,
     state::{Bit, State, Words, is_blank, optional},
-    wire::{MapClient, introduce},
+    wire::{MapClient, introduce, refused},
 };
 
 /// D1001 to D1003: version, program capacity, sum of the program memory.
@@ -17,7 +17,7 @@ const SYSTEM: Block = Block::registers(0x13E9, 3);
 const PROGRAM: Block = Block::registers(0x13EA, 2);
 /// D1140, modules on the right.
 const MODULES: Block = Block::registers(0x1474, 1);
-/// D1142 and D1143, numbers of X and Y points.
+/// D1142 and D1143, numbers of X and Y points on extension modules.
 const POINTS: Block = Block::registers(0x1476, 2);
 /// M1000 to M1009.
 const STATUS: Block = Block::coils(0x0BE8, 10);
@@ -68,6 +68,10 @@ const FLASH_ERROR: Words = (
     "Error when writing to the flash memory",
 );
 const EXECUTION_ERROR: Words = ("Program çalışırken hata", "Error while the program runs");
+const EARLIER_ERROR: Words = (
+    "Program daha önce çalışırken hata vermiş; PLC bu kaydı hâlâ tutuyor",
+    "The program had an error earlier, and the PLC still keeps the record",
+);
 const EXECUTION_CODES: [(u16, Words); 5] = [
     (0x0E18, ("BCD dönüşümü", "BCD conversion")),
     (0x0E19, ("sıfıra bölme", "division by zero")),
@@ -99,8 +103,8 @@ pub async fn verify(c: &mut MapClient) -> Checked<[u16; 3]> {
 }
 
 pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Identity> {
-    let (mut c, id) = introduce(ep, profile).await?;
-    let mut id = id.unwrap_or_default();
+    let (mut c, name) = introduce(ep, profile).await?;
+    let mut id = name.identity();
     let [version, capacity, _] = verify(&mut c).await?;
     id.vendor.get_or_insert_with(|| profile.vendor.into());
     let mut extra = |key: &str, value: String| id.extra.insert(key.into(), value);
@@ -111,8 +115,8 @@ pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Ident
         extra("right_side_modules", modules.to_string());
     }
     if let Some([inputs, outputs]) = optional(c.registers(POINTS).await)? {
-        extra("input_points", inputs.to_string());
-        extra("output_points", outputs.to_string());
+        extra("extension_input_points", inputs.to_string());
+        extra("extension_output_points", outputs.to_string());
     }
     Ok(id)
 }
@@ -138,9 +142,9 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
     }
     if let Some(errors) = optional(c.bits(ERRORS).await)? {
         state.bits(errors, &ERROR_BITS, |bit| format!("M{}", 1064 + bit));
-        // M1067 and M1068, the second stays on until somebody clears it.
-        if errors >> 3 != 0 {
-            execution_error(&mut state, optional(c.registers(EXECUTION).await)?);
+        let [now, kept] = [3, 4].map(|bit| errors >> bit & 1 == 1);
+        if now || kept {
+            execution_error(&mut state, now, optional(c.registers(EXECUTION).await)?);
         }
     }
     if optional(c.bits(FLASH).await)? == Some(1) {
@@ -155,24 +159,30 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
     Ok(state)
 }
 
-fn execution_error(state: &mut State, details: Option<[u16; 2]>) {
-    let Some([code, step]) = details else {
-        return state.add(Warning, "M1067", EXECUTION_ERROR);
-    };
-    let words = EXECUTION_CODES.iter().find(|e| e.0 == code);
-    state.add_titled(
-        Warning,
-        format!("D1067 = {code:04X}, D1068 = {step}"),
-        EXECUTION_ERROR,
-        words.map_or(OTHER_CODE, |e| e.1),
-    );
+/// The next start clears M1067 and the code in D1067. M1068 and the step in D1068 stay
+/// until somebody clears them, so alone they tell of an error that is over.
+fn execution_error(state: &mut State, now: bool, details: Option<[u16; 2]>) {
+    match details {
+        Some([code, step]) if now => {
+            let words = EXECUTION_CODES.iter().find(|e| e.0 == code);
+            state.add_titled(
+                Warning,
+                format!("D1067 = {code:04X}, D1068 = {step}"),
+                EXECUTION_ERROR,
+                words.map_or(OTHER_CODE, |e| e.1),
+            );
+        }
+        Some([_, step]) => state.add(Warning, format!("M1068, D1068 = {step}"), EARLIER_ERROR),
+        None if now => state.add(Warning, "M1067", EXECUTION_ERROR),
+        None => state.add(Warning, "M1068", EARLIER_ERROR),
+    }
 }
 
 pub async fn fingerprint(ep: &Endpoint, profile: &'static Profile) -> Checked<Fingerprint> {
     let mut c = MapClient::connect(ep, profile).await?;
     let program: Option<[u16; 2]> = match optional(c.steady(PROGRAM).await)? {
         Some(words) => words,
-        None => return Err(Trouble::Foreign(format!("{PROGRAM}: exception 02"))),
+        None => return Err(refused(PROGRAM)),
     };
     let [capacity, sum] =
         program.ok_or_else(|| DriverError::protocol("the program changed while it was read"))?;

@@ -1,6 +1,7 @@
 import { type Entry, useDrivers } from '../../api/queries'
 import type { Capability, Model } from '../../api/types'
 import { type Key, useI18n } from '../../i18n'
+import { readsProgram } from '../devices/connection'
 
 const PORT: Record<string, string> = {
   ethernet: 'Ethernet',
@@ -124,9 +125,14 @@ export function useAbilities() {
     const driver = drivers.find((d) => d.id === f.driver)
     // These two only knock on the door.
     const reachOnly = driver?.id === 'tcp' || driver?.id === 'ping'
+    const helpers = new Set(f.other_drivers.map((o) => o.driver))
     return ORDER.flatMap((name) => {
       const said = f.capabilities.find((c) => c.function === name)
-      const does = driver?.capabilities.find((c) => c.function === name)
+      const own = driver?.capabilities.find((c) => c.function === name)
+      // The program can come over a second connection beside the usual one.
+      const helper =
+        own || name !== 'program_read' ? undefined : drivers.find((d) => helpers.has(d.id) && readsProgram(d))
+      const does = own ?? helper?.capabilities.find((c) => c.function === name)
       const row = (state: AbilityState, proof: string, ...notes: string[]): Ability[] => [
         { function: name, state, proof, notes: notes.filter(Boolean) },
       ]
@@ -140,7 +146,14 @@ export function useAbilities() {
       }
       if (does && said?.access === 'automatic') {
         const first = t(said.evidence === 'documented' ? 'e_documented' : 'e_model_unverified')
-        return row('ready', `${first}, ${t(`e_${does.evidence}`).toLocaleLowerCase(locale)}`, note, text(does.note))
+        const over = helper ? `${t('program_way')}: ${helper.name}` : ''
+        return row(
+          'ready',
+          `${first}, ${t(`e_${does.evidence}`).toLocaleLowerCase(locale)}`,
+          note,
+          over,
+          text(does.note),
+        )
       }
       if (!said) return []
       if (said.access === 'none') return row('none', '', note)

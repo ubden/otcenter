@@ -76,6 +76,8 @@ mühendislik bilgisayarı                                   ├─ otc-formats  
 
 **Bir serinin birden çok bağlantısı olabilir.** Kütüphane her seri için bir sürücü önerir (`driver`). Projede ya da kartta ayrıca ayar isteyen yollar `other_drivers` altında, ne zaman seçileceğiyle birlikte durur; form ikisini de gösterir. Fabrika klemens adresleri önerilen sürücünün yazımıyladır: başka sürücü bunları kabul etmezse hata değil, "adres girilmedi" denir (`pins.rs`).
 
+**Program ikinci bir bağlantıdan gelebilir.** Schneider M241 durumunu Modbus ile gösterir, programını FTPS ile verir; Omron NJ/NX'te yedek FTP'dedir. Cihazın `program` alanı (`ProgramWay`) bu ikinci yolu kendi portu, seçenekleri, kullanıcısı ve şifreli saklanan parolasıyla tutar. Yedek, program karşılaştırması ve zamanlayıcı `App::program_endpoint` üzerinden gider; sağlık, kimlik ve klemensler hep birinci bağlantıdandır. İkinci yol birincisiz olamaz, çünkü cihazın yanıt verdiği yalnızca birincisinden bilinir.
+
 **Kayıtlı parola yalnızca girildiği adrese gider.** Bağlantı denemesi ve kart araması `device_id` ile kasadaki parolayı kullanabilir; adres, port veya kullanıcı değiştiyse parola yeniden istenir (`tests/brokers.rs`).
 
 ## Doğrulama

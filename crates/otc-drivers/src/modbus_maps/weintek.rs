@@ -99,8 +99,8 @@ fn name(words: &[u16]) -> Option<String> {
 }
 
 pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Identity> {
-    let (mut c, id) = introduce(ep, profile).await?;
-    let mut id = id.unwrap_or_default();
+    let (mut c, told) = introduce(ep, profile).await?;
+    let mut id = told.identity();
     let project = project(&mut c).await?;
     id.vendor.get_or_insert_with(|| profile.vendor.into());
     if let Some([_, os @ ..]) = optional(c.registers::<4>(SYSTEM).await)? {

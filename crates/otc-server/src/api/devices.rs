@@ -7,7 +7,7 @@ use axum::{
 };
 use otc_core::{Credentials, Endpoint, HealthReport, Identity};
 use otc_store::{
-    Device, DeviceInput, DeviceStatus, Placement, Sample, audit, create_device, delete_device,
+    Device, DeviceInput, DeviceStatus, Placement, Sample, Way, audit, create_device, delete_device,
     device, devices, now_ms, place_devices, set_device_secret, update_device,
 };
 use serde::{Deserialize, Serialize};
@@ -43,9 +43,11 @@ fn validate(app: &App, d: &DeviceInput) -> ApiResult<()> {
     if app.library.find(&d.model_id).is_none() {
         return Err(ApiError::invalid("invalid_model"));
     }
-    if d.driver
-        .as_deref()
-        .is_some_and(|id| otc_drivers::by_id(id).is_none())
+    let drivers = [d.driver.as_deref(), d.program.as_ref().map(|p| &*p.driver)];
+    if drivers
+        .into_iter()
+        .flatten()
+        .any(|id| otc_drivers::by_id(id).is_none())
     {
         return Err(ApiError::invalid("invalid_driver"));
     }
@@ -86,14 +88,19 @@ pub async fn update(
     Json(input): Json<DeviceInput>,
 ) -> ApiResult<Json<Device>> {
     validate(&app, &input)?;
-    load::idle(&app, &id)?;
-    let before = app.connection(&id).await;
+    let before = app.connections(&id).await;
+    let loads = app.clone();
     let d = app
         .db
         .run(move |c| {
+            load::idle(&loads, &id)?;
             let old = device(c, &id)?;
             let d = update_device(c, &id, &input)?;
-            let detail = json!({ "id": d.id, "host": [old.host, d.host], "driver": [old.driver, d.driver], "name": [old.name, d.name] });
+            let mut detail = json!({ "id": d.id, "host": [old.host, d.host], "driver": [old.driver, d.driver], "name": [old.name, d.name] });
+            let [was, is] = [&old, &d].map(|d| d.program.as_ref().map(|p| &p.driver));
+            if was != is {
+                detail["program"] = json!([was, is]);
+            }
             audit(c, &me.username, "device.update", &d.name, detail)?;
             Ok(d)
         })
@@ -113,11 +120,11 @@ pub async fn remove(
     if app.jobs.has_card_work(&id) {
         return Err(ApiError::conflict("card_device_busy"));
     }
-    load::idle(&app, &id)?;
-    let gone = id.clone();
-    let before = app.connection(&id).await;
+    let (gone, loads) = (id.clone(), app.clone());
+    let before = app.connections(&id).await;
     app.db
         .run(move |c| {
+            load::idle(&loads, &id)?;
             let d = device(c, &id)?;
             delete_device(c, &id)?;
             audit(
@@ -144,19 +151,28 @@ pub struct DevicePassword {
     /// the next board of a broker.
     #[serde(default)]
     pub from: Option<String>,
+    /// The password belongs to the way to the program.
+    #[serde(default)]
+    pub program: bool,
 }
 
 /// The stored password of a device, but only for the address and the account it was entered for.
 async fn stored_password(
     app: &App,
     from: String,
+    way: Way,
     host: &str,
     port: Option<u16>,
     username: &str,
 ) -> ApiResult<Option<String>> {
     let d = app.db.run(move |c| device(c, &from)).await?;
-    let same = d.host.eq_ignore_ascii_case(host) && d.port == port && d.username == username;
-    let Some(secret) = d.secret_id.filter(|_| same) else {
+    let (its_port, its_user, secret) = match (way, d.program) {
+        (Way::Device, _) => (d.port, d.username, d.secret_id),
+        (Way::Program, Some(p)) => (p.port, p.username, p.secret_id),
+        (Way::Program, None) => return Ok(None),
+    };
+    let same = d.host.eq_ignore_ascii_case(host) && its_port == port && its_user == username;
+    let Some(secret) = secret.filter(|_| same) else {
         return Ok(None);
     };
     let vault = app.vault.clone();
@@ -169,8 +185,15 @@ pub async fn set_password(
     Path(id): Path<String>,
     Json(mut input): Json<DevicePassword>,
 ) -> ApiResult<Json<Device>> {
-    load::idle(&app, &id)?;
+    let way = if input.program {
+        Way::Program
+    } else {
+        Way::Device
+    };
     if let Some(from) = input.from.take() {
+        if way == Way::Program {
+            return Err(ApiError::invalid("invalid_password"));
+        }
         let key = id.clone();
         let d = app.db.run(move |c| device(c, &key)).await?;
         let key = from.clone();
@@ -180,28 +203,36 @@ pub async fn set_password(
         let known = if sealed(&lender) && !sealed(&d) {
             None
         } else {
-            stored_password(&app, from, &d.host, d.port, &d.username).await?
+            stored_password(&app, from, way, &d.host, d.port, &d.username).await?
         };
         input.password = Some(known.ok_or_else(|| ApiError::conflict("password_elsewhere"))?);
     }
-    let vault = app.vault.clone();
-    let before = app.connection(&id).await;
+    let (vault, loads) = (app.vault.clone(), app.clone());
+    let before = app.connections(&id).await;
     let d = app
         .db
         .run(move |c| {
+            load::idle(&loads, &id)?;
             let secret = input
                 .password
                 .filter(|p| !p.is_empty())
                 .map(|p| vault.put(c, &p))
                 .transpose()?;
-            set_device_secret(c, &id, secret.as_deref())?;
+            if way == Way::Program && device(c, &id)?.program.is_none() {
+                return Err(otc_store::StoreError::Invalid("program"));
+            }
+            set_device_secret(c, &id, way, secret.as_deref())?;
             let d = device(c, &id)?;
+            let stored = match way {
+                Way::Device => d.has_password,
+                Way::Program => d.program.as_ref().is_some_and(|p| p.has_password),
+            };
             audit(
                 c,
                 &me.username,
                 "device.password",
                 &d.name,
-                json!({ "id": id, "stored": d.has_password }),
+                json!({ "id": id, "stored": stored }),
             )?;
             Ok(d)
         })
@@ -217,12 +248,11 @@ pub async fn check(
     _: Operator,
     Path(id): Path<String>,
 ) -> ApiResult<Json<DeviceStatus>> {
-    let key = id.clone();
-    let d = app.db.run(move |c| device(c, &key)).await?;
-    if let Ok((driver, ep)) = app.endpoint(&d).await {
+    let d = app.db.run(move |c| device(c, &id)).await?;
+    for (driver, ep) in app.connections(&d.id).await {
         driver.try_again(&ep).await;
     }
-    monitor::check(&app, &id).await.map(Json)
+    monitor::check(&app, &d.id).await.map(Json)
 }
 
 /// What the terminals show right now.
@@ -282,6 +312,9 @@ pub struct Address {
     pub password: String,
     #[serde(default)]
     pub device_id: Option<String>,
+    /// The way to the program of that device is meant.
+    #[serde(default)]
+    pub program: bool,
 }
 
 pub async fn endpoint(app: &App, mut a: Address) -> ApiResult<Endpoint> {
@@ -292,7 +325,8 @@ pub async fn endpoint(app: &App, mut a: Address) -> ApiResult<Endpoint> {
     if a.password.is_empty()
         && let Some(id) = a.device_id
     {
-        let known = stored_password(app, id, host, a.port, &a.username).await?;
+        let way = if a.program { Way::Program } else { Way::Device };
+        let known = stored_password(app, id, way, host, a.port, &a.username).await?;
         a.password = known.unwrap_or_default();
     }
     let mut ep = Endpoint::new(host);

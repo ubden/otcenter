@@ -67,6 +67,8 @@ impl Server {
 
     pub async fn raw(&self, request: impl AsRef<[u8]>) -> Reply {
         let mut s = TcpStream::connect(self.addr).await.unwrap();
+        // Otherwise Windows keeps every connection for two minutes, and the tests use up its ports.
+        s.set_zero_linger().unwrap();
         s.write_all(request.as_ref()).await.unwrap();
         let mut out = Vec::new();
         let complete = |out: &[u8]| {

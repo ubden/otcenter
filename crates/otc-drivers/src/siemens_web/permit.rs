@@ -192,7 +192,8 @@ fn fits(call: &Call, errand: Errand) -> bool {
     }
 }
 
-/// Goes into an address as it is, like in the examples of the manual.
+/// Goes into an address as it is, like in the examples of the manual and in the clients of
+/// the vendor.
 pub fn is_ticket(id: &str) -> bool {
     let fits = |b: u8| b.is_ascii_alphanumeric() || b"+/=-_".contains(&b);
     (1..=128).contains(&id.len()) && id.bytes().all(fits)

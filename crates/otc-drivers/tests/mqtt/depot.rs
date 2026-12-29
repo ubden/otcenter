@@ -266,11 +266,12 @@ impl Plant {
     }
 
     pub fn job(&self) -> Job {
-        let chip = self.state(|s| s.chip);
+        let (chip, mac) = self.state(|s| (s.chip, s.mac));
         let program = next_program();
         let sha256 = sha256_hex(&self.file);
         Job {
             device: "dolum-1".into(),
+            mac: mac.into(),
             chip: chip.into(),
             project: program.project,
             version: program.version,

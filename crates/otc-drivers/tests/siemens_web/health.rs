@@ -127,6 +127,80 @@ async fn the_hardware_status_decides_about_a_fault() {
 }
 
 #[tokio::test]
+async fn what_cannot_be_read_neither_hides_the_mode_nor_passes_for_good_news() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    for (method, form, words) in [
+        ("Modules.ReadStatus", "[]", "hardware status"),
+        (
+            "Alarms.Browse",
+            r#"{"entries":[{}],"count_current":1}"#,
+            "alarms",
+        ),
+    ] {
+        for is_busy in [true, false] {
+            line.change(|s| {
+                if is_busy {
+                    s.failing.insert(method.into(), vec![3, 3]);
+                } else {
+                    s.raw.insert(method.into(), form.into());
+                }
+            });
+            let report = look(&line).await;
+            assert_eq!(
+                (report.mode, report.condition),
+                (RunMode::Run, Condition::Warning)
+            );
+            assert!(find(&report, "not_read").text.en.contains(words));
+            line.change(|s| s.raw.clear());
+        }
+    }
+    assert_eq!(look(&line).await.condition, Condition::Ok);
+    line.assert_tidy();
+}
+
+#[tokio::test]
+async fn a_new_form_of_a_side_matter_does_not_hide_a_stop() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| {
+        s.mode = "stop".into();
+        for (method, answer) in [
+            ("Plc.ReadModeSelectorState", "7"),
+            ("Plc.ReadLoadMemoryInformation", r#"{"load_memory":{}}"#),
+            ("Plc.ReadRuntimeInformation", "{}"),
+            ("Project.ReadLanguages", "7"),
+            ("DiagnosticBuffer.Browse", r#"{"entries":[{}]}"#),
+        ] {
+            s.raw.insert(method.into(), answer.into());
+        }
+    });
+    let report = look(&line).await;
+    assert_eq!(
+        (report.mode, report.condition),
+        (RunMode::Stop, Condition::Warning)
+    );
+    assert_eq!((codes(&report), report.metrics.len()), (vec![], 0));
+    line.assert_tidy();
+}
+
+#[tokio::test]
+async fn an_unread_redundancy_is_not_taken_for_a_good_one() {
+    let line = start(cpu(Family::Redundant, 42)).await;
+    line.change(|s| {
+        s.mode = "run_redundant".into();
+        s.failing
+            .insert("Redundancy.ReadSystemState".into(), vec![2]);
+    });
+    let report = look(&line).await;
+    assert_eq!(report.condition, Condition::Warning);
+    assert!(
+        find(&report, "not_read")
+            .text
+            .tr
+            .starts_with("Yedeklilik durumu")
+    );
+}
+
+#[tokio::test]
 async fn old_cpus_tell_what_they_can() {
     for (family, version) in [(Family::S71500, 28), (Family::S71200, 45)] {
         let line = start(cpu(family, version)).await;

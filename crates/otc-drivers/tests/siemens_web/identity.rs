@@ -99,6 +99,14 @@ async fn a_plate_that_cannot_be_read_leaves_its_fields_empty() {
         assert_eq!(id.order_code.as_deref(), Some("6ES7 516-3AP03-0AB0"));
         assert_eq!(line.count("Modules.ReadIdentificationMaintenance"), 1);
     }
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| {
+        let plate = "Modules.ReadIdentificationMaintenance";
+        s.raw.insert(plate.into(), r#"{"data":{}}"#.into());
+    });
+    let id = SiemensWebDriver.identify(&line.ep).await.unwrap();
+    assert_eq!((id.serial, id.firmware), (None, None));
+    assert_eq!(id.model.as_deref(), Some("CPU 1516-3 PN/DP"));
 }
 
 #[tokio::test]
@@ -150,6 +158,39 @@ async fn a_safety_program_has_a_signature_before_the_blocks_have_one() {
     line.change(|s| s.safety_mode = false);
     let error = SiemensWebDriver.fingerprint(&line.ep).await.unwrap_err();
     assert!(matches!(error, DriverError::Unsupported(_)), "{error:?}");
+}
+
+#[tokio::test]
+async fn a_safety_program_that_is_no_longer_covered_is_named() {
+    let line = start(cpu(Family::S71500, 42).failsafe()).await;
+    let covered = trace(&line).await.method;
+    line.change(|s| s.safety_mode = false);
+    let uncovered = trace(&line).await;
+    assert!(uncovered.method.contains("safety program not covered"));
+    assert_eq!(uncovered.parts.len(), 2);
+    let standard = start(cpu(Family::S71500, 42)).await;
+    let standard = trace(&standard).await.method;
+    assert!(standard != uncovered.method && standard != covered);
+
+    let signed = |signature: &str| {
+        line.change(|s| {
+            let answer = format!(
+                r#"{{"type":"f_cpu","parameters":{{"last_f_program_modification":"2026-04-23T18:25:43Z",
+                "collective_signature":{signature}}}}}"#
+            );
+            s.raw.insert("Failsafe.ReadParameters".into(), answer);
+        });
+    };
+    signed("[197,114,188,22]");
+    assert_eq!(
+        trace(&line).await.parts["safety_program"],
+        "[197,114,188,22]"
+    );
+    for nothing in ["\"\"", "null"] {
+        signed(nothing);
+        let error = SiemensWebDriver.fingerprint(&line.ep).await.unwrap_err();
+        assert!(matches!(error, DriverError::Protocol(_)), "{error:?}");
+    }
 }
 
 #[tokio::test]

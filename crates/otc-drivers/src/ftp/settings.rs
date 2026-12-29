@@ -133,8 +133,8 @@ pub fn option_specs(profiles: &[Profile]) -> Vec<OptionSpec> {
                 ("Sertifika parmak izi", "Certificate fingerprint"),
                 "",
                 (
-                    "Kontrolcü sertifikasının SHA-256 değeri. Boş bırakılırsa ilk denemede hata iletisinde gösterilir; Machine Expert'teki sertifikayla karşılaştırıp buraya yazın.",
-                    "SHA-256 of the certificate of the controller. If empty, the message of the first attempt shows it; compare it with the certificate in Machine Expert and enter it here.",
+                    "Kontrolcü sertifikasının SHA-256 değeri. Boş bırakırsanız ilk denemede gösterilir ve Machine Expert'teki sertifikayla karşılaştırıp onaylamanız istenir.",
+                    "SHA-256 of the certificate of the controller. If empty, the first attempt shows it and asks you to compare it with the certificate in Machine Expert.",
                 ),
             )
             .only_with("tls", "on"),

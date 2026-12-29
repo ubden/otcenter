@@ -22,9 +22,9 @@ use otc_sim::{
     vnc::{PanelOptions, VncSim},
 };
 use otc_store::{
-    Area, DeviceInput, Placement, ScreenInput, areas, create_area, create_device, devices,
-    place_devices, replace_driver, replace_model, set_area_plan, set_device_secret, set_port,
-    set_screen, set_setting, setting,
+    Area, DeviceInput, Placement, ProgramWay, ScreenInput, Way, areas, create_area, create_device,
+    devices, place_devices, replace_driver, replace_model, set_area_plan, set_device_secret,
+    set_port, set_program_port, set_screen, set_setting, setting,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -130,7 +130,8 @@ const PANEL_PASSWORD: &str = "demo";
 const PI_ACCOUNT: (&str, &str) = ("otcenter", "sim-raspberry");
 const FLOWS_ACCOUNT: (&str, &str) = ("izleme", "demo");
 const CPU_ACCOUNT: (&str, &str) = ("izleme", "sim-s7-1500");
-/// Setting with the certificate of the virtual controller.
+const FILES_ACCOUNT: (&str, &str) = ("otc-oku", "sim-m241");
+/// Setting with the certificate of the virtual controllers that have one.
 const CPU_CERTIFICATE: &str = "demo_certificate";
 const NODE_NAME: &str = "dolum-1";
 const SWITCH_NAME: &str = "pompa";
@@ -138,7 +139,7 @@ const SWITCH_NAME: &str = "pompa";
 /// Stands for the memory card of the virtual panel.
 const TRIAL_CARD: &str = "Deneme kartı (Dolum paneli)";
 
-const PLANT: [Spec; 18] = [
+const PLANT: [Spec; 20] = [
     Spec {
         host: "127.77.0.11",
         kind: "s7",
@@ -319,7 +320,30 @@ const PLANT: [Spec; 18] = [
         at: (1160.0, 200.0),
         plan: (560.0, 1180.0),
     },
+    Spec {
+        host: "127.77.0.27",
+        kind: FILES_BESIDE,
+        model: "schneider.m241.tm241ce24t",
+        name: "Tartım PLC",
+        tag: "PLC-207",
+        area: 1,
+        at: (840.0, 440.0),
+        plan: (2050.0, 1000.0),
+    },
+    Spec {
+        host: "127.77.0.35",
+        kind: "shelly",
+        model: "shelly.pro.1pm",
+        name: "Pano fanı",
+        tag: "RL-305",
+        area: 2,
+        at: (200.0, 440.0),
+        plan: (200.0, 800.0),
+    },
 ];
+
+/// The driver of the controller that hands out its program as files, over another protocol.
+const FILES_BESIDE: &str = "schneider-m2x1";
 
 /// Settings that the driver of a virtual device needs besides its address.
 fn options(spec: &Spec, certificate: &str) -> Vec<(String, String)> {
@@ -412,6 +436,10 @@ async fn launch(
     if let Some((station, port)) = station::launch(spec).await? {
         return Ok((Unit::Station(station), port));
     }
+    if spec.kind == FILES_BESIDE {
+        let (station, port) = station::with_files(spec, &certificate.pem, key).await?;
+        return Ok((Unit::Station(Box::new(station)), port));
+    }
     let broker = || first(spec.host, 1883, |a| MqttBroker::start(a, Rules::default()));
     Ok(match spec.kind {
         "otc-node" => {
@@ -495,16 +523,23 @@ async fn launch(
 /// The ports of the virtual devices, and the certificate of the controller that has one.
 struct Started {
     ports: HashMap<&'static str, u16>,
+    /// Where a program comes over a second protocol.
+    program_ports: HashMap<&'static str, u16>,
     certificate: String,
 }
 
 /// Starts the virtual devices. One that cannot start simply appears offline.
 async fn start(app: &App) -> ApiResult<Started> {
     let papers = kept_certificate(app, CPU_CERTIFICATE, "PLC-203").await?;
-    let mut ports = HashMap::new();
+    let (mut ports, mut program_ports) = (HashMap::new(), HashMap::new());
     for spec in &PLANT {
         match launch(spec, &papers).await {
             Ok((unit, port)) => {
+                if let Unit::Station(station) = &unit
+                    && let Some(port) = station.program_port()
+                {
+                    program_ports.insert(spec.host, port);
+                }
                 app.demo.0.lock().unwrap().insert(spec.host.into(), unit);
                 ports.insert(spec.host, port);
             }
@@ -516,6 +551,7 @@ async fn start(app: &App) -> ApiResult<Started> {
     cards::offer_trial(app, TRIAL_CARD).await;
     Ok(Started {
         ports,
+        program_ports,
         certificate: papers.0.fingerprint,
     })
 }
@@ -529,7 +565,7 @@ pub async fn resume(app: &App) {
             return;
         }
     };
-    if let Err(e) = follow(app, started.ports.clone()).await {
+    if let Err(e) = follow(app, &started).await {
         tracing::warn!("cannot store the ports of the virtual devices: {e:?}");
     }
     let created = app.db.run(|c| setting::<usize>(c, CREATED)).await;
@@ -547,11 +583,15 @@ pub async fn resume(app: &App) {
 }
 
 /// The virtual devices may stand on other ports than at the last start.
-async fn follow(app: &App, ports: HashMap<&'static str, u16>) -> ApiResult<()> {
+async fn follow(app: &App, started: &Started) -> ApiResult<()> {
+    let (ports, program_ports) = (started.ports.clone(), started.program_ports.clone());
     app.db
         .run(move |c| {
             for (host, port) in ports {
                 set_port(c, host, port)?;
+            }
+            for (host, port) in program_ports {
+                set_program_port(c, host, port)?;
             }
             Ok(())
         })
@@ -677,6 +717,7 @@ pub async fn install(app: &App) -> ApiResult<()> {
 /// Creates the devices of the plant from number `from` on, with the areas they stand in.
 async fn create(app: &App, started: &Started, from: usize, plan: Option<String>) -> ApiResult<()> {
     let (ports, certificate) = (started.ports.clone(), started.certificate.clone());
+    let program_ports = started.program_ports.clone();
     let known: Vec<_> = PLANT[from..]
         .iter()
         .map(|s| {
@@ -708,6 +749,14 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
                 let (model_id, defaults) =
                     model.unwrap_or_else(|| (PLAIN_MODEL.into(), Default::default()));
                 let login = account(spec);
+                let program = (spec.kind == FILES_BESIDE).then(|| ProgramWay {
+                    driver: "schneider-ftp".into(),
+                    port: program_ports.get(spec.host).copied(),
+                    options: [("tls_sha256".to_owned(), certificate.clone())].into(),
+                    username: FILES_ACCOUNT.0.into(),
+                    ..ProgramWay::default()
+                });
+                let has_program = program.is_some();
                 let d = create_device(
                     &tx,
                     &DeviceInput {
@@ -731,11 +780,16 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
                         },
                         username: login.map(|(user, _)| user.into()).unwrap_or_default(),
                         poll_seconds: 5,
+                        program,
                     },
                 )?;
                 if let Some((_, password)) = login {
                     let secret = vault.put(&tx, password)?;
-                    set_device_secret(&tx, &d.id, Some(&secret))?;
+                    set_device_secret(&tx, &d.id, Way::Device, Some(&secret))?;
+                }
+                if has_program {
+                    let secret = vault.put(&tx, FILES_ACCOUNT.1)?;
+                    set_device_secret(&tx, &d.id, Way::Program, Some(&secret))?;
                 }
                 if spec.kind == "ping" {
                     panels.push((d.id.clone(), ports.get(spec.host).copied()));

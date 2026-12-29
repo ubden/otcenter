@@ -81,8 +81,8 @@ pub fn option_specs() -> Vec<OptionSpec> {
         key: PIN.into(),
         label: Text::new("Sertifika parmak izi", "Certificate fingerprint"),
         help: Text::new(
-            "CPU'nun web sunucusu sertifikasının SHA-256 değeri. Boş bırakılırsa bilgisayarın güvenmediği sertifikanın değeri hata iletisinde gösterilir; TIA Portal'daki sertifikayla karşılaştırıp buraya yazın.",
-            "SHA-256 of the web server certificate of the CPU. If empty, the message about an untrusted certificate shows the value; compare it with the certificate in TIA Portal and enter it here.",
+            "CPU'nun web sunucusu sertifikasının SHA-256 değeri. Boş bırakırsanız bilgisayarın güvenmediği sertifika ilk denemede gösterilir ve TIA Portal'daki sertifikayla karşılaştırıp onaylamanız istenir.",
+            "SHA-256 of the web server certificate of the CPU. If empty, the first attempt shows a certificate that this computer does not trust and asks you to compare it with the one in TIA Portal.",
         ),
         ..Default::default()
     }]

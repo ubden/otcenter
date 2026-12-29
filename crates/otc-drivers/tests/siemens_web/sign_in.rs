@@ -44,6 +44,23 @@ async fn a_wrong_password_is_sent_once() {
 }
 
 #[tokio::test]
+async fn a_sign_in_that_is_denied_in_another_way_is_not_repeated_either() {
+    for status in [None, Some(401), Some(403)] {
+        let line = start(cpu(Family::S71500, 42)).await;
+        line.change(|s| match status {
+            Some(status) => s.turning_down = Some(("Api.Login".into(), status)),
+            None => {
+                s.failing.insert("Api.Login".into(), vec![2; 9]);
+            }
+        });
+        assert_protected(health(&line.ep).await, "turned the sign-in down");
+        assert_protected(health(&line.ep).await, "turned the sign-in down");
+        assert_eq!(line.count("Api.Login"), 1, "{status:?}");
+        line.assert_tidy();
+    }
+}
+
+#[tokio::test]
 async fn two_jobs_at_once_send_a_wrong_password_once() {
     let line = start(cpu(Family::S71500, 42)).await;
     let wrong = with_account(&line.ep, USER, "wrong");
@@ -148,6 +165,22 @@ async fn an_old_cpu_does_not_get_its_diagnostic_buffer_filled_with_sign_ins() {
     // The first one belonged to the session from before the restart.
     assert_eq!(line.count("Api.Logout"), 2);
     line.assert_tidy();
+}
+
+#[tokio::test]
+async fn a_removed_device_gets_its_session_back_at_once() {
+    for (version, before) in [(30, 1), (42, 0)] {
+        let line = start(cpu(Family::S71500, version)).await;
+        assert_eq!(health(&line.ep).await, Ok(Condition::Ok));
+        assert_eq!(line.state().open_sessions(), before);
+        assert_eq!(SiemensWebDriver.leave(&line.ep).await, Ok(()));
+        line.assert_tidy();
+        assert_eq!(line.count("Api.Logout"), 1);
+        // There is nothing left to give back.
+        let requests = line.sim.requests();
+        assert_eq!(SiemensWebDriver.leave(&line.ep).await, Ok(()));
+        assert_eq!(line.sim.requests(), requests);
+    }
 }
 
 #[tokio::test]

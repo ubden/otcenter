@@ -139,6 +139,16 @@ mod tests {
     /// Every function with every address and the counts that matter, for every profile.
     #[test]
     fn only_the_blocks_of_the_table_pass() {
+        let terminals = |id: &str, b: Block| {
+            let areas: &[(u8, u32, u32)] = match id {
+                "delta-dvp" => &[(INPUTS, 0x0400, 0x0500), (COILS, 0x0500, 0x0600)],
+                "fatek-fbs" => &[(COILS, 0, 256), (COILS, 1000, 1256)],
+                _ => &[],
+            };
+            let (first, end) = (b.first.into(), u32::from(b.first) + u32::from(b.count));
+            let inside = |a: &(u8, u32, u32)| a.0 == b.function && a.1 <= first && end <= a.2;
+            (1..=255).contains(&b.count) && areas.iter().any(inside)
+        };
         for p in ALL {
             let mut passed = 0;
             for function in 0..=u8::MAX {
@@ -156,8 +166,7 @@ mod tests {
                         };
                         let ok = allowed(p, &block.request()).is_some();
                         let listed = p.blocks.contains(&block);
-                        let points = [COILS, INPUTS].contains(&function) && of_terminals(p, block);
-                        assert_eq!(ok, listed || points, "{} {block:?}", p.id);
+                        assert_eq!(ok, listed || terminals(p.id, block), "{} {block:?}", p.id);
                         passed += usize::from(listed);
                     }
                 }

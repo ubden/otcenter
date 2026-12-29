@@ -16,7 +16,7 @@ use tokio::time::sleep;
 
 use super::{
     answer::{Answers, Expiration, Login, Modes, Named, Pair},
-    client::Client,
+    client::{Client, DENIED},
     permit::{CPU, Call, Errand, REDUNDANT},
     settings::Settings,
 };
@@ -175,13 +175,14 @@ impl Cpu {
         }
         // Not repeated, whatever the CPU says.
         let mut answers = self.call(calls).await?;
-        if let Some(code @ (100 | 102)) = answers.code(LOGIN) {
+        // A plain denial is not described for the sign-in, but it can be about nothing else.
+        if let Some(code @ (DENIED | 100 | 102)) = answers.code(LOGIN) {
             attempt.refused().await;
             return Err(match code {
-                100 => refused(),
-                _ => DriverError::Protected(
+                102 => DriverError::Protected(
                     "the password of this account has expired; set a new one on the CPU".into(),
                 ),
+                _ => refused(),
             });
         }
         let login: Login = answers.need(LOGIN)?;
@@ -200,7 +201,7 @@ impl Cpu {
                 "this account has no rights for the web server of the CPU".into(),
             ));
         }
-        let modes: Option<Modes> = answers.spare(MODES)?;
+        let modes: Option<Modes> = answers.spare(MODES);
         self.is_open =
             modes.is_some_and(|m| m.authentication_modes.iter().any(|m| m == "disabled"));
         if self.has(PAIR) {

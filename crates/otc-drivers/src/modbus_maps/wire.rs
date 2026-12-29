@@ -101,9 +101,7 @@ impl MapClient {
     /// Registers that every device of the profile has.
     pub(super) async fn key<const N: usize>(&mut self, block: Block) -> Checked<[u16; N]> {
         match self.registers(block).await {
-            Err(DriverError::Unsupported(_)) => {
-                Err(Trouble::Foreign(format!("{block}: exception 02")))
-            }
+            Err(DriverError::Unsupported(_)) => Err(refused(block)),
             r => Ok(r?),
         }
     }
@@ -131,23 +129,46 @@ impl MapClient {
     }
 }
 
-/// What function 43/14 tells, and a connection for the registers. A device that does not
-/// know the function may as well stay silent or hang up; then the registers need a new
-/// connection, which is opened after the first is closed.
-pub async fn introduce(
+/// A device of the profile has all of these registers, so this is another one.
+pub(super) fn refused(block: Block) -> Trouble {
+    Trouble::Foreign(format!("{block}: not there"))
+}
+
+/// What function 43/14 has told.
+pub enum Name {
+    Told(Identity),
+    /// The device says that it does not know the function.
+    Refused,
+    /// No answer at all, which may as well be a device that was busy.
+    Silent,
+}
+
+impl Name {
+    /// Empty when the device has told nothing.
+    pub fn identity(self) -> Identity {
+        match self {
+            Self::Told(id) => id,
+            Self::Refused | Self::Silent => Identity::default(),
+        }
+    }
+}
+
+/// Asks for the name, and gives a connection for the registers. After silence that is a
+/// new one, opened when the first is closed.
+pub(super) async fn introduce(
     ep: &Endpoint,
     profile: &'static Profile,
-) -> Checked<(MapClient, Option<Identity>)> {
+) -> Checked<(MapClient, Name)> {
     let mut c = MapClient::connect(ep, profile).await?;
     match c.identity().await {
         Ok(id) => match profile.stranger(&id) {
             Some(name) => Err(Trouble::Foreign(format!("43/14: {name}"))),
-            None => Ok((c, Some(id))),
+            None => Ok((c, Name::Told(id))),
         },
-        Err(DriverError::Unsupported(_)) => Ok((c, None)),
+        Err(DriverError::Unsupported(_)) => Ok((c, Name::Refused)),
         Err(DriverError::Timeout | DriverError::Unreachable(_)) => {
             drop(c);
-            Ok((MapClient::connect(ep, profile).await?, None))
+            Ok((MapClient::connect(ep, profile).await?, Name::Silent))
         }
         Err(e) => Err(e.into()),
     }

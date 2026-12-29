@@ -1,4 +1,4 @@
-import type { Job, LoadProgram, LoadWork, RunningProgram } from '../../../api/types'
+import type { Job, LoadLook, LoadProgram, LoadWork, RunningProgram } from '../../../api/types'
 
 const NOTHING: LoadWork = {
   version: '',
@@ -43,9 +43,9 @@ export type Half =
   | 'unused'
   | 'unknown'
 
-/** The half with the old program and the one with the new. Without a job nothing was sent yet, and `seen` says whether the board answers. */
-export function halvesOf(job: Job | undefined, seen: boolean): [old: Half, next: Half] {
-  if (!job) return [seen ? 'runs' : 'unknown', 'free']
+/** The half with the old program and the one with the new. Without a job nothing was sent yet and `look` says what could be. */
+export function halvesOf(job: Job | undefined, look?: LoadLook): [old: Half, next: Half] {
+  if (!job) return [look?.board ? 'runs' : 'unknown', look && !look.doubts.length ? 'free' : 'history']
   const { end, can_return } = workOf(job)
   if (job.finished_at)
     switch (end) {

@@ -12,6 +12,7 @@ Düğüm, OTCenter kitaplığı ile derlenmiş bir programı çalıştıran ESP 
 - Her düğümün kullanıcı adı `<ad>`, parolası yalnız ona ait rastgele bir değerdir; konu hakları kullanıcı adına bağlanır. İstemci sertifikası tek başına kimlik sayılmaz: `mqtt5` 0.56 sertifikayı adla karşılaştırmaz, geçerli sertifikası olan bir düğüm başka bir düğümün adını kullanabilir (kaynak kodda okundu, denenmedi).
 - Bir ileti en çok 8 KB. Bir düğüm en çok 64 pin bildirir.
 - Zamanı OTCenter'ın saati belirler. Düğümün saati ek bilgidir.
+- Düğüm temiz oturumla (clean session) bağlanır. Yoksa MQTT sunucusu, düğüm kopukken gelen komutları saklar ve sonra verir; geç gelen bir `cmd/restart` programı kimsenin beklemediği anda değiştirir.
 - Emniyet işlevi bu yolla kurulmaz. Ağ kopsa da çalışması gereken mantık kartın içinde durur.
 
 | Konu | Yazan | QoS | Kalıcı | Ne zaman |
@@ -69,17 +70,17 @@ Düğüm `for_s` boyunca değişiklikleri, en çok `every_ms` aralıkla gönderi
 ```
 İmza, `job` metninin baytları üzerinedir; metin yeniden düzenlenmez. İş metni:
 ```json
-{"device":"dolum-1","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0","elf":"<64 hex>",
- "size":1048576,"sha256":"<64 hex>","url":"https://10.0.1.5:8443/iot/v1/files/<tek kullanımlık>","until":1798600000,"n":42}
+{"device":"dolum-1","mac":"34:85:18:00:11:22","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0",
+ "elf":"<64 hex>","size":1048576,"sha256":"<64 hex>","url":"https://10.0.1.5:8443/iot/v1/files/<tek kullanımlık>","until":1798600000,"n":42}
 ```
 
 - `id` her komutta 1–32 onaltılık hanedir. İmzanın dışındadır; eski bir işin yeniden gönderilmesini `n` engeller.
-- `size` ve `sha256` indirilen dosyanın tamamınındır. `chip`, `status` içindeki gibi yazılır.
-- `elf`, yeni program çalışınca `status.elf` alanında görünecek değerdir. ESP32 ailesinde dosyanın içindeki ELF SHA-256 değeridir. ESP8266 dosyasında böyle bir değer yoktur; orada `elf`, `sha256` ile aynıdır ve kart `status.elf` alanında çalışan program dosyasının SHA-256 değerini bildirir.
+- `size` ve `sha256` indirilen dosyanın tamamınındır. `mac` ve `chip`, `status` içindeki gibi yazılır. Ad tek başına yetmez: aynı ad verilmiş bir yedek kart işi `mac` tutmadığı için reddeder.
+- `elf`, yeni program çalışınca `status.elf` alanında görünecek değerdir. ESP32 ailesinde dosyanın içindeki ELF SHA-256 değeridir. ESP8266 dosyasında böyle bir değer yoktur; orada `elf`, `sha256` ile aynıdır ve kart `status.elf` alanında çalışan program dosyasının SHA-256 değerini bildirir. Bu değeri her açılışta flaştaki programdan hesaplar, işten saklamaz; yoksa hiç başlamamış bir program çalışıyor görünür. Arduino çekirdeği dosyanın 2. baytını (flaş kipi) yazarken yonganınkiyle değiştirir (`Updater.cpp` 3.1.2, kaynak kodda okundu); kart hesaplarken bu bayt için dosyadaki değeri kullanır.
 - `until`, 1970'ten beri geçen saniyedir (UTC). `n` 1'den başlar ve bir cihaz için hiç yinelenmez.
 - Sabitlenmiş sertifika, sunucunun gösterdiği sertifikanın bayt bayt kartta kayıtlı olanla aynı olması demektir. Adres yönlendirilmez ve bir kez kullanılır: yarıda kalan indirme için yeni iş gerekir.
 
-1. Düğüm sırayla denetler: imza, kendi adı, yongası, `until`, `n` (son kabul edilenden büyük olmalı), boyut. Biri tutmazsa `refused`. Hepsi tutarsa `n` değerini kalıcı belleğe yazar ve `accepted` der; indirme sonradan başarısız olsa da o `n` bir daha geçmez.
+1. Düğüm sırayla denetler: imza, kendi adı ve MAC adresi, yongası, `until`, `n` (son kabul edilenden büyük olmalı), boyut. Biri tutmazsa `refused`. Hepsi tutarsa `n` değerini kalıcı belleğe yazar ve `accepted` der; indirme sonradan başarısız olsa da o `n` bir daha geçmez.
 2. Dosyayı sabitlenmiş sertifikayla HTTPS üzerinden boş bölüme indirir. İndirirken saniyede en çok bir, on saniyede en az bir `fetching` yazar; `done` ve `size` bayttır. Dosyanın başındaki yonga ve yonga sürümü karta uymuyorsa, uzunluk veya SHA-256 tutmuyorsa `failed`, hepsi tutuyorsa `ready` der. Bu ana kadar çalışan program da açılış bölümü de değişmez.
 3. **cmd/restart** `{"v":1,"id":"c03d","load":"b21c"}` gelince, `load` hazır olan işse ve `until` geçmediyse `accepted` der; açılış bölümünü ancak şimdi değiştirir, çıkışları programın güvenli saydığı duruma alır, `status` konusuna `{"v":1,"online":false}` yazar ve yeniden başlar. Yeni açılışa kadar başka `status` yazmaz.
 4. Yeni program onaysız açılır. Düğüm önce `cmd/#` konusuna abone olur, sonra `status` yazar. `status` iletisinde yeni `elf` görülünce OTCenter `cmd/confirm` `{"v":1,"id":"…","elf":"<64 hex>"}` gönderir; `elf` çalışan programınsa düğüm `accepted` der, ancak o zaman kendini onaylar ve `status` iletisini `confirmed: true` ile yeniden yazar. Zaten onaylı program da `accepted` der, çünkü OTCenter onayı görene kadar komutu yineler.
@@ -88,7 +89,7 @@ Düğüm `for_s` boyunca değişiklikleri, en çok `every_ms` aralıkla gönderi
 | `why` | Yanıt | Anlamı |
 |---|---|---|
 | `signature` | `refused` | imza tutmuyor, iş metni okunamıyor veya kartta anahtar yok |
-| `device` | `refused` | iş başka bir kart için |
+| `device` | `refused` | iş başka bir kart için: ad veya MAC adresi farklı |
 | `chip` | `refused`, `failed` | iş veya dosya başka bir yonga için |
 | `version` | `failed` | dosya bu yonga sürümü için derlenmemiş |
 | `expired` | `refused` | `until` geçti veya kart saati henüz bilmiyor |
@@ -104,11 +105,12 @@ Düğüm `for_s` boyunca değişiklikleri, en çok `every_ms` aralıkla gönderi
 - QoS 1 bir iletiyi iki kez getirebilir. Süren veya hazır bekleyen işin `id` değerini taşıyan `cmd/load` yeni iş sayılmaz; düğüm o iş için son yanıtını yineler.
 - "Yüklendi" yalnız `status.elf` yeni programa eşit **ve** `confirmed: true` olunca denir.
 - ESP8266: 4. ve 5. adım yoktur, eski programa dönüş yoktur. `confirmed` her zaman `true` olur, `cmd/confirm` gönderilmez; yeni `elf` görülünce yükleme bitmiştir. Arayüz dönüş olmadığını yüklemeden önce söyler.
+- ESP8266 dosyası iki programdan oluşur: başta 4 KB'lık başlatıcı, 0x1000'de asıl program; 0x1010'da dosyanın uzunluğu, 0x1014'te bütün dosyanın CRC değeri durur (`tools/elf2bin.py` 3.1.2). Arduino çekirdeği yüklerken bunları denetlemez. Bu yüzden OTCenter denetler; CRC değeri olmayan veya tutmayan dosyayı göndermez.
 - Yonga numarası yetmez: ESP32-P4'ün iki ayrı kitaplığı aynı numarayı taşır. Program dosyasının en düşük ve en yüksek yonga sürümü de denetlenir: `rev` bildiren kart için OTCenter göndermeden önce, her kart için düğüm indirirken.
 - Arduino çekirdeği yeni programı açılışta kendisi onaylar. Kitaplık bunu `extern "C" bool verifyRollbackLater() { return true; }` ile kapatmalıdır; `extern "C"` olmadan geri dönüş çalışmaz.
 - Asılı kalan bir program ancak donanım bekçisi (watchdog) kartı yeniden başlatırsa eskisine döner; düğüm onu açar.
 - Bu yolla bootloader, bölüm tablosu ve eFuse değişmez.
-- Yalnız dosyanın değil işin de imzası vardır; `n` eski bir işin yeniden gönderilmesini engeller.
+- `url` MQTT üzerinden gider. MQTT bağlantısı şifresizse ağı dinleyen biri dosyayı karttan önce alabilir; o zaman yükleme `download` ile biter, karta başka bir dosya giremez. Dosyada parola varsa MQTT bağlantısı da TLS olmalıdır.
 
 OTCenter'ın uyduğu kurallar:
 
@@ -122,7 +124,7 @@ OTCenter'ın uyduğu kurallar:
 
 **İzleme sürücüsü.** Yayınlayabileceği tek kendi konumuz `otc/v1/<ad>/cmd/pins`, kalıcı bayrağı kapalı. Sınama, listenin dışındaki her konunun ve her kalıcı iletinin `Blocked` verdiğini gösterir.
 
-**Yükleme işi.** Yalnız açıldığı tek kartın `cmd/load`, `cmd/restart` ve `cmd/confirm` konularına, 3. bölümdeki biçimde, QoS 1 ile ve kalıcı bayrağı kapalı yazar; o kartın yalnız `status` ve `reply/+` konularını dinler. İşin `device` alanı o kartın adı olmalıdır. Gönderen her işlev `MaintenancePermit` ister ve yalnız açıldığı izni kabul eder. İzlemeden ayrı bir bağlantı kullanır.
+**Yükleme işi.** Yalnız açıldığı tek kartın `cmd/load`, `cmd/restart` ve `cmd/confirm` konularına, 3. bölümdeki biçimde, QoS 1 ile ve kalıcı bayrağı kapalı yazar; o kartın yalnız `status` ve `reply/+` konularını dinler. İşin `device` alanı o kartın adı, `mac` alanı izin verilirken görülen kartın adresi olmalıdır. Gönderen her işlev `MaintenancePermit` ister ve yalnız açıldığı izni kabul eder. İzlemeden ayrı bir bağlantı kullanır.
 
 Düğüm, kalıcı bayrağıyla gelen `cmd` iletilerini atar: MQTT sunucusunda kalmış bir komut, her bağlanışta karta yeniden verilir.
 

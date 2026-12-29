@@ -1,6 +1,10 @@
 //! One client at the control connection.
 
-use std::{io, net::SocketAddr, sync::Arc};
+use std::{
+    io,
+    net::{IpAddr, SocketAddr},
+    sync::Arc,
+};
 
 use tokio::{
     io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt},
@@ -29,6 +33,8 @@ enum Data {
 
 struct Session {
     device: Arc<FtpDevice>,
+    /// Where the client reached the device. Files are offered at the same address.
+    own: IpAddr,
     name: Option<String>,
     is_in: bool,
     encrypted: bool,
@@ -61,6 +67,9 @@ pub async fn serve(stream: TcpStream, device: Arc<FtpDevice>, mood: Behavior) {
         }
         Behavior::Normal | Behavior::Truncated => {}
     }
+    let Ok(own) = stream.local_addr() else {
+        return;
+    };
     let (model, greeting, is_full) = {
         let mut state = device.state();
         state.sessions += 1;
@@ -89,6 +98,7 @@ pub async fn serve(stream: TcpStream, device: Arc<FtpDevice>, mood: Behavior) {
         reading: model != Model::Got2000,
         folder: folder.into(),
         data: Data::None,
+        own: own.ip(),
         device,
     };
     let is_cut = mood == Behavior::Truncated;
@@ -251,13 +261,13 @@ impl Session {
                 "502 Command not implemented.".into()
             }
             ("PASV", _) => {
-                let listener = TcpListener::bind("127.0.0.1:0").await?;
+                let listener = TcpListener::bind((self.own, 0)).await?;
                 let port = listener.local_addr()?.port();
                 self.data = Data::Passive(listener);
                 let trouble = self.device.state().trouble;
                 let host = match trouble {
-                    Trouble::ForeignAddress => "192,0,2,1",
-                    _ => "127,0,0,1",
+                    Trouble::ForeignAddress => "192,0,2,1".into(),
+                    _ => self.own.to_string().replace('.', ","),
                 };
                 if trouble == Trouble::NoData {
                     self.data = Data::None;

@@ -12,6 +12,8 @@ use super::super::super::{permit::is_node_name, text::is_visible};
 pub struct Job {
     /// Name of the board.
     pub device: String,
+    /// As the board writes it in `status`. A spare board may have the same name.
+    pub mac: String,
     pub chip: String,
     pub project: String,
     pub version: String,
@@ -45,6 +47,7 @@ impl Job {
         };
         let wrong = [
             (is_node_name(&self.device), "device"),
+            (is_mac(&self.mac), "mac"),
             (word(&self.chip), "chip"),
             (label(&self.project), "project"),
             (label(&self.version), "version"),
@@ -65,6 +68,15 @@ impl Job {
             ))),
         }
     }
+}
+
+/// Six pairs of hexadecimal digits with colons between them.
+pub fn is_mac(mac: &str) -> bool {
+    mac.len() == 17
+        && mac.bytes().enumerate().all(|(n, b)| match n % 3 {
+            2 => b == b':',
+            _ => b.is_ascii_hexdigit(),
+        })
 }
 
 /// 64 lower-case digits; a build without the value leaves zeros.
@@ -126,6 +138,7 @@ pub(super) mod tests {
     pub fn job(device: &str) -> Job {
         Job {
             device: device.into(),
+            mac: "34:85:18:00:11:22".into(),
             chip: "esp32s3".into(),
             project: "dolum-olcum".into(),
             version: "1.5.0".into(),
@@ -151,7 +164,7 @@ pub(super) mod tests {
         })
         .unwrap();
         let text = format!(
-            r#"{{"device":"dolum-1","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0","elf":"{}","size":1048576,"sha256":"{}","url":"https://10.0.1.5:8443/iot/v1/files/x7Kq","until":1798600000,"n":42}}"#,
+            r#"{{"device":"dolum-1","mac":"34:85:18:00:11:22","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0","elf":"{}","size":1048576,"sha256":"{}","url":"https://10.0.1.5:8443/iot/v1/files/x7Kq","until":1798600000,"n":42}}"#,
             "4e".repeat(32),
             "5d".repeat(32)
         );
@@ -161,9 +174,12 @@ pub(super) mod tests {
 
     #[test]
     fn a_doubtful_job_is_not_even_signed() {
-        let wrong: [fn(&mut Job); 14] = [
+        let wrong: [fn(&mut Job); 17] = [
             |j| j.device = "+".into(),
             |j| j.device = "a/b".into(),
+            |j| j.mac = String::new(),
+            |j| j.mac = "34:85:18:00:11:2".into(),
+            |j| j.mac = "34-85-18-00-11-22".into(),
             |j| j.chip = String::new(),
             |j| j.chip = "ESP32 S3".into(),
             |j| j.version = "1\n2".into(),
@@ -182,6 +198,21 @@ pub(super) mod tests {
             change(&mut job);
             let order = Order::sign(job.clone(), |_| panic!("signed {job:?}"));
             assert!(matches!(order, Err(DriverError::Precondition(_))));
+        }
+    }
+
+    #[test]
+    fn a_mac_address_has_one_form() {
+        assert!(is_mac("34:85:18:00:11:22") && is_mac("5C:cf:7F:00:33:44"));
+        for other in [
+            "",
+            "S C-X4U421302009",
+            "34:85:18:00:11",
+            "34:85:18:00:11:2x",
+            "34:85:18:00:11:22:",
+            "348:5:18:00:11:22",
+        ] {
+            assert!(!is_mac(other), "{other}");
         }
     }
 

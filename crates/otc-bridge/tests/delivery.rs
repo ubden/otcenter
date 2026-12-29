@@ -58,6 +58,7 @@ impl Server {
             body.len()
         );
         let mut c = TcpStream::connect(self.addr).await.unwrap();
+        c.set_zero_linger().unwrap();
         c.write_all(request.as_bytes()).await.unwrap();
         let mut out = String::new();
         c.read_to_string(&mut out).await.unwrap();

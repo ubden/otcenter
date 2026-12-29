@@ -88,7 +88,7 @@ export function useRows({ q, condition, area, vendor, sort }: Wanted) {
         backupAt: backups && backup.at,
         backupFailed: backup.failed,
         changed: backup.changed,
-        reads: wayOf(driver) === 'alone',
+        reads: wayOf(d.program ? byDriver.get(d.program.driver) : driver) === 'alone',
         job: active.get(d.id),
       }
     })

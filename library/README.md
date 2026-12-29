@@ -63,7 +63,7 @@ the model and must not be repeated.
 | `siemens-web` | SIMATIC S7-1200/1500 Web API, HTTPS 443 | `tls_sha256` |
 | `slmp` | MELSEC SLMP / MC protocol 3E, TCP | `port`: there is no usual one, the user enters it |
 | `fins` | Omron FINS, UDP or TCP 9600 | `transport` (`udp`, `tcp`), `node` |
-| `cip` | EtherNet/IP, TCP 44818 | `slot` |
+| `cip` | EtherNet/IP, TCP 44818 | `slot`, `change_value` |
 | `umas` | Schneider UMAS over Modbus TCP 502 | |
 | `modbus` | Modbus TCP, 502 | `unit` |
 | `schneider-m2x1` | System words of M241, M251 and M262 over Modbus TCP 502 | `unit` |
@@ -75,9 +75,15 @@ the model and must not be repeated.
 | `xgt` | LS XGT FEnet, TCP 2004 | `family` (`xgk`, `xgi`, `xgr`, `xgb`, `xec`) |
 | `otc-node` | OTCenter node library on a board, over an MQTT broker, TCP 1883 | `device` |
 | `tasmota-mqtt` | Tasmota over an MQTT broker, TCP 1883 | `device`, `full_topic` |
+| `tasmota` | Tasmota over its web page, HTTP 80 | |
+| `esphome` | ESPHome over its native interface, TCP 6053 | |
+| `shelly` | Shelly of all generations, HTTP 80 | |
 | `raspberry` | Raspberry Pi and other Linux computers over SSH, TCP 22 | `host_key`, `folders` |
 | `node-red` | Node-RED Admin API, HTTP 1880 | `root`, `tls`, `tls_sha256` |
-| `ftp` | FTP or FTPS | |
+| `schneider-ftp` | Stored application of M241, M251 and M262 over FTPS, TCP 21 | |
+| `omron-ftp` | Backup that already lies on the SD card of an NJ or NX, over FTP, TCP 21 | |
+| `hmi-ftp` | Alarm, history and recipe files of GOT2000, Weintek and DOP-100 over FTP; not the project | |
+| `ftp` | Other devices with a file server; only checks whether TCP 21 is open | |
 | `ping` | Only checks whether the device answers on the network; the usual choice for panels | |
 | `tcp` | Only checks whether a TCP port is open | |
 
@@ -85,7 +91,9 @@ Leave `driver` out for a device without any network interface.
 
 `other_drivers` lists further ways that need something which not every device has, such as a server in
 the project of a panel. Each has a `driver`, its `driver_options` and `when`: what it takes and what
-one gets for it. The device form offers them next to the usual one.
+one gets for it. The device form offers them next to the usual one. Every family of ESP boards offers `esphome`,
+`tasmota` and `tasmota-mqtt`: both programs are built for all of these chips
+([Tasmota](https://ota.tasmota.com/tasmota32/), [ESPHome](https://esphome.io/components/esp32/), read on 2026-12-29).
 
 ## Screen
 

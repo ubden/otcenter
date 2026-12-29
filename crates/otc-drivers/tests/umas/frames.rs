@@ -41,7 +41,7 @@ pub fn numbered(transaction: u8, frame: &str) -> Vec<u8> {
 
 #[tokio::test]
 async fn the_driver_sends_and_understands_the_recorded_frames() {
-    for (status, state) in [(STATUS_ANSWER, "stopped"), (STATUS_RUNNING, "running")] {
+    for status in [STATUS_ANSWER, STATUS_RUNNING] {
         let script = [
             (IDENT_REQUEST, IDENT_ANSWER),
             (PROJECT_REQUEST, PROJECT_ANSWER),
@@ -59,7 +59,7 @@ async fn the_driver_sends_and_understands_the_recorded_frames() {
         assert_eq!(id.name.as_deref(), Some("Project"));
         assert_eq!(id.extra["project_version"], "0.0.1");
         assert_eq!(id.extra["memory_card"], "BMXRMS008MP");
-        assert_eq!(id.extra["unverified_state"], state);
+        assert_eq!(id.extra["umas_04"], status[30..]);
         peer.await.unwrap();
     }
 }

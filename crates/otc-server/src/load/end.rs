@@ -119,7 +119,7 @@ pub async fn finish(app: &App, key: &str, a: &Approved, ended: Ended) {
     if let Err(e) = tell(app, job, &ended).await {
         tracing::error!("cannot report the end of a load: {} {}", e.code, e.detail);
     }
-    app.monitor.soon(&a.device_id);
+    app.monitor.soon(&a.device.id);
 }
 
 /// Closes the loads that ended with an earlier server. None of them counts as done, and none
@@ -136,8 +136,15 @@ pub async fn recover(app: &App) -> ApiResult<()> {
         }
         let ended = Ended::interrupted(work.restarted);
         close(&mut job, &ended);
-        store(app, &job, &ended, None).await?;
-        tell(app, job, &ended).await?;
+        // One that cannot be closed now must not keep the others open.
+        let id = job.id.clone();
+        let closed = async {
+            store(app, &job, &ended, None).await?;
+            tell(app, job, &ended).await
+        };
+        if let Err(e) = closed.await {
+            tracing::error!("cannot close the load {id}: {} {}", e.code, e.detail);
+        }
     }
     Ok(())
 }

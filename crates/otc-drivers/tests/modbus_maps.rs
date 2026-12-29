@@ -6,6 +6,8 @@ mod allow_list;
 mod faults;
 #[path = "modbus_maps/frames.rs"]
 mod frames;
+#[path = "modbus_maps/noise.rs"]
+mod noise;
 #[path = "modbus_maps/trouble.rs"]
 mod trouble;
 
@@ -109,10 +111,19 @@ async fn schneider_controllers_name_themselves() {
     assert_eq!(id.model.as_deref(), Some("TM221CE16R"));
     assert_eq!((id.serial, id.name), (None, None));
     assert_eq!(sim.requests(), 1);
-    // Nothing else in an M221 tells what it is.
-    sim.device.memory().naming = Naming::Unknown;
-    let e = m221.identify(&ep).await.unwrap_err();
-    assert_eq!(e.kind(), ErrorKind::Unsupported);
+    // Nothing else in an M221 tells what it is, and a version alone does not either.
+    let version = Naming::Objects(vec![(2, "1.0".into())], 3);
+    for naming in [Naming::Unknown, version] {
+        sim.device.memory().naming = naming;
+        let e = m221.identify(&ep).await.unwrap_err();
+        assert_eq!(e.kind(), ErrorKind::Unsupported);
+    }
+
+    // Registers without a name are not a name.
+    let plc = MapDevice::m262();
+    plc.set(60_059, &[0xFFFF; 8]);
+    let (_sim, ep) = tcp(plc).await;
+    assert_eq!(m2x1.identify(&ep).await.unwrap().name, None);
 }
 
 #[tokio::test]
@@ -149,9 +160,9 @@ async fn the_others_tell_what_their_registers_hold() {
     assert_eq!(
         extra(&id),
         [
-            ("input_points", "8"),
+            ("extension_input_points", "8"),
+            ("extension_output_points", "6"),
             ("os_code", "8840"),
-            ("output_points", "6"),
             ("program_capacity_steps", "7920"),
             ("right_side_modules", "1"),
         ]

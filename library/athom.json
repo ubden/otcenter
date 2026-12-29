@@ -1,0 +1,553 @@
+{
+  "vendor": {
+    "id": "athom",
+    "name": "Athom",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "athom.relay",
+      "name": "Relay Module",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Tasmota yüklü satılan, raya takılan kutusunda sekiz röleli Wi-Fi modülü.",
+        "en": "Wi-Fi module with eight relays in a case for the DIN rail, sold with Tasmota installed."
+      },
+      "sources": [
+        {
+          "title": "Athom 8CH relay product page (sizes, GPIO table)",
+          "url": "https://www.athom.tech/blank-1/8ch-inching-self-lock-relay"
+        },
+        {
+          "title": "Tasmota template, Athom 8CH relay",
+          "url": "https://templates.blakadder.com/athom_R08.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihaz Tasmota yüklü gelir. Web parolası ayarlandıysa sürücüye de yazılır; parola ağdan şifresiz geçer.",
+            "en": "The device comes with Tasmota. If a web password is set, the driver needs it too; it crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "athom.relay.r8c-tas",
+          "name": "8CH Relay Module",
+          "order_code": "R8C-TAS",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "Type C"
+            }
+          ],
+          "digital_outputs": 8,
+          "supply": "7-30 V DC, 5 V DC, USB-C",
+          "chip": "ESP32",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 2.4 GHz, RF 433 MHz",
+          "pins": [
+            {
+              "id": "supply",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "7-30V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 3,
+                  "name": "5V",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "gpio",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "3.3V",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "IO22",
+                  "kind": "signal",
+                  "address": "GPIO22"
+                },
+                {
+                  "number": 3,
+                  "name": "IO23",
+                  "kind": "signal",
+                  "address": "GPIO23"
+                },
+                {
+                  "number": 4,
+                  "name": "GND",
+                  "kind": "ground"
+                }
+              ]
+            },
+            {
+              "id": "relays",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "NO1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "CM1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "NC1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "NO2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "CM2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "NC2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "NO3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 8,
+                  "name": "CM3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "NC3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "NO4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 11,
+                  "name": "CM4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 12,
+                  "name": "NC4",
+                  "kind": "signal"
+                },
+                {
+                  "number": 13,
+                  "name": "NO5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 14,
+                  "name": "CM5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 15,
+                  "name": "NC5",
+                  "kind": "signal"
+                },
+                {
+                  "number": 16,
+                  "name": "NO6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 17,
+                  "name": "CM6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 18,
+                  "name": "NC6",
+                  "kind": "signal"
+                },
+                {
+                  "number": 19,
+                  "name": "NO7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 20,
+                  "name": "CM7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 21,
+                  "name": "NC7",
+                  "kind": "signal"
+                },
+                {
+                  "number": 22,
+                  "name": "NO8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 23,
+                  "name": "CM8",
+                  "kind": "signal"
+                },
+                {
+                  "number": 24,
+                  "name": "NC8",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "athom-relay",
+            "params": {}
+          },
+          "note": {
+            "tr": "10 A, kuru kontak. Üreticinin tablosuna göre KM1-KM8 röleleri sırasıyla GPIO27, 14, 12, 13, 2, 4, 5 ve 18 ile, Key 1-8 düğmeleri GPIO36, 39, 34, 35, 32, 33, 25 ve 26 ile bağlıdır. Üreticinin kart resminde KM1, NO1’in değil NO5’in yanındadır; yük bağlamadan önce hangi rölenin hangi klemenslere ait olduğu denenmelidir. Besleme girişlerinden yalnız biri kullanılır. Kutusuz sürümü R8-TAS’tır.",
+            "en": "10 A, dry contacts. By the maker's table the relays KM1 to KM8 are on GPIO27, 14, 12, 13, 2, 4, 5 and 18, the buttons Key 1 to 8 on GPIO36, 39, 34, 35, 32, 33, 25 and 26. On the maker's picture of the board KM1 sits next to NO5, not NO1; test which relay belongs to which terminals before connecting a load. Use only one of the supply inputs. The version without a case is R8-TAS."
+          }
+        }
+      ]
+    },
+    {
+      "id": "athom.plug",
+      "name": "Smart Plug",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Tasmota WebUI",
+        "ESPHome",
+        "esptool"
+      ],
+      "languages": [
+        "Tasmota Rules"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Tasmota web arayüzü. Tasmota 15.5 ve sonrasıyla kurulan cihaz, konsolda \"SetOption128 1\" yazıldıktan sonra yanıt verir.",
+            "en": "Web interface of Tasmota. A device set up with Tasmota 15.5 or later answers only after \"SetOption128 1\" was entered in its console."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Cihaz, ayarlanan MQTT sunucusuna kendisi bağlanır.",
+            "en": "The device itself connects to the MQTT broker that was set."
+          }
+        },
+        {
+          "name": "ESPHome API",
+          "port": 6053,
+          "note": {
+            "tr": "Yalnız cihaza ESPHome yüklendiyse.",
+            "en": "Only if ESPHome is loaded on the device."
+          }
+        }
+      ],
+      "project_files": [
+        "bin",
+        "dmp",
+        "yaml"
+      ],
+      "summary": {
+        "tr": "Tasmota yüklü satılan, güç ölçen Wi-Fi akıllı priz.",
+        "en": "Wi-Fi smart plug with power metering, sold with Tasmota installed."
+      },
+      "sources": [
+        {
+          "title": "Athom EU plug V3 product page",
+          "url": "https://www.athom.tech/blank-1/tasmota-esp32-c3-eu-plug-v3"
+        },
+        {
+          "title": "Tasmota template, Athom EU plug V3",
+          "url": "https://templates.blakadder.com/athom_PG01V3-EU16A.html"
+        },
+        {
+          "title": "Tasmota commands (Status, Gpio, SetOption128)",
+          "url": "https://tasmota.github.io/docs/Commands/"
+        },
+        {
+          "title": "Tasmota upgrading and backup",
+          "url": "https://tasmota.github.io/docs/Upgrading/"
+        }
+      ],
+      "driver": "tasmota",
+      "other_drivers": [
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Kartta Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the board runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        },
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Kartta ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the board runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihaz Tasmota yüklü gelir. Web parolası ayarlandıysa sürücüye de yazılır; parola ağdan şifresiz geçer.",
+            "en": "The device comes with Tasmota. If a web password is set, the driver needs it too; it crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented"
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota 13.3 ve sonrasında rölenin ve varsa anahtar girişinin durumu gösterilir. OTCenter röleyi açıp kapatmaz. Ölçülen güç ve akım gösterilmez.",
+            "en": "From Tasmota 13.3 on, the state of the relay and, if there is one, of the switch input is shown. OTCenter never switches the relay. Measured power and current are not shown."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota sürücüsü program parmak izi vermez. Cihazda ESPHome çalışıyorsa ESPHome sürücüsü verir.",
+            "en": "The Tasmota driver gives no fingerprint of the program. If the device runs ESPHome, the ESPHome driver does."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tasmota web sayfasındaki \"Configuration\" menüsünden ayarların ve kuralların yedeği dosya olarak alınır. Yazılımın kendisi okunmaz.",
+            "en": "The \"Configuration\" menu of the Tasmota web page saves the settings and rules to a file. The firmware itself is not read."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yazılım Tasmota web sayfasındaki \"Firmware Upgrade\" ile, ayarlar \"Restore Configuration\" ile yüklenir. OTCenter cihaza bir şey yüklemez.",
+            "en": "Firmware is loaded with \"Firmware Upgrade\" and settings with \"Restore Configuration\" on the Tasmota web page. OTCenter loads nothing onto the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Belleğin tamamı yalnız seri bağlantıyla okunur. Bunun için kutu açılır ve cihaz şebeke geriliminden ayrılır.",
+            "en": "The whole memory can only be read over the serial connection, with the housing open and the device disconnected from mains voltage."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "athom.plug.pg01v3-eu16a",
+          "name": "EU Plug V3",
+          "order_code": "PG01V3-EU16A-TAS",
+          "size": {
+            "width": 50,
+            "height": 50,
+            "depth": 45,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "100-250 V AC",
+          "chip": "ESP32-C3",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 2.4 GHz",
+          "drawing": {
+            "template": "athom-plug",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 A. Röle GPIO5 ile sürülür. Düğme üst yandadır. Derinlik, prize giren kısım olmadan verilmiştir.",
+            "en": "16 A. The relay runs from GPIO5. The button is on the upper side. The depth is given without the part that goes into the socket."
+          }
+        }
+      ]
+    }
+  ]
+}

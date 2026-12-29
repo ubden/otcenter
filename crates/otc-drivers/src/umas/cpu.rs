@@ -74,31 +74,18 @@ impl Ident {
     }
 }
 
-/// Answer to PLC_STATUS.
-pub struct Status {
-    /// Their meaning is not documented; numbers 3 and 4 seem to follow the program.
-    pub blocks: Vec<String>,
-    /// From a single source and never confirmed, so it must not become a `RunMode`.
-    pub unverified_running: Option<bool>,
-}
-
-impl Status {
-    pub fn parse(body: &[u8]) -> DriverResult<Self> {
-        let count = usize::from(body.u8_at(3)?);
-        let blocks = (0..count)
-            .map(|i| Ok(format!("{:08X}", body.le32(4 + 4 * i)?)))
-            .collect::<DriverResult<_>>()?;
-        // The place counts from the end, so it is only looked at in the recorded shape.
-        let state = (count == 6 && body.len() == 66).then(|| body[60] & 0b11);
-        Ok(Self {
-            blocks,
-            unverified_running: match state {
-                Some(0b01) => Some(false),
-                Some(0b10) => Some(true),
-                _ => None,
-            },
-        })
+/// Blocks 3 and 4 in the answer to PLC_STATUS. Their meaning is not documented, but they
+/// seem to follow the program.
+pub fn program_blocks(status: &[u8]) -> DriverResult<[String; 2]> {
+    let count = status.u8_at(3)?;
+    if count < 5 {
+        return Err(DriverError::Unsupported(format!(
+            "online change detection: the PLC gives only {count} status blocks"
+        )));
     }
+    let blocks = status.slice(4, 4 * usize::from(count))?;
+    let block = |i: usize| blocks.le32(4 * i).map(|b| format!("{b:08X}"));
+    Ok([block(3)?, block(4)?])
 }
 
 /// Answer to PROJECT_INFO.

@@ -83,8 +83,6 @@ async fn an_answer_of_another_form_is_an_error_and_not_quoted() {
         ("Api.GetPermissions", "SECRET"),
         ("Plc.ReadOperatingMode", r#"{"mode":"SECRET"}"#),
         ("Plc.ReadOperatingMode", "null"),
-        ("Modules.ReadStatus", "[]"),
-        ("Alarms.Browse", r#"{"entries":[{}],"count_current":1}"#),
     ] {
         line.change(|s| {
             s.raw.insert(method.into(), answer.into());
@@ -99,6 +97,21 @@ async fn an_answer_of_another_form_is_an_error_and_not_quoted() {
     }
     let sessions = line.state().open_sessions();
     assert_eq!(sessions, 0);
+}
+
+#[tokio::test]
+async fn who_turns_down_every_request_gets_no_password() {
+    for status in [401, 403, 404, 500] {
+        let line = start(cpu(Family::S71500, 42)).await;
+        line.change(|s| s.turning_down = Some(("Api.Browse".into(), status)));
+        let error = SiemensWebDriver.health(&line.ep).await.unwrap_err();
+        let fits = match status {
+            401 | 403 => matches!(&error, DriverError::Protected(why) if !why.contains("account")),
+            _ => matches!(error, DriverError::Protocol(_)),
+        };
+        assert!(fits, "{status}: {error:?}");
+        assert_eq!(line.called(), ["Api.Browse"]);
+    }
 }
 
 #[tokio::test]

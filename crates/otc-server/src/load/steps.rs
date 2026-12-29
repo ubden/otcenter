@@ -24,7 +24,7 @@ pub async fn run(
     place: Place,
     said: oneshot::Receiver<Word>,
 ) {
-    let lock = app.monitor.lock(&a.device_id);
+    let lock = app.monitor.lock(&a.device.id);
     // Held until the end is stored: monitoring would report the restart as a lost connection
     // and the new program as one that somebody else has loaded.
     let (ended, _guard) = match bring(&app, &key, &a, order, place, said).await {
@@ -99,7 +99,7 @@ fn stopped(word: Result<Word, oneshot::error::RecvError>) -> Ended {
 }
 
 async fn put_to_work(app: &App, key: &str, a: &Approved, ready: Ready) -> Ended {
-    if let Err(e) = note_restart(app, key, &a.device_name).await {
+    if let Err(e) = note_restart(app, key, &a.device.name).await {
         tracing::error!("cannot note a restart: {} {}", e.code, e.detail);
         return Ended::not_noted();
     }

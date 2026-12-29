@@ -11,7 +11,7 @@ const sources = import.meta.glob<string>('../../../crates/otc-server/src/{load.r
 test('every reason not to load has a text', () => {
   const codes = new Set<string>()
   for (const text of Object.values(sources))
-    for (const m of text.matchAll(/\b(?:conflict|invalid|doubt|CONFLICT,)[(\s]+"(\w+)"/g)) codes.add(`err_${m[1]}`)
+    for (const m of text.matchAll(/\b(?:[cC]onflict|invalid|doubt|CONFLICT,)[(\s]+"(\w+)"/g)) codes.add(`err_${m[1]}`)
   expect(codes.size).toBeGreaterThan(20)
   for (const key of codes) {
     expect(tr).toHaveProperty(key)

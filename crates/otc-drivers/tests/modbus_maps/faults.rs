@@ -81,6 +81,47 @@ async fn the_three_families_are_told_apart() {
     assert_eq!(codes(&h), [(Warning, "%MW60016 = FFFD FFFF FFFF FFFF")]);
 }
 
+/// Value 2 is RUN on an M241 and STOP on an M221. Neither may be shown while the
+/// controller could be the other one.
+#[tokio::test]
+async fn mode_2_needs_a_controller_that_is_known() {
+    // An M221 whose registers look like those of an M241.
+    let twin = || {
+        let plc = MapDevice::m241();
+        plc.set(60_001, &[0x0600]);
+        plc
+    };
+    let told = |product: &str| Naming::Objects(vec![(1, product.into())], 3);
+    for (plc, id, naming, mode) in [
+        (twin(), "schneider-m2x1", Naming::Unknown, RunMode::Unknown),
+        (twin(), "schneider-m2x1", Naming::Ignored, RunMode::Unknown),
+        (twin(), "schneider-m2x1", told("TM241CE24T"), RunMode::Run),
+        (twin(), "schneider-m221", Naming::Ignored, RunMode::Unknown),
+        // An M241 always knows the function, so this one is an M221.
+        (twin(), "schneider-m221", Naming::Unknown, RunMode::Stop),
+        (twin(), "schneider-m221", told("TM221CE16R"), RunMode::Stop),
+        // The product number of an M262 is published.
+        (
+            MapDevice::m262(),
+            "schneider-m2x1",
+            Naming::Unknown,
+            RunMode::Run,
+        ),
+    ] {
+        let what = format!("{id} {naming:?}");
+        plc.memory().naming = naming;
+        let (sim, ep) = tcp(plc).await;
+        let h = driver(id).health(&ep).await.unwrap();
+        assert_eq!(h.mode, mode, "{what}");
+        let explained = (h.diagnostics.iter()).any(|d| d.text.en.contains("the mode is not shown"));
+        assert_eq!(explained, mode == RunMode::Unknown, "{what}");
+        // The other values mean the same on both or exist on one of them only.
+        sim.device.set(60_012, &[4]);
+        let h = driver(id).health(&ep).await.unwrap();
+        assert_eq!((h.mode, h.condition), (RunMode::Stop, Condition::Fault));
+    }
+}
+
 #[tokio::test]
 async fn a_dvp_names_its_errors() {
     let (sim, ep) = tcp(MapDevice::dvp()).await;
@@ -105,6 +146,14 @@ async fn a_dvp_names_its_errors() {
     let text = &h.diagnostics[3].text;
     assert_eq!(text.en, "Error while the program runs: division by zero");
     assert_eq!(text.tr, "Program çalışırken hata: sıfıra bölme");
+
+    // The next start clears M1067 and D1067, but not M1068 and D1068.
+    let (sim, ep) = tcp(MapDevice::dvp()).await;
+    sim.device.set_coil(0x0C2C, true);
+    sim.device.set(0x142B, &[0, 312]);
+    let h = dvp.health(&ep).await.unwrap();
+    assert_eq!(codes(&h), [(Warning, "M1068, D1068 = 312")]);
+    assert!(h.diagnostics[0].text.en.contains("earlier"));
 
     // M1069 may stand for a password, but only one open project says so.
     let (sim, ep) = tcp(MapDevice::dvp()).await;
@@ -147,11 +196,9 @@ async fn an_fbs_tells_its_stop_cause_and_its_id() {
     // With an emergency stop the RUN bit stays on, although nothing runs.
     sim.device.set(4139, &[1 << 7 | 1]);
     let h = fbs.health(&ep).await.unwrap();
-    assert_eq!(
-        (h.mode, h.condition),
-        (RunMode::Unknown, Condition::Warning)
-    );
-    assert_eq!(codes(&h), [(Warning, "R4139 bit 7")]);
+    assert_eq!((h.mode, h.condition), (RunMode::Unknown, Condition::Fault));
+    assert_eq!(codes(&h), [(Fault, "R4139 bit 7")]);
+    assert!(h.metrics.is_empty(), "scan times of a program at rest");
 }
 
 /// Each driver on each device it was not made for.
@@ -231,6 +278,14 @@ async fn the_check_values_of_the_note_are_used() {
             4167,
             vec![0x0901],
             "R4167 = 0901",
+        ),
+        // A meter with small numbers everywhere would pass for an FBs-24MA in RUN.
+        (
+            MapDevice::fbs(),
+            "fatek-fbs",
+            4055,
+            vec![0x5500],
+            "R4055 = 5500",
         ),
     ] {
         plc.set(first, &wrong);

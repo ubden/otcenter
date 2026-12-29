@@ -237,7 +237,9 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
 
 function ConnectionTab({ device, status, entry }: { device: Device; status?: DeviceStatus; entry?: Entry }) {
   const { t, text } = useI18n()
-  const driver = useDrivers().data?.find((d) => d.id === device.driver)
+  const drivers = useDrivers().data ?? []
+  const driver = drivers.find((d) => d.id === device.driver)
+  const second = device.program && drivers.find((d) => d.id === device.program?.driver)
   const port = driver?.default_port ? (device.port ?? driver.default_port) : undefined
   const rows: [string, string | undefined][] = [
     [t('protocol'), driver?.name ?? t('no_monitoring')],
@@ -250,6 +252,8 @@ function ConnectionTab({ device, status, entry }: { device: Device; status?: Dev
     [t('device_user'), device.username],
     [t('device_password'), device.has_password ? '••••••••' : undefined],
     [t('poll'), driver && `${device.poll_seconds} ${t('seconds')}`],
+    [t('program_way'), second ? `${second.name} :${device.program?.port ?? second.default_port}` : undefined],
+    [t('program_user'), device.program?.username],
     [t('note'), device.note],
   ]
   const c = shown(device, status)

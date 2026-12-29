@@ -4,6 +4,7 @@ use otc_core::{DriverError, DriverResult, Endpoint};
 
 use super::{
     super::{super::text::cleaned, Board, program, wire::Status},
+    job::is_mac,
     outcome::Stopped,
 };
 
@@ -26,7 +27,7 @@ impl Running {
         Some(Self {
             chip: cleaned(&status.chip, 40)?,
             revision: status.rev,
-            mac: cleaned(&status.mac, 24)?,
+            mac: status.mac.filter(|m| is_mac(m))?,
             elf: program(status.elf)?,
             confirmed: status.confirmed?,
         })

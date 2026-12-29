@@ -25,6 +25,7 @@ fn the_simulator_answers_as_documented() {
     let dvp = MapDevice::dvp();
     dvp.set_coil(0x0BE8, false);
     let (m221, fbs, panel) = (MapDevice::m221(), MapDevice::fbs(), MapDevice::weintek());
+    fbs.set(4139, &[1]);
     for (device, request, expected) in [
         (
             &m241,

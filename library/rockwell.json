@@ -62,11 +62,11 @@
         },
         {
           "function": "fingerprint",
-          "access": "none",
-          "evidence": "unverified",
+          "access": "automatic",
+          "evidence": "documented",
           "note": {
-            "tr": "Değişiklik algılama yolu bulunmadı.",
-            "en": "No way to detect a change was found."
+            "tr": "Enhanced ve Ethernet PLC-5 işlemcilerde programın sağlama toplamı okunur (S:57). Klasik PLC-5/10 bunu tutmaz. Kapsamı belgelenmediği için sonuç ipucu sayılır.",
+            "en": "The program checksum (S:57) is read from Enhanced and Ethernet PLC-5 processors. The classic PLC-5/10 keeps none. What it covers is not documented, so the result counts as a hint."
           }
         },
         {
@@ -4031,11 +4031,11 @@
         },
         {
           "function": "program_read",
-          "access": "automatic",
-          "evidence": "documented",
+          "access": "assisted",
+          "evidence": "unverified",
           "note": {
-            "tr": "pymeu .MER çalışma dosyasını çeker. Bu düzenlenebilir .APA projesi değildir.",
-            "en": "pymeu uploads the .MER runtime file. It is not the editable .APA project."
+            "tr": "OTCenter bunu kendisi yapmaz. Açık kaynaklı pymeu aracı .MER çalışma dosyasını çeker, dosya sonra içe aktarılır. Bu düzenlenebilir .APA projesi değildir.",
+            "en": "OTCenter does not do this itself. The open source tool pymeu uploads the .MER runtime file, which is then imported. It is not the editable .APA project."
           }
         },
         {
@@ -4398,11 +4398,11 @@
         },
         {
           "function": "program_read",
-          "access": "automatic",
+          "access": "assisted",
           "evidence": "unverified",
           "note": {
-            "tr": "pymeu .MER çalışma dosyasını çeker. Bu düzenlenebilir .APA projesi değildir. Series B terminallerde desteklenmez veya deneyseldir.",
-            "en": "pymeu uploads the .MER runtime file. It is not the editable .APA project. It is unsupported or experimental on Series B terminals."
+            "tr": "OTCenter bunu kendisi yapmaz. Açık kaynaklı pymeu aracı .MER çalışma dosyasını çeker, dosya sonra içe aktarılır. Bu düzenlenebilir .APA projesi değildir. Series B terminallerde desteklenmez veya deneyseldir.",
+            "en": "OTCenter does not do this itself. The open source tool pymeu uploads the .MER runtime file, which is then imported. It is not the editable .APA project. It is unsupported or experimental on Series B terminals."
           }
         },
         {

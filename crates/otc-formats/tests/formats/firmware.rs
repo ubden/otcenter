@@ -44,9 +44,15 @@ fn image(mut header: Vec<u8>, segments: &[&[u8]]) -> Vec<u8> {
 }
 
 fn esp32(chip: u16, segments: &[&[u8]]) -> Vec<u8> {
+    esp32_for([0; 5], chip, segments)
+}
+
+/// `revisions` as they lie in the header: the old field, then the lowest and the highest.
+fn esp32_for(revisions: [u8; 5], chip: u16, segments: &[&[u8]]) -> Vec<u8> {
     let mut header = vec![0xE9, 0, 2, 0x20, 0, 0, 8, 0x40, 0xEE, 0, 0, 0];
     header.extend(chip.to_le_bytes());
-    header.extend([0; 9]);
+    header.extend(revisions);
+    header.extend([0; 4]);
     header.push(1);
     let mut file = image(header, segments);
     let hash = sha256_hex(&file);
@@ -58,9 +64,31 @@ pub fn program(version: &str) -> Vec<u8> {
     esp32(9, &[&app_description(version), b"machine code"])
 }
 
+fn small(segments: &[&[u8]]) -> Vec<u8> {
+    image(vec![0xE9, 0, 2, 0x40, 0x10, 0xF0, 0x10, 0x40], segments)
+}
+
+/// The CRC of the start program of the ESP8266, bit by bit.
+fn crc(bytes: &[u8]) -> u32 {
+    bytes.iter().fold(u32::MAX, |crc, byte| {
+        (0..8).rev().fold(crc, |crc, bit| {
+            let one = (crc >> 31) ^ u32::from(byte >> bit & 1) == 1;
+            (crc << 1) ^ if one { 0x04C1_1DB7 } else { 0 }
+        })
+    })
+}
+
+/// A file as `tools/elf2bin.py` of the Arduino core writes it: the start program, filled up
+/// to 4 KB, and the program proper, with the length and the CRC of the whole file in it.
 fn esp8266() -> Vec<u8> {
-    let header = vec![0xE9, 0, 2, 0x40, 0x10, 0xF0, 0x10, 0x40];
-    image(header, &[b"start code for the chip", b"more"])
+    let mut file = small(&[b"start code for the chip", b"more"]);
+    file.resize(0x1000, 0xAA);
+    file.extend(small(&[&[0; 64], b"machine code"]));
+    let length = file.len() as u32;
+    let sum = crc(&file);
+    file[0x1010..0x1014].copy_from_slice(&length.to_le_bytes());
+    file[0x1014..0x1018].copy_from_slice(&sum.to_le_bytes());
+    file
 }
 
 fn entry(kind: u8, sub: u8, offset: u32, size: u32, name: &str, flags: u32) -> Vec<u8> {
@@ -146,14 +174,59 @@ fn a_changed_byte_is_noticed_everywhere() {
 }
 
 #[test]
-fn a_program_for_esp8266_has_only_a_checksum() {
-    let p = esp::program(&esp8266()).unwrap();
-    assert_eq!((p.chip.as_str(), p.hash_checked), ("esp8266", false));
+fn a_program_for_esp8266_is_checked_to_its_last_byte() {
+    assert_eq!(crc(b"123456789"), 0x0376_E6E7);
+    let good = esp8266();
+    let p = esp::program(&good).unwrap();
+    assert_eq!(
+        (p.chip.as_str(), p.size, p.hash_checked),
+        ("esp8266", good.len(), true)
+    );
     assert_eq!(p.description, None);
-    let mut bad = esp8266();
+    // Between the two programs, in the length, in the CRC and in the machine code.
+    for at in [0x900, 0x1010, 0x1014, 0x1050, good.len() - 1] {
+        let mut bad = good.clone();
+        bad[at] ^= 1;
+        assert!(esp::program(&bad).is_err(), "byte {at}");
+        assert_eq!(detect("x.bin", &bad).id, "espprogram", "byte {at}");
+    }
+    for cut in [0x1001, 0x1014, 0x1018, good.len() - 1] {
+        assert!(esp::program(&good[..cut]).is_err(), "cut at {cut}");
+    }
+    let mut bad = good.clone();
     bad[20] ^= 1;
     assert!(esp::program(&bad).is_err());
     assert_eq!(detect("x.bin", &bad).id, "unknown");
+    let mut longer = good.clone();
+    longer.extend([0; 100]);
+    assert_eq!(esp::program(&longer), esp::program(&good));
+}
+
+#[test]
+fn a_start_program_alone_has_nothing_that_vouches_for_it() {
+    let whole = esp8266();
+    for file in [&whole[..0x1000], &small(&[b"built with another kit"])] {
+        let p = esp::program(file).unwrap();
+        assert_eq!((p.chip.as_str(), p.hash_checked), ("esp8266", false));
+    }
+}
+
+#[test]
+fn revisions_come_from_the_new_fields_or_the_old_one() {
+    const ESP32: u16 = 0;
+    const ESP32C3: u16 = 5;
+    for (chip, header, expected) in [
+        (ESP32, [0, 0, 0, 0, 0], (0, None)),
+        (ESP32, [3, 0, 0, 0, 0], (300, None)),
+        (ESP32C3, [3, 0, 0, 0, 0], (3, None)),
+        (ESP32, [3, 0x2D, 0x01, 0xFF, 0xFF], (301, None)),
+        (ESP32, [3, 0x2D, 0x01, 0x8F, 0x01], (301, Some(399))),
+    ] {
+        let p = esp::program(&esp32_for(header, chip, &[b"code"])).unwrap();
+        assert_eq!((p.lowest, p.highest), expected, "{chip} {header:?}");
+    }
+    let p = esp::program(&esp8266()).unwrap();
+    assert_eq!((p.lowest, p.highest), (0, None));
 }
 
 #[test]

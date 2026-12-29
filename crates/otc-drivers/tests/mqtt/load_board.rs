@@ -81,6 +81,8 @@ async fn every_reason_to_refuse_a_job() {
         ("signature", unsigned, |_| {}),
         ("signature", right.clone(), |s| s.trust = None),
         ("device", changed("device", json!("dolum-2")), |_| {}),
+        // A spare board that was given the same name.
+        ("device", changed("mac", json!("34:85:18:00:11:99")), |_| {}),
         ("chip", changed("chip", json!("esp32")), |_| {}),
         ("expired", changed("until", json!(old)), |_| {}),
         ("expired", right.clone(), |s| s.clock = Some(3600)),

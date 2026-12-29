@@ -9,9 +9,16 @@ import { Button, ErrorNote, Field, Input, Modal, Select } from '../../ui/base'
 import { STAGE_ACTION } from '../../ui/stage'
 import { useToasts } from '../../ui/Toasts'
 import { ConnectionFields } from '../devices/ConnectionFields'
-import { lenderOf, settingsOf, unconfirmedKey } from '../devices/connection'
+import {
+  lenderOf,
+  type Options,
+  programLeft,
+  settingsOf,
+  unconfirmedKey,
+  unknownCertificate,
+} from '../devices/connection'
 import { FormStage, statusOf, TestResult } from '../devices/FormStage'
-import { HostKey } from '../devices/HostKey'
+import { DeviceCertificate, HostKey } from '../devices/HostKey'
 import { areaOptions } from '../factory/areas'
 import { LibraryBrowser } from '../library/Browser'
 import { useFlow } from '../library/flow'
@@ -40,6 +47,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   const [picking, setPicking] = useState(!device && !entry)
   const [moving, flow] = useFlow<string>()
   const [password, setPassword] = useState('')
+  const [programPassword, setProgramPassword] = useState('')
   const [f, setF] = useState<DeviceInput>(() =>
     device
       ? { ...device }
@@ -52,11 +60,13 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           host: '',
           username: '',
           poll_seconds: 15,
+          program: null,
           ...(entry ? settingsOf(entry.family) : { driver: null, options: {}, port: null }),
         },
   )
   const input = { ...f, area_id: f.area_id || (areas.find((a) => a.parent_id) ?? areas[0])?.id || '' }
-  const change = (c: Partial<DeviceInput>) => setF((old) => ({ ...old, ...c }))
+  const change = (c: Partial<DeviceInput>) =>
+    setF((old) => ({ ...old, ...(c.driver !== undefined && { program: programLeft(old.program, c.driver) }), ...c }))
   const picked = lib.byId.get(f.model_id)
   const devices = useDevices().data ?? []
   const drivers = useDrivers().data ?? []
@@ -89,6 +99,9 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
       made.current = saved.id
       const secret = password ? { password } : keeper && keeper.id !== saved.id && { from: keeper.id }
       if (secret) await api('PUT', `/devices/${saved.id}/password`, secret)
+      if (input.program && programPassword) {
+        await api('PUT', `/devices/${saved.id}/password`, { password: programPassword, program: true })
+      }
       if (at && areaId) await api('POST', '/placements', [{ area_id: areaId, device_id: saved.id, ...at }])
       return saved
     },
@@ -118,7 +131,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
             flow(e.model.id, () =>
               flushSync(() => {
                 // The same model again keeps the settings that were typed in.
-                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, ...settingsOf(e.family) })
+                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, program: null, ...settingsOf(e.family) })
                 setPicking(false)
               }),
             )
@@ -131,6 +144,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   const tested = test.data ? statusOf(test.data, test.submittedAt) : null
   const known = device && connectionOf(device) === connectionOf(f) ? statuses.get(device.id) : null
   const newKey = unconfirmedKey(tested ?? known)
+  const certificate = unknownCertificate(test.error)
   const named = recognise(lib.entries, tested?.identity)
   const stationName = !f.name && tested?.identity?.name
   return (
@@ -144,8 +158,18 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           moving={!!moving && moving === picked?.model.id}
           onChange={() => setPicking(true)}
         >
-          <ErrorNote error={test.error} />
-          {newKey ? (
+          {!certificate && <ErrorNote error={test.error} />}
+          {certificate ? (
+            <DeviceCertificate
+              seen={certificate}
+              changed={!!(f.options as Options).tls_sha256}
+              onAccept={() => {
+                const options = { ...f.options, tls_sha256: certificate }
+                connect({ options })
+                test.mutate({ ...f, options })
+              }}
+            />
+          ) : newKey ? (
             <HostKey
               {...newKey}
               onAccept={() => {
@@ -227,12 +251,15 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           device={device}
           keeper={keeper}
           password={password}
+          programPassword={programPassword}
           testing={test.isPending}
-          onChange={(c) => (Object.keys(c).join() === 'poll_seconds' ? change(c) : connect(c))}
+          // How often to look and where the program comes from say nothing about what was tested.
+          onChange={(c) => (['poll_seconds', 'program'].includes(Object.keys(c).join()) ? change(c) : connect(c))}
           onPassword={(p) => {
             test.reset()
             setPassword(p)
           }}
+          onProgramPassword={setProgramPassword}
           onTest={() => test.mutate(f)}
           onBoard={(settings, claim) => connect({ ...settings, name: f.name || claim.name || claim.id })}
         />

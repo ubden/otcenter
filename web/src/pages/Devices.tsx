@@ -1,4 +1,4 @@
-import { Download, HardDriveDownload, Plus, RefreshCw, X } from 'lucide-react'
+import { Download, HardDriveDownload, Plus, Radar, RefreshCw, X } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useAreas, useCan, useLibrary, useRetry } from '../api/queries'
 import { useI18n } from '../i18n'
@@ -7,6 +7,7 @@ import { Button, Chip, Empty, ErrorNote, IconButton, Loading, SearchInput, Selec
 import { Mark, URGENCY } from '../ui/device'
 import { PageHead } from '../ui/Shell'
 import { DeviceForm } from './device/DeviceForm'
+import { AddMany } from './devices/AddMany'
 import { downloadCsv } from './devices/csv'
 import { DeviceTable } from './devices/DeviceTable'
 import { FirstDevice } from './devices/FirstDevice'
@@ -19,7 +20,7 @@ export function DevicesPage() {
   const engineer = useCan('engineer')
   const [params, change] = useAddress()
   const [q, setQ] = useTypedText('ara')
-  const [adding, setAdding] = useState(false)
+  const [adding, setAdding] = useState<'one' | 'many'>()
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set())
   const batch = useBatch()
   const retry = useRetry()
@@ -66,10 +67,16 @@ export function DevicesPage() {
           <span className="max-sm:sr-only">{t('export_csv')}</span>
         </Button>
         {engineer && total !== 0 && (
-          <Button variant="primary" onClick={() => setAdding(true)}>
-            <Plus size={16} />
-            {t('add_device')}
-          </Button>
+          <>
+            <Button onClick={() => setAdding('many')} title={t('many_title')}>
+              <Radar size={16} />
+              <span className="max-sm:sr-only">{t('many_open')}</span>
+            </Button>
+            <Button variant="primary" onClick={() => setAdding('one')}>
+              <Plus size={16} />
+              {t('add_device')}
+            </Button>
+          </>
         )}
       </PageHead>
       {error ? (
@@ -166,7 +173,8 @@ export function DevicesPage() {
           )}
         </div>
       )}
-      {adding && <DeviceForm onClose={() => setAdding(false)} />}
+      {adding === 'one' && <DeviceForm onClose={() => setAdding(undefined)} />}
+      {adding === 'many' && <AddMany onClose={() => setAdding(undefined)} />}
     </>
   )
 }

@@ -1,0 +1,3709 @@
+{
+  "vendor": {
+    "id": "shelly",
+    "name": "Shelly",
+    "country": {
+      "tr": "Bulgaristan",
+      "en": "Bulgaria"
+    },
+    "former_names": [
+      "Allterco Robotics"
+    ]
+  },
+  "families": [
+    {
+      "id": "shelly.pro",
+      "name": "Pro",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "DIN rayına takılan röle modülleri. Ağa kabloyla veya Wi-Fi ile bağlanır; adında PM olanlar gücü de ölçer.",
+        "en": "Relay modules for the DIN rail. They connect by cable or Wi-Fi; the ones with PM in the name also measure power."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [
+        "Shelly Script (JavaScript)"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve RPC. Parola konmuşsa özet doğrulama (digest, SHA-256) kullanılır; parola ağdan açık geçmez.",
+            "en": "Web page and RPC. With a password set the device asks for digest login (SHA-256), so the password does not cross the network in clear text."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çıkışlar, girişler ve ölçülen değerler okunur. Adresler Shelly’nin kendi numaralarıdır (switch:0, input:0).",
+            "en": "Reads outputs, inputs and measured values. The addresses are Shelly’s own numbers (switch:0, input:0)."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün, ayarların, betiklerin ve zamanlamaların özetidir.",
+            "en": "Digest of version, settings, scripts and schedules."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar, betikler ve zamanlamalar parolalar olmadan alınır. Webhook’lar, KVS değerleri, sonradan eklenen bileşenler ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes settings, scripts and schedules, without passwords. Webhooks, KVS values, components added later and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar ve betikler cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings and scripts are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly Pro 1 v.1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-1-v1"
+        },
+        {
+          "title": "Shelly Pro 1PM v.1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-1pm-v1"
+        },
+        {
+          "title": "Shelly Pro 2 v.1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-2-v1"
+        },
+        {
+          "title": "Shelly Pro 2PM v.1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-2pm-v1"
+        },
+        {
+          "title": "Shelly Pro 3 v.1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3-v1"
+        },
+        {
+          "title": "Shelly Pro 4PM V3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-4pm-v3"
+        },
+        {
+          "title": "Pro 1: buttons on SW1 and SW2 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/using-shelly-pro-1-v1-with-multiple-buttons-to-con"
+        },
+        {
+          "title": "Pro 2 and Pro 2PM: switches on SW1 and SW2 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/copy-of-using-shelly-pro-2-2pm-v1-with-multiple-sw"
+        },
+        {
+          "title": "Shelly Pro 1 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen2/ShellyPro1"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        },
+        {
+          "title": "HTTP request Shelly Pro 2: numbers of outputs and inputs (Shelly Forum)",
+          "url": "https://shelly-forum.com/lexikon/entry/330-http-request-shelly-pro-2"
+        },
+        {
+          "title": "Shelly Pro 3: numbers of outputs and inputs (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-pro-3/"
+        },
+        {
+          "title": "Shelly Pro 4PM: numbers of outputs and inputs (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-4-pro/"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.pro.1",
+          "name": "Shelly Pro 1",
+          "order_code": "SPSW-201XE16EU",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 2,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {
+              "body": "blue"
+            }
+          },
+          "note": {
+            "tr": "Kuru kontak, 16 A, yalnızca AC (en çok 240 V). Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "Dry contact, 16 A, AC only (240 V at most). The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        },
+        {
+          "id": "shelly.pro.1pm",
+          "name": "Shelly Pro 1PM",
+          "order_code": "SPSW-201PE16EU",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 2,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {
+              "body": "red"
+            }
+          },
+          "note": {
+            "tr": "16 A, yalnızca AC (en çok 240 V), güç ölçer. Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "16 A, AC only (240 V at most), measures power. The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        },
+        {
+          "id": "shelly.pro.2",
+          "name": "Shelly Pro 2",
+          "order_code": "SPSW-202XE16EU",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "top, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 2,
+                  "name": "I2",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {
+              "body": "gray"
+            }
+          },
+          "note": {
+            "tr": "Kuru kontaklar, yalnızca AC (en çok 240 V). Kanal başına 16 A, toplam 25 A. Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "Dry contacts, AC only (240 V at most). 16 A per channel, 25 A in total. The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        },
+        {
+          "id": "shelly.pro.2pm",
+          "name": "Shelly Pro 2PM",
+          "order_code": "SPSW-202PE16EU",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "top, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 2,
+                  "name": "I2",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {
+              "body": "black"
+            }
+          },
+          "note": {
+            "tr": "Yalnızca AC (en çok 240 V). Kanal başına 16 A, toplam 25 A. Güç ölçer. Panjur profilinde iki çıkış yerine cover:0 adresi okunur. Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "AC only (240 V at most). 16 A per channel, 25 A in total. Measures power. In the cover profile the address cover:0 is read instead of the two outputs. The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        },
+        {
+          "id": "shelly.pro.3",
+          "name": "Shelly Pro 3",
+          "order_code": "SPSW-003XE16EU",
+          "size": {
+            "width": 53,
+            "height": 96,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 3,
+          "digital_outputs": 3,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O3",
+                  "kind": "signal",
+                  "address": "switch:2"
+                },
+                {
+                  "number": 2,
+                  "name": "I3",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 4,
+                  "name": "I2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 6,
+                  "name": "I1",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "S3",
+                  "kind": "signal",
+                  "address": "input:2"
+                },
+                {
+                  "number": 2,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 3,
+                  "name": "S1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 4,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kuru kontaklar, 240 V AC veya 30 V DC. Kanal başına 16 A, toplam 48 A.",
+            "en": "Dry contacts for 240 V AC or 30 V DC. 16 A per channel, 48 A in total."
+          }
+        },
+        {
+          "id": "shelly.pro.4pm",
+          "name": "Shelly Pro 4PM",
+          "order_code": "SPSW-204PE16EU",
+          "size": {
+            "width": 53,
+            "height": 96,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 4,
+          "digital_outputs": 4,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O4",
+                  "kind": "signal",
+                  "address": "switch:3"
+                },
+                {
+                  "number": 2,
+                  "name": "O3",
+                  "kind": "signal",
+                  "address": "switch:2"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 5,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                }
+              ]
+            },
+            {
+              "id": "bottom",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "S4",
+                  "kind": "signal",
+                  "address": "input:3"
+                },
+                {
+                  "number": 3,
+                  "name": "S3",
+                  "kind": "signal",
+                  "address": "input:2"
+                },
+                {
+                  "number": 4,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal",
+                  "address": "input:0"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Üçüncü sürüm (V3). Yalnızca AC (en çok 240 V). Kanal başına 16 A, toplam 40 A. Güç ölçer; ekranı ve üç tuşu vardır.",
+            "en": "Third version (V3). AC only (240 V at most). 16 A per channel, 40 A in total. Measures power; it has a display and three buttons."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.pro-em",
+      "name": "Pro EM",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "DIN rayına takılan enerji ölçerler. Akım, kablonun çevresine takılan akım trafolarıyla ölçülür. Ağa kabloyla veya Wi-Fi ile bağlanır.",
+        "en": "Energy meters for the DIN rail. Current transformers around the wires measure the current. They connect by cable or Wi-Fi."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [
+        "Shelly Script (JavaScript)"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve RPC. Parola konmuşsa özet doğrulama (digest, SHA-256) kullanılır; parola ağdan açık geçmez.",
+            "en": "Web page and RPC. With a password set the device asks for digest login (SHA-256), so the password does not cross the network in clear text."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa.",
+            "en": "Only if switched on in the settings."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Pro EM-50’nin rölesi okunur (switch:0). Akım trafolarının ölçümü (em:0, em1:0) henüz gösterilmez.",
+            "en": "Reads the relay of the Pro EM-50 (switch:0). What the current transformers measure (em:0, em1:0) is not shown yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün, ayarların, betiklerin ve zamanlamaların özetidir.",
+            "en": "Digest of version, settings, scripts and schedules."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar, betikler ve zamanlamalar parolalar olmadan alınır. Webhook’lar, KVS değerleri, sonradan eklenen bileşenler ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes settings, scripts and schedules, without passwords. Webhooks, KVS values, components added later and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar ve betikler cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings and scripts are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly Pro 3EM (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-3em"
+        },
+        {
+          "title": "Shelly Pro EM-50 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pro-em-50"
+        },
+        {
+          "title": "Shelly Pro 3EM (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen2/ShellyPro3EM"
+        },
+        {
+          "title": "Shelly Pro EM (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen2/ShellyProEM"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        },
+        {
+          "title": "Modbus TCP (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Modbus"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.pro-em.3em",
+          "name": "Shelly Pro 3EM",
+          "order_code": "SPEM-003CEBEU",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 0,
+          "digital_outputs": 0,
+          "supply": "100-260 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "C",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "top, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "A",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "B",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IA",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IB",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IC",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IN",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro-em",
+            "params": {
+              "body": "white"
+            }
+          },
+          "note": {
+            "tr": "A, B ve C faz girişleridir; cihaz C ve N uçlarından beslenir. IA, IB, IC ve IN akım trafosu yuvalarıdır. Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "A, B and C are the phase inputs; the device is powered from C and N. IA, IB, IC and IN are sockets for current transformers. The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        },
+        {
+          "id": "shelly.pro-em.em-50",
+          "name": "Shelly Pro EM-50",
+          "order_code": "SPEM-002CEBEU50",
+          "size": {
+            "width": 19,
+            "height": 94,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            }
+          ],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "100-260 V AC",
+          "chip": "ESP32-D0WDQ6",
+          "memory": "16 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "top, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, upper tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IA",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IB",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "bottom, lower tier",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-pro-em",
+            "params": {
+              "body": "white",
+              "count": 5
+            }
+          },
+          "note": {
+            "tr": "IA ve IB akım trafosu yuvalarıdır. Röle kuru kontaktır, en çok 2 A. Uç adları ön yüzde değil, gövdenin yan yüzünde yazar. Bağlamadan önce sırayı oradan denetleyin.",
+            "en": "IA and IB are sockets for current transformers. The relay is a dry contact for 2 A at most. The names of the terminals are printed on the side of the housing, not on the front. Check the order there before wiring."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.gen4",
+      "name": "Gen4",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Buata veya pano içine sığan küçük modüllerin dördüncü nesli: röleler, giriş modülü ve dimmer. Wi-Fi ile bağlanır.",
+        "en": "Fourth generation of the small modules for a wall box or a panel: relays, an input module and a dimmer. They connect over Wi-Fi."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [
+        "Shelly Script (JavaScript)"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve RPC. Parola konmuşsa özet doğrulama (digest, SHA-256) kullanılır; parola ağdan açık geçmez.",
+            "en": "Web page and RPC. With a password set the device asks for digest login (SHA-256), so the password does not cross the network in clear text."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Dimmer 0/1-10V PM için belgede yoktur.",
+            "en": "Only if switched on in the settings. The documentation does not list it for the Dimmer 0/1-10V PM."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Zigbee profilinde cihaz Zigbee ağına katılır.",
+            "en": "In the Zigbee profile the device joins a Zigbee network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır. Cihaz Wi-Fi ağında olmalıdır; yalnızca Zigbee ile bağlıysa okunamaz.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin. The device has to be on the Wi-Fi; one that is connected by Zigbee alone cannot be read."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çıkışlar, girişler ve ölçülen değerler okunur. Adresler Shelly’nin kendi numaralarıdır (switch:0, input:0).",
+            "en": "Reads outputs, inputs and measured values. The addresses are Shelly’s own numbers (switch:0, input:0)."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün, ayarların, betiklerin ve zamanlamaların özetidir.",
+            "en": "Digest of version, settings, scripts and schedules."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar, betikler ve zamanlamalar parolalar olmadan alınır. Webhook’lar, KVS değerleri, sonradan eklenen bileşenler ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes settings, scripts and schedules, without passwords. Webhooks, KVS values, components added later and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar ve betikler cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings and scripts are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly 1 Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1-gen4"
+        },
+        {
+          "title": "Shelly 1PM Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen4"
+        },
+        {
+          "title": "Shelly 2PM Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen4"
+        },
+        {
+          "title": "Shelly i4 Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-i4-gen4"
+        },
+        {
+          "title": "Shelly 1 Mini Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1-mini-gen4"
+        },
+        {
+          "title": "Shelly 1PM Mini Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-mini-gen4"
+        },
+        {
+          "title": "Shelly Dimmer 0/1-10V PM Gen4 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-dimmer-0-1-10v-pm-gen4"
+        },
+        {
+          "title": "Shelly 1 Gen4 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen4/Shelly1G4"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        },
+        {
+          "title": "Modbus TCP (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Modbus"
+        },
+        {
+          "title": "Shelly 2PM Gen3: numbers of outputs and inputs (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-2pm-gen3/"
+        },
+        {
+          "title": "Shelly Plus i4: SW1 to SW4 are input:0 to input:3 (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-plus-i4/"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.gen4.1",
+          "name": "Shelly 1 Gen4",
+          "order_code": "S4SW-001X16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-48 V DC, 12 V DC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 4,
+                  "name": "12V +",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "1",
+              "slots": [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "note": {
+            "tr": "Kuru kontak, 16 A (240 V AC) veya 10 A (30 V DC). DC beslemede eksi her zaman L ucuna bağlanır; artı 24-48 V’ta N ucuna, 12 V’ta 12V ucuna gider.",
+            "en": "Dry contact, 16 A (240 V AC) or 10 A (30 V DC). With a DC supply minus always goes to L; plus goes to N with 24-48 V and to 12V with 12 V."
+          }
+        },
+        {
+          "id": "shelly.gen4.1pm",
+          "name": "Shelly 1PM Gen4",
+          "order_code": "S4SW-001P16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-30 V DC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 3,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "N / +",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "1pm"
+            }
+          },
+          "note": {
+            "tr": "16 A (240 V AC) veya 10 A (30 V DC), güç ölçer. DC beslemede eksi L ucuna, artı N ucuna bağlanır.",
+            "en": "16 A (240 V AC) or 10 A (30 V DC), measures power. With a DC supply minus goes to L and plus to N."
+          }
+        },
+        {
+          "id": "shelly.gen4.2pm",
+          "name": "Shelly 2PM Gen4",
+          "order_code": "S4SW-002P16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC, 24 V DC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 6,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 7,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "2pm"
+            }
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 16 A. Güç ölçer. Panjur profilinde iki çıkış yerine cover:0 adresi okunur. DC beslemede eksi L ucuna, artı N ucuna bağlanır.",
+            "en": "10 A per channel, 16 A in total. Measures power. In the cover profile the address cover:0 is read instead of the two outputs. With a DC supply minus goes to L and plus to N."
+          }
+        },
+        {
+          "id": "shelly.gen4.i4",
+          "name": "Shelly i4 Gen4",
+          "order_code": "S4SN-0A24X",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 15,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 4,
+          "digital_outputs": 0,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW4",
+                  "kind": "signal",
+                  "address": "input:3"
+                },
+                {
+                  "number": 2,
+                  "name": "SW3",
+                  "kind": "signal",
+                  "address": "input:2"
+                },
+                {
+                  "number": 3,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 4,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 5,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "i4"
+            }
+          },
+          "note": {
+            "tr": "Yalnızca giriş vardır, röle yoktur. Girişler şebeke gerilimiyle çalışır.",
+            "en": "Inputs only, no relay. The inputs work with mains voltage."
+          }
+        },
+        {
+          "id": "shelly.gen4.1-mini",
+          "name": "Shelly 1 Mini Gen4",
+          "order_code": "S4SW-001X8EU",
+          "size": {
+            "width": 34,
+            "height": 29,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 3,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "1-mini"
+            }
+          },
+          "note": {
+            "tr": "Kuru kontak, 8 A (240 V AC) veya 5 A (30 V DC).",
+            "en": "Dry contact, 8 A (240 V AC) or 5 A (30 V DC)."
+          }
+        },
+        {
+          "id": "shelly.gen4.1pm-mini",
+          "name": "Shelly 1PM Mini Gen4",
+          "order_code": "S4SW-001P8EU",
+          "size": {
+            "width": 34,
+            "height": 29,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C68F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "1pm-mini",
+              "slots": [
+                0,
+                1,
+                3,
+                4
+              ]
+            }
+          },
+          "note": {
+            "tr": "8 A, güç ölçer.",
+            "en": "8 A, measures power."
+          }
+        },
+        {
+          "id": "shelly.gen4.dimmer-0-1-10v-pm",
+          "name": "Shelly Dimmer 0/1-10V PM Gen4",
+          "order_code": "S4DM-0010WW",
+          "size": {
+            "width": 43.5,
+            "height": 38.5,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 2,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP32-C6",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5, Zigbee",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "−",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "S2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "light:0"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen4",
+            "params": {
+              "face": "dimmer",
+              "slots": [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            }
+          },
+          "note": {
+            "tr": "Aydınlatma sürücüsünü 0-10 V veya 1-10 V sinyaliyle kısar. Rölesi 13 A, güç ölçer. S1 ve S2 uçlarına buton bağlanır.",
+            "en": "Dims a driver with 0-10 V or 1-10 V. The relay is for 13 A; it measures power. S1 and S2 are for push buttons."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.gen3",
+      "name": "Gen3",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Üçüncü nesil: buata sığan küçük modüller ve ölçümlü priz. Klemensleri siyahtır. Wi-Fi ile bağlanır.",
+        "en": "Third generation: small modules for a wall box and a plug that measures. The terminal blocks are black. They connect over Wi-Fi."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [
+        "Shelly Script (JavaScript)"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve RPC. Parola konmuşsa özet doğrulama (digest, SHA-256) kullanılır; parola ağdan açık geçmez.",
+            "en": "Web page and RPC. With a password set the device asks for digest login (SHA-256), so the password does not cross the network in clear text."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "other_drivers": [
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Cihazda ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the device runs ESPHome. The password is the encryption key from its configuration."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çıkışlar, girişler ve ölçülen değerler okunur. Adresler Shelly’nin kendi numaralarıdır (switch:0, input:0).",
+            "en": "Reads outputs, inputs and measured values. The addresses are Shelly’s own numbers (switch:0, input:0)."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün, ayarların, betiklerin ve zamanlamaların özetidir.",
+            "en": "Digest of version, settings, scripts and schedules."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar, betikler ve zamanlamalar parolalar olmadan alınır. Webhook’lar, KVS değerleri, sonradan eklenen bileşenler ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz. Matter açıkken Plug S betik çalıştırmaz.",
+            "en": "Takes settings, scripts and schedules, without passwords. Webhooks, KVS values, components added later and the firmware are not included. OTCenter does not write the backup back. With Matter on the Plug S runs no scripts."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar ve betikler cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings and scripts are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly 1 Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1-gen3"
+        },
+        {
+          "title": "Shelly 1PM Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-gen3"
+        },
+        {
+          "title": "Shelly 2PM Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-2pm-gen3"
+        },
+        {
+          "title": "Shelly i4 Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-i4-gen3"
+        },
+        {
+          "title": "Shelly 1 Mini Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1-mini-gen3"
+        },
+        {
+          "title": "Shelly 1PM Mini Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1pm-mini-gen3"
+        },
+        {
+          "title": "Shelly PM Mini Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-pm-mini-gen3"
+        },
+        {
+          "title": "Shelly Plug S MTR Gen3 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-plug-s-mtr-gen3"
+        },
+        {
+          "title": "Shelly 1 Gen3 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/Shelly1G3"
+        },
+        {
+          "title": "Shelly 2PM Gen3 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/Shelly2PMG3"
+        },
+        {
+          "title": "Shelly PM Mini Gen3 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen3/ShellyMiniPMG3"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        },
+        {
+          "title": "Shelly 2PM Gen3: numbers of outputs and inputs (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-2pm-gen3/"
+        },
+        {
+          "title": "Shelly Plus i4: SW1 to SW4 are input:0 to input:3 (TapHome)",
+          "url": "https://taphome.com/en/compatibility/shelly-plus-i4/"
+        },
+        {
+          "title": "ESPHome on the Shelly 1PM Gen3",
+          "url": "https://devices.esphome.io/devices/Shelly-1PM-Gen3"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.gen3.1",
+          "name": "Shelly 1 Gen3",
+          "order_code": "S3SW-001X16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-48 V DC, 12 V DC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 4,
+                  "name": "12V +",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "1",
+              "slots": [
+                0,
+                1,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "note": {
+            "tr": "Kuru kontak, 16 A (240 V AC) veya 10 A (30 V DC). DC beslemede eksi her zaman L ucuna bağlanır; artı 24-48 V’ta N ucuna, 12 V’ta 12V ucuna gider.",
+            "en": "Dry contact, 16 A (240 V AC) or 10 A (30 V DC). With a DC supply minus always goes to L; plus goes to N with 24-48 V and to 12V with 12 V."
+          }
+        },
+        {
+          "id": "shelly.gen3.1pm",
+          "name": "Shelly 1PM Gen3",
+          "order_code": "S3SW-001P16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-30 V DC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 3,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "N / +",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "1pm"
+            }
+          },
+          "note": {
+            "tr": "16 A (240 V AC) veya 10 A (30 V DC), güç ölçer. DC beslemede eksi L ucuna, artı N ucuna bağlanır.",
+            "en": "16 A (240 V AC) or 10 A (30 V DC), measures power. With a DC supply minus goes to L and plus to N."
+          }
+        },
+        {
+          "id": "shelly.gen3.2pm",
+          "name": "Shelly 2PM Gen3",
+          "order_code": "S3SW-002P16EU",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC, 24 V DC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 2,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L / ⊥",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "switch:1"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 6,
+                  "name": "S2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 7,
+                  "name": "N / +",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "2pm"
+            }
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 16 A. Güç ölçer. Panjur profilinde iki çıkış yerine cover:0 adresi okunur. DC beslemede eksi L ucuna, artı N ucuna bağlanır.",
+            "en": "10 A per channel, 16 A in total. Measures power. In the cover profile the address cover:0 is read instead of the two outputs. With a DC supply minus goes to L and plus to N."
+          }
+        },
+        {
+          "id": "shelly.gen3.i4",
+          "name": "Shelly i4 Gen3",
+          "order_code": "S3SN-0024X",
+          "size": {
+            "width": 42,
+            "height": 37,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 4,
+          "digital_outputs": 0,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW4",
+                  "kind": "signal",
+                  "address": "input:3"
+                },
+                {
+                  "number": 2,
+                  "name": "SW3",
+                  "kind": "signal",
+                  "address": "input:2"
+                },
+                {
+                  "number": 3,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 4,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 5,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "i4"
+            }
+          },
+          "note": {
+            "tr": "Yalnızca giriş vardır, röle yoktur. Girişler şebeke gerilimiyle çalışır.",
+            "en": "Inputs only, no relay. The inputs work with mains voltage."
+          }
+        },
+        {
+          "id": "shelly.gen3.1-mini",
+          "name": "Shelly 1 Mini Gen3",
+          "order_code": "S3SW-001X8EU",
+          "size": {
+            "width": 34,
+            "height": 29,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 3,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "1-mini"
+            }
+          },
+          "note": {
+            "tr": "Kuru kontak, 8 A (240 V AC) veya 5 A (30 V DC).",
+            "en": "Dry contact, 8 A (240 V AC) or 5 A (30 V DC)."
+          }
+        },
+        {
+          "id": "shelly.gen3.1pm-mini",
+          "name": "Shelly 1PM Mini Gen3",
+          "order_code": "S3SW-001P8EU",
+          "size": {
+            "width": 34,
+            "height": 29,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "switch:0"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "1pm-mini",
+              "slots": [
+                0,
+                1,
+                3,
+                4
+              ]
+            }
+          },
+          "note": {
+            "tr": "8 A, güç ölçer.",
+            "en": "8 A, measures power."
+          }
+        },
+        {
+          "id": "shelly.gen3.pm-mini",
+          "name": "Shelly PM Mini Gen3",
+          "order_code": "S3PM-001PCEU16",
+          "size": {
+            "width": 34,
+            "height": 29,
+            "depth": 16,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 0,
+          "supply": "110-240 V AC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "pm1:0.apower"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "pm1:0.apower"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "pm-mini",
+              "slots": [
+                0,
+                1,
+                3,
+                4
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yalnızca ölçer, rölesi yoktur. En çok 16 A. İki O ucu içeride birleşiktir.",
+            "en": "Measures only, no relay. 16 A at most. The two O terminals are joined inside."
+          }
+        },
+        {
+          "id": "shelly.gen3.plug-s",
+          "name": "Shelly Plug S MTR Gen3",
+          "order_code": "S3PL-00112EU",
+          "size": {
+            "width": 44,
+            "height": 44,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "220-230 V AC",
+          "chip": "ESP-Shelly-C38F",
+          "memory": "8 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "socket",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "CEE 7/3",
+                  "kind": "signal",
+                  "address": "switch:0"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen3",
+            "params": {
+              "face": "plug"
+            }
+          },
+          "note": {
+            "tr": "Topraklı priz, 12 A, en çok 2500 W, güç ölçer. Düğme gövdenin yanındadır. Beyaz ve siyah renkte satılır.",
+            "en": "Plug with an earthed socket, 12 A, 2500 W at most, measures power. The button is on the side. Sold in white and black."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.plus",
+      "name": "Plus",
+      "class": "remote_io",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "İkinci nesil Wi-Fi cihazları: düşük gerilimli giriş çıkış kartı Plus Uni ve ölçümlü priz Plus Plug S.",
+        "en": "Second generation Wi-Fi devices: the low voltage input and output board Plus Uni and the measuring plug Plus Plug S."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [
+        "Shelly Script (JavaScript)"
+      ],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve RPC. Parola konmuşsa özet doğrulama (digest, SHA-256) kullanılır; parola ağdan açık geçmez.",
+            "en": "Web page and RPC. With a password set the device asks for digest login (SHA-256), so the password does not cross the network in clear text."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "other_drivers": [
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Cihazda ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the device runs ESPHome. The password is the encryption key from its configuration."
+          }
+        },
+        {
+          "driver": "tasmota",
+          "when": {
+            "tr": "Cihazda Tasmota çalışıyorsa. OTCenter cihaza doğrudan bağlanır; parola ağdan şifresiz geçer.",
+            "en": "If the device runs Tasmota. OTCenter connects to the device itself; the password crosses the network unencrypted."
+          }
+        },
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Cihazda Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the device runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çıkışlar, girişler ve ölçülen değerler okunur. Adresler Shelly’nin kendi numaralarıdır (switch:0, input:0). Plus Uni’nin sayaç girişi gösterilmez.",
+            "en": "Reads outputs, inputs and measured values. The addresses are Shelly’s own numbers (switch:0, input:0). The counter input of the Plus Uni is not shown."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün, ayarların, betiklerin ve zamanlamaların özetidir.",
+            "en": "Digest of version, settings, scripts and schedules."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar, betikler ve zamanlamalar parolalar olmadan alınır. Webhook’lar, KVS değerleri, sonradan eklenen bileşenler ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes settings, scripts and schedules, without passwords. Webhooks, KVS values, components added later and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar ve betikler cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings and scripts are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly Plus Uni (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-plus-uni"
+        },
+        {
+          "title": "Shelly Plus Plug S v.2 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-plus-plug-s-v2"
+        },
+        {
+          "title": "Shelly Plus Uni (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen2/ShellyPlusUni"
+        },
+        {
+          "title": "Shelly Plus Plug S (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/Devices/Gen2/ShellyPlusPlugS"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        },
+        {
+          "title": "ESPHome on the Shelly Plus Plug S",
+          "url": "https://devices.esphome.io/devices/Shelly-Plus-Plug-S"
+        },
+        {
+          "title": "Tasmota on the Shelly Plus Plug S",
+          "url": "https://templates.blakadder.com/shelly_plus_plug_S.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.plus.uni",
+          "name": "Shelly Plus Uni",
+          "order_code": "SNSN-0043X",
+          "size": {
+            "width": 40,
+            "height": 21,
+            "depth": 7,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "8-24 V AC, 9-28 V DC, 5 V DC",
+          "chip": "ESP32-U4WDH",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "connector",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "VAC1",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "VAC2",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "ANALOG IN",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "SENSOR VCC",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "DATA",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "+5 VDC",
+                  "kind": "power"
+                },
+                {
+                  "number": 7,
+                  "name": "GND",
+                  "kind": "ground"
+                },
+                {
+                  "number": 8,
+                  "name": "COUNT IN",
+                  "kind": "signal"
+                },
+                {
+                  "number": 9,
+                  "name": "IN1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 10,
+                  "name": "IN2",
+                  "kind": "signal"
+                }
+              ]
+            },
+            {
+              "id": "outputs",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "OUT 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "OUT 1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "OUT 2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "OUT 2",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-plus",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kutusuz kart. Uçlar renkli kablodur: 1 kırmızı, 2 siyah, 3 beyaz, 4 sarı, 5 mavi, 6 gri, 7 yeşil, 8 mor, 9 turuncu, 10 kahverengi. Çıkışlar yarı iletken röledir, 30 V ve 300 mA. Kartta çıkış adı yazmaz; OUT 1, kondansatörlerin olduğu taraftaki çifttir. Şebeke gerilimine bağlanmaz.",
+            "en": "Bare board. The contacts are coloured wires: 1 red, 2 black, 3 white, 4 yellow, 5 blue, 6 gray, 7 green, 8 purple, 9 orange, 10 brown. The outputs are solid state relays for 30 V and 300 mA. The board does not name them; OUT 1 is the pair on the side of the capacitors. Not for mains voltage."
+          }
+        },
+        {
+          "id": "shelly.plus.plug-s",
+          "name": "Shelly Plus Plug S",
+          "order_code": "SNPL-10112EU",
+          "size": {
+            "width": 44,
+            "height": 44,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "230 V AC",
+          "chip": "ESP32",
+          "memory": "4 MB flash",
+          "radio": "Wi-Fi 4, Bluetooth 4.2",
+          "pins": [
+            {
+              "id": "socket",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "CEE 7/3",
+                  "kind": "signal",
+                  "address": "switch:0"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-plus",
+            "params": {}
+          },
+          "note": {
+            "tr": "İkinci sürüm; ilk sürümün sipariş kodu SNPL-00112EU. Topraklı priz, 12 A, güç ölçer. Düğme gövdenin yanındadır.",
+            "en": "Second version; the first one has the order code SNPL-00112EU. Plug with an earthed socket, 12 A, measures power. The button is on the side."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.gen1",
+      "name": "Gen1",
+      "class": "remote_io",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "İlk nesil Wi-Fi cihazları. Betik çalıştırmaz. Parola korumalı erişimde parola ağdan şifresiz geçer.",
+        "en": "First generation of Wi-Fi devices. They run no scripts. With a password set, it crosses the network unencrypted."
+      },
+      "tools": [
+        "Shelly web interface",
+        "Shelly Smart Control"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası ve REST arayüzü. Parola fabrika ayarında kapalıdır; açılırsa Basic doğrulamayla, şifresiz gönderilir.",
+            "en": "Web page and REST interface. The password is off by default; once set it is sent with Basic login, unencrypted."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; sunucuya erişen herkes röleyi değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; everybody who reaches the broker can switch the relay."
+          }
+        },
+        {
+          "name": "CoIoT",
+          "note": {
+            "tr": "Durumunu yerel ağa CoAP ile bildirir.",
+            "en": "Reports its state on the local network over CoAP."
+          }
+        },
+        {
+          "name": "mDNS",
+          "note": {
+            "tr": "Cihaz kendini yerel ağda duyurur.",
+            "en": "The device announces itself on the local network."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "other_drivers": [
+        {
+          "driver": "esphome",
+          "when": {
+            "tr": "Cihazda ESPHome çalışıyorsa. Parola alanına ESPHome ayarındaki şifreleme anahtarı yazılır.",
+            "en": "If the device runs ESPHome. The password is the encryption key from its configuration."
+          }
+        },
+        {
+          "driver": "tasmota",
+          "when": {
+            "tr": "Cihazda Tasmota çalışıyorsa. OTCenter cihaza doğrudan bağlanır; parola ağdan şifresiz geçer.",
+            "en": "If the device runs Tasmota. OTCenter connects to the device itself; the password crosses the network unencrypted."
+          }
+        },
+        {
+          "driver": "tasmota-mqtt",
+          "when": {
+            "tr": "Cihazda Tasmota çalışıyor ve bir MQTT sunucusuna bağlanıyorsa. Adres olarak sunucununki yazılır.",
+            "en": "If the device runs Tasmota and reports to an MQTT broker. The address is that of the broker."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için girilen parola ağdan şifresiz geçer.",
+            "en": "Model, MAC address and version are read without a password. The password for the other functions crosses the network unencrypted."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, kopuk MQTT bağlantısı, aşırı ısınma, aşırı yük, zayıf Wi-Fi ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, a lost MQTT connection, overheating, overload, weak Wi-Fi and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Röleler ve girişler okunur; adresler Shelly’nin kendi numaralarıdır (relay:0, input:0). Güç ve enerji ölçümü henüz gösterilmez.",
+            "en": "Reads relays and inputs; the addresses are Shelly’s own numbers (relay:0, input:0). Measured power and energy are not shown yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün ve ayarların özetidir.",
+            "en": "Digest of version and settings."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca ayarlar parolalar olmadan alınır. Eylemler (Actions) ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes only the settings, without passwords. Actions and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur. Ayarlar cihazın web sayfasında değiştirilir.",
+            "en": "OTCenter only reads. Settings are changed on the web page of the device."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly 1 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1"
+        },
+        {
+          "title": "Shelly 1PM (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-1pm"
+        },
+        {
+          "title": "Shelly 2.5 (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-2-5"
+        },
+        {
+          "title": "Shelly EM (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-em"
+        },
+        {
+          "title": "Shelly 3EM (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-3em"
+        },
+        {
+          "title": "Shelly Plug S (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-plug-s"
+        },
+        {
+          "title": "Gen1 devices (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen1/"
+        },
+        {
+          "title": "HTTP request Shelly 2.5: numbers of the channels (Shelly Forum)",
+          "url": "https://shelly-forum.com/lexikon/entry/136-http-request-shelly-2-5/"
+        },
+        {
+          "title": "ESPHome on the Shelly 1",
+          "url": "https://devices.esphome.io/devices/Shelly-1"
+        },
+        {
+          "title": "Tasmota on the Shelly 1",
+          "url": "https://templates.blakadder.com/shelly_1.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.gen1.1",
+          "name": "Shelly 1",
+          "order_code": "SHSW-1",
+          "size": {
+            "width": 41,
+            "height": 36,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-60 V DC, 12 V DC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "relay:0"
+                },
+                {
+                  "number": 2,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 4,
+                  "name": "L(-)",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N(+)",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kuru kontak, 16 A (AC) veya 10 A (DC). DC beslemede eksi L ucuna, artı N ucuna bağlanır. Sağ alttaki kapağın altındaki köprü (jumper) besleme gerilimini seçer; 12 V DC için yeri ayrıdır. Enerji vermeden önce denetleyin.",
+            "en": "Dry contact, 16 A (AC) or 10 A (DC). With a DC supply minus goes to L and plus to N. The jumper under the cover at the lower right selects the supply voltage; 12 V DC has its own position. Check it before switching on."
+          }
+        },
+        {
+          "id": "shelly.gen1.1pm",
+          "name": "Shelly 1PM",
+          "order_code": "SHSW-PM",
+          "size": {
+            "width": 41,
+            "height": 36,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC, 24-60 V DC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "relay:0"
+                },
+                {
+                  "number": 2,
+                  "name": "SW",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L1",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 A (AC) veya 10 A (DC), güç ölçer. DC beslemede eksi L1 ucuna, artı N ucuna bağlanır.",
+            "en": "16 A (AC) or 10 A (DC), measures power. With a DC supply minus goes to L1 and plus to N."
+          }
+        },
+        {
+          "id": "shelly.gen1.2-5",
+          "name": "Shelly 2.5",
+          "order_code": "SHSW-25",
+          "size": {
+            "width": 39,
+            "height": 36,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC, 30-50 V DC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW2",
+                  "kind": "signal",
+                  "address": "input:1"
+                },
+                {
+                  "number": 2,
+                  "name": "O2",
+                  "kind": "signal",
+                  "address": "relay:1"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "O1",
+                  "kind": "signal",
+                  "address": "relay:0"
+                },
+                {
+                  "number": 6,
+                  "name": "SW1",
+                  "kind": "signal",
+                  "address": "input:0"
+                },
+                {
+                  "number": 7,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 20 A. Güç ölçer. DC beslemede eksi L ucuna, artı N ucuna bağlanır. Panjur kipinde iki röle yerine roller:0 adresi okunur.",
+            "en": "10 A per channel, 20 A in total. Measures power. With a DC supply minus goes to L and plus to N. In roller mode the address roller:0 is read instead of the two relays."
+          }
+        },
+        {
+          "id": "shelly.gen1.em",
+          "name": "Shelly EM",
+          "order_code": "SHEM",
+          "size": {
+            "width": 39,
+            "height": 36,
+            "depth": 17,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "110-240 V AC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "P1+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "P1-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "P2+",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "P2-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 5,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "relay:0"
+                },
+                {
+                  "number": 7,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "P1 ve P2 akım trafoları içindir. Röle en çok 2 A taşır.",
+            "en": "P1 and P2 are for current transformers. The relay carries 2 A at most."
+          }
+        },
+        {
+          "id": "shelly.gen1.3em",
+          "name": "Shelly 3EM",
+          "order_code": "SHEM-3",
+          "size": {
+            "width": 73,
+            "height": 57,
+            "depth": 22,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "110-230 V AC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "VA",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "VB",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "VC",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "I",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "O",
+                  "kind": "signal",
+                  "address": "relay:0"
+                }
+              ]
+            },
+            {
+              "id": "current transformers",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "IA+ IA-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "IB+ IB-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "IC+ IC-",
+                  "kind": "signal"
+                },
+                {
+                  "number": 4,
+                  "name": "IN+ IN-",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "Çizim, üreticinin bağlantı şemasındaki gibi yazılı geniş yüzü gösterir. Rayda önden yalnızca üstteki lambalı dar yüz görünür. Sağdaki uçlar akım trafoları içindir; şemada kısaca A, B, C ve N, gövdede IA, IB, IC ve IN yazar. Röle en çok 10 A taşır.",
+            "en": "The drawing shows the broad side with the names, as in the wiring diagram of the maker. On the rail only the narrow side with the lamps, here at the top, faces you. The terminals on the right are for current transformers; the diagram calls them A, B, C and N, the housing IA, IB, IC and IN. The relay carries 10 A at most."
+          }
+        },
+        {
+          "id": "shelly.gen1.plug-s",
+          "name": "Shelly Plug S",
+          "order_code": "SHPLG-S",
+          "size": {
+            "width": 46,
+            "height": 46,
+            "depth": 69,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 0,
+          "digital_outputs": 1,
+          "supply": "110-230 V AC",
+          "chip": "ESP8266",
+          "memory": "2 MB flash",
+          "radio": "Wi-Fi 4",
+          "pins": [
+            {
+              "id": "socket",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "CEE 7/3",
+                  "kind": "signal",
+                  "address": "relay:0"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-gen1",
+            "params": {}
+          },
+          "note": {
+            "tr": "Topraklı priz, 10 A, en çok 2500 W, güç ölçer.",
+            "en": "Plug with an earthed socket, 10 A, 2500 W at most, measures power."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shelly.wall-display",
+      "name": "Wall Display",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Duvara takılan dokunmatik kumanda ekranları. Arkalarındaki güç ünitesinde (power base) bir röle ve bir giriş vardır.",
+        "en": "Touch panels for the wall. The power base behind them has one relay and one input."
+      },
+      "tools": [
+        "Shelly Smart Control"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "RPC arayüzü (RPC over HTTP).",
+            "en": "RPC interface (RPC over HTTP)."
+          }
+        },
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "Yalnız ayarlarda açıldıysa. Cihaz MQTT sunucusuna bağlanır; MQTT üzerinden yönetim (enable_control) açıksa sunucuya erişen herkes çıkışları değiştirebilir.",
+            "en": "Only if switched on in the settings. The device connects to the MQTT broker; with control over MQTT (enable_control) on, everybody who reaches the broker can switch the outputs."
+          }
+        }
+      ],
+      "driver": "shelly",
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Ekranı dışarıdan gösteren bir yol belgelenmemiştir.",
+          "en": "No documented way to show the screen from outside."
+        }
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Model, MAC adresi ve sürüm parola gerekmeden okunur. Diğer işlevler için cihazda parola varsa o girilir; kullanıcı adı boşsa admin kullanılır.",
+            "en": "Model, MAC address and version are read without a password. The other functions need the password if the device has one; an empty user name means admin."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma, aşırı yük, bağlantı sorunları ve yeni sürüm bildirilir.",
+            "en": "Reports a missing password, control over MQTT, overheating, overload, connection problems and a newer version."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Çıkışlar, girişler ve ölçülen değerler okunur. Adresler Shelly’nin kendi numaralarıdır (switch:0, input:0).",
+            "en": "Reads outputs, inputs and measured values. The addresses are Shelly’s own numbers (switch:0, input:0)."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürümün ve ayarların özetidir.",
+            "en": "Digest of version and settings."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ayarlar parolalar olmadan alınır; cihaz betik çalıştırmaz. Uygulamalar ve ürün yazılımı alınmaz. OTCenter yedeği cihaza geri yazmaz.",
+            "en": "Takes the settings, without passwords; the device runs no scripts. Apps and the firmware are not included. OTCenter does not write the backup back."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur.",
+            "en": "OTCenter only reads."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ürün yazılımının imajı ağ üzerinden alınmaz.",
+            "en": "No image of the firmware is taken over the network."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ekranı dışarıdan gösteren bir yol belgelenmemiştir.",
+            "en": "No documented way to show the screen from outside."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "title": "Shelly Wall Display X1i (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x1i"
+        },
+        {
+          "title": "Shelly Wall Display X2i (Shelly Knowledge Base)",
+          "url": "https://kb.shelly.cloud/knowledge-base/shelly-wall-display-x2i"
+        },
+        {
+          "title": "RPC channels (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/RPCChannels"
+        },
+        {
+          "title": "Authentication (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/Authentication"
+        },
+        {
+          "title": "mDNS, web server on port 80 (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/General/mDNS"
+        },
+        {
+          "title": "MQTT (Shelly API documentation)",
+          "url": "https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Mqtt"
+        }
+      ],
+      "models": [
+        {
+          "id": "shelly.wall-display.x1i",
+          "name": "Shelly Wall Display X1i",
+          "order_code": "SAWD-6A1XX10EU0",
+          "size": {
+            "width": 86.5,
+            "height": 86.5,
+            "depth": 35.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4,
+            "px_width": 720,
+            "px_height": 720
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "Rockchip RK3326-S",
+          "memory": "8 GB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5",
+          "pins": [
+            {
+              "id": "power base (rear)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-wall-display",
+            "params": {}
+          },
+          "note": {
+            "tr": "Uçlar arkadaki güç ünitesindedir (power base), önden görünmez. Röle 5 A. Siyah ve gümüş renkte satılır.",
+            "en": "The terminals are on the power base at the rear and cannot be seen from the front. The relay is for 5 A. Sold in black and silver."
+          }
+        },
+        {
+          "id": "shelly.wall-display.x2i",
+          "name": "Shelly Wall Display X2i",
+          "order_code": "SAWD-5A1XX10EU0",
+          "size": {
+            "width": 173,
+            "height": 87,
+            "depth": 36,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 6.9,
+            "px_width": 1440,
+            "px_height": 720
+          },
+          "ports": [],
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "Rockchip RK3326-S",
+          "memory": "8 GB flash",
+          "radio": "Wi-Fi 6, Bluetooth 5",
+          "pins": [
+            {
+              "id": "power base (rear)",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "SW",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "O",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "shelly-wall-display",
+            "params": {}
+          },
+          "note": {
+            "tr": "Uçlar arkadaki güç ünitesindedir (power base), önden görünmez. Röle 5 A. Siyah ve gümüş renkte satılır. Üreticinin tablosunda genişlik 178 mm, ölçü çiziminde 173 mm yazar.",
+            "en": "The terminals are on the power base at the rear and cannot be seen from the front. The relay is for 5 A. Sold in black and silver. The table of the maker says 178 mm for the width, its dimension drawing 173 mm."
+          }
+        }
+      ]
+    }
+  ]
+}

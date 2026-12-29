@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { isInTheFile } from '../../../api/doubts'
-import type { Job, LoadProgram, LoadWork } from '../../../api/types'
+import type { Job, LoadLook, LoadProgram, LoadWork } from '../../../api/types'
 import { chipName, halvesOf, revisionsOf, stepOf, stepsOf, troubleOf, workOf } from './state'
 
 const job = (change: Partial<Job>, work: Partial<LoadWork> = {}): Job => ({
@@ -23,6 +23,14 @@ const job = (change: Partial<Job>, work: Partial<LoadWork> = {}): Job => ({
 const ended = (work: Partial<LoadWork>, at = 1) =>
   job({ state: work.end === 'done' ? 'done' : 'failed', finished_at: at }, work)
 
+const look = (...codes: string[]): LoadLook => ({
+  program: null,
+  board: { chip: 'esp32', revision: 301, elf: 'aa' } as LoadLook['board'],
+  running: null,
+  can_return: true,
+  doubts: codes.map((code) => ({ code, detail: '' })),
+})
+
 test('a program is only offered until its first byte is on the way', () => {
   expect(stepOf(job({}))).toBe('offered')
   expect(stepOf(job({ done: 1 }))).toBe('fetching')
@@ -36,17 +44,22 @@ test('a board without a way back has nothing to confirm', () => {
 })
 
 test('the old program is only given up where it is lost', () => {
-  expect(halvesOf(undefined, true)).toEqual(['runs', 'free'])
-  expect(halvesOf(undefined, false)).toEqual(['unknown', 'free'])
-  expect(halvesOf(job({ step: 'ready' }), true)).toEqual(['runs', 'ready'])
-  expect(halvesOf(job({ step: 'restarting' }, { can_return: true }), true)).toEqual(['kept', 'starting'])
-  expect(halvesOf(job({ step: 'restarting' }, { can_return: false }), true)).toEqual(['gone', 'starting'])
-  expect(halvesOf(ended({ end: 'returned' }), true)).toEqual(['runs', 'dropped'])
+  expect(halvesOf(undefined, look())).toEqual(['runs', 'free'])
+  expect(halvesOf(job({ step: 'ready' }))).toEqual(['runs', 'ready'])
+  expect(halvesOf(job({ step: 'restarting' }, { can_return: true }))).toEqual(['kept', 'starting'])
+  expect(halvesOf(job({ step: 'restarting' }, { can_return: false }))).toEqual(['gone', 'starting'])
+  expect(halvesOf(ended({ end: 'returned' }))).toEqual(['runs', 'dropped'])
+})
+
+test('nothing is announced while something is in the way', () => {
+  expect(halvesOf(undefined)).toEqual(['unknown', 'history'])
+  expect(halvesOf(undefined, look('load_chip'))).toEqual(['runs', 'history'])
+  expect(halvesOf(undefined, { ...look('unreachable'), board: null })).toEqual(['unknown', 'history'])
 })
 
 test('an end that nobody saw says nothing about either program', () => {
-  expect(halvesOf(ended({ end: 'unknown' }), true)).toEqual(['unknown', 'unknown'])
-  expect(halvesOf(ended({ end: null }), true)).toEqual(['unknown', 'unknown'])
+  expect(halvesOf(ended({ end: 'unknown' }))).toEqual(['unknown', 'unknown'])
+  expect(halvesOf(ended({ end: null }))).toEqual(['unknown', 'unknown'])
 })
 
 test('only the last load of a board can still be a trouble', () => {

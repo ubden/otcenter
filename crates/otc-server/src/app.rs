@@ -6,7 +6,7 @@ use std::{
 };
 
 use otc_core::{Credentials, Driver, Endpoint, Severity};
-use otc_store::{Archive, Db, Device, Vault, close_interrupted_jobs, device, setting};
+use otc_store::{Archive, Db, Device, ProgramWay, Vault, close_interrupted_jobs, device, setting};
 use serde_json::Value;
 use tokio::sync::broadcast;
 
@@ -24,6 +24,9 @@ use crate::{
     pins::Pins,
     screens::Screens,
 };
+
+/// A driver and where it finds its device.
+pub type Connection = (Arc<dyn Driver>, Endpoint);
 
 pub struct Config {
     pub dir: PathBuf,
@@ -159,22 +162,38 @@ impl App {
     }
 
     /// The driver and address of a monitored device.
-    pub async fn endpoint(&self, d: &Device) -> ApiResult<(Arc<dyn Driver>, Endpoint)> {
-        let driver = d
-            .driver
-            .as_deref()
-            .filter(|_| !d.host.is_empty())
-            .and_then(otc_drivers::by_id);
+    pub async fn endpoint(&self, d: &Device) -> ApiResult<Connection> {
+        let main = ProgramWay {
+            driver: d.driver.clone().unwrap_or_default(),
+            port: d.port,
+            options: d.options.clone(),
+            username: d.username.clone(),
+            has_password: d.has_password,
+            secret_id: d.secret_id.clone(),
+        };
+        self.reach(&d.host, main).await
+    }
+
+    /// The way to the program, which is the one to the device unless it has its own.
+    pub async fn program_endpoint(&self, d: &Device) -> ApiResult<Connection> {
+        match &d.program {
+            Some(way) => self.reach(&d.host, way.clone()).await,
+            None => self.endpoint(d).await,
+        }
+    }
+
+    async fn reach(&self, host: &str, way: ProgramWay) -> ApiResult<Connection> {
+        let driver = otc_drivers::by_id(&way.driver).filter(|_| !host.is_empty());
         let driver = driver.ok_or_else(|| ApiError::conflict("not_monitored"))?;
-        let mut ep = Endpoint::new(&d.host);
-        ep.port = d.port;
+        let mut ep = Endpoint::new(host);
+        ep.port = way.port;
         ep.timeout = Duration::from_secs(3);
-        ep.options = d.options.clone();
-        if let Some(id) = d.secret_id.clone() {
+        ep.options = way.options;
+        if let Some(id) = way.secret_id {
             let vault = self.vault.clone();
             let password = self.db.run(move |c| vault.get(c, &id)).await?;
             ep.credentials = Some(Credentials {
-                username: d.username.clone(),
+                username: way.username,
                 password,
             });
         }
@@ -182,17 +201,27 @@ impl App {
     }
 
     /// How a device is reached now, for `leave`. Nothing when it is not reached at all.
-    pub async fn connection(&self, id: &str) -> Option<(Arc<dyn Driver>, Endpoint)> {
+    pub async fn connections(&self, id: &str) -> Vec<Connection> {
         let id = id.to_string();
-        let d = self.db.run(move |c| device(c, &id)).await.ok()?;
-        self.endpoint(&d).await.ok()
+        let Ok(d) = self.db.run(move |c| device(c, &id)).await else {
+            return vec![];
+        };
+        let program = match d.program {
+            Some(_) => self.program_endpoint(&d).await.ok(),
+            None => None,
+        };
+        self.endpoint(&d)
+            .await
+            .ok()
+            .into_iter()
+            .chain(program)
+            .collect()
     }
 
-    /// After a change: tells the driver when the device is no longer reached the way it was
+    /// After a change: tells the drivers when the device is no longer reached the way it was
     /// `before`. Nobody waits for the answer, because the device may be gone already.
-    pub async fn leave(&self, before: Option<(Arc<dyn Driver>, Endpoint)>, id: &str) {
-        let Some((driver, old)) = before else { return };
-        let way = |driver: &Arc<dyn Driver>, ep: &Endpoint| {
+    pub async fn leave(&self, before: Vec<Connection>, id: &str) {
+        let way = |(driver, ep): &Connection| {
             let login = ep.credentials.as_ref();
             let login = login.map(|c| (c.username.clone(), c.password.clone()));
             (
@@ -203,14 +232,13 @@ impl App {
                 login,
             )
         };
-        let now = self.connection(id).await;
-        if now.is_some_and(|(d, ep)| way(&d, &ep) == way(&driver, &old)) {
-            return;
+        let now: Vec<_> = self.connections(id).await.iter().map(way).collect();
+        for (driver, old) in before.into_iter().filter(|c| !now.contains(&way(c))) {
+            tokio::spawn(async move {
+                if let Err(e) = driver.leave(&old).await {
+                    tracing::info!("could not sign out at {}: {e}", old.host);
+                }
+            });
         }
-        tokio::spawn(async move {
-            if let Err(e) = driver.leave(&old).await {
-                tracing::info!("could not sign out at {}: {e}", old.host);
-            }
-        });
     }
 }

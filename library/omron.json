@@ -3317,6 +3317,15 @@
         }
       ],
       "driver": "cip",
+      "other_drivers": [
+        {
+          "driver": "omron-ftp",
+          "when": {
+            "tr": "PLC ayarlarında FTP sunucusu açıksa. SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz.",
+            "en": "If the FTP server is switched on in the PLC settings. Collects the backup that already lies on the SD card and never starts one."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -3617,6 +3626,15 @@
         }
       ],
       "driver": "cip",
+      "other_drivers": [
+        {
+          "driver": "omron-ftp",
+          "when": {
+            "tr": "PLC ayarlarında FTP sunucusu açıksa. SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz.",
+            "en": "If the FTP server is switched on in the PLC settings. Collects the backup that already lies on the SD card and never starts one."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -3864,6 +3882,15 @@
         }
       ],
       "driver": "cip",
+      "other_drivers": [
+        {
+          "driver": "omron-ftp",
+          "when": {
+            "tr": "PLC ayarlarında FTP sunucusu açıksa. SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz.",
+            "en": "If the FTP server is switched on in the PLC settings. Collects the backup that already lies on the SD card and never starts one."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -4055,6 +4082,15 @@
         }
       ],
       "driver": "cip",
+      "other_drivers": [
+        {
+          "driver": "omron-ftp",
+          "when": {
+            "tr": "PLC ayarlarında FTP sunucusu açıksa. SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz.",
+            "en": "If the FTP server is switched on in the PLC settings. Collects the backup that already lies on the SD card and never starts one."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",
@@ -4254,6 +4290,15 @@
         }
       ],
       "driver": "cip",
+      "other_drivers": [
+        {
+          "driver": "omron-ftp",
+          "when": {
+            "tr": "PLC ayarlarında FTP sunucusu açıksa. SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz.",
+            "en": "If the FTP server is switched on in the PLC settings. Collects the backup that already lies on the SD card and never starts one."
+          }
+        }
+      ],
       "capabilities": [
         {
           "function": "identify",

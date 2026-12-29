@@ -15,7 +15,7 @@ import {
 } from '../../api/queries'
 import type { Device, DeviceStatus, Sample } from '../../api/types'
 import { useI18n } from '../../i18n'
-import { cx, working } from '../../ui/base'
+import { cx, DriverSays, working } from '../../ui/base'
 import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown, useReason } from '../../ui/device'
 import { LiveDrawing } from '../../ui/LiveDrawing'
 import { DISPLAY, STAGE_ACTION, STAGE_PRIMARY } from '../../ui/stage'
@@ -101,9 +101,10 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
           {state}
         </p>
         {why && (
-          <p className="mt-1 max-w-lg text-ink-2" title={s?.error_text ?? undefined}>
+          <p className="mt-1 max-w-lg text-ink-2">
             {why}
             {c === 'offline' && ` ${t('last_seen')}: ${s?.last_seen ? ago(s.last_seen) : t('never_seen')}.`}
+            <DriverSays kind={s?.error_kind} words={s?.error_text} />
           </p>
         )}
         <Readouts device={d} status={s} />

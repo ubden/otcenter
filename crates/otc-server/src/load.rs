@@ -24,7 +24,10 @@ use axum::body::Bytes;
 use axum::http::StatusCode;
 use otc_core::{MaintenancePermit, PermitGates, Text};
 use otc_drivers::mqtt::load::{Job as Contract, Loader, Order, Patience, Running, can_return};
-use otc_store::{Job, JobKind, JobState, Reason, audit, next_load_number, now_ms, save_job};
+use otc_store::{
+    Device, Job, JobKind, JobState, Reason, StoreError, StoreResult, audit, device,
+    next_load_number, now_ms, save_job,
+};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use tokio::sync::oneshot;
@@ -190,10 +193,11 @@ fn key_of(device_id: &str) -> String {
 }
 
 /// Fails while a program is loaded into this device. Its record has to stay as it is until
-/// the end of the load is written down.
-pub fn idle(app: &App, device_id: &str) -> ApiResult<()> {
+/// the end of the load is written down. To be asked in the same database work that changes
+/// the record: [`prepare`] looks at it once more after the device is taken.
+pub fn idle(app: &App, device_id: &str) -> StoreResult<()> {
     match app.jobs.is_active(&key_of(device_id)) {
-        true => Err(ApiError::conflict("load_busy")),
+        true => Err(StoreError::Conflict("load_busy")),
         false => Ok(()),
     }
 }
@@ -202,10 +206,7 @@ pub fn idle(app: &App, device_id: &str) -> ApiResult<()> {
 struct Approved {
     permit: MaintenancePermit,
     loader: Loader,
-    device_id: String,
-    device_name: String,
-    /// Name of the board at the broker.
-    board_name: String,
+    device: Device,
     board: Running,
     program: LoadProgram,
     file: Bytes,
@@ -241,13 +242,10 @@ fn approve(app: &App, case: Case, input: &LoadInput, job: &Job) -> ApiResult<App
         current_state_saved: case.saved,
         identity_matches: recorded.eq_ignore_ascii_case(&board.mac),
     })?;
-    let board_name = case.endpoint.options.get("device").cloned();
     Ok(Approved {
         loader: Loader::new(&case.endpoint, &permit)?.with_patience(app.loads.pace.patience),
         permit,
-        device_id: case.device.id,
-        device_name: case.device.name,
-        board_name: board_name.unwrap_or_default(),
+        device: case.device,
         board,
         program,
         file,
@@ -281,7 +279,7 @@ pub async fn start(app: &App, device_id: &str, input: LoadInput, actor: &str) ->
     // would stay taken by a load that nobody does.
     let app = app.clone();
     let begun = tokio::spawn(async move {
-        let key = key_of(&approved.device_id);
+        let key = key_of(&approved.device.id);
         let busy = |_| ApiError::conflict("load_busy");
         app.jobs.enter(&key, job.clone()).map_err(busy)?;
         match prepare(&app, &job, &approved).await {
@@ -307,15 +305,22 @@ fn bytes_of(size: u64) -> u32 {
 /// Puts the file on offer, signs the job for this one board and writes down who wants what.
 async fn prepare(app: &App, job: &Job, a: &Approved) -> ApiResult<(Order, Place)> {
     let key = JobKey::of(app).await?;
-    let device_id = a.device_id.clone();
-    let n = app.db.run(move |c| next_load_number(c, &device_id)).await?;
+    let seen = a.device.clone();
+    let n = app.db.run(move |c| {
+        if device(c, &seen.id)? != seen {
+            return Err(StoreError::Conflict("load_device_changed"));
+        }
+        next_load_number(c, &seen.id)
+    });
+    let n = n.await?;
     let place = app
         .loads
         .depot
         .offer(a.file.clone(), app.loads.pace.address)?;
     let (p, work) = (&a.program, LoadWork::of(job));
     let order = key.sign(Contract {
-        device: a.board_name.clone(),
+        device: a.loader.board().into(),
+        mac: a.board.mac.clone(),
         chip: p.chip.clone(),
         project: p.project.clone(),
         version: p.version.clone(),
@@ -331,7 +336,7 @@ async fn prepare(app: &App, job: &Job, a: &Approved) -> ApiResult<(Order, Place)
     };
     let order = order.map_err(invalid)?;
 
-    let (stored, name) = (job.clone(), a.device_name.clone());
+    let (stored, name) = (job.clone(), a.device.name.clone());
     let detail = json!({
         "version": work.number, "program": work.program, "from": work.before,
         "sha256": p.sha256, "chip": a.board.chip, "mac": a.board.mac,

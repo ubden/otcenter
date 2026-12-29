@@ -84,7 +84,7 @@ Alan sırası serbesttir, yeni alanlar eklenebilir: bilinmeyen alan hata değild
 | Yanıt | 200 ve dosya gövdesi | [Ü M26 s.162] |
 | `Content-Disposition` | `filename`; V4.0'dan beri ayrıca `filename*=UTF-8''…` | [Ü M26 s.163] |
 
-Bilet tek kullanımlıktır; ikinci kez istenmez, yeni bilet alınır. Oturum başına en çok 4 bilet, türe göre ek sınır vardır [Ü M26 s.161-162]. NET indirmeyi boş gövdeli POST ile, PY GET ile yapar [K]. **Sürücü yalnız GET kullanmalı:** aynı uca POST, geri yüklemenin yükleme yoludur. Yedek yöntemi zaten V3.0'dan önce olmadığından GET her zaman vardır.
+Bilet tek kullanımlıktır; ikinci kez istenmez, yeni bilet alınır. Oturum başına en çok 4 bilet, türe göre ek sınır vardır [Ü M26 s.161-162]. NET indirmeyi boş gövdeli POST ile, PY GET ile yapar [K]. **Sürücü yalnız GET kullanmalı:** aynı uca POST, geri yüklemenin yükleme yoludur. Yedek yöntemi zaten V3.0'dan önce olmadığından GET her zaman vardır. İki istemci de bileti adrese kodlamadan yazar (`+` ve `=` olduğu gibi kalır) [K]; sürücü de öyle yapar.
 
 ### 2.4 Hata kodları
 Kaynak: M26'daki yöntem tabloları ve NET `ApiErrorCode.cs`; fark varsa yazıldı.
@@ -158,6 +158,7 @@ V2.8'de sağlık yöntemi yok (yalnız erişilebilirlik); S7-1200 birinci nesild
 | S7-1500 ve G2 V4.1 ve öncesi, S7-1200 birinci nesil | Standart program için belgelenmiş sağlama **yok** | `Unsupported` (F-CPU'da üstteki F izi yine okunur) |
 
 - F blokları standart sağlamanın dışındadır [Ü M26 s.313]; F-CPU'da iki iz `parts` içinde birlikte tutulur, yoksa F değişikliği görünmez. V4.1'den önce `Modules.Browse` olmadığından F-CPU için 49 doğrudan kullanılır (3.1); 1100 dönerse dur.
+- V4.2+ F-CPU'da güvenlik kipi kapalıysa yalnız standart sağlamalar kalır. İzin `method` metni F programının kapsanmadığını söyler; iki farklı yöntemin izi birbiriyle karşılaştırılmaz.
 - Donanım yapılandırmasının kapsandığı yazmıyor. Arayüzde "program değişmedi" yerine "program bloklarının sağlaması değişmedi" denmeli.
 - `checksums` yoksa (V4.1, NET testindeki bir yanıtta da yok [K]) boş iz üretme, `Unsupported` dön.
 - `PlcProgram.Browse` (`{"mode":"children","type":["code_blocks"]}`, `read_value`) yalnız blok adı, numarası ve türünü verir [Ü M26 s.208-212]: tarih ve sağlama yok, blok içeriği değişse de aynı kalır. İz olarak kullanma.
@@ -182,11 +183,11 @@ Kaynak program bu yolla okunamaz. Alınan şey, düzenlenemeyen [Ü M23 s.99] ve
 **Sıra** [Ü M26 s.282]:
 1. `Plc.ReadOperatingMode` ve `Api.GetPermissions` ile ön denetim. CPU RUN'da ve sürüm V4.2'den eskiyse dur. **Sürücü kipi asla değiştirmez.**
 2. CPU STOP'taysa operatöre yedek süresince RUN'a geçilemeyeceğini söyle, onay al.
-3. `Plc.CreateBackup` (parametresiz) → bilet dizgesi.
+3. `Plc.CreateBackup` (parametresiz) → bilet dizgesi. Ardından `Plc.ReadOperatingMode` bir kez daha okunur: anahtar 1. adımdan sonra çevrildiyse V4.2+ yedeği RUN'da başlatmış olur. Kip `stop` değilse indirme yapılmaz, bilet kapatılır.
 4. `GET /api/ticket?id=…` → gövdeyi geçici dosyaya akıt, SHA-256 hesapla. 3 sn'lik istek süresi burada kullanılmaz; hareketsizlik süresi kullan.
-5. İndirme sürerken ayrı bağlantıdan yaklaşık 60 sn'de bir belirteçle `Api.BrowseTickets` çağır: hem ilerleme hem oturumu canlı tutma.
-6. `Api.BrowseTickets` `{"id":…}` → `state` `completed` olmalı; `created`, `active`, `failed` başarı değildir [K; Ü M26 s.166]. Yanıttaki ilk bilet alınmaz, **kendi biletimizin kimliği** aranır (PY aracı ilk bileti alır [K]). `data.bytes_processed` varsa alınan bayt sayısıyla karşılaştır.
-7. **Her durumda** (hata, iptal, kapanma) `Api.CloseTicket`. 3 dönerse kısa bekleyip yinele [K]. Kapatılamazsa operatörü uyar: CPU RUN'a geçemiyor olabilir.
+5. İndirme sürerken ayrı bağlantıdan yaklaşık 60 sn'de bir belirteçle `Api.BrowseTickets` çağır: hem ilerleme hem oturumu canlı tutma. Makine bu sırada durduğu için bir saatten uzun süren indirme bırakılır [B].
+6. `Api.BrowseTickets` `{"id":…}` → `state` `completed` olmalı; `created`, `active`, `failed` başarı değildir [K; Ü M26 s.166]. Yanıttaki ilk bilet alınmaz, **kendi biletimizin kimliği** aranır (PY aracı ilk bileti alır [K]). `data.bytes_processed` varsa alınan bayt sayısıyla karşılaştır. Dosya eldeyken gelen 1 ya da 3 yanıtı yedeği düşürmez, yeniden sorulur.
+7. **Her durumda** (hata, iptal, kapanma) `Api.CloseTicket`. Yalnız `true` [Ü M26 s.168] ya da 400 kapandı demektir. 3 dönerse kısa bekleyip yinele [K]. Kapatılamazsa operatörü uyar: CPU RUN'a geçemiyor olabilir.
 
 **Dosyanın içinde** [Ü M23 s.98-99]: yükleme belleği kartının tüm içeriği (yapılandırma, program, reçeteler, DataLog'lar, diğer dosyalar), kalıcı DB alanları, bellek bitleri, sayaç ve zamanlayıcılar, ön panel ayarları, dinamik IP bilgisi, çalışma saati sayaçları, kalıcı eksen algılayıcı verisi.
 **İçinde değil:** tanı arabelleği, saat [Ü M23 s.98-99]; gizli PLC yapılandırma verisini koruyan parola [Ü TIA V20 "Creating a backup of a device"]; düzenlenebilir proje. `missing` listesine bunlar yazılır.
@@ -289,6 +290,7 @@ Ayrıca `/api/jsonrpc` ve `/api/ticket` dışında hiçbir yol istenmez. **Eski 
 |---|---|---|
 | 443 kapalı ya da zaman aşımı | Web sunucusu kapalı, arabirimde izin yok ya da ağ engeli | Erişilemiyor; `Protected` **değil** |
 | `Api.Login` → 100 | Ad/parola yanlış, kullanıcı etkin değil ya da deneme koruması etkin; ayırt edilemez [Ü M26 s.149] | `Protected`; otomatik yineleme yok, kimlik bilgisi değişene kadar bekle |
+| `Api.Login` → 2 ya da HTTP 401/403 | Belgede yok; oturum açma reddi sayılır [B] | 100 gibi: `Protected`, otomatik yineleme yok |
 | `Api.Login` → 102 | Parola süresi dolmuş | `Protected`; değiştirmek operatörün işi |
 | `has_no_permissions: true` | Kullanıcının web yetkisi yok [Ü M26 s.147] | `Protected` |
 | Yöntem → 2, yeni oturumda da 2 | Yetki eksik | `Protected`; eksik yetkinin adını yaz (`backup_plc`, `read_diagnostics`) |
@@ -299,7 +301,7 @@ Ayrıca `/api/jsonrpc` ve `/api/ticket` dışında hiçbir yol istenmez. **Eski 
 1. **G2 V4.2'de RUN'da yedek:** M26 genel ifadeyle izin veriyor, TIA V21.1 sayfası yalnız S7-1500 ailesi için yazıyor. Cihazda doğrulanmalı.
 2. **G2 V4.1 dipnotu:** M26 s.135, yedek yöntemlerinin "birinci nesil" 1216/1217 CPU'larında desteklenmediğini söyler. M26 s.22 G2 1216/1217'yi V4.0 ile, 1212/1214'ü V4.1 ile başlattığından ilk G2 1216/1217 sürümü (V4.0) kastediliyor olabilir [B]. `Api.Browse` sonucuna bak.
 3. **RUN yedeğinin yükü ve tutarlılığı** hiçbir belgede yok. "Çalışmayı etkilemez" denmemeli.
-4. **Açık kalan bilet:** Sürücü çökerse STOP'taki CPU'nun RUN kilidi ne zaman kalkar? Oturum bitince biletin de silindiği tahmindir [B]; biletin ömrü belgede bulunamadı.
+4. **Açık kalan bilet:** Sürücü çökerse STOP'taki CPU'nun RUN kilidi ne zaman kalkar? Oturum bitince ya da `Api.Logout` ile biletin de silindiği belgede yazmaz; biletin ömrü de bulunamadı. Benzetici kötü durumu alır: bilet, kapatılana kadar kalır.
 5. **Süresi dolmuş belirteç** için kod 2 döndüğü NET'teki açıklamadan [K]; HTTP 401 de olabilir. Tekil isteklerde JSON-RPC hatasının HTTP 200 ile geldiği varsayımdır [B].
 6. **-32601** yalnız NET'te geçer. Eski sürümün bilinmeyen yönteme yanıtı kılavuzda yok; bu yüzden önce `Api.Browse`.
 7. `Api.GetQuantityStructures` alan adları: tablo `webapi_max_…`, kılavuz örneği `max_` olmadan. NET testi `max_` biçimini kullanır. İkisini de kabul et.

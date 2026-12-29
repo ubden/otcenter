@@ -138,7 +138,7 @@ Zarf (MBAP) büyük uçlu, UMAS gövdesi **küçük uçlu** [K PLC4X, PCAP].
 
 - **Çelişki:** PLC4X tanımı (`umas.mspec`, 04 yanıtı yorumu) ek baytların yalnız M580'de bulunduğunu, M340'ta olmadığını söyler. Gerçek M340 kaydında 38 ek bayt vardır. Çözücü ek baytları her ailede **isteğe bağlı** saymalı, uzunluğa göre davranmalıdır.
 - **Çalışma durumu** [T LIRAS, **tek kaynak**]: gövdenin **sondan altıncı** baytı; düşük iki bit `01` = durmuş, `10` = çalışıyor. Kayıtta bu bayt `01`'dir (gövde kayması 60) ve kayıt boyunca değişmez; durum değişimi hiç kaydedilmemiştir. Komşu bayt (sondan beşinci) da `01`'dir, yani bir kayma hatası bu kayıtla fark edilmez.
-- **Uygulama kuralı:** `RunMode` ilk sürümde her ailede `Unknown` kalır; bağımsız ikinci kaynak yoktur ve yanlış "çalışıyor" bilgisi boş alandan kötüdür. 02 ile M340 olduğu bilinen, gövdesi tam 66 bayt ve blok sayısı 6 olan yanıtta bayt `extra`'ya "doğrulanmamış durum: durmuş/çalışıyor" diye yazılır. Tek bir gerçek M340'ta RUN ve STOP görüldüğünde kural değişir.
+- **Uygulama kuralı:** `RunMode` ilk sürümde her ailede `Unknown` kalır; bağımsız ikinci kaynak yoktur ve yanlış "çalışıyor" bilgisi boş alandan kötüdür. M340'ta 04 yanıtının tamamı ham olarak `extra`'ya (`umas_04`) yazılır, "durmuş/çalışıyor" sözcüğü yazılmaz: kimlik saatte bir yenilenir, eski bir "durmuş" bilgisi birini çalışan makineye gönderebilir. Tek bir gerçek M340'ta RUN ve STOP görüldüğünde kural değişir.
 - Kayma 1'in 3. biti rezervasyonla birlikte açılıyor (`86` → `8E`) [B: tek kayıttan çıkarım]. `extra` bilgisi olabilir, uyarı üretmez.
 - **UMAS ile hata listesi, pil, sıcaklık, tarama süresi okunamaz.** 58 işlevi tanı arabelleğine istemci kaydeder ve onay verebilir [T LIRAS]: yasaktır. Modbus yolu da bunu bugün kapatmıyor: MB, M340 ve M580'de `%S`/`%SW` için erişim belgesi bulamadı.
 
@@ -166,7 +166,7 @@ Zarf (MBAP) büyük uçlu, UMAS gövdesi **küçük uçlu** [K PLC4X, PCAP].
 - Saat dilimi yok; mühendislik bilgisayarının yerel saati olduğu sanılıyor [B]. Metin olduğu gibi gösterilir, UTC'ye çevrilmez.
 - 01, 02, 03 alt kodlarının içeriği çözülmemiş, 04 alt kodu bellek blok listesidir [K PCAP]; gerekmedikleri için gönderilmez.
 
-**Önerilen `Fingerprint`:** `method` = `umas-status-blocks+project-info`; `parts` = `block0`…`block5` (onaltılık), `project_name`, `project_version`, `project_stamp1`, `project_stamp2`; `value` = blok 3, blok 4, zaman 2, sürüm ve adın birleşiminin özeti [B]. Öteki bloklar `value`'ya girmez, çünkü çalışırken sabit kaldıkları bilinmiyor.
+**Önerilen `Fingerprint`:** `method` = `umas-status-blocks+project-info`; `parts` = `block3`, `block4` (onaltılık), `project_name`, `project_version`, `project_stamp1`, `project_stamp2`; `value` = bu parçaların birleşiminin özeti [B]. Hangi zamanın son değişiklik olduğu kesin olmadığından ikisi de sayılır. Öteki bloklar `parts`'a da yazılmaz: çalışırken sabit kaldıkları bilinmiyor, sunucu ise parçaları da karşılaştırır. Ham değerleri kimliğin `umas_04` alanındadır.
 - "Değişti" → yedek almaya değer. "Değişmedi" → **programın aynı olduğunu kanıtlamaz**; arayüz metni bunu söylemeli.
 - Çevrimiçi değişikliğin (online modification) bu alanları ne zaman güncellediği bilinmiyor.
 
@@ -222,6 +222,8 @@ Ortak yan etki: Modbus sunucusunda **bir TCP bağlantısı** dolar. Aç, sor, ka
 | **65** | hata ayıklama okuması | TALOS-2019-0765 |
 | 22 | okuma; bilgi sızması | TALOS-2019-0769 |
 | 11, 21, 23, 25, 29, 60, 6D | yazma, rezervasyon, hata ayıklama, parola | TALOS-2018-0735, 2019-0767, 2019-0770, 2019-0768, 2019-0807, 2019-0766, 2019-0763 ve 2018-0737 |
+
+Bu tabloda olmayan M580 duyurularına da bakıldı: TALOS-2018-0741, 2019-0808, 0823 ve 0847 kendi sayfasından, 2018-0739, 0740, 0742, 0743 ve 0745 [Talos'un toplu yazısından](https://blog.talosintelligence.com/vulnerability-spotlight-multiple-63063210e63ef5e7e1ec3130/). Bellek ve program okuma ya da yazma, oturum anahtarı deneme, HTTP ve FTP ile ilgilidirler; izinli dört işlevin adı hiçbirinde geçmez.
 
 Sonuç: bilinmeyen bir işlev "yalnız okuyor" diye izin listesine alınmaz, işlev kodları ya da alt kodlar taranmaz, hatalı istek bilerek gönderilmez. Bu sınama yalnız `otc-sim`'e karşı yapılır.
 

@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import type { Model, VendorFile } from '../api/types'
 import { drawDevice, drawParts, lampSignals, SHOWCASE } from './index'
 import { DARK } from './kit'
@@ -9,6 +9,9 @@ const models = Object.values(files)
   .flatMap((f) => f.families)
   .flatMap((f) => f.models)
   .map((m) => ({ ...m, ports: m.ports ?? [], drawing: { ...m.drawing, params: m.drawing.params ?? {} } }) as Model)
+
+// Some tests draw the whole library, which takes a while on a busy computer.
+vi.setConfig({ testTimeout: 30_000 })
 
 /** Panels whose picture OTCenter can show. */
 const watched = new Set(

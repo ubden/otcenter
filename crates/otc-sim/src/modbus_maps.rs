@@ -183,7 +183,8 @@ impl MapDevice {
         plc.fill_coils(2000, 2002);
         plc.set(4055, &[1]);
         plc.set(4136, &[5, 11, 3]);
-        plc.set(4139, &[1]);
+        // RUN, with a clock and as an MC main unit.
+        plc.set(4139, &[0xC001]);
         plc.set(4167, &[0x0104]);
         plc
     }

@@ -10,6 +10,11 @@ export type EspProgram = {
  */
 chip: string, 
 /**
+ * Chip revisions that it was built for, as major * 100 + minor. Without a limit upwards
+ * the highest is `null`.
+ */
+lowest: number, highest: number | null, 
+/**
  * Up to the end of checksum and hash. A signature or padding may follow.
  */
 size: number, 
@@ -18,7 +23,8 @@ size: number,
  */
 sha256: string, 
 /**
- * The file carries a hash of its own and it fits. ESP8266 programs only have a checksum.
+ * The file carries a hash or a CRC over all of its bytes and it fits. Otherwise only the
+ * checksum of its first program was compared.
  */
 hash_checked: boolean, 
 /**

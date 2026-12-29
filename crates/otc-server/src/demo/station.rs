@@ -7,13 +7,15 @@ use otc_sim::{
     Behavior, Sim, Wire,
     fatek::FatekPlc,
     fins::FinsPlc,
+    ftp::{FtpDevice, FtpSim},
     modbus_maps::{MapDevice, MapFamily},
+    shelly::{self, Shelly},
     slmp::MelsecCpu,
     umas::ModiconCpu,
     xgt::XgtPlc,
 };
 
-use super::{DemoAction, Spec, bind};
+use super::{DemoAction, FILES_ACCOUNT, Spec, bind, first};
 use DemoAction::*;
 
 /// A running device, and what the demo panel can do to it.
@@ -23,12 +25,18 @@ pub trait Station: Send {
     fn act(&self, action: DemoAction);
     /// Moves the machine by half a second.
     fn turn(&self, _step: u32) {}
+    /// Where the program comes over a protocol of its own.
+    fn program_port(&self) -> Option<u16> {
+        None
+    }
 }
 
 const FULL: &[DemoAction] = &[Run, Stop, Fault, Clear, EditProgram, Disconnect, Connect];
 /// For a device whose driver cannot notice another program.
 const UNNOTICED: &[DemoAction] = &[Run, Stop, Fault, Clear, Disconnect, Connect];
 const QUIET: &[DemoAction] = &[EditProgram, Disconnect, Connect];
+/// For a device without RUN and STOP.
+const GADGET: &[DemoAction] = &[Fault, Clear, EditProgram, Disconnect, Connect];
 
 /// What differs between the simulators.
 trait Machine: Wire {
@@ -78,8 +86,58 @@ pub async fn launch(spec: &Spec) -> io::Result<Option<(Box<dyn Station>, u16)>> 
         "umas" => start!(capper),
         "delta-dvp" => start!(labeller),
         "weintek" => start!(MapDevice::weintek),
+        "shelly" => start!(cabinet_fan),
         _ => None,
     })
+}
+
+/// A controller that shows its state in registers and keeps its program in files.
+pub struct WithFiles {
+    state: Sim<MapDevice>,
+    files: FtpSim,
+}
+
+pub async fn with_files(spec: &Spec, certificate: &str, key: &str) -> io::Result<(WithFiles, u16)> {
+    let state = bind(spec.host, 502, MapDevice::m241, Sim::tcp).await?;
+    let files = first(spec.host, 21, async |addr| {
+        let device = FtpDevice::m241(certificate, key)?;
+        {
+            let mut state = device.state();
+            (state.user, state.password) = (FILES_ACCOUNT.0.into(), FILES_ACCOUNT.1.into());
+        }
+        FtpSim::start(addr, device).await
+    })
+    .await?;
+    let port = state.addr.port();
+    Ok((WithFiles { state, files }, port))
+}
+
+impl Station for WithFiles {
+    fn behave(&self, behavior: Behavior) {
+        self.state.set_behavior(behavior);
+        self.files.set_behavior(behavior);
+    }
+
+    fn actions(&self) -> &'static [DemoAction] {
+        FULL
+    }
+
+    fn act(&self, action: DemoAction) {
+        self.state.device.act(action);
+        if action == EditProgram {
+            let path = "/usr/App/Application.app";
+            let mut program = (self.files.device.state().files)
+                .get(path)
+                .map(|f| f.bytes.clone())
+                .unwrap_or_default();
+            program.push(0);
+            self.files.device.edit_file(path, &program);
+        }
+    }
+
+    fn program_port(&self) -> Option<u16> {
+        Some(self.files.addr.port())
+    }
 }
 
 fn capper() -> ModiconCpu {
@@ -87,6 +145,16 @@ fn capper() -> ModiconCpu {
     plc.name = "BMX P34 2020".into();
     plc.state.lock().unwrap().project = "Kapaklama".into();
     plc
+}
+
+/// A relay on the rail that runs the fan of a cabinet.
+fn cabinet_fan() -> Shelly {
+    let mut fan = shelly::Device::fan_relay(None);
+    fan.id = "shellypro1pm-441793a1b2c4";
+    fan.model = "SPSW-201PE16EU";
+    fan.application = "Pro1PM";
+    fan.moving = true;
+    Shelly::new(fan)
 }
 
 /// A DVP32ES2 with its 16 inputs and 16 outputs.
@@ -148,6 +216,20 @@ impl Machine for MelsecCpu {
         };
         spread(&mut s.x, inputs);
         spread(&mut s.y, outputs);
+    }
+}
+
+impl Machine for Shelly {
+    fn actions(&self) -> &'static [DemoAction] {
+        GADGET
+    }
+
+    fn act(&self, action: DemoAction) {
+        self.with(|fan| match action {
+            Fault => fan.overheat(),
+            EditProgram => fan.scripts[0].code.push_str("// Yeni ayar\n"),
+            _ => fan.recover(),
+        });
     }
 }
 
@@ -262,10 +344,15 @@ impl Machine for MapDevice {
     }
 
     fn act(&self, action: DemoAction) {
-        match action {
-            EditProgram => self.edit_program(),
+        match (self.family, action) {
+            (_, EditProgram) => self.edit_program(),
+            // State, stored program, cause of the last stop and last error of the program: the
+            // switch at the front, and a division by zero.
+            (MapFamily::M2x1, Stop) => self.set(60_012, &[1, 0xFFFF, 0x0C, 0]),
+            (MapFamily::M2x1, Fault) => self.set(60_012, &[4, 0xFFFF, 3, 0x0102]),
+            (MapFamily::M2x1, _) => self.set(60_012, &[2, 0xFFFF, 4, 0]),
             // Of a DVP: M1000 is on in RUN, M1065 tells a syntax error.
-            Run | Stop => self.set_coil(0x0BE8, action == Run),
+            (_, Run | Stop) => self.set_coil(0x0BE8, action == Run),
             _ => self.set_coil(0x0C29, action == Fault),
         }
     }

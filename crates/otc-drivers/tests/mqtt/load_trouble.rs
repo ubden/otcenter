@@ -114,6 +114,20 @@ async fn a_board_that_is_not_as_the_gates_saw_it_gets_no_job() {
         plant.node.set(|s| *s = start.clone());
     }
 
+    // The job is right, but a spare board with the same name has taken the place.
+    let order = plant.order();
+    let changes: [(Change, Stopped); 2] = [
+        (|s| s.mac = "34:85:18:00:11:99", Stopped::OtherBoard),
+        (|s| s.mac = "ESP_001122", Stopped::Unreadable),
+    ];
+    for (change, why) in changes {
+        plant.node.set(change);
+        pause(300).await;
+        let answer = offer(&plant, &hasty(&plant), &order, &seen).await;
+        assert_eq!(answer.err(), Some(why));
+        plant.node.set(|s| *s = start.clone());
+    }
+
     let mut late = plant.job();
     late.until = in_seconds(-1);
     let answer = offer(&plant, &hasty(&plant), &plant.sign(late), &seen).await;
@@ -221,14 +235,20 @@ async fn another_program_or_another_board_after_the_restart() {
 }
 
 #[tokio::test]
-async fn the_program_changes_between_the_offer_and_the_restart() {
-    let plant = Plant::filling().await;
-    let ready = ready(&plant).await;
-    plant.node.set(|s| s.elf = "77".repeat(32));
-    pause(300).await;
-    let stopped = ready.restart(&permit()).await.err();
-    assert_eq!(stopped, Some(Stopped::ProgramChanged));
-    assert_eq!(published(&plant.broker).len(), 1);
+async fn the_program_or_the_board_changes_between_the_offer_and_the_restart() {
+    let changes: [(Change, Stopped); 2] = [
+        (|s| s.elf = "77".repeat(32), Stopped::ProgramChanged),
+        (|s| s.mac = "34:85:18:00:11:99", Stopped::OtherBoard),
+    ];
+    for (change, why) in changes {
+        let plant = Plant::filling().await;
+        let ready = ready(&plant).await;
+        plant.node.set(change);
+        pause(300).await;
+        let stopped = ready.restart(&permit()).await.err();
+        assert_eq!(stopped, Some(why));
+        assert_eq!(published(&plant.broker).len(), 1);
+    }
 }
 
 #[tokio::test]

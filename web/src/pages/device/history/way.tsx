@@ -22,7 +22,7 @@ export function wayOf(driver: DriverInfo | undefined): Way {
 /** Undefined until the drivers are known. */
 export function useWay(device: Device) {
   const drivers = useDrivers().data
-  return drivers && wayOf(drivers.find((d) => d.id === device.driver))
+  return drivers && wayOf(drivers.find((d) => d.id === (device.program?.driver ?? device.driver)))
 }
 
 /** Another program than the stored one is in the device: `sure`, or only a sign of it. */

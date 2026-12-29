@@ -14,8 +14,6 @@ pub const FORMAT: &str = "espprogram";
 /// The largest file that is loaded. The flash memory of nearly all boards is smaller.
 const LARGEST: u64 = 16 << 20;
 const ESP8266: &str = "esp8266";
-/// The generation whose old header field holds the minor and not the major revision.
-const ESP32C3: &str = "esp32c3";
 
 /// A program that can be loaded into a board.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -58,6 +56,11 @@ pub fn choose(files: Vec<VersionFile>) -> ApiResult<VersionFile> {
 pub fn examine(bytes: &[u8], of: &Version, file: VersionFile) -> ApiResult<LoadProgram> {
     let found = esp::program(bytes).map_err(|e| doubt("load_damaged", e))?;
     let (project, version, elf) = if found.chip == ESP8266 {
+        // Only the CRC tells a whole program from a start program or a file that was cut, and
+        // this chip has no way back from either.
+        if !found.hash_checked {
+            return Err(doubt("load_unnamed", &file.path));
+        }
         // Such a file carries no names, and the board reports the hash of the whole file.
         let name = file.path.rsplit('/').next().unwrap_or_default();
         let name = name.strip_suffix(".bin").unwrap_or(name);
@@ -67,14 +70,13 @@ pub fn examine(bytes: &[u8], of: &Version, file: VersionFile) -> ApiResult<LoadP
         let d = named.ok_or_else(|| doubt("load_unnamed", &file.path))?;
         (d.project, d.version, d.elf_sha256)
     };
-    let (lowest, highest) = revisions(&found.chip, bytes);
     Ok(LoadProgram {
         file: file.path,
         size: file.size,
         sha256: file.sha256,
         chip: found.chip,
-        lowest,
-        highest,
+        lowest: found.lowest,
+        highest: found.highest,
         project,
         version,
         elf,
@@ -89,21 +91,6 @@ pub fn mark(bytes: &[u8]) -> Option<String> {
     }
     let elf = found.description?.elf_sha256;
     (!elf.is_empty()).then_some(elf)
-}
-
-/// `min_chip_rev_full` and `max_chip_rev_full` of `esp_image_header_t`. Programs from before
-/// these fields only have `min_chip_rev`.
-fn revisions(chip: &str, bytes: &[u8]) -> (u16, Option<u16>) {
-    let Some(header) = bytes.get(..0x13).filter(|_| chip != ESP8266) else {
-        return (0, None);
-    };
-    let number = |at: usize| u16::from_le_bytes([header[at], header[at + 1]]);
-    let old = u16::from(header[0x0E]) * if chip == ESP32C3 { 1 } else { 100 };
-    let lowest = Some(number(0x0F)).filter(|n| *n > 0).unwrap_or(old);
-    (
-        lowest,
-        Some(number(0x11)).filter(|n| !matches!(n, 0 | 0xFFFF)),
-    )
 }
 
 fn named(revision: u16) -> String {
@@ -225,10 +212,11 @@ mod tests {
         assert_eq!((&p.elf, p.highest), (&sha256_hex(&small), None));
         assert_eq!(mark(&small), Some(p.elf));
 
-        let mut broken = bytes;
-        broken[900] ^= 1;
-        assert_eq!(read(&broken).unwrap_err().code, "load_damaged");
-        assert_eq!(mark(&broken), None);
+        for mut broken in [bytes, small] {
+            broken.truncate(broken.len() - 16);
+            assert_eq!(read(&broken).unwrap_err().code, "load_damaged");
+            assert_eq!(mark(&broken), None);
+        }
     }
 
     #[test]
@@ -240,20 +228,9 @@ mod tests {
         };
         let bytes = program_file("esp32", (0, 0), &program, 4000);
         assert_eq!(read(&bytes).unwrap_err().code, "load_unnamed");
-    }
-
-    #[test]
-    fn revisions_come_from_the_new_fields_or_the_old_one() {
-        let mut header = [0; 0x18];
-        assert_eq!(revisions("esp32", &header), (0, None));
-        header[0x0E] = 3;
-        assert_eq!(revisions("esp32", &header), (300, None));
-        assert_eq!(revisions("esp32c3", &header), (3, None));
-        assert_eq!(revisions("esp8266", &header), (0, None));
-        header[0x0F..0x13].copy_from_slice(&[0x2D, 0x01, 0xFF, 0xFF]);
-        assert_eq!(revisions("esp32", &header), (301, None));
-        header[0x11..0x13].copy_from_slice(&[0x8F, 0x01]);
-        assert_eq!(revisions("esp32", &header), (301, Some(399)));
+        // The start program of an ESP8266, without the program proper.
+        let small = built("esp8266", (0, 0));
+        assert_eq!(read(&small[..0x1000]).unwrap_err().code, "load_unnamed");
     }
 
     #[test]

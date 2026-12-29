@@ -76,6 +76,42 @@ async fn bad_connections_fail_cleanly() {
     }
 }
 
+/// Whoever has answered did let us in: the hint at a lock would send the user astray.
+#[tokio::test]
+async fn a_later_hang_up_is_not_blamed_on_a_lock() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let ep = endpoint(listener.local_addr().unwrap().port());
+    let peer = tokio::spawn(async move {
+        let mut stream = listener.accept().await.unwrap().0;
+        stream.read_exact(&mut [0; 10]).await.unwrap();
+        let answer = frames::numbered(1, frames::IDENT_ANSWER);
+        stream.write_all(&answer).await.unwrap();
+        stream.read_exact(&mut [0; 11]).await.unwrap();
+    });
+    let e = UmasDriver.identify(&ep).await.unwrap_err().to_string();
+    assert!(e.contains("closed") && !e.contains("Enforced"), "{e}");
+    peer.await.unwrap();
+}
+
+/// The time applies to the whole request, not to every byte that drips in.
+#[tokio::test]
+async fn a_dripping_answer_ends_in_time() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let ep = endpoint(listener.local_addr().unwrap().port());
+    let pause = ep.timeout / 8;
+    tokio::spawn(async move {
+        let mut stream = listener.accept().await.unwrap().0;
+        for byte in frames::numbered(1, frames::STATUS_ANSWER) {
+            let _ = stream.write_all(&[byte]).await;
+            tokio::time::sleep(pause).await;
+        }
+    });
+    let started = std::time::Instant::now();
+    assert_eq!(UmasDriver.health(&ep).await, Err(DriverError::Timeout));
+    // The answer needs ten times as long.
+    assert!(started.elapsed() < ep.timeout * 3);
+}
+
 #[tokio::test]
 async fn answers_that_do_not_fit_are_not_taken() {
     let request = frames::numbered(1, "00 00 00 00 00 04 00 5A 00 04");

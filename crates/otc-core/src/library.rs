@@ -19,6 +19,7 @@ pub enum DeviceClass {
     RemoteIo,
     /// ESP and other boards that run one program without an operating system.
     Microcontroller,
+    Sensor,
     /// Raspberry Pi and other boards with an operating system.
     SingleBoard,
 }

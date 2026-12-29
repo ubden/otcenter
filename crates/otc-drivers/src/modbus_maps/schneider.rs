@@ -11,7 +11,7 @@ use super::{
     profile::Profile,
     schneider_text::*,
     state::{State, Words, hex, is_blank, low_first, optional, wide},
-    wire::{MapClient, introduce},
+    wire::{MapClient, Name, introduce},
 };
 use crate::net;
 
@@ -99,8 +99,8 @@ async fn plc_words(c: &mut MapClient) -> Checked<[u16; 16]> {
 }
 
 async fn open(ep: &Endpoint, profile: &'static Profile) -> Checked<Plc> {
-    let (mut client, id) = introduce(ep, profile).await?;
-    let id = id.unwrap_or_default();
+    let (mut client, name) = introduce(ep, profile).await?;
+    let id = name.identity();
     let words = plc_words(&mut client).await?;
     Ok(Plc {
         family: Family::of(&id, words[1]),
@@ -158,7 +158,9 @@ pub async fn m2x1_identify(ep: &Endpoint, profile: &'static Profile) -> Checked<
                     .collect();
                 extra("mac", bytes.join(":"));
             }
-            id.name = net::text(&low_first(name));
+            if !is_blank(name) {
+                id.name = net::text(&low_first(name));
+            }
         }
     }
     Ok(id)
@@ -167,7 +169,7 @@ pub async fn m2x1_identify(ep: &Endpoint, profile: &'static Profile) -> Checked<
 pub async fn m2x1_health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> {
     let mut plc = open(ep, profile).await?;
     let mut state = State::default();
-    m2x1_mode(&mut state, &plc.words);
+    m2x1_mode(&mut state, &plc.words, plc.family.is_some());
     if let Some(faults) = optional(plc.client.registers::<4>(FAULTS).await)? {
         system_faults(&mut state, faults, plc.family.filter(|_| plc.ordered));
     }
@@ -197,18 +199,20 @@ pub async fn m2x1_health(ep: &Endpoint, profile: &'static Profile) -> Checked<St
     Ok(state)
 }
 
-fn m2x1_mode(state: &mut State, words: &[u16; 16]) {
+/// `known` says whether the controller has proven to be one of the three families. The
+/// vendor number alone would not do: an M221 gives 2 when it is stopped.
+fn m2x1_mode(state: &mut State, words: &[u16; 16], known: bool) {
     let [.., mode, boot, stop, error] = *words;
     let code = format!("%MW60012 = {mode}");
     state.mode = match mode {
-        0..=1 => RunMode::Stop,
-        2 => RunMode::Run,
-        4 => RunMode::Stop,
+        0 | 1 | 4 => RunMode::Stop,
+        2 if known => RunMode::Run,
         8 => RunMode::Pause,
         _ => RunMode::Unknown,
     };
     match mode {
         0 => state.add(Warning, code, NO_APPLICATION),
+        2 if !known => state.add(Info, code, RUN_OR_STOP),
         4 => state.add(Fault, code, HALT),
         8 => state.add(Warning, code, BREAKPOINT),
         _ => {}
@@ -303,30 +307,40 @@ pub async fn m2x1_fingerprint(ep: &Endpoint, profile: &'static Profile) -> Check
 }
 
 pub async fn m221_identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Identity> {
-    let (mut c, id) = introduce(ep, profile).await?;
-    if let Some(id) = id {
+    let (mut c, name) = introduce(ep, profile).await?;
+    let id = name.identity();
+    if id.order_code.is_some() {
         return Ok(id);
     }
     // Tells a controller without the function from one that does not answer at all.
     c.key::<1>(M221_MODE).await?;
-    Err(
-        DriverError::Unsupported("the controller does not answer Modbus function 43/14".into())
-            .into(),
+    Err(DriverError::Unsupported(
+        "the controller does not tell its model with Modbus function 43/14".into(),
     )
+    .into())
 }
 
 pub async fn m221_health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> {
-    let (mut c, _) = introduce(ep, profile).await?;
+    let (mut c, name) = introduce(ep, profile).await?;
     let [mode] = c.key(M221_MODE).await?;
+    // An M241, M251 or M262 always knows the function, so a refusal rules them out.
+    // Silence does not, and for them 2 is RUN.
+    let known = match name {
+        Name::Told(id) => id.order_code.is_some(),
+        Name::Refused => true,
+        Name::Silent => false,
+    };
     let mut state = State::default();
     let code = format!("%SW6 = {mode}");
     state.mode = match mode {
-        0 | 2 | 4 => RunMode::Stop,
+        0 | 4 => RunMode::Stop,
+        2 if known => RunMode::Stop,
         3 => RunMode::Run,
         _ => RunMode::Unknown,
     };
     match mode {
         0 => state.add(Warning, code, NO_APPLICATION),
+        2 if !known => state.add(Info, code, RUN_OR_STOP),
         4 => state.add(Fault, code, HALT),
         _ => {}
     }

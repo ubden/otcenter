@@ -14,9 +14,11 @@ import { raspberry } from './raspberry.ts'
 import { raspberryIndustrial } from './raspberry-industrial.ts'
 import { rockwell } from './rockwell.ts'
 import { schneider } from './schneider.ts'
+import { shelly } from './shelly.ts'
 import { siemensHmi } from './siemens-hmi.ts'
 import { siemensPlc } from './siemens-plc.ts'
 import { software } from './software.ts'
+import { sonoff } from './sonoff.ts'
 import { weintek } from './weintek.ts'
 
 export type { Lamps, PartKind, Terminals } from './kit.ts'
@@ -39,7 +41,9 @@ export const templates: Record<string, Template> = {
   ...esp,
   ...raspberry,
   ...raspberryIndustrial,
+  ...shelly,
   ...software,
+  ...sonoff,
 }
 
 /** Lamps of a healthy running device, for the library. */

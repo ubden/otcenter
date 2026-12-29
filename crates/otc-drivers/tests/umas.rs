@@ -99,13 +99,15 @@ async fn an_m340_is_identified() {
     // UMAS gives neither, and what looks like it is not certain.
     assert_eq!((id.serial, id.hardware), (None, None));
     let extra: Vec<_> = id.extra.iter().map(|(k, v)| (&k[..], &v[..])).collect();
+    // Everything behind the header, the session and the result.
+    let status = &frames::STATUS_ANSWER[30..];
     assert_eq!(
         extra,
         [
             ("memory_card", "BMXRMS008MP"),
             ("project_version", "0.0.1"),
             ("umas_02_bytes_12_19", "04 00 06 01 07 01 00 00"),
-            ("unverified_state", "stopped"),
+            ("umas_04", status),
         ]
     );
     assert_eq!(sim.seen(), [IDENT, PROJECT, STATUS, CARD]);
@@ -133,11 +135,16 @@ async fn no_mode_is_claimed_whatever_the_status_says() {
             assert_eq!(sim.seen(), [STATUS], "one small request");
         }
     }
-    // Shown for a field test, in words that nobody can take for a fact.
+    // The identity keeps the bytes for a field test, but no word that looks like a fact.
     let (sim, ep) = plc(ModiconCpu::m340()).await;
+    let stopped = UmasDriver.identify(&ep).await.unwrap();
     sim.device.state.lock().unwrap().running = true;
-    let id = UmasDriver.identify(&ep).await.unwrap();
-    assert_eq!(id.extra["unverified_state"], "running");
+    let running = UmasDriver.identify(&ep).await.unwrap();
+    assert_ne!(running.extra["umas_04"], stopped.extra["umas_04"]);
+    for id in [stopped, running] {
+        let text = format!("{id:?}").to_lowercase();
+        assert!(!text.contains("run") && !text.contains("stop"), "{text}");
+    }
 }
 
 /// The answer the simulator gives for an M580 has the layout of an M340, as open source
@@ -192,15 +199,11 @@ async fn a_layout_that_does_not_fit_is_not_interpreted() {
 
     let status = &hex(frames::STATUS_ANSWER)[10..];
     let project = &hex(frames::PROJECT_ANSWER)[10..];
-    // One byte more: the state counts from the end and would be another byte.
-    sim.device
-        .answer_once(0x04, &answer(&[status, &[0]].concat()));
     sim.device
         .answer_once(0x03, &answer(&[project, &[0]].concat()));
     let id = UmasDriver.identify(&ep).await.unwrap();
     assert_eq!(id.model.as_deref(), Some("BMX P34 20302"));
     assert_eq!(id.name, None);
-    assert!(!id.extra.contains_key("unverified_state"));
     assert!(
         id.extra["umas_03"].contains("05 08 00 00 2E"),
         "the bytes are kept"
@@ -210,8 +213,12 @@ async fn a_layout_that_does_not_fit_is_not_interpreted() {
     for (body, kind) in [
         (&status[..20], ErrorKind::Protocol),
         (
-            &[&[2, 0x86, 0x80, 3], &status[4..]].concat(),
+            &[&[2, 0x86, 0x80, 4], &status[4..]].concat(),
             ErrorKind::Unsupported,
+        ),
+        (
+            &[&[2, 0x86, 0x80, 255], &status[4..]].concat(),
+            ErrorKind::Protocol,
         ),
         (&[], ErrorKind::Protocol),
     ] {
@@ -247,8 +254,19 @@ async fn the_fingerprint_moves_with_the_project() {
     let first = UmasDriver.fingerprint(&ep).await.unwrap();
     assert_eq!(first.confidence, Confidence::Hint);
     assert_eq!(first.method, "umas-status-blocks+project-info");
-    assert_eq!(first.parts.len(), 10);
-    assert_eq!(first.parts["block0"], "EFBEADDE");
+    let names: Vec<_> = first.parts.keys().collect();
+    assert_eq!(
+        names,
+        [
+            "block3",
+            "block4",
+            "project_name",
+            "project_stamp1",
+            "project_stamp2",
+            "project_version"
+        ]
+    );
+    assert_eq!(first.parts["block3"], "BEBAFECA");
     assert_eq!(first.parts["project_stamp2"], "2017-05-10 13:48:53");
     assert_eq!(sim.seen(), [IDENT, STATUS, PROJECT]);
     assert_eq!(UmasDriver.fingerprint(&ep).await.unwrap(), first);
@@ -260,16 +278,30 @@ async fn the_fingerprint_moves_with_the_project() {
     }
     assert_eq!(UmasDriver.fingerprint(&ep).await.unwrap(), first);
 
-    for number in 0..6 {
+    // The other blocks may move while the program runs, for all that is known. The server
+    // compares the parts too, so nothing at all may differ.
+    for number in [0, 1, 2, 5] {
+        sim.device.edit_block(number, 0x1234_5678);
+    }
+    assert_eq!(UmasDriver.fingerprint(&ep).await.unwrap(), first);
+    for name in ["block3", "block4"] {
+        let number = usize::from(name.as_bytes()[5] - b'0');
         sim.device.edit_block(number, 0x1234_5678);
         let now = UmasDriver.fingerprint(&ep).await.unwrap();
-        assert_eq!(moved(&first, &now), [format!("block{number}")]);
-        assert_eq!(now.parts[&format!("block{number}")], "12345678");
-        // The other blocks may move while the program runs, for all that is known.
-        assert_eq!(now.value != first.value, matches!(number, 3 | 4));
-        let original = u32::from_str_radix(&first.parts[&format!("block{number}")], 16);
-        sim.device.edit_block(number, original.unwrap());
+        assert_eq!(moved(&first, &now), [name]);
+        assert_eq!(now.parts[name], "12345678");
+        assert_ne!(now.value, first.value);
+        sim.device.edit_block(number, 0xBEBA_FECA);
     }
+    assert_eq!(UmasDriver.fingerprint(&ep).await.unwrap(), first);
+
+    // Which of the two dates is that of the last change is not certain, so both count.
+    sim.device.state.lock().unwrap().stamps[0][1] += 1;
+    let now = UmasDriver.fingerprint(&ep).await.unwrap();
+    assert_eq!(moved(&first, &now), ["project_stamp1"]);
+    assert_ne!(now.value, first.value);
+    sim.device.state.lock().unwrap().stamps[0][1] -= 1;
+
     sim.device.save_project();
     let now = UmasDriver.fingerprint(&ep).await.unwrap();
     assert_eq!(moved(&first, &now), ["project_stamp2", "project_version"]);

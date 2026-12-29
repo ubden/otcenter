@@ -45,12 +45,10 @@ impl Answers {
             .ok_or_else(|| DriverError::Unsupported(format!("this CPU does not offer {method}")))
     }
 
-    /// For what is good to know but not worth failing for.
-    pub fn spare<T: DeserializeOwned>(&mut self, method: &'static str) -> DriverResult<Option<T>> {
-        match self.code(method) {
-            Some(_) => Ok(None),
-            None => self.take(method),
-        }
+    /// For what is good to know but not worth failing for, whether the CPU refuses it or
+    /// has a new form for it.
+    pub fn spare<T: DeserializeOwned>(&mut self, method: &'static str) -> Option<T> {
+        self.take(method).ok().flatten()
     }
 }
 
@@ -59,6 +57,12 @@ impl Answers {
 pub fn refusal(method: &str, code: i64) -> DriverError {
     let precondition = |why: &str| DriverError::Precondition(why.into());
     match code {
+        // The only question that needs neither an account nor a right.
+        DENIED if method == "Api.Browse" => DriverError::Protected(
+            "the device does not even say what it offers; something in front of its web server \
+             may turn requests down"
+                .into(),
+        ),
         DENIED => {
             let right = match method {
                 "Plc.CreateBackup" => BACKUP,

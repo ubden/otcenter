@@ -57,9 +57,10 @@ async fn permitted_commands_are_blocked_in_any_other_form() {
     let good = [IDENT, PROJECT, STATUS, CARD];
     let (sim, ep) = plc(ModiconCpu::m340()).await;
     let mut c = UmasClient::connect(&ep).await.unwrap();
-    let mut wrong = vec![vec![0x5A; 65_536], vec![0; 65_538]];
-    // A length that would wrap around to the one of a permitted request.
-    wrong.push([IDENT, &[0; 65_536]].concat());
+    // Lengths that do not fit their field, among them the one of a permitted request.
+    let mut wrong: Vec<_> = (65_530..65_545)
+        .map(|len| [STATUS, &vec![0; len - STATUS.len()]].concat())
+        .collect();
     for request in good {
         wrong.extend((0..request.len()).map(|n| request[..n].to_vec()));
         wrong.extend((0..=255).map(|extra| [request, &[extra]].concat()));

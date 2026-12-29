@@ -1,5 +1,5 @@
 import type { Entry } from '../../../api/queries'
-import type { Job } from '../../../api/types'
+import type { Job, LoadLook } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { cx } from '../../../ui/base'
 import { DeviceArt } from '../../../ui/device'
@@ -18,7 +18,7 @@ export function BoardStage({
   old,
   next,
   job,
-  seen,
+  look,
 }: {
   entry: Entry | undefined
   device: string
@@ -26,9 +26,9 @@ export function BoardStage({
   next: Named
   job: Job | undefined
   /** The board has just said what it runs. */
-  seen: boolean
+  look: LoadLook | undefined
 }) {
-  const [first, second] = halvesOf(job, seen)
+  const [first, second] = halvesOf(job, look)
   const share = job?.total ? job.done / job.total : 0
   return (
     <div className="flex flex-1 flex-col justify-center gap-7 px-6 py-6 max-md:gap-0 max-md:py-4">

@@ -7,7 +7,10 @@ use std::{
     time::{Duration, Instant},
 };
 
-use otc_core::{Capture, DriverError, DriverResult, ErrorKind, Fingerprint, Progress, Severity};
+use otc_core::{
+    Access, Capability, Capture, DriverError, DriverResult, ErrorKind, Fingerprint, Function,
+    Progress, Severity,
+};
 use otc_store::{
     Job, JobKind, JobState, Reason, device, jobs, new_id, note_failure, note_success, now_ms,
     save_job,
@@ -120,8 +123,16 @@ pub async fn start_backup(
 ) -> ApiResult<Job> {
     let id = device_id.to_string();
     let d = app.db.run(move |c| device(c, &id)).await?;
-    // Says at once when the device has no driver or address.
-    app.endpoint(&d).await?;
+    // Says at once when the device has no driver or address, or a driver without programs.
+    // The complete backup of a CPU contains its program, too.
+    let (driver, _) = app.program_endpoint(&d).await?;
+    let gives = |c: &Capability| {
+        matches!(c.function, Function::ProgramRead | Function::Image)
+            && c.access == Access::Automatic
+    };
+    if !driver.info().capabilities.iter().any(gives) {
+        return Err(ApiError::conflict("program_not_read"));
+    }
     let job = queued(JobKind::Backup, device_id, reason, actor);
     let (app, device_id, note) = (app.clone(), device_id.to_string(), note.to_string());
     // Runs on its own: a browser that goes away in the middle must not leave the device busy.
@@ -191,7 +202,7 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
     let _guard = lock.lock().await;
     let id = device_id.to_string();
     let d = app.db.run(move |c| device(c, &id)).await?;
-    let (driver, ep) = app.endpoint(&d).await?;
+    let (driver, ep) = app.program_endpoint(&d).await?;
     let started = app.jobs.change(device_id, |j| j.state = JobState::Running);
     let Some(job) = started else {
         return Err(Failure::Own("the job is gone".into()));

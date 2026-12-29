@@ -63,7 +63,8 @@ export const Entry = memo(function Entry(props: EntryProps) {
   const line = 'absolute w-0.5 -translate-x-1/2'
   // Above the newest version the device leads on to now; a project has nothing newer.
   const upper = newest && v.stream === 'project' ? NODE : 0
-  const mapped = !!places && places.keys.length > 1 && nature !== 'first'
+  // Where a version can be loaded, the button takes the place of the map.
+  const mapped = !onLoad && !!places && places.keys.length > 1 && nature !== 'first'
   const chosen = choice === 'alone' || choice === 'newer' || choice === 'older'
 
   return (
@@ -125,8 +126,7 @@ export const Entry = memo(function Entry(props: EntryProps) {
           viewTransition
           className={cx(
             'mb-1 grid min-w-0 flex-1 basis-72 gap-x-8 gap-y-2 rounded-xl px-3 py-2.5 transition-colors hover:bg-raised focus-visible:-outline-offset-2',
-            // Beside the button for loading there is no room for an empty column.
-            (mapped || !onLoad) && 'md:grid-cols-[minmax(0,1fr)_232px]',
+            !onLoad && 'md:grid-cols-[minmax(0,1fr)_232px]',
             choice === 'other' && 'opacity-55',
           )}
         >

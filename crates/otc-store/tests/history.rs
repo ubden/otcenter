@@ -29,6 +29,7 @@ fn plant() -> Plant {
                 options: Default::default(),
                 username: String::new(),
                 poll_seconds: 15,
+                program: None,
             };
             Ok(create_device(c, &input)?.id)
         })

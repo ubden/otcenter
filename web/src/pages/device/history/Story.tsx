@@ -73,7 +73,6 @@ export function Story({
     <section aria-label={t('versions')}>
       {moments.length > 1 && <LifeStrip moments={moments} streams={streams} chosen={chosen} onPick={goTo} />}
       <PlaceTip className={cx(moments.length > 1 && 'mt-6')}>
-        {/* Beside the buttons for loading the maps have no column of their own. */}
         {!onLoad && streams.some((s) => (places[s]?.keys.length ?? 0) > 1) && moments.length > 1 && (
           <p className="mr-3 ml-auto text-[13px] text-ink-2 max-md:hidden" style={{ width: MAP_WIDTH }}>
             {t('parts')}

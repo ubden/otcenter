@@ -3,7 +3,7 @@
 
 use axum::{body::Bytes, http::StatusCode};
 use otc_core::{DriverError, Endpoint};
-use otc_drivers::mqtt::load::{self, Running, can_return};
+use otc_drivers::mqtt::load::{self, Running, can_return, is_mac};
 use otc_store::{
     Device, RunningProgram, StoreError, Version, board_mac, device, files_of_format, note_board,
     note_program, running_program, version, version_files,
@@ -312,6 +312,8 @@ pub async fn seen(
     let Ok(board) = load::running(endpoint).await else {
         return Ok(());
     };
+    // Another driver, which the device had before, may have noted something else as its
+    // serial number.
     let before = before.filter(|serial| is_mac(serial));
     let (id, mac) = (d.id.clone(), before.unwrap_or_else(|| board.mac.clone()));
     let recorded = app.db.run(move |c| note_board(c, &id, &mac)).await?;
@@ -325,13 +327,6 @@ pub async fn seen(
     settle(app, &d.id, Some(&board.elf), holder).await
 }
 
-/// Another driver, which the device had before, may have noted something else as its serial
-/// number.
-fn is_mac(serial: &str) -> bool {
-    let pair = |p: &str| p.len() == 2 && p.bytes().all(|b| b.is_ascii_hexdigit());
-    serial.split(':').count() == 6 && serial.split(':').all(pair)
-}
-
 /// A new version may hold the program that a board has been running all the time.
 pub async fn look_again(app: &App, device_id: &str) -> ApiResult<()> {
     let known = running(app, device_id).await?;
@@ -340,22 +335,4 @@ pub async fn look_again(app: &App, device_id: &str) -> ApiResult<()> {
     };
     let holder = holder(app, device_id, &elf).await?;
     settle(app, device_id, Some(&elf), holder).await
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn only_a_mac_address_is_taken_over_from_monitoring() {
-        assert!(is_mac("34:85:18:00:11:22"));
-        for other in [
-            "",
-            "S C-X4U421302009",
-            "34:85:18:00:11",
-            "34:85:18:00:11:2x",
-        ] {
-            assert!(!is_mac(other), "{other}");
-        }
-    }
 }

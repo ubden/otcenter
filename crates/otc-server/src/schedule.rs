@@ -68,7 +68,7 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
         .collect();
     let slot = last_daily(&ZonedDateTime::now(), policy.daily_at);
     for d in list.iter().filter(|d| online.contains(&d.id)) {
-        let Some(driver) = d.driver.as_deref().and_then(otc_drivers::by_id) else {
+        let Some(driver) = d.program_driver().and_then(otc_drivers::by_id) else {
             continue;
         };
         let Some(state) = states.iter().find(|s| s.device_id == d.id) else {
@@ -154,7 +154,7 @@ async fn look(app: App, driver: Arc<dyn Driver>, d: Device) {
             Ok(backup_state(c, &id)?.fingerprint)
         })
         .await;
-    let (Ok(Some(known)), Ok((_, ep))) = (known, app.endpoint(&d).await) else {
+    let (Ok(Some(known)), Ok((_, ep))) = (known, app.program_endpoint(&d).await) else {
         return;
     };
     // A failure here is a matter for monitoring, which reports it.
@@ -176,7 +176,7 @@ async fn notice(app: App, driver: Arc<dyn Driver>, d: Device, silent: Silent) {
     let Some(guard) = turn(&app, &d.id).await else {
         return;
     };
-    let Ok((_, ep)) = app.endpoint(&d).await else {
+    let Ok((_, ep)) = app.program_endpoint(&d).await else {
         return;
     };
     let print = driver.fingerprint(&ep).await;
