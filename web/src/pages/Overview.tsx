@@ -1,14 +1,13 @@
-import { ArrowRight } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { useAreas, useBackups, useDevices, useEvents, useLibrary, useStatuses } from '../api/queries'
-import type { Event } from '../api/types'
 import { type Key, useI18n } from '../i18n'
-import { Button, cx, Empty } from '../ui/base'
+import { Button, cx, Empty, Heading } from '../ui/base'
 import { DeviceArt, Mark, type Shown, STATE_COLOR, shown, URGENCY } from '../ui/device'
 import { PageHead } from '../ui/Shell'
+import { DISPLAY } from '../ui/stage'
+import { Timeline } from '../ui/Timeline'
 import { backupOf } from './device/HistoryTab'
-import { eventMark } from './Events'
 import { type Row, Stage } from './overview/Stage'
 
 const HEADLINES = ['fault', 'offline', 'warning'] as const
@@ -60,7 +59,7 @@ export function Overview() {
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <div>
             <p className="text-ink-2">{plant?.name}</p>
-            <h1 className="mt-1 max-w-3xl text-[clamp(28px,3.6vw,46px)] leading-[1.08] font-[620] tracking-[-0.028em] [font-stretch:112%]">
+            <h1 className={cx('mt-1 max-w-3xl', DISPLAY)}>
               {worst ? t(count(worst) === 1 ? `hl_${worst}_one` : `hl_${worst}`, { n: count(worst) }) : t('hl_ok')}
             </h1>
           </div>
@@ -85,27 +84,12 @@ export function Overview() {
           {attention.length > 0 && <Attention rows={attention} />}
           <Programs rows={rows} />
         </div>
-        <Timeline events={events} />
+        <section className="min-w-0">
+          <Heading to="/olaylar">{t('overview_events')}</Heading>
+          <Timeline events={events} />
+        </section>
       </div>
     </>
-  )
-}
-
-const Heading = ({ children, to }: { children: string; to?: string }) => {
-  const { t } = useI18n()
-  return (
-    <div className="mb-4 flex items-baseline justify-between gap-4">
-      <h2 className="text-lg font-semibold">{children}</h2>
-      {to && (
-        <Link
-          to={to}
-          className="group inline-flex items-center gap-1 text-[13px] font-medium text-ink-2 hover:text-ink"
-        >
-          {t('show_all')}
-          <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-        </Link>
-      )}
-    </div>
   )
 }
 
@@ -213,51 +197,6 @@ function Programs({ rows }: { rows: Row[] }) {
             </li>
           ))}
       </ul>
-    </section>
-  )
-}
-
-function Timeline({ events }: { events: Event[] }) {
-  const { t, ago, when, event } = useI18n()
-  const devices = useDevices().data
-  return (
-    <section className="min-w-0">
-      <Heading to="/olaylar">{t('overview_events')}</Heading>
-      {events.length ? (
-        <ol className="relative before:absolute before:inset-y-3 before:left-[6.5px] before:w-px before:bg-line">
-          {events.map((e) => {
-            const device = devices?.find((d) => d.id === e.device_id)
-            return (
-              <li key={e.id} className="relative flex gap-4 pb-5 last:pb-0">
-                <span className="z-10 mt-0.5 h-5 shrink-0 bg-sheet py-[3px]">
-                  <Mark c={eventMark(e)} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="flex items-baseline justify-between gap-3">
-                    {device ? (
-                      <Link to={`/cihaz/${device.id}`} className="truncate font-medium hover:underline">
-                        {device.name}
-                      </Link>
-                    ) : (
-                      <span className="font-medium">OTCenter</span>
-                    )}
-                    <time
-                      dateTime={new Date(e.at).toISOString()}
-                      title={when(e.at)}
-                      className="shrink-0 text-[13px] text-ink-3 tabular-nums"
-                    >
-                      {ago(e.at)}
-                    </time>
-                  </p>
-                  <p className="text-ink-2">{event(e)}</p>
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-      ) : (
-        <p className="text-ink-2">{t('events_none')}</p>
-      )}
     </section>
   )
 }

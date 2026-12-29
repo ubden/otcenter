@@ -44,6 +44,38 @@ export interface Style {
   opacity?: number
 }
 
+/** What a person can point at on a drawing. */
+export type PartKind =
+  | 'lamp'
+  | 'screen'
+  | 'display'
+  | 'ethernet'
+  | 'serial'
+  | 'usb_a'
+  | 'usb_b'
+  | 'usb_mini'
+  | 'usb_micro'
+  | 'usb_c'
+  | 'card'
+  | 'terminals'
+
+let marked = false
+
+/** Lets `draw` name the parts of its drawing. Drawings used as images go without, to stay small. */
+export function withParts(draw: () => string): string {
+  marked = true
+  try {
+    return draw()
+  } finally {
+    marked = false
+  }
+}
+
+const part = (kind: PartKind, art: string, name = '', lit?: boolean) =>
+  marked
+    ? `<g data-part="${kind}"${name ? ` data-name="${esc(name)}"` : ''}${lit === undefined ? '' : ` data-lit="${Number(lit)}"`}>${art}</g>`
+    : art
+
 const paint = ({ fill = 'none', stroke, sw = 0.4, opacity }: Style) =>
   `fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${n(sw)}"` : ''}${opacity === undefined ? '' : ` opacity="${opacity}"`}`
 
@@ -137,21 +169,29 @@ export interface LedStyle {
   h?: number
   /** Colour of the unlit lens. */
   off?: string
+  /** Text printed next to it. */
+  name?: string
 }
 
 export function led(x: number, y: number, lit: boolean, color: keyof typeof LED, s: LedStyle = {}) {
-  const { r = 0.9, w, h, off = '#5B646B' } = s
+  const { r = 0.9, w, h, off = '#5B646B', name } = s
   const c = LED[color]
   if (w && h) {
-    return (
+    return part(
+      'lamp',
       (lit ? box(x - w / 2 - 0.9, y - h / 2 - 0.9, w + 1.8, h + 1.8, { fill: c, r: 1, opacity: 0.32 }) : '') +
-      box(x - w / 2, y - h / 2, w, h, { fill: lit ? c : off, r: 0.3, stroke: '#000000', sw: 0.15 })
+        box(x - w / 2, y - h / 2, w, h, { fill: lit ? c : off, r: 0.3, stroke: '#000000', sw: 0.15 }),
+      name,
+      lit,
     )
   }
-  return (
+  return part(
+    'lamp',
     (lit ? disc(x, y, r * 2.1, { fill: c, opacity: 0.32 }) : '') +
-    disc(x, y, r, { fill: lit ? c : off, stroke: '#000000', sw: 0.15 }) +
-    disc(x - r * 0.3, y - r * 0.3, r * 0.3, { fill: '#FFFFFF', opacity: lit ? 0.85 : 0.25 })
+      disc(x, y, r, { fill: lit ? c : off, stroke: '#000000', sw: 0.15 }) +
+      disc(x - r * 0.3, y - r * 0.3, r * 0.3, { fill: '#FFFFFF', opacity: lit ? 0.85 : 0.25 }),
+    name,
+    lit,
   )
 }
 
@@ -170,7 +210,7 @@ export function ledColumn(
       const cy = y + i * pitch
       const tx = side === 'right' ? x + gap : x - gap
       return (
-        led(x, cy, lit, color, s) +
+        led(x, cy, lit, color, { ...s, name }) +
         label(tx, cy + size * 0.35, name, { ...s, size, anchor: side === 'right' ? 'start' : 'end' })
       )
     })
@@ -195,7 +235,10 @@ export function rj45(
     each(8, (i) => box(w * 0.22 + i * ((w * 0.56) / 7.4), h * 0.1, w * 0.035, h * 0.2, { fill: '#C9A24A' })) +
     box(w * 0.03, h * 0.78, w * 0.16, h * 0.14, { fill: link ? LED.green : '#59636A' }) +
     box(w * 0.81, h * 0.78, w * 0.16, h * 0.14, { fill: link ? LED.yellow : '#59636A' })
-  return flip ? `<g transform="translate(${n(x)} ${n(y + h)}) scale(1 -1)">${art}</g>` : group(x, y, art)
+  return part(
+    'ethernet',
+    flip ? `<g transform="translate(${n(x)} ${n(y + h)}) scale(1 -1)">${art}</g>` : group(x, y, art),
+  )
 }
 
 /** D-sub socket seen from the front; `pins` is 9, 15 or 25. Length 31 mm for 9 pins. */
@@ -221,7 +264,7 @@ export function dsub(x: number, y: number, pins = 9, s: { vertical?: boolean; le
     row(top, H / 2 - 1.4 * k) +
     row(pins - top, H / 2 + 1.4 * k) +
     each(2, (i) => disc(i ? L - 3.3 * k : 3.3 * k, H / 2, 1.7 * k, { fill: '#8C959B', stroke: '#000000', sw: 0.2 }))
-  return s.vertical ? group(x + H, y, art, 90) : group(x, y, art)
+  return part('serial', s.vertical ? group(x + H, y, art, 90) : group(x, y, art))
 }
 
 /** USB sockets: type A 13 by 5.6, B 12 by 11, mini and micro 7.5 by 3, C 9 by 3.3. */
@@ -236,7 +279,7 @@ export function usb(x: number, y: number, kind: 'a' | 'b' | 'mini' | 'micro' | '
       : box(w * 0.16, h * (kind === 'a' ? 0.52 : 0.42), w * 0.68, h * (kind === 'a' ? 0.24 : 0.16), {
           fill: '#DDE2E5',
         }))
-  return vertical ? group(x + h, y, art, 90) : group(x, y, art)
+  return part(`usb_${kind}`, vertical ? group(x + h, y, art, 90) : group(x, y, art))
 }
 
 /** Memory card slot. SD is 26 wide, microSD 13, CF 44. */
@@ -246,7 +289,7 @@ export function cardSlot(x: number, y: number, s: { w?: number; h?: number; name
     box(0, 0, w, h, { fill: '#0C0F11', r: 0.5, stroke: '#8A939A', sw: 0.3 }) +
     box(w * 0.34, h * 0.35, w * 0.32, h * 0.3, { fill: '#3B4349' }) +
     (name ? label(w / 2, -1, name, { size: 2.2, anchor: 'middle', color: '#C9D0D5' }) : '')
-  return s.vertical ? group(x + h, y, art, 90) : group(x, y, art)
+  return part('card', s.vertical ? group(x + h, y, art, 90) : group(x, y, art), name)
 }
 
 export interface TerminalStyle {
@@ -305,21 +348,22 @@ export function terminals(x: number, y: number, count: number, s: TerminalStyle 
       disc(cx, y + height * 0.27, hole * 0.6, { fill: '#9AA3A9', stroke: '#000000', sw: 0.15 })
     )
   }
-  return (
+  return part(
+    'terminals',
     box(x, y, w, height, { fill: color, r: 0.5, stroke: '#000000', sw: 0.2 }) +
-    each(count, (i) => {
-      const cx = x + (i + 0.5) * pitch
-      const text = names?.[i] ?? ''
-      return (
-        one(cx) +
-        (i ? line(x + i * pitch, y + 0.6, x + i * pitch, y + height - 0.6, '#000000', 0.2, 0.35) : '') +
-        label(cx, nameSide === 'top' ? y - 0.9 : y + height + 2.1, text, {
-          size: Math.min(1.9, pitch * 0.45),
-          anchor: 'middle',
-          color: nameColor,
-        })
-      )
-    })
+      each(count, (i) => {
+        const cx = x + (i + 0.5) * pitch
+        const text = names?.[i] ?? ''
+        return (
+          one(cx) +
+          (i ? line(x + i * pitch, y + 0.6, x + i * pitch, y + height - 0.6, '#000000', 0.2, 0.35) : '') +
+          label(cx, nameSide === 'top' ? y - 0.9 : y + height + 2.1, text, {
+            size: Math.min(1.9, pitch * 0.45),
+            anchor: 'middle',
+            color: nameColor,
+          })
+        )
+      }),
   )
 }
 
@@ -393,21 +437,22 @@ export function lcd(
 ) {
   const { back = '#C8D8A8', ink = '#1D2A16' } = s
   const size = (h * 0.8) / Math.max(rows.length, 1)
-  return (
+  return part(
+    'display',
     recess(x - 0.8, y - 0.8, w + 1.6, h + 1.6) +
-    box(x, y, w, h, { fill: lit ? back : '#5E6A66', r: 0.4 }) +
-    (lit
-      ? rows
-          .map((t, i) =>
-            label(x + w * 0.05, y + h * 0.1 + size * (i + 0.78), t, {
-              size: size * 0.86,
-              color: ink,
-              mono: true,
-              max: w * 0.9,
-            }),
-          )
-          .join('')
-      : '')
+      box(x, y, w, h, { fill: lit ? back : '#5E6A66', r: 0.4 }) +
+      (lit
+        ? rows
+            .map((t, i) =>
+              label(x + w * 0.05, y + h * 0.1 + size * (i + 0.78), t, {
+                size: size * 0.86,
+                color: ink,
+                mono: true,
+                max: w * 0.9,
+              }),
+            )
+            .join('')
+        : ''),
   )
 }
 
@@ -424,12 +469,13 @@ export function screen(
   s: { mono?: boolean; accent?: string } = {},
 ) {
   if (!lit) {
-    return (
+    return part(
+      'screen',
       box(x, y, w, h, { fill: '#14181B' }) +
-      path(`M${n(x + w * 0.52)} ${n(y)}H${n(x + w * 0.78)}L${n(x + w * 0.46)} ${n(y + h)}H${n(x + w * 0.2)}Z`, {
-        fill: '#FFFFFF',
-        opacity: 0.045,
-      })
+        path(`M${n(x + w * 0.52)} ${n(y)}H${n(x + w * 0.78)}L${n(x + w * 0.46)} ${n(y + h)}H${n(x + w * 0.2)}Z`, {
+          fill: '#FFFFFF',
+          opacity: 0.045,
+        }),
     )
   }
   const back = s.mono ? '#C5D0B4' : '#DDE2E6'
@@ -446,34 +492,35 @@ export function screen(
     { length: 13 },
     (_, i) => `${n(x + w * (0.68 + 0.02 * i))} ${n(y + h * (0.48 - 0.09 * Math.sin(i * 0.9) - 0.006 * i))}`,
   )
-  return (
+  return part(
+    'screen',
     box(x, y, w, h, { fill: back }) +
-    box(x, y, w, h * 0.12, { fill: bar }) +
-    box(x + w * 0.03, y + h * 0.04, w * 0.2, h * 0.04, { fill: '#FFFFFF', opacity: 0.85 }) +
-    box(x + w * 0.86, y + h * 0.04, w * 0.11, h * 0.04, { fill: '#FFFFFF', opacity: 0.55 }) +
-    tank(x + w * 0.07, 0.7) +
-    tank(x + w * 0.37, 0.45) +
-    pipe(`M${n(x + w * 0.2)} ${n(y + h * 0.64)}H${n(x + w * 0.37)}`) +
-    pipe(`M${n(x + w * 0.5)} ${n(y + h * 0.4)}H${n(x + w * 0.56)}V${n(y + h * 0.72)}`) +
-    disc(x + w * 0.285, y + h * 0.64, 5.2 * u, { fill: '#F7F9FA', stroke: ink, sw: 0.9 * u }) +
-    path(
-      `M${n(x + w * 0.285 - 2.4 * u)} ${n(y + h * 0.64 - 3 * u)}L${n(x + w * 0.285 + 3.6 * u)} ${n(y + h * 0.64)}L${n(x + w * 0.285 - 2.4 * u)} ${n(y + h * 0.64 + 3 * u)}Z`,
-      { fill: ink },
-    ) +
-    box(x + w * 0.66, y + h * 0.2, w * 0.29, h * 0.36, { fill: '#F7F9FA', stroke: ink, sw: 0.5 * u }) +
-    path(`M${points.join('L')}`, { stroke: bar, sw: 1.3 * u }) +
-    each(3, (i) =>
-      box(x + w * 0.66, y + h * (0.61 + i * 0.055), w * (0.29 - i * 0.05), h * 0.028, { fill: ink, opacity: 0.35 }),
-    ) +
-    each(5, (i) =>
-      box(x + w * (0.03 + i * 0.19), y + h * 0.84, w * 0.17, h * 0.11, {
-        fill: i ? '#C3CAD0' : bar,
-        stroke: ink,
-        sw: 0.4 * u,
-        r: u,
-        opacity: s.mono && i ? 0.5 : 1,
-      }),
-    )
+      box(x, y, w, h * 0.12, { fill: bar }) +
+      box(x + w * 0.03, y + h * 0.04, w * 0.2, h * 0.04, { fill: '#FFFFFF', opacity: 0.85 }) +
+      box(x + w * 0.86, y + h * 0.04, w * 0.11, h * 0.04, { fill: '#FFFFFF', opacity: 0.55 }) +
+      tank(x + w * 0.07, 0.7) +
+      tank(x + w * 0.37, 0.45) +
+      pipe(`M${n(x + w * 0.2)} ${n(y + h * 0.64)}H${n(x + w * 0.37)}`) +
+      pipe(`M${n(x + w * 0.5)} ${n(y + h * 0.4)}H${n(x + w * 0.56)}V${n(y + h * 0.72)}`) +
+      disc(x + w * 0.285, y + h * 0.64, 5.2 * u, { fill: '#F7F9FA', stroke: ink, sw: 0.9 * u }) +
+      path(
+        `M${n(x + w * 0.285 - 2.4 * u)} ${n(y + h * 0.64 - 3 * u)}L${n(x + w * 0.285 + 3.6 * u)} ${n(y + h * 0.64)}L${n(x + w * 0.285 - 2.4 * u)} ${n(y + h * 0.64 + 3 * u)}Z`,
+        { fill: ink },
+      ) +
+      box(x + w * 0.66, y + h * 0.2, w * 0.29, h * 0.36, { fill: '#F7F9FA', stroke: ink, sw: 0.5 * u }) +
+      path(`M${points.join('L')}`, { stroke: bar, sw: 1.3 * u }) +
+      each(3, (i) =>
+        box(x + w * 0.66, y + h * (0.61 + i * 0.055), w * (0.29 - i * 0.05), h * 0.028, { fill: ink, opacity: 0.35 }),
+      ) +
+      each(5, (i) =>
+        box(x + w * (0.03 + i * 0.19), y + h * 0.84, w * 0.17, h * 0.11, {
+          fill: i ? '#C3CAD0' : bar,
+          stroke: ink,
+          sw: 0.4 * u,
+          r: u,
+          opacity: s.mono && i ? 0.5 : 1,
+        }),
+      ),
   )
 }
 

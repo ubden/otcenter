@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { ArrowRight, Check, Search, X } from 'lucide-react'
 import {
   type ButtonHTMLAttributes,
   createContext,
@@ -8,9 +8,11 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from 'react'
+import { Link } from 'react-router'
 import { useI18n } from '../i18n'
 
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
@@ -110,18 +112,214 @@ export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectEl
   return <select id={useContext(FieldId)} className={cx(CONTROL, width(className), 'pr-7', className)} {...rest} />
 }
 
+/** Text field for searching; Escape empties it. */
+export function SearchInput({
+  value,
+  onChange,
+  placeholder,
+  className,
+}: {
+  value: string
+  onChange: (v: string) => void
+  placeholder: string
+  className?: string
+}) {
+  const { t } = useI18n()
+  return (
+    <span className={cx('relative inline-flex min-w-0 items-center', width(className), className)}>
+      <Search size={15} className="pointer-events-none absolute left-3 text-ink-3" aria-hidden="true" />
+      <input
+        type="search"
+        value={value}
+        aria-label={placeholder}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape' || !value) return
+          e.preventDefault()
+          e.stopPropagation()
+          onChange('')
+        }}
+        className={cx(CONTROL, 'w-full pr-8 pl-8.5 [&::-webkit-search-cancel-button]:hidden')}
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label={t('clear')}
+          onClick={() => onChange('')}
+          className="absolute right-1.5 grid size-6 place-items-center rounded-full text-ink-3 hover:bg-raised hover:text-ink"
+        >
+          <X size={14} />
+        </button>
+      )}
+    </span>
+  )
+}
+
+/** A filter that is on or off, with the number of things it would show. */
+export function Chip({
+  on,
+  onClick,
+  count,
+  children,
+}: {
+  on: boolean
+  onClick: () => void
+  count?: number
+  children: ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onClick}
+      className={cx(
+        'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium whitespace-nowrap transition-colors',
+        on ? 'bg-ink text-panel' : 'bg-ink/6 text-ink-2 hover:bg-ink/11 hover:text-ink',
+      )}
+    >
+      {children}
+      {count !== undefined && <span className={cx('tabular-nums', on ? 'opacity-70' : 'text-ink-3')}>{count}</span>}
+    </button>
+  )
+}
+
+/** On or off at once. For a choice that is sent together with a form use `Tick`. */
+export function Switch({
+  on,
+  onChange,
+  label,
+  hint,
+  disabled,
+}: {
+  on: boolean
+  onChange: (on: boolean) => void
+  label: string
+  hint?: string
+  disabled?: boolean
+}) {
+  const id = useId()
+  return (
+    <div className="flex items-start justify-between gap-6">
+      <span className="min-w-0">
+        <label htmlFor={id} className="font-medium">
+          {label}
+        </label>
+        {hint && <span className="block text-[13px] text-ink-3">{hint}</span>}
+      </span>
+      <button
+        id={id}
+        type="button"
+        role="switch"
+        aria-checked={on}
+        disabled={disabled}
+        onClick={() => onChange(!on)}
+        className={cx(
+          'relative mt-0.5 h-6 w-10.5 shrink-0 rounded-full transition-colors duration-200 disabled:opacity-50',
+          on ? 'bg-ink' : 'bg-line-strong',
+        )}
+      >
+        <span
+          className={cx(
+            'absolute top-[3px] left-[3px] size-4.5 rounded-full bg-panel shadow-sm transition-transform duration-200',
+            on && 'translate-x-4.5',
+          )}
+        />
+      </button>
+    </div>
+  )
+}
+
+export function Tick({
+  label,
+  className,
+  ...rest
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: ReactNode }) {
+  return (
+    <label className={cx('flex items-start gap-2.5', className)}>
+      <span className="relative mt-px grid size-4.5 shrink-0 place-items-center">
+        <input
+          type="checkbox"
+          className="peer size-full appearance-none rounded-[6px] border border-line-strong bg-panel transition-colors checked:border-ink checked:bg-ink disabled:opacity-50"
+          {...rest}
+        />
+        <Check
+          size={13}
+          strokeWidth={3}
+          aria-hidden="true"
+          className="pointer-events-none absolute text-panel opacity-0 peer-checked:opacity-100"
+        />
+      </span>
+      <span>{label}</span>
+    </label>
+  )
+}
+
+/** Title of a part of a page, with the way to all of it. */
+export function Heading({ children, to, actions }: { children: ReactNode; to?: string; actions?: ReactNode }) {
+  const { t } = useI18n()
+  return (
+    <div className="mb-4 flex min-h-8 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <h2 className="text-lg font-semibold">{children}</h2>
+      {to && (
+        <Link
+          to={to}
+          viewTransition
+          className="group inline-flex items-center gap-1 text-[13px] font-medium text-ink-2 hover:text-ink"
+        >
+          {t('show_all')}
+          <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      )}
+      {actions}
+    </div>
+  )
+}
+
+/** Names and values with hairlines between them. */
+export function Facts({ rows, className }: { rows: [string, ReactNode][]; className?: string }) {
+  return (
+    <dl className={cx('divide-y divide-line border-y border-line', className)}>
+      {rows.map(
+        ([k, v]) =>
+          !!v && (
+            <div key={k} className="grid grid-cols-[minmax(96px,2fr)_3fr] gap-x-5 py-2.5">
+              <dt className="text-ink-3">{k}</dt>
+              <dd className="min-w-0 break-words">{v}</dd>
+            </div>
+          ),
+      )}
+    </dl>
+  )
+}
+
+/** Holds the place of content that is on its way. */
+export function Loading({ className }: { className?: string }) {
+  const { t } = useI18n()
+  return (
+    <div role="status" aria-label={t('loading')} className={cx('flex flex-col gap-3 px-5 py-8 sm:px-8', className)}>
+      {[64, 92, 78, 86].map((w) => (
+        <span key={w} className="skeleton h-4 rounded-md" style={{ width: `${w}%` }} />
+      ))}
+    </div>
+  )
+}
+
 export function Modal({
   title,
   onClose,
   children,
   footer,
   wide,
+  aside,
 }: {
   title: string
   onClose: () => void
   children: ReactNode
   footer?: ReactNode
   wide?: boolean
+  /** A stage beside the content, such as the drawing of the chosen model. Makes the dialog wide. */
+  aside?: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { t } = useI18n()
@@ -141,22 +339,30 @@ export function Modal({
       }}
       onKeyDown={(e) => e.stopPropagation()}
       className={cx(
-        'm-auto max-h-[92dvh] w-[min(94vw,var(--w))] flex-col rounded-2xl border border-line bg-panel text-ink shadow-pop open:flex',
+        'dialog m-auto max-h-[92dvh] w-[min(94vw,var(--w))] overflow-hidden rounded-[20px] border border-line bg-panel text-ink shadow-pop open:flex',
+        aside ? 'max-md:flex-col' : '',
       )}
-      style={{ '--w': wide ? '980px' : '460px' } as React.CSSProperties}
+      style={{ '--w': aside ? '1080px' : wide ? '980px' : '480px' } as React.CSSProperties}
     >
-      <header className="flex items-center justify-between gap-4 border-b border-line py-2.5 pr-2.5 pl-5">
-        <h2 className="text-base font-semibold">{title}</h2>
-        <IconButton label={t('close')} onClick={onClose}>
-          <X size={18} />
-        </IconButton>
-      </header>
-      <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
-      {footer && (
-        <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-5 py-3">
-          {footer}
-        </footer>
+      {aside && (
+        <div className="stage relative flex shrink-0 flex-col md:w-[42%]" data-theme="dark">
+          {aside}
+        </div>
       )}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between gap-4 pt-4 pr-3 pb-1 pl-6">
+          <h2 className="text-lg font-semibold">{title}</h2>
+          <IconButton label={t('close')} onClick={onClose}>
+            <X size={18} />
+          </IconButton>
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pt-3 pb-6">{children}</div>
+        {footer && (
+          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-6 py-3.5">
+            {footer}
+          </footer>
+        )}
+      </div>
     </dialog>
   )
 }
@@ -248,23 +454,62 @@ export function Tabs<T extends string>({
   tabs: { value: T; label: string }[]
   onChange: (v: T) => void
 }) {
+  const list = useRef<HTMLDivElement>(null)
+  const [mark, setMark] = useState<{ left: number; width: number }>()
+  const names = tabs.map((x) => x.label).join()
+  // The mark follows the chosen tab and its text
+  useLayoutEffect(() => {
+    const el = list.current
+    if (!el) return
+    const measure = () => {
+      const on = el.querySelector<HTMLElement>('[aria-selected=true]')
+      if (on) setMark({ left: on.offsetLeft, width: on.offsetWidth })
+    }
+    measure()
+    list.current?.querySelector('[aria-selected=true]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const watcher = new ResizeObserver(measure)
+    watcher.observe(el)
+    return () => watcher.disconnect()
+  }, [value, names])
+  const step = (by: number) => {
+    const next = tabs[(tabs.findIndex((x) => x.value === value) + by + tabs.length) % tabs.length]
+    if (!next) return
+    onChange(next.value)
+    requestAnimationFrame(() => list.current?.querySelector<HTMLElement>('[aria-selected=true]')?.focus())
+  }
   return (
-    <div role="tablist" className="flex flex-wrap gap-1 border-b border-line">
+    <div
+      ref={list}
+      role="tablist"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') step(1)
+        if (e.key === 'ArrowLeft') step(-1)
+      }}
+      className="relative flex gap-1 overflow-x-auto [scrollbar-width:none]"
+    >
       {tabs.map((tab) => (
         <button
           key={tab.value}
           type="button"
           role="tab"
           aria-selected={tab.value === value}
+          tabIndex={tab.value === value ? 0 : -1}
           onClick={() => onChange(tab.value)}
           className={cx(
-            '-mb-px border-b-2 px-3 py-2.5 font-medium whitespace-nowrap transition-colors',
-            tab.value === value ? 'border-ink text-ink' : 'border-transparent text-ink-2 hover:text-ink',
+            'px-3.5 py-3 font-medium whitespace-nowrap transition-colors focus-visible:-outline-offset-4',
+            tab.value === value ? 'text-ink' : 'text-ink-2 hover:text-ink',
           )}
         >
           {tab.label}
         </button>
       ))}
+      {mark && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 h-[3px] rounded-t-full bg-ink transition-[transform,width] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]"
+          style={{ width: mark.width - 16, transform: `translateX(${mark.left + 8}px)` }}
+        />
+      )}
     </div>
   )
 }

@@ -1,11 +1,10 @@
-import { Pencil, RefreshCw, Trash2 } from 'lucide-react'
+import { ArrowLeft, Pencil, Server, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../../api/client'
 import {
-  familyName,
+  type Entry,
   fullName,
-  useAreas,
   useCan,
   useChange,
   useDevices,
@@ -17,11 +16,13 @@ import {
 import type { Device, DeviceStatus } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { fold } from '../../text'
-import { Button, Confirm, Empty, Panel, Tabs } from '../../ui/base'
-import { DeviceArt, Mark, StateLabel, shown } from '../../ui/device'
-import { EventRow } from '../Events'
+import { Button, Confirm, cx, Empty, Facts, Heading, IconButton, Loading, Tabs } from '../../ui/base'
+import { DeviceArt, Mark, shown } from '../../ui/device'
+import { StageSurface } from '../../ui/stage'
+import { Timeline } from '../../ui/Timeline'
 import { ModelDetails } from '../Library'
 import { DeviceForm } from './DeviceForm'
+import { DeviceHero } from './DeviceHero'
 import { HistoryTab } from './HistoryTab'
 import { ResponseChart } from './ResponseChart'
 import { hasScreen, ScreenTab } from './ScreenTab'
@@ -30,7 +31,7 @@ type Tab = 'status' | 'screen' | 'history' | 'connection' | 'model'
 
 export function DevicePage() {
   const { id = '' } = useParams()
-  const { t, ago, error: errorText } = useI18n()
+  const { t, error: errorText } = useI18n()
   const go = useNavigate()
   const [params, setParams] = useSearchParams()
   const tab = (params.get('sekme') ?? 'status') as Tab
@@ -38,15 +39,12 @@ export function DevicePage() {
   const device = devices?.find((d) => d.id === id)
   const status = useStatuses().get(id)
   const lib = useLibrary()
-  const areas = useAreas().data ?? []
   const engineer = useCan('engineer')
-  const operator = useCan('operator')
   const [editing, setEditing] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  const check = useChange(() => api<DeviceStatus>('POST', `/devices/${id}/check`), 'status')
   const remove = useChange(() => api('DELETE', `/devices/${id}`), 'devices', 'placements')
 
-  if (!devices || !lib.ready) return <p className="p-6 text-ink-3">{t('loading')}</p>
+  if (!devices || !lib.ready) return <Loading />
   if (!device) {
     return (
       <Empty title={t('err_not_found')}>
@@ -57,89 +55,55 @@ export function DevicePage() {
     )
   }
   const entry = lib.byId.get(device.model_id)
-  const c = shown(device, status)
-  const area = areas.find((a) => a.id === device.area_id)
+  // Opened from a link of its own, there is nothing in OTCenter to go back to.
+  const back = () => (window.history.state?.idx ? go(-1) : go('/cihazlar'))
 
   return (
     <>
-      <header className="flex flex-wrap items-center gap-6 border-b border-line bg-panel px-5 pt-5 pb-5">
-        <div className="grid h-44 w-56 shrink-0 place-items-center rounded-lg bg-raised p-3 max-sm:w-full">
-          <span style={{ viewTransitionName: `device-${device.id}` }}>
-            <DeviceArt model={entry?.model} status={status ?? null} fit={{ w: 200, h: 152, max: 1.6 }} />
-          </span>
-        </div>
-        <div className="min-w-60 flex-1">
-          <p className="text-[13px] text-ink-3">
-            <Link to={`/fabrika?bolum=${device.area_id}`} className="hover:underline">
-              {area?.name}
-            </Link>
-            {device.asset_tag && ` · ${device.asset_tag}`}
-          </p>
-          <h1 className="text-2xl font-semibold tracking-tight">{device.name}</h1>
-          <p className="text-ink-2">
-            {entry ? [fullName(entry), familyName(entry)].filter(Boolean).join(' · ') : device.model_id}
-          </p>
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <StateLabel c={c} className="text-base" />
-            {status && status.mode !== 'unknown' && c !== 'offline' && <span>{t(`m_${status.mode}`)}</span>}
-            {status?.latency_ms != null && <span className="text-ink-2 tabular-nums">{status.latency_ms} ms</span>}
-            {status && <span className="text-ink-3">{t('checked', { t: ago(status.checked_at) })}</span>}
-          </p>
-          {status?.error_kind && (
-            <p className="mt-1 text-[13px] text-ink-2" title={status.error_text ?? undefined}>
-              {t(`err_device_${status.error_kind}`)}
-              {c === 'offline' && ` ${t('last_seen')}: ${status.last_seen ? ago(status.last_seen) : t('never_seen')}.`}
-            </p>
-          )}
-          {check.error && <p className="mt-1 text-[13px] text-fault">{errorText(check.error)}</p>}
-        </div>
-        <div className="flex flex-wrap gap-2 self-start">
-          {operator && c !== 'none' && (
-            <Button busy={check.isPending} onClick={() => check.mutate()}>
-              <RefreshCw size={15} className={check.isPending ? 'animate-spin' : ''} />
-              {t('check_now')}
+      <StageSurface>
+        <div className="relative z-2 flex flex-col px-5 pt-4 sm:px-8">
+          <div className="mb-3 flex items-center gap-1">
+            <Button variant="quiet" className="-ml-3" onClick={back}>
+              <ArrowLeft size={16} />
+              {t('back')}
             </Button>
-          )}
-          {engineer && (
-            <>
-              <Button onClick={() => setEditing(true)}>
-                <Pencil size={15} />
-                {t('edit')}
-              </Button>
-              <Button
-                variant="quiet"
-                aria-label={t('delete_device')}
-                title={t('delete_device')}
-                onClick={() => setDeleting(true)}
-              >
-                <Trash2 size={16} />
-              </Button>
-            </>
-          )}
+            {engineer && (
+              <span className="ml-auto flex gap-1">
+                <Button variant="quiet" onClick={() => setEditing(true)}>
+                  <Pencil size={15} />
+                  {t('edit')}
+                </Button>
+                <IconButton label={t('delete_device')} className="size-9" onClick={() => setDeleting(true)}>
+                  <Trash2 size={16} />
+                </IconButton>
+              </span>
+            )}
+          </div>
+          <DeviceHero device={device} status={status} entry={entry} compact={tab !== 'status'} />
+          <div className="mt-7 -mx-3.5">
+            <Tabs<Tab>
+              value={tab}
+              onChange={(v) => setParams({ sekme: v }, { replace: true, viewTransition: true })}
+              tabs={[
+                { value: 'status', label: t('tab_status') },
+                ...(hasScreen(entry) ? [{ value: 'screen' as const, label: t('tab_screen') }] : []),
+                { value: 'history', label: t('tab_history') },
+                { value: 'connection', label: t('tab_connection') },
+                { value: 'model', label: t('tab_model') },
+              ]}
+            />
+          </div>
         </div>
-      </header>
-      <div className="bg-panel px-5">
-        <Tabs<Tab>
-          value={tab}
-          onChange={(v) => setParams({ sekme: v }, { replace: true })}
-          tabs={[
-            { value: 'status', label: t('tab_status') },
-            ...(hasScreen(entry) ? [{ value: 'screen' as const, label: t('tab_screen') }] : []),
-            { value: 'history', label: t('tab_history') },
-            { value: 'connection', label: t('tab_connection') },
-            { value: 'model', label: t('tab_model') },
-          ]}
-        />
-      </div>
-      <div className="p-5">
+      </StageSurface>
+      <div className="px-5 py-8 sm:px-8">
         {tab === 'status' && <StatusTab device={device} status={status} picked={entry && fullName(entry)} />}
         {tab === 'screen' && <ScreenTab device={device} entry={entry} />}
         {tab === 'history' && <HistoryTab device={device} />}
-        {tab === 'connection' && <ConnectionTab device={device} />}
+        {tab === 'connection' && <ConnectionTab device={device} status={status} entry={entry} />}
         {tab === 'model' && entry && (
-          <Panel className="max-w-4xl p-5">
+          <div className="max-w-4xl">
             <ModelDetails entry={entry} />
-          </Panel>
+          </div>
         )}
       </div>
       {editing && <DeviceForm device={device} onClose={() => setEditing(false)} />}
@@ -171,90 +135,76 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
   const { t, text } = useI18n()
   const events = useEvents(device.id, 20).data ?? []
   const id = status?.identity
-  const facts = IDENTITY.map((k) => [k, id?.[k]] as const).filter(([, v]) => v)
+  const facts = IDENTITY.map((k) => [t(`id_${k}`), id?.[k]] as [string, string | null | undefined]).filter(([, v]) => v)
   return (
-    <div className="grid items-start gap-4 xl:grid-cols-[1fr_420px]">
-      <div className="flex min-w-0 flex-col gap-4">
-        <Panel title={t('findings')}>
+    <div className="grid items-start gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-12">
+        <section>
+          <Heading>{t('findings')}</Heading>
           {status?.diagnostics.length ? (
-            <ul className="divide-y divide-line">
+            <ul className="divide-y divide-line border-y border-line">
               {status.diagnostics.map((d) => (
-                <li key={d.code} className="flex items-start gap-3 px-4 py-2.5">
+                <li key={d.code} className="flex items-start gap-3 py-3">
                   <Mark
                     c={d.severity === 'fault' ? 'fault' : d.severity === 'warning' ? 'warning' : 'ok'}
-                    className="mt-1"
+                    size={16}
+                    className="mt-0.5"
                   />
-                  <span className="flex-1">{text(d.text)}</span>
+                  <span className="flex-1 font-medium">{text(d.text)}</span>
                   <code className="font-mono text-[13px] text-ink-3">{d.code}</code>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-4 text-ink-2">{status?.last_seen ? t('findings_none') : t('never_seen')}</p>
+            <p className="text-ink-2">{status?.last_seen ? t('findings_none') : t('never_seen')}</p>
           )}
-        </Panel>
-        <Panel title={`${t('response_time')}, ${t('last_24h').toLocaleLowerCase()}`}>
+        </section>
+        <section>
+          <Heading>{`${t('response_time')}, ${t('last_24h').toLocaleLowerCase()}`}</Heading>
           <ResponseChart device={device.id} />
-        </Panel>
-        <Panel title={t('nav_events')}>
-          {events.length ? (
-            <ul className="divide-y divide-line">
-              {events.map((e) => (
-                <EventRow key={e.id} e={e} hideDevice />
-              ))}
-            </ul>
-          ) : (
-            <p className="px-4 py-4 text-ink-2">{t('events_none')}</p>
-          )}
-        </Panel>
+        </section>
+        <section>
+          <Heading>{t('nav_events')}</Heading>
+          <Timeline events={events} hideDevice />
+        </section>
       </div>
-      <div className="flex min-w-0 flex-col gap-4">
-        <Panel title={t('identity')}>
-          {facts.length ? (
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 px-4 py-3">
-              {facts.map(([k, v]) => (
-                <div key={k} className="contents">
-                  <dt className="text-ink-3">{t(`id_${k}`)}</dt>
-                  <dd className="break-words">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <p className="px-4 py-4 text-ink-2">{t('identity_none')}</p>
-          )}
+      <div className="flex min-w-0 flex-col gap-12">
+        <section>
+          <Heading>{t('identity')}</Heading>
+          {facts.length ? <Facts rows={facts} /> : <p className="text-ink-2">{t('identity_none')}</p>}
           {id?.model && picked && differs(id.model, picked) && (
-            <p className="flex gap-2 border-t border-line bg-warn-soft px-4 py-2.5 text-[13px]">
+            <p className="mt-4 flex gap-2.5 rounded-xl bg-warn-soft px-4 py-3 text-[13px]">
               <Mark c="warning" className="mt-0.5" />
               {t('model_mismatch', { seen: id.model, picked })}
             </p>
           )}
-        </Panel>
+        </section>
         {!!status?.metrics.length && (
-          <Panel title={t('metrics')}>
-            <dl className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1.5 px-4 py-3">
-              {status.metrics.map((m) => (
-                <div key={m.id} className="contents">
-                  <dt className="text-ink-2">{text(m.label)}</dt>
-                  <dd className="text-right tabular-nums">
-                    {m.value} {m.unit}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Panel>
+          <section>
+            <Heading>{t('metrics')}</Heading>
+            <Facts
+              rows={status.metrics.map((m) => [
+                text(m.label),
+                <span key={m.id} className="font-medium tabular-nums">
+                  {m.value} {m.unit}
+                </span>,
+              ])}
+            />
+          </section>
         )}
       </div>
     </div>
   )
 }
 
-function ConnectionTab({ device }: { device: Device }) {
+function ConnectionTab({ device, status, entry }: { device: Device; status?: DeviceStatus; entry?: Entry }) {
   const { t, text } = useI18n()
   const driver = useDrivers().data?.find((d) => d.id === device.driver)
+  const port = driver?.default_port ? (device.port ?? driver.default_port) : undefined
   const rows: [string, string | undefined][] = [
     [t('protocol'), driver?.name ?? t('no_monitoring')],
     [t('host'), device.host],
-    [t('port'), driver?.default_port ? String(device.port ?? driver.default_port) : undefined],
+    [t('port'), port ? String(port) : undefined],
     ...((driver?.options ?? []).map((o) => [
       text(o.label),
       (device.options as Record<string, string>)[o.key] ?? o.default,
@@ -264,19 +214,52 @@ function ConnectionTab({ device }: { device: Device }) {
     [t('poll'), driver && `${device.poll_seconds} ${t('seconds')}`],
     [t('note'), device.note],
   ]
+  const c = shown(device, status)
+  const answers = c !== 'none' && c !== 'offline' && c !== 'unknown'
   return (
-    <Panel className="max-w-2xl">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-2 p-4">
-        {rows.map(([k, v]) =>
-          v ? (
-            <div key={k} className="contents">
-              <dt className="text-ink-3">{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ) : null,
-        )}
-      </dl>
-      <p className="border-t border-line px-4 py-2.5 text-[13px] text-ink-2">{t('read_only_note')}</p>
-    </Panel>
+    <div className="max-w-4xl">
+      <section aria-label={t('path_title')} className="mb-12 flex items-center gap-5 py-4 sm:gap-7">
+        <span className="flex shrink-0 flex-col items-center gap-2 text-[13px] font-medium">
+          <span className="grid size-16 place-items-center rounded-2xl bg-ink text-panel">
+            <Server size={26} strokeWidth={1.6} />
+          </span>
+          OTCenter
+        </span>
+        <span className="min-w-0 flex-1 text-center">
+          <span className="block truncate font-medium">
+            {driver?.name ?? t('no_monitoring')}
+            {port ? <span className="font-mono text-[13px] text-ink-3"> :{port}</span> : null}
+          </span>
+          <span
+            className={cx(
+              'relative my-2.5 block h-0.5',
+              answers ? 'bg-line-strong' : cx('dashed-line', c === 'offline' ? 'text-offline' : 'text-line-strong'),
+            )}
+          >
+            {answers && (
+              <span
+                key={status?.checked_at}
+                className="pulse absolute top-1/2 size-2.5 -translate-1/2 rounded-full bg-accent opacity-0"
+              />
+            )}
+          </span>
+          <span className={cx('block text-[13px]', c === 'offline' ? 'font-medium text-offline' : 'text-ink-2')}>
+            {c === 'none'
+              ? t('path_none')
+              : answers && status?.latency_ms != null
+                ? t('path_answers', { ms: Math.max(1, status.latency_ms) })
+                : t(c === 'offline' ? 'path_silent' : `c_${c}`)}
+          </span>
+        </span>
+        <span className="flex shrink-0 flex-col items-center gap-2 text-[13px]">
+          <span className="grid min-h-16 place-items-center">
+            <DeviceArt model={entry?.model} status={status ?? null} fit={{ w: 130, h: 96 }} />
+          </span>
+          <code className="font-mono">{device.host}</code>
+        </span>
+      </section>
+      <Facts rows={rows} />
+      <p className="mt-4 text-[13px] text-ink-2">{t('read_only_note')}</p>
+    </div>
   )
 }

@@ -53,7 +53,7 @@ export function ResponseChart({ device }: { device: string }) {
     return { from, to, steps, points, max }
   }, [data, dataUpdatedAt])
 
-  if (!chart) return <p className="px-4 py-5 text-ink-2">{t('chart_none')}</p>
+  if (!chart) return <p className="text-ink-2">{t('chart_none')}</p>
   const { from, to, steps, points, max } = chart
   const x = (i: number) => LEFT + ((i + 0.5) / steps) * (W - LEFT)
   const y = (ms: number) => 8 + (1 - ms / max) * (PLOT - 8)
@@ -73,7 +73,7 @@ export function ResponseChart({ device }: { device: string }) {
   const cell = (W - LEFT) / steps
 
   return (
-    <div className="relative px-4 pt-3 pb-3">
+    <div className="relative">
       <svg
         viewBox={`0 0 ${W} ${PLOT + RIBBON + 28}`}
         className="w-full"

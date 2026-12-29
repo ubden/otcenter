@@ -1,12 +1,13 @@
 import { type PointerEvent, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Link } from 'react-router'
+import { Link, useViewTransitionState } from 'react-router'
 import type { Entry } from '../../api/queries'
 import type { Area, Device, DeviceStatus } from '../../api/types'
 import { MARGIN } from '../../drawings'
 import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
 import { DeviceArt, Mark, type Shown, STATE_COLOR } from '../../ui/device'
+import { StageSurface } from '../../ui/stage'
 import { CloserLook } from './CloserLook'
 
 export interface Row {
@@ -53,13 +54,6 @@ function build(groups: { area: Area; list: Row[] }[], scale: number) {
   return { sections, total: Math.max(0, x - SECTION) }
 }
 
-/** Lets the browser move the drawing from its old place to the new one. */
-export function glide(update: () => void) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (still || !document.startViewTransition) update()
-  else document.startViewTransition(() => flushSync(update))
-}
-
 /**
  * The plant itself: every device in its true proportion on the rail of its area, with
  * the lamps it reports. A device that needs somebody stands in the light. Choosing one
@@ -67,6 +61,8 @@ export function glide(update: () => void) {
  */
 export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; children: ReactNode }) {
   const [near, setNear] = useState<string>()
+  /** The device that is on its way between the rail and the front. */
+  const [moving, setMoving] = useState<string>()
   const box = useRef<HTMLElement>(null)
   const [tall, setTall] = useState(0)
   const wall = useMemo(
@@ -78,47 +74,52 @@ export function Stage({ rows, areas, children }: { rows: Row[]; areas: Area[]; c
   const index = order.findIndex((r) => r.d.id === near)
   const chosen = order[index]
 
+  /** Lets the browser carry the drawing from its old place to the new one. */
+  const glide = (id: string | undefined, next: string | undefined) => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (still || !document.startViewTransition) return setNear(next)
+    flushSync(() => setMoving(id))
+    document.startViewTransition(() => flushSync(() => setNear(next))).finished.finally(() => setMoving(undefined))
+  }
+
   return (
-    <section
-      ref={box}
-      data-theme="dark"
-      data-alert={rows.some((r) => alarming(r.c))}
-      className="stage relative overflow-hidden"
-      onPointerMove={(e) => {
-        const box = e.currentTarget.getBoundingClientRect()
-        e.currentTarget.style.setProperty('--mx', `${e.clientX - box.left}px`)
-        e.currentTarget.style.setProperty('--my', `${e.clientY - box.top}px`)
-      }}
-    >
-      <span aria-hidden="true" className="stage-torch" />
+    <StageSurface ref={box} alert={rows.some((r) => alarming(r.c))}>
       {chosen ? (
         <CloserLook
           key={chosen.d.id}
           row={chosen}
-          area={areas.find((a) => a.id === chosen.d.area_id)?.name ?? ''}
           tall={tall}
           place={`${index + 1} / ${order.length}`}
-          onStep={(by) => glide(() => setNear(order[(index + by + order.length) % order.length]?.d.id))}
-          onClose={() => glide(() => setNear(undefined))}
+          onStep={(by) => glide(undefined, order[(index + by + order.length) % order.length]?.d.id)}
+          onClose={() => glide(chosen.d.id, undefined)}
         />
       ) : (
         <div className="relative pt-7 pb-6 sm:pt-9">
-          <div className="px-5 sm:px-8">{children}</div>
+          <div className="relative z-2 px-5 sm:px-8">{children}</div>
           <Wall
             groups={wall}
+            moving={moving}
             onPick={(id) => {
               // What stands below the stage keeps its place.
               setTall(box.current?.offsetHeight ?? 0)
-              glide(() => setNear(id))
+              glide(id, id)
             }}
           />
         </div>
       )}
-    </section>
+    </StageSurface>
   )
 }
 
-function Wall({ groups, onPick }: { groups: { area: Area; list: Row[] }[]; onPick: (id: string) => void }) {
+function Wall({
+  groups,
+  moving,
+  onPick,
+}: {
+  groups: { area: Area; list: Row[] }[]
+  moving?: string
+  onPick: (id: string) => void
+}) {
   const view = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState(0)
   const [left, setLeft] = useState(0)
@@ -214,6 +215,7 @@ function Wall({ groups, onPick }: { groups: { area: Area; list: Row[] }[]; onPic
                           scale={scale}
                           tall={tall}
                           order={i}
+                          moving={moving === item.row.d.id}
                           onPick={onPick}
                         />
                       ),
@@ -243,11 +245,14 @@ function OnRail({
   scale,
   tall,
   order,
+  moving,
   onPick,
-}: Placed & { scale: number; tall: number; order: number; onPick: (id: string) => void }) {
+}: Placed & { scale: number; tall: number; order: number; moving: boolean; onPick: (id: string) => void }) {
   const { t } = useI18n()
   const { d, s, c, entry } = row
   const alarm = alarming(c)
+  // Coming back from the page of the device, its drawing returns to the rail.
+  const leaving = useViewTransitionState(`/cihaz/${d.id}`)
   const timed = !alarm && c !== 'none' && c !== 'unknown' && s?.latency_ms != null
   return (
     <Link
@@ -266,7 +271,7 @@ function OnRail({
         {alarm && <span aria-hidden="true" className={cx('stage-halo', STATE_COLOR[c])} />}
         <span
           className={cx('stage-device relative', !alarm && 'stage-calm')}
-          style={{ viewTransitionName: `device-${d.id}` }}
+          style={moving || leaving ? { viewTransitionName: `device-${d.id}` } : undefined}
         >
           <DeviceArt model={entry?.model} status={s ?? null} scale={scale} />
         </span>

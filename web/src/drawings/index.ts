@@ -4,7 +4,7 @@ import { delta } from './delta.ts'
 import { deltaHmi } from './delta-hmi.ts'
 import { fatek } from './fatek.ts'
 import { generic, unknown } from './generic.ts'
-import { DARK, type Lamps, type Scene, type Template } from './kit.ts'
+import { DARK, type Lamps, type Scene, type Template, withParts } from './kit.ts'
 import { ls } from './ls.ts'
 import { mitsubishi } from './mitsubishi.ts'
 import { omron } from './omron.ts'
@@ -14,7 +14,7 @@ import { siemensHmi } from './siemens-hmi.ts'
 import { siemensPlc } from './siemens-plc.ts'
 import { weintek } from './weintek.ts'
 
-export type { Lamps } from './kit.ts'
+export type { Lamps, PartKind } from './kit.ts'
 
 export const templates: Record<string, Template> = {
   ...generic,
@@ -70,6 +70,33 @@ export function drawDevice(model: Model, lamps: Lamps): string {
     ` font-family="Arial,Helvetica,'Liberation Sans',sans-serif">` +
     `<rect x="0.8" y="${top + 1.4}" width="${w}" height="${h - top}" rx="${r}" opacity="0.18"/>${art}</svg>`
   )
+}
+
+/** The drawing with its lamps, sockets and display as named elements, to put into a page. */
+export const drawParts = (model: Model, lamps: Lamps) => withParts(() => drawDevice(model, lamps))
+
+/** What a lamp stands for, as far as OTCenter reads it from the device. */
+export type Signal = keyof Lamps
+const SIGNALS: Signal[] = ['error', 'warning', 'stop', 'run', 'link', 'power']
+
+/**
+ * The signals behind each lamp, in the order of the drawing. Found by switching them on
+ * one by one, so it holds for every template. An empty list is a lamp OTCenter cannot
+ * read, such as those of the inputs and outputs.
+ */
+export function lampSignals(model: Model): Signal[][] {
+  // Compares the whole lamp: some change their colour instead of going out.
+  const lit = (lamps: Lamps) => drawParts(model, lamps).match(/<g data-part="lamp".*?<\/g>/g) ?? []
+  const dark = lit(DARK)
+  const powered = lit({ ...DARK, power: true })
+  const out: Signal[][] = dark.map(() => [])
+  for (const s of SIGNALS) {
+    // Some fronts light nothing at all without power.
+    const [before, after] = s === 'power' ? [dark, powered] : [powered, lit({ ...DARK, power: true, [s]: true })]
+    if (before.length !== dark.length || after.length !== dark.length) return dark.map(() => [])
+    for (const [i, x] of after.entries()) if (x !== before[i]) out[i]?.push(s)
+  }
+  return out
 }
 
 const cache = new Map<string, string>()

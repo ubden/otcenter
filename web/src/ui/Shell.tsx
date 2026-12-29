@@ -106,6 +106,7 @@ export function Shell() {
             <li key={to}>
               <NavLink
                 to={to}
+                viewTransition
                 end={to === '/'}
                 className={({ isActive }) =>
                   cx(
