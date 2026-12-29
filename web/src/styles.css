@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/ibm-plex-sans/wght.css";
+@import "@fontsource-variable/mona-sans/wdth.css";
 @import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@xyflow/react/dist/base.css";
@@ -11,56 +11,71 @@
  * what needs a person, and every state also has its own shape.
  */
 :root {
-  --bg: #e9ecee;
+  --bg: oklch(0.925 0.006 225);
+  --sheet: oklch(0.978 0.003 225);
   --panel: #ffffff;
-  --raised: #f5f7f8;
-  --line: #d3d8dc;
-  --line-strong: #aeb7be;
-  --ink: #171c20;
-  --ink-2: #47525a;
-  --ink-3: #67727a;
-  --accent: #2456c7;
+  --raised: oklch(0.962 0.004 225);
+  --line: oklch(0.9 0.006 225);
+  --line-strong: oklch(0.8 0.01 225);
+  --ink: oklch(0.22 0.022 235);
+  --ink-2: oklch(0.42 0.02 232);
+  --ink-3: oklch(0.52 0.018 230);
+  --accent: oklch(0.5 0.19 262);
   --accent-ink: #ffffff;
-  --accent-soft: #e4ebfa;
-  --ok: #55705f;
-  --warn: #a15c00;
-  --warn-soft: #fbefd9;
-  --fault: #c02a22;
-  --fault-soft: #fbe5e3;
+  --accent-soft: oklch(0.945 0.025 262);
+  --ok: #4d6b58;
+  --warn: #9a5700;
+  --warn-soft: #fcf0da;
+  --fault: #c32a21;
+  --fault-soft: #fce8e5;
   --offline: #7a3e9d;
-  --offline-soft: #f2e7f8;
+  --offline-soft: #f3e9f8;
+  --add: #1c6b41;
+  --add-soft: #e0f2e7;
+  --del: #a03d22;
+  --del-soft: #fae6df;
   --rail: #b9c1c6;
   --rail-dark: #8d979e;
+  --shadow-panel: 0 1px 2px oklch(0.22 0.02 235 / 0.05), 0 10px 28px -18px oklch(0.22 0.02 235 / 0.22);
+  --shadow-pop: 0 2px 6px oklch(0.22 0.02 235 / 0.08), 0 24px 60px -20px oklch(0.22 0.02 235 / 0.4);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #121518;
-  --panel: #1b1f23;
-  --raised: #23282d;
-  --line: #31383e;
-  --line-strong: #4d5860;
-  --ink: #e8ecee;
-  --ink-2: #b4bdc4;
-  --ink-3: #8e99a1;
-  --accent: #82a5ff;
-  --accent-ink: #0d1830;
-  --accent-soft: #22304f;
-  --ok: #93b5a1;
-  --warn: #f2ad47;
+  --bg: oklch(0.155 0.012 238);
+  --sheet: oklch(0.19 0.014 237);
+  --panel: oklch(0.228 0.016 236);
+  --raised: oklch(0.268 0.018 235);
+  --line: oklch(0.3 0.018 234);
+  --line-strong: oklch(0.42 0.02 232);
+  --ink: oklch(0.955 0.005 225);
+  --ink-2: oklch(0.8 0.012 228);
+  --ink-3: oklch(0.68 0.016 230);
+  --accent: oklch(0.76 0.12 262);
+  --accent-ink: oklch(0.2 0.05 262);
+  --accent-soft: oklch(0.32 0.06 262);
+  --ok: #9dc2ac;
+  --warn: #f6b24c;
   --warn-soft: #3a2c14;
-  --fault: #ff7067;
-  --fault-soft: #431f1d;
-  --offline: #cb96ea;
-  --offline-soft: #35213f;
-  --rail: #3c454c;
-  --rail-dark: #262c31;
+  --fault: #ff7a70;
+  --fault-soft: #45211f;
+  --offline: #d3a0f1;
+  --offline-soft: #372341;
+  --add: #82d6a5;
+  --add-soft: #173727;
+  --del: #f2a48d;
+  --del-soft: #43251d;
+  --rail: #57636b;
+  --rail-dark: #2a333a;
+  --shadow-panel: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 10px 28px -18px oklch(0 0 0 / 0.7);
+  --shadow-pop: inset 0 1px 0 oklch(1 0 0 / 0.05), 0 24px 60px -16px oklch(0 0 0 / 0.75);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: "IBM Plex Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Mona Sans Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
   --color-bg: var(--bg);
+  --color-sheet: var(--sheet);
   --color-panel: var(--panel);
   --color-raised: var(--raised);
   --color-line: var(--line);
@@ -78,6 +93,12 @@
   --color-fault-soft: var(--fault-soft);
   --color-offline: var(--offline);
   --color-offline-soft: var(--offline-soft);
+  --color-add: var(--add);
+  --color-add-soft: var(--add-soft);
+  --color-del: var(--del);
+  --color-del-soft: var(--del-soft);
+  --shadow-panel: var(--shadow-panel);
+  --shadow-pop: var(--shadow-pop);
 }
 
 @layer base {
@@ -92,7 +113,7 @@
     font-family: var(--font-sans);
     font-size: 14px;
     line-height: 1.45;
-    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
   }
   button:not(:disabled),
   [role="button"],
@@ -107,6 +128,12 @@
   h2,
   h3 {
     text-wrap: balance;
+    font-stretch: 108%;
+    letter-spacing: -0.012em;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
   }
   dialog::backdrop {
     background: rgb(10 14 18 / 0.5);
@@ -127,6 +154,76 @@
     var(--rail-dark) 14px 16px
   );
   border-radius: 2px;
+}
+
+/*
+ * The plant as a lit cabinet wall. It is dark in both themes, so that the lamps
+ * and the metal of the drawings show; the element carries data-theme="dark".
+ */
+.stage {
+  color: var(--ink);
+  background:
+    radial-gradient(70% 120% at 22% -30%, oklch(0.52 0.045 232 / 0.75), transparent 70%),
+    radial-gradient(60% 110% at 88% -20%, oklch(0.44 0.05 262 / 0.55), transparent 70%),
+    linear-gradient(oklch(0.265 0.022 235), oklch(0.2 0.018 237));
+}
+.stage-device {
+  filter: drop-shadow(0 14px 14px oklch(0 0 0 / 0.45));
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 420ms ease;
+}
+a:hover > .stage-spot > .stage-device,
+a:focus-visible > .stage-spot > .stage-device {
+  transform: translateY(-7px);
+  filter: drop-shadow(0 26px 22px oklch(0 0 0 / 0.5));
+}
+/* While something needs a person, the healthy devices step back into the shade. */
+.stage[data-alert="true"]:not(:hover, :focus-within) .stage-calm {
+  filter: brightness(0.58) saturate(0.7) drop-shadow(0 14px 14px oklch(0 0 0 / 0.45));
+}
+/* A light that follows the pointer along the wall. */
+.stage-torch {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+  mix-blend-mode: soft-light;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), oklch(1 0 0 / 0.85), transparent);
+}
+.stage:hover > .stage-torch {
+  opacity: 1;
+}
+.stage-wall {
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, black 32px, black calc(100% - 32px), transparent);
+}
+.stage-wall:active {
+  cursor: grabbing;
+}
+.look-device {
+  filter: drop-shadow(0 30px 34px oklch(0 0 0 / 0.55));
+}
+.stage-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(190%, 230px);
+  height: calc(100% + 88px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, currentColor 48%, transparent), transparent);
+}
+.look-halo {
+  width: 92%;
+  height: 104%;
+}
+
+/* Something that is not there yet. */
+.hatched {
+  background: repeating-linear-gradient(-45deg, var(--line-strong) 0 1.5px, transparent 1.5px 5px);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* React Flow in the colours of the program. */
@@ -155,6 +252,43 @@
 @media (prefers-reduced-motion: no-preference) {
   .toast-in {
     animation: toast-in 160ms ease-out;
+  }
+  .stage-halo {
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+  .fresh {
+    animation: fresh 900ms ease-out;
+  }
+  .look-in {
+    animation: stage-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .stage-in {
+    animation: stage-in 620ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  ::view-transition-group(*) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes fresh {
+  from {
+    color: var(--ink);
+  }
+}
+@keyframes stage-in {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
   }
 }
 @keyframes toast-in {

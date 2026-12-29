@@ -25,6 +25,8 @@ export interface Scene {
   lamps: Lamps
   /** Reads a drawing parameter of the model, or the default. */
   param: <T>(key: string, fallback: T) => T
+  /** Set by templates whose body does not fill the whole rectangle or has round corners. */
+  shadow: { top: number; r: number }
 }
 
 export type Template = (s: Scene) => string
@@ -488,8 +490,10 @@ export function statusLed(name: string, on: Lamps): [string, boolean, keyof type
   if (/^(RUNSTOP|STOPRUN|RUNSTP)$/.test(key)) return [name, on.run || on.stop, on.run ? 'green' : 'yellow']
   if (/^(RUN|RDY|READY|OK|PRG|PROGRUN)$/.test(key)) return [name, on.run, 'green']
   if (/^(STOP|PROGRAM|PROG)$/.test(key)) return [name, on.stop, 'yellow']
-  if (/^(MAINT|WARN|ALM|ALARM|BAT|BATT|PRY)$/.test(key)) return [name, on.warning, 'yellow']
-  if (/^(SF|SFDIAG|ERR|ERROR|ERRALM|FAULT|FLT|INTF|NS?ERR|ERRO|SYSERR)$/.test(key)) return [name, on.error, 'red']
+  // A battery lamp stays dark: a warning can have many other reasons.
+  if (/^(MAINT|WARN|ALM|ALARM|PRY)$/.test(key)) return [name, on.warning, 'yellow']
+  if (/^(SF|SFDIAG|ERR|ERROR|ERRALM|FAULT|FLT|INTF|NS?ERR|ERRO|SYSERR|NETERR)$/.test(key))
+    return [name, on.error, 'red']
   if (/^(BUS|BF|EXTF|IFM|REDF)/.test(key)) return [name, false, 'red']
   if (/^(PWR|POWER|POW|DCV|ON|PC|V)$/.test(key)) return [name, on.power, 'green']
   if (/^(LINK|LNK|LAN|ETH|COM|NET)/.test(key) || /^(MS|NS)$/.test(key)) return [name, on.link, 'green']

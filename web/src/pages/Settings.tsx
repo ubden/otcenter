@@ -1,7 +1,17 @@
 import { type FormEvent, useState } from 'react'
 import { api } from '../api/client'
-import { queryClient, useAppState, useCan, useChange, useDemo, useDevices, useUsers } from '../api/queries'
-import type { DemoAction, Role, User, UserInput } from '../api/types'
+import {
+  queryClient,
+  useAppState,
+  useBackupPolicy,
+  useCan,
+  useChange,
+  useDemo,
+  useDevices,
+  useScreenPolicy,
+  useUsers,
+} from '../api/queries'
+import type { BackupPolicy, DemoAction, Role, ScreenPolicy, User, UserInput } from '../api/types'
 import { useI18n } from '../i18n'
 import { type Theme, usePrefs } from '../prefs'
 import {
@@ -19,6 +29,7 @@ import {
 } from '../ui/base'
 import { PageHead } from '../ui/Shell'
 import { useToasts } from '../ui/Toasts'
+import { Network } from './settings/Network'
 
 const ROLES: Role[] = ['viewer', 'operator', 'engineer', 'admin']
 
@@ -60,6 +71,9 @@ export function SettingsPage() {
           </div>
         </Panel>
         <OwnPassword />
+        {admin && <Backups />}
+        {admin && <Screens />}
+        {admin && <Network />}
         {admin && <Users />}
         {admin && <RecoveryCode />}
         {engineer && <DemoPlant />}
@@ -124,6 +138,129 @@ function OwnPassword() {
         <ErrorNote error={change.error} />
         <Button type="submit" busy={change.isPending} className="self-start">
           {t('change_password')}
+        </Button>
+      </form>
+    </Panel>
+  )
+}
+
+function Backups() {
+  const saved = useBackupPolicy().data
+  // The form starts from the saved values, so it waits for them.
+  return saved ? <BackupForm key={JSON.stringify(saved)} saved={saved} /> : null
+}
+
+function Screens() {
+  const saved = useScreenPolicy().data
+  return saved ? <ScreenForm key={JSON.stringify(saved)} saved={saved} /> : null
+}
+
+function ScreenForm({ saved }: { saved: ScreenPolicy }) {
+  const { t } = useI18n()
+  const toast = useToasts((s) => s.show)
+  const [p, setP] = useState(saved)
+  const save = useChange(() => api('PUT', '/screens/policy', p), 'screen-policy')
+  return (
+    <Panel title={t('set_screens')}>
+      <form
+        className="flex flex-col gap-3 p-4"
+        onSubmit={(e) => {
+          e.preventDefault()
+          save.mutate(undefined, { onSuccess: () => toast({ text: t('saved') }) })
+        }}
+      >
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            className="size-4 accent-accent"
+            checked={p.record}
+            onChange={(e) => setP({ ...p, record: e.target.checked })}
+          />
+          {t('screens_record')}
+        </label>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label={t('screens_keep')} hint={t('screens_keep_hint')}>
+            <Input
+              type="number"
+              min={1}
+              max={3650}
+              required
+              value={p.keep_days || ''}
+              onChange={(e) => setP({ ...p, keep_days: Number(e.target.value) })}
+            />
+          </Field>
+          <Field label={t('screens_idle')} hint={t('screens_idle_hint')}>
+            <Input
+              type="number"
+              min={1}
+              max={480}
+              required
+              value={p.idle_minutes || ''}
+              onChange={(e) => setP({ ...p, idle_minutes: Number(e.target.value) })}
+            />
+          </Field>
+        </div>
+        <ErrorNote error={save.error} />
+        <Button type="submit" busy={save.isPending} className="self-start">
+          {t('save')}
+        </Button>
+      </form>
+    </Panel>
+  )
+}
+
+function BackupForm({ saved }: { saved: BackupPolicy }) {
+  const { t } = useI18n()
+  const toast = useToasts((s) => s.show)
+  const [p, setP] = useState(saved)
+  const save = useChange(() => api('PUT', '/backups/policy', p), 'backup-policy')
+  const two = (n: number) => String(n).padStart(2, '0')
+  return (
+    <Panel title={t('set_backups')}>
+      <form
+        className="flex flex-col gap-3 p-4"
+        onSubmit={(e) => {
+          e.preventDefault()
+          save.mutate(undefined, { onSuccess: () => toast({ text: t('saved') }) })
+        }}
+      >
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            className="size-4 accent-accent"
+            checked={p.enabled}
+            onChange={(e) => setP({ ...p, enabled: e.target.checked })}
+          />
+          {t('policy_enabled')}
+        </label>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label={t('policy_daily')} hint={t('policy_daily_hint')}>
+            <Input
+              type="time"
+              required
+              disabled={!p.enabled}
+              value={`${two(Math.floor(p.daily_at / 60))}:${two(p.daily_at % 60)}`}
+              onChange={(e) => {
+                const [h, m] = e.target.value.split(':').map(Number)
+                if (h !== undefined && m !== undefined) setP({ ...p, daily_at: h * 60 + m })
+              }}
+            />
+          </Field>
+          <Field label={t('policy_check')} hint={t('policy_check_hint')}>
+            <Input
+              type="number"
+              min={1}
+              max={1440}
+              required
+              disabled={!p.enabled}
+              value={p.check_minutes || ''}
+              onChange={(e) => setP({ ...p, check_minutes: Number(e.target.value) })}
+            />
+          </Field>
+        </div>
+        <ErrorNote error={save.error} />
+        <Button type="submit" busy={save.isPending} className="self-start">
+          {t('save')}
         </Button>
       </form>
     </Panel>

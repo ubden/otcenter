@@ -22,9 +22,11 @@ import { DeviceArt, Mark, StateLabel, shown } from '../../ui/device'
 import { EventRow } from '../Events'
 import { ModelDetails } from '../Library'
 import { DeviceForm } from './DeviceForm'
+import { HistoryTab } from './HistoryTab'
 import { ResponseChart } from './ResponseChart'
+import { hasScreen, ScreenTab } from './ScreenTab'
 
-type Tab = 'status' | 'connection' | 'model'
+type Tab = 'status' | 'screen' | 'history' | 'connection' | 'model'
 
 export function DevicePage() {
   const { id = '' } = useParams()
@@ -62,9 +64,11 @@ export function DevicePage() {
     <>
       <header className="flex flex-wrap items-center gap-6 border-b border-line bg-panel px-5 pt-5 pb-5">
         <div className="grid h-44 w-56 shrink-0 place-items-center rounded-lg bg-raised p-3 max-sm:w-full">
-          <DeviceArt model={entry?.model} status={status ?? null} fit={{ w: 200, h: 152, max: 1.6 }} />
+          <span style={{ viewTransitionName: `device-${device.id}` }}>
+            <DeviceArt model={entry?.model} status={status ?? null} fit={{ w: 200, h: 152, max: 1.6 }} />
+          </span>
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-60 flex-1">
           <p className="text-[13px] text-ink-3">
             <Link to={`/fabrika?bolum=${device.area_id}`} className="hover:underline">
               {area?.name}
@@ -120,6 +124,8 @@ export function DevicePage() {
           onChange={(v) => setParams({ sekme: v }, { replace: true })}
           tabs={[
             { value: 'status', label: t('tab_status') },
+            ...(hasScreen(entry) ? [{ value: 'screen' as const, label: t('tab_screen') }] : []),
+            { value: 'history', label: t('tab_history') },
             { value: 'connection', label: t('tab_connection') },
             { value: 'model', label: t('tab_model') },
           ]}
@@ -127,6 +133,8 @@ export function DevicePage() {
       </div>
       <div className="p-5">
         {tab === 'status' && <StatusTab device={device} status={status} picked={entry && fullName(entry)} />}
+        {tab === 'screen' && <ScreenTab device={device} entry={entry} />}
+        {tab === 'history' && <HistoryTab device={device} />}
         {tab === 'connection' && <ConnectionTab device={device} />}
         {tab === 'model' && entry && (
           <Panel className="max-w-4xl p-5">
@@ -246,7 +254,7 @@ function ConnectionTab({ device }: { device: Device }) {
   const rows: [string, string | undefined][] = [
     [t('protocol'), driver?.name ?? t('no_monitoring')],
     [t('host'), device.host],
-    [t('port'), driver && String(device.port ?? driver.default_port)],
+    [t('port'), driver?.default_port ? String(device.port ?? driver.default_port) : undefined],
     ...((driver?.options ?? []).map((o) => [
       text(o.label),
       (device.options as Record<string, string>)[o.key] ?? o.default,

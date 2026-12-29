@@ -42,7 +42,7 @@
           "name": "S7"
         }
       ],
-      "driver": "tcp",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -58,8 +58,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -412,7 +412,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -428,8 +428,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -760,7 +760,7 @@
           "port": 5900
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -776,8 +776,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -1609,7 +1609,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -1625,8 +1625,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -1857,7 +1857,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -1873,8 +1873,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -2207,7 +2207,7 @@
           "port": 5900
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -2223,8 +2223,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -2483,7 +2483,7 @@
           "name": "S7"
         }
       ],
-      "driver": "tcp",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -2499,8 +2499,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -2735,7 +2735,7 @@
           "port": 5900
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -2751,8 +2751,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -3961,7 +3961,7 @@
           "name": "S7"
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -3977,8 +3977,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -4249,7 +4249,7 @@
           "name": "S7"
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -4265,8 +4265,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -4452,7 +4452,7 @@
           "name": "S7"
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -4468,8 +4468,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -4769,7 +4769,7 @@
           "name": "S7"
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -4785,8 +4785,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir TCP portuna erişim denetlenir. Projenin çalıştığını göstermez.",
-            "en": "Only checks that an open TCP port answers. It does not show that the project is running."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {

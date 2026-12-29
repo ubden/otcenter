@@ -1,6 +1,7 @@
 import type { DeviceStatus, Model } from '../api/types.ts'
 import { abb } from './abb.ts'
 import { delta } from './delta.ts'
+import { deltaHmi } from './delta-hmi.ts'
 import { fatek } from './fatek.ts'
 import { generic, unknown } from './generic.ts'
 import { DARK, type Lamps, type Scene, type Template } from './kit.ts'
@@ -24,6 +25,7 @@ export const templates: Record<string, Template> = {
   ...omron,
   ...schneider,
   ...delta,
+  ...deltaHmi,
   ...abb,
   ...ls,
   ...fatek,
@@ -58,13 +60,15 @@ export function drawDevice(model: Model, lamps: Lamps): string {
     model,
     lamps,
     param: <T>(key: string, fallback: T) => (model.drawing.params[key] ?? fallback) as T,
+    shadow: { top: 0, r: 2 },
   }
   const art = (templates[model.drawing.template] ?? unknown)(scene)
+  const { top, r } = scene.shadow
   const m = MARGIN
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-m} ${-m} ${w + 2 * m} ${h + 2 * m}" width="${w + 2 * m}mm" height="${h + 2 * m}mm"` +
     ` font-family="Arial,Helvetica,'Liberation Sans',sans-serif">` +
-    `<rect x="0.8" y="1.4" width="${w}" height="${h}" rx="2" opacity="0.18"/>${art}</svg>`
+    `<rect x="0.8" y="${top + 1.4}" width="${w}" height="${h - top}" rx="${r}" opacity="0.18"/>${art}</svg>`
   )
 }
 

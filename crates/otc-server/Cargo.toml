@@ -17,21 +17,32 @@ path = "src/main.rs"
 [dependencies]
 otc-core.workspace = true
 otc-drivers.workspace = true
+otc-formats.workspace = true
 otc-sim.workspace = true
 otc-store.workspace = true
+otc-vnc.workspace = true
 axum.workspace = true
+axum-server.workspace = true
 clap.workspace = true
 futures-util.workspace = true
+hostname.workspace = true
+if-addrs.workspace = true
+jiff.workspace = true
 mime_guess.workspace = true
+rcgen.workspace = true
 rust-embed.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+similar.workspace = true
+tempfile.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread", "signal", "fs"] }
+tokio-util.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 ts-rs.workspace = true
+zip.workspace = true
 
 [dev-dependencies]
-tempfile = "3"
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
+tokio-tungstenite = "0.29"

@@ -1,0 +1,3316 @@
+{
+  "vendor": {
+    "id": "abb",
+    "name": "ABB",
+    "country": {
+      "tr": "İsviçre",
+      "en": "Switzerland"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "abb.ac500-eco",
+      "name": "AC500-eCo",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Küçük makineler için kompakt PLC. PM55x ve PM56x V2 kuşağı, PM50xx V3 kuşağıdır.",
+        "en": "Compact PLC for small machines. PM55x and PM56x are the V2 generation, PM50xx is the V3 generation."
+      },
+      "tools": [
+        "Automation Builder"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Projede sunucu olarak açılmış olmalıdır.",
+            "en": "Has to be set up as a server in the project."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "modbus",
+      "driver_options": {
+        "unit": "1"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "V3 tiplerinde kaynak arşivi önceden cihaza yüklendiyse Automation Builder ile alınır. V2 için toplu iş kipi güvenlik aracının belgesinden çıkarıldı, denenmedi.",
+            "en": "On V3 types the source archive is taken with Automation Builder if it was downloaded before. For V2 the batch mode is inferred from the safety tool document and was not tried."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Automation Builder ile elle yazılır.",
+            "en": "Written by hand with Automation Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Hafıza kartında derlenmiş önyükleme projesi tutulabilir; bu, kaynak projenin yerini tutmaz.",
+            "en": "A memory card can hold the compiled boot project; it does not replace the source project."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "ABB AC500 help: PM50xx",
+          "url": "https://help.plc.abb.com/PM50xx.html"
+        },
+        {
+          "title": "ABB AC500 help: PM50xx dimensions",
+          "url": "https://help.plc.abb.com/pm50xx_dimensions.html"
+        },
+        {
+          "title": "ABB AC500 help: PM50xx ordering data",
+          "url": "https://help.plc.abb.com/PM50xx_Ordering%20Data.html"
+        },
+        {
+          "title": "ABB AC500 help: PM50xx LEDs and operating elements",
+          "url": "https://help.plc.abb.com/state_leds_and_operating_elements.html"
+        },
+        {
+          "title": "ABB AC500 help: PM50xx technical data",
+          "url": "https://help.plc.abb.com/pm50xx_technical_data.html"
+        },
+        {
+          "title": "AC500-eCo data sheet 3ADR010065 (V2)",
+          "url": "https://assets.alliedelec.com/image/upload/v1637233455/Datasheets/749542fd21ae6f3ec6860b078d81fca3.pdf"
+        },
+        {
+          "title": "Automation Builder short description",
+          "url": "https://en.help.plc.abb.com/software_short_description_automation_builder.html"
+        },
+        {
+          "title": "AC500 application note 3ADR010267, source download and upload",
+          "url": "https://library.e.abb.com/public/513b98439b8a41df9e844f275d63a04b/AC500%20-%20Application%20Note%203ADR010267.pdf"
+        },
+        {
+          "title": "ABB AC500 help: command line commands",
+          "url": "https://help.plc.abb.com/commandlinecommands.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.ac500-eco.pm5012-t-eth",
+          "name": "PM5012-T-ETH",
+          "order_code": "1SAP122600R0172",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "PM5012-R-ETH röle çıkışlı eşidir, kodu 1SAP122700R0172.",
+            "en": "PM5012-R-ETH is the relay version, code 1SAP122700R0172."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5032-t-eth",
+          "name": "PM5032-T-ETH",
+          "order_code": "1SAP123400R0172",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 2,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5052-r-eth",
+          "name": "PM5052-R-ETH",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır. Sipariş kodu kesin okunmadığı için yazılmadı.",
+            "en": "It also has 2 channels that can be set as input or output. The order code is left out because it was not read with certainty."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5072-t-2eth",
+          "name": "PM5072-T-2ETH",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH2"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 2,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır. PM5082-T-2ETH ve PM5092-T-2ETH aynı ön yüze sahiptir. Sipariş kodu kesin okunmadığı için yazılmadı.",
+            "en": "It also has 2 channels that can be set as input or output. PM5082-T-2ETH and PM5092-T-2ETH have the same front. The order code is left out because it was not read with certainty."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm554-tp-eth",
+          "name": "PM554-TP-ETH",
+          "order_code": "1SAP120600R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm554-rp-ac",
+          "name": "PM554-RP-AC",
+          "order_code": "1SAP120800R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm564-tp-eth",
+          "name": "PM564-TP-ETH",
+          "order_code": "1SAP120900R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm566-tp-eth",
+          "name": "PM566-TP-ETH",
+          "order_code": "1SAP121500R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır. Kanal sayısı PM564 ile aynı kabul edildi.",
+            "en": "It also has 2 analogue inputs and 1 analogue output. The channel count is assumed to match the PM564."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.ac500",
+      "name": "AC500",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Klemens tabanına takılan modüler PLC. PM57x, PM58x ve PM59x V2, PM56xx V3 kuşağıdır.",
+        "en": "Modular PLC that plugs into a terminal base. PM57x, PM58x and PM59x are V2, PM56xx is V3."
+      },
+      "tools": [
+        "Automation Builder"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Projede sunucu olarak açılmış olmalıdır.",
+            "en": "Has to be set up as a server in the project."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "IEC 60870-5-104"
+        },
+        {
+          "name": "CODESYS",
+          "port": 11740,
+          "note": {
+            "tr": "V3 programlama bağlantısı; cihaz arama UDP 1740-1743 kullanır.",
+            "en": "V3 engineering link; device search uses UDP 1740-1743."
+          }
+        }
+      ],
+      "driver": "modbus",
+      "driver_options": {
+        "unit": "1"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Kaynak arşivi yalnızca daha önce bilerek cihaza yüklendiyse geri alınır. Automation Builder kurulu bir bilgisayar gerekir; betik ile çalıştırma CODESYS belgesine dayanır. Parola aşılmaz.",
+            "en": "The source archive can be fetched only if it was deliberately downloaded to the device before. Needs a PC with Automation Builder; running it by script relies on the CODESYS document. Passwords are not bypassed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Automation Builder ile elle yazılır.",
+            "en": "Written by hand with Automation Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Hafıza kartında derlenmiş önyükleme projesi tutulabilir; bu, kaynak projenin yerini tutmaz.",
+            "en": "A memory card can hold the compiled boot project; it does not replace the source project."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "ABB AC500 help: PM56xx",
+          "url": "https://help.plc.abb.com/PM56XX.html"
+        },
+        {
+          "title": "ABB AC500 help: PM56xx dimensions",
+          "url": "https://help.plc.abb.com/PM56XX_dimensions.html"
+        },
+        {
+          "title": "ABB AC500 help: PM56xx ordering data",
+          "url": "https://help.plc.abb.com/PM56XX_ordering_data.html"
+        },
+        {
+          "title": "ABB AC500 help: terminal bases TB56xx",
+          "url": "https://help.plc.abb.com/TB56XX.html"
+        },
+        {
+          "title": "PM5675-2ETH data sheet copy",
+          "url": "https://ple.vn/plchmi/images/virtuemart/datasheet/abb-plc-pm5675-2eth.pdf"
+        },
+        {
+          "title": "PM590-ETH data sheet copy",
+          "url": "https://ple.vn/plchmi/images/virtuemart/datasheet/abb-plc-pm590-eth.pdf"
+        },
+        {
+          "title": "PM592-ETH data sheet copy",
+          "url": "https://ple.vn/plchmi/images/virtuemart/datasheet/abb-plc-pm592-eth.pdf"
+        },
+        {
+          "title": "AC500 system description 2CDC125036M0202",
+          "url": "https://library.e.abb.com/public/da3758f8723d53a3c1257c210040dd65/2CDC125036M0202.pdf"
+        },
+        {
+          "title": "Automation Builder short description",
+          "url": "https://en.help.plc.abb.com/software_short_description_automation_builder.html"
+        },
+        {
+          "title": "AC500 application note 3ADR010267, source download and upload",
+          "url": "https://library.e.abb.com/public/513b98439b8a41df9e844f275d63a04b/AC500%20-%20Application%20Note%203ADR010267.pdf"
+        },
+        {
+          "title": "CODESYS scripting engine, online functions",
+          "url": "https://content.helpme-codesys.com/en/ScriptingEngine/ScriptOnline.html"
+        },
+        {
+          "title": "ABB AC500 help: command line commands",
+          "url": "https://help.plc.abb.com/commandlinecommands.html"
+        },
+        {
+          "title": "CERT@VDE advisory VDE-2026-169, CODESYS runtime",
+          "url": "https://certvde.com/en/advisories/VDE-2026-169/"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.ac500.pm5630",
+          "name": "PM5630-2ETH",
+          "order_code": "1SAP131000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "8 MB bellek. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "8 MB memory. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm5650",
+          "name": "PM5650-2ETH",
+          "order_code": "1SAP141000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "80 MB bellek. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "80 MB memory. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm5670",
+          "name": "PM5670-2ETH",
+          "order_code": "1SAP151000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "160 MB bellek. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "160 MB memory. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm5675",
+          "name": "PM5675-2ETH",
+          "order_code": "1SAP151500R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "160 MB bellek ve 8 GB depolama. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "160 MB memory and 8 GB storage. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm5680",
+          "name": "PM5680-2ETH",
+          "order_code": "1SAP152000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "320 MB bellek. PM5685-2ETH kodu 1SAP152500R0378. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "320 MB memory. PM5685-2ETH has code 1SAP152500R0378. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm573-eth",
+          "name": "PM573-ETH",
+          "order_code": "1SAP130300R0271",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 2,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.ac500.pm583-eth",
+          "name": "PM583-ETH",
+          "order_code": "1SAP140300R0271",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 2,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.ac500.pm590-eth",
+          "name": "PM590-ETH",
+          "order_code": "1SAP150000R0271",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 2,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. 2 MB bellek. PM592-ETH kodu 1SAP150200R0271. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. 2 MB memory. PM592-ETH has code 1SAP150200R0271. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.ac500-s",
+      "name": "AC500-S",
+      "class": "safety_plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Standart AC500 CPU ile aynı tabana takılan emniyet işlemcisi. Tek başına çalışmaz.",
+        "en": "Safety CPU mounted on the same base as a standard AC500 CPU. It does not work alone."
+      },
+      "tools": [
+        "Automation Builder"
+      ],
+      "languages": [
+        "LD",
+        "FBD",
+        "ST"
+      ],
+      "protocols": [
+        {
+          "name": "PROFIsafe"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Modülün kendi ağ portu yoktur; standart CPU üzerinden okuma doğrulanmadı.",
+            "en": "The module has no network port of its own; reading it through the standard CPU is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Standart CPU üzerinden emniyet programlama aracıyla elle alınır. Emniyet parolası aşılmaz.",
+            "en": "Taken by hand with the safety programming tool through the standard CPU. The safety password is not bypassed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Emniyet programı uzaktan yazılmaz; yetkili kişi üretici aracıyla yapar.",
+            "en": "The safety program is not written remotely; an authorised person does it with the vendor tool."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "ABB AC500 help: safety CPU SM560-S front",
+          "url": "https://help.plc.abb.com/device_specifications_sm560.html"
+        },
+        {
+          "title": "ABB AC500 help: SM560-S overview",
+          "url": "https://help.plc.abb.com/sm560_overview.html"
+        },
+        {
+          "title": "ABB AC500 help: SM560-S purpose",
+          "url": "https://help.plc.abb.com/sm560_purpose.html"
+        },
+        {
+          "title": "ABB AC500 help: SM560-S technical data",
+          "url": "https://help.plc.abb.com/sm560_technical_data.html"
+        },
+        {
+          "title": "ABB AC500 help: command line commands",
+          "url": "https://help.plc.abb.com/commandlinecommands.html"
+        },
+        {
+          "title": "AC500-S safety user manual, dimensions page (copy)",
+          "url": "https://www.manualslib.com/manual/2913392/Abb-Ac500-S.html?page=41"
+        },
+        {
+          "title": "SM560-S data sheet copy",
+          "url": "https://ple.vn/plchmi/images/virtuemart/datasheet/abb-safe-module-sm560-s.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.ac500-s.sm560-s",
+          "name": "SM560-S",
+          "order_code": "1SAP280000R0001",
+          "size": {
+            "width": 28,
+            "height": 135,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-s",
+            "params": {
+              "label": "SM560-S"
+            }
+          },
+          "note": {
+            "tr": "Emniyet görevinde hangi dillerin tam kullanılabildiği ayrıca doğrulanmalıdır.",
+            "en": "Which languages are fully allowed in the safety task has to be confirmed separately."
+          }
+        },
+        {
+          "id": "abb.ac500-s.sm560-s-fd-1",
+          "name": "SM560-S-FD-1",
+          "size": {
+            "width": 28,
+            "height": 135,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-s",
+            "params": {
+              "label": "SM560-S-FD-1"
+            }
+          },
+          "note": {
+            "tr": "PROFIsafe F-cihazı işlevi vardır. Ölçü aynı modül şeklinden alındı.",
+            "en": "Has the PROFIsafe F-device function. The size comes from the figure shared by all versions."
+          }
+        },
+        {
+          "id": "abb.ac500-s.sm560-s-fd-4",
+          "name": "SM560-S-FD-4",
+          "size": {
+            "width": 28,
+            "height": 135,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-s",
+            "params": {
+              "label": "SM560-S-FD-4"
+            }
+          },
+          "note": {
+            "tr": "PROFIsafe F-cihazı işlevi vardır. Ölçü aynı modül şeklinden alındı.",
+            "en": "Has the PROFIsafe F-device function. The size comes from the figure shared by all versions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.ac500-xc",
+      "name": "AC500-XC",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "AC500 modüllerinin zor ortam koşulları için olan çeşidi. Programlama aynıdır.",
+        "en": "Version of the AC500 modules for harsh environments. Programming is the same."
+      },
+      "tools": [
+        "Automation Builder"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "IL",
+        "SFC",
+        "CFC"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502,
+          "note": {
+            "tr": "Projede sunucu olarak açılmış olmalıdır.",
+            "en": "Has to be set up as a server in the project."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        },
+        {
+          "name": "IEC 60870-5-104"
+        }
+      ],
+      "driver": "modbus",
+      "driver_options": {
+        "unit": "1"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "documented",
+          "note": {
+            "tr": "Kaynak arşivi yalnızca daha önce bilerek cihaza yüklendiyse geri alınır. Automation Builder kurulu bir bilgisayar gerekir; betik ile çalıştırma CODESYS belgesine dayanır. Parola aşılmaz.",
+            "en": "The source archive can be fetched only if it was deliberately downloaded to the device before. Needs a PC with Automation Builder; running it by script relies on the CODESYS document. Passwords are not bypassed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Automation Builder ile elle yazılır.",
+            "en": "Written by hand with Automation Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Hafıza kartında derlenmiş önyükleme projesi tutulabilir; bu, kaynak projenin yerini tutmaz.",
+            "en": "A memory card can hold the compiled boot project; it does not replace the source project."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "ABB AC500 help: PM56xx ordering data",
+          "url": "https://help.plc.abb.com/PM56XX_ordering_data.html"
+        },
+        {
+          "title": "ABB AC500 help: PM56xx dimensions",
+          "url": "https://help.plc.abb.com/PM56XX_dimensions.html"
+        },
+        {
+          "title": "ABB AC500 help: PM56xx",
+          "url": "https://help.plc.abb.com/PM56XX.html"
+        },
+        {
+          "title": "Automation Builder short description",
+          "url": "https://en.help.plc.abb.com/software_short_description_automation_builder.html"
+        },
+        {
+          "title": "AC500 application note 3ADR010267, source download and upload",
+          "url": "https://library.e.abb.com/public/513b98439b8a41df9e844f275d63a04b/AC500%20-%20Application%20Note%203ADR010267.pdf"
+        },
+        {
+          "title": "CODESYS scripting engine, online functions",
+          "url": "https://content.helpme-codesys.com/en/ScriptingEngine/ScriptOnline.html"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.ac500-xc.pm5630-xc",
+          "name": "PM5630-2ETH-XC",
+          "order_code": "1SAP331000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-xc",
+            "params": {
+              "gen": 3,
+              "xc": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü çizimi AC500 ve AC500-XC için ortaktır. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "The dimension drawing covers both AC500 and AC500-XC. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500-xc.pm5650-xc",
+          "name": "PM5650-2ETH-XC",
+          "order_code": "1SAP341000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-xc",
+            "params": {
+              "gen": 3,
+              "xc": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü çizimi AC500 ve AC500-XC için ortaktır. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "The dimension drawing covers both AC500 and AC500-XC. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500-xc.pm5670-xc",
+          "name": "PM5670-2ETH-XC",
+          "order_code": "1SAP351000R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-xc",
+            "params": {
+              "gen": 3,
+              "xc": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü çizimi AC500 ve AC500-XC için ortaktır. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "The dimension drawing covers both AC500 and AC500-XC. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500-xc.pm5675-xc",
+          "name": "PM5675-2ETH-XC",
+          "order_code": "1SAP351500R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-xc",
+            "params": {
+              "gen": 3,
+              "xc": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü çizimi AC500 ve AC500-XC için ortaktır. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "The dimension drawing covers both AC500 and AC500-XC. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.cp400",
+      "name": "CP400",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski tuşlu ve dokunmatik paneller. CP405 ve CP408 aynı adı taşıyan daha yeni tiplerdir.",
+        "en": "Older key and touch panels. CP405 and CP408 are newer types that share the name."
+      },
+      "tools": [
+        "CP400Soft"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Modbus"
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CP400Soft ile elle alınabildiği doğrulanmadı; asıl proje dosyası saklanmalıdır.",
+            "en": "Taking it by hand with CP400Soft is not confirmed; keep the original project file."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje, üretici yazılımıyla elle yüklenir.",
+            "en": "The project is downloaded by hand with the vendor software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran bilgisi bulunamadı.",
+            "en": "No information on remote viewing was found."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Uzaktan ekran bilgisi bulunamadı.",
+          "en": "No information on remote viewing was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "CP405 and CP408 document 3ADR010867",
+          "url": "https://library.e.abb.com/public/52aa591a576d40e184ad4d6c584995e6/3ADR010867,%201,%20en_US_CP405_CP408.pdf"
+        },
+        {
+          "title": "CP400 installation document 1SBC159106M0205",
+          "url": "https://library.e.abb.com/public/63686fd5199ca741c1257c210039f2f3/1SBC159106M0205.pdf"
+        },
+        {
+          "title": "CP400 document 1SBC159101M0202",
+          "url": "https://library.e.abb.com/public/5c7931551189fadfc1257c210039f0fd/1SBC159101M0202.pdf"
+        },
+        {
+          "title": "CP410 manual page 8 (copy)",
+          "url": "https://manualslib.com/manual/1382683/Abb-Cp410.html?page=8"
+        },
+        {
+          "title": "1SBP260181R1001 data sheet (copy)",
+          "url": "https://manualmachine.com/abb/1sbp260181r1001/16825488-data-sheet"
+        },
+        {
+          "title": "1SBP260187R1001 data sheet (copy)",
+          "url": "https://manualmachine.com/abb/1sbp260187r1001/16878265-data-sheet"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.cp400.cp410m",
+          "name": "CP410M",
+          "order_code": "1SBP260181R1001",
+          "size": {
+            "width": 173,
+            "height": 105.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "full",
+              "fkeys": 16,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Ölçüler belgenin arama alıntısından alındı. Ön çerçeve kalınlığı 7,8 mm. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The dimensions come from a search excerpt of the document. The front frame is 7.8 mm thick. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp415m",
+          "name": "CP415M",
+          "size": {
+            "width": 96,
+            "height": 96,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3.3
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "none",
+              "fkeys": 0,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Ölçüler belgenin arama alıntısından alındı. Montaj derinliği 40,6 mm. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The dimensions come from a search excerpt of the document. The mounting depth is 40.6 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp420b",
+          "name": "CP420B",
+          "size": {
+            "width": 173,
+            "height": 105.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.7
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "side",
+              "fkeys": 6,
+              "mono": true
+            }
+          },
+          "note": {
+            "tr": "Kesit CP410 ile hemen aynı olduğundan aynı çerçeve kabul edildi. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The cut-out is almost the same as the CP410, so the same frame is assumed. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp430",
+          "name": "CP430",
+          "size": {
+            "width": 196,
+            "height": 147,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "none",
+              "fkeys": 0,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp435t",
+          "name": "CP435T",
+          "size": {
+            "width": 231,
+            "height": 176,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "side",
+              "fkeys": 6,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ölçüler belgenin arama alıntısından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The dimensions come from a search excerpt of the document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp440c-eth",
+          "name": "CP440C-ETH",
+          "order_code": "1SBP260187R1001",
+          "size": {
+            "width": 231,
+            "height": 176,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7.7
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "side",
+              "fkeys": 6,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ölçüler belgenin arama alıntısından alındı. Ekran boyu tahmindir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The dimensions come from a search excerpt of the document. The screen size is an estimate. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp450t",
+          "name": "CP450T",
+          "size": {
+            "width": 297,
+            "height": 222,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "none",
+              "fkeys": 0,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp405",
+          "name": "CP405",
+          "order_code": "1SAP500405R0001",
+          "size": {
+            "width": 202,
+            "height": 149,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "none",
+              "fkeys": 0,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp400.cp408",
+          "name": "CP408",
+          "order_code": "1SAP500408R0001",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.1
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp400",
+            "params": {
+              "keys": "none",
+              "fkeys": 0,
+              "mono": false
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.cp600-eco",
+      "name": "CP600-eCo",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "CP600 serisinin ekonomik, plastik gövdeli dokunmatik panelleri.",
+        "en": "Economy touch panels of the CP600 series with a plastic body."
+      },
+      "tools": [
+        "Panel Builder 600"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "HTTP",
+          "port": 80
+        },
+        {
+          "name": "FTP",
+          "port": 21
+        },
+        {
+          "name": "PB610 transfer",
+          "port": 2100
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Panel Builder 600 içinde hedef yönetimi penceresinden proje geri alınır. Parola istenebilir. Komut satırı yolu bulunmadı.",
+            "en": "The project is retrieved in Panel Builder 600 from the target management window. A password may be needed. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje, üretici yazılımıyla elle yüklenir.",
+            "en": "The project is downloaded by hand with the vendor software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bu Linux tabanlı tiplerin VNC ayarı üretici belgesinden okunmadı.",
+            "en": "The VNC setting of these Linux based types was not read in a vendor document."
+          }
+        }
+      ],
+      "project_files": [
+        "jpr"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "VNC ve 5900 portu bu kuşak için yalnızca üçüncü taraf bilgisidir.",
+          "en": "VNC and port 5900 come only from a third party for this generation."
+        }
+      },
+      "sources": [
+        {
+          "title": "CP604 data sheet 3ADR010239",
+          "url": "https://icdn.tradew.com/file/201606/1569362/pdf/7787786.pdf"
+        },
+        {
+          "title": "CP607 data sheet 3ADR010240",
+          "url": "https://assets.alliedelec.com/image/upload/v1637233452/Datasheets/6d6fd8a2b06e8e37c7d6a1fbced5b352.pdf"
+        },
+        {
+          "title": "Proax product page CP610",
+          "url": "https://proax.ca/en/product/314136/abb1sap510100r0001"
+        },
+        {
+          "title": "PB610 manual 3ADR010277",
+          "url": "https://library.e.abb.com/public/44db8bc94e2644c894552b55d1e677b3/3ADR010277_3_%20en_US_PB610-manual.pdf"
+        },
+        {
+          "title": "Panel Builder 600 manual 3ADR059056M0201",
+          "url": "https://library.e.abb.com/public/5feefbf93843477e8dcc8b33720614b2/3ADR059056M0201_PB610-B_Panel_Builder_600_EN.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.cp600-eco.cp604",
+          "name": "CP604",
+          "order_code": "1SAP504100R0001",
+          "size": {
+            "width": 147,
+            "height": 107,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-eco",
+            "params": {
+              "frame": "grey"
+            }
+          },
+          "note": {
+            "tr": "Derinlik, 5 mm ön çerçeve ile 29 mm gövdenin toplamıdır. COM portu yazılımdan RS-232, RS-485 veya RS-422 seçilir.",
+            "en": "The depth is the 5 mm front frame plus the 29 mm housing. The COM port is set to RS-232, RS-485 or RS-422 in software."
+          }
+        },
+        {
+          "id": "abb.cp600-eco.cp604-b",
+          "name": "CP604-B",
+          "order_code": "1SAP504100R2001",
+          "size": {
+            "width": 147,
+            "height": 107,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-eco",
+            "params": {
+              "frame": "black"
+            }
+          },
+          "note": {
+            "tr": "Siyah ön yüzlü tip. Derinlik, 5 mm ön çerçeve ile 29 mm gövdenin toplamıdır. COM portu yazılımdan RS-232, RS-485 veya RS-422 seçilir.",
+            "en": "Type with a black front. The depth is the 5 mm front frame plus the 29 mm housing. The COM port is set to RS-232, RS-485 or RS-422 in software."
+          }
+        },
+        {
+          "id": "abb.cp600-eco.cp607",
+          "name": "CP607",
+          "order_code": "1SAP507100R0001",
+          "size": {
+            "width": 187,
+            "height": 147,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-eco",
+            "params": {
+              "frame": "grey"
+            }
+          },
+          "note": {
+            "tr": "Derinlik, 5 mm ön çerçeve ile 29 mm gövdenin toplamıdır. COM portu yazılımdan RS-232, RS-485 veya RS-422 seçilir.",
+            "en": "The depth is the 5 mm front frame plus the 29 mm housing. The COM port is set to RS-232, RS-485 or RS-422 in software."
+          }
+        },
+        {
+          "id": "abb.cp600-eco.cp610",
+          "name": "CP610",
+          "order_code": "1SAP510100R0001",
+          "size": {
+            "width": 282,
+            "height": 197,
+            "depth": 35,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-eco",
+            "params": {
+              "frame": "grey"
+            }
+          },
+          "note": {
+            "tr": "COM portu yazılımdan RS-232, RS-485 veya RS-422 seçilir. Ölçü distribütör sayfasından alındı.",
+            "en": "The COM port is set to RS-232, RS-485 or RS-422 in software. The size comes from a distributor page."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.cp600",
+      "name": "CP600",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "AC500 ile kullanılan dokunmatik paneller. İlk kuşak Windows CE, CP64xx tipleri sonraki kuşaktır.",
+        "en": "Touch panels used with the AC500. The first generation runs Windows CE; the CP64xx types are the next one."
+      },
+      "tools": [
+        "Panel Builder 600"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "HTTP",
+          "port": 80
+        },
+        {
+          "name": "FTP",
+          "port": 21
+        },
+        {
+          "name": "PB610 transfer",
+          "port": 2100
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Panel Builder 600 içinde hedef yönetimi penceresinden proje geri alınır. Parola istenebilir. Komut satırı yolu bulunmadı.",
+            "en": "The project is retrieved in Panel Builder 600 from the target management window. A password may be needed. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje, üretici yazılımıyla elle yüklenir.",
+            "en": "The project is downloaded by hand with the vendor software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Windows CE kuşağında VNC eklentisi vardır. Fabrika ayarında parola boştur; mutlaka parola verin.",
+            "en": "The Windows CE generation has a VNC plug-in. The factory password is empty; always set one."
+          }
+        }
+      ],
+      "project_files": [
+        "jpr"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "max_clients": 1,
+        "evidence": "documented",
+        "note": {
+          "tr": "Belge Windows CE kuşağı içindir. CP64xx tiplerinde VNC ayarı okunmadı.",
+          "en": "The document is about the Windows CE generation. The VNC setting of CP64xx types was not read."
+        }
+      },
+      "sources": [
+        {
+          "title": "CP600 operating instructions 3ADR059001M0206",
+          "url": "https://library.e.abb.com/public/14db91ea9daf49949714bd31d1d05bd5/3ADR059001M0206.pdf"
+        },
+        {
+          "title": "Panel Builder 600 manual 3ADR059056M0201",
+          "url": "https://library.e.abb.com/public/5feefbf93843477e8dcc8b33720614b2/3ADR059056M0201_PB610-B_Panel_Builder_600_EN.pdf"
+        },
+        {
+          "title": "PB610 manual 3ADR010277",
+          "url": "https://library.e.abb.com/public/44db8bc94e2644c894552b55d1e677b3/3ADR010277_3_%20en_US_PB610-manual.pdf"
+        },
+        {
+          "title": "ABB control panels page",
+          "url": "https://www.abb.com/global/en/areas/motion/plc/control-panels"
+        },
+        {
+          "title": "ABB HMI replacement table with cut-outs",
+          "url": "https://industrialmonitordirect.com/pages/abb-hmi-replacement"
+        },
+        {
+          "title": "CP635 data sheet 3ADR010244",
+          "url": "https://library.e.abb.com/public/4116763bb95147c69b14cd096fe51f9d/CP635_Data_Sheet_3ADR010244,%202,%20en_US_RevB.pdf"
+        },
+        {
+          "title": "Proax product page CP620-WEB",
+          "url": "https://proax.ca/en/product/3626/abb1sap520200r0001"
+        },
+        {
+          "title": "Proax product page CP630",
+          "url": "https://proax.ca/en/product/3627/abb1sap530100r0001"
+        },
+        {
+          "title": "Proax product page CP651",
+          "url": "https://proax.ca/en/product/314137/abb1sap551100r0001"
+        },
+        {
+          "title": "Proax product page CP665-WEB",
+          "url": "https://proax.ca/en/product/690988/abb1sap565200r0001"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.cp600.cp620",
+          "name": "CP620",
+          "order_code": "1SAP520100R0001",
+          "size": {
+            "width": 147,
+            "height": 107,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.3
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Yalnızca genişlik distribütör sayfasında okundu; yükseklik kesitten tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Only the width was read on a distributor page; the height is estimated from the cut-out. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp630",
+          "name": "CP630",
+          "order_code": "1SAP530100R0001",
+          "size": {
+            "width": 187,
+            "height": 147,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.7
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Yalnızca genişlik distribütör sayfasında okundu; yükseklik kesitten tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Only the width was read on a distributor page; the height is estimated from the cut-out. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp635",
+          "name": "CP635",
+          "order_code": "1SAP535100R0001",
+          "size": {
+            "width": 187,
+            "height": 147,
+            "depth": 51,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Derinlik, 4 mm çerçeve ile 47 mm gövdenin toplamıdır. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The depth is the 4 mm frame plus the 47 mm housing. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp651",
+          "name": "CP651",
+          "order_code": "1SAP551100R0001",
+          "size": {
+            "width": 287,
+            "height": 232,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp661",
+          "name": "CP661",
+          "order_code": "1SAP561100R0001",
+          "size": {
+            "width": 337,
+            "height": 267,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp665",
+          "name": "CP665",
+          "order_code": "1SAP565100R0001",
+          "size": {
+            "width": 336,
+            "height": 267,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 13.3,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü, aynı gövdeli WEB tipinin sayfasındandır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is from the page of the WEB type with the same body. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp676",
+          "name": "CP676",
+          "order_code": "1SAP576100R0001",
+          "size": {
+            "width": 392,
+            "height": 307,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp6407",
+          "name": "CP6407",
+          "size": {
+            "width": 187,
+            "height": 147,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp6410",
+          "name": "CP6410",
+          "order_code": "1SAP541010R0001",
+          "size": {
+            "width": 287,
+            "height": 232,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600.cp6415",
+          "name": "CP6415",
+          "order_code": "1SAP541510R0001",
+          "size": {
+            "width": 392,
+            "height": 307,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abb.cp600-pro",
+      "name": "CP600-Pro",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Cam ön yüzlü, çoklu dokunmatik geniş ekran paneller.",
+        "en": "Wide screen panels with a glass front and multi-touch."
+      },
+      "tools": [
+        "Panel Builder 600"
+      ],
+      "languages": [
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "port": 502
+        },
+        {
+          "name": "HTTP",
+          "port": 80
+        },
+        {
+          "name": "FTP",
+          "port": 21
+        },
+        {
+          "name": "PB610 transfer",
+          "port": 2100
+        },
+        {
+          "name": "HTTPS",
+          "port": 443,
+          "note": {
+            "tr": "Sistem ayarları sayfası /machine_config adresindedir.",
+            "en": "The system settings page is at /machine_config."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Panel Builder 600 içinde hedef yönetimi penceresinden proje geri alınır. Parola istenebilir. Komut satırı yolu bulunmadı.",
+            "en": "The project is retrieved in Panel Builder 600 from the target management window. A password may be needed. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje, üretici yazılımıyla elle yüklenir.",
+            "en": "The project is downloaded by hand with the vendor software."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bu kuşağın VNC ayarı üretici belgesinden okunmadı.",
+            "en": "The VNC setting of this generation was not read in a vendor document."
+          }
+        }
+      ],
+      "project_files": [
+        "jpr"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "5900 portu üçüncü taraf bilgisidir. Sistem ayarları sayfasındaki fabrika parolası değiştirilmelidir.",
+          "en": "Port 5900 comes from a third party. The factory password of the system settings page should be changed."
+        }
+      },
+      "sources": [
+        {
+          "title": "CP600-Pro operating instructions 3ADR010108",
+          "url": "https://library.e.abb.com/public/8e6131d42b06480ca1629571f68e05c9/3ADR010108,%204,%20en_US.pdf"
+        },
+        {
+          "title": "PB610 manual 3ADR010277",
+          "url": "https://library.e.abb.com/public/44db8bc94e2644c894552b55d1e677b3/3ADR010277_3_%20en_US_PB610-manual.pdf"
+        },
+        {
+          "title": "ABB HMI replacement table with cut-outs",
+          "url": "https://industrialmonitordirect.com/pages/abb-hmi-replacement"
+        },
+        {
+          "title": "CP6607 replacement page",
+          "url": "https://industrialmonitordirect.com/pages/abb-cp6607-replacement"
+        },
+        {
+          "title": "Proax product page CP6610",
+          "url": "https://proax.ca/en/product/2341283/abb1sap561010r0001"
+        },
+        {
+          "title": "JMobile port list",
+          "url": "https://doc.exorint.net/jmobile/v4.07/en/Content/Manual/Ports%20Firewalling.htm"
+        }
+      ],
+      "models": [
+        {
+          "id": "abb.cp600-pro.cp6605",
+          "name": "CP6605",
+          "size": {
+            "width": 147,
+            "height": 107,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600-pro.cp6607",
+          "name": "CP6607",
+          "size": {
+            "width": 187.42,
+            "height": 147.42,
+            "depth": 55.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü, üretici belgesini kaynak gösteren satıcı sayfasındandır. Derinlik 8,5 mm çerçeve ile 47 mm gövdenin toplamıdır. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is from a seller page that cites the vendor document. The depth is the 8.5 mm bezel plus the 47 mm housing. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600-pro.cp6610",
+          "name": "CP6610",
+          "order_code": "1SAP561010R0001",
+          "size": {
+            "width": 282,
+            "height": 197,
+            "depth": 64,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600-pro.cp6615",
+          "name": "CP6615",
+          "order_code": "1SAP561510R0001",
+          "size": {
+            "width": 422,
+            "height": 267,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15.6
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.cp600-pro.cp6621",
+          "name": "CP6621",
+          "order_code": "1SAP562110R0001",
+          "size": {
+            "width": 552,
+            "height": 347,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 21.5
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-cp600-pro",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ön yüz ölçüsü, okunan pano kesitine yaklaşık 11 mm eklenerek tahmin edildi. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The front size is an estimate: the panel cut-out that was read plus about 11 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    }
+  ]
+}

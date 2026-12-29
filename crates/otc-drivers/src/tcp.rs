@@ -46,7 +46,7 @@ impl Driver for TcpDriver {
             ),
         };
         Ok(HealthReport {
-            condition: Condition::Ok,
+            condition: Condition::Reachable,
             diagnostics: vec![finding],
             ..HealthReport::default()
         })

@@ -2,11 +2,16 @@
 
 use std::{collections::HashMap, io, net::SocketAddr, sync::Mutex};
 
-use otc_core::RunMode;
-use otc_sim::{Behavior, Sim, modbus::ModbusDevice, s7::S7Cpu};
+use otc_core::{RunMode, ScreenMethod};
+use otc_sim::{
+    Behavior, Sim,
+    modbus::ModbusDevice,
+    s7::S7Cpu,
+    vnc::{PanelOptions, VncSim},
+};
 use otc_store::{
-    Area, DeviceInput, Placement, areas, create_area, create_device, devices, place_devices,
-    set_area_plan, set_setting,
+    Area, DeviceInput, Placement, ScreenInput, areas, create_area, create_device, devices,
+    place_devices, set_area_plan, set_screen, set_setting,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -20,13 +25,14 @@ use crate::{
 enum Unit {
     S7(Sim<S7Cpu>),
     Modbus(Sim<ModbusDevice>),
+    Panel(VncSim),
 }
 
 /// Running virtual devices by their address, which stays the same between starts.
 #[derive(Default)]
 pub struct Demo(Mutex<HashMap<String, Unit>>);
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, TS)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
 #[ts(export)]
 pub enum DemoAction {
@@ -40,6 +46,9 @@ pub enum DemoAction {
     EditProgram,
     Protect,
     Unprotect,
+    /// The VNC server of a panel.
+    ScreenOn,
+    ScreenOff,
 }
 
 struct Spec {
@@ -56,7 +65,10 @@ struct Spec {
 
 const AREAS: [&str; 3] = ["Dolum hattı", "Paketleme", "Enerji merkezi"];
 
-const PLANT: [Spec; 6] = [
+/// The virtual panel is not a secret; real passwords are typed in by the user.
+const PANEL_PASSWORD: &str = "demo";
+
+const PLANT: [Spec; 7] = [
     Spec {
         host: "127.77.0.11",
         kind: "s7",
@@ -78,6 +90,16 @@ const PLANT: [Spec; 6] = [
         plan: (700.0, 480.0),
     },
     Spec {
+        host: "127.77.0.13",
+        kind: "ping",
+        model: "siemens.comfort.tp900",
+        name: "Dolum paneli",
+        tag: "HMI-103",
+        area: 0,
+        at: (840.0, 200.0),
+        plan: (460.0, 700.0),
+    },
+    Spec {
         host: "127.77.0.21",
         kind: "s7",
         model: "siemens.s7-300.cpu-317-2-pn-dp",
@@ -90,7 +112,7 @@ const PLANT: [Spec; 6] = [
     Spec {
         host: "127.77.0.22",
         kind: "modbus",
-        model: "delta.dvp-es2.dvp32es2",
+        model: "delta.dvp-es2.dvp32es200r",
         name: "Etiketleme PLC",
         tag: "PLC-202",
         area: 1,
@@ -142,6 +164,19 @@ where
 
 async fn launch(spec: &Spec) -> io::Result<(Unit, u16)> {
     Ok(match spec.kind {
+        "ping" => {
+            let open = async |port: u16| {
+                let addr = format!("{}:{port}", spec.host).parse::<SocketAddr>();
+                let options = PanelOptions::new(spec.name, PANEL_PASSWORD);
+                VncSim::start(addr.map_err(io::Error::other)?, options).await
+            };
+            let sim = match open(5900).await {
+                Ok(sim) => sim,
+                Err(_) => open(25900).await?,
+            };
+            let port = sim.addr.port();
+            (Unit::Panel(sim), port)
+        }
         "s7" => {
             let sim = bind(spec.host, 102, || S7Cpu::cpu_315(spec.name), Sim::tcp).await?;
             let port = sim.addr.port();
@@ -203,6 +238,7 @@ pub async fn install(app: &App) -> ApiResult<()> {
                 .map(|(_, f, m)| (m.id.clone(), f.driver_options.clone()))
         })
         .collect();
+    let vault = app.vault.clone();
     app.db
         .run(move |c| {
             let tx = c.transaction()?;
@@ -211,6 +247,7 @@ pub async fn install(app: &App) -> ApiResult<()> {
                 None => create_area(&tx, None, "Demo fabrika")?,
             };
             let mut spots = vec![];
+            let mut panels = vec![];
             let existing = areas(&tx)?;
             let mut places: Vec<Area> = vec![];
             for name in AREAS {
@@ -232,7 +269,10 @@ pub async fn install(app: &App) -> ApiResult<()> {
                         note: String::new(),
                         driver: Some(spec.kind.into()),
                         host: spec.host.into(),
-                        port: ports.get(spec.host).copied(),
+                        port: ports
+                            .get(spec.host)
+                            .copied()
+                            .filter(|_| spec.kind != "ping"),
                         options: if spec.kind == "s7" {
                             options
                         } else {
@@ -242,6 +282,9 @@ pub async fn install(app: &App) -> ApiResult<()> {
                         poll_seconds: 5,
                     },
                 )?;
+                if spec.kind == "ping" {
+                    panels.push((d.id.clone(), ports.get(spec.host).copied()));
+                }
                 for (area_id, (x, y)) in [(&places[spec.area].id, spec.at), (&plant.id, spec.plan)]
                 {
                     spots.push(Placement {
@@ -257,7 +300,20 @@ pub async fn install(app: &App) -> ApiResult<()> {
             }
             set_setting(&tx, "demo", &true)?;
             tx.commit()?;
-            place_devices(c, &spots)
+            place_devices(c, &spots)?;
+            for (id, port) in panels {
+                let screen = ScreenInput {
+                    method: ScreenMethod::Vnc,
+                    host: String::new(),
+                    port,
+                    url: String::new(),
+                    seats: 3,
+                    view_password: Some(PANEL_PASSWORD.into()),
+                    control_password: None,
+                };
+                set_screen(c, &vault, &id, &screen)?;
+            }
+            Ok(())
         })
         .await?;
     Ok(())
@@ -291,6 +347,7 @@ pub fn list(app: &App) -> Vec<DemoDevice> {
                     Connect,
                 ],
                 Unit::Modbus(_) => vec![Disconnect, Connect],
+                Unit::Panel(_) => vec![ScreenOff, ScreenOn],
             },
         })
         .collect();
@@ -309,6 +366,8 @@ pub fn act(app: &App, host: &str, action: DemoAction) -> ApiResult<()> {
         (Unit::S7(s), Connect) => s.set_behavior(Behavior::Normal),
         (Unit::Modbus(s), Disconnect) => s.set_behavior(Behavior::Silent),
         (Unit::Modbus(s), Connect) => s.set_behavior(Behavior::Normal),
+        (Unit::Panel(s), ScreenOff) => s.switch_off(),
+        (Unit::Panel(s), ScreenOn) => s.switch_on()?,
         (Unit::S7(s), EditProgram) => {
             let current = {
                 let state = s.device.state.lock().unwrap();

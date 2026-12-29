@@ -2,9 +2,15 @@
 
 mod account;
 pub(crate) mod areas;
+mod backups;
+mod bridges;
 mod devices;
 mod events;
+mod history;
+mod screens;
 mod setup;
+
+use std::collections::BTreeMap;
 
 use axum::{
     Json, Router,
@@ -12,7 +18,7 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     middleware,
     response::{IntoResponse, Response},
-    routing::{get, patch, post, put},
+    routing::{delete, get, patch, post, put},
 };
 use otc_core::DriverInfo;
 
@@ -26,6 +32,8 @@ use crate::{
 
 /// Floor plans are photos or exports of drawings; everything else is small.
 const PLAN_LIMIT: usize = 20 * 1024 * 1024;
+/// Project archives of large lines reach several hundred megabytes.
+const IMPORT_LIMIT: usize = 4 * 1024 * 1024 * 1024;
 
 pub fn router(app: App) -> Router {
     let api = Router::new()
@@ -40,6 +48,7 @@ pub fn router(app: App) -> Router {
         .route("/recovery-code", post(account::new_recovery_code))
         .route("/library", get(library))
         .route("/drivers", get(drivers))
+        .route("/formats", get(formats))
         .route("/areas", get(areas::list).post(areas::create))
         .route("/areas/{id}", patch(areas::rename).delete(areas::remove))
         .route(
@@ -61,6 +70,51 @@ pub fn router(app: App) -> Router {
         .route("/devices/{id}/password", put(devices::set_password))
         .route("/devices/{id}/check", post(devices::check))
         .route("/devices/{id}/samples", get(devices::samples))
+        .route(
+            "/devices/{id}/versions",
+            get(history::list)
+                .post(history::import)
+                .layer(DefaultBodyLimit::max(IMPORT_LIMIT)),
+        )
+        .route("/devices/{id}/backup", post(backups::start))
+        .route("/devices/{id}/automatic", put(backups::automatic))
+        .route("/devices/{id}/watches", post(backups::add_watch))
+        .route(
+            "/devices/{id}/screen",
+            get(screens::one).put(screens::set).delete(screens::reset),
+        )
+        .route("/devices/{id}/screen/check", post(screens::check))
+        .route("/devices/{id}/screen/live", get(screens::live))
+        .route("/devices/{id}/screen/seats/{seat}", delete(screens::stop))
+        .route("/screens/{id}/replay", get(screens::replay))
+        .route(
+            "/screens/policy",
+            get(screens::policy).put(screens::set_policy),
+        )
+        .route("/versions/{id}", get(history::one).patch(history::update))
+        .route("/versions/{id}/compare/{older}", get(history::compared))
+        .route("/versions/{id}/text", get(history::text))
+        .route("/versions/{id}/file", get(history::file))
+        .route("/versions/{id}/zip", get(history::zip))
+        .route("/backups", get(backups::states))
+        .route(
+            "/backups/policy",
+            get(backups::policy).put(backups::set_policy),
+        )
+        .route("/jobs", get(backups::job_list))
+        .route("/watches", get(backups::watch_list))
+        .route("/watches/{id}", delete(backups::remove_watch))
+        .route("/network", get(bridges::network).put(bridges::set_network))
+        .route("/bridges", get(bridges::list).post(bridges::create))
+        .route("/bridges/{id}", delete(bridges::remove))
+        .route("/bridge/work", get(bridges::work))
+        .route("/bridge/watches/{id}/state", post(bridges::state))
+        .route("/bridge/watches/{id}/missing", post(bridges::missing))
+        .route("/bridge/watches/{id}/version", post(bridges::version))
+        .route(
+            "/bridge/blobs/{sha256}",
+            put(bridges::blob).layer(DefaultBodyLimit::max(IMPORT_LIMIT)),
+        )
         .route("/placements", get(devices::placements).post(devices::place))
         .route("/status", get(devices::statuses))
         .route("/events", get(events::list))
@@ -101,6 +155,11 @@ async fn drivers(_: Viewer) -> Json<Vec<DriverInfo>> {
     Json(otc_drivers::all().iter().map(|d| d.info()).collect())
 }
 
+/// Names of the file formats by their id.
+async fn formats(_: Viewer) -> Json<BTreeMap<&'static str, &'static str>> {
+    Json(otc_formats::names().collect())
+}
+
 async fn demo_list(State(app): State<App>, _: Viewer) -> Json<Vec<DemoDevice>> {
     Json(demo::list(&app))
 }
@@ -123,5 +182,16 @@ async fn demo_act(
     Json(action): Json<DemoAction>,
 ) -> ApiResult<StatusCode> {
     demo::act(&app, &host, action)?;
+    if action == DemoAction::EditProgram {
+        // The demonstration should not have to wait for the usual pause between two looks.
+        app.db
+            .run(move |c| {
+                for d in otc_store::devices(c)?.iter().filter(|d| d.host == host) {
+                    otc_store::check_soon(c, &d.id)?;
+                }
+                Ok(())
+            })
+            .await?;
+    }
     Ok(StatusCode::NO_CONTENT)
 }

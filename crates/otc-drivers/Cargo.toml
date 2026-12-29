@@ -14,6 +14,9 @@ tokio.workspace = true
 tokio-modbus.workspace = true
 serde.workspace = true
 
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper"] }
+
 [dev-dependencies]
 otc-sim.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread", "test-util"] }

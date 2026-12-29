@@ -61,6 +61,10 @@ fn trusted_host(host: &str) -> bool {
     name.eq_ignore_ascii_case("localhost") || name.parse::<IpAddr>().is_ok()
 }
 
+/// Marks requests that came over the encrypted listener.
+#[derive(Clone, Copy)]
+pub struct Encrypted;
+
 /// Rejects requests that another web site could cause, and adds the browser safety headers.
 pub async fn protect(req: Request, next: Next) -> Response {
     let host = req
@@ -68,7 +72,9 @@ pub async fn protect(req: Request, next: Next) -> Response {
         .get(header::HOST)
         .and_then(|v| v.to_str().ok())
         .unwrap_or_default();
-    if !trusted_host(host) {
+    let encrypted = req.extensions().get::<Encrypted>().is_some();
+    // Over TLS the certificate already ties the name in the address bar to this server.
+    if !encrypted && !trusted_host(host) {
         return ApiError::new(
             StatusCode::MISDIRECTED_REQUEST,
             "unknown_host",
@@ -88,6 +94,14 @@ pub async fn protect(req: Request, next: Next) -> Response {
     }
     let mut res = next.run(req).await;
     let h = res.headers_mut();
+    if encrypted {
+        let cookies: Vec<_> = h.get_all(header::SET_COOKIE).iter().cloned().collect();
+        h.remove(header::SET_COOKIE);
+        for c in cookies {
+            let secure = [c.as_bytes(), b"; Secure"].concat();
+            h.extend(HeaderValue::from_bytes(&secure).map(|v| (header::SET_COOKIE, v)));
+        }
+    }
     for (name, value) in [
         (header::X_CONTENT_TYPE_OPTIONS, "nosniff"),
         (header::REFERRER_POLICY, "no-referrer"),

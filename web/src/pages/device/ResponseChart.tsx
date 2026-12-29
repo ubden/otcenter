@@ -12,7 +12,7 @@ const RIBBON = 8
 /** Fewer points than pixels: keeps the slowest answer and the worst state of each step. */
 function reduce(list: Sample[], from: number, to: number, steps: number) {
   const out: (Sample | undefined)[] = Array(steps).fill(undefined)
-  const rank: Condition[] = ['ok', 'unknown', 'warning', 'offline', 'fault']
+  const rank: Condition[] = ['ok', 'reachable', 'unknown', 'warning', 'offline', 'fault']
   for (const s of list) {
     const i = Math.min(steps - 1, Math.floor(((s.at - from) / (to - from)) * steps))
     const old = out[i]
@@ -27,6 +27,7 @@ function reduce(list: Sample[], from: number, to: number, steps: number) {
 
 const FILL: Record<Condition, string> = {
   ok: 'var(--rail)',
+  reachable: 'var(--rail)',
   unknown: 'var(--line)',
   warning: 'var(--warn)',
   fault: 'var(--fault)',

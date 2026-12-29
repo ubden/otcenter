@@ -105,7 +105,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   }
 
   const seen = test.data?.identity
-  const portOnly = f.driver === 'tcp'
+  const reachOnly = f.driver === 'tcp' || f.driver === 'ping'
   return (
     <Modal
       wide
@@ -178,16 +178,18 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
                     spellCheck={false}
                   />
                 </Field>
-                <Field label={t('port')}>
-                  <Input
-                    type="number"
-                    min={1}
-                    max={65535}
-                    value={f.port ?? ''}
-                    placeholder={String(driver.default_port)}
-                    onChange={(e) => change({ port: e.target.value ? Number(e.target.value) : null })}
-                  />
-                </Field>
+                {driver.default_port > 0 && (
+                  <Field label={t('port')}>
+                    <Input
+                      type="number"
+                      min={1}
+                      max={65535}
+                      value={f.port ?? ''}
+                      placeholder={String(driver.default_port)}
+                      onChange={(e) => change({ port: e.target.value ? Number(e.target.value) : null })}
+                    />
+                  </Field>
+                )}
               </div>
               <OptionFields
                 driver={driver}
@@ -232,8 +234,9 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
                     <div className="flex items-start gap-2 rounded-md bg-raised px-3 py-2">
                       <Mark c={test.data.health.condition} className="mt-1" />
                       <p>
-                        {t(portOnly ? 'test_port' : 'test_ok')} ({test.data.latency_ms} ms)
-                        {!portOnly && test.data.health.mode !== 'unknown' && `, ${t(`m_${test.data.health.mode}`)}`}
+                        {t(f.driver === 'tcp' ? 'test_port' : f.driver === 'ping' ? 'test_ping' : 'test_ok')} (
+                        {test.data.latency_ms} ms)
+                        {!reachOnly && test.data.health.mode !== 'unknown' && `, ${t(`m_${test.data.health.mode}`)}`}
                         {test.data.health.diagnostics.map((d) => (
                           <span key={d.code} className="block text-[13px] text-ink-2">
                             {text(d.text)}

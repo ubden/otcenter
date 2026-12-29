@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Self-made for these tests from general knowledge of the format. Not a real project. -->
+<FEFExchangeFile>
+<fileHeader company="Schneider Automation" product="Control Expert V15.1 - 210415" dateTime="date_and_time#2024-3-4-10:11:12" content="Project source file" DTDVersion="41"/>
+<contentHeader name="Station" version="0.0.42" dateTime="date_and_time#2024-3-4-10:10:0"/>
+<program>
+<identProgram name="Pumps" type="section" task="MAST"/>
+<STSource>IF Start THEN
+  Pump := TRUE;
+END_IF;
+</STSource>
+</program>
+<program>
+<identProgram name="Alarms" type="section" task="MAST"/>
+<LDSource nbColumns="11"><networkLD><typeLine><contact typeContact="openContact" contactVariableName="Fault"/><HLink nbCells="9"/><coil typeCoil="coil" coilVariableName="Horn"/></typeLine></networkLD></LDSource>
+</program>
+<dataBlock>
+<variables name="Start" typeName="EBOOL" topologicalAddress="%I0.1.0"><comment>Start button</comment></variables>
+<variables name="Level" typeName="INT"><variableInit value="42"/></variables>
+</dataBlock>
+<DDTSource DDTName="Motor" version="0.01"><structure><variables name="Run" typeName="BOOL"/><variables name="Speed" typeName="INT"/></structure></DDTSource>
+<FBSource nameOfFBType="Ramp" version="0.01"><inputParameters><variables name="IN" typeName="REAL"/></inputParameters><FBProgram name="Body"><STSource>OUT := IN;</STSource></FBProgram></FBSource>
+<settings><entry name="Watchdog" value="250"/></settings>
+</FEFExchangeFile>

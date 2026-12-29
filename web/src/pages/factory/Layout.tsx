@@ -28,7 +28,7 @@ import {
 import type { Area, Device, DeviceStatus, Placement } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { matches } from '../../text'
-import { Button, cx, ErrorNote, IconButton, Input } from '../../ui/base'
+import { Button, Confirm, cx, ErrorNote, IconButton, Input } from '../../ui/base'
 import { DeviceArt, Mark, shown } from '../../ui/device'
 import { DeviceForm } from '../device/DeviceForm'
 import { within } from './areas'
@@ -47,7 +47,7 @@ const DeviceOnPlan = memo(({ data }: NodeProps<DeviceNode>) => {
     <div className="relative flex flex-col items-center" title={device.name}>
       <div className="device-frame relative">
         <DeviceArt model={entry?.model} status={status ?? null} />
-        {c !== 'ok' && c !== 'none' && (
+        {c !== 'ok' && c !== 'reachable' && c !== 'none' && (
           <span
             className="absolute top-0 right-0 origin-top-right"
             style={{ transform: 'translate(35%,-35%) scale(var(--inv,1))' }}
@@ -301,7 +301,7 @@ function Canvas({ area, areas }: { area: Area; areas: Area[] }) {
 }
 
 function PlanTools({ area }: { area: Area }) {
-  const { t } = useI18n()
+  const { t, error } = useI18n()
   const file = useRef<HTMLInputElement>(null)
   const upload = useChange(async (f: File) => {
     const picture = await createImageBitmap(f)
@@ -316,6 +316,7 @@ function PlanTools({ area }: { area: Area }) {
       api('PATCH', `/areas/${area.id}/plan`, { width, height: (width * area.plan_height!) / area.plan_width! }),
     'areas',
   )
+  const [removing, setRemoving] = useState(false)
   const [width, setWidth] = useState(area.plan_width ?? 4000)
   useEffect(() => setWidth(area.plan_width ?? 4000), [area.plan_width])
   return (
@@ -323,9 +324,10 @@ function PlanTools({ area }: { area: Area }) {
       <div className="flex items-center gap-1 rounded-lg border border-line bg-panel p-1 shadow-sm">
         {area.plan_image && (
           <label className="flex items-center gap-2 px-2 text-[13px] text-ink-2">
-            {t('plan_size')}
+            <span className="max-sm:hidden">{t('plan_size')}</span>
             <input
               type="range"
+              aria-label={t('plan_size')}
               min={500}
               max={20_000}
               step={100}
@@ -345,10 +347,12 @@ function PlanTools({ area }: { area: Area }) {
           onClick={() => file.current?.click()}
         >
           <ImagePlus size={15} />
-          {t(area.plan_image ? 'plan_replace' : 'plan_upload')}
+          <span className={area.plan_image ? 'max-sm:sr-only' : ''}>
+            {t(area.plan_image ? 'plan_replace' : 'plan_upload')}
+          </span>
         </Button>
         {area.plan_image && (
-          <IconButton label={t('plan_remove')} onClick={() => remove.mutate()}>
+          <IconButton label={t('plan_remove')} onClick={() => setRemoving(true)}>
             <Trash2 size={15} />
           </IconButton>
         )}
@@ -364,7 +368,18 @@ function PlanTools({ area }: { area: Area }) {
           }}
         />
       </div>
-      <ErrorNote error={upload.error ?? remove.error ?? resize.error} />
+      <ErrorNote error={upload.error ?? resize.error} />
+      {removing && (
+        <Confirm
+          title={t('plan_remove')}
+          text={t('plan_remove_q', { name: area.name })}
+          action={t('remove')}
+          busy={remove.isPending}
+          error={remove.error ? error(remove.error) : undefined}
+          onClose={() => setRemoving(false)}
+          onConfirm={() => remove.mutate(undefined, { onSuccess: () => setRemoving(false) })}
+        />
+      )}
     </FlowPanel>
   )
 }

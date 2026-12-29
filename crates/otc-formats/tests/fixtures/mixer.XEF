@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Self-made for these tests from general knowledge of the format: the rarer parts. Not a real project. -->
+<FEFExchangeFile>
+<fileHeader company="Schneider Automation" product="Control Expert V15.1" dateTime="date_and_time#2024-3-4-10:11:12" content="Project source file" DTDVersion="41"/>
+<contentHeader name="Mixer" version="0.0.1" dateTime="date_and_time#2024-3-4-10:10:0"/>
+<IOConf><PLC autoRun="0"><partItem partNumber="BMX P34 2020" version="02.70"/></PLC></IOConf>
+<logicConf><resource resName="r" resIdent="1"><taskDesc task="MAST" taskType="cyclic" valueCycle="0" maxExecutionTime="250"><sectionDesc name="Mix"/></taskDesc></resource></logicConf>
+<program><identProgram name="Mix" type="section" task="MAST"/><sectionActivation variableName="Enable"/>
+<FBDSource><networkFBD><FFBBlock instanceName="Delay" typeName="TON" enEnO="false"><objPosition posX="1" posY="2"/><descriptionFFB execAfter=""><inputVariable formalParameter="IN" effectiveParameter="Start"/></descriptionFFB></FFBBlock></networkFBD></FBDSource></program>
+<program><identProgram name="Sub" type="SR" task="MAST"/><ILSource>LD a
+ST b</ILSource></program>
+<dataBlock>
+<variables name="Recipe" typeName="Mix"><instanceElementDesc name="Speed"><value>5</value></instanceElementDesc><attribute name="TimeStampSource" value="1"/></variables>
+</dataBlock>
+<DDTSource DDTName="Mix" version="0.02" dateTime="dt#2024-1-2-3:4:5"><comment>Values</comment><array>0..3</array></DDTSource>
+<FBSource nameOfFBType="Locked" version="1.0" dateTime="dt#2024-1-2-3:4:5"><inputParameters><variables name="IN" typeName="REAL"><variableInit value="1.0"/></variables></inputParameters></FBSource>
+</FEFExchangeFile>

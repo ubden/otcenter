@@ -6,9 +6,11 @@
 //! [`Writer`], which demands a [`MaintenancePermit`].
 
 mod artifact;
+pub mod bridge;
 mod capability;
 mod driver;
 mod error;
+pub mod folder;
 mod health;
 mod library;
 

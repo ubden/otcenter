@@ -1,7 +1,12 @@
-use std::{ops::Deref, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    ops::Deref,
+    path::{Path, PathBuf},
+    sync::{Arc, Mutex},
+    time::Duration,
+};
 
 use otc_core::{Credentials, Driver, Endpoint, Severity};
-use otc_store::{Db, Device, Vault, setting};
+use otc_store::{Archive, Db, Device, Vault, close_interrupted_jobs, setting};
 use serde_json::Value;
 use tokio::sync::broadcast;
 
@@ -9,9 +14,12 @@ use crate::{
     auth::LoginGuard,
     demo::Demo,
     error::{ApiError, ApiResult},
+    jobs::Jobs,
     library::Library,
     live::Live,
     monitor::Monitor,
+    network::Network,
+    screens::Screens,
 };
 
 pub struct Config {
@@ -27,6 +35,28 @@ pub struct Inner {
     pub monitor: Monitor,
     pub logins: LoginGuard,
     pub demo: Demo,
+    pub jobs: Jobs,
+    pub archives: Archives,
+    pub network: Network,
+    pub screens: Screens,
+}
+
+/// The archive in the backup folder; the same one for as long as the folder stays the same.
+#[derive(Default)]
+pub struct Archives(Mutex<Option<(String, Archive)>>);
+
+impl Archives {
+    pub fn get(&self, dir: &str) -> Archive {
+        let mut current = self.0.lock().unwrap();
+        match &*current {
+            Some((d, archive)) if d == dir => archive.clone(),
+            _ => {
+                let archive = Archive::new(Path::new(dir));
+                *current = Some((dir.into(), archive.clone()));
+                archive
+            }
+        }
+    }
 }
 
 /// Shared state of the running server.
@@ -54,11 +84,18 @@ impl App {
             monitor: Monitor::default(),
             logins: LoginGuard::default(),
             demo: Demo::default(),
+            jobs: Jobs::default(),
+            archives: Archives::default(),
+            network: Network::default(),
+            screens: Screens::default(),
         })))
     }
 
     /// Starts background work: the demo plant when it was chosen, then monitoring.
     pub async fn start(&self) {
+        if let Err(e) = self.db.run(|c| close_interrupted_jobs(c)).await {
+            tracing::error!("cannot close interrupted jobs: {e}");
+        }
         if matches!(
             self.db.run(|c| setting::<bool>(c, "demo")).await,
             Ok(Some(true))
@@ -66,6 +103,10 @@ impl App {
             crate::demo::start(self).await;
         }
         tokio::spawn(crate::monitor::run(self.clone()));
+        tokio::spawn(crate::schedule::run(self.clone()));
+        tokio::spawn(crate::watcher::run(self.clone()));
+        tokio::spawn(crate::network::run(self.clone()));
+        tokio::spawn(crate::screens::run(self.clone()));
     }
 
     pub fn publish(&self, message: Live) {

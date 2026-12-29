@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { api } from '../api/client'
 import { useLive } from '../api/live'
-import { queryClient, useAppState, useAreas, useCan, useDevices, useStatuses } from '../api/queries'
+import { queryClient, useAppState, useCan, useDevices, useStatuses } from '../api/queries'
 import { type Key, useI18n } from '../i18n'
 import { cx, IconButton } from './base'
 import { shown } from './device'
@@ -36,7 +36,6 @@ export function Shell() {
   const connected = useLive()
   const admin = useCan('admin')
   const user = useAppState().data?.user
-  const plant = useAreas().data?.find((a) => !a.parent_id)
   const devices = useDevices().data ?? []
   const statuses = useStatuses()
   const troubled = devices.filter((d) => ['fault', 'offline'].includes(shown(d, statuses.get(d.id)))).length
@@ -72,8 +71,8 @@ export function Shell() {
   }
 
   return (
-    <div className="flex h-full flex-col md:flex-row">
-      <div className="flex items-center justify-between border-b border-line bg-panel px-3 py-2 md:hidden">
+    <div className="flex h-full flex-col bg-bg md:flex-row">
+      <div className="flex items-center justify-between border-b border-line bg-sheet px-3 py-2 md:hidden">
         <Wordmark />
         <div className="flex">
           <IconButton label={t('search')} onClick={() => setSearching(true)}>
@@ -86,18 +85,17 @@ export function Shell() {
       </div>
       <nav
         className={cx(
-          'w-full shrink-0 flex-col border-line bg-panel px-2.5 pb-3 max-md:border-b md:flex md:w-52 md:border-r',
+          'w-full shrink-0 flex-col px-3 pb-3 max-md:border-b max-md:border-line max-md:bg-sheet md:flex md:w-58',
           menu ? 'flex' : 'hidden',
         )}
       >
-        <div className="hidden px-2 pt-4 pb-3 md:block">
+        <div className="hidden px-2.5 pt-6 pb-5 md:block">
           <Wordmark />
-          <p className="mt-1.5 truncate text-[13px] text-ink-3">{plant?.name}</p>
         </div>
         <button
           type="button"
           onClick={() => setSearching(true)}
-          className="mb-3 hidden h-8 items-center gap-2 rounded-md border border-line bg-raised px-2 text-[13px] text-ink-3 hover:border-line-strong md:flex"
+          className="mb-4 hidden h-9 items-center gap-2.5 rounded-[10px] bg-ink/5 px-2.5 text-[13px] text-ink-2 transition-colors hover:bg-ink/9 md:flex"
         >
           <Search size={15} />
           {t('search')}
@@ -111,15 +109,15 @@ export function Shell() {
                 end={to === '/'}
                 className={({ isActive }) =>
                   cx(
-                    'flex h-9 items-center gap-2.5 rounded-md px-2.5 font-medium',
-                    isActive ? 'bg-accent-soft text-ink' : 'text-ink-2 hover:bg-raised hover:text-ink',
+                    'flex h-9.5 items-center gap-3 rounded-[10px] px-2.5 font-medium transition-colors',
+                    isActive ? 'bg-panel text-ink shadow-panel' : 'text-ink-2 hover:bg-ink/5 hover:text-ink',
                   )
                 }
               >
                 <Icon size={17} strokeWidth={1.8} />
                 {t(key)}
                 {!!count && (
-                  <span className="ml-auto rounded bg-fault px-1.5 text-xs leading-5 font-semibold text-white tabular-nums dark:text-[#2a0b09]">
+                  <span className="ml-auto min-w-5 rounded-full bg-fault px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums dark:text-[#2a0b09]">
                     {count}
                   </span>
                 )}
@@ -127,7 +125,13 @@ export function Shell() {
             </li>
           ))}
         </ul>
-        <div className="mt-auto flex items-center gap-2 border-t border-line pt-3 pl-2 max-md:mt-3">
+        <div className="mt-auto flex items-center gap-2.5 px-1 max-md:mt-3">
+          <span
+            aria-hidden="true"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold text-sheet"
+          >
+            {initials(user?.name ?? '')}
+          </span>
           <div className="min-w-0 flex-1 leading-tight">
             <p className="truncate font-medium">{user?.name}</p>
             <p className="text-[13px] text-ink-3">{user && t(`r_${user.role}`)}</p>
@@ -137,7 +141,7 @@ export function Shell() {
           </IconButton>
         </div>
       </nav>
-      <main className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
+      <main className="relative min-h-0 min-w-0 flex-1 overflow-y-auto bg-sheet md:my-2 md:mr-2 md:rounded-[20px] md:shadow-panel">
         {!connected && (
           <p
             role="status"
@@ -154,6 +158,14 @@ export function Shell() {
   )
 }
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((x) => x[0]?.toLocaleUpperCase('tr'))
+    .join('')
+
 /** Title row of a page. */
 export function PageHead({
   title,
@@ -165,9 +177,9 @@ export function PageHead({
   children?: React.ReactNode
 }) {
   return (
-    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 pt-5 pb-4">
+    <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 pt-7 pb-5 sm:px-8">
       <div className="min-w-0 flex-1">
-        <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-[26px] leading-tight font-[620] tracking-[-0.022em] [font-stretch:112%]">{title}</h1>
         {sub && <div className="text-ink-2">{sub}</div>}
       </div>
       {children}

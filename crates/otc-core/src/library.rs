@@ -105,9 +105,39 @@ pub struct ScreenAccess {
     #[serde(default)]
     pub max_clients: Option<u8>,
     pub evidence: Evidence,
-    /// How to switch it on and what licence it needs.
+    /// Ways to switch it on, the easiest first.
+    #[serde(default)]
+    pub setup: Vec<ScreenSetup>,
+    /// Rules for its passwords.
+    #[serde(default)]
+    pub password: Text,
+    /// Licence or option it needs.
+    #[serde(default)]
+    pub licence: Text,
     #[serde(default)]
     pub note: Text,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum SetupPlace {
+    Panel,
+    /// In the engineering software, followed by a download.
+    Project,
+    Computer,
+}
+
+/// Steps that switch on remote access to a screen.
+#[derive(Debug, Clone, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct ScreenSetup {
+    pub place: SetupPlace,
+    pub title: Text,
+    pub steps: Vec<Text>,
+    pub evidence: Evidence,
+    /// Web address of the document with these steps.
+    pub source: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]

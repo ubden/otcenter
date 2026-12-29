@@ -4005,7 +4005,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -4021,8 +4021,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir ağ portu denetlenir.",
-            "en": "Only an open network port is checked."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -5189,7 +5189,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -5205,8 +5205,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir ağ portu denetlenir.",
-            "en": "Only an open network port is checked."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -5471,7 +5471,7 @@
           }
         }
       ],
-      "driver": "vnc",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -5487,8 +5487,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir ağ portu denetlenir.",
-            "en": "Only an open network port is checked."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {

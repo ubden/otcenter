@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Self-made for these tests after the public L5X reference: the rarer parts. Not from a real project. -->
+<RSLogix5000Content SchemaRevision="1.0" SoftwareRevision="33.01" TargetName="Mixer" TargetType="Program" ContainsContext="true" Owner="Somebody" ExportDate="Mon Mar 04 10:11:12 2024" ExportOptions="References NoRawData L5KData DecoratedData">
+<Controller Use="Context" Name="Line2" ProcessorType="1769-L33ER" MajorRev="33" MinorRev="11" TimeSlice="20" ShareUnusedTimeSlice="1" CommPath="AB_ETHIP-1\192.168.1.10" SFCExecutionControl="CurrentActive" ProjectSN="16#0000_0000" MatchProjectToController="false">
+<Description><LocalizedDescription Lang="en-US"><![CDATA[Mixing line]]></LocalizedDescription><LocalizedDescription Lang="tr-TR"><![CDATA[Karıştırma hattı]]></LocalizedDescription></Description>
+<Security Code="0" ChangesToDetect="16#ffff_ffff_ffff_ffff"/>
+<DataTypes Use="Context">
+<DataType Use="Context" Name="STRING_20" Family="StringFamily" Class="User"><Members>
+<Member Name="LEN" DataType="DINT" Dimension="0" Radix="Decimal" Hidden="false" ExternalAccess="Read/Write"/>
+<Member Name="DATA" DataType="SINT" Dimension="20" Radix="ASCII" Hidden="false" ExternalAccess="Read Only"><Description><![CDATA[characters]]></Description></Member>
+</Members><Dependencies><Dependency Type="DataType" Name="Recipe"/></Dependencies></DataType>
+</DataTypes>
+<Modules Use="Context">
+<Module Name="Rack2" CatalogNumber="1734-AENTR" Vendor="1" ProductType="12" ProductCode="196" Major="5" Minor="1" ParentModule="Local" ParentModPortId="2" Inhibited="false" MajorFault="false">
+<Description><![CDATA[Remote rack]]></Description>
+<EKey State="CompatibleModule"/>
+<Ports><Port Id="1" Address="0" Type="PointIO" Upstream="false"><Bus Size="3"/></Port><Port Id="2" Address="192.168.1.20" Type="Ethernet" Upstream="true"/></Ports>
+<Communications CommMethod="536870914"><ConfigTag ConfigSize="4" ExternalAccess="Read/Write"><Data Format="L5K"><![CDATA[[4,1000]]]></Data><Data Format="Decorated"><Structure DataType="AB:1734_IB8:C:0"><DataValueMember Name="FilterOffOn" DataType="INT" Radix="Decimal" Value="1000"/></Structure></Data></ConfigTag>
+<Connections><Connection Name="Data" RPI="20000" InputCxnPoint="0" OutputCxnPoint="0" Type="Input" EventID="0" ProgrammaticallySendEventTrigger="false" Unicast="true">
+<InputTag ExternalAccess="Read/Write"><Comments><Comment Operand=".DATA.3"><![CDATA[Level switch]]></Comment></Comments><Data Format="L5K"><![CDATA[[0]]]></Data></InputTag>
+<OutputTag ExternalAccess="Read Only"/></Connection></Connections></Communications>
+<ExtendedProperties><public><ConfigID>4325481</ConfigID></public></ExtendedProperties>
+</Module>
+</Modules>
+<AddOnInstructionDefinitions>
+<AddOnInstructionDefinition Name="Dose" Revision="1.0" Vendor="Plant" SourceKey="hidden key" SourceProtectionType="Viewable" ExecutePrescan="false" EditedDate="2024-01-03T08:00:00.000Z">
+<RevisionNote><![CDATA[first]]></RevisionNote><SignatureHistory><HistoryEntry User="x" Timestamp="2024-01-03T08:00:00.000Z" SignatureID="16#1234_5678"/></SignatureHistory>
+<Routines><Routine Name="Logic" Type="RLL"><RLLContent><Rung Number="0" Type="N"><Text><![CDATA[XIC(EnableIn)OTE(Out);]]></Text></Rung></RLLContent></Routine></Routines>
+</AddOnInstructionDefinition>
+</AddOnInstructionDefinitions>
+<Tags Use="Context">
+<Tag Name="Label" TagType="Base" DataType="STRING_20" Constant="false" ExternalAccess="Read/Write">
+<Data Format="L5K"><![CDATA[[6,'a   $'b']]]></Data>
+<Data Format="Decorated"><Structure DataType="STRING_20"><DataValueMember Name="LEN" DataType="DINT" Radix="Decimal" Value="6"/><DataValueMember Name="DATA" DataType="STRING_20" Radix="ASCII"><![CDATA['a   $'b']]></DataValueMember></Structure></Data>
+</Tag>
+<Tag Name="Text" TagType="Base" DataType="STRING" ExternalAccess="Read/Write"><Data Format="String" Length="6"><![CDATA['c    d']]></Data></Tag>
+<Tag Name="Delays" TagType="Base" DataType="TIMER" Dimensions="2" ExternalAccess="Read/Write"><Data Format="Decorated"><Array DataType="TIMER" Dimensions="2">
+<Element Index="[0]"><Structure DataType="TIMER"><DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="5000"/><DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/></Structure></Element>
+<Element Index="[1]"><Structure DataType="TIMER"><DataValueMember Name="PRE" DataType="DINT" Radix="Decimal" Value="7000"/><DataValueMember Name="ACC" DataType="DINT" Radix="Decimal" Value="0"/></Structure></Element></Array></Data></Tag>
+<Tag Name="Matrix" TagType="Base" DataType="INT" Dimensions="2 2" Radix="Hex" ExternalAccess="Read/Write"><Data Format="L5K"><![CDATA[[1,2,
+3,4]]]></Data><ForceData Format="L5K"><![CDATA[[0,0,1]]]></ForceData></Tag>
+<Tag Name="Shared" TagType="Produced" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write"><ProduceInfo ProduceCount="2" ProgrammaticallySendEventTrigger="false" UnicastPermitted="true"/></Tag>
+<Tag Name="Remote" TagType="Consumed" DataType="DINT" Radix="Decimal" ExternalAccess="Read/Write"><ConsumeInfo Producer="Line3" RemoteTag="Speed" RemoteInstance="0" RPI="20" Unicast="true"/></Tag>
+<Tag Name="High" TagType="Base" DataType="ALARM_ANALOG" ExternalAccess="Read/Write"><Data Format="Alarm"><AlarmAnalogParameters EnableIn="false" InFault="false" HLimit="80.0" HSeverity="500"/><AlarmConfig><Messages><Message Type="HMsg"><Text Lang="en-us"><![CDATA[Too hot]]></Text></Message></Messages></AlarmConfig></Data></Tag>
+</Tags>
+<Programs Use="Context">
+<Program Use="Target" Name="Mixer" TestEdits="false" MainRoutineName="Main" FaultRoutineName="Fault" Disabled="true" UseAsFolder="false">
+<Description><![CDATA[Mixes]]></Description>
+<Routines>
+<Routine Name="Main" Type="RLL"><Description><![CDATA[Starts here]]></Description><RLLContent>
+<Rung Number="0" Type="N"><Comment><![CDATA[]]></Comment><Text><![CDATA[JSR(Chart,0);]]></Text></Rung>
+<Rung Number="1" Type="I"><Comment><LocalizedComment Lang="en-US"><![CDATA[New]]></LocalizedComment></Comment><Text><![CDATA[XIC(a)OTE(b);]]></Text></Rung>
+</RLLContent></Routine>
+<Routine Name="Calc" Type="ST"><STContent OnlineEditType="Original"><Line Number="0"><![CDATA[x := 1;]]></Line><Line Number="1"><![CDATA[]]></Line></STContent><STContent OnlineEditType="Pending"><Line Number="0"><![CDATA[x := 2;]]></Line></STContent></Routine>
+<Routine Name="Blocks" Type="FBD"><FBDContent SheetSize="Letter" SheetOrientation="Landscape">
+<Sheet Number="1"><Description><![CDATA[Level]]></Description>
+<ICon ID="0" X="1" Y="1" Name="Link"/><OCon ID="1" X="1" Y="1" Name="Link"/>
+<Block Type="PIDE" ID="2" X="1" Y="1" Operand="PIDE_01" VisiblePins="PV SPProg CVEU" AutotuneTag="Tune" HideDesc="false"><Array Name="Points" Operand="Curve"/></Block>
+<AddOnInstruction Name="Dose" ID="3" X="1" Y="1" Operand="Dose_01" VisiblePins="In Out"><InOutParameter Name="Io" Argument="Tank"/></AddOnInstruction>
+<Function Type="ADD__F" ID="4" X="1" Y="1"/><Function Type="ADD__F" ID="5" X="1" Y="1"/>
+<TextBox ID="6" X="1" Y="1" Width="10"><Text><![CDATA[Note]]></Text></TextBox>
+<Wire FromID="0" ToID="2" ToParam="PV"/><FeedbackWire FromID="2" FromParam="CVEU" ToID="3" ToParam="In"/><Wire FromID="4" FromParam="Dest" ToID="5" ToParam="SourceA"/>
+<Attachment FromID="6" ToID="2"/>
+</Sheet></FBDContent></Routine>
+<Routine Name="Chart" Type="SFC"><SFCContent SheetSize="Letter" SheetOrientation="Landscape">
+<Step ID="0" X="1" Y="1" Operand="Step_0" InitialStep="true" PresetUsesExpr="false" LimitHighUsesExpr="false"><Action ID="1" Operand="Act_0" Qualifier="N" IsBoolean="true" IndicatorTag="Lamp"/><Action ID="2" Operand="Act_1" Qualifier="L" IsBoolean="false"><Preset>
+<STContent><Line Number="0"><![CDATA[5000]]></Line></STContent></Preset><Body><STContent><Line Number="0"><![CDATA[Go := 1;]]></Line></STContent></Body></Action></Step>
+<Branch ID="3" Y="2" BranchType="Selection" BranchFlow="Diverge" Priority="Default"><Leg ID="4"/><Leg ID="5"/></Branch>
+<Transition ID="6" X="1" Y="3" Operand="Tran_0" ForceTransition="false"><Condition><STContent><Line Number="0"><![CDATA[Ready]]></Line></STContent></Condition></Transition>
+<Stop ID="7" X="1" Y="4" Operand="Stop_0"/>
+<DirectedLink FromID="0" ToID="3" Show="true"/><DirectedLink FromID="4" ToID="6" Show="true"/><DirectedLink FromID="5" ToID="7" Show="true"/>
+</SFCContent></Routine>
+</Routines>
+<ChildPrograms><ChildProgram Name="Rinse"/></ChildPrograms>
+</Program>
+</Programs>
+<Tasks Use="Context">
+<Task Name="Event1" Type="EVENT" Rate="10" Priority="5" Watchdog="500" DisableUpdateOutputs="false" InhibitTask="true"><EventInfo EventTrigger="EVENT Instruction Only" EnableTimeout="false"/><ScheduledPrograms><ScheduledProgram Name="Mixer"/><ScheduledProgram Name="Rinse"/></ScheduledPrograms></Task>
+</Tasks>
+<CST MasterID="0"/>
+<WallClockTime LocalTimeAdjustment="0" TimeZone="0"/>
+<Trends><Trend Name="T1" SamplePeriod="10"><Pens><Pen Name="Speed" Color="16#00ff_0000"/></Pens></Trend></Trends>
+</Controller>
+<CustomProperties><Vendor Name="Plant"/></CustomProperties>
+</RSLogix5000Content>

@@ -182,16 +182,20 @@ pub fn verify_login(c: &Connection, username: &str, password: &str) -> StoreResu
     }
 }
 
-fn token_hash(token: &str) -> Vec<u8> {
+pub(crate) fn token_hash(token: &str) -> Vec<u8> {
     Sha256::digest(token.as_bytes()).to_vec()
+}
+
+pub(crate) fn new_token() -> StoreResult<String> {
+    Ok(random_bytes::<32>()?
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect())
 }
 
 /// Returns the token for the cookie; only its hash is stored.
 pub fn start_session(c: &Connection, user_id: &str) -> StoreResult<String> {
-    let token: String = random_bytes::<32>()?
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect();
+    let token = new_token()?;
     let now = now_ms();
     c.execute("DELETE FROM session WHERE expires_at < ?1", [now])?;
     c.execute(

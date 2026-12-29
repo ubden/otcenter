@@ -56,10 +56,20 @@ the model and must not be repeated.
 | `fatek` | FATEK communication protocol, TCP/UDP 500 | `station` |
 | `xgt` | LS XGT FEnet, TCP 2004 | |
 | `ftp` | FTP or FTPS | |
-| `vnc` | VNC, TCP 5900 | |
+| `ping` | Only checks whether the device answers on the network; the usual choice for panels | |
 | `tcp` | Only checks whether a TCP port is open | |
 
 Leave `driver` out for a device without any network interface.
+
+## Screen
+
+`screen` tells how the picture of a panel can be seen from outside: `method` is `vnc`, `web` (a page of
+the panel), `vendor_tool` or `none`. `max_clients` is the number of connections the panel takes at the
+same time; leave it out when no source gives it. `setup` lists ways to switch the function on, the
+easiest first: on the `panel`, in the `project` (engineering software and download) or on a `computer`.
+One action per step, menu names in the original wording, and the address of the document in `source`.
+`password`, `licence` and `note` hold what else the user must know. OTCenter shows all of this when a
+connection fails.
 
 ## Capabilities
 

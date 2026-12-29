@@ -10,7 +10,7 @@ export class ApiError extends Error {
 }
 
 export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const raw = body instanceof Blob
+  const raw = body instanceof Blob || body instanceof FormData
   let res: Response
   try {
     res = await fetch(`/api/v1${path}`, {

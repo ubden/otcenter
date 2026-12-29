@@ -45,6 +45,8 @@ pub enum RunMode {
 pub enum Condition {
     #[default]
     Unknown,
+    /// Answers, but its state cannot be read with this protocol.
+    Reachable,
     Ok,
     Warning,
     Fault,

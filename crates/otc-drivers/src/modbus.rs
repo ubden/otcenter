@@ -163,7 +163,7 @@ impl Driver for ModbusDriver {
             Err(e) => return Err(e),
         }
         Ok(HealthReport {
-            condition: Condition::Ok,
+            condition: Condition::Reachable,
             ..HealthReport::default()
         })
     }

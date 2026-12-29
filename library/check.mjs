@@ -15,7 +15,8 @@ const oneOf = {
   access: ['automatic', 'bridge', 'assisted', 'none'],
   evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
   method: ['vnc', 'web', 'vendor_tool', 'none'],
-  driver: ['s7', 's7-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'vnc', 'tcp'],
+  driver: ['s7', 's7-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp'],
+  place: ['panel', 'project', 'computer'],
   port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
     'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],
 }
@@ -24,6 +25,8 @@ const keys = {
   vendor: ['id', 'name', 'country', 'former_names'],
   family: ['id', 'name', 'class', 'lifecycle', 'summary', 'tools', 'languages', 'protocols', 'driver', 'driver_options',
     'capabilities', 'project_files', 'screen', 'sources', 'models'],
+  screen: ['method', 'port', 'max_clients', 'evidence', 'setup', 'password', 'licence', 'note'],
+  setup: ['place', 'title', 'steps', 'evidence', 'source'],
   model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'drawing', 'note'],
 }
 
@@ -92,7 +95,18 @@ for (const file of files) {
     if (f.screen) {
       pick(f.screen.method, 'method', w)
       pick(f.screen.evidence, 'evidence', w)
-      text(f.screen.note, `${w}.screen`)
+      known(f.screen, keys.screen, `${w}.screen`)
+      for (const t of ['note', 'password', 'licence']) text(f.screen[t], `${w}.screen.${t}`)
+      for (const s of f.screen.setup ?? []) {
+        const at_ = `${w}.screen.setup`
+        known(s, keys.setup, at_)
+        pick(s.place, 'place', at_)
+        text(s.title, at_, true)
+        s.steps?.length || at(at_, 'no steps')
+        for (const step of s.steps ?? []) text(step, at_, true)
+        if (!['unverified', 'documented'].includes(s.evidence)) at(at_, `evidence "${s.evidence}" is not allowed`)
+        ;/^https?:\/\//.test(s.source ?? '') || (generic && !s.source) || at(at_, `bad source "${s.source}"`)
+      }
     }
     if (!generic && !f.sources?.length) at(w, 'no source')
     for (const s of f.sources ?? []) /^https?:\/\//.test(s.url) || at(w, `bad source url "${s.url}"`)

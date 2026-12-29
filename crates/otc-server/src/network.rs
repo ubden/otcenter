@@ -1,0 +1,209 @@
+//! Access from other computers: a second, encrypted listener that an administrator switches on.
+
+use std::{
+    net::{Ipv4Addr, SocketAddr},
+    time::Duration,
+};
+
+use axum::Extension;
+use axum_server::{Handle, tls_rustls::RustlsConfig};
+use otc_store::{StoreError, set_setting, setting};
+use rcgen::{CertificateParams, DnType, KeyPair, date_time_ymd};
+use serde::{Deserialize, Serialize};
+use tokio::sync::watch;
+use ts_rs::TS;
+
+use crate::{App, error::ApiResult, web::Encrypted};
+
+pub const KEY: &str = "network";
+const CERTIFICATE: &str = "certificate";
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct NetworkAccess {
+    pub enabled: bool,
+    pub port: u16,
+    /// Address of the network card to use; `null` stands for all of them.
+    #[serde(default)]
+    #[ts(type = "string | null")]
+    pub address: Option<Ipv4Addr>,
+}
+
+impl Default for NetworkAccess {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            port: 8471,
+            address: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, TS)]
+#[ts(export)]
+pub struct NetworkState {
+    pub access: NetworkAccess,
+    pub running: bool,
+    /// Technical reason why the listener is not running although it should.
+    pub error: Option<String>,
+    /// SHA-256 of the certificate, to compare with what the browser shows.
+    pub fingerprint: Option<String>,
+    /// Where the interface opens now.
+    pub urls: Vec<String>,
+    /// Addresses of this computer to choose from.
+    pub addresses: Vec<String>,
+}
+
+pub struct Network {
+    pub changed: watch::Sender<()>,
+    pub state: watch::Sender<NetworkState>,
+}
+
+impl Default for Network {
+    fn default() -> Self {
+        Self {
+            changed: watch::Sender::new(()),
+            state: watch::Sender::default(),
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize)]
+struct Certificate {
+    pem: String,
+    /// Id of the private key in the vault.
+    key_id: String,
+    fingerprint: String,
+}
+
+pub fn computer_name() -> String {
+    hostname::get()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default()
+}
+
+fn own_addresses() -> Vec<Ipv4Addr> {
+    let mut list: Vec<_> = if_addrs::get_if_addrs()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|i| match i.addr {
+            if_addrs::IfAddr::V4(a) if !a.ip.is_loopback() && !a.ip.is_link_local() => Some(a.ip),
+            _ => None,
+        })
+        .collect();
+    list.sort();
+    list
+}
+
+/// The certificate stays the same for as long as possible, because every bridge
+/// and every browser on the network remembers it.
+async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
+    let vault = app.vault.clone();
+    app.db
+        .run(move |c| {
+            if let Some(known) = setting::<Certificate>(c, CERTIFICATE)? {
+                let key = vault.get(c, &known.key_id)?;
+                return Ok((known, key));
+            }
+            let failed = |e: rcgen::Error| StoreError::Io(std::io::Error::other(e));
+            let mut names = vec!["localhost".to_string(), computer_name()];
+            names.push("127.0.0.1".into());
+            names.extend(own_addresses().iter().map(|a| a.to_string()));
+            names.retain(|n| !n.is_empty());
+            let mut params = CertificateParams::new(names).map_err(failed)?;
+            params.not_before = date_time_ymd(2026, 1, 1);
+            params.not_after = date_time_ymd(2046, 1, 1);
+            params
+                .distinguished_name
+                .push(DnType::CommonName, "OTCenter");
+            let key = KeyPair::generate().map_err(failed)?;
+            let cert = params.self_signed(&key).map_err(failed)?;
+            let tx = c.transaction()?;
+            let made = Certificate {
+                pem: cert.pem(),
+                key_id: vault.put(&tx, &key.serialize_pem())?,
+                fingerprint: otc_core::sha256_hex(cert.der()),
+            };
+            set_setting(&tx, CERTIFICATE, &made)?;
+            tx.commit()?;
+            Ok((made, key.serialize_pem()))
+        })
+        .await
+}
+
+pub async fn load(app: &App) -> ApiResult<NetworkAccess> {
+    Ok(app.db.run(|c| setting(c, KEY)).await?.unwrap_or_default())
+}
+
+/// Starts, stops and restarts the listener as the setting changes.
+pub async fn run(app: App) {
+    let mut changes = app.network.changed.subscribe();
+    loop {
+        let access = load(&app).await.unwrap_or_default();
+        let port = access.port;
+        let at = (access.address.unwrap_or(Ipv4Addr::UNSPECIFIED), port).into();
+        let show = |running: bool, error: Option<String>, fingerprint: Option<String>| {
+            let own = own_addresses();
+            let open = access.address.map_or_else(|| own.clone(), |a| vec![a]);
+            app.network.state.send_replace(NetworkState {
+                access: access.clone(),
+                running,
+                error,
+                fingerprint,
+                urls: open.iter().map(|a| format!("https://{a}:{port}")).collect(),
+                addresses: own.iter().map(|a| a.to_string()).collect(),
+            });
+        };
+        if !access.enabled {
+            show(false, None, None);
+            if changes.changed().await.is_err() {
+                return;
+            }
+            continue;
+        }
+        let handle = Handle::new();
+        let mut serving = tokio::spawn(serve(app.clone(), at, handle.clone()));
+        let fingerprint = certificate(&app).await.ok().map(|(c, _)| c.fingerprint);
+        tokio::select! {
+            Some(at) = handle.listening() => {
+                tracing::info!("open to the network at {at}");
+                show(true, None, fingerprint.clone());
+            }
+            r = &mut serving => {
+                let e = match r {
+                    Ok(Err(e)) => e,
+                    _ => "the listener stopped".into(),
+                };
+                tracing::error!("network access: {e}");
+                show(false, Some(e), fingerprint);
+                let _ = tokio::time::timeout(Duration::from_secs(60), changes.changed()).await;
+                continue;
+            }
+        }
+        tokio::select! {
+            _ = changes.changed() => {
+                handle.graceful_shutdown(Some(Duration::from_secs(3)));
+                let _ = serving.await;
+            }
+            _ = &mut serving => {
+                show(false, Some("the listener stopped".into()), fingerprint);
+                tokio::time::sleep(Duration::from_secs(5)).await;
+            }
+        }
+    }
+}
+
+async fn serve(app: App, at: SocketAddr, handle: Handle<SocketAddr>) -> Result<(), String> {
+    let (cert, key) = certificate(&app).await.map_err(|e| e.to_string())?;
+    let tls = RustlsConfig::from_pem(cert.pem.into_bytes(), key.into_bytes())
+        .await
+        .map_err(|e| e.to_string())?;
+    let service = crate::router(app)
+        .layer(Extension(Encrypted))
+        .into_make_service_with_connect_info::<SocketAddr>();
+    axum_server::bind_rustls(at, tls)
+        .handle(handle)
+        .serve(service)
+        .await
+        .map_err(|e| e.to_string())
+}

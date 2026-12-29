@@ -28,7 +28,7 @@ async fn a_device_without_identification_is_still_healthy() {
     ));
     assert_eq!(
         ModbusDriver.health(&ep).await.unwrap().condition,
-        Condition::Ok
+        Condition::Reachable
     );
     assert!(
         sim.device

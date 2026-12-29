@@ -1,0 +1,4696 @@
+{
+  "vendor": {
+    "id": "ls",
+    "name": "LS ELECTRIC",
+    "country": {
+      "tr": "Güney Kore",
+      "en": "South Korea"
+    },
+    "former_names": [
+      "LG Industrial Systems",
+      "LSIS"
+    ]
+  },
+  "families": [
+    {
+      "id": "ls.master-k",
+      "name": "MASTER-K",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "XGT öncesi PLC serisi. K120S blok, K200S ve K300S raf tipidir.",
+        "en": "PLC series before XGT. The K120S is a block type; the K200S and K300S are rack types."
+      },
+      "tools": [
+        "KGL-WIN"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "protocols": [
+        {
+          "name": "MASTER-K dedicated",
+          "note": {
+            "tr": "Seri port üzerinden; Ethernet ancak uygun modülle.",
+            "en": "Over the serial port; Ethernet only with a suitable module."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "KGL-WIN ile elle alınır; gözetimsiz bir yol bulunmadı.",
+            "en": "Taken by hand with KGL-WIN; no unattended route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "KGL-WIN ile elle yazılır.",
+            "en": "Written by hand with KGL-WIN."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.master-k.k7m-dr14ue",
+          "name": "K7M-DR14UE",
+          "order_code": "K7M-DR14UE",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "block",
+              "io": 14
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tipler 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Types with the suffix /DC run on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.master-k.k7m-dr20u",
+          "name": "K7M-DR20U",
+          "order_code": "K7M-DR20U",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "block",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tipler 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Types with the suffix /DC run on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.master-k.k7m-dr30u",
+          "name": "K7M-DR30U",
+          "order_code": "K7M-DR30U",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "block",
+              "io": 30
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tipler 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Types with the suffix /DC run on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.master-k.k7m-dr60u",
+          "name": "K7M-DR60U",
+          "order_code": "K7M-DR60U",
+          "size": {
+            "width": 215,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "block",
+              "io": 60
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tipler 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Types with the suffix /DC run on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.master-k.k200s",
+          "name": "K200S CPU",
+          "size": {
+            "width": 35,
+            "height": 110,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "rack",
+              "io": 0
+            }
+          },
+          "note": {
+            "tr": "Raf tipidir, üç CPU çeşidi vardır; en çok 384 nokta. K80S için bilgi bulunamadı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Rack type with three CPU versions; up to 384 points. Nothing was found for the K80S. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.master-k.k300s",
+          "name": "K300S CPU",
+          "size": {
+            "width": 45,
+            "height": 130,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-master-k",
+            "params": {
+              "body": "rack",
+              "io": 0
+            }
+          },
+          "note": {
+            "tr": "Raf tipidir; en çok 1024 nokta. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Rack type; up to 1024 points. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.glofa-gm",
+      "name": "GLOFA-GM",
+      "class": "plc",
+      "lifecycle": "discontinued",
+      "summary": {
+        "tr": "IEC dilli eski PLC serisi. GM7U blok, GM6 ve GM4 raf tipidir.",
+        "en": "Older PLC series with IEC languages. The GM7U is a block type; GM6 and GM4 are rack types."
+      },
+      "tools": [
+        "GMWIN"
+      ],
+      "languages": [
+        "IL",
+        "LD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "GLOFA dedicated",
+          "note": {
+            "tr": "Seri port üzerinden; ağ için ayrı modül gerekir.",
+            "en": "Over the serial port; a network needs a separate module."
+          }
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GMWIN ile elle alınır; gözetimsiz bir yol bulunmadı.",
+            "en": "Taken by hand with GMWIN; no unattended route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "GMWIN ile elle yazılır.",
+            "en": "Written by hand with GMWIN."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.glofa-gm.g7m-dr30u",
+          "name": "G7M-DR30U",
+          "order_code": "G7M-DR30U",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-glofa-gm",
+            "params": {
+              "body": "block",
+              "io": 30
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tip 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The type with the suffix /DC runs on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.glofa-gm.g7m-dr40u",
+          "name": "G7M-DR40U",
+          "order_code": "G7M-DR40U",
+          "size": {
+            "width": 165,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-glofa-gm",
+            "params": {
+              "body": "block",
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tip 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The type with the suffix /DC runs on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.glofa-gm.g7m-dr60u",
+          "name": "G7M-DR60U",
+          "order_code": "G7M-DR60U",
+          "size": {
+            "width": 215,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-glofa-gm",
+            "params": {
+              "body": "block",
+              "io": 60
+            }
+          },
+          "note": {
+            "tr": "/DC ekli tip 24 V DC ile çalışır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The type with the suffix /DC runs on 24 V DC. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.glofa-gm.gm6",
+          "name": "GM6 CPU",
+          "size": {
+            "width": 35,
+            "height": 110,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-glofa-gm",
+            "params": {
+              "body": "rack",
+              "io": 0
+            }
+          },
+          "note": {
+            "tr": "Raf tipidir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Rack type. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.glofa-gm.gm4-cpua",
+          "name": "GM4-CPUA",
+          "order_code": "GM4-CPUA",
+          "size": {
+            "width": 45,
+            "height": 130,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-glofa-gm",
+            "params": {
+              "body": "rack",
+              "io": 0
+            }
+          },
+          "note": {
+            "tr": "CPUB ve CPUC aynı seridendir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "CPUB and CPUC belong to the same series. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xbm",
+      "name": "XGB XBM",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Dar gövdeli, konnektörlü küçük PLC. H tiplerinde Ethernet vardır.",
+        "en": "Small PLC with a narrow body and connectors. The H types have Ethernet."
+      },
+      "tools": [
+        "XG5000"
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Okuma yanıtının başlığı CPU serisini verir: XGB(MK) veya XGB(IEC). Tam model adı gelmez.",
+            "en": "The header of a read response gives the CPU series: XGB(MK) or XGB(IEC). The exact model is not included."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı başlık çalışma durumunu verir.",
+            "en": "The same header gives the run state."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bellek modülü kopyası yalnızca bazı XEC ve XBC CPU belgelerinde geçer; genellenmedi.",
+            "en": "A memory module copy appears only in the documents of some XEC and XBC CPUs; it is not generalised."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "S tiplerinde Ethernet modülü gerekir.",
+            "en": "The S types need an Ethernet module."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "sources": [
+        {
+          "title": "XBM/XEM installation guide",
+          "url": "https://cdn.automationdirect.com/static/manuals/lselectric/xeminstall.pdf"
+        },
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XBL-EMTA Ethernet module manual",
+          "url": "https://cdn.automationdirect.com/static/manuals/lselectric/xblemtausermanual.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xbm.xbm-dr16s",
+          "name": "XBM-DR16S",
+          "order_code": "XBM-DR16S",
+          "size": {
+            "width": 30,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "s",
+              "io": 16,
+              "conn": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xbm.xbm-dn16s",
+          "name": "XBM-DN16S",
+          "order_code": "XBM-DN16S",
+          "size": {
+            "width": 30,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "s",
+              "io": 16,
+              "conn": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xbm.xbm-dn32s",
+          "name": "XBM-DN32S",
+          "order_code": "XBM-DN32S",
+          "size": {
+            "width": 30,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "s",
+              "io": 32,
+              "conn": 2
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xbm.xbm-dn32h",
+          "name": "XBM-DN32H",
+          "order_code": "XBM-DN32H",
+          "size": {
+            "width": 41.5,
+            "height": 90,
+            "depth": 63,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "h",
+              "io": 32,
+              "conn": "mil"
+            }
+          },
+          "note": {
+            "tr": "USB konnektörünün mini tip olduğu varsayımdır.",
+            "en": "That the USB connector is the mini type is an assumption."
+          }
+        },
+        {
+          "id": "ls.xbm.xbm-dn16h2",
+          "name": "XBM-DN16H2",
+          "order_code": "XBM-DN16H2",
+          "size": {
+            "width": 41.5,
+            "height": 90,
+            "depth": 63,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "h",
+              "io": 16,
+              "conn": "terminal"
+            }
+          },
+          "note": {
+            "tr": "USB konnektörünün mini tip olduğu varsayımdır.",
+            "en": "That the USB connector is the mini type is an assumption."
+          }
+        },
+        {
+          "id": "ls.xbm.xbm-dr14h2",
+          "name": "XBM-DR14H2",
+          "order_code": "XBM-DR14H2",
+          "size": {
+            "width": 41.5,
+            "height": 90,
+            "depth": 63,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xbm",
+            "params": {
+              "gen": "h",
+              "io": 14,
+              "conn": "terminal"
+            }
+          },
+          "note": {
+            "tr": "Giriş ve çıkış dağılımı model adından tahmin edildi. USB konnektörünün mini tip olduğu varsayımdır.",
+            "en": "The input and output split is inferred from the model name. That the USB connector is the mini type is an assumption."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xbc",
+      "name": "XGB XBC",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Merdiven dilli blok tip XGB PLC. U tiplerinde yerleşik Ethernet vardır.",
+        "en": "Block type XGB PLC for ladder. The U types have built-in Ethernet."
+      },
+      "tools": [
+        "XG5000"
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Okuma yanıtının başlığı CPU serisini verir: XGB(MK) veya XGB(IEC). Tam model adı gelmez.",
+            "en": "The header of a read response gives the CPU series: XGB(MK) or XGB(IEC). The exact model is not included."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı başlık çalışma durumunu verir.",
+            "en": "The same header gives the run state."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bellek modülü kopyası yalnızca bazı XEC ve XBC CPU belgelerinde geçer; genellenmedi.",
+            "en": "A memory module copy appears only in the documents of some XEC and XBC CPUs; it is not generalised."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "U dışındaki tiplerde Ethernet modülü gerekir.",
+            "en": "Types other than U need an Ethernet module."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XEC-DN32H/T9 user manual V2.2",
+          "url": "https://sol.ls-electric.com/uploads/document/17180852160080/XEC-DN32H_T9_Manual_V2.2_202406_EN.pdf"
+        },
+        {
+          "title": "XBL-EMTA Ethernet module manual",
+          "url": "https://cdn.automationdirect.com/static/manuals/lselectric/xblemtausermanual.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xbc.xbc-dr14e",
+          "name": "XBC-DR14E",
+          "order_code": "XBC-DR14E",
+          "size": {
+            "width": 97,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "e",
+              "io": 14
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr30e",
+          "name": "XBC-DR30E",
+          "order_code": "XBC-DR30E",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "e",
+              "io": 30
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr20su",
+          "name": "XBC-DR20SU",
+          "order_code": "XBC-DR20SU",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "su",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr40su",
+          "name": "XBC-DR40SU",
+          "order_code": "XBC-DR40SU",
+          "size": {
+            "width": 185,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "su",
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr60su",
+          "name": "XBC-DR60SU",
+          "order_code": "XBC-DR60SU",
+          "size": {
+            "width": 215,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "su",
+              "io": 60
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dn32h",
+          "name": "XBC-DN32H",
+          "order_code": "XBC-DN32H",
+          "size": {
+            "width": 114,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "h",
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "Ölçü, aynı gövdeli XEC tipinin kılavuzundan alındı; bu model için ayrıca okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is taken from the manual of the XEC type with the same body; it was not read for this model. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dn64h",
+          "name": "XBC-DN64H",
+          "order_code": "XBC-DN64H",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "h",
+              "io": 64
+            }
+          },
+          "note": {
+            "tr": "Ölçü, aynı gövdeli XEC tipinin kılavuzundan alındı; bu model için ayrıca okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is taken from the manual of the XEC type with the same body; it was not read for this model. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dn32u",
+          "name": "XBC-DN32U",
+          "order_code": "XBC-DN32U",
+          "size": {
+            "width": 185,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "u",
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "UA, UP ve /DC çeşitleri vardır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "There are UA, UP and /DC versions. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xec",
+      "name": "XGB XEC",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "IEC dilli blok tip XGB PLC. Gövdeleri XBC ile aynıdır.",
+        "en": "Block type XGB PLC with IEC languages. It shares its bodies with the XBC."
+      },
+      "tools": [
+        "XG5000"
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Okuma yanıtının başlığı CPU serisini verir: XGB(MK) veya XGB(IEC). Tam model adı gelmez.",
+            "en": "The header of a read response gives the CPU series: XGB(MK) or XGB(IEC). The exact model is not included."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı başlık çalışma durumunu verir.",
+            "en": "The same header gives the run state."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Bellek modülü kopyası yalnızca bazı XEC ve XBC CPU belgelerinde geçer; genellenmedi.",
+            "en": "A memory module copy appears only in the documents of some XEC and XBC CPUs; it is not generalised."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "U dışındaki tiplerde Ethernet modülü gerekir.",
+            "en": "Types other than U need an Ethernet module."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "sources": [
+        {
+          "title": "XEC-DN32H/T9 user manual V2.2",
+          "url": "https://sol.ls-electric.com/uploads/document/17180852160080/XEC-DN32H_T9_Manual_V2.2_202406_EN.pdf"
+        },
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XBL-EMTA Ethernet module manual",
+          "url": "https://cdn.automationdirect.com/static/manuals/lselectric/xblemtausermanual.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xec.xec-dr14e",
+          "name": "XEC-DR14E",
+          "order_code": "XEC-DR14E",
+          "size": {
+            "width": 97,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "e",
+              "io": 14
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr30e",
+          "name": "XEC-DR30E",
+          "order_code": "XEC-DR30E",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "e",
+              "io": 30
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr20su",
+          "name": "XEC-DR20SU",
+          "order_code": "XEC-DR20SU",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "su",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr40su",
+          "name": "XEC-DR40SU",
+          "order_code": "XEC-DR40SU",
+          "size": {
+            "width": 185,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "su",
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr60su",
+          "name": "XEC-DR60SU",
+          "order_code": "XEC-DR60SU",
+          "size": {
+            "width": 215,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "su",
+              "io": 60
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dn32h",
+          "name": "XEC-DN32H",
+          "order_code": "XEC-DN32H",
+          "size": {
+            "width": 114,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "h",
+              "io": 32
+            }
+          }
+        },
+        {
+          "id": "ls.xec.xec-dn64h",
+          "name": "XEC-DN64H",
+          "order_code": "XEC-DN64H",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "h",
+              "io": 64
+            }
+          }
+        },
+        {
+          "id": "ls.xec.xec-dn32u",
+          "name": "XEC-DN32U",
+          "order_code": "XEC-DN32U",
+          "size": {
+            "width": 185,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "u",
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "UA, UP ve /DC çeşitleri vardır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "There are UA, UP and /DC versions. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xgk",
+      "name": "XGT XGK",
+      "summary": {
+        "tr": "Merdiven dilli raf tipi PLC. Ethernet ayrı modülle gelir.",
+        "en": "Rack type PLC for ladder. Ethernet comes on a separate module."
+      },
+      "class": "plc",
+      "lifecycle": "active",
+      "tools": [
+        "XG5000"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "Ethernet arayüz modülü gerekir. UDP 2005 de kullanılır.",
+            "en": "Needs an Ethernet interface module. UDP 2005 is used too."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FEnet durum isteği CPU tipini ve sistem sürümünü verir; Ethernet modülü gerekir.",
+            "en": "The FEnet status request gives the CPU type and system version; an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı istek çalışma kipini ve hata bayraklarını verir.",
+            "en": "The same request gives the operating mode and error flags."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
+            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD",
+        "IL"
+      ],
+      "sources": [
+        {
+          "title": "XGK CPU user manual (copy)",
+          "url": "https://hungvietautomation.com/images/img/files/LS/4.%20PLC/xgt-series-manual.pdf"
+        },
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XGT FEnet user manual V2.21",
+          "url": "https://www.ls-electric.com/upload/customer/download/dbc9c02d-a85b-4708-8fd7-400d81f040c7/User%20Manual_XGT%20FEnet_V2.21.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xgk.cpue",
+          "name": "XGK-CPUE",
+          "order_code": "XGK-CPUE",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUE"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        },
+        {
+          "id": "ls.xgk.cpus",
+          "name": "XGK-CPUS",
+          "order_code": "XGK-CPUS",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUS"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        },
+        {
+          "id": "ls.xgk.cpua",
+          "name": "XGK-CPUA",
+          "order_code": "XGK-CPUA",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUA"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        },
+        {
+          "id": "ls.xgk.cpuh",
+          "name": "XGK-CPUH",
+          "order_code": "XGK-CPUH",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUH"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        },
+        {
+          "id": "ls.xgk.cpuu",
+          "name": "XGK-CPUU",
+          "order_code": "XGK-CPUU",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUU"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        },
+        {
+          "id": "ls.xgk.cpuun",
+          "name": "XGK-CPUUN",
+          "order_code": "XGK-CPUUN",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgk",
+            "params": {
+              "label": "XGK-CPUUN"
+            }
+          },
+          "note": {
+            "tr": "Ölçü yalnızca CPU modülüdür. Besleme: raf besleme modülünden 5 v dc.",
+            "en": "The size is the CPU module alone. It is fed with 5 V DC from the rack power module."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xgi",
+      "name": "XGT XGI",
+      "summary": {
+        "tr": "IEC dilli raf tipi PLC. Raf ve modüller XGK ile ortaktır.",
+        "en": "Rack type PLC with IEC languages. It shares racks and modules with the XGK."
+      },
+      "class": "plc",
+      "lifecycle": "active",
+      "tools": [
+        "XG5000"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "Ethernet arayüz modülü gerekir. UDP 2005 de kullanılır.",
+            "en": "Needs an Ethernet interface module. UDP 2005 is used too."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FEnet durum isteği CPU tipini ve sistem sürümünü verir; Ethernet modülü gerekir.",
+            "en": "The FEnet status request gives the CPU type and system version; an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı istek çalışma kipini ve hata bayraklarını verir.",
+            "en": "The same request gives the operating mode and error flags."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
+            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "SFC"
+      ],
+      "sources": [
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XGK CPU user manual (copy)",
+          "url": "https://hungvietautomation.com/images/img/files/LS/4.%20PLC/xgt-series-manual.pdf"
+        },
+        {
+          "title": "XGT FEnet user manual V2.21",
+          "url": "https://www.ls-electric.com/upload/customer/download/dbc9c02d-a85b-4708-8fd7-400d81f040c7/User%20Manual_XGT%20FEnet_V2.21.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xgi.cpue",
+          "name": "XGI-CPUE",
+          "order_code": "XGI-CPUE",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgi",
+            "params": {
+              "label": "XGI-CPUE"
+            }
+          },
+          "note": {
+            "tr": "Ölçü XGK gövdesinden alındı; katalog iki seriyi aynı görselle gösterir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is taken from the XGK body; the catalogue shows both series with the same picture. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xgi.cpus",
+          "name": "XGI-CPUS",
+          "order_code": "XGI-CPUS",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgi",
+            "params": {
+              "label": "XGI-CPUS"
+            }
+          },
+          "note": {
+            "tr": "Ölçü XGK gövdesinden alındı; katalog iki seriyi aynı görselle gösterir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is taken from the XGK body; the catalogue shows both series with the same picture. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xgi.cpuh",
+          "name": "XGI-CPUH",
+          "order_code": "XGI-CPUH",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgi",
+            "params": {
+              "label": "XGI-CPUH"
+            }
+          },
+          "note": {
+            "tr": "Ölçü XGK gövdesinden alındı; katalog iki seriyi aynı görselle gösterir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is taken from the XGK body; the catalogue shows both series with the same picture. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xgi.cpuu",
+          "name": "XGI-CPUU",
+          "order_code": "XGI-CPUU",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgi",
+            "params": {
+              "label": "XGI-CPUU"
+            }
+          },
+          "note": {
+            "tr": "Ölçü XGK gövdesinden alındı; katalog iki seriyi aynı görselle gösterir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is taken from the XGK body; the catalogue shows both series with the same picture. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xgi.cpuun",
+          "name": "XGI-CPUUN",
+          "order_code": "XGI-CPUUN",
+          "size": {
+            "width": 27,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgi",
+            "params": {
+              "label": "XGI-CPUUN"
+            }
+          },
+          "note": {
+            "tr": "Ölçü XGK gövdesinden alındı; katalog iki seriyi aynı görselle gösterir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is taken from the XGK body; the catalogue shows both series with the same picture. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xgr",
+      "name": "XGT XGR",
+      "summary": {
+        "tr": "Yedekli CPU çifti ile çalışan raf tipi PLC.",
+        "en": "Rack type PLC that runs with a redundant CPU pair."
+      },
+      "class": "plc",
+      "lifecycle": "active",
+      "tools": [
+        "XG5000"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "Ethernet arayüz modülü gerekir. UDP 2005 de kullanılır.",
+            "en": "Needs an Ethernet interface module. UDP 2005 is used too."
+          }
+        },
+        {
+          "name": "XGT Cnet"
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FEnet durum isteği CPU tipini ve sistem sürümünü verir; Ethernet modülü gerekir.",
+            "en": "The FEnet status request gives the CPU type and system version; an Ethernet module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Aynı istek çalışma kipini ve hata bayraklarını verir.",
+            "en": "The same request gives the operating mode and error flags."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca çalışırken düzenleme bayrakları vardır; program özeti yoktur. Değişiklik için ipucudur, kanıt değildir.",
+            "en": "Only online edit flags exist, no program checksum. This is a hint of a change, not proof."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XG5000 ile elle alınır. Okuma kilidi veya parola varsa korumalı olarak bildirilir. Komut satırı veya SDK bulunmadı.",
+            "en": "Taken by hand with XG5000. If an upload lock or password is set it is reported as protected. No command line or SDK was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "SFC"
+      ],
+      "sources": [
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        },
+        {
+          "title": "XGT FEnet user manual V2.21",
+          "url": "https://www.ls-electric.com/upload/customer/download/dbc9c02d-a85b-4708-8fd7-400d81f040c7/User%20Manual_XGT%20FEnet_V2.21.pdf"
+        },
+        {
+          "title": "XG5000 user manual V1.6",
+          "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xgr.cpuh-t",
+          "name": "XGR-CPUH/T",
+          "order_code": "XGR-CPUH/T",
+          "size": {
+            "width": 55,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgr",
+            "params": {
+              "media": "copper"
+            }
+          },
+          "note": {
+            "tr": "Bakır genişletme ağı. IL yalnızca görüntülenir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Copper expansion network. IL is for viewing only. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xgr.cpuh-f",
+          "name": "XGR-CPUH/F",
+          "order_code": "XGR-CPUH/F",
+          "size": {
+            "width": 55,
+            "height": 98,
+            "depth": 90,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 2,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-xgr",
+            "params": {
+              "media": "fiber"
+            }
+          },
+          "note": {
+            "tr": "Fiber genişletme ağı. IL yalnızca görüntülenir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "Fibre expansion network. IL is for viewing only. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xmc",
+      "name": "XMC",
+      "class": "motion",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "EtherCAT üzerinden eksen kontrolü yapan hareket denetleyicisi.",
+        "en": "Motion controller that drives axes over EtherCAT."
+      },
+      "tools": [
+        "XG5000"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "XGT FEnet",
+          "port": 2004,
+          "note": {
+            "tr": "XMC için ayrıca doğrulanmadı.",
+            "en": "Not confirmed separately for the XMC."
+          }
+        },
+        {
+          "name": "EtherCAT"
+        },
+        {
+          "name": "FTP",
+          "port": 21
+        },
+        {
+          "name": "Modbus RTU"
+        }
+      ],
+      "driver": "xgt",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FEnet durum isteğinin XMC üzerinde çalıştığı doğrulanmadı.",
+            "en": "It is not confirmed that the FEnet status request works on the XMC."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "FEnet durum isteğinin XMC üzerinde çalıştığı doğrulanmadı.",
+            "en": "It is not confirmed that the FEnet status request works on the XMC."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 V4.30 veya sonrası ile elle alınır.",
+            "en": "Taken by hand with XG5000 V4.30 or later."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XG5000 ile elle yazılır.",
+            "en": "Written by hand with XG5000."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Uzaktan ekran görüntüleme yolu araştırılmadı.",
+            "en": "A way to view a screen remotely has not been researched."
+          }
+        }
+      ],
+      "project_files": [
+        "xgp"
+      ],
+      "sources": [
+        {
+          "title": "XMC installation guide",
+          "url": "https://cdn.automationdirect.com/static/manuals/lselectric/xmcinstall.pdf"
+        },
+        {
+          "title": "LS ELECTRIC PLC catalogue (copy)",
+          "url": "https://www.ip-systemes.com/media/3422/5946-catalogue-automates-plc-ls-electric.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xmc.xmc-e08a",
+          "name": "XMC-E08A",
+          "order_code": "XMC-E08A",
+          "size": {
+            "width": 188,
+            "height": 85,
+            "depth": 96,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherCAT"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xmc",
+            "params": {
+              "axes": 8,
+              "variant": "a"
+            }
+          },
+          "note": {
+            "tr": "8 eksen. 2 kodlayıcı girişi vardır. /DC tipi 24 V DC ile çalışır. 2 analog giriş ve 2 analog çıkış vardır. Tablodaki yükseklik 85, derinlik 96 mm olarak alındı; ikisi yer değiştirmiş olabilir. USB tipi varsayımdır.",
+            "en": "8 axes. It has 2 encoder inputs. The /DC type runs on 24 V DC. It has 2 analogue inputs and 2 analogue outputs. The table was read as height 85 and depth 96 mm; the two may be swapped. The USB type is an assumption."
+          }
+        },
+        {
+          "id": "ls.xmc.xmc-e16a",
+          "name": "XMC-E16A",
+          "order_code": "XMC-E16A",
+          "size": {
+            "width": 188,
+            "height": 85,
+            "depth": 96,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherCAT"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xmc",
+            "params": {
+              "axes": 16,
+              "variant": "a"
+            }
+          },
+          "note": {
+            "tr": "16 eksen. 2 kodlayıcı girişi vardır. /DC tipi 24 V DC ile çalışır. 2 analog giriş ve 2 analog çıkış vardır. Tablodaki yükseklik 85, derinlik 96 mm olarak alındı; ikisi yer değiştirmiş olabilir. USB tipi varsayımdır.",
+            "en": "16 axes. It has 2 encoder inputs. The /DC type runs on 24 V DC. It has 2 analogue inputs and 2 analogue outputs. The table was read as height 85 and depth 96 mm; the two may be swapped. The USB type is an assumption."
+          }
+        },
+        {
+          "id": "ls.xmc.xmc-e32a",
+          "name": "XMC-E32A",
+          "order_code": "XMC-E32A",
+          "size": {
+            "width": 188,
+            "height": 85,
+            "depth": 96,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherCAT"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xmc",
+            "params": {
+              "axes": 32,
+              "variant": "a"
+            }
+          },
+          "note": {
+            "tr": "32 eksen. 2 kodlayıcı girişi vardır. /DC tipi 24 V DC ile çalışır. 2 analog giriş ve 2 analog çıkış vardır. Tablodaki yükseklik 85, derinlik 96 mm olarak alındı; ikisi yer değiştirmiş olabilir. USB tipi varsayımdır.",
+            "en": "32 axes. It has 2 encoder inputs. The /DC type runs on 24 V DC. It has 2 analogue inputs and 2 analogue outputs. The table was read as height 85 and depth 96 mm; the two may be swapped. The USB type is an assumption."
+          }
+        },
+        {
+          "id": "ls.xmc.xmc-e32c",
+          "name": "XMC-E32C",
+          "order_code": "XMC-E32C",
+          "size": {
+            "width": 188,
+            "height": 85,
+            "depth": 96,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "EtherCAT"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xmc",
+            "params": {
+              "axes": 32,
+              "variant": "c"
+            }
+          },
+          "note": {
+            "tr": "32 eksen. 2 kodlayıcı girişi vardır. /DC tipi 24 V DC ile çalışır. Analog kanal yerine seri portlar vardır. Tablodaki yükseklik 85, derinlik 96 mm olarak alındı; ikisi yer değiştirmiş olabilir. USB tipi varsayımdır.",
+            "en": "32 axes. It has 2 encoder inputs. The /DC type runs on 24 V DC. It has serial ports instead of analogue channels. The table was read as height 85 and depth 96 mm; the two may be swapped. The USB type is an assumption."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.xp",
+      "name": "XP",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "İlk XGT Panel serisi. XP10 metin paneli, diğerleri dokunmatiktir.",
+        "en": "First XGT Panel series. The XP10 is a text panel; the others are touch panels."
+      },
+      "class": "hmi",
+      "tools": [
+        "XP-Builder",
+        "XP-Manager"
+      ],
+      "languages": [
+        "C-like script"
+      ],
+      "driver": "ping",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XP-Builder ile elle alınır. Düzenlenebilir proje yalnızca gönderirken \"Include Upload Project File\" seçildiyse gelir. Komut satırı yolu bulunmadı.",
+            "en": "Taken by hand with XP-Builder. An editable project comes back only if \"Include Upload Project File\" was set at download. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XP-Builder ile elle yazılır.",
+            "en": "Written by hand with XP-Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
+            "en": "Viewed with the vendor program XP-Remote."
+          }
+        }
+      ],
+      "project_files": [
+        "xpd"
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "max_clients": 4,
+        "evidence": "unverified",
+        "note": {
+          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
+          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+        }
+      },
+      "protocols": [
+        {
+          "name": "XGT FEnet client",
+          "note": {
+            "tr": "Panel, PLC'ye istemci olarak bağlanır.",
+            "en": "The panel connects to the PLC as a client."
+          }
+        },
+        {
+          "name": "Modbus"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LS XGT Panel catalogue (copy)",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-hmi-panel-catalog.pdf"
+        },
+        {
+          "title": "LS PLC catalogue 2014 (MASTER-K, GLOFA, XGT)",
+          "url": "https://www.ls-electric.com/upload/customer/download/85c33cc7-38f1-413c-b55a-330e525eb667/LS_PLC_Series_E_140509.pdf"
+        },
+        {
+          "title": "XP-Builder user manual V2.01",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder%2BUser%2BManual_eng_2.01.pdf"
+        },
+        {
+          "title": "iXP2 user manual",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-usermanual.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.xp.xp10bka",
+          "name": "XP10BKA",
+          "order_code": "XP10BKA",
+          "size": {
+            "width": 140,
+            "height": 85,
+            "depth": 35,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 3.7,
+            "px_width": 192,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": "RS-422"
+            }
+          ],
+          "supply": "5 V DC / 24 V DC",
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": true
+            }
+          },
+          "note": {
+            "tr": "Ekran köşegeni tahmindir. 12 tuşu vardır, dokunmatik değildir. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The screen diagonal is an estimate. It has 12 keys and no touch. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "ls.xp.xp30-tte",
+          "name": "XP30-TTE",
+          "order_code": "XP30-TTE",
+          "size": {
+            "width": 181,
+            "height": 140,
+            "depth": 56.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "ls.xp.xp30-tta",
+          "name": "XP30-TTA",
+          "order_code": "XP30-TTA",
+          "size": {
+            "width": 181,
+            "height": 140,
+            "depth": 66.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "ls.xp.xp40-tta",
+          "name": "XP40-TTA",
+          "order_code": "XP40-TTA",
+          "size": {
+            "width": 203.5,
+            "height": 153.5,
+            "depth": 41.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "ls.xp.xp50-tta",
+          "name": "XP50-TTA",
+          "order_code": "XP50-TTA",
+          "size": {
+            "width": 240,
+            "height": 174,
+            "depth": 73,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          }
+        },
+        {
+          "id": "ls.xp.xp70-tta",
+          "name": "XP70-TTA",
+          "order_code": "XP70-TTA",
+          "size": {
+            "width": 317,
+            "height": 243,
+            "depth": 73,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "24 V DC veya 100-220 V AC beslemeli tipleri vardır.",
+            "en": "There are types for 24 V DC or 100-220 V AC."
+          }
+        },
+        {
+          "id": "ls.xp.xp80-tta",
+          "name": "XP80-TTA",
+          "order_code": "XP80-TTA",
+          "size": {
+            "width": 317,
+            "height": 243,
+            "depth": 73,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "ls-xp",
+            "params": {
+              "keys": false
+            }
+          },
+          "note": {
+            "tr": "24 V DC veya 100-220 V AC beslemeli tipleri vardır.",
+            "en": "There are types for 24 V DC or 100-220 V AC."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.exp",
+      "name": "eXP / eXP2",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ekonomik dokunmatik paneller. eXP2 sonraki kuşaktır.",
+        "en": "Economy touch panels. The eXP2 is the next generation."
+      },
+      "class": "hmi",
+      "tools": [
+        "XP-Builder",
+        "XP-Manager"
+      ],
+      "languages": [
+        "C-like script"
+      ],
+      "driver": "ping",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XP-Builder ile elle alınır. Düzenlenebilir proje yalnızca gönderirken \"Include Upload Project File\" seçildiyse gelir. Komut satırı yolu bulunmadı.",
+            "en": "Taken by hand with XP-Builder. An editable project comes back only if \"Include Upload Project File\" was set at download. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XP-Builder ile elle yazılır.",
+            "en": "Written by hand with XP-Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
+            "en": "Viewed with the vendor program XP-Remote."
+          }
+        }
+      ],
+      "project_files": [
+        "xpd"
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "max_clients": 4,
+        "evidence": "unverified",
+        "note": {
+          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
+          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+        }
+      },
+      "protocols": [
+        {
+          "name": "XGT FEnet client",
+          "note": {
+            "tr": "Panel, PLC'ye istemci olarak bağlanır.",
+            "en": "The panel connects to the PLC as a client."
+          }
+        },
+        {
+          "name": "Modbus"
+        }
+      ],
+      "sources": [
+        {
+          "title": "LS XGT Panel catalogue (copy)",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-hmi-panel-catalog.pdf"
+        },
+        {
+          "title": "eXP2 installation guide",
+          "url": "https://icdn.tradew.com/file/201606/1569362/pdf/7975289.pdf"
+        },
+        {
+          "title": "XP-Builder user manual V2.01",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder%2BUser%2BManual_eng_2.01.pdf"
+        },
+        {
+          "title": "iXP2 user manual",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-usermanual.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.exp.exp20-tta",
+          "name": "eXP20-TTA",
+          "order_code": "eXP20-TTA",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "TTE tiplerinde Ethernet yoktur. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TTE types have no Ethernet. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp30-tta",
+          "name": "eXP30-TTA",
+          "order_code": "eXP30-TTA",
+          "size": {
+            "width": 165,
+            "height": 132.5,
+            "depth": 36.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.6,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "TTE tiplerinde Ethernet yoktur. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TTE types have no Ethernet. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp40-tta",
+          "name": "eXP40-TTA",
+          "order_code": "eXP40-TTA",
+          "size": {
+            "width": 208,
+            "height": 154,
+            "depth": 44.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "TTE tiplerinde Ethernet yoktur. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TTE types have no Ethernet. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp60-tta",
+          "name": "eXP60-TTA",
+          "order_code": "eXP60-TTA",
+          "size": {
+            "width": 276,
+            "height": 218,
+            "depth": 44.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.2,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 1
+            }
+          },
+          "note": {
+            "tr": "TTE tiplerinde Ethernet yoktur. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The TTE types have no Ethernet. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp2-04",
+          "name": "eXP2-04xxD",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Çözünürlük okunmadı; ekran boyu aynı gövdeli eXP tipinden alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The resolution was not read; the screen size is taken from the eXP type with the same body. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp2-05",
+          "name": "eXP2-05xxD",
+          "size": {
+            "width": 165,
+            "height": 132.5,
+            "depth": 36.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.6
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Çözünürlük okunmadı; ekran boyu aynı gövdeli eXP tipinden alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The resolution was not read; the screen size is taken from the eXP type with the same body. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp2-07",
+          "name": "eXP2-07xxD",
+          "size": {
+            "width": 208,
+            "height": 154,
+            "depth": 44.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Çözünürlük okunmadı; ekran boyu aynı gövdeli eXP tipinden alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The resolution was not read; the screen size is taken from the eXP type with the same body. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.exp.exp2-10",
+          "name": "eXP2-10xxD",
+          "size": {
+            "width": 276.2,
+            "height": 218,
+            "depth": 44.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.2
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-exp",
+            "params": {
+              "gen": 2
+            }
+          },
+          "note": {
+            "tr": "Çözünürlük okunmadı; ekran boyu aynı gövdeli eXP tipinden alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The resolution was not read; the screen size is taken from the eXP type with the same body. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ls.ixp",
+      "name": "iXP / iXP2",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Üst sınıf dokunmatik paneller. iXP2 iki Ethernet portu ve HDMI çıkışı ile gelir.",
+        "en": "High-end touch panels. The iXP2 comes with two Ethernet ports and an HDMI output."
+      },
+      "class": "hmi",
+      "tools": [
+        "XP-Builder",
+        "XP-Manager"
+      ],
+      "languages": [
+        "C-like script"
+      ],
+      "driver": "ping",
+      "driver_options": {},
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan kimlik okuma yolu doğrulanmadı.",
+            "en": "Reading the identity over the network is not confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Durum okuma yolu doğrulanmadı.",
+            "en": "Reading the state is not confirmed."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağdan değişiklik algılama yolu doğrulanmadı.",
+            "en": "No way to detect a change over the network is confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "XP-Builder ile elle alınır. Düzenlenebilir proje yalnızca gönderirken \"Include Upload Project File\" seçildiyse gelir. Komut satırı yolu bulunmadı.",
+            "en": "Taken by hand with XP-Builder. An editable project comes back only if \"Include Upload Project File\" was set at download. No command line route was found."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "XP-Builder ile elle yazılır.",
+            "en": "Written by hand with XP-Builder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz görüntüsü alma yolu doğrulanmadı.",
+            "en": "A way to take a full device image is not confirmed."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Üreticinin XP-Remote yazılımı ile izlenir.",
+            "en": "Viewed with the vendor program XP-Remote."
+          }
+        }
+      ],
+      "project_files": [
+        "xpd"
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "max_clients": 4,
+        "evidence": "unverified",
+        "note": {
+          "tr": "XP-Remote için 4 bilgisayar sınırı iXP2 kılavuzundan alındı. XP-VNC ayrı paketle kurulur; port numarası bilinmiyor.",
+          "en": "The limit of 4 PCs for XP-Remote comes from the iXP2 manual. XP-VNC is installed as a separate package; its port is not known."
+        }
+      },
+      "protocols": [
+        {
+          "name": "XGT FEnet client",
+          "note": {
+            "tr": "Panel, PLC'ye istemci olarak bağlanır.",
+            "en": "The panel connects to the PLC as a client."
+          }
+        },
+        {
+          "name": "Modbus"
+        }
+      ],
+      "sources": [
+        {
+          "title": "iXP hardware manual V1.4",
+          "url": "https://www.dalroad.com/wp-content/uploads/2021/08/XGT-Panel-HW-Manual_iXP_eng_V1.4.pdf"
+        },
+        {
+          "title": "iXP2 installation guide",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-hmi-installguide.pdf"
+        },
+        {
+          "title": "iXP2 user manual",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-ixp2-usermanual.pdf"
+        },
+        {
+          "title": "LS XGT Panel catalogue (copy)",
+          "url": "https://www.wolfautomation.com/content/lsis-xgt-hmi-panel-catalog.pdf"
+        },
+        {
+          "title": "XP-Builder user manual V2.01",
+          "url": "https://sol.ls-electric.com/uploads/document/16402424723850/XP-Builder%2BUser%2BManual_eng_2.01.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "ls.ixp.ixp50-tta",
+          "name": "iXP50-TTA",
+          "order_code": "iXP50-TTA",
+          "size": {
+            "width": 240.5,
+            "height": 180,
+            "depth": 54.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 1,
+              "sensor": false
+            }
+          },
+          "note": {
+            "tr": "Bir USB ana portu ve USB cihaz portu ön yüzdedir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One USB host port and the USB device port are on the front. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp70-tta",
+          "name": "iXP70-TTA",
+          "order_code": "iXP70-TTA",
+          "size": {
+            "width": 270.5,
+            "height": 212.5,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 1,
+              "sensor": true
+            }
+          },
+          "note": {
+            "tr": "Bir USB ana portu ve USB cihaz portu ön yüzdedir. 24 V DC ve AC beslemeli tipleri vardır. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One USB host port and the USB device port are on the front. There are types for 24 V DC and for AC. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp80-tta",
+          "name": "iXP80-TTA",
+          "order_code": "iXP80-TTA",
+          "size": {
+            "width": 313,
+            "height": 239,
+            "depth": 56,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 1,
+              "sensor": true
+            }
+          },
+          "note": {
+            "tr": "Bir USB ana portu ve USB cihaz portu ön yüzdedir. 24 V DC ve AC beslemeli tipleri vardır. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One USB host port and the USB device port are on the front. There are types for 24 V DC and for AC. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp90-tta",
+          "name": "iXP90-TTA",
+          "order_code": "iXP90-TTA",
+          "size": {
+            "width": 395,
+            "height": 294,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 1,
+              "sensor": true
+            }
+          },
+          "note": {
+            "tr": "Bir USB ana portu ve USB cihaz portu ön yüzdedir. 24 V DC ve AC beslemeli tipleri vardır. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "One USB host port and the USB device port are on the front. There are types for 24 V DC and for AC. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp2-0800",
+          "name": "iXP2-0800D",
+          "order_code": "iXP2-0800D",
+          "size": {
+            "width": 240,
+            "height": 180,
+            "depth": 59.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 2,
+              "sensor": false
+            }
+          },
+          "note": {
+            "tr": "A ekli tip 100-240 V AC ile çalışır. Bir USB ana portu ve USB cihaz portu ön yüzdedir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type with the suffix A runs on 100-240 V AC. One USB host port and the USB device port are on the front. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp2-1000",
+          "name": "iXP2-1000D",
+          "order_code": "iXP2-1000D",
+          "size": {
+            "width": 270,
+            "height": 212,
+            "depth": 59.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 2,
+              "sensor": false
+            }
+          },
+          "note": {
+            "tr": "A ekli tip 100-240 V AC ile çalışır. Bir USB ana portu ve USB cihaz portu ön yüzdedir. Çözünürlük için kaynaklar 1024 x 768 ve 800 x 600 verir; yazılmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type with the suffix A runs on 100-240 V AC. One USB host port and the USB device port are on the front. Sources give 1024 x 768 and 800 x 600 for the resolution; it is left out. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp2-1200",
+          "name": "iXP2-1200D",
+          "order_code": "iXP2-1200D",
+          "size": {
+            "width": 313,
+            "height": 239,
+            "depth": 59.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 2,
+              "sensor": false
+            }
+          },
+          "note": {
+            "tr": "A ekli tip 100-240 V AC ile çalışır. Bir USB ana portu ve USB cihaz portu ön yüzdedir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type with the suffix A runs on 100-240 V AC. One USB host port and the USB device port are on the front. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.ixp.ixp2-1500",
+          "name": "iXP2-1500D",
+          "order_code": "iXP2-1500D",
+          "size": {
+            "width": 395,
+            "height": 294,
+            "depth": 65.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 3,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Device"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "RS-232C"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "RS-422/485"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Audio"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "ls-ixp",
+            "params": {
+              "gen": 2,
+              "sensor": false
+            }
+          },
+          "note": {
+            "tr": "A ekli tip 100-240 V AC ile çalışır. Bir USB ana portu ve USB cihaz portu ön yüzdedir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type with the suffix A runs on 100-240 V AC. One USB host port and the USB device port are on the front. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        }
+      ]
+    }
+  ]
+}

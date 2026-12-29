@@ -16,8 +16,8 @@ import { useI18n } from '../i18n'
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(' ')
 
 const VARIANTS = {
-  primary: 'bg-accent text-accent-ink hover:brightness-110',
-  plain: 'bg-panel text-ink border border-line-strong hover:bg-raised',
+  primary: 'bg-ink text-panel hover:bg-ink/88',
+  plain: 'bg-panel text-ink border border-line shadow-panel hover:border-line-strong',
   quiet: 'text-ink-2 hover:bg-raised hover:text-ink',
   danger: 'bg-fault text-white hover:brightness-110 dark:text-[#2a0b09]',
 }
@@ -35,7 +35,7 @@ export function Button({ variant = 'plain', small, busy, className, children, di
       disabled={disabled || busy}
       aria-busy={busy || undefined}
       className={cx(
-        'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] font-medium whitespace-nowrap transition-[color,background-color,border-color,transform] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50',
         small ? 'h-7 px-2 text-[13px]' : 'h-9 px-3.5',
         VARIANTS[variant],
         className,
@@ -55,7 +55,7 @@ export function IconButton({ label, className, ...rest }: Omit<ButtonProps, 'var
       title={label}
       aria-label={label}
       className={cx(
-        'inline-grid size-8 shrink-0 place-items-center rounded-md text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40',
+        'inline-grid size-8 shrink-0 place-items-center rounded-[9px] transition-colors text-ink-2 hover:bg-raised hover:text-ink disabled:opacity-40',
         className,
       )}
       {...rest}
@@ -97,7 +97,7 @@ export function Field({
 }
 
 const CONTROL =
-  'h-9 min-w-0 rounded-md border border-line-strong bg-panel px-2.5 text-ink placeholder:text-ink-3 focus-visible:outline-offset-0 disabled:opacity-60'
+  'h-9 min-w-0 rounded-[10px] border border-line-strong bg-panel px-2.5 text-ink placeholder:text-ink-3 focus-visible:outline-offset-0 disabled:opacity-60'
 
 /** Fields fill their row unless the caller gives them a width. */
 const width = (className = '') => (/(^|\s)w-/.test(className) ? '' : 'w-full')
@@ -141,7 +141,7 @@ export function Modal({
       }}
       onKeyDown={(e) => e.stopPropagation()}
       className={cx(
-        'm-auto max-h-[92dvh] w-[min(94vw,var(--w))] flex-col rounded-xl border border-line bg-panel text-ink shadow-2xl open:flex',
+        'm-auto max-h-[92dvh] w-[min(94vw,var(--w))] flex-col rounded-2xl border border-line bg-panel text-ink shadow-pop open:flex',
       )}
       style={{ '--w': wide ? '980px' : '460px' } as React.CSSProperties}
     >
@@ -217,7 +217,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex h-9 items-center gap-0.5 rounded-md border border-line bg-raised p-0.5"
+      className="inline-flex h-9 items-center gap-0.5 rounded-[10px] border border-line bg-raised p-0.5"
     >
       {options.map((o) => (
         // biome-ignore lint/a11y/useSemanticElements: a segmented control keeps its own look
@@ -228,7 +228,7 @@ export function Segmented<T extends string>({
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'inline-flex h-full items-center gap-1.5 rounded px-3 text-[13px] font-medium',
+            'inline-flex h-full items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium',
             o.value === value ? 'bg-panel text-ink shadow-sm ring-1 ring-line' : 'text-ink-2 hover:text-ink',
           )}
         >
@@ -258,8 +258,8 @@ export function Tabs<T extends string>({
           aria-selected={tab.value === value}
           onClick={() => onChange(tab.value)}
           className={cx(
-            '-mb-px border-b-2 px-3 py-2 font-medium whitespace-nowrap',
-            tab.value === value ? 'border-accent text-ink' : 'border-transparent text-ink-2 hover:text-ink',
+            '-mb-px border-b-2 px-3 py-2.5 font-medium whitespace-nowrap transition-colors',
+            tab.value === value ? 'border-ink text-ink' : 'border-transparent text-ink-2 hover:text-ink',
           )}
         >
           {tab.label}
@@ -281,10 +281,10 @@ export function Panel({
   className?: string
 }) {
   return (
-    <section className={cx('rounded-lg border border-line bg-panel', className)}>
+    <section className={cx('rounded-2xl border border-line bg-panel shadow-panel', className)}>
       {title && (
-        <header className="flex min-h-11 items-center justify-between gap-3 border-b border-line px-4 py-1.5">
-          <h2 className="font-semibold">{title}</h2>
+        <header className="flex min-h-12 flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2">
+          <h2 className="min-w-40 flex-1 font-semibold">{title}</h2>
           {actions}
         </header>
       )}
@@ -358,7 +358,7 @@ export function Menu({
         // biome-ignore lint/a11y/useKeyWithClickEvents: the buttons inside handle the keyboard
         <div
           onClick={() => setOpen(false)}
-          className="absolute right-0 z-30 mt-1 flex min-w-48 flex-col rounded-lg border border-line bg-panel p-1 shadow-lg"
+          className="absolute right-0 z-30 mt-1 flex min-w-48 flex-col rounded-xl border border-line bg-panel p-1 shadow-pop"
         >
           {children}
         </div>
@@ -376,7 +376,7 @@ export function MenuItem({
     <button
       type="button"
       className={cx(
-        'flex items-center gap-2 rounded px-2.5 py-1.5 text-left hover:bg-raised disabled:opacity-40',
+        'flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-left hover:bg-raised disabled:opacity-40',
         danger ? 'text-fault' : 'text-ink',
         className,
       )}

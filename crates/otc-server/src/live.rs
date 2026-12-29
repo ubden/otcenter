@@ -6,7 +6,7 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     response::Response,
 };
-use otc_store::{DeviceStatus, Event, session_user};
+use otc_store::{DeviceStatus, Event, Job, session_user};
 use serde::Serialize;
 use tokio::{
     sync::broadcast::error::RecvError,
@@ -27,6 +27,11 @@ use crate::{
 pub enum Live {
     Status(DeviceStatus),
     Event(Event),
+    Job(Job),
+    /// Versions, backup state or watched folders of this device changed.
+    History(String),
+    /// Settings, sessions or the last check of this device's screen changed.
+    Screen(String),
     /// The device or area list changed; fetch it again.
     Inventory,
     /// Messages were lost; fetch everything again.
@@ -39,7 +44,13 @@ pub async fn upgrade(
     headers: HeaderMap,
     ws: WebSocketUpgrade,
 ) -> ApiResult<Response> {
-    // Browsers do not apply the same-origin rule to WebSockets, so it is checked here.
+    same_origin(&headers)?;
+    let token = session_token(&headers).unwrap_or_default();
+    Ok(ws.on_upgrade(move |socket| serve(app, token, socket)))
+}
+
+/// Browsers do not apply the same-origin rule to WebSockets, so it is checked here.
+pub fn same_origin(headers: &HeaderMap) -> ApiResult<()> {
     let host = headers
         .get(header::HOST)
         .and_then(|v| v.to_str().ok())
@@ -55,8 +66,7 @@ pub async fn upgrade(
             "foreign origin",
         ));
     }
-    let token = session_token(&headers).unwrap_or_default();
-    Ok(ws.on_upgrade(move |socket| serve(app, token, socket)))
+    Ok(())
 }
 
 async fn serve(app: App, token: String, mut socket: WebSocket) {

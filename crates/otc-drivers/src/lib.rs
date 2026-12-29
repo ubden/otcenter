@@ -5,6 +5,7 @@
 
 pub mod modbus;
 pub mod net;
+pub mod ping;
 pub mod s7;
 pub mod tcp;
 
@@ -17,6 +18,7 @@ pub fn all() -> Vec<Arc<dyn Driver>> {
     vec![
         Arc::new(s7::S7Driver),
         Arc::new(modbus::ModbusDriver),
+        Arc::new(ping::PingDriver),
         Arc::new(tcp::TcpDriver),
     ]
 }

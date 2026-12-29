@@ -1,0 +1,1539 @@
+{
+  "vendor": {
+    "id": "fatek",
+    "name": "FATEK Automation",
+    "country": {
+      "tr": "Tayvan",
+      "en": "Taiwan"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "fatek.fbs",
+      "name": "FBs",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Kompakt PLC. Ana birimler aynı yapıdadır, yalnızca gövde genişliği değişir. Ethernet için ek kart veya modül gerekir.",
+        "en": "Compact PLC. The main units share one structure and differ only in case width. Ethernet needs an extra board or module."
+      },
+      "tools": [
+        "WinProLadder"
+      ],
+      "languages": [
+        "LD",
+        "FATEK instructions"
+      ],
+      "protocols": [
+        {
+          "name": "FATEK",
+          "port": 500,
+          "note": {
+            "tr": "Ethernet kartı veya modülü takılıysa. Varsayılan UDP portudur ve değiştirilebilir.",
+            "en": "When an Ethernet board or module is fitted. This is the default UDP port and can be changed."
+          }
+        },
+        {
+          "name": "FATEK CPU Link",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        }
+      ],
+      "driver": "fatek",
+      "driver_options": {
+        "station": "1"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FATEK protokolünün 53 numaralı komutu ana birim türünü, nokta sayısını ve işletim sistemi sürümünü verir. Ethernet kartı veya modülü gerekir.",
+            "en": "Command 53 of the FATEK protocol gives the main unit type, point count and system version. An Ethernet board or module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "40 numaralı komut RUN durumunu ve hata bitlerini, 53 numaralı komut pil durumunu verir. 41 numaralı komut RUN/STOP yapar ve gönderilmez.",
+            "en": "Command 40 gives the RUN state and error bits, command 53 the battery state. Command 41 changes RUN/STOP and is never sent."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Protokolde program sağlaması yoktur. Değişiklik, okunan projenin özeti karşılaştırılarak anlaşılır.",
+            "en": "The protocol has no program checksum. A change is found by comparing the hash of an uploaded project."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder ile okunur ve proje dosyası içe aktarılır. Komut satırı bulunamadı. Parola varsa korumalı olarak bildirilir.",
+            "en": "The program is read with WinProLadder and the project file is imported. No command line was found. A password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder içinde elle yüklenir.",
+            "en": "The program is loaded by hand in WinProLadder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "project_files": [
+        "pdw",
+        "fld"
+      ],
+      "sources": [
+        {
+          "title": "FBs-PLC hardware manual, chapter 1 (search excerpt only)",
+          "url": "https://www.scribd.com/document/697397704/Chapter-1"
+        },
+        {
+          "title": "FBs-PLC catalogue (distributor copy, search excerpt only)",
+          "url": "https://www.logicbus.com.mx/pdf/catalogos/FBs_PLC_Catalog_en.pdf"
+        },
+        {
+          "title": "FBs-PLC communication protocol, appendix 1",
+          "url": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_2/Appendix1.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "fatek.fbs.fbs-10ma",
+          "name": "FBs-10MA",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 10
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 60 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 60 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-14ma",
+          "name": "FBs-14MA",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 14
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 60 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 60 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-20ma",
+          "name": "FBs-20MA",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 20
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 90 mm atanması ile yükseklik ve derinlik tahmindir. Giriş ve çıkış dağılımı kaynakta net okunamadı. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 90 mm to this model, and the height and depth, are estimates. The split of inputs and outputs could not be read clearly. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-24ma",
+          "name": "FBs-24MA",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 24
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 90 mm atanması ile yükseklik ve derinlik tahmindir. Giriş ve çıkış dağılımı kaynakta net okunamadı. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 90 mm to this model, and the height and depth, are estimates. The split of inputs and outputs could not be read clearly. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-32ma",
+          "name": "FBs-32MA",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 32
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 130 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 130 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-40ma",
+          "name": "FBs-40MA",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 40
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 130 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 130 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-60ma",
+          "name": "FBs-60MA",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 60
+            }
+          },
+          "note": {
+            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 175 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
+            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 175 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fatek.b1",
+      "name": "B1",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Genişletilebilir kompakt PLC, ana birimlerde 10 ile 60 nokta arası. Ethernet seçenektir.",
+        "en": "Expandable compact PLC, main units from 10 to 60 points. Ethernet is optional."
+      },
+      "tools": [
+        "WinProLadder"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "FATEK",
+          "port": 500,
+          "note": {
+            "tr": "Ethernet kartı veya modülü takılıysa. Varsayılan UDP portudur ve değiştirilebilir.",
+            "en": "When an Ethernet board or module is fitted. This is the default UDP port and can be changed."
+          }
+        },
+        {
+          "name": "FATEK CPU Link",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        }
+      ],
+      "driver": "fatek",
+      "driver_options": {
+        "station": "1"
+      },
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "FATEK protokolünün 53 numaralı komutu ana birim türünü, nokta sayısını ve işletim sistemi sürümünü verir. Ethernet kartı veya modülü gerekir.",
+            "en": "Command 53 of the FATEK protocol gives the main unit type, point count and system version. An Ethernet board or module is needed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "40 numaralı komut RUN durumunu ve hata bitlerini, 53 numaralı komut pil durumunu verir. 41 numaralı komut RUN/STOP yapar ve gönderilmez.",
+            "en": "Command 40 gives the RUN state and error bits, command 53 the battery state. Command 41 changes RUN/STOP and is never sent."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Protokolde program sağlaması yoktur. Değişiklik, okunan projenin özeti karşılaştırılarak anlaşılır.",
+            "en": "The protocol has no program checksum. A change is found by comparing the hash of an uploaded project."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder ile okunur ve proje dosyası içe aktarılır. Komut satırı bulunamadı. Parola varsa korumalı olarak bildirilir.",
+            "en": "The program is read with WinProLadder and the project file is imported. No command line was found. A password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder içinde elle yüklenir.",
+            "en": "The program is loaded by hand in WinProLadder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "project_files": [
+        "pdw"
+      ],
+      "sources": [
+        {
+          "title": "Distributor page for the B1 series",
+          "url": "https://www.famcocorp.com/product/932/%D9%BE%DB%8C-%D8%A7%D9%84-%D8%B3%DB%8C-fatek-%D8%B3%D8%B1%DB%8C-b1"
+        },
+        {
+          "title": "Distributor page for the B1 and B1z series",
+          "url": "https://www.tecnobi.it/en/?p=83851"
+        },
+        {
+          "title": "B1/B1z catalogue (distributor copy, search excerpt only)",
+          "url": "https://www.logicbus.com.mx/pdf/Futek/B1B1z_PLC_Catalog_en_compressed.pdf"
+        },
+        {
+          "title": "FBs-PLC communication protocol, appendix 1",
+          "url": "https://www.esea.cz/support/fatek/FBs_Manual/Manual_2/Appendix1.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "fatek.b1.b1-10mr",
+          "name": "B1-10MR",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 10
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        },
+        {
+          "id": "fatek.b1.b1-14mr",
+          "name": "B1-14MR",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 14
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        },
+        {
+          "id": "fatek.b1.b1-20mr",
+          "name": "B1-20MR",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        },
+        {
+          "id": "fatek.b1.b1-24mr",
+          "name": "B1-24MR",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 24
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        },
+        {
+          "id": "fatek.b1.b1-40mr",
+          "name": "B1-40MR",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 40
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        },
+        {
+          "id": "fatek.b1.b1-60mr",
+          "name": "B1-60MR",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-b1",
+            "params": {
+              "points": 60
+            }
+          },
+          "note": {
+            "tr": "Ölçüler kaynakta okunamadı, FBs gövdesine bakılarak tahmin edildi. R röle çıkıştır; transistörlü türlerin nokta sayısı aynıdır. Dağıtıcı yalnızca 24 VDC yazar, katalog alıntısında 100-240 VAC ve 12 VDC kodları da vardır.",
+            "en": "The size could not be read in a source and is estimated from the FBs case. R means relay output; the transistor types have the same point count. The distributor states only 24 VDC, while a catalogue excerpt also has codes for 100-240 VAC and 12 VDC."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fatek.b1z",
+      "name": "B1z",
+      "class": "plc",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Genişletilemeyen ekonomik kompakt PLC. RS232 ve RS485 portları vardır, ağ portu yoktur.",
+        "en": "Economy compact PLC without expansion. It has RS232 and RS485 ports and no network port."
+      },
+      "tools": [
+        "WinProLadder"
+      ],
+      "languages": [
+        "LD"
+      ],
+      "protocols": [
+        {
+          "name": "FATEK CPU Link",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        },
+        {
+          "name": "Modbus RTU",
+          "note": {
+            "tr": "Seri portlar üzerinden.",
+            "en": "Over the serial ports."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazda ağ portu yoktur ve genişletilemez.",
+            "en": "The device has no network port and cannot be expanded."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ üzerinden izlenemez.",
+            "en": "It cannot be watched over the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Protokolde program sağlaması yoktur. Değişiklik, okunan projenin özeti karşılaştırılarak anlaşılır.",
+            "en": "The protocol has no program checksum. A change is found by comparing the hash of an uploaded project."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder ile okunur ve proje dosyası içe aktarılır. Komut satırı bulunamadı. Parola varsa korumalı olarak bildirilir.",
+            "en": "The program is read with WinProLadder and the project file is imported. No command line was found. A password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program WinProLadder içinde elle yüklenir.",
+            "en": "The program is loaded by hand in WinProLadder."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "project_files": [
+        "pdw"
+      ],
+      "sources": [
+        {
+          "title": "Distributor page for the B1 and B1z series",
+          "url": "https://www.tecnobi.it/en/?p=83851"
+        },
+        {
+          "title": "B1/B1z catalogue (distributor copy, search excerpt only)",
+          "url": "https://www.logicbus.com.mx/pdf/Futek/B1B1z_PLC_Catalog_en_compressed.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "fatek.b1z.b1z-10m",
+          "name": "B1z-10M",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT2"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "drawing": {
+            "template": "fatek-b1z",
+            "params": {
+              "points": 10
+            }
+          },
+          "note": {
+            "tr": "Ölçüler ve port etiketleri tahmindir. Nokta sayıları B1/B1z kataloğunun arama alıntısından alındı. Besleme sipariş koduna bağlıdır.",
+            "en": "Size and port labels are estimates. Point counts come from a search excerpt of the B1/B1z catalogue. The supply depends on the order code."
+          }
+        },
+        {
+          "id": "fatek.b1z.b1z-14m",
+          "name": "B1z-14M",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT2"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "drawing": {
+            "template": "fatek-b1z",
+            "params": {
+              "points": 14
+            }
+          },
+          "note": {
+            "tr": "Ölçüler ve port etiketleri tahmindir. Nokta sayıları B1/B1z kataloğunun arama alıntısından alındı. Besleme sipariş koduna bağlıdır.",
+            "en": "Size and port labels are estimates. Point counts come from a search excerpt of the B1/B1z catalogue. The supply depends on the order code."
+          }
+        },
+        {
+          "id": "fatek.b1z.b1z-20m",
+          "name": "B1z-20M",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT2"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "drawing": {
+            "template": "fatek-b1z",
+            "params": {
+              "points": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçüler ve port etiketleri tahmindir. Nokta sayıları B1/B1z kataloğunun arama alıntısından alındı. Besleme sipariş koduna bağlıdır.",
+            "en": "Size and port labels are estimates. Point counts come from a search excerpt of the B1/B1z catalogue. The supply depends on the order code."
+          }
+        },
+        {
+          "id": "fatek.b1z.b1z-24m",
+          "name": "B1z-24M",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT2"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "drawing": {
+            "template": "fatek-b1z",
+            "params": {
+              "points": 24
+            }
+          },
+          "note": {
+            "tr": "Ölçüler ve port etiketleri tahmindir. Nokta sayıları B1/B1z kataloğunun arama alıntısından alındı. Besleme sipariş koduna bağlıdır.",
+            "en": "Size and port labels are estimates. Point counts come from a search excerpt of the B1/B1z catalogue. The supply depends on the order code."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fatek.m-series",
+      "name": "M Series",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Modüler orta sınıf PLC. MQ, MA, MS/MU ve ME işlemci sınıfları vardır.",
+        "en": "Modular mid-range PLC with the CPU classes MQ, MA, MS/MU and ME."
+      },
+      "tools": [
+        "UperLogic"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "FATEK M binary",
+          "note": {
+            "tr": "Belge TCP port numarasını vermez. FBs protokolünden farklı çerçeve kullanır.",
+            "en": "The document does not give the TCP port. The framing differs from the FBs protocol."
+          }
+        },
+        {
+          "name": "Modbus",
+          "note": {
+            "tr": "Yalnızca dağıtıcı sayfasında geçer.",
+            "en": "Mentioned only on a distributor page."
+          }
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Üretici sayfası hareket kontrolü için belirtir. İşlemci sınıfına bağlıdır.",
+            "en": "The vendor page names it for motion control. It depends on the CPU class."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "İkili protokolde 53H durum komutu listelenir, ancak cevap düzeni belgede yoktur.",
+            "en": "The binary protocol lists status command 53H, but the document lacks the layout of its answer."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca erişilebilirlik denetlenir. RUN ve hata bitleri 40H komutuyla belgelenmiştir, bu çerçeve henüz desteklenmez.",
+            "en": "Only reachability is checked. RUN and error bits are documented for command 40H, but this framing is not supported yet."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program sağlaması veren bir yol bulunamadı.",
+            "en": "No way to get a program checksum was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje UperLogic ile elle alınır ve dosya içe aktarılır. Dosya uzantısı doğrulanmadı.",
+            "en": "The project is taken by hand with UperLogic and the file is imported. The file extension is not confirmed."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program UperLogic içinde elle yüklenir.",
+            "en": "The program is loaded by hand in UperLogic."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "FATEK M PLC CPU overview",
+          "url": "https://www.fatek.com/en/product.php?act=view&id=71"
+        },
+        {
+          "title": "FATEK M PLC product list",
+          "url": "https://www.fatek.com/en/product.php?act=list&cid=41"
+        },
+        {
+          "title": "M PLC binary communication protocol manual",
+          "url": "https://api.multiprojekt.pl/media/08_M_PLC_Binary_Communication_Protocol_User_Manual.pdf"
+        },
+        {
+          "title": "M Series brochure (search excerpt only)",
+          "url": "https://south.automationindiaexpo.com/_files/ugd/c76346_280d020a8a8d4d3fa068a594de543001.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "fatek.m-series.mq",
+          "name": "MQ CPU",
+          "size": {
+            "width": 60,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "drawing": {
+            "template": "fatek-m-series",
+            "params": {
+              "cpu_class": "MQ"
+            }
+          },
+          "note": {
+            "tr": "Kompakt sınıfı. Tam sipariş kodları, ölçüler ve portlar okunamadı; ölçü kaba tahmindir. Broşür alıntısı seri için Ethernet, RS485, SD kart, USB-C ve RUN/STOP anahtarı sayar, bunların modele dağılımı bilinmiyor.",
+            "en": "Compact class. Full order codes, sizes and ports could not be read; the size is a rough estimate. A brochure excerpt names Ethernet, RS485, SD card, USB-C and a RUN/STOP switch for the series, but not which model has them."
+          }
+        },
+        {
+          "id": "fatek.m-series.ma",
+          "name": "MA CPU",
+          "size": {
+            "width": 60,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "drawing": {
+            "template": "fatek-m-series",
+            "params": {
+              "cpu_class": "MA"
+            }
+          },
+          "note": {
+            "tr": "Gelişmiş sınıfı. Tam sipariş kodları, ölçüler ve portlar okunamadı; ölçü kaba tahmindir. Broşür alıntısı seri için Ethernet, RS485, SD kart, USB-C ve RUN/STOP anahtarı sayar, bunların modele dağılımı bilinmiyor.",
+            "en": "Advanced class. Full order codes, sizes and ports could not be read; the size is a rough estimate. A brochure excerpt names Ethernet, RS485, SD card, USB-C and a RUN/STOP switch for the series, but not which model has them."
+          }
+        },
+        {
+          "id": "fatek.m-series.ms-mu",
+          "name": "MS / MU CPU",
+          "size": {
+            "width": 60,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "drawing": {
+            "template": "fatek-m-series",
+            "params": {
+              "cpu_class": "MS / MU"
+            }
+          },
+          "note": {
+            "tr": "Genel hareket sınıfı. Tam sipariş kodları, ölçüler ve portlar okunamadı; ölçü kaba tahmindir. Broşür alıntısı seri için Ethernet, RS485, SD kart, USB-C ve RUN/STOP anahtarı sayar, bunların modele dağılımı bilinmiyor.",
+            "en": "General motion class. Full order codes, sizes and ports could not be read; the size is a rough estimate. A brochure excerpt names Ethernet, RS485, SD card, USB-C and a RUN/STOP switch for the series, but not which model has them."
+          }
+        },
+        {
+          "id": "fatek.m-series.me",
+          "name": "ME CPU",
+          "size": {
+            "width": 60,
+            "height": 100,
+            "depth": 90,
+            "confirmed": false
+          },
+          "drawing": {
+            "template": "fatek-m-series",
+            "params": {
+              "cpu_class": "ME"
+            }
+          },
+          "note": {
+            "tr": "Gelişmiş hareket sınıfı. Tam sipariş kodları, ölçüler ve portlar okunamadı; ölçü kaba tahmindir. Broşür alıntısı seri için Ethernet, RS485, SD kart, USB-C ve RUN/STOP anahtarı sayar, bunların modele dağılımı bilinmiyor.",
+            "en": "Advanced motion class. Full order codes, sizes and ports could not be read; the size is a rough estimate. A brochure excerpt names Ethernet, RS485, SD card, USB-C and a RUN/STOP switch for the series, but not which model has them."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fatek.p5",
+      "name": "P5",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "4,3 ile 15 inç arası dokunmatik panel ailesi. N türlerinde Ethernet portu vardır.",
+        "en": "Touch panel family from 4.3 to 15 inches. The N types have an Ethernet port."
+      },
+      "tools": [
+        "FvDesigner"
+      ],
+      "languages": [
+        "FATEK Script"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "note": {
+            "tr": "Projede veya panelde açılmalıdır. Port ayarlanır; sonraki istemci bir üst portu kullanır.",
+            "en": "Must be enabled in the project or on the panel. The port is configured; the next client uses the next port up."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Açılması gerekir. Salt okunur ve okuma-yazma hesapları ayrıdır.",
+            "en": "Must be enabled. Read-only and read-write accounts are separate."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ üzerinden model okuma yolu bulunamadı.",
+            "en": "No way to read the model over the network was found."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca Ethernet portlu türlerde erişilebilirlik izlenir.",
+            "en": "Only reachability is watched, on types with an Ethernet port."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje sağlaması veren bir yol bulunamadı.",
+            "en": "No way to get a project checksum was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "FvDesigner .cfrp dosyasını COM, Ethernet veya USB ile alır ve .fpj olarak açar. İçinde upload klasörü olan USB bellek de projeyi panelden alır. Parola varsa korumalı olarak bildirilir.",
+            "en": "FvDesigner takes the .cfrp file over COM, Ethernet or USB and turns it into .fpj. A USB stick with a folder named upload also takes the project from the panel. A password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje FvDesigner ile elle yüklenir.",
+            "en": "The project is loaded by hand with FvDesigner."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "fpj",
+        "cfrp"
+      ],
+      "screen": {
+        "method": "vnc",
+        "evidence": "documented",
+        "note": {
+          "tr": "Projede veya panelde açılmalıdır. Port ayardan okunmalıdır; lisans bilgisi bulunamadı.",
+          "en": "Must be enabled in the project or on the panel. Read the port from the settings; no licence information was found."
+        }
+      },
+      "sources": [
+        {
+          "title": "Distributor page for the P5 series",
+          "url": "https://www.famcocorp.com/product/937/%D8%A7%DA%86-%D8%A7%D9%85-%D8%A2%DB%8C-p5-fatek"
+        },
+        {
+          "title": "P5 HMI and FvDesigner manual",
+          "url": "https://resource.fatek.com/index.php/2026/11/17/p5hmi-fvd-en-21/"
+        },
+        {
+          "title": "P5 HMI document (distributor copy)",
+          "url": "https://vec-tech.by/assets/images/pdf/instruction/fatek-hmi.pdf"
+        },
+        {
+          "title": "P5 series instruction manual (search excerpt only)",
+          "url": "https://manuals.online/fatek/industrial-equipment/p5-series/instruction-manual/1ukgz"
+        },
+        {
+          "title": "P5150NH installation guide (search excerpt only)",
+          "url": "https://manualshive.com/en/manual/fatek/p5150nh/546545"
+        }
+      ],
+      "models": [
+        {
+          "id": "fatek.p5.p5043s",
+          "name": "P5043S",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 38.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. COM1; RS-232, RS-422 ve RS-485 taşır. USB tipi tahmindir.",
+            "en": "A distributor page gives this size for the same screen class. COM1 carries RS-232, RS-422 and RS-485. The USB type is a guess."
+          }
+        },
+        {
+          "id": "fatek.p5.p5043n",
+          "name": "P5043N",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 38.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. Kılavuz alıntısına göre Ethernet yalnızca N türündedir. USB tipi tahmindir.",
+            "en": "A distributor page gives this size for the same screen class. A manual excerpt says only the N type has Ethernet. The USB type is a guess."
+          }
+        },
+        {
+          "id": "fatek.p5.p5070s",
+          "name": "P5070S",
+          "size": {
+            "width": 201,
+            "height": 147,
+            "depth": 38.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. Dağıtıcı 2 COM yazar, kılavuz tablosu COM3 de sayar. COM türleri RS-232/422/485 olarak karışıktır.",
+            "en": "A distributor page gives this size for the same screen class. The distributor states 2 COM ports, the manual table also lists COM3. The COM ports mix RS-232/422/485."
+          }
+        },
+        {
+          "id": "fatek.p5.p5070n1",
+          "name": "P5070N1",
+          "size": {
+            "width": 201,
+            "height": 147,
+            "depth": 38.1,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. Bir satıcı listesi USB, seri ve LAN portu yazar.",
+            "en": "A distributor page gives this size for the same screen class. A seller listing states USB, serial and LAN ports."
+          }
+        },
+        {
+          "id": "fatek.p5.p5102s",
+          "name": "P5102S",
+          "size": {
+            "width": 271.5,
+            "height": 213.5,
+            "depth": 44.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.2,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. COM türleri RS-232/422/485 olarak karışıktır.",
+            "en": "A distributor page gives this size for the same screen class. The COM ports mix RS-232/422/485."
+          }
+        },
+        {
+          "id": "fatek.p5.p5102n1",
+          "name": "P5102N1",
+          "size": {
+            "width": 271.5,
+            "height": 213.5,
+            "depth": 44.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.2,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü bir dağıtıcı sayfasında aynı ekran sınıfı için verilir. Ethernet portu addaki N harfinden çıkarıldı.",
+            "en": "A distributor page gives this size for the same screen class. The Ethernet port is inferred from the N in the name."
+          }
+        },
+        {
+          "id": "fatek.p5.p5150nh",
+          "name": "P5150NH",
+          "size": {
+            "width": 365,
+            "height": 292,
+            "depth": 50,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "LAN"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "drawing": {
+            "template": "fatek-p5",
+            "params": {}
+          },
+          "note": {
+            "tr": "Genişlik ve yükseklik bozuk bir arama alıntısından alındı, derinlik tahmindir. Kılavuz COM3/COM4 için sonlandırma anahtarı yazar. Ekran boyutu addan çıkarıldı, çözünürlük okunamadı.",
+            "en": "Width and height come from a garbled search excerpt, the depth is a guess. The manual names a termination switch for COM3/COM4. The screen size is taken from the name; the resolution could not be read."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@
       "id": "generic.hmi", "name": "Genel panel", "class": "hmi", "lifecycle": "active",
       "summary": { "tr": "Kütüphanede bulunmayan operatör panelleri için.", "en": "For operator panels that are not in the library." },
       "tools": [], "languages": [], "protocols": [{ "name": "VNC", "port": 5900 }],
-      "driver": "vnc", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
+      "driver": "ping", "driver_options": {}, "capabilities": [], "project_files": [], "sources": [],
       "screen": { "method": "vnc", "port": 5900, "evidence": "unverified" },
       "models": [
         { "id": "generic.hmi.7", "name": "7 inç panel", "size": { "width": 200, "height": 146, "depth": 40, "confirmed": true }, "screen": { "inches": 7, "px_width": 800, "px_height": 480 }, "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }], "drawing": { "template": "generic-hmi", "params": {} } },

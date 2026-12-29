@@ -102,6 +102,7 @@ pub struct DriverInfo {
 pub enum Transport {
     Tcp,
     Udp,
+    Icmp,
 }
 
 /// Reports long-running work to whoever started it.

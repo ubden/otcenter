@@ -1,16 +1,17 @@
 import { Download, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { familyName, fullName, useAreas, useCan, useDevices, useLibrary, useStatuses } from '../api/queries'
+import { familyName, fullName, useAreas, useBackups, useCan, useDevices, useLibrary, useStatuses } from '../api/queries'
 import { type Key, useI18n } from '../i18n'
 import { matches } from '../text'
 import { Button, cx, Empty, Input, Panel, Select } from '../ui/base'
-import { DeviceArt, type Shown, StateLabel, shown, URGENCY } from '../ui/device'
+import { DeviceArt, Mark, type Shown, StateLabel, shown, URGENCY } from '../ui/device'
 import { PageHead } from '../ui/Shell'
 import { DeviceForm } from './device/DeviceForm'
+import { backupOf } from './device/HistoryTab'
 
-type Column = 'name' | 'model' | 'area' | 'address' | 'condition' | 'last_seen'
-const COLUMNS: Column[] = ['name', 'model', 'area', 'address', 'condition', 'last_seen']
+type Column = 'name' | 'model' | 'area' | 'address' | 'condition' | 'last_seen' | 'last_backup'
+const COLUMNS: Column[] = ['name', 'model', 'area', 'address', 'condition', 'last_seen', 'last_backup']
 
 export function DevicesPage() {
   const { t, ago, locale } = useI18n()
@@ -26,6 +27,7 @@ export function DevicesPage() {
   const areas = useAreas().data ?? []
   const statuses = useStatuses()
   const lib = useLibrary()
+  const backups = useBackups()
 
   const rows = useMemo(() => {
     const list = (devices ?? []).map((d) => {
@@ -40,12 +42,14 @@ export function DevicesPage() {
         model: entry ? fullName(entry) : d.model_id,
         area: areas.find((a) => a.id === d.area_id)?.name ?? '',
         address: d.host + (d.port ? `:${d.port}` : ''),
+        backup: backupOf(backups.get(d.id)),
       }
     })
     const seen = (x: (typeof list)[number]) => x.s?.last_seen ?? 0
     const compare = (a: (typeof list)[number], b: (typeof list)[number]) => {
       if (sort.by === 'condition') return URGENCY.indexOf(a.c) - URGENCY.indexOf(b.c)
       if (sort.by === 'last_seen') return seen(b) - seen(a)
+      if (sort.by === 'last_backup') return b.backup.at - a.backup.at
       return a[sort.by].localeCompare(b[sort.by], locale, { numeric: true })
     }
     return list
@@ -65,7 +69,7 @@ export function DevicesPage() {
           ),
       )
       .sort((a, b) => compare(a, b) * (sort.down ? -1 : 1) || a.name.localeCompare(b.name, locale))
-  }, [devices, statuses, lib, areas, condition, area, q, sort, locale])
+  }, [devices, statuses, lib, backups, areas, condition, area, q, sort, locale])
 
   const exportCsv = () => {
     // A leading apostrophe keeps spreadsheets from running a cell as a formula.
@@ -84,6 +88,7 @@ export function DevicesPage() {
       'id_order_code',
       'id_serial',
       'id_firmware',
+      'last_backup',
       'note',
     ] as const
     const lines = rows.map((x) =>
@@ -98,6 +103,7 @@ export function DevicesPage() {
         x.s?.identity?.order_code ?? x.entry?.model.order_code,
         x.s?.identity?.serial,
         x.s?.identity?.firmware,
+        x.backup.at ? new Date(x.backup.at).toISOString() : '',
         x.d.note,
       ]
         .map(cell)
@@ -216,6 +222,12 @@ export function DevicesPage() {
                     <StateLabel c={x.c} />
                   </td>
                   <td className="px-3 whitespace-nowrap text-ink-2">{x.s?.last_seen ? ago(x.s.last_seen) : '–'}</td>
+                  <td className="px-3 whitespace-nowrap text-ink-2">
+                    <span className="inline-flex items-center gap-1.5">
+                      {x.backup.failed && <Mark c="warning" />}
+                      {x.backup.at ? ago(x.backup.at) : t('none')}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

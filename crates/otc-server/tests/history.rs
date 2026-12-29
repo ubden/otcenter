@@ -1,0 +1,272 @@
+//! Backups and versions over real HTTP: a virtual PLC, an upload and a watched folder.
+
+mod common;
+
+use common::{Reply, Server};
+use serde_json::{Value, json};
+
+impl Server {
+    /// Uploads files the way a browser form does.
+    async fn upload(&self, path: &str, files: &[(&str, &[u8])], note: &str) -> Reply {
+        let mut body =
+            format!("--XX\r\nContent-Disposition: form-data; name=\"note\"\r\n\r\n{note}\r\n")
+                .into_bytes();
+        for (name, content) in files {
+            body.extend(
+                format!("--XX\r\nContent-Disposition: form-data; name=\"files\"; filename=\"{name}\"\r\n\r\n")
+                    .as_bytes(),
+            );
+            body.extend(*content);
+            body.extend(b"\r\n");
+        }
+        body.extend(b"--XX--\r\n");
+        let mut request = format!(
+            "POST /api/v1{path} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\nX-OTC: 1\r\nCookie: otc_session={}\r\n\
+             Content-Type: multipart/form-data; boundary=XX\r\nContent-Length: {}\r\n\r\n",
+            self.addr,
+            self.cookie,
+            body.len()
+        )
+        .into_bytes();
+        request.extend(body);
+        self.raw(request).await
+    }
+}
+
+fn id(v: &Value) -> &str {
+    v["id"].as_str().unwrap()
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_program_change_made_elsewhere_becomes_a_version() {
+    let mut s = Server::start().await;
+    s.set_up(true).await;
+    let devices = s.get("/devices").await.body;
+    let plc = devices
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["name"] == "Dolum PLC")
+        .unwrap()
+        .clone();
+    let (plc_id, host) = (id(&plc), plc["host"].as_str().unwrap());
+    let list = format!("/devices/{plc_id}/versions");
+
+    // The first backup needs nobody to ask for it.
+    let v = s
+        .wait(&list, |v| v.as_array().is_some_and(|v| v.len() == 1))
+        .await;
+    let first = v[0].clone();
+    assert_eq!(
+        (&first["reason"], &first["actor"]),
+        (&json!("schedule"), &json!(""))
+    );
+    assert_eq!(first["identity"]["order_code"], "6ES7 315-2EH14-0AB0");
+
+    // An unchanged program makes no new version.
+    let backup = format!("/devices/{plc_id}/backup");
+    let job = s.send("POST", &backup, json!({})).await;
+    assert_eq!(job.status, 200, "{}", job.body);
+    let finished = |jobs: &Value, job: &str| {
+        jobs.as_array()
+            .unwrap()
+            .iter()
+            .any(|j| j["id"] == job && !j["finished_at"].is_null())
+    };
+    let job = id(&job.body).to_string();
+    let jobs = s.wait("/jobs", |v| finished(v, &job)).await;
+    let done = jobs
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|j| j["id"] == job.as_str())
+        .unwrap();
+    assert_eq!(
+        (&done["state"], &done["result"]["unchanged"]),
+        (&json!("done"), &json!(true))
+    );
+
+    assert_eq!(
+        s.send("POST", &format!("/demo/{host}"), json!("edit_program"))
+            .await
+            .status,
+        204
+    );
+    s.send("POST", &backup, json!({ "note": "Bakım sonrası" }))
+        .await;
+    let v = s
+        .wait(&list, |v| v.as_array().is_some_and(|v| v.len() == 2))
+        .await;
+    let second = &v[0];
+    assert_eq!(
+        (&second["number"], &second["note"]),
+        (&json!(2), &json!("Bakım sonrası"))
+    );
+    let changed: Vec<_> = second["changes"]["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(changed, ["blocks.json", "blocks/FC1.mc7"]);
+    let events = s.get("/events").await.body;
+    assert!(events.to_string().contains("program.changed"), "{events}");
+
+    let r = s
+        .get(&format!("/versions/{}/compare/{}", id(second), id(&first)))
+        .await;
+    assert_eq!(r.body[1]["path"], "blocks/FC1.mc7", "{}", r.body);
+    let r = s
+        .get(&format!(
+            "/versions/{}/file?path=blocks/FC1.mc7",
+            id(second)
+        ))
+        .await;
+    assert_eq!((r.status, &r.bytes[..2]), (200, &[0x70, 0x70][..]));
+    let r = s.get(&format!("/versions/{}/zip", id(second))).await;
+    assert_eq!((r.status, &r.bytes[..4]), (200, &b"PK\x03\x04"[..]));
+    assert!(
+        r.head.contains("filename*=utf-8''dolum%20plc%20v2.zip"),
+        "{}",
+        r.head
+    );
+
+    // A read protection is reported and left alone.
+    s.send("POST", &format!("/demo/{host}"), json!("protect"))
+        .await;
+    s.send("POST", &backup, json!({})).await;
+    let failed = |v: &Value| {
+        let mut all = v.as_array().unwrap().iter();
+        all.any(|b| b["device_id"] == plc_id && b["error_kind"] == "protected")
+    };
+    let states = s.wait("/backups", failed).await;
+    let state = states
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|b| b["device_id"] == plc_id)
+        .unwrap();
+    assert_eq!(
+        (&state["failures"], &state["device_version"]),
+        (&json!(1), &json!(2))
+    );
+    assert!(
+        s.get("/events")
+            .await
+            .body
+            .to_string()
+            .contains("backup.failed")
+    );
+
+    let approve = json!({ "approved": true });
+    let r = s
+        .send("PATCH", &format!("/versions/{}", id(second)), approve)
+        .await;
+    assert_eq!(r.body["approved_by"], "admin");
+    assert_eq!(s.get("/audit/verify").await.status, 200);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn engineering_files_come_from_uploads_and_folders() {
+    let mut s = Server::start().await;
+    s.set_up(false).await;
+    let area = s.get("/areas").await.body[0]["id"].clone();
+    let new = json!({ "area_id": area, "model_id": "generic.plc.compact", "name": "Pres" });
+    let device = s.send("POST", "/devices", new).await.body;
+    let list = format!("/devices/{}/versions", id(&device));
+
+    let r = s
+        .upload(&list, &[("C:\\iş\\hat.scl", b"A := 1;\r\n")], "İlk")
+        .await;
+    assert_eq!(
+        (r.status, &r.body["number"]),
+        (200, &json!(1)),
+        "{}",
+        r.body
+    );
+    assert_eq!(
+        s.upload(&list, &[("hat.scl", b"A := 1;\r\n")], "")
+            .await
+            .status,
+        204
+    );
+    let r = s
+        .upload(
+            &list,
+            &[("hat.scl", b"A := 2;\r\n"), ("io.csv", b"a;b")],
+            "",
+        )
+        .await;
+    let second = r.body.clone();
+    assert_eq!(
+        (&second["number"], &second["files"]),
+        (&json!(2), &json!(2))
+    );
+    assert_eq!(s.upload(&list, &[("..", b"x")], "").await.status, 422);
+    assert_eq!(s.upload(&list, &[], "").await.status, 422);
+
+    let folder = s.dir.path().join("Hat 1");
+    std::fs::create_dir(&folder).unwrap();
+    std::fs::write(folder.join("line.scl"), "B := 1;").unwrap();
+    // Files last touched long ago are taken at the first look.
+    let old = std::time::SystemTime::now() - std::time::Duration::from_secs(3600);
+    let file = std::fs::File::options()
+        .write(true)
+        .open(folder.join("line.scl"))
+        .unwrap();
+    file.set_modified(old).unwrap();
+    drop(file);
+    let watches = format!("/devices/{}/watches", id(&device));
+    let r = s
+        .send(
+            "POST",
+            &watches,
+            json!({ "path": folder, "pattern": "*.scl" }),
+        )
+        .await;
+    assert_eq!(
+        (r.status, &r.body["prefix"]),
+        (200, &json!("Hat 1")),
+        "{}",
+        r.body
+    );
+    let relative = json!({ "path": "Hat 1", "pattern": "" });
+    assert_eq!(s.send("POST", &watches, relative).await.status, 422);
+
+    let v = s
+        .wait(&list, |v| v.as_array().is_some_and(|v| v.len() == 3))
+        .await;
+    assert_eq!(
+        (&v[0]["reason"], &v[0]["files"]),
+        (&json!("folder"), &json!(3))
+    );
+    let detail = s.get(&format!("/versions/{}", id(&v[0]))).await.body;
+    let paths: Vec<_> = detail["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| f["path"].as_str().unwrap())
+        .collect();
+    assert_eq!(paths, ["Hat 1/line.scl", "hat.scl", "io.csv"]);
+
+    // A stored file that rotted on the disk must never be handed out as the original.
+    let sha = detail["files"][1]["sha256"].as_str().unwrap();
+    let stored = s.get("/state").await.body["storage"]
+        .as_str()
+        .map(std::path::PathBuf::from)
+        .unwrap()
+        .join("objects")
+        .join(&sha[..2])
+        .join(&sha[2..4])
+        .join(sha);
+    let mut perms = std::fs::metadata(&stored).unwrap().permissions();
+    #[allow(clippy::permissions_set_readonly_false)]
+    perms.set_readonly(false);
+    std::fs::set_permissions(&stored, perms).unwrap();
+    std::fs::write(&stored, "A := 9;\r\n").unwrap();
+    let file = format!("/versions/{}/file?path=hat.scl", id(&v[0]));
+    let r = s.get(&file).await;
+    assert_eq!((r.status, &r.body["code"]), (409, &json!("file_damaged")));
+    let r = s.get(&format!("/versions/{}/zip", id(&v[0]))).await;
+    assert_eq!((r.status, &r.body["code"]), (409, &json!("file_damaged")));
+}

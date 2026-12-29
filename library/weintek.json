@@ -1,0 +1,2795 @@
+{
+  "vendor": {
+    "id": "weintek",
+    "name": "Weintek",
+    "country": {
+      "tr": "Tayvan",
+      "en": "Taiwan"
+    },
+    "former_names": []
+  },
+  "families": [
+    {
+      "id": "weintek.cmt-x",
+      "name": "cMT X",
+      "class": "hmi",
+      "lifecycle": "active",
+      "driver": "ping",
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "summary": {
+        "tr": "Güncel panel ailesi, 4,3 ile 21,5 inç arası. İki Ethernet portu vardır.",
+        "en": "Current panel family from 4.3 to 21.5 inches with two Ethernet ports."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro",
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "WebView",
+          "port": 5800,
+          "note": {
+            "tr": "Tarayıcıdan ekran görüntüsü. Açılması gerekir.",
+            "en": "Screen view in a browser. Must be enabled."
+          }
+        },
+        {
+          "name": "EasyWeb",
+          "port": 443,
+          "note": {
+            "tr": "Tarayıcıdan sistem ayarları ve proje yönetimi.",
+            "en": "System settings and project management in a browser."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje EasyWeb yedekleme sayfasından veya Utility Manager ile elle alınır. Derlenmiş .cxob dosyasıdır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand from the EasyWeb backup page or with Utility Manager. It is a compiled .cxob file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "cmtp",
+        "cxob"
+      ],
+      "sources": [
+        {
+          "title": "Weintek cMT2058XH product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2058XH"
+        },
+        {
+          "title": "Weintek cMT2078X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2078X"
+        },
+        {
+          "title": "Weintek cMT3072XH3 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3072XH3"
+        },
+        {
+          "title": "Weintek cMT2108X2 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2108X2"
+        },
+        {
+          "title": "Weintek cMT3102X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3102X"
+        },
+        {
+          "title": "Weintek cMT3162X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3162X"
+        },
+        {
+          "title": "Weintek cMT3218XP product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3218XP"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "cMT X EasyWeb 2.0 manual",
+          "url": "https://dl.weintek.com/public/cMT/eng/UserManual/UM020001E_cMT_X_Series_Easyweb_2.0_UserManual_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.cmt-x.cmt2058xh",
+          "name": "cMT2058XH",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt2078x",
+          "name": "cMT2078X",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 35,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm.",
+            "en": "Panel cutout 192 x 138 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3072xh3",
+          "name": "cMT3072XH3",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 36,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB Host"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "microSD"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. Önceki sürümler cMT3072X, XH ve XH2 adını taşır.",
+            "en": "Panel cutout 192 x 138 mm. Earlier versions are named cMT3072X, XH and XH2."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt2108x2",
+          "name": "cMT2108X2",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 38,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm.",
+            "en": "Panel cutout 260 x 202 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3102x",
+          "name": "cMT3102X",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 38,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm.",
+            "en": "Panel cutout 260 x 202 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3162x",
+          "name": "cMT3162X",
+          "size": {
+            "width": 400,
+            "height": 263,
+            "depth": 27.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3218xp",
+          "name": "cMT3218XP",
+          "size": {
+            "width": 546,
+            "height": 354,
+            "depth": 47.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 21.5,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 532 x 340 mm. Kapasitif cam yüzey, alüminyum gövde.",
+            "en": "Panel cutout 532 x 340 mm. Capacitive glass, aluminium case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.cmt-x-codesys",
+      "name": "cMT X + CODESYS",
+      "class": "hmi",
+      "lifecycle": "active",
+      "driver": "ping",
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "summary": {
+        "tr": "CODESYS lisansı eklenmiş cMT X panelleri. Donanım ve ön yüz cMT X ile aynıdır.",
+        "en": "cMT X panels with an added CODESYS licence. Hardware and front are the same as cMT X."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "CODESYS"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC",
+        "Weintek Macro",
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "WebView",
+          "port": 5800,
+          "note": {
+            "tr": "Tarayıcıdan ekran görüntüsü. Açılması gerekir.",
+            "en": "Screen view in a browser. Must be enabled."
+          }
+        },
+        {
+          "name": "EasyWeb",
+          "port": 443,
+          "note": {
+            "tr": "Tarayıcıdan sistem ayarları ve proje yönetimi.",
+            "en": "System settings and project management in a browser."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CODESYS kaynağı yalnızca daha önce cihaza kaynak indirme yapılmışsa alınabilir. CODESYS programı gerekir. Parola varsa korumalı olarak bildirilir. HMI projesi ayrı alınır.",
+            "en": "The CODESYS source can be taken only when a source download was done earlier. The CODESYS program is needed. A password is reported as protected. An HMI project is taken separately."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "cmtp",
+        "cxob",
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "Weintek cMT2078X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2078X"
+        },
+        {
+          "title": "Weintek cMT3102X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3102X"
+        },
+        {
+          "title": "Weintek cMT3162X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3162X"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "cMT X EasyWeb 2.0 manual",
+          "url": "https://dl.weintek.com/public/cMT/eng/UserManual/UM020001E_cMT_X_Series_Easyweb_2.0_UserManual_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.cmt-x-codesys.cmt2078x",
+          "name": "cMT2078X",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 35,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x-codesys",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. CODESYS lisansı seçenektir.",
+            "en": "Panel cutout 192 x 138 mm. The CODESYS licence is optional."
+          }
+        },
+        {
+          "id": "weintek.cmt-x-codesys.cmt3102x",
+          "name": "cMT3102X",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 38,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x-codesys",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm. CODESYS lisansı seçenektir.",
+            "en": "Panel cutout 260 x 202 mm. The CODESYS licence is optional."
+          }
+        },
+        {
+          "id": "weintek.cmt-x-codesys.cmt3162x",
+          "name": "cMT3162X",
+          "size": {
+            "width": 400,
+            "height": 263,
+            "depth": 27.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x-codesys",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. CODESYS lisansı seçenektir.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. The CODESYS licence is optional."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.cmt-ctrl",
+      "name": "cMT-CTRL01",
+      "class": "plc",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "CODESYS çalıştıran ray tipi kontrolör. Ekranı yoktur.",
+        "en": "DIN rail controller that runs CODESYS. It has no screen."
+      },
+      "tools": [
+        "CODESYS",
+        "EasyBuilder Pro"
+      ],
+      "languages": [
+        "LD",
+        "ST",
+        "FBD",
+        "SFC"
+      ],
+      "protocols": [
+        {
+          "name": "Modbus TCP",
+          "note": {
+            "tr": "Kontrolör bu ağda ana birimdir. CODESYS sürüm şartı vardır.",
+            "en": "The controller is the master on this network. A minimum CODESYS version applies."
+          }
+        },
+        {
+          "name": "EtherCAT",
+          "note": {
+            "tr": "Kontrolör bu ağda ana birimdir. CODESYS sürüm şartı vardır.",
+            "en": "The controller is the master on this network. A minimum CODESYS version applies."
+          }
+        },
+        {
+          "name": "EtherNet/IP",
+          "note": {
+            "tr": "Kontrolör bu ağda ana birimdir. CODESYS sürüm şartı vardır.",
+            "en": "The controller is the master on this network. A minimum CODESYS version applies."
+          }
+        },
+        {
+          "name": "PROFINET",
+          "note": {
+            "tr": "Kontrolör bu ağda ana birimdir. CODESYS sürüm şartı vardır.",
+            "en": "The controller is the master on this network. A minimum CODESYS version applies."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ağ üzerinden model okuma yolu doğrulanmadı.",
+            "en": "No way to read the model over the network was confirmed."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Yalnızca erişilebilirlik denetlenir.",
+            "en": "Only reachability is checked."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program sağlaması veren bir yol doğrulanmadı.",
+            "en": "No way to get a program checksum was confirmed."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "bridge",
+          "evidence": "unverified",
+          "note": {
+            "tr": "CODESYS kaynağı yalnızca daha önce cihaza kaynak indirme yapılmışsa alınabilir. CODESYS programı gerekir. Parola varsa korumalı olarak bildirilir. HMI projesi ayrı alınır.",
+            "en": "The CODESYS source can be taken only when a source download was done earlier. The CODESYS program is needed. A password is reported as protected. An HMI project is taken separately."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Program CODESYS içinde elle yüklenir.",
+            "en": "The program is loaded by hand in CODESYS."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "project_files": [
+        "project",
+        "projectarchive"
+      ],
+      "sources": [
+        {
+          "title": "Weintek cMT-CTRL01 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT-CTRL01"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.cmt-ctrl.cmt-ctrl01",
+          "name": "cMT-CTRL01",
+          "size": {
+            "width": 50,
+            "height": 109,
+            "depth": 81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-ctrl",
+            "params": {}
+          },
+          "note": {
+            "tr": "35 mm raya takılır. Ethernet 1 gigabit, Ethernet 2 100 Mbit hızındadır. G/Ç modülleri iç veri yoluna eklenir.",
+            "en": "Mounts on a 35 mm rail. Ethernet 1 is gigabit, Ethernet 2 is 100 Mbit. I/O modules attach to the internal bus."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.cmt",
+      "name": "cMT",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "cMT X öncesi ekranlı cMT panelleri.",
+        "en": "cMT panels with a screen from before the cMT X series."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro",
+        "JavaScript"
+      ],
+      "protocols": [
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "EasyWeb",
+          "port": 443,
+          "note": {
+            "tr": "Tarayıcıdan sistem ayarları ve proje yönetimi.",
+            "en": "System settings and project management in a browser."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "cmtp",
+        "cxob"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "cMT3090 data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/cMT3090.pdf"
+        },
+        {
+          "title": "Weintek replacement table (distributor) (search excerpt only)",
+          "url": "https://industrialmonitordirect.com/pages/weintek-hmi-replacement"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.cmt.cmt3072",
+          "name": "cMT3072",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "drawing": {
+            "template": "weintek-cmt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü doğrulanmadı. Panel kesimi bir satıcı tablosunda 192 x 138 mm olarak geçer; dış ölçü benzer panellerden tahmin edildi.",
+            "en": "The size is not confirmed. A seller table gives the panel cutout as 192 x 138 mm; the outer size is estimated from similar panels."
+          }
+        },
+        {
+          "id": "weintek.cmt.cmt3090",
+          "name": "cMT3090",
+          "size": {
+            "width": 260.6,
+            "height": 203.1,
+            "depth": 44.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 9.7,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-cmt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 250 x 192 mm. Derinlik için kaynaklar çelişir: 28,6 ve 44,5 mm.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 250 x 192 mm. Sources disagree on the depth: 28.6 and 44.5 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt.cmt3151",
+          "name": "cMT3151",
+          "size": {
+            "width": 366,
+            "height": 293,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15
+          },
+          "drawing": {
+            "template": "weintek-cmt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü doğrulanmadı. Panel kesimi bir satıcı tablosunda 352 x 279 mm olarak geçer; dış ölçü bundan tahmin edildi.",
+            "en": "The size is not confirmed. A seller table gives the panel cutout as 352 x 279 mm; the outer size is estimated from it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.cmt-headless",
+      "name": "cMT ekransız / headless",
+      "class": "gateway",
+      "lifecycle": "unknown",
+      "summary": {
+        "tr": "Ekranı olmayan cMT sunucu ve veri geçidi birimleri.",
+        "en": "cMT server and data gateway units without a screen."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "cMT Viewer",
+          "port": 10763,
+          "note": {
+            "tr": "Uzak ekran istemcisi.",
+            "en": "Remote screen client."
+          }
+        },
+        {
+          "name": "EasyWeb",
+          "port": 443,
+          "note": {
+            "tr": "Tarayıcıdan sistem ayarları ve proje yönetimi.",
+            "en": "System settings and project management in a browser."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        }
+      ],
+      "driver": "tcp",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Ekran cMT Viewer veya bağlı monitör üzerinden izlenir. Gömülü görüntüleme doğrulanmadı.",
+            "en": "The screen is watched in cMT Viewer or on a connected monitor. Embedded viewing is not confirmed."
+          }
+        }
+      ],
+      "project_files": [
+        "cmtp",
+        "cxob"
+      ],
+      "screen": {
+        "method": "vendor_tool",
+        "port": 10763,
+        "evidence": "unverified",
+        "note": {
+          "tr": "cMT Viewer programı gerekir.",
+          "en": "Needs the cMT Viewer program."
+        }
+      },
+      "sources": [
+        {
+          "title": "cMT series brochure (search excerpt only)",
+          "url": "https://www.wolfautomation.com/content/weintek-cmt-series-brochure.pdf"
+        },
+        {
+          "title": "cMT-FHD data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/cMT-FHD.pdf"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.cmt-headless.cmt-svr",
+          "name": "cMT-SVR",
+          "size": {
+            "width": 110,
+            "height": 80,
+            "depth": 30,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-cmt-headless",
+            "params": {
+              "hdmi": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü doğrulanmadı. Kaynakta ölçü bulunamadı, kaba tahmindir. İki Ethernet portu ve bir COM portu vardır.",
+            "en": "The size is not confirmed. No size was found in a source; this is a rough guess. It has two Ethernet ports and a COM port."
+          }
+        },
+        {
+          "id": "weintek.cmt-headless.cmt-fhd",
+          "name": "cMT-FHD",
+          "size": {
+            "width": 130,
+            "height": 115,
+            "depth": 30,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-cmt-headless",
+            "params": {
+              "hdmi": true
+            }
+          },
+          "note": {
+            "tr": "Ölçü doğrulanmadı. Kaba tahmindir. HDMI çıkışı 1920 x 1080 noktadır.",
+            "en": "The size is not confirmed. This is a rough guess. The HDMI output is 1920 x 1080."
+          }
+        },
+        {
+          "id": "weintek.cmt-headless.cmt-g01",
+          "name": "cMT-G01",
+          "size": {
+            "width": 27,
+            "height": 109,
+            "depth": 81,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-cmt-headless",
+            "params": {
+              "hdmi": false
+            }
+          },
+          "note": {
+            "tr": "Ölçü doğrulanmadı. Kaynakta ölçü bulunamadı, cMT-CTRL01 gövdesine bakılarak tahmin edildi.",
+            "en": "The size is not confirmed. No size was found in a source; it is estimated from the cMT-CTRL01 case."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.ip",
+      "name": "iP",
+      "class": "hmi",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Kompakt ve ekonomik panel ailesi. Tek Ethernet portu vardır.",
+        "en": "Compact economy panel family with one Ethernet port."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "EasyBuilder transfer",
+          "port": 20248,
+          "note": {
+            "tr": "Proje aktarımı.",
+            "en": "Project transfer."
+          }
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "emtp",
+        "exob"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "Weintek MT8072iP product page",
+          "url": "https://www.weintek.com/Product/Model/MT8072iP"
+        },
+        {
+          "title": "MT8071iP data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8071iP.pdf"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.ip.mt8072ip",
+          "name": "MT8072iP",
+          "size": {
+            "width": 200.4,
+            "height": 146.5,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ip",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. Plastik gövde.",
+            "en": "Panel cutout 192 x 138 mm. Plastic case."
+          }
+        },
+        {
+          "id": "weintek.ip.mt8071ip",
+          "name": "MT8071iP",
+          "size": {
+            "width": 200.4,
+            "height": 146.5,
+            "depth": 34,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "drawing": {
+            "template": "weintek-ip",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Çözünürlük MT8072iP ile aynı kabul edildi, portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. The resolution is assumed equal to the MT8072iP; the ports could not be read."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.ie",
+      "name": "iE",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Klasik panel ailesi. Üretici bazı modeller için cMT X serisini önerir.",
+        "en": "Classic panel family. The vendor suggests the cMT X series in place of some models."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "EasyBuilder transfer",
+          "port": 20248,
+          "note": {
+            "tr": "Proje aktarımı.",
+            "en": "Project transfer."
+          }
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "emtp",
+        "exob"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "MT8051iE data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8051iE.pdf"
+        },
+        {
+          "title": "MT8071iE product page (distributor) (search excerpt only)",
+          "url": "https://www.zoro.com/weintek-hmi-panel-7-inch-mt8071ie/i/G423561666/"
+        },
+        {
+          "title": "MT8102iE data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8102iE.pdf"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.ie.mt8051ie",
+          "name": "MT8051iE",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 4.3
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8071ie",
+          "name": "MT8071iE",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 34,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8102ie",
+          "name": "MT8102iE",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 36.4,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10.1
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Con.B"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 260 x 202 mm. Ethernet ve USB, MT8071iE ile aynı kabul edildi.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 260 x 202 mm. Ethernet and USB are assumed equal to the MT8071iE."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.xe",
+      "name": "XE",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Performans sınıfı klasik panel ailesi.",
+        "en": "Performance class of the classic panels."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "EasyBuilder transfer",
+          "port": 20248,
+          "note": {
+            "tr": "Proje aktarımı.",
+            "en": "Project transfer."
+          }
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "emtp",
+        "exob"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "MT8092XE data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8092XE.pdf"
+        },
+        {
+          "title": "MT8121XE3 data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8121XE3.pdf"
+        },
+        {
+          "title": "MT8150XE data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8150XE.pdf"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.xe.mt8092xe",
+          "name": "MT8092XE",
+          "size": {
+            "width": 260.6,
+            "height": 203.1,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 9.7,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM3"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN Bus"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-xe",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. RS-232 bağlantısı 9 uçlu D-sub soketidir. Diğer portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The RS-232 connection is a 9-pin D-sub. The other ports could not be read."
+          }
+        },
+        {
+          "id": "weintek.xe.mt8121xe3",
+          "name": "MT8121XE3",
+          "size": {
+            "width": 322,
+            "height": 243,
+            "depth": 51,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1
+          },
+          "drawing": {
+            "template": "weintek-xe",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Ekran boyutu model adından çıkarıldı, portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The screen size is taken from the model name; the ports could not be read."
+          }
+        },
+        {
+          "id": "weintek.xe.mt8150xe",
+          "name": "MT8150XE",
+          "size": {
+            "width": 366,
+            "height": 293,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM3"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-xe",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 352 x 279 mm. Dış ölçü alıntıda belirsizdir. Diğer portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 352 x 279 mm. The outer size is ambiguous in the excerpt. The other ports could not be read."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.emt",
+      "name": "eMT",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Önceki performans sınıfı panel ailesi.",
+        "en": "Earlier performance class of panels."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "Utility Manager"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "EasyBuilder transfer",
+          "port": 20248,
+          "note": {
+            "tr": "Proje aktarımı.",
+            "en": "Project transfer."
+          }
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        },
+        {
+          "name": "Modbus TCP",
+          "port": 8000,
+          "note": {
+            "tr": "Projede MODBUS Server cihazı tanımlıysa. Port HMI portudur, 502 değildir.",
+            "en": "When the project includes a MODBUS Server device. The port is the HMI port, not 502."
+          }
+        },
+        {
+          "name": "FTP",
+          "port": 21,
+          "note": {
+            "tr": "Yalnızca geçmiş kayıtları ve reçeteler. Proje bu yolla alınamaz.",
+            "en": "History data and recipes only. The project cannot be taken this way."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [
+        "emtp",
+        "exob"
+      ],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "documented",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "eMT3070B1 data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/weintek/eMT3070B1_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "eMT3120A data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/eMT3120A.pdf"
+        },
+        {
+          "title": "eMT3150A data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/manuals/eMT3150A.pdf"
+        },
+        {
+          "title": "Weintek TCP port list",
+          "url": "https://dl.weintek.com/public/Document/FAQ/FAQ_34_TCP_Port_List_eng.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, hardware settings (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_04_Hardware_Settings.pdf"
+        },
+        {
+          "title": "EasyBuilder Pro manual, system registers (distributor copy)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter-22-System-Registers-UserManual-eng.pdf"
+        },
+        {
+          "title": "Weintek MODBUS Server guide",
+          "url": "https://dl.weintek.com/public/PLC_Connect_Guide/MODBUS_Server_COM_Ethernet.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.emt.emt3070b1",
+          "name": "eMT3070B1",
+          "size": {
+            "width": 200,
+            "height": 146,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN Bus"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-emt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 192 x 138 mm. Dış ölçü bundan tahmin edildi.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 192 x 138 mm. The outer size is estimated from it."
+          }
+        },
+        {
+          "id": "weintek.emt.emt3120a",
+          "name": "eMT3120A",
+          "size": {
+            "width": 317,
+            "height": 243,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 12.1
+          },
+          "drawing": {
+            "template": "weintek-emt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 305 x 231 mm. Dış ölçü bundan tahmin edildi, portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 305 x 231 mm. The outer size is estimated from it; the ports could not be read."
+          }
+        },
+        {
+          "id": "weintek.emt.emt3150a",
+          "name": "eMT3150A",
+          "size": {
+            "width": 366,
+            "height": 293,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 15
+          },
+          "drawing": {
+            "template": "weintek-emt",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 352 x 279 mm. Dış ölçü bundan tahmin edildi, portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 352 x 279 mm. The outer size is estimated from it; the ports could not be read."
+          }
+        }
+      ]
+    },
+    {
+      "id": "weintek.mt8000-i",
+      "name": "MT6000i / MT8000i",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski klasik panel ailesi. MT6000 türlerinde Ethernet yoktur, MT8000 türlerinde vardır.",
+        "en": "Old classic panel family. The MT6000 types have no Ethernet, the MT8000 types do."
+      },
+      "tools": [
+        "EasyBuilder Pro",
+        "EasyBuilder 8000"
+      ],
+      "languages": [
+        "Weintek Macro"
+      ],
+      "protocols": [
+        {
+          "name": "EasyBuilder transfer",
+          "port": 20248,
+          "note": {
+            "tr": "Proje aktarımı.",
+            "en": "Project transfer."
+          }
+        },
+        {
+          "name": "VNC",
+          "port": 5900,
+          "note": {
+            "tr": "Panelde açılmalıdır.",
+            "en": "Must be enabled on the panel."
+          }
+        }
+      ],
+      "driver": "ping",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Sistem yazmaçları model kimliğini ve HMI adını tutar. Projede MODBUS Server tanımlıysa LW-9054 Modbus ile okunur.",
+            "en": "System registers hold the model ID and HMI name. LW-9054 can be read over Modbus when the project includes a MODBUS Server."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Erişilebilirlik denetlenir. İşlemci yükü ve boş alan yalnızca MODBUS Server tanımlıysa okunur. LB-9047 ve LB-9048 paneli yeniden başlatır ve yazılmaz.",
+            "en": "Reachability is checked. CPU load and free space can be read only when a MODBUS Server is defined. LB-9047 and LB-9048 restart the panel and are never written."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Derleme tarihi ve proje boyutu MODBUS Server ile okunabilir. Proje sağlaması LW-12752 Modbus aralığının dışındadır.",
+            "en": "Compile date and project size can be read through the MODBUS Server. The project checksum in LW-12752 is outside the Modbus range."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje Utility Manager ile elle alınır. Derlenmiş dosyadır; yükleme kapalıysa veya parola varsa korumalı olarak bildirilir.",
+            "en": "The project is taken by hand with Utility Manager. It is a compiled file; a disabled upload or a password is reported as protected."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje EasyBuilder Pro veya Utility Manager ile elle yüklenir.",
+            "en": "The project is loaded by hand with EasyBuilder Pro or Utility Manager."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Tam cihaz imajı almak için doğrulanmış bir yol yoktur.",
+            "en": "There is no confirmed way to take a full device image."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "automatic",
+          "evidence": "unverified",
+          "note": {
+            "tr": "VNC sunucusu açıksa ekran görüntülenir.",
+            "en": "The screen is shown when the VNC server is enabled."
+          }
+        }
+      ],
+      "project_files": [],
+      "screen": {
+        "method": "vnc",
+        "port": 5900,
+        "evidence": "unverified",
+        "note": {
+          "tr": "Panelin sistem ayarlarından açılır. Parola ve çoklu bağlantı isteğe bağlıdır. Lisans gerektiği belirtilmemiştir.",
+          "en": "Switched on in the system settings of the panel. Password and multiple connections are optional. No licence is mentioned."
+        }
+      },
+      "sources": [
+        {
+          "title": "MT6070iH data sheet (search excerpt only)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6070iH_Datasheet_ENG_120814.pdf"
+        },
+        {
+          "title": "MT8070iH data sheet (search excerpt only)",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT8070iH_Datasheet_ENG_120814.pdf"
+        },
+        {
+          "title": "MT6056i data sheet (search excerpt only)",
+          "url": "https://rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6056i_Datasheet_ENG_110520.pdf"
+        },
+        {
+          "title": "i series brochure (search excerpt only)",
+          "url": "https://weintek.nt-rt.ru/images/manuals/i-series-eng.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "weintek.mt8000-i.mt6056i",
+          "name": "MT6056i",
+          "size": {
+            "width": 204,
+            "height": 150,
+            "depth": 48,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 5.6
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-mt8000-i",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Ekran boyutu ve USB tipi tahmindir. Seri portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. Screen size and USB type are guesses. The serial ports could not be read."
+          }
+        },
+        {
+          "id": "weintek.mt8000-i.mt6070ih",
+          "name": "MT6070iH",
+          "size": {
+            "width": 200,
+            "height": 146,
+            "depth": 42.5,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-mt8000-i",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. USB tipi tahmindir. Seri portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The USB type is a guess. The serial ports could not be read."
+          }
+        },
+        {
+          "id": "weintek.mt8000-i.mt8070ih",
+          "name": "MT8070iH",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-mt8000-i",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Çözünürlük MT6070iH ile aynı kabul edildi.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. The resolution is assumed equal to the MT6070iH."
+          }
+        },
+        {
+          "id": "weintek.mt8000-i.mt8100i",
+          "name": "MT8100i",
+          "size": {
+            "width": 271,
+            "height": 212,
+            "depth": 50,
+            "confirmed": false
+          },
+          "screen": {
+            "inches": 10,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            }
+          ],
+          "drawing": {
+            "template": "weintek-mt8000-i",
+            "params": {}
+          },
+          "note": {
+            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. USB tipi tahmindir. Seri portlar okunamadı.",
+            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The USB type is a guess. The serial ports could not be read."
+          }
+        }
+      ]
+    }
+  ]
+}

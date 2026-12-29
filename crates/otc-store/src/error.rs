@@ -13,6 +13,8 @@ pub enum StoreError {
     Sqlite(#[from] rusqlite::Error),
     #[error("i/o: {0}")]
     Io(#[from] std::io::Error),
+    #[error("history: {0}")]
+    Git(String),
     #[error("json: {0}")]
     Json(#[from] serde_json::Error),
     #[error("encryption: {0}")]

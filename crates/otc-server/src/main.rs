@@ -61,7 +61,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     }) {
         Command::Run { listen } => {
             if !listen.ip().is_loopback() {
-                return Err("network access needs TLS, which this version does not offer yet; use a 127.0.0.1 address".into());
+                return Err("this address is only for the server computer itself, use 127.0.0.1; access from the network is switched on in the settings and is encrypted".into());
             }
             let app = App::open(Config { dir }).await?;
             app.start().await;

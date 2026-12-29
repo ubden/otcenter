@@ -2,25 +2,39 @@
 
 mod areas;
 mod audit;
+mod backups;
+mod blobs;
 mod db;
 mod devices;
 mod error;
 mod events;
+mod git;
+mod jobs;
+mod screens;
 mod settings;
 mod status;
 mod users;
 mod vault;
+mod versions;
+mod watches;
 
 pub use areas::*;
 pub use audit::*;
+pub use backups::*;
+pub use blobs::Blobs;
 pub use db::Db;
 pub use devices::*;
 pub use error::*;
 pub use events::*;
+pub use git::{Repo, TextEntry};
+pub use jobs::*;
+pub use screens::*;
 pub use settings::*;
 pub use status::*;
 pub use users::*;
 pub use vault::*;
+pub use versions::*;
+pub use watches::*;
 
 /// Milliseconds since the Unix epoch.
 pub fn now_ms() -> i64 {

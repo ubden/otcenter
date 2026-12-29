@@ -13,15 +13,15 @@ Fabrikadaki PLC, HMI ve endüstriyel bilgisayarları tek yerden görmek, yedekle
 | Cihaz envanteri, bölümler, kat planı üzerinde yerleşim | Çalışıyor |
 | Her model için ayrı çizim içeren kütüphane | Siemens PLC tamam, diğer markalar sırada |
 | Canlı sağlık denetimi, olay kaydı | S7, Modbus TCP ve port denetimi |
-| Program geçmişi (git), dışarıdan değişikliği fark etme | Sırada |
+| Program geçmişi (git), dışarıdan değişikliği fark etme | S7-300/400 cihazdan; diğer markalar proje klasörü izlenerek |
 | İmaj yedeği ve geri yükleme, NAS ve bulut kopyaları | Sırada |
-| VNC ile ekran izleme ve kontrol | Sırada |
+| VNC ile ekran izleme ve kontrol | Çalışıyor; panelde VNC açma adımları modele göre ekleniyor |
 
 Her yetenek bir kanıt etiketi taşır: *doğrulanmadı*, *belgeli*, *simülatörde denendi* veya *sahada doğrulandı*. Şu anda hiçbir yetenek sahada doğrulanmış değildir.
 
 ## Çalıştırma
 
-Gerekenler: [Rust](https://rustup.rs) 1.90 veya üstü, [Node.js](https://nodejs.org) 22 veya üstü, [pnpm](https://pnpm.io).
+Gerekenler: [Rust](https://rustup.rs) 1.91 veya üstü, [Node.js](https://nodejs.org) 22 veya üstü, [pnpm](https://pnpm.io).
 
 ```
 cd web
@@ -35,11 +35,20 @@ Tarayıcıda <http://127.0.0.1:8470> adresini açın. İlk kurulum dört adımd�
 
 Veriler `%ProgramData%\OTCenter` altında durur. Başka bir klasör için `--data <klasör>` kullanın. Yönetici parolası unutulduysa: `otcenter reset-password <kullanıcı>`.
 
+### Mühendislik bilgisayarındaki projeleri izleme
+
+Ayarlar > Ağ erişimi açılır, sonra Köprüler altında bilgisayar eklenir. Ekranda çıkan komut o bilgisayarda çalıştırılır:
+
+```
+otcenter-bridge pair <kod> --allow "C:\Projeler"
+otcenter-bridge run
+```
+
 ## Güvenlik ilkeleri
 
 - İzleme yalnızca okuma komutları gönderir. Her sürücünün izin listesi vardır, listede olmayan komut ağa çıkamaz.
 - Parola veya okuma koruması aşılmaz; sonuç "korumalı" olarak gösterilir.
-- Sunucu yalnızca kurulduğu bilgisayardan açılır. Yerel ağa açma TLS ile gelecek.
+- Sunucu başta yalnızca kurulduğu bilgisayardan açılır. Yönetici ağ erişimini açarsa bağlantı TLS ile şifrelenir.
 - Cihaz parolaları şifreli saklanır, yapılan işlemler zincirlenmiş bir denetim kaydına yazılır.
 
 ## Belgeler

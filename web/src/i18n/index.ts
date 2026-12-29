@@ -51,10 +51,13 @@ export function useI18n() {
         from: e.kind === 'device.mode' ? mode(d.from) : String(d.from ?? ''),
         to: e.kind === 'device.mode' ? mode(d.to) : String(d.to ?? ''),
         field: has(`id_${d.field}`) ? t(`id_${d.field}` as Key) : String(d.field ?? ''),
+        n: Number(d.number ?? 0),
+        files: [...((d.files ?? []) as string[]), ...(Number(d.total) > 5 ? ['…'] : [])].join(', '),
+        error: has(`err_device_${d.error}`) ? t(`err_device_${d.error}` as Key) : String(d.error ?? ''),
       }
       const key = `ev_${e.kind.replaceAll('.', '_')}`
       return has(key) ? t(key, values) : e.kind
     }
-    return { t, text, ago, duration, when, error, event, lang, locale }
+    return { t, has, text, ago, duration, when, error, event, lang, locale }
   }, [lang])
 }

@@ -10,11 +10,12 @@ export const shown = (d: Device, s: DeviceStatus | undefined): Shown =>
   !d.driver || !d.host ? 'none' : (s?.condition ?? 'unknown')
 
 /** Worst first, for sorting and for summing up an area. */
-export const URGENCY: Shown[] = ['fault', 'offline', 'warning', 'unknown', 'ok', 'none']
+export const URGENCY: Shown[] = ['fault', 'offline', 'warning', 'unknown', 'reachable', 'ok', 'none']
 export const worst = (list: Shown[]): Shown => URGENCY.find((c) => list.includes(c)) ?? 'none'
 
-const COLOR: Record<Shown, string> = {
+export const STATE_COLOR: Record<Shown, string> = {
   ok: 'text-ok',
+  reachable: 'text-ink-3',
   warning: 'text-warn',
   fault: 'text-fault',
   offline: 'text-offline',
@@ -29,10 +30,11 @@ export function Mark({ c, size = 14, className }: { c: Shown; size?: number; cla
       viewBox="0 0 16 16"
       width={size}
       height={size}
-      className={cx('shrink-0', COLOR[c], className)}
+      className={cx('shrink-0', STATE_COLOR[c], className)}
       aria-hidden="true"
     >
       {c === 'ok' && <circle cx="8" cy="8" r="4" fill="currentColor" />}
+      {c === 'reachable' && <circle cx="8" cy="8" r="3.6" fill="none" stroke="currentColor" strokeWidth="2" />}
       {c === 'warning' && (
         <>
           <path d="M8 1.2 15.4 14.6H.6Z" fill="currentColor" />
@@ -64,7 +66,11 @@ export function StateLabel({ c, className }: { c: Shown; className?: string }) {
   return (
     <span className={cx('inline-flex items-center gap-1.5', className)}>
       <Mark c={c} />
-      <span className={c === 'ok' || c === 'none' || c === 'unknown' ? 'text-ink-2' : cx(COLOR[c], 'font-medium')}>
+      <span
+        className={
+          ['ok', 'reachable', 'none', 'unknown'].includes(c) ? 'text-ink-2' : cx(STATE_COLOR[c], 'font-medium')
+        }
+      >
         {t(`c_${c}` as Key)}
       </span>
     </span>

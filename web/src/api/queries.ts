@@ -6,19 +6,31 @@ import type {
   Area,
   AuditCheck,
   AuditEntry,
+  BackupPolicy,
+  BackupState,
+  Bridge,
+  ComparedFile,
   DemoDevice,
   Device,
+  DeviceScreen,
   DeviceStatus,
   DriverInfo,
   Event,
   Family,
+  Job,
   LibraryData,
   Model,
+  NetworkState,
   Placement,
   Role,
   Sample,
+  ScreenPolicy,
+  TextView,
   User,
   Vendor,
+  Version,
+  VersionDetail,
+  Watch,
 } from './types'
 
 export const queryClient = new QueryClient({
@@ -42,6 +54,9 @@ export const useDevices = () => useQuery({ queryKey: ['devices'], queryFn: load<
 export const usePlacements = () => useQuery({ queryKey: ['placements'], queryFn: load<Placement[]>('/placements') })
 export const useDrivers = () =>
   useQuery({ queryKey: ['drivers'], queryFn: load<DriverInfo[]>('/drivers'), staleTime: Infinity })
+/** Names of the file formats by their id. */
+export const useFormats = () =>
+  useQuery({ queryKey: ['formats'], queryFn: load<Record<string, string>>('/formats'), staleTime: Infinity })
 export const useUsers = () => useQuery({ queryKey: ['users'], queryFn: load<User[]>('/users') })
 export const useDemo = () => useQuery({ queryKey: ['demo'], queryFn: load<DemoDevice[]>('/demo') })
 export const useAuditCheck = () =>
@@ -66,6 +81,47 @@ export const useStatuses = () => {
   const q = useQuery({ queryKey: ['status'], queryFn: load<DeviceStatus[]>('/status') })
   return useMemo(() => new Map((q.data ?? []).map((s) => [s.device_id, s])), [q.data])
 }
+
+export const useBackups = () => {
+  const q = useQuery({ queryKey: ['backups'], queryFn: load<BackupState[]>('/backups') })
+  return useMemo(() => new Map((q.data ?? []).map((b) => [b.device_id, b])), [q.data])
+}
+export const useBackupPolicy = () =>
+  useQuery({ queryKey: ['backup-policy'], queryFn: load<BackupPolicy>('/backups/policy') })
+export const useJobs = () => useQuery({ queryKey: ['jobs'], queryFn: load<Job[]>('/jobs') })
+export const useWatches = () => useQuery({ queryKey: ['watches'], queryFn: load<Watch[]>('/watches') })
+export const useBridges = () => useQuery({ queryKey: ['bridges'], queryFn: load<Bridge[]>('/bridges') })
+export const useNetwork = () => useQuery({ queryKey: ['network'], queryFn: load<NetworkState>('/network') })
+export const useScreen = (device: string) =>
+  useQuery({ queryKey: ['screen', device], queryFn: load<DeviceScreen>(`/devices/${device}/screen`) })
+export const useScreenPolicy = () =>
+  useQuery({ queryKey: ['screen-policy'], queryFn: load<ScreenPolicy>('/screens/policy') })
+export const useVersions = (device: string) =>
+  useQuery({ queryKey: ['versions', device], queryFn: load<Version[]>(`/devices/${device}/versions`) })
+export const useVersion = (id: string) =>
+  useQuery({ queryKey: ['version', id], queryFn: load<VersionDetail>(`/versions/${id}`) })
+
+/** Two stored versions never change, so neither does their difference. */
+export const useCompared = (id: string, older: string | undefined) =>
+  useQuery({
+    queryKey: ['compared', id, older],
+    queryFn: load<ComparedFile[]>(`/versions/${id}/compare/${older}`),
+    enabled: !!older,
+    staleTime: Infinity,
+  })
+export const useVersionText = (id: string, q: { file: string; path: string; older?: string; full: boolean }) =>
+  useQuery({
+    queryKey: ['version-text', id, q],
+    queryFn: load<TextView>(
+      `/versions/${id}/text?${new URLSearchParams({
+        file: q.file,
+        path: q.path,
+        full: String(q.full),
+        ...(q.older ? { older: q.older } : {}),
+      })}`,
+    ),
+    staleTime: Infinity,
+  })
 
 export interface Entry {
   vendor: Vendor

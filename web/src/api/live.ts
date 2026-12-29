@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { queryClient } from './queries'
-import type { DeviceStatus, Event, Live } from './types'
+import type { DeviceStatus, Event, Job, Live } from './types'
 
 type Listener = (e: Event) => void
 const listeners = new Set<Listener>()
@@ -25,8 +25,18 @@ function apply(m: Live) {
       queryClient.invalidateQueries({ queryKey: ['events'] })
       for (const l of listeners) l(m.data)
       break
+    case 'job':
+      queryClient.setQueryData<Job[]>(['jobs'], (old = []) => [m.data, ...old.filter((j) => j.id !== m.data.id)])
+      break
+    case 'history':
+      for (const key of [['versions', m.data], ['version'], ['backups'], ['watches']])
+        queryClient.invalidateQueries({ queryKey: key })
+      break
+    case 'screen':
+      queryClient.invalidateQueries({ queryKey: ['screen', m.data] })
+      break
     case 'inventory':
-      for (const key of ['areas', 'devices', 'placements', 'status', 'demo'])
+      for (const key of ['areas', 'devices', 'placements', 'status', 'demo', 'backups', 'watches', 'bridges'])
         queryClient.invalidateQueries({ queryKey: [key] })
       break
     case 'resync':

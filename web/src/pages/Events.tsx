@@ -8,7 +8,7 @@ import { Button, cx, Empty, Panel } from '../ui/base'
 import { Mark, type Shown } from '../ui/device'
 import { PageHead } from '../ui/Shell'
 
-const mark = (e: Event): Shown =>
+export const eventMark = (e: Event): Shown =>
   e.kind === 'device.offline'
     ? 'offline'
     : e.severity === 'fault'
@@ -24,9 +24,14 @@ export function EventRow({ e, compact, hideDevice }: { e: Event; compact?: boole
   const ack = useChange(() => api('POST', `/events/${e.id}/ack`), 'events')
   const open = !e.acknowledged_at && e.severity !== 'info'
   return (
-    <li className={cx('flex items-start gap-3 px-4 py-2.5', !open && e.severity !== 'info' && 'opacity-70')}>
-      <Mark c={mark(e)} className="mt-1" />
-      <div className="min-w-0 flex-1">
+    <li
+      className={cx(
+        'flex flex-wrap items-start gap-x-3 gap-y-1 px-4 py-2.5',
+        !open && e.severity !== 'info' && 'opacity-70',
+      )}
+    >
+      <Mark c={eventMark(e)} className="mt-1" />
+      <div className="min-w-0 flex-1 basis-52">
         {!hideDevice && device && (
           <Link to={`/cihaz/${device.id}`} className="font-medium hover:underline">
             {device.name}
@@ -37,18 +42,20 @@ export function EventRow({ e, compact, hideDevice }: { e: Event; compact?: boole
           <p className="text-[13px] text-ink-3">{t('acknowledged', { who: e.acknowledged_by })}</p>
         )}
       </div>
-      {open && operator && !compact && (
-        <Button small busy={ack.isPending} onClick={() => ack.mutate()}>
-          {t('acknowledge')}
-        </Button>
-      )}
-      <time
-        dateTime={new Date(e.at).toISOString()}
-        title={when(e.at)}
-        className="shrink-0 pt-0.5 text-right text-[13px] text-ink-3 tabular-nums"
-      >
-        {compact ? ago(e.at) : when(e.at)}
-      </time>
+      <span className="ml-auto flex items-start gap-3">
+        {open && operator && !compact && (
+          <Button small busy={ack.isPending} onClick={() => ack.mutate()}>
+            {t('acknowledge')}
+          </Button>
+        )}
+        <time
+          dateTime={new Date(e.at).toISOString()}
+          title={when(e.at)}
+          className="shrink-0 pt-0.5 text-right text-[13px] text-ink-3 tabular-nums"
+        >
+          {compact ? ago(e.at) : when(e.at)}
+        </time>
+      </span>
     </li>
   )
 }

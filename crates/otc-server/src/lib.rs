@@ -3,11 +3,19 @@
 mod api;
 mod app;
 mod auth;
+mod compare;
 mod demo;
 mod error;
+mod history;
+mod jobs;
 mod library;
 mod live;
 mod monitor;
+mod network;
+mod reach;
+mod schedule;
+mod screens;
+mod watcher;
 mod web;
 
 pub use api::router;

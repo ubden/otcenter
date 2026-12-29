@@ -3,4 +3,4 @@
 /**
  * The verdict shown on the plant view.
  */
-export type Condition = "unknown" | "ok" | "warning" | "fault" | "offline";
+export type Condition = "unknown" | "reachable" | "ok" | "warning" | "fault" | "offline";

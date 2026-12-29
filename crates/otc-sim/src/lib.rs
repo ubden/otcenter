@@ -6,6 +6,8 @@
 
 mod host;
 pub mod modbus;
+mod picture;
 pub mod s7;
+pub mod vnc;
 
 pub use host::*;

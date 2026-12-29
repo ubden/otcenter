@@ -1,0 +1,139 @@
+import { Plus, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { api } from '../../api/client'
+import { useBridges, useCan, useChange, useWatches } from '../../api/queries'
+import type { Device, Watch } from '../../api/types'
+import { useI18n } from '../../i18n'
+import { Button, Confirm, ErrorNote, Field, IconButton, Input, Modal, Panel, Select } from '../../ui/base'
+import { Mark } from '../../ui/device'
+
+/** Project folders of the vendor's software that OTCenter keeps an eye on. */
+export function Watches({ device }: { device: Device }) {
+  const { t, ago, error } = useI18n()
+  const list = useWatches().data?.filter((w) => w.device_id === device.id) ?? []
+  const bridges = useBridges().data ?? []
+  const admin = useCan('admin')
+  const engineer = useCan('engineer')
+  const [adding, setAdding] = useState(false)
+  const [removing, setRemoving] = useState<Watch>()
+  const remove = useChange((id: string) => api('DELETE', `/watches/${id}`), 'watches', 'backups')
+  const detail = (w: Watch) => {
+    const bridge = bridges.find((b) => b.id === w.bridge_id)
+    if (bridge && (bridge.last_seen ?? 0) < Date.now() - 5 * 60_000) return t('bridge_silent', { name: bridge.name })
+    if (w.state === 'error' && w.detail === 'not_allowed') return t('watch_not_allowed', { name: bridge?.name ?? '' })
+    if (w.state === 'new') return t('watch_new')
+    if (w.state === 'waiting') return t(w.detail === 'in_use' ? 'watch_in_use' : 'watch_settling')
+    if (w.state === 'error') return w.detail === 'empty' ? t('watch_empty') : t('watch_error', { detail: w.detail })
+    return w.changed_at ? t('watch_changed', { t: ago(w.changed_at) }) : t('watch_ok')
+  }
+  return (
+    <Panel
+      title={t('watches')}
+      actions={
+        (admin || (engineer && bridges.length > 0)) && (
+          <Button small onClick={() => setAdding(true)}>
+            <Plus size={14} />
+            {t('add')}
+          </Button>
+        )
+      }
+    >
+      {list.length ? (
+        <ul className="divide-y divide-line">
+          {list.map((w) => (
+            <li key={w.id} className="flex items-start gap-3 py-2.5 pr-2 pl-4">
+              <Mark c={w.state === 'error' ? 'warning' : w.state === 'ok' ? 'ok' : 'unknown'} className="mt-1" />
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-[13px] break-all">{w.path}</p>
+                <p className="text-[13px] text-ink-2">
+                  {[bridges.find((b) => b.id === w.bridge_id)?.name, w.pattern].filter(Boolean).map((x) => `${x} · `)}
+                  {detail(w)}
+                </p>
+              </div>
+              {engineer && (
+                <IconButton label={t('watch_remove')} onClick={() => setRemoving(w)}>
+                  <Trash2 size={15} />
+                </IconButton>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="px-4 py-4 text-ink-2">{t('watches_none')}</p>
+      )}
+      {adding && <AddWatch device={device} onClose={() => setAdding(false)} />}
+      {removing && (
+        <Confirm
+          title={t('watch_remove')}
+          text={t('watch_remove_q', { path: removing.path })}
+          action={t('remove')}
+          busy={remove.isPending}
+          error={remove.error ? error(remove.error) : undefined}
+          onClose={() => setRemoving(undefined)}
+          onConfirm={() => remove.mutate(removing.id, { onSuccess: () => setRemoving(undefined) })}
+        />
+      )}
+    </Panel>
+  )
+}
+
+function AddWatch({ device, onClose }: { device: Device; onClose: () => void }) {
+  const { t } = useI18n()
+  const admin = useCan('admin')
+  const bridges = useBridges().data ?? []
+  const [place, setPlace] = useState(admin ? '' : (bridges[0]?.id ?? ''))
+  const [path, setPath] = useState('')
+  const [pattern, setPattern] = useState('')
+  const create = useChange(
+    () => api('POST', `/devices/${device.id}/watches`, { bridge_id: place || null, path, pattern }),
+    'watches',
+    'backups',
+  )
+  return (
+    <Modal
+      title={t('watch_add')}
+      onClose={onClose}
+      footer={
+        <>
+          <Button onClick={onClose}>{t('cancel')}</Button>
+          <Button type="submit" form="add-watch" variant="primary" busy={create.isPending}>
+            {t('add')}
+          </Button>
+        </>
+      }
+    >
+      <form
+        id="add-watch"
+        className="flex flex-col gap-4"
+        onSubmit={(e) => {
+          e.preventDefault()
+          create.mutate(undefined, { onSuccess: onClose })
+        }}
+      >
+        <p className="text-ink-2">{t('watch_p')}</p>
+        <Field label={t('watch_place')} hint={bridges.length ? undefined : t('watch_place_hint')}>
+          <Select value={place} onChange={(e) => setPlace(e.target.value)}>
+            {admin && <option value="">{t('watch_place_server')}</option>}
+            {bridges.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.host && b.host !== b.name ? `${b.name} (${b.host})` : b.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field label={t('watch_path')} hint={t(place ? 'watch_path_bridge' : 'watch_path_hint')}>
+          <Input value={path} onChange={(e) => setPath(e.target.value)} className="font-mono" required />
+        </Field>
+        <Field label={`${t('watch_pattern')} (${t('optional')})`} hint={t('watch_pattern_hint')}>
+          <Input
+            value={pattern}
+            onChange={(e) => setPattern(e.target.value)}
+            placeholder="*.L5X;*.ACD"
+            className="font-mono"
+          />
+        </Field>
+        <ErrorNote error={create.error} />
+      </form>
+    </Modal>
+  )
+}

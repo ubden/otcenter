@@ -70,6 +70,18 @@ impl Artifact {
     }
 }
 
+/// The hash of something too large to hold in memory.
+pub fn sha256_of(mut from: impl std::io::Read) -> std::io::Result<String> {
+    let mut hash = Sha256::new();
+    let mut part = vec![0; 128 * 1024];
+    loop {
+        match from.read(&mut part)? {
+            0 => return Ok(hash.finalize().iter().map(|b| format!("{b:02x}")).collect()),
+            n => hash.update(&part[..n]),
+        }
+    }
+}
+
 pub fn sha256_hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
     Sha256::digest(bytes)

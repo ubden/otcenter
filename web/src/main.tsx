@@ -7,6 +7,8 @@ import { useI18n } from './i18n'
 import { AuditPage } from './pages/Audit'
 import { DevicesPage } from './pages/Devices'
 import { DevicePage } from './pages/device/DevicePage'
+import { PlaybackPage, ScreenPage } from './pages/device/ScreenPage'
+import { VersionPage } from './pages/device/VersionPage'
 import { EventsPage } from './pages/Events'
 import { FactoryPage } from './pages/factory/FactoryPage'
 import { LibraryPage } from './pages/Library'
@@ -42,6 +44,9 @@ const router = createBrowserRouter([
       { path: '/fabrika', element: <FactoryPage /> },
       { path: '/cihazlar', element: <DevicesPage /> },
       { path: '/cihaz/:id', element: <DevicePage /> },
+      { path: '/cihaz/:id/surum/:version', element: <VersionPage /> },
+      { path: '/cihaz/:id/ekran', element: <ScreenPage /> },
+      { path: '/cihaz/:id/kayit/:session', element: <PlaybackPage /> },
       { path: '/kutuphane', element: <LibraryPage /> },
       { path: '/olaylar', element: <EventsPage /> },
       { path: '/denetim', element: <AuditPage /> },

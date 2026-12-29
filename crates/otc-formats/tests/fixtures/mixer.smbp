@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Self-made for these tests after the description of a public sample: the rarer parts. Not a real project. -->
+<ProjectDescriptor>
+  <ProjectVersion>1.6.0.0</ProjectVersion><ManagementLevel>FunctLevelMan7_0</ManagementLevel><Name>Mixer</Name>
+  <SoftwareConfiguration>
+    <Pous><ProgramOrganizationUnits><Name>MAST</Name><SectionNumber>0</SectionNumber><Rungs>
+      <RungEntity><LadderElements>
+        <LadderEntity><ElementType>Line</ElementType><Descriptor /><Comment /><Symbol /><Row>0</Row><Column>0</Column><ChosenConnection>Down, Left, Right</ChosenConnection></LadderEntity>
+        <LadderEntity><ElementType>RisingEdge</ElementType><Descriptor>%I0.2</Descriptor><Comment>edge</Comment><Symbol>GO</Symbol><Row>0</Row><Column>1</Column><ChosenConnection>Down, Left, Right</ChosenConnection></LadderEntity>
+        <LadderEntity><ElementType>Operation</ElementType><Descriptor /><Comment /><Symbol /><Row>0</Row><Column>2</Column><ChosenConnection>Left</ChosenConnection><OperationExpression>%MW0 := %IW0.0</OperationExpression></LadderEntity>
+        <LadderEntity><ElementType>VerticalLine</ElementType><Descriptor /><Comment /><Symbol /><Row>1</Row><Column>0</Column><ChosenConnection>Up, Right</ChosenConnection></LadderEntity>
+        <LadderEntity><ElementType>FallingEdge</ElementType><Descriptor>%I0.2</Descriptor><Comment /><Symbol /><Row>1</Row><Column>1</Column><ChosenConnection>Up, Left</ChosenConnection></LadderEntity>
+      </LadderElements><InstructionLines /><Name /><MainComment /><Label>%L1</Label><IsLadderSelected>true</IsLadderSelected></RungEntity>
+      <RungEntity><LadderElements>
+        <LadderEntity><ElementType>Comparison</ElementType><Descriptor /><Comment /><Symbol /><Row>0</Row><Column>0</Column><ChosenConnection>Left, Right</ChosenConnection><ComparisonExpression>%MW0 &gt; %KW1</ComparisonExpression></LadderEntity>
+        <LadderEntity><ElementType>Xor</ElementType><Descriptor>%I0.1</Descriptor><Comment /><Symbol /><Row>0</Row><Column>2</Column><ChosenConnection>Left, Right</ChosenConnection></LadderEntity>
+        <LadderEntity><ElementType>Timer</ElementType><Descriptor>%TM0</Descriptor><Comment /><Symbol /><Row>0</Row><Column>3</Column><ChosenConnection>Left</ChosenConnection></LadderEntity>
+      </LadderElements><InstructionLines /><Name /><MainComment /><Label /><IsLadderSelected>true</IsLadderSelected></RungEntity>
+    </Rungs></ProgramOrganizationUnits></Pous>
+    <ConstantWords><ConstantWord><Address>%KW1</Address><Index>1</Index><Symbol>LIMIT</Symbol><Value>250</Value></ConstantWord></ConstantWords>
+    <Timers><TimerTM><Address>%TM0</Address><Index>0</Index><Preset>5</Preset><Base>OneSecond</Base></TimerTM></Timers>
+    <MastTask><UsePeriodScanMode>true</UsePeriodScanMode><PeriodScan>100</PeriodScan></MastTask>
+    <CpuBehavior><WatchdogPeriod>250</WatchdogPeriod></CpuBehavior>
+  </SoftwareConfiguration>
+  <HardwareConfiguration><Plc><Cpu><Reference>TM221CE24R</Reference><HighSpeedCounters><HighSpeedCounter><Address>%HSC0</Address><Preset>9</Preset><Thresholds><Threshold><Index>1</Index><Priority>2</Priority></Threshold></Thresholds></HighSpeedCounter></HighSpeedCounters></Cpu></Plc></HardwareConfiguration>
+  <GlobalProperties><ProjectProtection><Active>false</Active><CanView>true</CanView></ProjectProtection><ApplicationProtection><Active>false</Active></ApplicationProtection></GlobalProperties>
+</ProjectDescriptor>

@@ -8,7 +8,11 @@ use rusqlite::Connection;
 use crate::{StoreError, StoreResult};
 
 /// Schema steps. Append only: a released step must never change.
-const MIGRATIONS: &[&str] = &[include_str!("schema/001_inventory.sql")];
+const MIGRATIONS: &[&str] = &[
+    include_str!("schema/001_inventory.sql"),
+    include_str!("schema/002_history.sql"),
+    include_str!("schema/003_screen.sql"),
+];
 
 /// One SQLite connection shared by the whole process.
 #[derive(Clone)]
