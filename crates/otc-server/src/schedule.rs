@@ -49,6 +49,10 @@ pub async fn run(app: App) {
 }
 
 async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
+    // An update stops this server in a moment, and the next one has all this to do.
+    if app.jobs.is_closed() {
+        return Ok(());
+    }
     let (policy, list, states, answers) = app
         .db
         .run(|c| {

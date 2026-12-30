@@ -88,7 +88,8 @@ impl Server {
                 .and_then(|l| l.lines().next()?.parse::<usize>().ok());
             length.is_some_and(|n| out.len() >= end + 4 + n)
         };
-        let _ = tokio::time::timeout(Duration::from_secs(20), async {
+        // Large files need their time while the computer is busy with other tests.
+        let _ = tokio::time::timeout(Duration::from_secs(60), async {
             while !complete(&out) && s.read_buf(&mut out).await.is_ok_and(|n| n > 0) {}
         })
         .await;

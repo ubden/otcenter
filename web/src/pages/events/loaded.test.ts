@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
-import type { DeviceStatus, Event, EventPage } from '../../api/types'
+import type { Device, DeviceStatus, Event, EventPage } from '../../api/types'
 import { startOfDay } from '../log/days'
 import { dayRows, ending, type Present } from './incidents'
-import { hourOf, loaded, waitingKey } from './loaded'
+import { hourOf, isOf, loaded, waitingKey } from './loaded'
 
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
@@ -32,6 +32,12 @@ const now = (condition: string, code: string, since: number, seen = true): Prese
     told: { faults: [{ code, since, text: { tr: '', en: '' } }], warnings: [], mode: 'run' },
     diagnostics: seen ? [{ code, severity: 'fault' }] : [],
   } as unknown as DeviceStatus,
+})
+
+test('a deleted device takes its events along', () => {
+  const list = [fault(3), fault(2, 'E1', 'gone'), { ...event(1, 'copy.lost', 'warning'), device_id: null }]
+  expect(list.filter(isOf([{ id: 'a' } as Device])).map((e) => e.id)).toEqual([3, 1])
+  expect(list.filter(isOf([])).map((e) => e.id)).toEqual([1])
 })
 
 test('an old alarm that nobody has seen is on the page', () => {

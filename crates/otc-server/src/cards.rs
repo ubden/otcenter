@@ -286,8 +286,8 @@ where
     let app = app.clone();
     let begun = tokio::spawn(async move {
         free_slot(&app).await?;
-        let busy = |_| ApiError::conflict("card_busy");
-        app.jobs.enter(SLOT, job.clone()).map_err(busy)?;
+        let entered = app.jobs.enter(SLOT, job.clone());
+        entered.map_err(|e| e.or("card_busy"))?;
         let stop = Arc::<Notify>::default();
         *app.cards.stop.lock().unwrap() = stop.clone();
         if let Err(e) = announce(&app, &job, action, &d.name, detail).await {
@@ -733,8 +733,8 @@ pub async fn upload(
     let app = app.clone();
     let received = tokio::spawn(async move {
         let key = job.id.clone();
-        let busy = |_| ApiError::conflict("card_busy");
-        app.jobs.enter(&key, job.clone()).map_err(busy)?;
+        let entered = app.jobs.enter(&key, job.clone());
+        entered.map_err(|e| e.or("card_busy"))?;
         if let Err(e) = announce(&app, &job, "card_image.upload", &d.name, detail).await {
             app.jobs.leave(&key);
             return Err(e);

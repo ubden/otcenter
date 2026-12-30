@@ -6,12 +6,12 @@ import type { Row as Device } from '../../pages/devices/rows'
 import { cx } from '../base'
 import { DeviceArt, Mark, STATE_COLOR, StateLabel, URGENCY, useReason } from '../device'
 import { StageSurface } from '../stage'
-import { type Result, useDeviceCommands } from './useResults'
+import { type Found, type Result, useDeviceCommands } from './useResults'
 
 const ROOM = { w: 292, h: 226 }
 
 /** The chosen result on a stage, with what one wants to know before opening it. */
-export function Preview({ result, onRun }: { result: Result | undefined; onRun: (r: Result) => void }) {
+export function Preview({ result, onRun }: { result: Result | undefined; onRun: (r: Found) => void }) {
   return (
     <StageSurface morph={false} className="w-85 shrink-0 max-lg:hidden">
       {result && (
@@ -142,7 +142,7 @@ function Line({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Commands({ device, onRun }: { device: Device; onRun: (r: Result) => void }) {
+function Commands({ device, onRun }: { device: Device; onRun: (r: Found) => void }) {
   const list = useDeviceCommands()(device)
   return (
     <div className="mt-auto flex flex-wrap gap-1.5 pt-4">

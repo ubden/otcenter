@@ -38,6 +38,8 @@ pub enum Live {
     Data(String),
     /// The state of a second copy changed.
     Copies,
+    /// Somebody has marked events as seen.
+    Seen,
     /// What is known about a new version, or how far its installation is.
     Update,
     /// The device or area list changed; fetch it again.

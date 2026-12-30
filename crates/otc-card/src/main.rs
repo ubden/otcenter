@@ -1,6 +1,8 @@
 //! `otcenter-card`: answers with one JSON object per line, for people and for OTCenter.
 
 #[cfg(windows)]
+mod guard;
+#[cfg(windows)]
 mod service;
 
 use std::{

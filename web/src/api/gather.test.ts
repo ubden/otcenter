@@ -40,7 +40,7 @@ test('the lost ways are asked for only when something about them has changed', (
 
 test('whatever a message changes is asked for again when the connection opens', () => {
   const one = ['history', 'card_images', 'screen', 'data'].map((type) => ({ type, data: 'a' }) as Live)
-  const { stale } = gather([event(1, 'way.lost'), ...one, { type: 'copies' }, { type: 'inventory' }])
+  const { stale } = gather([event(1, 'way.lost'), ...one, { type: 'copies' }, { type: 'seen' }, { type: 'inventory' }])
   expect([...new Set([...stale.map(([key]) => key!), 'jobs'])].sort()).toEqual([...FOLLOWED].sort())
 })
 

@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCheck } from 'lucide-react'
-import { type KeyboardEvent, memo, useCallback, useMemo, useRef, useState } from 'react'
+import { type KeyboardEvent, type MouseEvent, memo, useCallback, useMemo, useRef, useState } from 'react'
 import { Link, useViewTransitionState } from 'react-router'
 import { useAreas, useCan, useDevices, useLibrary, useStatus } from '../../api/queries'
 import type { Device } from '../../api/types'
@@ -7,10 +7,10 @@ import { useI18n } from '../../i18n'
 import { Button, cx, ErrorNote, Heading, Modal } from '../../ui/base'
 import { DeviceArt, Mark, STATE_COLOR, StateLabel, shown } from '../../ui/device'
 import { RecipeChange } from '../device/data/RecipeChange'
-import { type Ending, endingsIn, endingsOf, eventMark, type Group, grouped, type Incident } from './incidents'
+import { type Ending, endingsIn, endingsOf, eventMark, type Group, grouped, type Incident, isSame } from './incidents'
 import { waitingKey } from './loaded'
 import { useEnding } from './useEnding'
-import { useSeen } from './useSeen'
+import type { Seen } from './useSeen'
 import { useSpans } from './words'
 
 interface Case {
@@ -23,15 +23,22 @@ interface Case {
 const mayLast = (e: Ending) => e === 'lasts' || e === 'dark'
 
 const idsOf = (groups: Group[]) => groups.flatMap((g) => g.map((x) => x.event.id))
-const buttonsIn = (box: HTMLElement | null) => [...(box?.querySelectorAll<HTMLElement>('[data-seen]') ?? [])]
+/** Without those of lines that fold away: they are still there, but nobody can see where the keyboard is. */
+const STAYS = '[data-seen]:not([data-leaving="true"] *)'
+const buttonsIn = (box: HTMLElement | null) => [...(box?.querySelectorAll<HTMLElement>(STAYS) ?? [])]
+
+interface Props extends Seen {
+  list: Incident[]
+  filtered: boolean
+  missing: boolean
+}
 
 /** What nobody has looked at yet, one entry for each device. What may still last comes first. */
-export function Waiting({ list, filtered, missing }: { list: Incident[]; filtered: boolean; missing: boolean }) {
+export function Waiting({ list, filtered, missing, leaving, error, seen }: Props) {
   const { t } = useI18n()
   const operator = useCan('operator')
   const devices = useDevices().data
   const ending = useEnding()
-  const { leaving, error, seen } = useSeen()
   const [asking, setAsking] = useState(false)
   const box = useRef<HTMLDivElement>(null)
 
@@ -63,6 +70,8 @@ export function Waiting({ list, filtered, missing }: { list: Incident[]; filtere
   const finish = useCallback(
     (ids: number[], from?: HTMLElement) => {
       const all = buttonsIn(box.current)
+      // The second click of a double click, on a line that is on its way out already.
+      if (from && !all.includes(from)) return
       const next = from && (all[all.indexOf(from) + 1] ?? all[all.indexOf(from) - 1])
       if (next) next.focus()
       // After the dialog is gone, which holds the keyboard as long as it is open.
@@ -71,6 +80,13 @@ export function Waiting({ list, filtered, missing }: { list: Incident[]; filtere
     },
     [seen],
   )
+  /**
+   * The line folds away at once, and the next one comes under the pointer. The second click of a double click
+   * would mark an alarm there that nobody has read.
+   */
+  const onlyOnce = (e: MouseEvent) => {
+    if (e.detail > 1 && (e.target as HTMLElement).closest('button')) e.stopPropagation()
+  }
   const step = (e: KeyboardEvent) => {
     const by = { ArrowUp: -1, ArrowDown: 1 }[e.key]
     const all = buttonsIn(box.current)
@@ -83,7 +99,7 @@ export function Waiting({ list, filtered, missing }: { list: Incident[]; filtere
   return (
     <section>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: the buttons inside do the work, this only moves between them */}
-      <div ref={box} tabIndex={-1} onKeyDown={step} className="group/waiting outline-none">
+      <div ref={box} tabIndex={-1} onKeyDown={step} onClickCapture={onlyOnce} className="group/waiting outline-none">
         <Heading
           actions={
             operator &&
@@ -167,18 +183,25 @@ export function Waiting({ list, filtered, missing }: { list: Incident[]; filtere
   )
 }
 
-const CaseEntry = memo(function CaseEntry({
-  c: { key, device, groups },
-  ends,
-  leaving,
-  onSeen,
-}: {
-  c: Case
+/** What the entry of a device and each of its lines have in common. */
+interface Common {
   /** Of each group, see `endingsOf`. */
   ends: string
   leaving: ReadonlySet<number>
   onSeen?: (ids: number[], from?: HTMLElement) => void
-}) {
+}
+const isUnchanged = (a: Common, b: Common) => a.ends === b.ends && a.leaving === b.leaving && a.onSeen === b.onSeen
+
+const CaseEntry = memo(
+  CaseLines,
+  (a, b) =>
+    isUnchanged(a, b) &&
+    a.c.device === b.c.device &&
+    a.c.groups.length === b.c.groups.length &&
+    a.c.groups.every((g, i) => isSame(g, b.c.groups[i]!)),
+)
+
+function CaseLines({ c: { key, device, groups }, ends, leaving, onSeen }: Common & { c: Case }) {
   const { t } = useI18n()
   const area = useAreas().data?.find((a) => a.id === device?.area_id)
   const status = useStatus(key)
@@ -245,19 +268,11 @@ const CaseEntry = memo(function CaseEntry({
       </div>
     </li>
   )
-})
+}
 
-const Line = memo(function Line({
-  group,
-  ends,
-  leaving,
-  onSeen,
-}: {
-  group: Group
-  ends: string
-  leaving: ReadonlySet<number>
-  onSeen?: (ids: number[], from?: HTMLElement) => void
-}) {
+const Line = memo(OneLine, (a, b) => isUnchanged(a, b) && isSame(a.group, b.group))
+
+function OneLine({ group, ends, leaving, onSeen }: Common & { group: Group }) {
   const { t, event } = useI18n()
   const { range, length, repeated } = useSpans()
   const [newest] = group
@@ -326,4 +341,4 @@ const Line = memo(function Line({
       </div>
     </li>
   )
-})
+}

@@ -8,7 +8,7 @@ import { RecipeChange } from '../device/data/RecipeChange'
 import { Day } from '../log/Day'
 import { byDay, startOfDay } from '../log/days'
 import { useMoments } from '../log/time'
-import { endingsIn, endingsOf, eventMark, type Group, grouped, type Incident } from './incidents'
+import { endingsIn, endingsOf, eventMark, type Group, grouped, type Incident, isSame } from './incidents'
 import { useEnding } from './useEnding'
 import { useSpans } from './words'
 
@@ -26,7 +26,7 @@ export function Past({ list }: { list: Incident[] }) {
     [list],
   )
   return days.map(([day, groups]) => (
-    <Day key={day} at={day}>
+    <Day key={day} at={day} lines={groups.length}>
       <ol className="past-line relative">
         {groups.map((g) => (
           <PastLine
@@ -41,16 +41,14 @@ export function Past({ list }: { list: Incident[] }) {
   ))
 }
 
-const PastLine = memo(function PastLine({
-  group,
-  device,
-  ends,
-}: {
+interface LineProps {
   group: Group
   device: Device | undefined
   /** See `endingsOf`. */
   ends: string
-}) {
+}
+
+const PastLine = memo(function PastLine({ group, device, ends }: LineProps) {
   const { t, event } = useI18n()
   const { time } = useMoments()
   const [newest] = group
@@ -113,4 +111,8 @@ const PastLine = memo(function PastLine({
       </div>
     </li>
   )
-})
+}, isUnchanged)
+
+function isUnchanged(a: LineProps, b: LineProps) {
+  return a.device === b.device && a.ends === b.ends && isSame(a.group, b.group)
+}

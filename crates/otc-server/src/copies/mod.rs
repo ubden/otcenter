@@ -169,8 +169,8 @@ fn begin(app: &App, id: &str, task: Task, actor: &str) -> ApiResult<Job> {
     {
         // Together: whoever sees the job can stop it.
         let mut stops = app.copies.stops.lock().unwrap();
-        if let Err(there) = app.jobs.enter(&key, job.clone()) {
-            return Ok(*there);
+        if let Err(refused) = app.jobs.enter(&key, job.clone()) {
+            return refused.there();
         }
         stops.insert(id.into(), stop.clone());
     }

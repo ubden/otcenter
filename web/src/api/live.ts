@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { askAgain } from './again'
+import { missed } from './gaps'
 import { FOLLOWED, gather } from './gather'
 import { keptJobs, keptStates } from './kept'
+import { fromOthers } from './marking'
 import { queryClient } from './queries'
 import type { DeviceStatus, Event, Job, Live } from './types'
 
@@ -16,10 +18,12 @@ export function useEventFeed(listener: Listener) {
   }, [listener])
 }
 
-function apply(messages: Live[]) {
-  const { statuses, jobs, events, stale, resync } = gather(messages)
+/** Shows what the messages tell. */
+export function apply(messages: Live[]) {
+  const { statuses, jobs, events, stale, resync } = gather(fromOthers(queryClient, messages))
   if (statuses.size) queryClient.setQueryData<DeviceStatus[]>(['status'], (old) => keptStates.hear(old, statuses))
   if (jobs.size) queryClient.setQueryData<Job[]>(['jobs'], (old) => keptJobs.hear(old, jobs))
+  if (resync || messages.some((m) => m.type === 'inventory')) missed()
   if (resync) askAgain(queryClient)
   else for (const queryKey of stale) askAgain(queryClient, queryKey)
   if (!resync && messages.some((m) => m.type === 'update')) askAgain(queryClient, ['update'])
@@ -53,6 +57,7 @@ export function useLive() {
       socket = new WebSocket(`${location.origin.replace(/^http/, 'ws')}/api/v1/live`)
       let opened = false
       socket.onopen = () => {
+        missed()
         // Anything may have changed while we were not listening. Before the first opening that is
         // only the moment since the lists were asked for.
         if (wait > 1000) askAgain(queryClient)

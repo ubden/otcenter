@@ -37,6 +37,9 @@ export const tr = {
   server_lost: 'Sunucuya ulaşılamıyor, yeniden deneniyor',
   search_hint: 'Cihaz, bölüm, model veya adres ara',
   search_empty: '“{q}” için sonuç yok',
+  choice_n: '{n} sonuç',
+  choice_version: 'Numara, tarih veya not',
+  choice_place: 'Bölüm, cihaz, etiket no veya adres',
   toasts: 'Bildirimler',
   toasts_more: '{n} olay daha',
   toast_program: 'Programa bak',
@@ -873,6 +876,7 @@ export const tr = {
   sd_reason_needed: 'Kontrol için bir neden yazın',
   sd_no_vnc: 'Bu cihaz için VNC tanımlı değil',
   sd_stopped: 'Oturum OTCenter’dan sonlandırıldı',
+  sd_update_installing: 'OTCenter güncelleniyor. Sunucu birazdan yeniden açılınca kumandayı alabilirsiniz.',
   sd_invalid_request: 'Bağlantı isteği geçersizdi',
   sd_internal: 'Sunucuda beklenmeyen bir hata oldu. Ayrıntı sunucu günlüğünde.',
 
@@ -1922,6 +1926,9 @@ export const tr = {
     'Bu kullanıcıya klasör için okuma ve yazma izni verin. Kullanıcı yazılmadıysa OTCenter’ın çalıştığı Windows hesabı kullanılır.',
   copy_help_full:
     'Yer açın veya daha büyük bir yere geçin. En çok yeri kart imajları tutar. FAT32 biçimli bir disk 4 GB’tan büyük dosya almaz.',
+  copy_help_writer:
+    'İki bilgisayar aynı yere yazamaz. Doğru olan öbürüyse bu kopyayı burada kapatın. Doğru olan bu bilgisayarsa kapatıp yeniden açın; o zaman öbürü durur.',
+  copy_help_key: 'Ayarlar > Kurtarma kodu altında yeni bir kod oluşturun. Yoksa bu kopyadan geri dönülemeyebilir.',
   copy_same_h: 'Yedeklerle aynı diskte',
   copy_same_p: 'Disk bozulursa yedekler ve kopya birlikte gider. Başka bir disk veya NAS seçin.',
   copy_lost_h: '{n} dosya burada da kopyada da yok veya bozuk',
@@ -2255,9 +2262,9 @@ export const tr = {
   err_copy_source_held:
     'Bu bilgisayardaki bir dosya şu anda okunamıyor, kopya eksik. Öbür dosyalar gitti. Başka bir program onu kullanıyor olabilir veya okuma izni yoktur. Ayrıntı: {detail}',
   err_copy_no_key:
-    'Bu bilgisayarın kurtarma dosyası yok veya bozulmuş, bu yüzden kopyaya gönderilmedi. Ayarlar sayfasında yeni bir kurtarma kodu oluşturun, yoksa bu kopyadan geri dönülemeyebilir. Ayrıntı: {detail}',
+    'Bu bilgisayarın kurtarma dosyası yok veya bozulmuş, bu yüzden kopyaya gönderilmedi. Ayrıntı: {detail}',
   err_copy_other_writer:
-    'Oraya artık başka bir OTCenter yazıyor. Bilgisayarı ve başladığı zaman: {detail}. İkisi aynı yere yazamaz, bu yüzden bu bilgisayar durdu. Doğru olan öbürüyse bu kopyayı burada kapatın. Doğru olan bu bilgisayarsa kapatıp yeniden açın; o zaman öbürü durur.',
+    'Oraya artık başka bir OTCenter yazıyor, bu yüzden bu bilgisayar durdu. Öbür bilgisayar ve başladığı zaman: {detail}.',
   err_copy_off: 'Bu ikinci kopya kapalı. Önce açın.',
   err_copy_busy: 'Bu yerde şu anda kopya işi sürüyor. Bitmesini bekleyin veya durdurun.',
   err_invalid_daily_at: 'Saat 00:00 ile 23:59 arasında olmalı.',
@@ -2288,6 +2295,10 @@ export const tr = {
   err_update_interrupted: 'Kurulum başlamadan sunucu kapandı. Hiçbir şey değişmedi.',
   err_update_card: 'Yardımcı hizmet bir hafıza kartıyla çalışıyor. İş bitince yeniden deneyin.',
   err_update_helper: 'Kurulumu yapan yardımcı hizmet (OTCenterCard) yanıt vermedi.',
+  err_update_helper_gone:
+    'Kurulumu yapan yardımcı hizmet (OTCenterCard) günlerdir yanıt vermiyor. Kurulum dosyasını bir kez elle çalıştırmak onu onarır.',
+  err_update_installing:
+    'OTCenter şu anda güncelleniyor, yeni iş başlatılamaz. Sunucu birazdan yeniden açılınca bir daha deneyin.',
   err_update_helper_refused: 'Yardımcı hizmet (OTCenterCard) kurulumu kabul etmedi. Ayrıntı sunucu günlüğünde.',
   err_update_no_restart: 'Kurulum başladı ama zamanında bitmedi. Sunucu eski sürümle çalışıyor.',
   err_update_not_installed: 'Kurulumdan sonra yine eski sürüm başladı.',

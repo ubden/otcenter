@@ -8,6 +8,7 @@ import {
   useDrivers,
   useJobs,
   useLibrary,
+  useOfStatuses,
   useStatuses,
 } from '../../api/queries'
 import type { Device, DeviceStatus, Job } from '../../api/types'
@@ -21,10 +22,9 @@ import { within } from '../factory/areas'
 export const COLUMNS = ['name', 'condition', 'model', 'area', 'address', 'last_seen', 'last_backup'] as const
 export type Column = (typeof COLUMNS)[number]
 
-export interface Row {
+/** What is known about a device apart from its state, which comes anew all the time. */
+export interface Known {
   d: Device
-  s: DeviceStatus | undefined
-  c: Shown
   entry: Entry | undefined
   model: string
   area: string
@@ -44,6 +44,11 @@ export interface Row {
   job: Job | undefined
 }
 
+export interface Row extends Known {
+  s: DeviceStatus | undefined
+  c: Shown
+}
+
 interface Wanted {
   q: string
   condition: string
@@ -59,31 +64,26 @@ const count = <K>(list: Row[], key: (r: Row) => K) => {
   return out
 }
 
-/** The devices that pass the filters, in order, and what each state and vendor would show. */
-export function useRows({ q, condition, area, vendor, sort }: Wanted) {
-  const { locale } = useI18n()
+/** All devices, in the order of the server, without their states. */
+export function useKnown() {
   const devices = useDevices()
   const areas = useAreas().data
-  const statuses = useStatuses()
   const lib = useLibrary()
   const backups = useBackupList().data
   const drivers = useDrivers().data
   const jobs = useJobs().data
 
-  const all = useMemo<Row[]>(() => {
+  const rows = useMemo<Known[]>(() => {
     const names = new Map(areas?.map((a) => [a.id, a.name]))
     const byDriver = new Map(drivers?.map((d) => [d.id, d]))
     const active = new Map(jobs?.filter((j) => j.kind === 'backup' && !j.finished_at).map((j) => [j.device_id, j]))
     const stored = new Map(backups?.map((b) => [b.device_id, b]))
     return (devices.data ?? []).map((d) => {
-      const s = statuses.get(d.id)
       const entry = lib.byId.get(d.model_id)
       const driver = byDriver.get(d.driver ?? '')
       const backup = backupOf(stored.get(d.id))
       return {
         d,
-        s,
-        c: shown(d, s),
         entry,
         model: entry ? fullName(entry) : d.model_id,
         area: names.get(d.area_id) ?? '',
@@ -96,25 +96,46 @@ export function useRows({ q, condition, area, vendor, sort }: Wanted) {
         job: active.get(d.id),
       }
     })
-  }, [devices.data, areas, statuses, lib, backups, drivers, jobs])
+  }, [devices.data, areas, lib, backups, drivers, jobs])
+  return { rows, total: devices.data?.length, error: devices.error ?? lib.error, ready: !!devices.data && lib.ready }
+}
+
+const serialsOf = (statuses: Map<string, DeviceStatus>) =>
+  Object.fromEntries([...statuses].map(([id, s]) => [id, s.identity?.serial]))
+
+/** The devices that a search finds, all of them without one. Looked for again when a name changes, not a state. */
+export function useFound(q: string, all: Known[]) {
+  const serials = useOfStatuses(serialsOf)
+  return useMemo(() => {
+    const fields = ({ d, model, area, address, entry }: Known) => [
+      d.name,
+      model,
+      area,
+      address,
+      d.asset_tag,
+      serials?.[d.id],
+      entry?.model.order_code,
+    ]
+    return q ? all.filter((r) => matches(q, ...fields(r))) : all
+  }, [q, all, serials])
+}
+
+export function withState(r: Known, statuses: Map<string, DeviceStatus>): Row {
+  const s = statuses.get(r.d.id)
+  return { ...r, s, c: shown(r.d, s) }
+}
+
+/** The devices that pass the filters, in order, and what each state and vendor would show. */
+export function useRows({ q, condition, area, vendor, sort }: Wanted) {
+  const { locale } = useI18n()
+  const areas = useAreas().data
+  const statuses = useStatuses()
+  const { rows: all, ...known } = useKnown()
+  const found = useFound(q, all)
 
   const result = useMemo(() => {
     const inside = area && areas ? within(areas, area) : undefined
-    const base = all.filter(
-      (r) =>
-        (!inside || inside.has(r.d.area_id)) &&
-        (!q ||
-          matches(
-            q,
-            r.d.name,
-            r.model,
-            r.area,
-            r.address,
-            r.d.asset_tag,
-            r.s?.identity?.serial,
-            r.entry?.model.order_code,
-          )),
-    )
+    const base = found.filter((r) => !inside || inside.has(r.d.area_id)).map((r) => withState(r, statuses))
     const ofVendor = (r: Row) => !vendor || r.entry?.vendor.id === vendor
     const ofState = (r: Row) => !condition || r.c === condition
     const by = sort.replace('-', '') as Column
@@ -135,12 +156,7 @@ export function useRows({ q, condition, area, vendor, sort }: Wanted) {
       states: count(base.filter(ofVendor), (r) => r.c),
       vendors: count(base.filter(ofState), (r) => r.entry?.vendor.id),
     }
-  }, [all, areas, q, condition, area, vendor, sort, locale])
+  }, [found, statuses, areas, condition, area, vendor, sort, locale])
 
-  return {
-    ...result,
-    total: devices.data?.length,
-    error: devices.error ?? lib.error,
-    ready: !!devices.data && lib.ready,
-  }
+  return { ...result, ...known }
 }

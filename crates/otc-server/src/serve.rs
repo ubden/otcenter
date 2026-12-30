@@ -4,6 +4,7 @@
 use std::{
     fs::{File, TryLockError},
     future::Future,
+    io::ErrorKind,
     net::SocketAddr,
     path::{Path, PathBuf},
     sync::atomic::{AtomicBool, Ordering},
@@ -12,6 +13,7 @@ use std::{
 
 use axum::Router;
 use otc_service::Failed;
+use otc_store::StoreError;
 use tokio::{net::TcpListener, sync::oneshot, time::timeout};
 
 use crate::{App, Config, LoadPace, UpdateAccess, app::chosen_cards, router};
@@ -80,6 +82,70 @@ pub fn check_address(listen: SocketAddr) -> Result<(), Failed> {
     ))
 }
 
+/// This server works with this data now, whoever has started it. The next update wants to know.
+fn note_success(dir: &Path) {
+    let noted = otc_store::Db::forget_copies(&dir.join("otcenter.db"));
+    #[cfg(windows)]
+    let noted = crate::previous::note_last(dir, noted);
+    if let Err(e) = noted {
+        tracing::warn!("cannot note that this version works: {e}");
+    }
+}
+
+/// The program that Windows starts as the server, with a colon before it.
+fn registered() -> String {
+    #[cfg(windows)]
+    if let Ok(Some((program, _))) = otc_service::command(otc_service::SERVER) {
+        return format!(": {}", program.display());
+    }
+    String::new()
+}
+
+/// Why the data cannot be opened, with what a person can do about it.
+pub fn unopened(dir: &Path, e: impl Into<Box<dyn std::error::Error>>) -> Failed {
+    let at = dir.join("otcenter.db");
+    let at = at.display();
+    let e = e.into();
+    match e.downcast_ref() {
+        Some(StoreError::NotFound("database")) => Failed::new(
+            Failed::OTHER,
+            format!("{at} yok. Veri klasörünü --data ile verin."),
+            format!("There is no {at}. Name the data folder with --data."),
+        ),
+        Some(StoreError::Conflict("database_from_earlier_version")) => {
+            let program = registered();
+            Failed::new(
+                Failed::OTHER,
+                format!(
+                    "{at} önceki bir sürümün biçiminde. Sunucu hâlâ o sürüm olabilir, bu yüzden hiçbir şey değiştirilmedi. Komutu sunucunun çalıştırdığı programla verin{program}"
+                ),
+                format!(
+                    "{at} still has the format of an earlier version. The server may still be that one, so nothing was changed. Give the command with the program that the server runs{program}"
+                ),
+            )
+        }
+        Some(StoreError::Conflict("database_missing")) => Failed::new(
+            Failed::OTHER,
+            format!(
+                "{at} yok, ama yanında kopyaları duruyor. Boş bir veritabanıyla başlamak yerine duruldu. Kopyalardan birine (otcenter.db.v ve sayı) bu adı verin; gerçekten baştan başlamak istiyorsanız kopyaları başka bir klasöre taşıyın."
+            ),
+            format!(
+                "{at} is missing, but copies of it lie there. OTCenter does not begin with an empty one instead. Give this name to one of the copies (otcenter.db.v and a number), or move them to another folder if you really want to begin anew."
+            ),
+        ),
+        Some(StoreError::Conflict("database_from_newer_version")) => Failed::new(
+            Failed::OTHER,
+            format!(
+                "{at} ile OTCenter'ın daha yeni bir sürümü çalışmış; bu sürüm onu açamaz. Yeni sürümü kurun."
+            ),
+            format!(
+                "A newer version of OTCenter has worked with {at}, and this one cannot open it. Install the newer version."
+            ),
+        ),
+        _ => Failed::other(e),
+    }
+}
+
 /// Runs the server until `stop`. `ready` learns the address when people can use it. The lock
 /// comes back at the end: work that cannot be interrupted may still write for a moment, so it
 /// has to be held until the runtime has ended.
@@ -93,8 +159,14 @@ pub async fn serve(
     let alone = DataLock::take(&dir)?;
     // Before the database is opened: a server that nobody can reach must not begin to work.
     let taken = |e: std::io::Error| {
+        // Windows also keeps ports for itself and then refuses them.
+        let is_taken = matches!(e.kind(), ErrorKind::AddrInUse | ErrorKind::PermissionDenied);
         Failed::new(
-            Failed::OTHER,
+            if is_taken {
+                Failed::ADDRESS
+            } else {
+                Failed::OTHER
+            },
             format!("{listen} adresi açılamadı; başka bir program kullanıyor olabilir: {e}"),
             format!("Cannot open {listen}; another program may be using it: {e}"),
         )
@@ -102,9 +174,10 @@ pub async fn serve(
     let listener = TcpListener::bind(listen).await.map_err(taken)?;
     let address = listener.local_addr()?;
     let loads = LoadPace::default();
+    let data = dir.clone();
     let config = Config { dir, loads };
     let app = App::open_from(config, chosen_cards(), UpdateAccess::default()).await;
-    let app = app.map_err(Failed::other)?;
+    let app = app.map_err(|e| unopened(&data, e))?;
     app.start().await;
 
     let (end, ended) = oneshot::channel::<()>();
@@ -119,6 +192,7 @@ pub async fn serve(
     let mut served = tokio::spawn(served.into_future());
     tracing::info!("OTCenter is ready at http://{address}");
     ready(address);
+    tokio::task::spawn_blocking(move || note_success(&data));
     tokio::select! {
         failed = &mut served => {
             failed??;
@@ -150,5 +224,28 @@ mod tests {
         assert!(e.text.contains("\nAnother OTCenter"), "{e}");
         drop(first);
         DataLock::take(&inner).unwrap();
+    }
+
+    #[test]
+    fn a_person_learns_what_to_do_about_a_database_that_is_refused() {
+        let of = |code| unopened(Path::new("data"), StoreError::Conflict(code)).text;
+        for (code, says) in [
+            (
+                "database_missing",
+                ["Kopyalardan birine", "one of the copies"],
+            ),
+            (
+                "database_from_newer_version",
+                ["Yeni sürümü kurun", "Install the newer"],
+            ),
+            (
+                "database_from_earlier_version",
+                ["sunucunun çalıştırdığı", "the program that the server runs"],
+            ),
+        ] {
+            let text = of(code);
+            assert!(says.iter().all(|word| text.contains(word)), "{text}");
+        }
+        assert!(of("something else").contains("something else"));
     }
 }

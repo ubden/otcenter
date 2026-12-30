@@ -171,7 +171,8 @@ async fn refused_logins_say_why() {
     }
 
     sim.switch_off();
-    until("the port is closed", || sim.device.clients() == 0).await;
+    let is_free = || std::net::TcpListener::bind(sim.addr).is_ok();
+    until("the port is closed", is_free).await;
     match connect(&target(&sim, Some(PASSWORD))).await {
         Err(VncError::Unreachable(e)) => {
             assert_eq!(e.kind(), std::io::ErrorKind::ConnectionRefused)

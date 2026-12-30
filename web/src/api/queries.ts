@@ -1,5 +1,5 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useI18n } from '../i18n'
 import { ApiError, api } from './client'
 import { indexed } from './indexed'
@@ -36,9 +36,17 @@ import type {
 
 export { type Entry, familyName, fullName } from './names'
 
+/**
+ * The server is in the plant, often on this very computer. What the browser says about the network, for
+ * instance that the cable is out, does not count: the server is asked all the same.
+ */
+const networkMode = 'always'
+
 export const queryClient = new QueryClient({
   defaultOptions: {
+    mutations: { networkMode },
     queries: {
+      networkMode,
       staleTime: 30_000,
       refetchOnWindowFocus: false,
       retry: (count, e) => count < 2 && e instanceof ApiError && (e.status === 0 || e.status >= 500),
@@ -98,6 +106,14 @@ export const useStatus = (id: string | undefined) =>
     queryFn: loadStatuses,
     select: (list) => list.find((s) => s.device_id === id) ?? null,
   }).data ?? undefined
+/**
+ * What `choose` makes of the states of all devices. Who asks for it is drawn again only when that is
+ * something else, so it should answer with the same objects as long as it can.
+ */
+export const useOfStatuses = <T>(choose: (statuses: Map<string, DeviceStatus>) => T): T | undefined => {
+  const select = useCallback((list: DeviceStatus[]) => choose(statusIndex(list)), [choose])
+  return useQuery<DeviceStatus[], Error, T>({ queryKey: ['status'], queryFn: loadStatuses, select }).data
+}
 
 /** The ways to devices that are lost now, named as in the events about them. */
 export const useLostWays = () => useQuery({ queryKey: ['ways'], queryFn: load<string[]>('/ways') })

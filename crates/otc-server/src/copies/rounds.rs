@@ -37,7 +37,8 @@ async fn round(app: &App) -> ApiResult<()> {
         if t.is_late(now) && t.alarm_at.is_none() {
             alarm(app, &t).await?;
         }
-        if app.jobs.is_active(&key_of(&t.id)) {
+        // After an update this has its turn all the same.
+        if app.jobs.is_closed() || app.jobs.is_active(&key_of(&t.id)) {
             continue;
         }
         let task = due(&t, last_daily(&clock, t.daily_at), now);

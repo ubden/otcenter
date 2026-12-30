@@ -251,6 +251,21 @@ function lasting(x: Incident, { status: s, copies, ways }: Present): Ending {
 /** The same thing happening to the same device again and again, newest first. */
 export type Group = [Incident, ...Incident[]]
 
+/** Whether two lines are about the same. After news every incident is a new object, and most say what they said before. */
+export const isSame = (a: Group, b: Group) =>
+  a.length === b.length &&
+  a.every((x, i) => {
+    const y = b[i]!
+    return (
+      x.event.id === y.event.id &&
+      x.event.acknowledged_at === y.event.acknowledged_at &&
+      x.open === y.open &&
+      x.from === y.from &&
+      x.to === y.to &&
+      x.blind === y.blind
+    )
+  })
+
 /**
  * What is known now about each incident of a line, as one text that stays the same as long as the
  * line would say the same. So a list asks once, and draws only the lines that changed.

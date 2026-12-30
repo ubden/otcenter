@@ -1,7 +1,7 @@
 //! Where a folder or a program really is, and who else could put another one in its place.
 
 use std::{
-    ffi::OsString,
+    ffi::{OsStr, OsString},
     fs::{self, File},
     io,
     os::windows::{
@@ -30,8 +30,12 @@ use windows_sys::{
     core::GUID,
 };
 
-use crate::access::{
-    Descriptor, checked, folder_list, list_on, own_sid, owner, text_of, until_zero, wide,
+use crate::{
+    PREVIOUS,
+    access::{
+        Descriptor, checked, folder_list, list_on, own_sid, owner, text_of, until_zero, wide,
+    },
+    warn,
 };
 
 /// A folder that stays where it is for as long as this lives: Windows neither renames it nor
@@ -155,19 +159,31 @@ fn is_below(path: &Path, dir: &Path) -> bool {
     lower(path).starts_with(lower(dir))
 }
 
+/// The folder of the installation that a program belongs to. The programs from before an update
+/// lie in a folder in it, and the services run from there while the others are replaced.
+pub fn home(program: &Path) -> Option<&Path> {
+    let folder = program.parent()?;
+    let is_previous = |name: &OsStr| name.eq_ignore_ascii_case(PREVIOUS);
+    match folder.file_name().is_some_and(is_previous) {
+        true => folder.parent(),
+        false => Some(folder),
+    }
+}
+
 /// Whoever can change the program gets the rights of the service, and its account cannot open
 /// the folders of a person.
 pub fn warn_about_place(program: &Path) {
     if in_program_files(program).is_none() {
-        eprintln!(
-            "Uyarı: {} \"Program Files\" altında değil. Bu dosyayı değiştirebilen herkes hizmetin haklarını alır; \
-             bir kullanıcının klasöründeki programı ise hizmet açamayabilir.",
-            program.display()
-        );
-        eprintln!(
-            "Warning: {} is not below \"Program Files\". Whoever can change this file gets the rights of the service, \
-             and the service may be unable to open a program in the folder of a person.",
-            program.display()
+        let at = program.display();
+        warn(
+            format_args!(
+                "Uyarı: {at} \"Program Files\" altında değil. Bu dosyayı değiştirebilen herkes hizmetin haklarını alır; \
+                 bir kullanıcının klasöründeki programı ise hizmet açamayabilir."
+            ),
+            format_args!(
+                "Warning: {at} is not below \"Program Files\". Whoever can change this file gets the rights of the service, \
+                 and the service may be unable to open a program in the folder of a person."
+            ),
         );
     }
 }
@@ -236,6 +252,15 @@ mod tests {
 
     fn same(a: &Path, b: &Path) -> bool {
         fs::canonicalize(a).unwrap() == fs::canonicalize(b).unwrap()
+    }
+
+    #[test]
+    fn the_programs_from_before_belong_to_the_same_installation() {
+        let get = |program: &str| home(Path::new(program)).map(Path::to_owned);
+        let app = Some(PathBuf::from(r"C:\Program Files\OTCenter"));
+        assert_eq!(get(r"C:\Program Files\OTCenter\otcenter.exe"), app);
+        assert_eq!(get(r"C:\Program Files\OTCenter\Previous\otcenter.exe"), app);
+        assert_eq!(get(r"C:\"), None);
     }
 
     #[test]

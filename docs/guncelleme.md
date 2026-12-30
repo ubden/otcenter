@@ -26,11 +26,11 @@ Sunucu açıldıktan 2 ile 10 dakika sonra, ardından yaklaşık günde bir sora
 
 1. Boş yere bakılır: kurulum dosyasının boyu, veritabanının boyu ve 512 MB. Yeni sürüm veritabanının biçimini değiştirmeden önce bir kopyasını yazar; ona yer yoksa geri dönüş de olmaz. Kurulum başlamadan hemen önce bir kez daha bakılır, çünkü dosya günler önce inmiş olabilir.
 2. Dosya `<veri klasörü>/updates` içine `.part` adıyla iner, inerken özeti çıkarılır. İmzalı bildirimdekinden tek bayt uzunsa indirme orada kesilir. Aynıysa asıl adını alır, değilse silinir.
-3. Önemli işlerin bitmesi beklenir: yedek alma, panel verisi alma, geri dönüş (`job`), hafıza kartı (`card`), birinin kumanda ettiği panel ekranı (`screen`), karta program yükleme (`load`). İkinci kopya beklenmez, çünkü sunucuyla birlikte durur ve kaldığı yerden sürer. Buraya kadar yönetici durdurabilir.
+3. Önemli işlerin bitmesi beklenir: yedek alma, panel verisi alma, geri dönüş (`job`), hafıza kartı (`card`), birinin kumanda ettiği panel ekranı (`screen`), karta program yükleme (`load`). İkinci kopya beklenmez, çünkü sunucuyla birlikte durur ve kaldığı yerden sürer. Buraya kadar yönetici durdurabilir. Kurulum başladığı anda yeni iş kabul edilmez: elle istenen yedek, kopya, kart işi, yükleme ve panel kumandası `update_installing` ile geri çevrilir, kendiliğinden başlayan işler bekler. Kurulum olmazsa hepsi yeniden açılır.
 4. İstenen kurulum veritabanına yazılır ve dosya `OTCenterCard` hizmetine verilir. O hizmet sunucuya inanmaz, her şeyi kendisi yeniden denetler (aşağıda).
-5. Sunucu yeniden açılınca kendi sürümünü istenenle karşılaştırır ve `update.done` ya da `update.failed` olayını bir kez yazar.
+5. Sunucu yeniden açılınca kendi sürümünü istenenle karşılaştırır ve `update.done` ya da `update.failed` olayını bir kez yazar. Kurulum hâlâ açıksa olmadığını söylemek için onun kapanmasını bekler.
 
-Kendiliğinden kurma seçilen saatte başlar ve en geç iki saat içinde başlayabilmelidir; olmazsa ertesi gün yeniden denenir. Günlük denetim açıksa o saatte GitHub'a bir kez daha sorulur: arada geri çekilen bir sürüm kurulmaz, GitHub yanıt vermezse o gece kurulum yapılmaz. Ağ, disk veya süren bir iş yüzünden olmayan kurulum da ertesi gün denenir. **Dosyası yanlış çıkan veya kurulup da çalışmayan sürüm kendiliğinden bir daha denenmez**; onu yalnızca bir yönetici yeniden isteyebilir. Kurulduktan sonra yerine yine eski sürüm açılırsa da böyledir, biri elle geri dönmüş olsa bile. Bekleme sırasında bilgisayar kapanırsa kurulum unutulur, kimsenin haberi olmadan sonradan başlamaz.
+Kendiliğinden kurma seçilen saatte başlar ve en geç iki saat içinde başlayabilmelidir; olmazsa ertesi gün yeniden denenir. Günlük denetim açıksa o saatte GitHub'a bir kez daha sorulur: arada geri çekilen bir sürüm kurulmaz, GitHub yanıt vermezse o gece kurulum yapılmaz. Ağ, disk veya süren bir iş yüzünden olmayan kurulum da ertesi gün denenir. Yetkili hizmet yanıt vermezse üç gece daha beklenir, dördüncüde sürümden vazgeçilir ve olay yazılır (`update_helper_gone`); elle istenen denemeler bu sayıya girmez. **Dosyası yanlış çıkan veya kurulup da çalışmayan sürüm kendiliğinden bir daha denenmez**; onu yalnızca bir yönetici yeniden isteyebilir. Kurulduktan sonra yerine yine eski sürüm açılırsa da böyledir, biri elle geri dönmüş olsa bile. Bekleme sırasında bilgisayar kapanırsa kurulum unutulur, kimsenin haberi olmadan sonradan başlamaz.
 
 Kişilerin istediği her şey denetim izine yazılır: `update.check`, `update.install`, `update.stop`, `update.settings`.
 
@@ -50,12 +50,30 @@ Kurulumun günlüğü `C:\Program Files\OTCenter\update\setup.log` dosyasıdır;
 
 Kurulum dosyası (`installer/otcenter.iss`) elle de çalıştırılsa aynı yolu izler:
 
-1. Kurulu programlar `C:\Program Files\OTCenter\previous` klasörüne kopyalanır. Kopya alınamazsa hiçbir şey değişmez.
-2. Hizmetler durur, dosyalar değişir. Kurulum bu sırada kesilirse önceki dosyalar geri konur ve sunucu yeniden başlar.
-3. Yeni program `service install --earlier …\previous\otcenter.exe` ile hizmeti kurar. Sunucu başlamazsa veritabanının önceki hâlini geri koyar ve hizmeti önceki programla kaydeder.
-4. Kurulum önceki dosyaları yerine koyar, hizmeti oradan kurar, Windows'un listesindeki sürümü düzeltir ve **11** koduyla biter. Sunucu hiç çalışmıyorsa kod **10** olur.
+1. `service keep`: kurulu programlar `C:\Program Files\OTCenter\previous` klasörüne kopyalanır. Kopya alınamazsa hiçbir şey değişmez. Kurulu program hiç çalışmamışsa eldeki iyi kopya olduğu gibi kalır.
+2. `service guard`: bir bekçi kurulumun bitmesini beklemeye başlar.
+3. Hizmetler durur. `service hold` ikisini de `previous` içindeki kopyalara bağlar, sonra dosyalar değişir.
+4. Yeni dosyalar diske indirilir ve yeni program `service install` ile hizmeti kaydeder. Sunucu başlamazsa veritabanının önceki hâlini geri koyar ve hizmeti yeniden kopyaya bağlar.
+5. O zaman `service put-back` önceki dosyaları yerine koyar, kurulum hizmeti oradan kurar, Windows'un listesindeki sürümü kopyanın kendi sürümüne göre düzeltir ve **11** koduyla biter. Dosyalar yerine konamazsa önceki sunucu `previous` içinden çalışır. Sunucu hiç çalışmıyorsa kod **10** olur.
 
-Geri dönülmeyen durumlar: veritabanı yeni biçime geçmiş ve önceki hâli geri konamamışsa yeni program kurulu kalır, çünkü eskisi o veritabanını açamaz. Yeni sunucu düzgün başlayıp sonradan bozulursa ya da kurulumun ortasında elektrik kesilirse geri dönüş kendiliğinden olmaz; önceki programlar `previous` içinde durur.
+Yarıda kalırsa:
+
+| Ne oldu | Ne olur |
+|---|---|
+| Dosyalar değişirken elektrik kesildi | Windows açılınca önceki sürümü `previous` içinden başlatır |
+| Kurulum zorla kapatıldı | Bekçi, durmuş sunucuyu hemen yeniden başlatır |
+| Yeni program kaydedildikten sonra kesildi (elektrik ya da zorla kapatma) ve o program çalışmıyor | Bekçi en az 5 dakika başlatmayı dener, sonra önceki programı ve veritabanını geri koyar |
+| Aynı anda kesildi, ama yeni program çalışıyor | Bekçi kart yardımcısının yenisini de kaydeder, güncelleme tamamlanmış olur |
+| Kurulumdan vazgeçildi ya da dosya kopyalanamadı | Önceki dosyalar geri konur, sunucu başlar |
+| `previous` içindeki yeni kopyayı virüs koruması sildi | Dönüş yolu olmadığı için kurulum başlamaz, sunucu yeniden başlar |
+
+Dosyalar değişirken kesildiyse sunucu `previous` içinden çalışmayı sürdürür. Kesilen bir sürüm kendiliğinden bir daha denenmez. Güncellemeyi yeniden istemek ya da kurulum dosyasını çalıştırmak programları yerine koyar; iyi kopya o sırada korunur.
+
+Geri dönülmeyen durumlar: veritabanı yeni biçime geçmiş ve önceki hâli geri konamamışsa yeni program kurulu kalır, çünkü eskisi o veritabanını açamaz. Yeni sunucu düzgün başlayıp sonradan bozulursa geri dönüş kendiliğinden olmaz; önceki programlar `previous` içinde durur. Sunucu yalnızca adresini başka bir program kullandığı için açılmıyorsa da dönülmez, çünkü önceki sürüm de açılamazdı; bekçi 20 dakika boyunca yeniden dener. Yeni program açılırken takılıp ne çalışır ne kapanırsa bekçi 3 saat sonra vazgeçer ve yeni program kayıtlı kalır.
+
+Elektrik kesintisinden sonra kendiliğinden dönüş kart yardımcısına (OTCenterCard) dayanır; o kurulu değilse kurulum dosyasını yeniden çalıştırmak gerekir. Veri klasörü o sırada yerinde değilse (örneğin diski takılı değilse) programlar değiştirilmez; bekçi 20 dakika boyunca, sonra da bilgisayarın her açılışında yeniden dener. Bu komutları bilmeyen çok eski bir kurulum hiç güncellenmez: kurulum dosyası önce onun kaldırılmasını ister, veriler kalır.
+
+Kurulumu başlatan kişinin oturumu kapanırsa bekçi de kapanabilir; sunucu o zaman bilgisayar yeniden başlayınca açılır.
 
 `/UPDATE` seçeneğini yalnızca yetkili hizmet kullanır. Kurulum o zaman kimsenin görmediği bir oturumda çalışır, bu yüzden açık OTCenter penceresini ve köprüyü kapatmaz: programlarının adını değiştirip `previous` içine alır. Açık pencere yeni sunucuyla sürer, kapatılıp açılınca kendisi de yenilenir.
 

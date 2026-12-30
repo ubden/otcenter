@@ -45,15 +45,16 @@ export function markOf(t: CopyTarget): Shown {
   return t.state === 'new' ? 'unknown' : 'ok'
 }
 
+const HELP: Record<string, Key> = {
+  copy_denied: 'copy_help_denied',
+  copy_full: 'copy_help_full',
+  copy_no_key: 'copy_help_key',
+  copy_other_writer: 'copy_help_writer',
+}
+
 /** What helps against an error, where its own sentence does not say all of it. */
 export const helpOf = (t: CopyTarget, code = t.error_code): Key | undefined =>
-  code === 'copy_unreachable'
-    ? `copy_help_${kindOf(t)}`
-    : code === 'copy_denied'
-      ? 'copy_help_denied'
-      : code === 'copy_full'
-        ? 'copy_help_full'
-        : undefined
+  code === 'copy_unreachable' ? `copy_help_${kindOf(t)}` : HELP[code ?? '']
 
 /** Less than a tenth is free, or not even as much as the copy takes. */
 export const isTight = ({ free, total, bytes }: CopyTarget) =>

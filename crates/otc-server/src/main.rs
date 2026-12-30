@@ -72,10 +72,6 @@ enum ServiceCommand {
         /// A backup folder outside the data folder that the service has to reach.
         #[arg(long)]
         backups: Option<PathBuf>,
-        /// Where the program of the installed service lies now. The setup moves it there to make
-        /// room for this one, and it is used again when this one does not start.
-        #[arg(long)]
-        earlier: Option<PathBuf>,
     },
     /// Stop and remove the service. The data stays.
     Remove,
@@ -84,12 +80,40 @@ enum ServiceCommand {
     /// Show the backup folder that is chosen in the settings, and nothing else. The setup gives
     /// it to the helper for memory cards.
     Backups,
+    /// For the setup, before an update: copy the programs that work.
+    #[command(hide = true)]
+    Keep,
+    /// For the setup, while programs are replaced: let Windows start the copies.
+    #[command(hide = true)]
+    Hold {
+        /// Clear the place of this program, although it may still be open.
+        #[arg(long)]
+        aside: Vec<String>,
+    },
+    /// For the setup, after an update that has failed: bring the copies back.
+    #[command(hide = true)]
+    PutBack,
+    /// For the guard of an update, when the setup is gone and the new server does not come up.
+    /// Setups of later versions still call this program with all four of these.
+    #[command(hide = true)]
+    Recover,
     /// Started by Windows.
     #[command(hide = true)]
     Run {
         #[arg(long, default_value = LISTEN)]
         listen: SocketAddr,
     },
+}
+
+#[cfg(windows)]
+impl ServiceCommand {
+    /// Whether this looks after the service that is installed, and never after another folder.
+    fn is_about_installed(&self) -> bool {
+        matches!(
+            self,
+            Self::Keep | Self::Hold { .. } | Self::PutBack | Self::Recover
+        )
+    }
 }
 
 fn default_data_dir() -> PathBuf {
@@ -220,6 +244,9 @@ async fn bring_back(
                 }
                 println!("OTCenter'ı başlatın ve eskisi gibi giriş yapın.");
                 println!("Start OTCenter and log in as before.");
+                // From now on the data is that of this version.
+                #[cfg(windows)]
+                otc_server::note_last(&app.dir, Ok(()))?;
                 #[cfg(windows)]
                 let_services_in(&app).await?;
                 return Ok(());
@@ -244,6 +271,12 @@ fn carry_out(cli: Cli) -> Result<(), Failed> {
     let given = cli.data.map(std::path::absolute).transpose()?;
     #[cfg(windows)]
     let given = match &cli.command {
+        // A variable of the computer may name another folder.
+        Some(Command::Service(command)) if command.is_about_installed() => {
+            otc_server::installed_option("--data")?
+                .map(PathBuf::from)
+                .or(given)
+        }
         // Another server beside the service has a folder of its own.
         None | Some(Command::Run { .. }) => given,
         // What was chosen at the installation stays until somebody says otherwise.
@@ -275,18 +308,14 @@ fn carry_out(cli: Cli) -> Result<(), Failed> {
 #[cfg(windows)]
 fn service(command: ServiceCommand, dir: PathBuf) -> Result<(), Failed> {
     match command {
-        ServiceCommand::Install {
-            listen,
-            backups,
-            earlier,
-        } => {
+        ServiceCommand::Install { listen, backups } => {
             let before = || {
                 let before = otc_server::installed_option("--listen")?;
                 let before = before.and_then(|a| a.to_str()?.parse().ok());
                 Ok::<SocketAddr, Failed>(before.unwrap_or(LISTEN.parse()?))
             };
             let listen = listen.map_or_else(before, Ok)?;
-            otc_server::install_service(&dir, listen, backups, earlier)
+            otc_server::install_service(&dir, listen, backups)
         }
         ServiceCommand::Remove => otc_server::remove_service(&dir),
         ServiceCommand::Status => otc_server::service_status(),
@@ -294,6 +323,10 @@ fn service(command: ServiceCommand, dir: PathBuf) -> Result<(), Failed> {
             println!("{}", backup_folder(&dir)?.display());
             Ok(())
         }
+        ServiceCommand::Keep => otc_server::keep_programs(&dir),
+        ServiceCommand::Hold { aside } => otc_server::hold_programs(&dir, &aside),
+        ServiceCommand::PutBack => otc_server::put_back_programs(&dir),
+        ServiceCommand::Recover => otc_server::recover(&dir),
         ServiceCommand::Run { listen } => otc_server::run_service(dir, listen),
     }
 }
@@ -322,7 +355,8 @@ async fn work(command: Command, dir: PathBuf) -> Result<Option<DataLock>, Failed
         Command::Service(_) => unreachable!("carried out before"),
         // Safe beside a running server: it asks the database for the password every time.
         Command::ResetPassword { username } => {
-            let db = store::Db::open(&dir.join("otcenter.db"))?;
+            let db = store::Db::open_as_it_is(&dir.join("otcenter.db"));
+            let db = db.map_err(|e| otc_server::unopened(&dir, e))?;
             let password = read_line("New password")?;
             db.run_blocking(|c| {
                 let user = store::users(c)?
@@ -357,6 +391,11 @@ async fn work(command: Command, dir: PathBuf) -> Result<Option<DataLock>, Failed
         } => {
             // A running server would go on with the data that is replaced.
             let alone = DataLock::take(&dir)?;
+            // Another version may be at home there, so this comes before the schema is raised.
+            let is_set_up = store::Db::is_set_up(&dir.join("otcenter.db"));
+            if is_set_up.map_err(|e| otc_server::unopened(&dir, e))? {
+                return Err(Failed::other("already_set_up"));
+            }
             let password = match user.is_empty() {
                 true => String::new(),
                 false => read_line("Password of the account")?,

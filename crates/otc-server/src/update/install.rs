@@ -42,8 +42,13 @@ const GIVEN_UP: &str = "update.given_up";
 const FOLDER: &str = "updates";
 /// Stays free beside the setup and a copy of the database: Windows unpacks the setup.
 const RESERVE: u64 = 512 << 20;
+/// A helper that does not answer may do so after the computer was restarted. After so many
+/// nights somebody has to look at it.
+const NIGHTS: u32 = 3;
 /// How often the page learns how far a download is.
 const PROGRESS: Duration = Duration::from_secs(1);
+/// Between two looks whether a setup is still open.
+const LOOK: Duration = Duration::from_secs(1);
 
 /// The last installation that was asked for. It is written down before the setup begins,
 /// because this program does not see how that ends.
@@ -56,6 +61,9 @@ pub struct Asked {
     pub by: Option<String>,
     /// The helper has it, so the next start tells how it went.
     pub handed_over: bool,
+    /// Nights in a row in which the helper did not answer.
+    #[serde(default)]
+    pub nights: u32,
     pub end: Option<End>,
 }
 
@@ -72,6 +80,23 @@ impl Asked {
 
     fn save(&self, c: &Connection) -> StoreResult<()> {
         set_setting(c, ASKED, self)
+    }
+
+    /// Any other end shows that the helper was there, or that nobody has asked it.
+    fn silent_nights(&self) -> u32 {
+        let code = self.end.as_ref().and_then(|end| end.code.as_deref());
+        match code {
+            Some(Trouble::HELPER) => self.nights,
+            _ => 0,
+        }
+    }
+
+    /// Whether `own` is the version that was asked for, or a later one.
+    fn is_reached_by(&self, own: &str) -> bool {
+        match (own.parse::<Version>(), self.to.parse::<Version>()) {
+            (Ok(own), Ok(to)) => own >= to,
+            _ => own == self.to,
+        }
     }
 
     fn failed(&mut self, code: &str) {
@@ -122,19 +147,17 @@ fn tidy(dir: &Path, keep: Option<&str>) {
 
 /// The first thing after a start: how did the installation go that was asked for before it?
 pub async fn look_back(app: &App) -> StoreResult<()> {
-    let own = app.updates.access.version.clone();
-    let events = app.db.run(move |c| {
-        let tx = c.transaction()?;
-        let Some(mut asked) = Asked::load(&tx)? else {
-            return Ok(None);
-        };
-        let event = conclude(&tx, &mut asked, &own)?;
-        asked.save(&tx)?;
-        tx.commit()?;
-        Ok(event)
-    });
-    if let Some(event) = events.await? {
-        app.publish(Live::Event(event));
+    if let Some(asked) = tell(app, None).await? {
+        let app = app.clone();
+        tokio::spawn(async move {
+            // A setup that works stops this server before its own end.
+            while app.updates.access.installer.is_at_work() {
+                sleep(LOOK).await;
+            }
+            if let Err(e) = tell(&app, Some(asked)).await {
+                tracing::error!("cannot tell how the last update went: {e}");
+            }
+        });
     }
     let at = app.updates.repository.clone();
     let seen = app.db.run(|c| super::check::Seen::load(c)).await?;
@@ -144,11 +167,38 @@ pub async fn look_back(app: &App) -> StoreResult<()> {
     Ok(())
 }
 
+/// Tells how it went. As long as the setup is at work nobody knows that: after a crash Windows
+/// may start this server once more right in the middle of it. Then it returns what was asked
+/// for, and nothing is told before that setup has `ended`.
+async fn tell(app: &App, ended: Option<Asked>) -> StoreResult<Option<Asked>> {
+    let own = app.updates.access.version.clone();
+    let is_at_work = ended.is_none() && app.updates.access.installer.is_at_work();
+    let told = app.db.run(move |c| {
+        let tx = c.transaction()?;
+        let asked = Asked::load(&tx)?;
+        // Somebody may have asked for another one meanwhile.
+        let Some(mut asked) = asked.filter(|now| ended.is_none_or(|before| before == *now)) else {
+            return Ok((None, None));
+        };
+        let is_open = asked.handed_over && asked.end.is_none() && !asked.is_reached_by(&own);
+        if is_at_work && is_open {
+            return Ok((None, Some(asked)));
+        }
+        let event = conclude(&tx, &mut asked, &own)?;
+        asked.save(&tx)?;
+        tx.commit()?;
+        Ok((event, None))
+    });
+    let (event, waits) = told.await?;
+    if let Some(event) = event {
+        app.publish(Live::Event(event));
+        app.publish(Live::Update);
+    }
+    Ok(waits)
+}
+
 fn conclude(c: &Connection, asked: &mut Asked, own: &str) -> StoreResult<Option<Event>> {
-    let is_there = match (own.parse::<Version>(), asked.to.parse::<Version>()) {
-        (Ok(own), Ok(to)) => own >= to,
-        _ => own == asked.to,
-    };
+    let is_there = asked.is_reached_by(own);
     let was_done = matches!(&asked.end, Some(end) if end.ok);
     if was_done && !is_there {
         // The setup or a person has gone back to an earlier program. Without this the next
@@ -229,6 +279,7 @@ pub async fn install(
         at: now_ms(),
         by: by.map(Into::into),
         handed_over: false,
+        nights: 0,
         end: None,
     };
     let app = app.clone();
@@ -251,20 +302,21 @@ pub async fn install(
                 stop: stop.clone(),
             });
         }
-        let new = asked.clone();
+        let mut new = asked;
         let stored = app.db.run(move |c| {
             let tx = c.transaction()?;
             let before = Asked::load(&tx)?.filter(|b| b.to == new.to);
+            new.nights = before.as_ref().map_or(0, Asked::silent_nights);
             new.save(&tx)?;
             if let Some(by) = &new.by {
                 let detail = json!({ "from": new.from });
                 audit(&tx, by, "update.install", &new.to, detail)?;
             }
             tx.commit()?;
-            Ok(before.and_then(|b| b.end?.code))
+            Ok((new, before.and_then(|b| b.end?.code)))
         });
-        let before = match stored.await {
-            Ok(before) => before,
+        let (asked, before) = match stored.await {
+            Ok(stored) => stored,
             Err(e) => {
                 app.updates.now.lock().unwrap().work = None;
                 return Err(e.into());
@@ -308,7 +360,14 @@ pub async fn stop(app: &App, by: &str) -> ApiResult<()> {
 }
 
 async fn carry_out(app: App, mut order: Order) {
-    let Err(trouble) = steps(&app, &mut order).await;
+    let Err(mut trouble) = steps(&app, &mut order).await;
+    // Whoever asks by hand sees at once that there was no answer.
+    if trouble.code == Trouble::HELPER && order.asked.by.is_none() {
+        order.asked.nights += 1;
+        if order.asked.nights > NIGHTS {
+            trouble.code = Trouble::HELPER_GONE;
+        }
+    }
     let Trouble { code, text } = &trouble;
     let (asked, is_passing) = (&mut order.asked, trouble.is_passing());
     if !is_passing {
@@ -331,6 +390,7 @@ async fn carry_out(app: App, mut order: Order) {
         Ok(None) => {}
         Err(e) => tracing::error!("cannot store how the installation ended: {e}"),
     }
+    app.jobs.open();
     app.updates.now.lock().unwrap().work = None;
     app.publish(Live::Update);
 }
@@ -364,12 +424,21 @@ async fn steps(app: &App, order: &mut Order) -> Result<Infallible, Trouble> {
     ))
 }
 
-/// Waits until nothing runs that must not be interrupted. After that nobody can stop it.
+/// Waits until nothing runs that must not be interrupted. After that nobody can stop it, and
+/// nothing new begins until [`carry_out`] ends.
 async fn quiet(app: &App, until: Option<Instant>, stop: &CancellationToken) -> Result<(), Trouble> {
     let give_up = || Trouble::new(Trouble::WAITED, "important work did not end in time");
     let mut shown = None;
     loop {
-        let waits_for = busy(app).await?;
+        let mut waits_for = busy(app).await?;
+        if waits_for.is_empty() {
+            // Something can have begun since the look.
+            app.jobs.close();
+            waits_for = busy(app).await?;
+        }
+        if !waits_for.is_empty() {
+            app.jobs.open();
+        }
         if until.is_some_and(|until| Instant::now() > until) {
             return Err(give_up());
         }
@@ -539,6 +608,7 @@ mod tests {
             at: 1,
             by: Some("admin".into()),
             handed_over,
+            nights: 0,
             end: None,
         }
     }

@@ -13,6 +13,7 @@ use crate::{
     App,
     auth::{Admin, Operator, Viewer},
     error::ApiResult,
+    live::Live,
 };
 
 #[derive(Deserialize)]
@@ -39,9 +40,13 @@ pub async fn acknowledge(
     Operator(me): Operator,
     Json(ids): Json<Vec<i64>>,
 ) -> ApiResult<StatusCode> {
-    app.db
+    let marked = app
+        .db
         .run(move |c| acknowledge_events(c, &ids, &me.username))
         .await?;
+    if marked > 0 {
+        app.publish(Live::Seen);
+    }
     Ok(StatusCode::NO_CONTENT)
 }
 

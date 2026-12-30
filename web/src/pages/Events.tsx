@@ -6,10 +6,12 @@ import { useAddress } from '../ui/address'
 import { Button, Chip, Chips, Empty, ErrorNote, focusPage, Heading, Loading } from '../ui/base'
 import { PageHead } from '../ui/Shell'
 import { Band } from './events/Band'
-import { TOPICS, type Topic } from './events/incidents'
-import { loaded, waitingKey } from './events/loaded'
+import { type Incident, TOPICS, type Topic } from './events/incidents'
+import { isOf, loaded, waitingKey } from './events/loaded'
 import { Past } from './events/Past'
 import { PlaceSelect } from './events/PlaceSelect'
+import { reread } from './events/reread'
+import { useSeen } from './events/useSeen'
 import { Waiting } from './events/Waiting'
 import { within } from './factory/areas'
 import { jumpTo } from './log/jump'
@@ -43,14 +45,15 @@ export function EventsPage() {
     more,
     loading,
     older,
-  } = usePages(device ? `/events?device=${device}` : '/events', ['events', device || 'all'], PAGE, rowsOf)
+  } = usePages(device ? `/events?device=${device}` : '/events', ['events', device || 'all'], PAGE, rowsOf, reread)
 
   const { list: all, oldest, missing } = useMemo(() => loaded(pages ?? [], more), [pages, more])
   const here = useMemo(() => {
-    if (!area || !areas || !devices) return all
-    const inside = within(areas, area)
-    const ids = new Set(devices.filter((d) => inside.has(d.area_id)).map((d) => d.id))
-    return all.filter((x) => ids.has(x.event.device_id ?? ''))
+    if (!devices) return all
+    const inside = area && areas ? within(areas, area) : undefined
+    const isHere = isOf(inside ? devices.filter((d) => inside.has(d.area_id)) : devices)
+    // What is about no device belongs to the plant and to none of its areas.
+    return all.filter((x) => isHere(x.event) && (!inside || x.event.device_id))
   }, [all, area, areas, devices])
   const found = useMemo(
     () => here.filter((x) => (!topic || x.topic === topic) && (!waitingOnly || x.open)),
@@ -58,13 +61,20 @@ export function EventsPage() {
   )
   const waiting = useMemo(() => found.filter((x) => x.open), [found])
   const past = useMemo(() => found.filter((x) => !x.open), [found])
-  const open = here.filter((x) => x.open).length
+  const marks = useSeen()
+  // An answer from before the marking still brings what is on its way out.
+  const waits = (x: Incident) => x.open && !marks.leaving.has(x.event.id)
+  const open = here.filter(waits).length
 
+  // Also while the record of a device is on its way, so that the keyboard stays where the choice was made.
+  const place = devices && (
+    <PlaceSelect area={area} device={device} onChange={(to) => change({ bolum: '', cihaz: '', ...to })} />
+  )
   if (!events || !devices || !lib.ready) {
     const failed = (!events && error) || (!devices && devicesError) || (!lib.ready && lib.error)
     return (
       <>
-        <PageHead title={t('nav_events')} />
+        <PageHead title={t('nav_events')}>{place}</PageHead>
         {failed ? (
           <div className="px-5 sm:px-8">
             <ErrorNote error={failed} onRetry={retry} />
@@ -89,7 +99,7 @@ export function EventsPage() {
   return (
     <>
       <PageHead title={t('nav_events')} sub={t(waitingKey(open, missing), { n: open })}>
-        <PlaceSelect area={area} device={device} onChange={(place) => change({ bolum: '', cihaz: '', ...place })} />
+        {place}
       </PageHead>
       <div ref={box} className="flex flex-col gap-10 px-5 pb-16 sm:px-8">
         <div>
@@ -106,7 +116,7 @@ export function EventsPage() {
               <Chip
                 key={k}
                 on={k === topic}
-                count={here.filter((x) => x.topic === k && (!waitingOnly || x.open)).length}
+                count={here.filter((x) => x.topic === k && (!waitingOnly || waits(x))).length}
                 onClick={() => change({ tur: k === topic ? '' : k })}
               >
                 {t(`topic_${k}`)}
@@ -130,7 +140,7 @@ export function EventsPage() {
             </p>
           )}
         </div>
-        <Waiting list={waiting} filtered={filtered} missing={missing} />
+        <Waiting list={waiting} filtered={filtered} missing={missing} {...marks} />
         {!found.length && (
           <Button
             className="-mt-4 self-start"

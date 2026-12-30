@@ -1,5 +1,5 @@
 import { ArrowRight, Unplug } from 'lucide-react'
-import { type ReactNode, useMemo } from 'react'
+import { memo, type ReactNode, useMemo } from 'react'
 import { Link } from 'react-router'
 import {
   useAreas,
@@ -241,6 +241,26 @@ const KEPT_ORDER = Object.keys(KEPT) as Kept[]
 const keptOf = ({ at, failed, changed }: ReturnType<typeof backupOf>): Kept =>
   failed ? 'failed' : !at ? 'none' : changed === 'sure' ? 'changed' : changed ? 'maybe' : 'stored'
 
+/** A plant has hundreds of these, and what a device answers changes none of them. */
+const Field = memo(({ id, name, kept, few }: { id: string; name: string; kept: Kept; few: boolean }) => {
+  const { t } = useI18n()
+  const label = `${name}: ${t(`backup_state_${kept}`)}`
+  return (
+    <li className={few ? 'min-w-0 flex-1' : ''}>
+      <Link
+        to={`/cihaz/${id}?sekme=history`}
+        title={label}
+        aria-label={label}
+        className={cx(
+          'block transition-transform hover:-translate-y-0.5',
+          few ? 'h-9 rounded-[7px]' : 'size-3.5 rounded-[4px]',
+          KEPT[kept],
+        )}
+      />
+    </li>
+  )
+})
+
 /** One field per device: filled when its program is stored. */
 function Programs({ rows }: { rows: Row[] }) {
   const { t } = useI18n()
@@ -275,23 +295,9 @@ function Programs({ rows }: { rows: Row[] }) {
         <p className="max-w-xs pb-1 text-ink-2">{t('programs_p')}</p>
       </div>
       <ul className={cx('mt-5 flex', few ? 'gap-1' : 'flex-wrap gap-[3px]')}>
-        {list.map(({ d, kept }) => {
-          const label = `${d.name}: ${t(`backup_state_${kept}`)}`
-          return (
-            <li key={d.id} className={few ? 'min-w-0 flex-1' : ''}>
-              <Link
-                to={`/cihaz/${d.id}?sekme=history`}
-                title={label}
-                aria-label={label}
-                className={cx(
-                  'block transition-transform hover:-translate-y-0.5',
-                  few ? 'h-9 rounded-[7px]' : 'size-3.5 rounded-[4px]',
-                  KEPT[kept],
-                )}
-              />
-            </li>
-          )
-        })}
+        {list.map(({ d, kept }) => (
+          <Field key={d.id} id={d.id} name={d.name} kept={kept} few={few} />
+        ))}
       </ul>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-ink-2">
         {KEPT_ORDER.filter((s) => list.some((x) => x.kept === s)).map((s) => (

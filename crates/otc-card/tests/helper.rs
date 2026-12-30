@@ -4,7 +4,7 @@
 
 use std::{
     fs,
-    io::{BufRead, BufReader, Write},
+    io::{BufRead, BufReader, Read, Write},
     os::windows::fs::OpenOptionsExt,
     path::{Path, PathBuf},
     process::{Command, Stdio},
@@ -531,11 +531,28 @@ impl Plant {
                     seen.lock()
                         .unwrap()
                         .push((program.into(), content, could_change));
+                    // To start a program takes a busy computer longer than the helper looks at it.
                     if line == ITSELF {
-                        return (real.start)(program, log);
+                        let mut setup = (real.start)(program, log)?;
+                        wait("the setup ends", || setup.try_wait().unwrap().is_some());
+                        return Ok(setup);
                     }
                     let mut command = tokio::process::Command::new("cmd");
-                    command.args(["/c", line]).stdout(Stdio::null()).spawn()
+                    command.args(["/c", line]).stdout(Stdio::null());
+                    if line != ENDS {
+                        return command.spawn();
+                    }
+                    let pipes = command.stdin(Stdio::piped()).stdout(Stdio::piped());
+                    let mut setup = pipes.spawn()?;
+                    let input = setup.stdin.take().unwrap().into_owned_handle()?;
+                    let output = setup.stdout.take().unwrap().into_owned_handle()?;
+                    fs::File::from(output).read_exact(&mut [0])?;
+                    // It runs, and ends only when the helper already looks at it.
+                    thread::spawn(move || {
+                        thread::sleep(Duration::from_millis(300));
+                        drop(input);
+                    });
+                    Ok(setup)
                 }),
             })
         };
@@ -602,6 +619,8 @@ const SETUP: &[u8] = b"the setup";
 const ITSELF: &str = "";
 /// Longer than anybody looks whether it goes on.
 const WORKS: &str = "ping -n 5 127.0.0.1";
+/// Says that it is there, and ends when nobody can answer any more.
+const ENDS: &str = "echo up& set /p x=& exit 7";
 
 #[test]
 fn a_newer_setup_is_started_from_a_folder_of_its_own() {
@@ -657,7 +676,7 @@ fn a_newer_setup_is_started_from_a_folder_of_its_own() {
 
 #[test]
 fn a_setup_that_ends_at_once_was_no_update() {
-    let Some(p) = Plant::new(&[2], "exit 7") else {
+    let Some(p) = Plant::new(&[2], ENDS) else {
         return;
     };
     let (lines, ok) = p.update("0.3.0").rest();

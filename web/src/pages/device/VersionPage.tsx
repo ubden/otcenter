@@ -82,6 +82,14 @@ export function VersionPage() {
     go(`/cihaz/${id}/surum/${newId}?${next}`, { replace: true })
   }
 
+  /** The page goes away until another version is here, and the keyboard returns to where that one was chosen. */
+  const picked = useRef(false)
+  useEffect(() => {
+    if (!v || !picked.current) return
+    picked.current = false
+    document.querySelector<HTMLElement>('[data-side=newer] :is(button, select)')?.focus({ preventScroll: true })
+  }, [v?.id])
+
   const place = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => beginOf(place.current), [leaf?.item.path, leaf?.text])
 
@@ -144,7 +152,10 @@ export function VersionPage() {
           older={older}
           others={others}
           onOlder={(oldId) => compare(v.id, oldId)}
-          onNewer={(newId) => compare(newId, newId === older?.id ? v.id : older?.id)}
+          onNewer={(newId) => {
+            picked.current = true
+            compare(newId, newId === older?.id ? v.id : older?.id)
+          }}
           onSwap={() => older && compare(older.id, v.id)}
         />
         {steps.at !== undefined && <style>{`[data-change="${steps.at}"]::before { content: '' }`}</style>}

@@ -37,6 +37,9 @@ export const en: Record<Key, string> = {
   server_lost: 'Cannot reach the server, trying again',
   search_hint: 'Search devices, areas, models or addresses',
   search_empty: 'No results for “{q}”',
+  choice_n: '{n} {n|result|results}',
+  choice_version: 'Number, date or note',
+  choice_place: 'Area, device, asset tag or address',
   toasts: 'Notifications',
   toasts_more: '{n} more {n|event|events}',
   toast_program: 'Look at the program',
@@ -871,6 +874,7 @@ export const en: Record<Key, string> = {
   sd_reason_needed: 'Give a reason to take control',
   sd_no_vnc: 'VNC is not set up for this device',
   sd_stopped: 'The session was ended from OTCenter',
+  sd_update_installing: 'OTCenter is being updated. You can take control when the server is back in a moment.',
   sd_invalid_request: 'The request was not valid',
   sd_internal: 'Unexpected error on the server. Details are in its log.',
   tab_data: 'Recipes and logs',
@@ -1924,6 +1928,10 @@ export const en: Record<Key, string> = {
     'Give this user permission to read and write the folder. Without a user, the Windows account that OTCenter runs as is used.',
   copy_help_full:
     'Make room or move to a larger place. Card images take the most space. A disk formatted as FAT32 takes no file over 4 GB.',
+  copy_help_writer:
+    'Two computers cannot write to the same place. If the other one is right, switch this copy off here. If this computer is the right one, switch it off and on again; the other one then stops.',
+  copy_help_key:
+    'Create a new code under Settings > Recovery code. Otherwise it may not be possible to come back from this copy.',
   copy_same_h: 'On the same disk as the backups',
   copy_same_p: 'If the disk breaks, the backups and the copy are lost together. Choose another disk or a NAS.',
   copy_lost_h: '{n} {n|file is|files are} missing or damaged here and in the copy',
@@ -2261,9 +2269,9 @@ export const en: Record<Key, string> = {
   err_copy_source_held:
     'A file on this computer cannot be read now, so the copy is not complete. The other files have arrived. Another program may be using it, or reading it is not allowed. Detail: {detail}',
   err_copy_no_key:
-    'The recovery file of this computer is missing or damaged, so it was not sent to the copy. Create a new recovery code on the Settings page, otherwise it may not be possible to come back from this copy. Detail: {detail}',
+    'The recovery file of this computer is missing or damaged, so it was not sent to the copy. Detail: {detail}',
   err_copy_other_writer:
-    'Another OTCenter writes there now. Its computer and when it began: {detail}. Both must not write to the same place, so this computer has stopped. If the other one is right, switch this copy off here. If this computer is the right one, switch it off and on again; the other one then stops.',
+    'Another OTCenter writes there now, so this computer has stopped. The other computer and when it began: {detail}.',
   err_copy_off: 'This second copy is switched off. Switch it on first.',
   err_copy_busy: 'Work on this copy is going on. Wait for its end or stop it.',
   err_invalid_daily_at: 'The time must be between 00:00 and 23:59.',
@@ -2296,6 +2304,10 @@ export const en: Record<Key, string> = {
   err_update_interrupted: 'The server ended before the installation began. Nothing was changed.',
   err_update_card: 'The helper service is working with a memory card. Try again when that is done.',
   err_update_helper: 'The helper service that installs updates (OTCenterCard) did not answer.',
+  err_update_helper_gone:
+    'The helper service that installs updates (OTCenterCard) has not answered for days. Running the setup once by hand repairs it.',
+  err_update_installing:
+    'OTCenter is being updated, so nothing new can begin. Try again when the server is back in a moment.',
   err_update_helper_refused: 'The helper service (OTCenterCard) did not accept the installation. See the server log.',
   err_update_no_restart: 'The installation began but did not finish in time. The server runs with the earlier version.',
   err_update_not_installed: 'After the installation the earlier version started again.',

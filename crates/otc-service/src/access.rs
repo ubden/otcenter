@@ -168,6 +168,18 @@ fn is_link(path: &Path) -> io::Result<bool> {
     Ok(path.symlink_metadata()?.file_type().is_symlink())
 }
 
+/// Whether a file lies only here: it is no link, and has no other name somewhere else.
+pub fn is_only_here(file: &Path) -> io::Result<bool> {
+    let opened = fs::OpenOptions::new()
+        .access_mode(0)
+        .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(file)?;
+    let mut about = BY_HANDLE_FILE_INFORMATION::default();
+    // SAFETY: the file is open and the memory is ours.
+    checked(unsafe { GetFileInformationByHandle(opened.as_raw_handle(), &mut about) })?;
+    Ok(about.nNumberOfLinks == 1 && !opened.metadata()?.file_type().is_symlink())
+}
+
 /// A file that has another name somewhere else, below a folder. Its access list belongs to the
 /// other name as well: whoever may write here could get a program of Windows that way.
 fn shared_with_elsewhere(folder: &Path) -> io::Result<Option<PathBuf>> {
@@ -178,17 +190,8 @@ fn shared_with_elsewhere(folder: &Path) -> io::Result<Option<PathBuf>> {
             if let Some(found) = shared_with_elsewhere(&path)? {
                 return Ok(Some(found));
             }
-        } else if kind.is_file() {
-            let file = fs::OpenOptions::new()
-                .access_mode(0)
-                .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
-                .open(&path)?;
-            let mut about = BY_HANDLE_FILE_INFORMATION::default();
-            // SAFETY: the file is open and the memory is ours.
-            checked(unsafe { GetFileInformationByHandle(file.as_raw_handle(), &mut about) })?;
-            if about.nNumberOfLinks > 1 {
-                return Ok(Some(path));
-            }
+        } else if kind.is_file() && !is_only_here(&path)? {
+            return Ok(Some(path));
         }
     }
     Ok(None)

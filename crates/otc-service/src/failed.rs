@@ -17,6 +17,8 @@ impl Failed {
     pub const NOT_RUNNING: u8 = 6;
     /// The service did not start or stop in time, or ended at once.
     pub const NO_START: u8 = 7;
+    /// Another program has the address of the server.
+    pub const ADDRESS: u8 = 8;
 
     /// The same in Turkish and in English.
     pub fn new(code: u8, turkish: impl fmt::Display, english: impl fmt::Display) -> Self {

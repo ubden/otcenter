@@ -7,7 +7,10 @@ use std::{
     collections::HashMap,
     net::SocketAddr,
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -204,6 +207,9 @@ struct Helper {
     ready: CanInstall,
     says: Mutex<Result<(), Trouble>>,
     got: Mutex<Vec<(Handover, Vec<u8>)>>,
+    /// Whoever holds it lets the helper wait with its answer.
+    door: tokio::sync::Mutex<()>,
+    is_at_work: AtomicBool,
 }
 
 impl Helper {
@@ -216,6 +222,8 @@ impl Helper {
             ready,
             says: Mutex::new(Ok(())),
             got: Mutex::default(),
+            door: tokio::sync::Mutex::default(),
+            is_at_work: AtomicBool::default(),
         })
     }
 
@@ -233,7 +241,12 @@ impl Installer for Helper {
     async fn start(&self, order: &Handover) -> Result<(), Trouble> {
         let setup = std::fs::read(&order.file).unwrap_or_default();
         self.got.lock().unwrap().push((order.clone(), setup));
+        let _open = self.door.lock().await;
         self.says.lock().unwrap().clone()
+    }
+
+    fn is_at_work(&self) -> bool {
+        self.is_at_work.load(Ordering::Relaxed)
     }
 }
 
@@ -622,10 +635,20 @@ async fn an_installation_is_handed_over_once_and_told_at_the_next_start() {
     assert!(!old.exists());
     assert_eq!(orders(&s).await, ["check", "install"]);
 
-    // The setup did not change anything, or went back: the same program starts again.
+    // After a crash Windows starts the same program in the middle of the setup, which goes on.
+    let is_told = |list: &[(String, Value)]| list.iter().any(|(kind, _)| kind == "update.failed");
+    helper.is_at_work.store(true, Ordering::Relaxed);
+    let (early, _) = again(&s, access(&hub, &helper)).await;
+    tokio::time::sleep(Duration::from_millis(1500)).await;
+    let u = early.get("/update").await.body;
+    assert_eq!((&u["last"], &u["state"]), (&Value::Null, &json!("ready")));
+    assert!(!is_told(&events(&early).await));
+
+    // The setup did not change anything, or went back: the same program starts again before the
+    // end of the setup.
     let (same, _) = again(&s, access(&hub, &helper)).await;
-    let u = same.get("/update").await.body;
-    assert_eq!(u["last"]["ok"], false);
+    helper.is_at_work.store(false, Ordering::Relaxed);
+    let u = same.wait("/update", |u| u["last"]["ok"] == false).await;
     assert_eq!(u["last"]["code"], "update_not_installed");
     assert_eq!(u["state"], "ready");
     let about = json!({ "from": "0.1.0", "to": "0.2.0", "error": "update_not_installed" });
@@ -871,6 +894,67 @@ async fn important_work_is_not_interrupted() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn nothing_new_begins_while_a_version_is_being_installed() {
+    let hub = Hub::start().await;
+    hub.release("0.2.0", |_| {});
+    let helper = Helper::new();
+    let refusal = Trouble::new(Trouble::HELPER_REFUSED, "no");
+    *helper.says.lock().unwrap() = Err(refusal);
+    let (s, app) = plant(access(&hub, &helper)).await;
+    check(&s).await;
+    let area = s.get("/areas").await.body[0]["id"].clone();
+    let device = json!({ "area_id": area, "model_id": "schneider.m241.tm241ce24t", "name": "P1",
+                         "driver": "schneider-ftp", "host": "127.0.0.1", "port": 9 });
+    let device = s.send("POST", "/devices", device).await;
+    assert_eq!(device.status, 200, "{}", device.body);
+    let id = device.body["id"].as_str().unwrap().to_owned();
+    let disk = tempfile::tempdir().unwrap();
+    // Copies that begin by themselves do so only after fifteen seconds.
+    let target = json!({ "name": "Arşiv", "kind": "folder", "path": disk.path(), "daily_at": 180,
+                         "enabled": true, "screens": false });
+    let target = s.send("POST", "/copies", target).await;
+    assert_eq!(target.status, 200, "{}", target.body);
+    let target = target.body["id"].as_str().unwrap().to_owned();
+    let start = async |path: String| s.send("POST", &path, json!({})).await;
+    let upload = async || {
+        let head = format!(
+            "POST /api/v1/devices/{id}/card-images?name=a.img HTTP/1.1\r\nHost: {}\r\n\
+             Connection: close\r\nX-OTC: 1\r\nCookie: otc_session={}\r\nContent-Length: 512\r\n\r\n",
+            s.addr, s.cookie
+        );
+        s.raw([head.into_bytes(), vec![0; 512]].concat()).await
+    };
+
+    let door = helper.door.lock().await;
+    assert_eq!(install(&s).await.status, 200);
+    s.wait("/update", |u| u["state"] == "installing").await;
+    for path in [
+        format!("/devices/{id}/backup"),
+        format!("/copies/{target}/start"),
+        format!("/copies/{target}/check"),
+    ] {
+        let r = start(path.clone()).await;
+        assert_eq!(code(&r), (409, "update_installing"), "{path}");
+    }
+    assert_eq!(code(&upload().await), (409, "update_installing"));
+    // Work of every kind takes its place in the same way.
+    let entered = app.jobs.enter("card", job(JobKind::CardWrite, &id));
+    assert_eq!(
+        entered.unwrap_err().or("card_busy").code,
+        "update_installing"
+    );
+
+    // It has failed, so everything goes on as before.
+    drop(door);
+    s.wait("/update", |u| u["state"] == "ready").await;
+    assert_eq!(upload().await.status, 200);
+    let r = start(format!("/copies/{target}/check")).await;
+    assert_eq!(r.status, 200, "{}", r.body);
+    let r = start(format!("/devices/{id}/backup")).await;
+    assert_eq!(r.status, 200, "{}", r.body);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_setup_that_never_stops_the_server_has_failed() {
     let hub = Hub::start().await;
     hub.release("0.2.0", |_| {});
@@ -931,6 +1015,63 @@ async fn an_automatic_installation_that_failed_is_not_repeated() {
         orders(&next).await,
         ["check", "settings", "settings", "install"]
     );
+}
+
+/// As if everything that was asked for had been a day earlier.
+fn a_day_later(s: &Server) {
+    let db = otc_store::Db::open(&s.dir.path().join("otcenter.db")).unwrap();
+    let sql = "UPDATE setting SET value = json_set(value, '$.at', value ->> '$.at' - 86400000) \
+               WHERE key = 'update.asked'";
+    let changed = db.run_blocking(|c| Ok(c.execute(sql, [])?)).unwrap();
+    assert_eq!(changed, 1);
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_helper_that_does_not_answer_gets_a_few_nights() {
+    let hub = Hub::start().await;
+    hub.release("0.2.0", |_| {});
+    let helper = Helper::new();
+    let silence = Trouble::new(Trouble::HELPER, "no answer");
+    *helper.says.lock().unwrap() = Err(silence);
+    let (s, _) = plant(access(&hub, &helper)).await;
+    check(&s).await;
+    // Whoever asks by hand uses up none of the nights.
+    assert_eq!(fail(&s).await["code"], "update_helper");
+    a_day_later(&s);
+    let on = json!({ "checks": true, "installs": true, "install_at": now() });
+    assert_eq!(s.send("PUT", "/update/settings", on).await.status, 200);
+    let night = async |n: usize, wanted: &str| {
+        for _ in 0..500 {
+            let u = s.get("/update").await.body;
+            if helper.count() == n + 1 && u["state"] == "ready" {
+                assert_eq!(u["last"]["code"], wanted, "night {n}");
+                return;
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        panic!("nothing happened in night {n}");
+    };
+    for n in 1..=3 {
+        night(n, "update_helper").await;
+        assert!(
+            events(&s)
+                .await
+                .iter()
+                .all(|(kind, _)| kind != "update.failed")
+        );
+        a_day_later(&s);
+    }
+    night(4, "update_helper_gone").await;
+    let about = json!({ "from": "0.1.0", "to": "0.2.0", "error": "update_helper_gone" });
+    assert_eq!(events(&s).await[0], ("update.failed".into(), about));
+    a_day_later(&s);
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    assert_eq!(helper.count(), 5);
+    // Whoever asks for it by hand gets it, and that begins no new row of nights.
+    assert_eq!(fail(&s).await["code"], "update_helper");
+    a_day_later(&s);
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    assert_eq!(helper.count(), 6);
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

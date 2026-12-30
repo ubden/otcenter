@@ -142,7 +142,7 @@ function Trail() {
         </Chips>
       </div>
       {days.map(([day, all]) => (
-        <Day key={day} at={day}>
+        <Day key={day} at={day} lines={all.length}>
           <ol>
             {all.map((run) => (
               <Entry key={run.at(-1)!.id} run={run} told={told} linkOf={linkOf} broken={broken} />

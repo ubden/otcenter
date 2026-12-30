@@ -4,8 +4,9 @@ mod common;
 
 use std::time::Duration;
 
-use common::Server;
+use common::{Server, no_cards};
 use futures_util::{SinkExt, StreamExt};
+use otc_server::{App, Config, LoadPace};
 use otc_sim::vnc::{JOG, PanelOptions, STOP, VncSim, middle};
 use serde_json::{Value, json};
 use tokio::{net::TcpStream, time::timeout};
@@ -179,6 +180,38 @@ async fn sim() -> VncSim {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn nobody_takes_control_while_an_update_is_installed() {
+    let sim = sim().await;
+    let dir = std::sync::Arc::new(tempfile::tempdir().unwrap());
+    let config = Config {
+        dir: dir.path().into(),
+        loads: LoadPace::default(),
+    };
+    let app = App::open_with(config, no_cards()).await.unwrap();
+    let mut s = Server::serve(app.clone(), dir).await;
+    s.set_up(false).await;
+    let id = s.panel(&sim, PASSWORD, 2).await;
+    let mut first = s.screen(&id, true, "Bakım").await;
+    assert_eq!(first.answer().await["type"], "open");
+    let mut waits = s.screen(&id, true, "Ben de").await;
+    assert_eq!(waits.told().await["type"], "waiting");
+
+    app.jobs.close();
+    let denied = json!({ "type": "denied", "code": "update_installing" });
+    // Whoever has waited gets the seat of the other, but not the screen.
+    drop(first);
+    assert_eq!(waits.answer().await, denied);
+    assert_eq!(s.screen(&id, true, "Bakım").await.answer().await, denied);
+    // Watching harms nobody.
+    let mut viewer = s.screen(&id, false, "").await;
+    assert_eq!(viewer.answer().await["type"], "open");
+
+    app.jobs.open();
+    let mut again = s.screen(&id, true, "Bakım").await;
+    assert_eq!(again.answer().await["type"], "open");
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn watching_controlling_and_playing_back() {
     let sim = sim().await;
     let mut s = Server::start().await;
@@ -322,7 +355,8 @@ async fn a_check_tells_what_is_wrong() {
 
     // The panel is on, its VNC server is off.
     sim.switch_off();
-    until("the port is closed", || sim.device.clients() == 0).await;
+    let is_free = || std::net::TcpListener::bind(sim.addr).is_ok();
+    until("the port is closed", is_free).await;
     assert_eq!(s.finding(&id).await, "off");
     // The same finding answers a user who wants to look.
     let mut b = s.screen(&id, false, "").await;

@@ -3,7 +3,10 @@
 
 use std::{
     collections::{HashMap, hash_map::Entry},
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -29,6 +32,8 @@ pub struct Jobs {
     /// learns only about the beginning and the end.
     active: Mutex<HashMap<String, Job>>,
     slots: Arc<Semaphore>,
+    /// An update is about to stop this server, so nothing new may begin.
+    closed: AtomicBool,
 }
 
 impl Default for Jobs {
@@ -36,11 +41,59 @@ impl Default for Jobs {
         Self {
             active: Mutex::default(),
             slots: Arc::new(Semaphore::new(PARALLEL)),
+            closed: AtomicBool::default(),
         }
     }
 }
 
+/// Why a job may not begin.
+#[derive(Debug)]
+pub enum Refused {
+    /// There is an unfinished one with the same key.
+    Busy(Box<Job>),
+    Updating,
+}
+
+impl Refused {
+    /// For work that is asked for twice without harm: the job that is there already.
+    pub fn there(self) -> ApiResult<Job> {
+        match self {
+            Self::Busy(job) => Ok(*job),
+            Self::Updating => Err(updating()),
+        }
+    }
+
+    /// For work of which there can only be one. `busy` says that.
+    pub fn or(self, busy: &str) -> ApiError {
+        match self {
+            Self::Busy(_) => ApiError::conflict(busy),
+            Self::Updating => updating(),
+        }
+    }
+}
+
+fn updating() -> ApiError {
+    ApiError::conflict(Jobs::UPDATING)
+}
+
 impl Jobs {
+    /// The code for everything that an update keeps from beginning.
+    pub const UPDATING: &str = "update_installing";
+
+    /// From here on no new job begins. Whatever has begun before can be seen.
+    pub fn close(&self) {
+        let _active = self.active.lock().unwrap();
+        self.closed.store(true, Ordering::SeqCst);
+    }
+
+    pub fn open(&self) {
+        self.closed.store(false, Ordering::SeqCst);
+    }
+
+    pub fn is_closed(&self) -> bool {
+        self.closed.load(Ordering::SeqCst)
+    }
+
     pub fn is_active(&self, key: &str) -> bool {
         self.active.lock().unwrap().contains_key(key)
     }
@@ -78,10 +131,11 @@ impl Jobs {
         Some(job.clone())
     }
 
-    /// Fails with the unfinished job that has this key already.
-    pub fn enter(&self, key: &str, job: Job) -> Result<(), Box<Job>> {
+    /// Fails while an unfinished job has this key, and during an update.
+    pub fn enter(&self, key: &str, job: Job) -> Result<(), Refused> {
         match self.active.lock().unwrap().entry(key.into()) {
-            Entry::Occupied(there) => Err(Box::new(there.get().clone())),
+            Entry::Occupied(there) => Err(Refused::Busy(Box::new(there.get().clone()))),
+            Entry::Vacant(_) if self.is_closed() => Err(Refused::Updating),
             Entry::Vacant(place) => {
                 place.insert(job);
                 Ok(())
@@ -154,8 +208,8 @@ pub async fn start_backup(
     let (app, device_id, note) = (app.clone(), device_id.to_string(), note.to_string());
     // Runs on its own: a browser that goes away in the middle must not leave the device busy.
     let begun = tokio::spawn(async move {
-        if let Err(there) = app.jobs.enter(&device_id, job.clone()) {
-            return Ok(*there);
+        if let Err(refused) = app.jobs.enter(&device_id, job.clone()) {
+            return refused.there();
         }
         let stored = job.clone();
         if let Err(e) = app.db.run(move |c| save_job(c, &stored)).await {

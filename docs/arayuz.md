@@ -46,6 +46,7 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 ## Parçalar
 
 `ui/base.tsx`: `Button`, `IconButton`, `Field`, `Input`, `TextArea`, `Select`, `SearchInput`, `Chip`, `Switch` (hemen etkili), `Tick` (formla birlikte gönderilen), `Segmented`, `Tabs`, `Heading`, `Facts`, `Panel`, `Modal` (`aside` ile yanında sahne), `Confirm`, `Menu`, `Empty`, `ErrorNote`, `Loading`.
+`ui/Choice.tsx`: yüzlerce seçenekten biri. Düğme seçileni gösterir, açılınca yazarak aranır (sıralama `ui/sought.ts` içinde, testli). Seçenek `MANY` (50) sayısını geçmiyorsa `Select` kalır.
 `ui/stage.tsx`: `StageSurface`, `STAGE_ACTION`, `STAGE_PRIMARY`, `DISPLAY`. `ui/Timeline.tsx`: olay çizgisi. `ui/device.tsx`: `DeviceArt`, `Mark`, `StateLabel`.
 
 Ölçüler: köşe 10 px (denetim), 16–20 px (yüzey), tam yuvarlak (sahnedeki eylem ve süzgeç). Sayfa kenarı `px-5 sm:px-8`, bölümler arası `gap-12`.
@@ -105,4 +106,8 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 - Yalnızca klavyeyle kullanılabilir; odak görünür; simge düğmesinin adı var.
 - Boş, yükleniyor, hata ve yetkisiz durumları da tasarlanmış.
 - 500 cihaz ve 900 modelle akıcı: uzun listeler yalnızca görünen kısmı çizer. Canlı mesajlar 300 ms toplanıp bir kerede işlenir (`api/gather.ts`); bir satır yalnızca kendi verisi değişince yeniden çizilir. Yerleşimde yakınlaştırırken hazır görüntü büyür, çizimler kamera durunca netleşir. Ölçüm: 500 cihazlı deneme fabrikası.
+- Durum soran bir bileşen, her cevapta değil yalnızca gösterdiği şey değişince çizilmelidir. Bunun için `useOfStatuses` ile gerekeni seçin ve değişmeyen sonucu aynı nesne olarak döndürün: bölümlerin durumu (`areaStates.ts`), raftaki görünüm (`looks.ts`). Aramada bulunanlar duruma bağlı değildir (`useKnown`, `useFound`), durum yalnızca gösterilen satırlara eklenir.
+- Olay sayfası yeni bir olayda yalnızca en yeni 50 olayı sorar ve açık sayfalarla birleştirir (`pages/events/reread.ts`). Bu, her yeni olayın bir mesajla duyulmasına dayanır; başkasının gördüğü olay, yanıttaki bekleyenler listesinden anlaşılır. Birisi olayları gördüğünü işaretleyince sunucu `seen` mesajını gönderir. İşaretleyen pencere kendi satırları kapanana kadar bu mesajı atlar ve sonunda listeyi kendisi sorar (`api/marking.ts`). Bağlantı kesildiyse veya bir cihaz silindiyse `missed()` çağrılır ve bütün sayfalar yeniden sorulur. Olayları mesaj göndermeden değiştiren yeni bir şey eklenirse o da bunu yapmalıdır. Silinen cihazın olayları o zamana kadar gösterilmez (`isOf`).
+- Yolda olan olay yanıtı yeni bir mesajla kesilmez, gelince bir kez daha sorulur (`api/again.ts`). Yoksa yavaş bağlantıda art arda gelen olaylar hiç görünmez. “Daha eski” düğmesi yoldaki yanıtı keser, bu yüzden onun ardından da yeniden sorulur (`furtherBack`).
+- Kaydın günleri (`pages/log/Day.tsx`) yalnızca ekrana yaklaşınca çizilir. Yükseklikleri satır sayısından tahmin edilir, kaydırma çubuğu bu yüzden zıplamaz.
 - Doğrulanmamış bir bilgi kesinmiş gibi yazılmaz.

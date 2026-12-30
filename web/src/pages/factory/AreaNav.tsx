@@ -1,26 +1,12 @@
 import { ChevronRight, ListTree, Plus } from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
-import { useCan, useDevices, useStatuses } from '../../api/queries'
+import { useEffect, useRef } from 'react'
+import { useCan } from '../../api/queries'
 import type { Area } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { cx, IconButton, Menu, MenuItem } from '../../ui/base'
-import { alarming, Mark, type Shown, shown, worst } from '../../ui/device'
-import { areaOptions, trail, within } from './areas'
-
-/** Number of devices and worst state of every area, with everything below it. */
-export function useAreaStates(areas: Area[]) {
-  const devices = useDevices().data
-  const statuses = useStatuses()
-  return useMemo(() => {
-    const out = new Map<string, { n: number; c: Shown }>()
-    for (const a of areas) {
-      const ids = within(areas, a.id)
-      const list = (devices ?? []).filter((d) => ids.has(d.area_id))
-      out.set(a.id, { n: list.length, c: worst(list.map((d) => shown(d, statuses.get(d.id)))) })
-    }
-    return out
-  }, [areas, devices, statuses])
-}
+import { alarming, Mark } from '../../ui/device'
+import { areaOptions, trail } from './areas'
+import { useAreaStates } from './useAreaStates'
 
 /**
  * One level of the plant at a time: the way down to it, then the areas on it. The list

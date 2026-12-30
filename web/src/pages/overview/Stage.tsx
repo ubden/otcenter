@@ -1,4 +1,5 @@
 import {
+  memo,
   type PointerEvent,
   type ReactNode,
   type RefObject,
@@ -340,6 +341,13 @@ function OnRail({
   )
 }
 
+const Tick = memo(({ left, width, color }: { left: string; width: string; color: string }) => (
+  <span
+    className={cx('absolute top-2 h-2 min-w-px rounded-[2px] bg-current', color)}
+    style={{ left, width: `calc(${width} - 1px)` }}
+  />
+))
+
 /** The whole wall as a strip: one tick per device, colour only where something is wrong. */
 function Minimap({
   items,
@@ -370,13 +378,11 @@ function Minimap({
         onPointerMove={(e) => e.buttons && go(e)}
       >
         {items.map(({ row, x, w }) => (
-          <span
+          <Tick
             key={row.d.id}
-            className={cx(
-              'absolute top-2 h-2 min-w-px rounded-[2px] bg-current',
-              alarming(row.c) ? STATE_COLOR[row.c] : 'text-ink/25',
-            )}
-            style={{ left: share(x + 32), width: `calc(${share(w)} - 1px)` }}
+            left={share(x + 32)}
+            width={share(w)}
+            color={alarming(row.c) ? STATE_COLOR[row.c] : 'text-ink/25'}
           />
         ))}
         <span

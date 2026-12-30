@@ -350,7 +350,15 @@ async fn an_old_alarm_that_waits_for_a_person_comes_with_the_first_page() {
         all.extend(more);
     }
     assert!(all.is_sorted_by(|a, b| a > b) && all.contains(&old));
-    let seen = s.send("POST", "/events/ack", json!([old])).await;
-    assert_eq!(seen.status, 204);
+
+    // Every open window hears that it was seen, and nothing when it was seen before.
+    let mut feed = app.live.subscribe();
+    for told in [1, 0] {
+        let seen = s.send("POST", "/events/ack", json!([old])).await;
+        assert_eq!(seen.status, 204);
+        let heard = std::iter::from_fn(|| feed.try_recv().ok());
+        let heard = heard.filter(|m| serde_json::to_value(m).unwrap() == json!({ "type": "seen" }));
+        assert_eq!(heard.count(), told);
+    }
     assert_eq!(s.get("/events?limit=10").await.body["waiting"], json!([]));
 }

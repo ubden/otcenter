@@ -4,7 +4,8 @@ use std::{
     ffi::{OsStr, OsString},
     io,
     os::windows::ffi::{OsStrExt, OsStringExt},
-    path::PathBuf,
+    path::{Path, PathBuf},
+    ptr::{null, null_mut},
     thread,
     time::Duration,
 };
@@ -21,13 +22,21 @@ use windows_service::{
 use windows_sys::Win32::{
     Foundation::{
         ERROR_ACCESS_DENIED, ERROR_SERVICE_ALREADY_RUNNING, ERROR_SERVICE_DOES_NOT_EXIST,
-        ERROR_SERVICE_EXISTS, ERROR_SERVICE_MARKED_FOR_DELETE, ERROR_SERVICE_NOT_ACTIVE,
+        ERROR_SERVICE_EXISTS, ERROR_SERVICE_MARKED_FOR_DELETE, ERROR_SERVICE_NEVER_STARTED,
+        ERROR_SERVICE_NOT_ACTIVE,
     },
     Security::DACL_SECURITY_INFORMATION,
-    System::Services::SetServiceObjectSecurity,
+    System::{
+        Registry::{HKEY_LOCAL_MACHINE, KEY_READ, RegCloseKey, RegFlushKey, RegOpenKeyExW},
+        Services::{
+            ChangeServiceConfig2W, ChangeServiceConfigW, SERVICE_AUTO_START,
+            SERVICE_CONFIG_REQUIRED_PRIVILEGES_INFO, SERVICE_DEMAND_START, SERVICE_NO_CHANGE,
+            SERVICE_REQUIRED_PRIVILEGES_INFOW, SetServiceObjectSecurity,
+        },
+    },
 };
 
-use crate::{Descriptor, Failed, SERVER, is_administrator};
+use crate::{Descriptor, Failed, SERVER, access::wide, is_administrator, tell};
 
 /// How long starting and stopping may take. The server ends within 15 seconds.
 const LIMIT: Duration = Duration::from_secs(60);
@@ -55,6 +64,9 @@ pub struct Plan {
     pub again_after: Vec<Duration>,
     /// Access list of the service itself, if not the usual one.
     pub access: Option<String>,
+    /// All that its account may do beyond the rights on files. `None` leaves the usual ones,
+    /// such as acting in the name of others.
+    pub privileges: Option<&'static [&'static str]>,
 }
 
 impl Plan {
@@ -163,11 +175,13 @@ fn settled(service: &Service, name: &str, patience: Duration) -> Result<ServiceS
     let look = || service.query_status().map_err(|e| failed(name, e));
     let (status, end) = wait(look, patience, thread::sleep, |waited| {
         let waited = waited.as_secs();
-        println!(
-            "{name} hizmeti hâlâ başlıyor ({waited} saniye oldu). Güncellemeden sonra büyük bir veritabanı zaman alır, bekleniyor."
-        );
-        println!(
-            "The service {name} is still starting ({waited} seconds by now). After an update a large database takes a while; waiting."
+        tell(
+            format_args!(
+                "{name} hizmeti hâlâ başlıyor ({waited} saniye oldu). Güncellemeden sonra büyük bir veritabanı zaman alır, bekleniyor."
+            ),
+            format_args!(
+                "The service {name} is still starting ({waited} seconds by now). After an update a large database takes a while; waiting."
+            ),
         );
     })?;
     match (end, status.current_state) {
@@ -314,6 +328,135 @@ fn words(line: &[u16]) -> Vec<OsString> {
     all.iter().map(|word| OsString::from_wide(word)).collect()
 }
 
+/// The command line that [`words`] takes apart into the same words again.
+fn line(program: &Path, arguments: &[OsString]) -> OsString {
+    let [quote, slash] = b"\"\\".map(u16::from);
+    let mut line = vec![];
+    let arguments = arguments.iter().map(OsString::as_os_str);
+    for word in std::iter::once(program.as_os_str()).chain(arguments) {
+        line.extend((!line.is_empty()).then_some(u16::from(b' ')));
+        line.push(quote);
+        let mut slashes = 0;
+        for c in word.encode_wide() {
+            if c == quote {
+                line.extend(std::iter::repeat_n(slash, slashes + 1));
+            }
+            slashes = if c == slash { slashes + 1 } else { 0 };
+            line.push(c);
+        }
+        // Otherwise the last one would take the quotation mark along.
+        line.extend(std::iter::repeat_n(slash, slashes));
+        line.push(quote);
+    }
+    OsString::from_wide(&line)
+}
+
+/// From now on Windows starts `program` for this service. `automatic`: also whether it does so
+/// by itself. Nothing else about it changes, and what runs already goes on. Without the service
+/// there is nothing to do.
+pub fn relocate(name: &str, program: &Path, automatic: Option<bool>) -> Result<(), Failed> {
+    needs_administrator()?;
+    let Some(arguments) = arguments(name)? else {
+        return Ok(());
+    };
+    let line = wide(line(program, &arguments));
+    let begin = match automatic {
+        None => SERVICE_NO_CHANGE,
+        Some(true) => SERVICE_AUTO_START,
+        Some(false) => SERVICE_DEMAND_START,
+    };
+    let service = open(name, ServiceAccess::CHANGE_CONFIG).map_err(|e| failed(name, e))?;
+    // SAFETY: the handle has the right to change the service, and the text ends with a zero.
+    let ok = unsafe {
+        ChangeServiceConfigW(
+            service.raw_handle(),
+            SERVICE_NO_CHANGE,
+            begin,
+            SERVICE_NO_CHANGE,
+            line.as_ptr(),
+            null(),
+            null_mut(),
+            null(),
+            null(),
+            null(),
+            null(),
+        )
+    };
+    if ok == 0 {
+        return Err(about(name, &io::Error::last_os_error()));
+    }
+    let _ = write_out(name);
+    Ok(())
+}
+
+/// Windows keeps changes of its registry in memory for a while. After a power cut it must not
+/// start the program from before the change. When this fails it only takes a little longer.
+fn write_out(name: &str) -> io::Result<()> {
+    let done = |code| match code {
+        0 => Ok(()),
+        code => Err(io::Error::from_raw_os_error(code as i32)),
+    };
+    let path = format!(r"SYSTEM\CurrentControlSet\Services\{name}");
+    let path = wide(OsStr::new(&path));
+    let mut key = null_mut();
+    // SAFETY: the text ends with a zero, and the key is closed after its only use.
+    unsafe {
+        done(RegOpenKeyExW(
+            HKEY_LOCAL_MACHINE,
+            path.as_ptr(),
+            0,
+            KEY_READ,
+            &mut key,
+        ))?;
+        let written = done(RegFlushKey(key));
+        RegCloseKey(key);
+        written
+    }
+}
+
+/// The code of a service that has not run since the start of the computer.
+pub const NEVER_STARTED: u32 = ERROR_SERVICE_NEVER_STARTED;
+
+/// How it stands with a service, for somebody who looks after it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Standing {
+    /// It runs, or it is not one that always should.
+    Fine,
+    /// Starting or stopping.
+    Changing,
+    /// It starts together with Windows, but does not run now. With the code of its last end.
+    Stopped(u32),
+}
+
+pub fn standing(name: &str) -> Result<Standing, Failed> {
+    let access = ServiceAccess::QUERY_STATUS | ServiceAccess::QUERY_CONFIG;
+    let service = match open(name, access) {
+        Ok(service) => service,
+        Err(e) if code_of(&e) == Some(ERROR_SERVICE_DOES_NOT_EXIST) => return Ok(Standing::Fine),
+        Err(e) => return Err(failed(name, e)),
+    };
+    let config = service.query_config().map_err(|e| failed(name, e))?;
+    if config.start_type != ServiceStartType::AutoStart {
+        return Ok(Standing::Fine);
+    }
+    let status = service.query_status().map_err(|e| failed(name, e))?;
+    Ok(match status.current_state {
+        ServiceState::Stopped => Standing::Stopped(number(status.exit_code)),
+        ServiceState::StartPending | ServiceState::StopPending => Standing::Changing,
+        _ => Standing::Fine,
+    })
+}
+
+/// Only gives the order to start. What comes of it is left to Windows, which tries again.
+pub fn wake(name: &str) -> Result<(), Failed> {
+    let started =
+        open(name, ServiceAccess::START).and_then(|service| service.start(&[] as &[&OsStr]));
+    match started {
+        Err(e) if code_of(&e) != Some(ERROR_SERVICE_ALREADY_RUNNING) => Err(failed(name, e)),
+        _ => Ok(()),
+    }
+}
+
 /// Starts a service unless it runs already, and returns the number of its process.
 pub fn start(name: &str) -> Result<u32, Failed> {
     let access = ServiceAccess::QUERY_STATUS | ServiceAccess::START;
@@ -329,34 +472,56 @@ pub fn start(name: &str) -> Result<u32, Failed> {
         }
     }
     let status = settled(&service, name, patience)?;
-    status.process_id.ok_or_else(|| {
-        let code = number(status.exit_code);
-        Failed::new(
-            Failed::NO_START,
-            format!("{name} hizmeti başlarken durdu (kod {code}). Nedeni günlüğünde yazar."),
-            format!(
-                "The service {name} ended while it was starting (code {code}). Its log says why."
-            ),
-        )
-    })
+    status
+        .process_id
+        .ok_or_else(|| ended(name, number(status.exit_code)))
 }
 
-fn end(service: &Service, name: &str) -> Result<(), Failed> {
-    if settled(service, name, LIMIT)?.current_state == ServiceState::Stopped {
-        return Ok(());
+/// Why a service that was just started does not run.
+fn ended(name: &str, code: u32) -> Failed {
+    if name == SERVER && code == Failed::ADDRESS.into() {
+        let given = arguments(name).ok().flatten().unwrap_or_default();
+        let at = option(&given, "--listen").unwrap_or_default();
+        let at = at.to_string_lossy();
+        return Failed::new(
+            Failed::NO_START,
+            format!(
+                "{name} hizmeti başlayamadı: {at} adresini ve portunu şu anda başka bir program kullanıyor."
+            ),
+            format!(
+                "The service {name} could not start: another program uses the address and port {at} at the moment."
+            ),
+        );
+    }
+    Failed::new(
+        Failed::NO_START,
+        format!("{name} hizmeti başlarken durdu (kod {code}). Nedeni günlüğünde yazar."),
+        format!("The service {name} ended while it was starting (code {code}). Its log says why."),
+    )
+}
+
+/// Returns whether it was running, or on its way.
+fn end(service: &Service, name: &str) -> Result<bool, Failed> {
+    let is_down = |status: ServiceStatus| status.current_state == ServiceState::Stopped;
+    let was_down = is_down(service.query_status().map_err(|e| failed(name, e))?);
+    if is_down(settled(service, name, LIMIT)?) {
+        return Ok(!was_down);
     }
     match service.stop() {
         Err(e) if code_of(&e) != Some(ERROR_SERVICE_NOT_ACTIVE) => return Err(failed(name, e)),
         _ => {}
     }
-    settled(service, name, LIMIT).map(drop)
+    settled(service, name, LIMIT)?;
+    Ok(true)
 }
 
-/// Stops a service and waits for its end. Without the service there is nothing to do.
-pub fn stop(name: &str) -> Result<(), Failed> {
+/// Stops a service and waits for its end. Returns whether it was running, or on its way to that.
+/// Without the service there is nothing to do. A pause of Windows after a crash goes on
+/// meanwhile, and when it is over the service is started once more.
+pub fn stop(name: &str) -> Result<bool, Failed> {
     match open(name, ServiceAccess::QUERY_STATUS | ServiceAccess::STOP) {
         Ok(service) => end(&service, name),
-        Err(e) if code_of(&e) == Some(ERROR_SERVICE_DOES_NOT_EXIST) => Ok(()),
+        Err(e) if code_of(&e) == Some(ERROR_SERVICE_DOES_NOT_EXIST) => Ok(false),
         Err(e) => Err(failed(name, e)),
     }
 }
@@ -375,6 +540,8 @@ pub fn install(plan: &Plan) -> Result<(), Failed> {
             let service = service.map_err(wrong)?;
             end(&service, plan.name)?;
             service.change_config(&info).map_err(wrong)?;
+            // Windows may have started the earlier program in between. Now it starts only this one.
+            end(&service, plan.name)?;
             service
         }
         made => made.map_err(wrong)?,
@@ -400,6 +567,28 @@ pub fn install(plan: &Plan) -> Result<(), Failed> {
             return Err(about(plan.name, &io::Error::last_os_error()));
         }
     }
+    if let Some(names) = plan.privileges {
+        // Each name ends with a zero, and one more ends the list.
+        let mut list: Vec<u16> = names.iter().flat_map(wide).collect();
+        list.push(0);
+        let about_these = SERVICE_REQUIRED_PRIVILEGES_INFOW {
+            pmszRequiredPrivileges: list.as_mut_ptr(),
+        };
+        // SAFETY: the handle has the right to change the service, and the list outlives the call.
+        let ok = unsafe {
+            ChangeServiceConfig2W(
+                service.raw_handle(),
+                SERVICE_CONFIG_REQUIRED_PRIVILEGES_INFO,
+                (&raw const about_these).cast(),
+            )
+        };
+        if ok == 0 {
+            return Err(about(plan.name, &io::Error::last_os_error()));
+        }
+    }
+    // Before it starts: a new server changes the database at once, and after a power cut the
+    // earlier one could not read that.
+    let _ = write_out(plan.name);
     Ok(())
 }
 
@@ -413,7 +602,18 @@ pub fn remove(name: &str) -> Result<bool, Failed> {
         Err(e) => return Err(failed(name, e)),
     };
     end(&service, name)?;
-    service.delete().map_err(|e| failed(name, e))?;
+    match service.delete() {
+        // An earlier try, and something still holds it.
+        Err(e) if code_of(&e) != Some(ERROR_SERVICE_MARKED_FOR_DELETE) => {
+            return Err(failed(name, e));
+        }
+        _ => {}
+    }
+    // Windows may have started it in between, and would let it run on without a service. It is
+    // removed all the same.
+    if let Err(e) = end(&service, name) {
+        eprintln!("{e}");
+    }
     Ok(true)
 }
 
@@ -487,12 +687,40 @@ mod tests {
         let e = start(NONE).unwrap_err();
         assert_eq!(e.code, Failed::NOT_INSTALLED);
         assert_eq!(e.text.lines().count(), 2, "both languages");
-        assert_eq!(stop(NONE), Ok(()));
+        assert_eq!(stop(NONE), Ok(false));
         if is_administrator() {
             assert_eq!(remove(NONE), Ok(false));
         } else {
             assert_eq!(remove(NONE).unwrap_err().code, Failed::RIGHTS);
         }
+    }
+
+    #[test]
+    fn the_reason_why_the_server_did_not_start_is_named() {
+        let e = ended(SERVER, Failed::ADDRESS.into());
+        assert_eq!(e.code, Failed::NO_START);
+        assert!(e.text.contains("another program uses the address"), "{e}");
+        assert_eq!(e.text.lines().count(), 2, "both languages");
+        // The numbers of another service mean something else.
+        for e in [ended(SERVER, 1), ended(NONE, Failed::ADDRESS.into())] {
+            assert!(e.text.contains("Its log says why"), "{e}");
+        }
+    }
+
+    #[test]
+    fn only_a_service_that_always_runs_is_looked_after() {
+        assert_eq!(standing(NONE), Ok(Standing::Fine));
+        // Every Windows runs the event log.
+        assert_eq!(standing("EventLog"), Ok(Standing::Fine));
+        assert_eq!(wake(NONE).unwrap_err().code, Failed::NOT_INSTALLED);
+        let e = relocate(NONE, Path::new("x.exe"), Some(true));
+        assert_eq!(e.is_ok(), is_administrator());
+    }
+
+    #[test]
+    fn what_is_registered_can_be_written_to_the_disk() {
+        assert!(write_out("EventLog").is_ok());
+        assert!(write_out(NONE).is_err());
     }
 
     #[test]
@@ -523,6 +751,17 @@ mod tests {
             ]
         );
         assert_eq!(words("x.exe"), ["x.exe"]);
+        let given = [
+            r"C:\Program Files\x.exe",
+            "--data",
+            r"D:\Veri 1\",
+            r#"a"b\"c"#,
+            r"\\nas\y",
+            "",
+        ];
+        let behind: Vec<_> = given[1..].iter().map(OsString::from).collect();
+        let line = line(Path::new(given[0]), &behind);
+        assert_eq!(words(line.to_str().unwrap()), given);
         let given = [OsString::from("--data"), "D:/x".into(), "--listen".into()];
         assert_eq!(option(&given, "--data"), Some("D:/x".into()));
         assert_eq!(option(&given, "--listen"), None);

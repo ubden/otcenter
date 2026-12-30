@@ -39,6 +39,7 @@ const PASSING = [
   'update_waited',
   'update_interrupted',
   'update_card',
+  'update_helper',
   'internal',
 ]
 

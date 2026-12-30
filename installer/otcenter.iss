@@ -1,9 +1,17 @@
 ﻿; The setup of OTCenter for Inno Setup 7. build.ps1 collects the files and calls the compiler.
-; Everything about the two services is done by the programs themselves (`service install`,
-; `service remove`); their exit codes are in crates/otc-service/src/failed.rs.
+; Everything about the two services and about the way back is done by the programs themselves;
+; their exit codes are in crates/otc-service/src/failed.rs. In this order:
+;   service keep       copies the installed programs to {app}\previous, if they have ever worked
+;   service guard      starts the server again if this setup is ended before it does that itself
+;   service hold       lets Windows start the copies while the files are replaced, so that there
+;                      is a whole program at any moment, also after a power cut
+;   service install    registers the new programs and goes back to the copies if they do not run
+;   service put-back   brings the copies back to their usual place after that
+; When this setup and the computer have gone off in the middle, the guard does the last step with
+; service recover, if the new server never comes up.
 ;
 ; Exit codes of its own: 10 when the server does not run, 11 when the new server did not start
-; and the earlier version is back. /UPDATE is only for the helper that starts this setup by
+; and the earlier version is back and running. /UPDATE is only for the helper that starts this setup by
 ; itself (crates/otc-card/src/update.rs).
 
 #if Ver < EncodeVer(7, 0, 0)
@@ -98,9 +106,15 @@ tr.CardBusy=OTCenter hâlâ bir hafıza kartıyla çalışıyor. Bitmesini bekle
 en.FileBusy=This program is still running. Close it and try again:%n%1
 tr.FileBusy=Bu program hâlâ çalışıyor. Kapatıp yeniden deneyin:%n%1
 en.KeepFailed=The installed version could not be copied, and without a copy there is no way back. Nothing was changed. Is there room on the disk?%n%1
+en.KeepUnknown=The installed version is too old to be updated by this setup. Nothing was changed. Remove it first and keep its data, then run this setup again.
+tr.KeepUnknown=Kurulu sürüm bu kurulumla güncellenemeyecek kadar eski. Hiçbir şey değiştirilmedi. Önce onu kaldırın, verileri saklayın, sonra bu kurulumu yeniden çalıştırın.
 tr.KeepFailed=Kurulu sürümün kopyası alınamadı; kopya olmadan geri dönülemez. Hiçbir şey değiştirilmedi. Diskte yer var mı?%n%1
-en.WentBack=OTCenter %1 did not start on this computer. The earlier version %2 is back in its place and running.
-tr.WentBack=OTCenter %1 bu bilgisayarda başlamadı. Önceki sürüm %2 yerine geri kondu ve çalışıyor.
+en.HoldFailed=The way back to the installed version could not be prepared. Nothing was changed.%n%1
+tr.HoldFailed=Kurulu sürüme dönüş yolu hazırlanamadı. Hiçbir şey değiştirilmedi.%n%1
+en.WentBack=OTCenter %1 did not start on this computer. The earlier version %2 is back and running.
+tr.WentBack=OTCenter %1 bu bilgisayarda başlamadı. Önceki sürüm %2 geri kondu ve çalışıyor.
+en.BothFailed=OTCenter %1 did not start on this computer. The earlier version %2 is back, but it does not run either (code %3).%n%n%4
+tr.BothFailed=OTCenter %1 bu bilgisayarda başlamadı. Önceki sürüm %2 geri kondu, ama o da çalışmıyor (kod %3).%n%n%4
 en.ServerFailed=The files are installed, but the OTCenter service does not run (code %1).%n%n%2
 tr.ServerFailed=Dosyalar kuruldu, ama OTCenter hizmeti çalışmıyor (kod %1).%n%n%2
 en.CardFailed=OTCenter is installed, but the helper for memory cards is not (code %1). Everything else works.%n%n%2
@@ -109,6 +123,8 @@ en.FirewallFailed=The rule for the Windows firewall could not be made (code %1).
 tr.FirewallFailed=Windows güvenlik duvarı kuralı eklenemedi (kod %1). OTCenter bu bilgisayarda çalışır.
 en.RemoveFailed=A service of OTCenter could not be removed (code %1). Nothing was deleted.%n%n%2
 tr.RemoveFailed=OTCenter hizmetlerinden biri kaldırılamadı (kod %1). Hiçbir dosya silinmedi.%n%n%2
+en.SetupOpen=A setup of OTCenter is open, or an update is being installed. Wait until it has finished and try again.
+tr.SetupOpen=Bir OTCenter kurulumu açık ya da bir güncelleme kuruluyor. Bitmesini bekleyip yeniden deneyin.
 en.KeepH=What about your data?
 tr.KeepH=Verileriniz ne olsun?
 en.KeepP=The programs of your devices, their history, the backups and the settings are in:%n%1
@@ -134,10 +150,17 @@ Source: "out\files\*"; DestDir: "{app}"; Flags: ignoreversion
 Name: "{commonprograms}\OTCenter"; Filename: "{app}\otcenter-desktop.exe"
 Name: "{commondesktop}\OTCenter"; Filename: "{app}\otcenter-desktop.exe"; Tasks: desktopicon
 
+[InstallDelete]
+; Half copied by a setup that was ended by force
+Type: files; Name: "{app}\is-*.tmp"
+
 [UninstallDelete]
-; Made by [Code], and by the helper for the setup of an update
+; Made by the programs themselves for an update
 Type: filesandordirs; Name: "{app}\previous"
 Type: filesandordirs; Name: "{app}\update"
+Type: files; Name: "{app}\otcenter.worked"
+Type: files; Name: "{app}\*.part"
+Type: files; Name: "{app}\is-*.tmp"
 
 [Run]
 ; As the person who started the setup, not with its rights.
@@ -166,11 +189,19 @@ var
   Installed: String;
   { As the services are registered now, so that an update changes none of it }
   DataDir, Backups, Address: String;
+  { What is installed cannot even be started: an earlier setup was cut off, or antivirus has taken
+    the program away }
+  IsBroken: Boolean;
   { Stopped by this setup, and not started again yet }
   ServerStopped: Boolean;
-  { The files are being replaced, and no new server has been tried yet }
+  { Windows starts the copies, and no new server has been tried yet }
   Replacing: Boolean;
   ServerWrong, WentBack, DeleteData: Boolean;
+
+function GetCurrentProcessId: DWORD;
+  external 'GetCurrentProcessId@kernel32.dll stdcall setuponly';
+function FlushFileBuffers(Handle: THandle): BOOL;
+  external 'FlushFileBuffers@kernel32.dll stdcall setuponly';
 
 { ---- What is there ---- }
 
@@ -252,7 +283,8 @@ begin
   Log(Format('%s %s: %d', [Name, Params, Result]));
 end;
 
-{ Runs a program of OTCenter. It says everything twice, first in Turkish, one line each. }
+{ Runs a program of OTCenter. It says everything twice, first in Turkish, one line each. The
+  code is negative when Windows cannot run the program, or when that has crashed. }
 function Ask(const Name, Params: String; var Words: String): Integer;
 var
   Output: TExecOutput;
@@ -279,22 +311,45 @@ begin
   end;
 end;
 
-{ The backup folder that is chosen in the data. The helper for cards works with no other one. }
-function ChosenBackups: String;
+{ The first line that a program answers with, or nothing when it fails. }
+function FirstLine(const Path, Params: String): String;
 var
   Output: TExecOutput;
   Code: Integer;
 begin
-  Result := Backups;
+  Result := '';
   try
-    if ExecAndCaptureOutput(ExpandConstant('{app}\otcenter.exe'), '--data ' + Quoted(DataDir) + ' service backups',
-      '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code, Output) then
+    if ExecAndCaptureOutput(Path, Params, '', SW_SHOWNORMAL, ewWaitUntilTerminated, Code, Output) then
       if (Code = 0) and (GetArrayLength(Output.StdOut) > 0) then
         Result := Output.StdOut[0];
   except
     Log(GetExceptionMessage);
   end;
-  Log('Backup folder: ' + Result);
+  Log(Format('%s %s: "%s"', [Path, Params, Result]));
+end;
+
+{ The same for a program of OTCenter }
+function Answer(const Name, Params: String): String;
+begin
+  Result := FirstLine(ExpandConstant('{app}\') + Name, Params);
+end;
+
+{ From what a program answers to --version, such as otcenter 1.2.3 }
+function VersionIn(const Line: String): String;
+var
+  Version: Int64;
+begin
+  Result := Copy(Line, Pos(' ', Line) + 1, Length(Line));
+  if not StrToVersion(Result, Version) then
+    Result := '';
+end;
+
+{ The backup folder that is chosen in the data. The helper for cards works with no other one. }
+function ChosenBackups: String;
+begin
+  Result := Answer('otcenter.exe', '--data ' + Quoted(DataDir) + ' service backups');
+  if Result = '' then
+    Result := Backups;
 end;
 
 { Windows does not let anybody write to a program that runs. }
@@ -325,7 +380,7 @@ begin
   Result := ExpandConstant('{app}\previous\') + Name;
 end;
 
-{ After a setup that could not finish its way back, the server runs from there. }
+{ While files are replaced, and after a setup that was cut off, the server runs from there. }
 function RunsEarlier: Boolean;
 begin
   Result := SameText(ProgramOf(Server), Earlier('otcenter.exe'));
@@ -352,93 +407,97 @@ begin
     end;
 end;
 
-{ Copies the programs that are there. They also stay where they are, so that the server can be
-  started at any moment. Returns why that is not possible. }
+{ Copies the programs that are there, and returns why that is not possible. }
 function KeepEarlier: String;
 var
-  Names: TArrayOfString;
-  I: Integer;
+  Code: Integer;
+  Words: String;
 begin
   Result := '';
-  { What lies in the usual place then has never worked. }
-  if RunsEarlier then
+  { Without a program that runs there is nothing to lose, and this setup repairs it. }
+  IsBroken := not FileExists(ProgramOf(Server));
+  { The copy that watches the plant stays; what lies in the usual place has never worked. }
+  if RunsEarlier or not FileExists(ExpandConstant('{app}\otcenter.exe')) then
     Exit;
-  Names := FilesIn(ExpandConstant('{app}\previous'));
-  { A window that is still open since the last update keeps its file. }
-  for I := 0 to GetArrayLength(Names) - 1 do
-    DeleteFile(Earlier(Names[I]));
-  if not FileExists(ExpandConstant('{app}\otcenter.exe')) then
-    Exit;
-  ForceDirectories(ExpandConstant('{app}\previous'));
-  Names := FilesIn(ExpandConstant('{app}'));
-  for I := 0 to GetArrayLength(Names) - 1 do
-    { Not the part of Windows for the removal, unins000.exe and its data }
-    if Pos('unins', Lowercase(Names[I])) <> 1 then
-      if not CopyFile(ExpandConstant('{app}\') + Names[I], Earlier(Names[I]), False) then begin
-        Result := FmtMessage(CustomMessage('KeepFailed'), [Names[I]]);
-        Exit;
-      end;
+  Code := Ask('otcenter.exe', 'service keep', Words);
+  IsBroken := IsBroken or (Code < 0);
+  { A command line that makes no sense to it: it does not know this command. }
+  if Code = 2 then
+    Result := CustomMessage('KeepUnknown')
+  else if Code > 0 then
+    Result := FmtMessage(CustomMessage('KeepFailed'), [Words]);
 end;
 
-{ Clears the place of a program that may still be running: Windows lets it be renamed, and what
-  is open goes on with it. }
-function SetAside(const Name: String): Boolean;
+{ Somebody may end this setup by force while the server is stopped. The update goes on without
+  a guard: it is only needed when that happens. It waits for the end of `Setup`, or begins at
+  once when that is empty, and relieves the one before it. }
+procedure PostGuard(const Setup: String);
 var
-  Path: String;
-  I: Integer;
+  Code: Integer;
 begin
-  Path := ExpandConstant('{app}\') + Name;
-  Result := not FileExists(Path);
-  I := 0;
-  while not Result and (I < 100) do begin
-    I := I + 1;
-    { Not when there is such a file already }
-    Result := RenameFile(Path, Earlier(Format('%s.%d.old', [Name, I])));
-  end;
-  Log(Format('%s set aside %d: %d', [Name, I, Ord(Result)]));
+  if not FileExists(Earlier('otcenter-card.exe')) then
+    Exit;
+  { Not with Ask, which would wait for the end of everything that the program starts. }
+  if not Exec(Earlier('otcenter-card.exe'), Trim('service guard ' + Setup),
+    ExpandConstant('{sys}'), SW_HIDE, ewWaitUntilTerminated, Code) then
+    Code := -1;
+  Log(Format('Guard: %d', [Code]));
 end;
 
-{ Puts the earlier programs into their place again. }
-function PutBack: Boolean;
+{ Lets Windows start the copies from now on, and returns why that is not possible. }
+function HoldEarlier: String;
+var
+  Params, Words: String;
+begin
+  Result := '';
+  { Otherwise a copy that is missing was made just now, and somebody has taken it away. Without
+    it there would be no way back, so the command below has to fail. }
+  if not FileExists(Earlier('otcenter.exe'))
+    and (IsBroken or not FileExists(ExpandConstant('{app}\otcenter.exe'))) then
+    Exit;
+  Params := 'service hold';
+  { Also when they are not open, because somebody could start them in the next seconds. }
+  if IsUpdate then
+    Params := Params + ' --aside otcenter-desktop.exe --aside otcenter-bridge.exe';
+  if (Ask('previous\otcenter.exe', Params, Words) <> 0) and not IsBroken then
+    Result := FmtMessage(CustomMessage('HoldFailed'), [Words]);
+end;
+
+{ A program must not be registered before it is on the disk: after a power cut Windows would
+  start what is not there. }
+procedure WriteOut;
 var
   Names: TArrayOfString;
-  Path: String;
+  Stream: TFileStream;
   I: Integer;
 begin
-  Result := True;
-  Names := FilesIn(ExpandConstant('{app}\previous'));
+  Names := FilesIn(ExpandConstant('{app}'));
   for I := 0 to GetArrayLength(Names) - 1 do
-    if not SameText(ExtractFileExt(Names[I]), '.old') then begin
-      Path := ExpandConstant('{app}\') + Names[I];
-      if not CopyFile(Earlier(Names[I]), Path, False) then
-        { The new one may not have ended yet. }
-        if not SetAside(Names[I]) or not CopyFile(Earlier(Names[I]), Path, False) then begin
-          Log('Cannot put back ' + Path);
-          Result := False;
-        end;
-    end;
-end;
-
-{ Whether the server that was there is another one than the new one. }
-function HasEarlier: Boolean;
-begin
-  Result := FileExists(Earlier('otcenter.exe'));
-  if Result then
     try
-      Result := GetSHA256OfFile(Earlier('otcenter.exe')) <> GetSHA256OfFile(ExpandConstant('{app}\otcenter.exe'));
+      Stream := TFileStream.Create(ExpandConstant('{app}\') + Names[I], fmOpenReadWrite or fmShareDenyNone);
+      try
+        if not FlushFileBuffers(Stream.Handle) then
+          Log('Not written out: ' + Names[I]);
+      finally
+        Stream.Free;
+      end;
     except
-      { A virus protection has taken the new one away, or something like that. }
       Log(GetExceptionMessage);
     end;
 end;
 
-{ What Windows shows in its list of programs, and what the next setup compares itself with }
+{ What Windows shows in its list of programs, and what the next setup compares itself with. The
+  list may already name a version that has never worked, so the copy itself is asked. }
 procedure ListEarlier;
 var
+  Itself: String;
   Version: Int64;
   Major, Minor, Revision, Build: Word;
 begin
-  if not StrToVersion(Installed, Version) then
+  Itself := VersionIn(Answer('previous\otcenter.exe', '--version'));
+  if Itself <> '' then
+    Installed := Itself;
+  if not StrToVersion(Installed, Version) or not RegValueExists(HKLM, About, 'DisplayVersion') then
     Exit;
   UnpackVersionComponents(Version, Major, Minor, Revision, Build);
   RegWriteStringValue(HKLM, About, 'DisplayVersion', Installed);
@@ -448,24 +507,32 @@ begin
   RegWriteDWordValue(HKLM, About, 'VersionMinor', Minor);
 end;
 
-{ The new server does not work on this computer: `service install` has ended with this code.
-  Returns whether the earlier one does its work again. }
-function GoBack(const Params: String; Code: Integer): Boolean;
+{ Lets Windows start the programs in their usual place again and brings the copies back there.
+  Starts nothing. }
+function PutBack: Boolean;
 var
   Words: String;
 begin
   Result := False;
-  { It has registered the earlier server where that lies now, and has put its database back. Or
-    Windows could not run the new program at all, and then nothing has changed. In any other case
-    the new one stays: the earlier one could not read the data any more. }
-  if not RunsEarlier and (Code >= 0) then
+  if not FileExists(Earlier('otcenter.exe')) then
     Exit;
-  { When this fails the earlier server goes on where it lies now. }
-  if not PutBack then
-    Exit;
-  Result := Ask('otcenter.exe', Params, Words) = 0;
-  if Result then
+  Result := Ask('previous\otcenter.exe', 'service put-back', Words) = 0;
+  if Result or RunsEarlier then
     ListEarlier;
+end;
+
+{ The new server does not work on this computer: `service install` has ended with this code.
+  Returns the earlier one, or nothing when the new one stays. }
+function GoBack(Code: Integer): String;
+begin
+  Result := '';
+  { It has gone back to the copies, with their database. Or Windows could not run the new
+    program at all. In any other case the new one stays: the earlier one could not read the data
+    any more, or the new one is only slow. }
+  if (RunsEarlier or (Code < 0)) and PutBack then
+    Result := 'otcenter.exe'
+  else if RunsEarlier then
+    Result := 'previous\otcenter.exe';
 end;
 
 { The window ends the server that it has started itself, which takes up to 20 seconds. It
@@ -486,11 +553,9 @@ begin
   end;
 end;
 
-function HasEnded(const Service, Name: String): Boolean;
+function HasEnded(const Name: String): Boolean;
 begin
-  Result := not IsRunning(Name);
-  if Result and SameText(ProgramOf(Service), Earlier(Name)) then
-    Result := not IsBusy(Earlier(Name));
+  Result := not IsRunning(Name) and not IsBusy(Earlier(Name));
 end;
 
 { Stops a service and waits until its program can be replaced. }
@@ -504,15 +569,46 @@ begin
   Last := 120;
   if (Code = ServiceMissing) or (Code = ServiceNotRunning) then
     Last := 10;
-  for I := 1 to Last do begin
-    Result := HasEnded(Service, Name);
+  I := 0;
+  repeat
+    Result := HasEnded(Name);
     if Result then
       Exit;
     Sleep(500);
+    I := I + 1;
     { A service that is just starting takes no order. }
-    if I mod 10 = 0 then
-      if (Quiet('sc.exe', 'stop ' + Service) = 0) and (Service = Server) then
+    if I mod 10 = 0 then begin
+      Code := Quiet('sc.exe', 'stop ' + Service);
+      if (Service = Server) and (Code = 0) then
         ServerStopped := True;
+      { It did not run before: Windows has started it only now, after a crash. }
+      if (Last < 120) and (Code <> ServiceMissing) and (Code <> ServiceNotRunning) then
+        Last := 120;
+    end;
+  until I >= Last;
+end;
+
+{ After a crash Windows starts the server again up to two minutes later, whatever has happened
+  meanwhile, and the server starts the helper for cards. Now that the copies are registered
+  this cannot happen in the usual place any more, so one that is still there is the last one.
+  Returns why its place does not become free. }
+function ClearPlace: String;
+var
+  I: Integer;
+begin
+  for I := 0 to 119 do begin
+    Result := '';
+    if IsRunning('otcenter-card.exe') then
+      Result := CustomMessage('CardBusy')
+    else if IsRunning('otcenter.exe') then
+      Result := FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter.exe')]);
+    if Result = '' then
+      Exit;
+    if I mod 10 = 0 then begin
+      Quiet('sc.exe', 'stop ' + Cards);
+      Quiet('sc.exe', 'stop ' + Server);
+    end;
+    Sleep(500);
   end;
 end;
 
@@ -524,15 +620,34 @@ begin
     ServerStopped := Quiet('sc.exe', 'start ' + Server) <> 0;
 end;
 
-function FirewallRule: String;
+function FirewallRule(const Path: String): String;
 begin
-  Result := 'name="OTCenter" dir=in protocol=TCP program="' + ExpandConstant('{app}\otcenter.exe') + '"';
+  Result := 'name="OTCenter" dir=in protocol=TCP program="' + Path + '"';
 end;
 
 procedure CloseFirewall;
 begin
   { 1 when there is no such rule }
-  Quiet('netsh.exe', 'advfirewall firewall delete rule ' + FirewallRule);
+  Quiet('netsh.exe', 'advfirewall firewall delete rule ' + FirewallRule(ExpandConstant('{app}\otcenter.exe')));
+  Quiet('netsh.exe', 'advfirewall firewall delete rule ' + FirewallRule(Earlier('otcenter.exe')));
+end;
+
+function Allow(const Path: String): Integer;
+begin
+  Result := Quiet('netsh.exe', 'advfirewall firewall add rule ' + FirewallRule(Path) +
+    ' action=allow profile=domain,private');
+end;
+
+{ The copy as well: after an update that was cut off it is the one that runs. }
+procedure OpenFirewall;
+var
+  Code: Integer;
+begin
+  Code := Allow(ExpandConstant('{app}\otcenter.exe'));
+  if Code = 0 then
+    Code := Allow(Earlier('otcenter.exe'));
+  if Code <> 0 then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('FirewallFailed'), [IntToStr(Code)]), mbError, MB_OK, IDOK);
 end;
 
 { ---- Setup ---- }
@@ -541,6 +656,7 @@ function InitializeSetup: Boolean;
 var
   There, Here: Int64;
   IsKnown: Boolean;
+  Itself: String;
   I: Integer;
 begin
   Result := True;
@@ -548,6 +664,12 @@ begin
     IsUpdate := IsUpdate or SameText(ParamStr(I), '/UPDATE');
   ReadServices;
   IsKnown := RegQueryStringValue(HKLM, About, 'DisplayVersion', Installed);
+  { After an update that was cut off the list names a version that has never worked. }
+  if IsKnown and FileExists(ProgramOf(Server)) then begin
+    Itself := VersionIn(FirstLine(ProgramOf(Server), '--version'));
+    if Itself <> '' then
+      Installed := Itself;
+  end;
   if IsKnown and StrToVersion(Installed, There) and StrToVersion('{#AppVersion}', Here)
     and (ComparePackedVersion(There, Here) > 0) then begin
     SuppressibleMsgBox(FmtMessage(CustomMessage('Newer'), [Installed, '{#AppVersion}']), mbError, MB_OK, IDOK);
@@ -566,7 +688,7 @@ begin
     WizardForm.NextButton.Caption := SetupMessage(msgButtonFinish)
   else
     WizardForm.NextButton.Caption := SetupMessage(msgButtonNext);
-  if (CurPageID = wpFinished) and WentBack then
+  if (CurPageID = wpFinished) and WentBack and not ServerWrong then
     WizardForm.FinishedLabel.Caption := FmtMessage(CustomMessage('WentBack'), ['{#AppVersion}', Installed]);
 end;
 
@@ -592,66 +714,91 @@ begin
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  IsGuarded: Boolean;
 begin
   Result := KeepEarlier;
-  if Result = '' then
+  IsGuarded := Result = '';
+  if IsGuarded then begin
+    PostGuard(IntToStr(GetCurrentProcessId));
     Result := EndPrograms;
-  if Result <> '' then begin
-    StartAgain;
+  end;
+  if Result = '' then begin
+    Replacing := True;
+    Result := HoldEarlier;
+    if Result = '' then
+      Result := ClearPlace;
+  end;
+  if Result = '' then
     Exit;
-  end;
-  Replacing := True;
-  { Also when they do not run, because somebody could start them in the next seconds. }
-  if IsUpdate then begin
-    SetAside('otcenter-desktop.exe');
-    SetAside('otcenter-bridge.exe');
-  end;
+  if Replacing then
+    PutBack;
+  Replacing := False;
+  StartAgain;
+  { This page may stay open for days, and the guard would wait for its end. An earlier one, which
+    was looking after a server that does not come up, has left. }
+  if IsGuarded then
+    PostGuard('');
+end;
+
+{ Registers and starts the new server, or the earlier one again. }
+procedure InstallServer;
+var
+  Code: Integer;
+  Params, Words, Before, Again: String;
+begin
+  Params := '--data ' + Quoted(DataDir) + ' service install --listen ' + Address;
+  Code := Ask('otcenter.exe', Params, Words);
+  if Code <> 0 then
+    Before := GoBack(Code);
+  WentBack := Before <> '';
+  if WentBack then
+    Code := Ask(Before, Params, Again);
+  { After a removal that has left the data here. The next setup keeps what is registered now, so
+    it has to be right also when only the port was taken. }
+  if ((Code = 0) or (Code = NoStart)) and (ServiceLine(Cards) = '') then
+    Backups := ChosenBackups;
+  ServerWrong := Code <> 0;
+  { The command found the server stopped, so it does not start it again itself. }
+  if ServerWrong then
+    StartAgain
+  else
+    ServerStopped := False;
+  if WentBack and ServerWrong then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('BothFailed'), ['{#AppVersion}', Installed, IntToStr(Code), Again]),
+      mbError, MB_OK, IDOK)
+  else if WentBack then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('WentBack'), ['{#AppVersion}', Installed]) + #13#10#13#10 + Words,
+      mbError, MB_OK, IDOK)
+  else if ServerWrong then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('ServerFailed'), [IntToStr(Code), Words]), mbError, MB_OK, IDOK);
+end;
+
+procedure InstallHelper;
+var
+  Code: Integer;
+  Words: String;
+begin
+  Code := Ask('otcenter-card.exe', 'service install --data ' + Quoted(DataDir) + ' --backups ' + Quoted(Backups), Words);
+  if Code <> 0 then
+    SuppressibleMsgBox(FmtMessage(CustomMessage('CardFailed'), [IntToStr(Code), Words]), mbError, MB_OK, IDOK);
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
-var
-  Code: Integer;
-  Params, Way, Words: String;
-  IsBack: Boolean;
 begin
   if CurStep <> ssPostInstall then
     Exit;
   { From here on the way back leads over `service install`. }
   Replacing := False;
   WizardForm.StatusLabel.Caption := CustomMessage('Starting');
+  WriteOut;
   CloseFirewall;
-  if WizardIsTaskSelected('firewall') then begin
-    Code := Quiet('netsh.exe', 'advfirewall firewall add rule ' + FirewallRule + ' action=allow profile=domain,private');
-    if Code <> 0 then
-      SuppressibleMsgBox(FmtMessage(CustomMessage('FirewallFailed'), [IntToStr(Code)]), mbError, MB_OK, IDOK);
-  end;
-  Params := '--data ' + Quoted(DataDir) + ' service install --listen ' + Address;
-  if HasEarlier then
-    Way := ' --earlier ' + Quoted(Earlier('otcenter.exe'));
-  Code := Ask('otcenter.exe', Params + Way, Words);
-  IsBack := False;
-  if (Code <> 0) and (Way <> '') then
-    IsBack := GoBack(Params, Code);
-  { After a removal that has left the data here. The next setup keeps what is registered now, so
-    it has to be right also when only the port was taken. }
-  if ((Code = 0) or (Code = NoStart)) and (ServiceLine(Cards) = '') then
-    Backups := ChosenBackups;
-  if Code = 0 then
-    ServerStopped := False
-  else if IsBack then begin
-    WentBack := True;
-    ServerStopped := False;
-    SuppressibleMsgBox(FmtMessage(CustomMessage('WentBack'), ['{#AppVersion}', Installed]) + #13#10#13#10 + Words,
-      mbError, MB_OK, IDOK);
-  end else begin
-    ServerWrong := True;
-    { The command found the server stopped, so it does not start it again itself. }
-    StartAgain;
-    SuppressibleMsgBox(FmtMessage(CustomMessage('ServerFailed'), [IntToStr(Code), Words]), mbError, MB_OK, IDOK);
-  end;
-  Code := Ask('otcenter-card.exe', 'service install --data ' + Quoted(DataDir) + ' --backups ' + Quoted(Backups), Words);
-  if Code <> 0 then
-    SuppressibleMsgBox(FmtMessage(CustomMessage('CardFailed'), [IntToStr(Code), Words]), mbError, MB_OK, IDOK);
+  if WizardIsTaskSelected('firewall') then
+    OpenFirewall;
+  InstallServer;
+  { A server that still runs from its copy keeps the helper that belongs to it. }
+  if not RunsEarlier then
+    InstallHelper;
 end;
 
 function GetCustomSetupExitCode: Integer;
@@ -663,7 +810,8 @@ begin
     Result := EarlierIsBack;
 end;
 
-{ An update that was given up or has failed leaves the server as it was. }
+{ An update that was given up or has failed leaves the server as it was. When the programs cannot
+  be put back it runs from its copy. }
 procedure DeinitializeSetup;
 begin
   if Replacing then
@@ -673,20 +821,49 @@ end;
 
 { ---- Removal ---- }
 
+{ An update at night has no window, and it would go on with services that are gone. }
+function InitializeUninstall: Boolean;
+var
+  I: Integer;
+begin
+  { A setup that has just finished needs a moment for its end. }
+  for I := 1 to 20 do begin
+    Result := not CheckForMutexes('Global\OTCenterSetup');
+    if Result then begin
+      { From now on no setup begins. }
+      CreateMutex('Global\OTCenterSetup');
+      Exit;
+    end;
+    Sleep(500);
+  end;
+  SuppressibleMsgBox(CustomMessage('SetupOpen'), mbError, MB_OK, IDOK);
+end;
+
 procedure GiveUp(const Text: String);
 begin
   SuppressibleMsgBox(Text, mbError, MB_OK, IDOK);
   Abort;
 end;
 
-procedure RemoveService(const Name: String);
+procedure RemoveService(const Service, Name: String);
 var
   Code: Integer;
-  Words: String;
+  Usual, At, Words: String;
+  IsHeld: Boolean;
 begin
-  if not FileExists(ExpandConstant('{app}\') + Name) then
+  Usual := ExpandConstant('{app}\') + Name;
+  IsHeld := SameText(ProgramOf(Service), Earlier(Name));
+  At := Name;
+  { After a setup that was cut off, the other one may be half a file. }
+  if IsHeld or not FileExists(Usual) then
+    At := 'previous\' + Name;
+  if FileExists(ExpandConstant('{app}\') + At) then
+    Code := Ask(At, 'service remove', Words)
+  else if IsHeld or SameText(ProgramOf(Service), Usual) then
+    { Antivirus has taken the program away. The service must not stay without it. }
+    Code := Quiet('sc.exe', 'delete ' + Service)
+  else
     Exit;
-  Code := Ask(Name, 'service remove', Words);
   if Code <> 0 then
     GiveUp(FmtMessage(CustomMessage('RemoveFailed'), [IntToStr(Code), Words]));
 end;
@@ -703,8 +880,9 @@ begin
     MB_YESNO or MB_DEFBUTTON2) = IDYES;
 end;
 
-{ A window or a bridge that is open since before an update }
-procedure CheckEarlier;
+{ A window or a bridge that is open since before an update. The two services may run from such a
+  file as well, but they are only looked at when they are gone. }
+procedure CheckEarlier(const AreGone: Boolean);
 var
   Names: TArrayOfString;
   I, Wait: Integer;
@@ -713,13 +891,31 @@ begin
   { A window that has just been closed needs a moment for its end. }
   Wait := 10;
   for I := 0 to GetArrayLength(Names) - 1 do
-    if SameText(ExtractFileExt(Names[I]), '.old') then
+    if SameText(ExtractFileExt(Names[I]), '.old') and (AreGone
+      or (Pos('otcenter.exe.', Names[I]) <> 1) and (Pos('otcenter-card.exe.', Names[I]) <> 1)) then
       while IsBusy(Earlier(Names[I])) do begin
         if Wait = 0 then
           GiveUp(FmtMessage(CustomMessage('FileBusy'), [Earlier(Names[I])]));
         Wait := Wait - 1;
         Sleep(500);
       end;
+end;
+
+{ With the services its work is over as well, which it notices after a few seconds. It may just be
+  bringing the earlier programs back, and that takes a little longer. }
+procedure WaitForGuard;
+var
+  Names: TArrayOfString;
+  I, Wait: Integer;
+begin
+  Names := FilesIn(ExpandConstant('{app}\previous'));
+  Wait := 60;
+  for I := 0 to GetArrayLength(Names) - 1 do
+    while ((Pos('otcenter-guard', Names[I]) = 1) or (Names[I] = 'otcenter.exe'))
+      and (Wait > 0) and IsBusy(Earlier(Names[I])) do begin
+      Wait := Wait - 1;
+      Sleep(500);
+    end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
@@ -730,17 +926,19 @@ begin
       GiveUp(CustomMessage('WindowOpen'));
     if IsRunning('otcenter-bridge.exe') then
       GiveUp(FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter-bridge.exe')]));
-    CheckEarlier;
+    CheckEarlier(False);
     { Before the helper for cards is stopped: while a question is open, the server could start it
       again. }
     AskAboutData;
     if not StopService(Cards, 'otcenter-card.exe') then
       GiveUp(CustomMessage('CardBusy'));
-    RemoveService('otcenter-card.exe');
-    RemoveService('otcenter.exe');
+    RemoveService(Cards, 'otcenter-card.exe');
+    RemoveService(Server, 'otcenter.exe');
+    WaitForGuard;
     { The service is gone; this waits for the end of its program. }
     if not StopService(Server, 'otcenter.exe') then
       GiveUp(FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter.exe')]));
+    CheckEarlier(True);
     CloseFirewall;
   end else if (CurUninstallStep = usPostUninstall) and DeleteData then begin
     { The place of the window and the like, only of the person who removes OTCenter }

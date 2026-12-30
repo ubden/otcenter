@@ -42,6 +42,33 @@ test('a first answer that is on its way is not taken for the new one', async () 
   client.clear()
 })
 
+test('events that come faster than the answers are shown all the same', async () => {
+  const client = new QueryClient()
+  const events = watched(client, ['events', 'all'])
+  const other = watched(client, ['devices'])
+  events.asked[0]!.give(['a'])
+  other.asked[0]!.give(['a'])
+  await pause()
+  for (let i = 0; i < 3; i++) askAgain(client, ['events'])
+  expect(events.asked.length).toBe(2)
+  events.asked[1]!.give(['b', 'a'])
+  await pause()
+  // It is shown, and what happened meanwhile is asked for once.
+  expect([events.data(), events.asked.length]).toEqual([['b', 'a'], 3])
+  // After the connection was gone nobody knows whether that answer still comes.
+  askAgain(client)
+  expect(events.asked.length).toBe(4)
+  events.asked[3]!.give(['c'])
+  await pause()
+  expect([events.data(), events.asked.length]).toEqual([['c'], 4])
+
+  // Other lists change in themselves, and an old answer would show for a moment what was before.
+  for (let i = 0; i < 3; i++) askAgain(client, ['devices'])
+  expect(other.asked.length).toBe(5)
+  for (const x of [events, other]) x.stop()
+  client.clear()
+})
+
 test('a list without an answer is not asked for without end', async () => {
   const client = new QueryClient()
   const events = watched(client, ['events'])

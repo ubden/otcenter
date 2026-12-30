@@ -31,10 +31,11 @@ pub fn ask(server: SocketAddr) -> Answer {
 fn talk(mut stream: TcpStream, server: SocketAddr) -> io::Result<Vec<u8>> {
     let begun = Instant::now();
     stream.set_write_timeout(Some(PATIENCE))?;
-    write!(
-        stream,
+    // `write!` would send it in pieces.
+    let question = format!(
         "GET /api/v1/state HTTP/1.1\r\nHost: {server}\r\nAccept: application/json\r\nConnection: close\r\n\r\n"
-    )?;
+    );
+    stream.write_all(question.as_bytes())?;
     let mut reply = Vec::new();
     let mut part = [0; 4096];
     while reply.len() < LARGEST {
@@ -73,7 +74,11 @@ fn is_otcenter(reply: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use std::{net::TcpListener, thread};
+    use std::{
+        io::{BufRead, BufReader},
+        net::TcpListener,
+        thread,
+    };
 
     use super::*;
 
@@ -83,10 +88,10 @@ mod tests {
         let address = listener.local_addr().unwrap();
         thread::spawn(move || {
             let (mut stream, _) = listener.accept().unwrap();
-            let mut question = [0; 1024];
-            let n = stream.read(&mut question).unwrap();
-            let question = String::from_utf8_lossy(&question[..n]).into_owned();
-            assert!(question.contains(&format!("Host: {address}\r\n")));
+            // Closing it before everything is read would throw the reply away.
+            let lines = BufReader::new(&stream).lines().map(Result::unwrap);
+            let question: Vec<_> = lines.take_while(|line| !line.is_empty()).collect();
+            assert!(question.contains(&format!("Host: {address}")));
             stream.write_all(reply.as_bytes()).unwrap();
         });
         address

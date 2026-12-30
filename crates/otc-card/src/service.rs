@@ -14,6 +14,8 @@ use otc_service::{
     option, pipe_list, remove, service_list, service_sid, state,
 };
 
+use crate::guard;
+
 /// Long enough for a person who looks at the cards again.
 const IDLE: Duration = Duration::from_secs(120);
 
@@ -34,6 +36,15 @@ pub enum Command {
     Remove,
     /// Show whether the service is installed
     Status,
+    /// For the setup: start the server again if the setup is ended in the middle of its work
+    #[command(hide = true)]
+    Guard {
+        /// Number of the process of the setup. Without one the setup is gone already
+        setup: Option<u32>,
+        /// Wait here. Otherwise a copy of this program does that and this one ends
+        #[arg(long)]
+        stay: bool,
+    },
     /// Started by Windows
     #[command(hide = true)]
     Run(Place),
@@ -88,6 +99,8 @@ pub fn carry_out(command: Command) -> ExitCode {
         }
         Command::Remove => take_away(),
         Command::Status => show(),
+        Command::Guard { setup, stay: false } => guard::post(setup),
+        Command::Guard { setup, stay: true } => guard::stay(setup),
         Command::Run(place) => run(place),
     };
     match done {
@@ -119,6 +132,8 @@ fn plan(program: &Path, place: &Place) -> Plan {
         // The next one who needs it starts it again.
         again_after: vec![],
         access: Some(service_list(&service_sid(SERVER))),
+        // It opens disks and starts setups, which is what it is there for.
+        privileges: None,
     }
 }
 
@@ -202,6 +217,10 @@ fn run(place: Place) -> Result<(), Failed> {
         let Ok(program) = std::env::current_exe() else {
             return Failed::OTHER;
         };
+        if guard::is_needed(&program) {
+            // The cards do not wait for it.
+            std::thread::spawn(|| guard::post(None));
+        }
         let helper = Helper {
             pipe: PIPE.into(),
             access: pipe_list(&service_sid(SERVER)),

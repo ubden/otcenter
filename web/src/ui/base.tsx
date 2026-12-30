@@ -123,7 +123,7 @@ export function Field({
   )
 }
 
-const CONTROL =
+export const CONTROL =
   'h-9 min-w-0 rounded-[10px] border border-line-strong bg-panel px-2.5 text-ink placeholder:text-ink-3 focus-visible:outline-offset-0 disabled:opacity-60'
 
 /** Fields fill their row unless the caller gives them a width. */

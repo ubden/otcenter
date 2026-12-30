@@ -7,7 +7,7 @@ import { cx, ErrorNote, Loading, useShown } from './base'
 import { DeviceArt, Mark } from './device'
 import { Preview } from './palette/Preview'
 import { pieces } from './palette/pieces'
-import { type Result, useRecent, useResults } from './palette/useResults'
+import { type Found, type Result, useRecent, useResults } from './palette/useResults'
 
 /** Finds devices, areas, models and pages, and does what one would otherwise open a page for. */
 export function Palette({ onClose }: { onClose: () => void }) {
@@ -31,11 +31,13 @@ function SearchDialog({ onAdd, onClose }: { onAdd: () => void; onClose: () => vo
   const chosen = all[Math.min(at, all.length - 1)]
 
   useShown(dialog)
+  // Not whenever its state is told anew: meanwhile somebody may look at another part of the list.
+  const name = chosen?.id
   useEffect(() => {
-    if (byKey.current && chosen) document.getElementById(`pal-${chosen.id}`)?.scrollIntoView({ block: 'nearest' })
-  }, [chosen])
+    if (byKey.current && name) document.getElementById(`pal-${name}`)?.scrollIntoView({ block: 'nearest' })
+  }, [name])
 
-  const run = (r: Result) => {
+  const run = (r: Found) => {
     remember(r.id)
     // The form for a new device takes the place of the search.
     if (r.run !== onAdd) onClose()

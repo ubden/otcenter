@@ -68,7 +68,9 @@ Güvenlik duvarı kuralı yalnızca "özel" ağlarda ve etki alanında geçerlid
 
 **Yeni sürüm başlamazsa** kurulum kendiliğinden geri döner: önceki programlar ve veritabanının güncellemeden önceki hâli yerine konur, OTCenter önceki sürümle çalışmayı sürdürür. Kurulum bunu söyler; güncelleme programın içinden istendiyse Olaylar sayfasında da yazar. Nedeni `C:\ProgramData\OTCenter\logs` altındaki son günlükte, kurulumun kendi günlüğü `C:\Program Files\OTCenter\update\setup.log` dosyasındadır.
 
-> Programın içinden güncelleme ve açılmayan bir sürümden geri dönme, Windows Server 2022'de gerçek hizmetlerle baştan sona denendi; GitHub'ın yerine kendi deneme sunucumuz vardı. Yayımlanmış bir sürümle henüz denenmedi.
+**Güncelleme yarıda kesilirse** (elektrik gitti ya da kurulum zorla kapatıldı) OTCenter önceki sürümle çalışır; yalnızca yeni sürüm artık kaydedilmişse ve açılıyorsa o kalır ve güncelleme tamamlanmıştır. Hangisinin çalıştığı Ayarlar > Hakkında sayfasında yazar. Önceki programlar bu sırada `C:\Program Files\OTCenter\previous` klasöründen çalışıyor olabilir. O klasöre dokunmayın. Kesinti yeni sürümün ilk açılışına denk geldiyse ve o sürüm açılamıyorsa önceki sürümün dönmesi en az 5 dakika sürer; veritabanı büyükse daha uzun. Güncellemeyi uygun bir zamanda yeniden yapın, programlar yerine konur.
+
+> Programın içinden güncelleme ve açılmayan bir sürümden geri dönme, Windows Server 2022'de gerçek hizmetlerle baştan sona denendi; GitHub'ın yerine kendi deneme sunucumuz vardı. Yayımlanmış bir sürümle henüz denenmedi. Yarıda kesilen güncelleme yalnızca hizmetlerin yerine geçen testlerle denendi.
 
 **Yeni sürüm başlayıp sonradan sorun çıkarırsa** geri dönüş elle yapılır ve önceki sürümün kurulum dosyası gerekir:
 
@@ -99,7 +101,7 @@ Windows'un **Uygulamalar** listesinden OTCenter'ı kaldırın. Hizmetler ve güv
 - **Veriler kalsın:** önerilen seçenek. Sonraki kurulum bu verileri bulur ve sürer.
 - **Verileri sil:** `C:\ProgramData\OTCenter` içindeki her şey, yedekler de dahil, kalıcı olarak silinir. Başka klasördeki yedekler ve ikinci kopyalar durur.
 
-Sessiz kaldırmada (`/SILENT`) veriler her zaman kalır.
+Sessiz kaldırmada (`/SILENT`) veriler her zaman kalır. Bir kurulum açıkken ya da güncelleme sürerken kaldırma başlamaz.
 
 ## Bilgisayarı kapatma
 
@@ -162,6 +164,8 @@ Yeni parolayı yazıp Enter'a basın. Yazdıklarınız ekranda görünür. Hizme
 | Kurulum "başka bir kullanıcıya ait" diyor | `C:\ProgramData\OTCenter` klasörünü başka biri hazırlamış. Veriler sizinse kutudaki `icacls` komutunu, sonra `otcenter service install` komutunu çalıştırın. Değilse klasörü başka yere taşıyıp yeniden kurun |
 | Pencere "başka bir program kullanıyor" diyor | OTCenter hizmeti kurulu ama 8470 portunda başka bir program yanıt veriyor. Orada parolanızı yazmayın. O programı kapatamıyorsanız OTCenter'a yukarıdaki gibi başka bir port verin |
 | Kurulum "önceki sürüm geri kondu" diyor | OTCenter önceki sürümle çalışıyor, acele gerekmez. Kutudaki nedeni ve sunucunun günlüğünü okuyun. Kurulum yeniden denenebilir |
+| Kurulum "önceki sürüm geri kondu, ama o da çalışmıyor" diyor | Kutudaki neden, çoğu zaman 8470 portunu alan başka bir programdır. Onu kapatıp hizmeti başlatın ya da yukarıdaki gibi başka bir port verin |
+| Kurulum "dönüş yolu hazırlanamadı" diyor | Hiçbir şey değişmedi ve sunucu yeniden başlatıldı. Kutudaki nedeni okuyun, virüs korumasının `C:\Program Files\OTCenter\previous` klasöründen dosya silip silmediğine bakın ve kurulumu yeniden deneyin |
 | Kurulum "kurulu sürümün kopyası alınamadı" diyor | Hiçbir şey değişmedi. `C:` diskinde yer açın ya da programın klasöründeki dosyaları tutan virüs korumasına bakın |
 | Pencere uzun süre "OTCenter güncelleniyor" diyor | Bir OTCenter kurulumu açık ve yanıt bekliyor olabilir. 15 dakika sonra pencere asıl durumu gösterir |
 | Kurulumun günlüğü | Elle kurulumda `%TEMP%` klasöründe `Setup Log` ile başlayan dosya. Programın içinden güncellemede `C:\Program Files\OTCenter\update\setup.log`; yalnızca yöneticiler açabilir |

@@ -1,13 +1,15 @@
 import { Ellipsis, Map as MapIcon, Plus, Trash2 } from 'lucide-react'
-import { type FormEvent, memo, type RefObject, useEffect, useRef, useState } from 'react'
+import { type FormEvent, memo, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../../api/client'
-import { useChange, useLibrary, useStatuses } from '../../api/queries'
+import { useChange, useLibrary, useOfStatuses } from '../../api/queries'
 import type { Area, Device, DeviceStatus } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, Confirm, cx, ErrorNote, IconButton } from '../../ui/base'
-import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown, URGENCY } from '../../ui/device'
+import { alarming, DeviceArt, Mark, STATE_COLOR, shown } from '../../ui/device'
+import type { AreaState } from './areaStates'
 import type { MenuAt } from './DeviceMenu'
+import { keeping, type Looks } from './looks'
 import { sizeOf } from './PlanNodes'
 import type { useDragging } from './useDragging'
 
@@ -40,8 +42,7 @@ interface Props {
   lines: boolean[]
   parts: number
   devices: Device[]
-  /** With everything below it. */
-  state: { n: number; c: Shown } | undefined
+  state: AreaState | undefined
   /** Pixels per millimetre. */
   scale: number
   /** What is being dragged, and whether it is above this area. */
@@ -51,15 +52,15 @@ interface Props {
   grip: Grip | undefined
   onMenu: (at: MenuAt) => void
   /** Missing for people who may not change the plant. */
-  onAddDevice?: () => void
+  onAddDevice?: (area: string) => void
 }
 
 /** One area: its name on the line that comes from the area above, and its devices on rails. */
-export function SectionRow(p: Props) {
+export const SectionRow = memo(function SectionRow(p: Props) {
   const { area, depth, lines, devices, scale, dragged, over } = p
   const { t } = useI18n()
   const lib = useLibrary()
-  const statuses = useStatuses()
+  const looks: Looks | undefined = useOfStatuses(useMemo(() => keeping(devices), [devices]))
   const [growing, setGrowing] = useState(false)
   const grow = useWayBack(growing)
   const create = useChange((name: string) => api<Area>('POST', '/areas', { parent_id: area.id, name }), 'areas')
@@ -69,6 +70,7 @@ export function SectionRow(p: Props) {
   const art = Math.max(64, ...list.map((d) => size(d).h * scale)) + 20
   const row = art + CAPTION
   const bare = !devices.length && p.parts > 0
+  const add = p.onAddDevice
   return (
     <section
       data-area={area.id}
@@ -104,12 +106,12 @@ export function SectionRow(p: Props) {
           className="rails my-3 flex min-w-0 flex-wrap content-start max-md:mt-0 max-md:ml-6.5"
           style={{ '--art': `${art}px`, '--row': `${row}px`, minHeight: row } as React.CSSProperties}
         >
-          {devices.map((d) => (
+          {devices.map((d, i) => (
             <Place
               key={d.id}
               device={d}
               // Not looked up in the place itself, so that one new answer draws one place.
-              status={statuses.get(d.id)}
+              status={looks?.[i]}
               width={placeWidth(size(d).w * scale)}
               art={art}
               row={row}
@@ -131,13 +133,13 @@ export function SectionRow(p: Props) {
               />
             </li>
           ) : (
-            !devices.length && !bare && <Vacant height={art} drop={!!p.grip} onAdd={p.onAddDevice} />
+            !devices.length && !bare && <Vacant height={art} drop={!!p.grip} onAdd={add && (() => add(area.id))} />
           )}
         </ul>
       )}
     </section>
   )
-}
+})
 
 /** The lines that lead from an area to its parts, like the wiring of a cabinet. */
 function Branches({ depth, lines, down }: { depth: number; lines: boolean[]; down: boolean }) {
@@ -175,15 +177,11 @@ function Head({
   onGrow,
 }: Props & { grow: RefObject<HTMLButtonElement | null>; onGrow: () => void }) {
   const { t, error } = useI18n()
-  const statuses = useStatuses()
   const [renaming, setRenaming] = useState(false)
   const title = useWayBack(renaming)
   const [deleting, setDeleting] = useState(false)
   const rename = useChange((name: string) => api<Area>('PATCH', `/areas/${area.id}`, { name }), 'areas')
   const remove = useChange(() => api('DELETE', `/areas/${area.id}`), 'areas')
-  const troubles = URGENCY.filter(alarming)
-    .map((c) => ({ c, n: devices.filter((d) => shown(d, statuses.get(d.id)) === c).length }))
-    .filter((x) => x.n > 0)
   const all = state?.n ?? 0
   const full = devices.length > 0 || parts > 0
   const type = depth ? 'text-[17px] font-semibold' : 'text-[22px] font-[620] tracking-[-0.02em]'
@@ -225,7 +223,7 @@ function Head({
           {t('overview_n_devices', { n: devices.length })}
           {all > devices.length && <span className="text-ink-3">, {t('section_with_parts', { n: all })}</span>}
         </p>
-        {troubles.map(({ c, n }) => (
+        {state?.troubles.map(({ c, n }) => (
           <p key={c} className={cx('text-[13px] font-medium', STATE_COLOR[c])}>
             {t(n === 1 ? `hl_${c}_one` : `hl_${c}`, { n })}
           </p>

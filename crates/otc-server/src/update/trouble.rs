@@ -33,6 +33,8 @@ impl Trouble {
     /// The helper is working with a card.
     pub const CARD: &str = "update_card";
     pub const HELPER: &str = "update_helper";
+    /// The helper has not answered for several nights.
+    pub const HELPER_GONE: &str = "update_helper_gone";
     pub const HELPER_REFUSED: &str = "update_helper_refused";
     /// The setup has begun and never stopped this server.
     pub const NO_RESTART: &str = "update_no_restart";
@@ -62,6 +64,7 @@ impl Trouble {
                 | Self::WAITED
                 | Self::INTERRUPTED
                 | Self::CARD
+                | Self::HELPER
                 | Self::INTERNAL
         )
     }

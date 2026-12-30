@@ -24,6 +24,8 @@ const outdated = (m: Live): string[][] => {
   switch (m.type) {
     case 'event':
       return [['events'], ...(m.data.kind.startsWith('way.') ? [['ways']] : [])]
+    case 'seen':
+      return [['events']]
     case 'history':
       return [['versions', m.data], ['version'], ['backups'], ['watches'], ['running', m.data], ['load', m.data]]
     case 'card_images':

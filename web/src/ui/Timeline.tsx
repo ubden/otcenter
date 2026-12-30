@@ -3,6 +3,7 @@ import { useDevices, useEvents, useRetry } from '../api/queries'
 import { useI18n } from '../i18n'
 import { RecipeChange } from '../pages/device/data/RecipeChange'
 import { eventMark } from '../pages/Events'
+import { isOf } from '../pages/events/loaded'
 import { ErrorNote, Loading } from './base'
 import { Mark } from './device'
 
@@ -10,7 +11,8 @@ import { Mark } from './device'
 export function Timeline({ device: only, limit }: { device?: string; limit: number }) {
   const { t, ago, when, event } = useI18n()
   const devices = useDevices().data
-  const { data: events, error } = useEvents(only, limit)
+  const { data, error } = useEvents(only, limit)
+  const events = devices ? data?.filter(isOf(devices)) : data
   const retry = useRetry()
   if (error && !events) return <ErrorNote error={error} onRetry={retry} />
   if (!events) return <Loading className="px-0 py-2 sm:px-0" />

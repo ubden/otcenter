@@ -285,8 +285,8 @@ pub async fn start(app: &App, device_id: &str, input: LoadInput, actor: &str) ->
     let app = app.clone();
     let begun = tokio::spawn(async move {
         let key = key_of(&approved.device.id);
-        let busy = |_| ApiError::conflict("load_busy");
-        app.jobs.enter(&key, job.clone()).map_err(busy)?;
+        let entered = app.jobs.enter(&key, job.clone());
+        entered.map_err(|e| e.or("load_busy"))?;
         match prepare(&app, &job, &approved).await {
             Ok((order, place)) => {
                 let said = app.loads.listen(&job.id);

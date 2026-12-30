@@ -17,7 +17,7 @@ use std::{
 };
 
 use base64::{Engine, prelude::BASE64_STANDARD};
-use otc_service::{Held, make_for, owner, service_sid};
+use otc_service::{Held, home, make_for, owner, service_sid};
 use otc_update::{Check, Key, Manifest, Setup, built_in};
 use tokio::process::{Child, Command};
 use windows_sys::Win32::Storage::FileSystem::{
@@ -108,7 +108,7 @@ impl Updates {
     /// change something.
     pub fn beside(program: &Path) -> Option<Self> {
         Some(Self {
-            folder: program.parent()?.join("update"),
+            folder: home(program)?.join("update"),
             version: env!("CARGO_PKG_VERSION").into(),
             keys: built_in(),
             start: Box::new(|program, log| command(program, log).spawn()),
@@ -346,6 +346,9 @@ mod tests {
         );
         assert_eq!(updates.version, env!("CARGO_PKG_VERSION"));
         assert_eq!(updates.keys, built_in());
+        // After an update that was cut off this service runs as the copy from before it.
+        let kept = Path::new(r"C:\Program Files\OTCenter\previous\otcenter-card.exe");
+        assert_eq!(Updates::beside(kept).unwrap().folder, updates.folder);
     }
 
     #[test]

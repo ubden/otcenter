@@ -10,7 +10,7 @@ import {
   Pencil,
   Upload,
 } from 'lucide-react'
-import { memo, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ApiError, api } from '../../../api/client'
 import { useCopied } from '../../../api/copies'
@@ -19,8 +19,10 @@ import { type Entry, useBackups, useCan, useChange } from '../../../api/queries'
 import type { Device, DeviceStatus, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, cx, ErrorNote, Field, IconButton, Input, Modal, working } from '../../../ui/base'
+import { Choice } from '../../../ui/Choice'
 import { DeviceArt } from '../../../ui/device'
 import { pageOf } from '../../../ui/near'
+import { MANY, type Option } from '../../../ui/sought'
 import { STAGE_ACTION, StageSurface } from '../../../ui/stage'
 import { SecondSign } from '../../copies/SecondSign'
 import { LoadDialog } from '../load/LoadDialog'
@@ -241,24 +243,23 @@ export function Pair({
 }) {
   const { t } = useI18n()
   const all = useMemo(() => [...others, v].sort((a, b) => b.number - a.number), [others, v])
+  // One of the lists is shorter by one, and both sides have to work the same way.
+  const many = all.length > MANY
   return (
     <span className="flex min-w-0 items-center gap-1">
       <Side
         sign="−"
         v={older}
         label={t('compare_with')}
-        value={older?.id ?? ''}
+        list={others}
+        many={many}
+        none
         onPick={(id) => onOlder(id || undefined)}
-      >
-        <option value="">{t('compare_none')}</option>
-        <Options list={others} />
-      </Side>
+      />
       <IconButton label={t('compare_swap')} disabled={!older} className="size-9 rounded-full" onClick={onSwap}>
         <ArrowLeftRight size={16} />
       </IconButton>
-      <Side sign={older && '+'} v={v} label={t('compare_shown')} value={v.id} onPick={onNewer}>
-        <Options list={all} />
-      </Side>
+      <Side sign={older && '+'} v={v} label={t('compare_shown')} list={all} many={many} onPick={onNewer} />
       {older && older.number > v.number && (
         <span className="ml-2 text-[13px] text-ink-2 max-xl:hidden">{t('compare_back')}</span>
       )}
@@ -266,34 +267,52 @@ export function Pair({
   )
 }
 
-/** A device can have thousands of them, and the page around is drawn again with every step through the text. */
-const Options = memo(function Options({ list }: { list: Version[] }) {
-  const { t, when } = useI18n()
-  return list.map((x) => (
-    <option key={x.id} value={x.id}>
-      {`v${x.number} · ${when(x.at)}${x.approved_by ? ` · ${t('approved')}` : ''}`}
-    </option>
-  ))
-})
+/** Makes the entries of the choice. `none` adds one for the contents alone. */
+function useOptions(list: Version[], none: boolean | undefined) {
+  const { t, when, locale } = useI18n()
+  const author = useAuthor()
+  return useCallback((): Option[] => {
+    // A date is typed in more ways than it is written here.
+    const days = (['long', 'numeric', '2-digit'] as const).map(
+      (month) => new Intl.DateTimeFormat(locale, { day: 'numeric', month, year: 'numeric' }),
+    )
+    const iso = new Intl.DateTimeFormat('sv-SE')
+    const versions = list.map((x) => ({
+      value: x.id,
+      label: `v${x.number} · ${when(x.at)}${x.approved_by ? ` · ${t('approved')}` : ''}`,
+      names: [String(x.number), `v${x.number}`],
+      sub: x.note,
+      also: [...[...days, iso].map((d) => d.format(x.at)), author(x), x.approved_by].join(' '),
+    }))
+    return none ? [{ value: '', label: t('compare_none') }, ...versions] : versions
+  }, [list, none, t, when, locale])
+}
 
 function Side({
   sign,
   v,
   label,
-  value,
+  list,
+  many,
+  none,
   onPick,
-  children,
 }: {
   sign: '+' | '−' | undefined
   v: Version | undefined
   label: string
-  value: string
+  list: Version[]
+  /** Too many for the list of the browser. */
+  many: boolean
+  none?: boolean
   onPick: (id: string) => void
-  children: ReactNode
 }) {
   const { t, locale } = useI18n()
+  const options = useOptions(list, none)
   return (
-    <span className="relative inline-flex h-10 min-w-0 items-center gap-2 rounded-full bg-ink/10 pr-3 pl-1.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent hover:bg-ink/16">
+    <span
+      data-side={none ? 'older' : 'newer'}
+      className="relative inline-flex h-10 min-w-0 items-center gap-2 rounded-full bg-ink/10 pr-3 pl-1.5 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent hover:bg-ink/16"
+    >
       <span
         aria-hidden="true"
         className={cx(
@@ -315,15 +334,31 @@ function Side({
         </span>
       )}
       <ChevronDown size={14} className="shrink-0 text-ink-3" />
-      <select
-        aria-label={label}
-        title={label}
-        value={value}
-        onChange={(e) => onPick(e.target.value)}
-        className="absolute inset-0 size-full cursor-pointer opacity-0"
-      >
-        {children}
-      </select>
+      {many ? (
+        <Choice
+          label={label}
+          current={v ? `v${v.number}` : t('compare_none')}
+          value={v?.id ?? ''}
+          options={options}
+          hint={t('choice_version')}
+          onPick={onPick}
+          className="absolute inset-0 size-full cursor-pointer opacity-0"
+        />
+      ) : (
+        <select
+          aria-label={label}
+          title={label}
+          value={v?.id ?? ''}
+          onChange={(e) => onPick(e.target.value)}
+          className="absolute inset-0 size-full cursor-pointer opacity-0"
+        >
+          {options().map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      )}
     </span>
   )
 }

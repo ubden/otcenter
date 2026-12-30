@@ -2,7 +2,7 @@
 
 mod common;
 
-use std::time::Duration;
+use std::{io::Read, time::Duration};
 
 use common::Server;
 use otc_store::Db;
@@ -196,6 +196,72 @@ async fn a_program_change_made_elsewhere_becomes_a_version() {
         .await;
     assert_eq!(r.body["approved_by"], "admin");
     assert_eq!(s.get("/audit/verify").await.status, 200);
+}
+
+/// Reads a gzip answer with the reader of archives, which also checks the sum.
+fn unpacked(gzip: &[u8]) -> Vec<u8> {
+    let (head, rest) = gzip.split_at(10);
+    assert_eq!(head[..4], [0x1f, 0x8b, 8, 0]);
+    let (packed, end) = rest.split_at(rest.len() - 8);
+    let mut zip = b"PK\x03\x04\x14\0\0\0\x08\0\0\0\0\0".to_vec();
+    zip.extend(&end[..4]);
+    zip.extend((packed.len() as u32).to_le_bytes());
+    zip.extend(&end[4..]);
+    zip.extend([0; 4]);
+    zip.extend(packed);
+    let mut plain = Vec::new();
+    let mut zip = zip.as_slice();
+    let mut file = zip::read::read_zipfile_from_stream(&mut zip)
+        .unwrap()
+        .unwrap();
+    file.read_to_end(&mut plain).unwrap();
+    plain
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_long_history_travels_packed() {
+    let mut s = Server::start().await;
+    s.set_up(false).await;
+    let area = s.get("/areas").await.body[0]["id"].clone();
+    let new = json!({ "area_id": area, "model_id": "generic.plc.compact", "name": "Pres" });
+    let device = s.send("POST", "/devices", new).await.body;
+    let list = format!("/devices/{}/versions", id(&device));
+    let ask = async |ways: &str| {
+        let head = format!(
+            "GET /api/v1{list} HTTP/1.1\r\nHost: {}\r\nConnection: close\r\nCookie: otc_session={}\r\nAccept-Encoding: {ways}\r\n\r\n",
+            s.addr, s.cookie
+        );
+        s.raw(head).await
+    };
+
+    let short = ask("gzip").await;
+    assert_eq!((short.status, &short.body), (200, &json!([])));
+    assert!(!short.head.contains("content-encoding"), "{}", short.head);
+
+    let names: Vec<_> = (0..150)
+        .map(|i| format!("{}_{i}.scl", "istasyon".repeat(10)))
+        .collect();
+    for n in 0..5 {
+        let text = format!("A := {n};");
+        let files: Vec<_> = names.iter().map(|f| (&**f, text.as_bytes())).collect();
+        assert_eq!(s.upload(&list, &files, "").await.status, 200);
+    }
+    let plain = s.get(&list).await;
+    assert_eq!(plain.body.as_array().unwrap().len(), 5);
+    assert!(plain.head.contains("vary: accept-encoding"));
+    let packed = ask("deflate, gzip;q=0.8, br").await;
+    assert!(
+        packed.head.contains("content-encoding: gzip"),
+        "{}",
+        packed.head
+    );
+    assert!(packed.head.contains("content-type: application/json"));
+    assert!(packed.bytes.len() * 5 < plain.bytes.len());
+    assert!(unpacked(&packed.bytes) == plain.bytes);
+    // Who does not know the way, or refuses it, gets the list as it is.
+    for ways in ["br", "gzip;q=0, br"] {
+        assert!(ask(ways).await.bytes == plain.bytes, "{ways}");
+    }
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

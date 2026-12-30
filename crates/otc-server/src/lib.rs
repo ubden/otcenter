@@ -19,6 +19,8 @@ mod monitor;
 mod network;
 mod panel_data;
 mod pins;
+#[cfg(windows)]
+mod previous;
 mod reach;
 mod schedule;
 mod screens;
@@ -36,7 +38,9 @@ pub use copies::{RestoreInput, RestoreLook, RestorePhase, look, restore};
 pub use error::{ApiError, ApiResult};
 pub use library::Library;
 pub use load::LoadPace;
-pub use serve::{DataLock, serve};
+#[cfg(windows)]
+pub use previous::{hold_programs, keep_programs, note_last, put_back_programs, recover};
+pub use serve::{DataLock, serve, unopened};
 #[cfg(windows)]
 pub use service::{install_service, installed_option, remove_service, run_service, service_status};
 pub use update::{CanInstall, Handover, Installer, Trouble, UpdateAccess, UpdatePace};

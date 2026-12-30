@@ -297,6 +297,10 @@ async fn start_due(app: &App) -> ApiResult<()> {
         })
         .await?;
     for id in due {
+        // Its turn comes after the update.
+        if app.jobs.is_closed() {
+            break;
+        }
         if app.jobs.is_active(&key_of(&id)) {
             continue;
         }
@@ -350,8 +354,8 @@ pub async fn start(app: &App, device_id: &str, reason: Reason, actor: &str) -> A
     // Runs on its own, even when the browser goes away.
     let begun = tokio::spawn(async move {
         let key = key_of(&id);
-        if let Err(there) = app.jobs.enter(&key, job.clone()) {
-            return Ok(*there);
+        if let Err(refused) = app.jobs.enter(&key, job.clone()) {
+            return refused.there();
         }
         let stored = job.clone();
         if let Err(e) = app.db.run(move |c| save_job(c, &stored)).await {

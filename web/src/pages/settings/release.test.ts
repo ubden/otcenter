@@ -63,6 +63,8 @@ test('an installation that did not work is told as long as the same version is o
   expect(end('update_stopped')).toBe('stopped')
   expect(end('update_unreachable')).toBe('passing')
   expect(end('update_waited')).toBe('passing')
+  expect(end('update_helper')).toBe('passing')
+  expect(end('update_helper_gone')).toBe('failed')
   expect(end('update_not_installed')).toBe('failed')
   expect(end('update_file')).toBe('failed')
   // A word that this page does not know yet is better told than hidden.

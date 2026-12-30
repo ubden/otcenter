@@ -145,17 +145,18 @@ $shown = (Get-Item (Join-Path $files 'otcenter-desktop.exe')).VersionInfo.FileVe
 if ($shown -ne $version) {
     Wrong "otcenter-desktop.exe başka bir sürümden: $shown" "otcenter-desktop.exe is of another version: $shown"
 }
-foreach ($program in 'otcenter.exe', 'otcenter-card.exe') {
-    # Through cmd: this PowerShell takes every line on stderr for an error.
-    cmd /c "`"$(Join-Path $files $program)`" service install --help >nul 2>nul"
-    if ($LASTEXITCODE -ne 0) {
-        Wrong "$program `"service install`" komutunu bilmiyor" "$program does not know `"service install`""
-    }
+$commands = @{
+    'otcenter.exe'      = 'install', 'keep', 'hold', 'put-back', 'recover'
+    'otcenter-card.exe' = 'install', 'guard'
 }
-cmd /c "`"$(Join-Path $files 'otcenter.exe')`" service install --help 2>nul | findstr /L /C:--earlier >nul"
-if ($LASTEXITCODE -ne 0) {
-    Wrong 'otcenter.exe "--earlier" seçeneğini bilmiyor; kurulum önceki sürüme dönemez' `
-        'otcenter.exe does not know "--earlier", so the setup cannot go back to the earlier version'
+foreach ($program in $commands.Keys) {
+    foreach ($command in $commands[$program]) {
+        # Through cmd: this PowerShell takes every line on stderr for an error.
+        cmd /c "`"$(Join-Path $files $program)`" service $command --help >nul 2>nul"
+        if ($LASTEXITCODE -ne 0) {
+            Wrong "$program `"service $command`" komutunu bilmiyor" "$program does not know `"service $command`""
+        }
+    }
 }
 
 foreach ($program in $programs.Values) {

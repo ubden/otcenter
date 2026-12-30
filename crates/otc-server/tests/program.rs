@@ -61,6 +61,16 @@ fn start(dir: &Path) -> (Running, String) {
     (child, address)
 }
 
+/// The setup tells by this code why the server does not start.
+#[test]
+fn a_port_that_is_taken_has_an_exit_code_of_its_own() {
+    let dir = tempfile::tempdir().unwrap();
+    let other = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let taken = other.local_addr().unwrap().to_string();
+    let out = run(dir.path(), &["run", "--listen", &taken], "");
+    assert_eq!(out.status.code(), Some(8), "{out:?}");
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_second_program_on_the_same_data_is_refused() {
     let dir = Arc::new(tempfile::tempdir().unwrap());
@@ -95,6 +105,44 @@ async fn a_second_program_on_the_same_data_is_refused() {
 
     drop(first);
     let (_again, _) = start(at);
+}
+
+/// After an update that was cut off the earlier server goes on, while the newer program lies in
+/// the usual place already.
+#[test]
+fn a_command_does_not_raise_the_database_under_an_earlier_server() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("otcenter.db");
+    let out = run(dir.path(), &["reset-password", "admin"], "");
+    assert!(!out.status.success() && !path.exists(), "{out:?}");
+
+    let db = otc_store::Db::open(&path).unwrap();
+    let version = |to: Option<i64>| {
+        db.run_blocking(|c| {
+            let now: i64 = c.query_row("PRAGMA user_version", [], |r| r.get(0))?;
+            c.pragma_update(None, "user_version", to.unwrap_or(now))?;
+            Ok(now)
+        })
+        .unwrap()
+    };
+    let earlier = version(None) - 1;
+    version(Some(earlier));
+    db.run_blocking(|c| {
+        let add = "INSERT INTO user (id, username, name, role, password_hash, created_at)
+             VALUES ('1', 'admin', 'Admin', 'admin', '', 0)";
+        Ok(c.execute(add, [])?)
+    })
+    .unwrap();
+    let from = dir.path().join("copy").display().to_string();
+    for (args, says) in [
+        (&["reset-password", "admin"][..], "an earlier version"),
+        (&["restore", "--from", &from], "already_set_up"),
+    ] {
+        let out = run(dir.path(), args, "yeni-uzun-parola");
+        let text = String::from_utf8(out.stderr).unwrap();
+        assert!(!out.status.success() && text.contains(says), "{text}");
+        assert_eq!(version(None), earlier, "{args:?}");
+    }
 }
 
 /// The earlier program could not read a database that this one has raised.

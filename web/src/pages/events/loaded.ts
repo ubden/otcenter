@@ -1,4 +1,4 @@
-import type { Event, EventPage } from '../../api/types'
+import type { Device, Event, EventPage } from '../../api/types'
 import { codes, type Incident, incidents, NEAR, placeOf } from './incidents'
 
 /** Whether `end` tells the end of `x`, whose beginning was not among the events before it. */
@@ -43,6 +43,15 @@ export function loaded(pages: EventPage[], more: boolean): Loaded {
       return { ...x, to: end.to }
     })
   return { list: [...list.filter((x) => !joined.has(x)), ...apart], oldest, missing: more && !!pages[0]?.cut }
+}
+
+/**
+ * Whether an event is of one of these devices, or of no device at all. A deleted device takes its events along
+ * without a message about them: until the next news they would stay here under a wrong name and be counted.
+ */
+export function isOf(devices: Device[]) {
+  const ids = new Set(devices.map((d) => d.id))
+  return (e: Event) => !e.device_id || ids.has(e.device_id)
 }
 
 /** What may be said about what waits. While some are missing here, nobody can say that nothing does. */

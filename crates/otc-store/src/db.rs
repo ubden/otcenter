@@ -46,7 +46,7 @@ fn version_of(conn: &Connection) -> StoreResult<usize> {
 }
 
 /// Copies the database as it is now to a file beside it, for going back to the program from
-/// before. One such copy is enough.
+/// before. Earlier copies stay until this program works, see [`Db::forget_copies`].
 fn keep(conn: &Connection, path: &Path, version: usize) -> StoreResult<PathBuf> {
     let (part, copy) = (beside(path, ".part"), copy_of(path, version));
     let make = || {
@@ -64,11 +64,25 @@ fn keep(conn: &Connection, path: &Path, version: usize) -> StoreResult<PathBuf> 
         let _ = fs::remove_file(&part);
         return Err(e);
     }
-    let versions = 1..MIGRATIONS.len();
-    for older in versions.filter(|n| *n != version) {
-        let _ = fs::remove_file(copy_of(path, older));
-    }
     Ok(copy)
+}
+
+/// Whether the database is missing although copies of it lie there. Then a way back was cut off
+/// between its two steps, or somebody has taken it away.
+fn is_lost(path: &Path) -> bool {
+    let begin = format!(
+        "{}.v",
+        path.file_name().unwrap_or_default().to_string_lossy()
+    );
+    let is_copy = |name: &str| {
+        let version = name.strip_prefix(&begin);
+        version.is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+    };
+    let beside = path.parent().and_then(|folder| fs::read_dir(folder).ok());
+    !path.exists()
+        && beside.is_some_and(|mut all| {
+            all.any(|e| e.is_ok_and(|e| is_copy(&e.file_name().to_string_lossy())))
+        })
 }
 
 /// One SQLite connection shared by the whole process.
@@ -83,11 +97,43 @@ impl Db {
     /// after that, so the database of an installation is copied before.
     pub fn open(path: &Path) -> StoreResult<Self> {
         let own = path.file_name().is_some_and(|name| name == FILE);
+        // With an empty one the plant would be gone, and whoever comes first would own it.
+        if own && !Self::finish_undo(path)? && is_lost(path) {
+            return Err(StoreError::Conflict("database_missing"));
+        }
         Self::prepare(Connection::open(path)?, own.then_some(path), MIGRATIONS)
     }
 
     pub fn in_memory() -> StoreResult<Self> {
         Self::prepare(Connection::open_in_memory()?, None, MIGRATIONS)
+    }
+
+    /// For work beside a server that may be another version, for instance the earlier one after
+    /// an update that was cut off. It could not read the database any more once it is raised.
+    pub fn open_as_it_is(path: &Path) -> StoreResult<Self> {
+        if !path.exists() {
+            return Err(match is_lost(path) {
+                true => StoreError::Conflict("database_missing"),
+                false => StoreError::NotFound("database"),
+            });
+        }
+        let conn = Connection::open(path)?;
+        if version_of(&conn)? < MIGRATIONS.len() {
+            return Err(StoreError::Conflict("database_from_earlier_version"));
+        }
+        Self::prepare(conn, None, MIGRATIONS)
+    }
+
+    /// Whether an installation lies here, of whatever version. Changes nothing.
+    pub fn is_set_up(path: &Path) -> StoreResult<bool> {
+        if !path.exists() {
+            return match is_lost(path) {
+                true => Err(StoreError::Conflict("database_missing")),
+                false => Ok(false),
+            };
+        }
+        let conn = Connection::open(path)?;
+        Ok(version_of(&conn)? > 0 && has_users(&conn)?)
     }
 
     /// A copy that nobody writes to, such as a snapshot.
@@ -120,6 +166,55 @@ impl Db {
             path: path.into(),
             version,
         })
+    }
+
+    /// For a program that was the last one to work with this database: undoes what newer ones
+    /// have made of it since then. Nobody may have it open. Returns the new name of theirs.
+    pub fn undo_raise(path: &Path) -> StoreResult<Option<PathBuf>> {
+        if Self::finish_undo(path)? {
+            return Ok(None);
+        }
+        let before = Before {
+            path: path.into(),
+            version: MIGRATIONS.len(),
+            // Any copy is from after its last start, see `forget_copies`.
+            old: None,
+        };
+        before.put_back()
+    }
+
+    /// Between the two steps of a way back there is no database for a moment. When the computer
+    /// goes off just then, the second one is still to be done.
+    fn finish_undo(path: &Path) -> StoreResult<bool> {
+        let copy = copy_of(path, MIGRATIONS.len());
+        let is_open = !path.exists() && copy.exists();
+        if is_open {
+            fs::rename(copy, path)?;
+        }
+        Ok(is_open)
+    }
+
+    /// Whether this program can work with the database, or with none at all.
+    pub fn can_read(path: &Path) -> StoreResult<bool> {
+        match path.exists() {
+            // Not only for reading: SQLite would leave its two files beside the database then.
+            true => Ok(version_of(&Connection::open(path)?)? <= MIGRATIONS.len()),
+            false => Ok(!is_lost(path)),
+        }
+    }
+
+    /// This program works with the database now. Nobody goes back further than to the one before
+    /// it any more. A copy in its own format was made by a newer one that did not stay, and
+    /// lacks what is written from now on. While that one is still there this fails.
+    pub fn forget_copies(path: &Path) -> io::Result<()> {
+        let copies = (1..MIGRATIONS.len()).map(|n| copy_of(path, n));
+        for older in copies.rev().filter(|at| at.exists()).skip(1) {
+            let _ = fs::remove_file(older);
+        }
+        match fs::remove_file(copy_of(path, MIGRATIONS.len())) {
+            Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+            _ => Ok(()),
+        }
     }
 
     fn prepare(mut conn: Connection, own: Option<&Path>, steps: &[&str]) -> StoreResult<Self> {
@@ -265,6 +360,10 @@ impl Before {
             fs::rename(&raised, &self.path)?;
             return Err(e.into());
         }
+        // The earlier program is registered next, and after a power cut it must not find the
+        // raised database. When this fails it only takes a little longer.
+        let new = fs::File::options().write(true).open(&self.path);
+        let _ = new.and_then(|db| db.sync_all());
         Ok(Some(raised))
     }
 }
@@ -305,6 +404,36 @@ mod tests {
     }
 
     #[test]
+    fn a_look_at_the_database_of_an_earlier_version_does_not_raise_it() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join(FILE);
+        let said = |done: StoreResult<Db>| done.err().unwrap().to_string();
+        assert!(said(Db::open_as_it_is(&path)).contains("database"));
+        assert!(!Db::is_set_up(&path).unwrap());
+        assert!(names(dir.path()).is_empty(), "nothing is made anew");
+
+        let last = MIGRATIONS.len();
+        drop(program(&path, last - 1).unwrap());
+        assert!(said(Db::open_as_it_is(&path)).contains("database_from_earlier_version"));
+        assert!(!Db::is_set_up(&path).unwrap());
+        let add = "INSERT INTO user (id, username, name, role, password_hash, created_at)
+             VALUES ('1', 'admin', 'Admin', 'admin', '', 0)";
+        let earlier = program(&path, last - 1).unwrap();
+        earlier.run_blocking(|c| Ok(c.execute(add, [])?)).unwrap();
+        assert!(Db::is_set_up(&path).unwrap());
+        // The earlier version goes on with it.
+        drop(earlier);
+        assert!(program(&path, last - 1).is_ok());
+        assert_eq!(names(dir.path()), [FILE]);
+
+        drop(Db::open(&path).unwrap());
+        drop(Db::open_as_it_is(&path).unwrap());
+        fs::rename(&path, dir.path().join("away")).unwrap();
+        assert!(said(Db::open_as_it_is(&path)).contains("database_missing"));
+        assert!(Db::is_set_up(&path).is_err());
+    }
+
+    #[test]
     fn a_copy_stays_beside_a_database_that_is_raised() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join(FILE);
@@ -324,6 +453,9 @@ mod tests {
         note(&raised, "after");
         drop((db, raised));
         let first = format!("{FILE}.v{}", last - 2);
+        let oldest = format!("{FILE}.v1");
+        assert_eq!(names(dir.path()), [FILE, &oldest, &first]);
+        Db::forget_copies(&path).unwrap();
         assert_eq!(names(dir.path()), [FILE, &first]);
         assert_eq!(
             noted(&Db::open_copy(&copy).unwrap()).as_deref(),
@@ -333,9 +465,13 @@ mod tests {
         assert!(program(&path, last - 2).is_err());
         drop(program(&copy, last - 2).unwrap());
 
-        // Only the newest one stays.
+        // The program in between may never have worked, so its copy does not replace the first.
         assert!(Db::open(&path).unwrap().kept().unwrap().is_ok());
         let second = format!("{FILE}.v{}", last - 1);
+        let mut both = [&first, &second];
+        both.sort();
+        assert_eq!(names(dir.path()), [FILE, both[0], both[1]]);
+        Db::forget_copies(&path).unwrap();
         assert_eq!(names(dir.path()), [FILE, &second]);
         assert!(Db::open(&path).unwrap().kept().is_none());
     }
@@ -410,6 +546,64 @@ mod tests {
         drop(raised);
         assert!(matches!(before.put_back(), Err(StoreError::NotFound(_))));
         assert_eq!(noted(&Db::open(&path).unwrap()).as_deref(), Some("today"));
+    }
+
+    #[test]
+    fn the_last_program_that_has_worked_gets_its_database_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join(FILE);
+        let raise = || {
+            let newer = [MIGRATIONS, &["CREATE TABLE newer (x)"]].concat();
+            let raised = Db::prepare(Connection::open(&path).unwrap(), Some(&path), &newer);
+            assert!(raised.unwrap().kept().unwrap().is_ok());
+        };
+        let is_before = || noted(&Db::open(&path).unwrap()).as_deref() == Some("before");
+        note(&Db::open(&path).unwrap(), "before");
+        assert_eq!(Db::undo_raise(&path).unwrap(), None);
+        raise();
+        assert!(Db::open(&path).is_err() && !Db::can_read(&path).unwrap());
+        assert!(Db::undo_raise(&path).unwrap().unwrap().exists());
+        assert!(Db::can_read(&path).unwrap() && is_before());
+
+        // A newer one has left its copy behind. What is written later is not in there, so the
+        // copy goes as soon as this program works.
+        let copy = copy_of(&path, MIGRATIONS.len());
+        Db::open(&path).unwrap().snapshot_blocking(&copy).unwrap();
+        Db::forget_copies(&path).unwrap();
+        assert!(!copy.exists());
+        // The next one had no room for a copy.
+        raise();
+        fs::remove_file(&copy).unwrap();
+        let undone = Db::undo_raise(&path);
+        assert!(matches!(undone, Err(StoreError::NotFound(_))));
+        assert!(Db::open(&path).is_err(), "nothing was changed");
+    }
+
+    #[test]
+    fn a_database_that_is_missing_beside_its_copies_is_not_made_anew() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join(FILE);
+        assert!(Db::can_read(&path).unwrap(), "a new installation");
+        note(&Db::open(&path).unwrap(), "before");
+        // The computer went off in the middle of the way back.
+        fs::rename(&path, copy_of(&path, MIGRATIONS.len())).unwrap();
+        fs::write(beside(&path, ".v99-1"), "raised").unwrap();
+        assert!(!Db::can_read(&path).unwrap());
+        assert_eq!(Db::undo_raise(&path).unwrap(), None);
+        assert_eq!(noted(&Db::open(&path).unwrap()).as_deref(), Some("before"));
+        // This program does the same when it starts, and any other one leaves everything.
+        fs::rename(&path, copy_of(&path, MIGRATIONS.len())).unwrap();
+        assert_eq!(noted(&Db::open(&path).unwrap()).as_deref(), Some("before"));
+        fs::rename(&path, copy_of(&path, 1)).unwrap();
+        let refused = Db::open(&path).err();
+        assert!(matches!(
+            refused,
+            Some(StoreError::Conflict("database_missing"))
+        ));
+        assert!(!path.exists());
+        // Only one that was put out of the way: that is a new beginning.
+        fs::remove_file(copy_of(&path, 1)).unwrap();
+        assert!(Db::can_read(&path).unwrap() && Db::open(&path).is_ok());
     }
 
     #[test]

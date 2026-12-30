@@ -1,6 +1,7 @@
 //! `otcenter service …`: the server as a Windows service with an account of its own.
 
 use std::{
+    cell::Cell,
     ffi::OsString,
     net::SocketAddr,
     path::{Path, PathBuf},
@@ -12,7 +13,7 @@ use jiff::ZonedDateTime;
 use otc_service::{
     CARDS, Failed, Harm, Held, Plan, SERVER, State, arguments, command, harm, install, is_network,
     keep_for, let_in, make_for, movable_by_others, needs_administrator, option, own_sid, owner,
-    remove, service_sid, start, state, stop, warn_about_place,
+    remove, service_sid, start, state, stop, warn, warn_about_place,
 };
 use otc_store::{Db, StoreError, setting};
 use tracing_subscriber::{
@@ -23,6 +24,7 @@ use tracing_subscriber::{
 use crate::{
     DataLock,
     logs::DailyLog,
+    previous::{check_database, is_copy_of, note_that_it_works},
     serve::{check_address, serve},
 };
 
@@ -39,6 +41,9 @@ fn plan(program: &Path, dir: &Path, listen: SocketAddr) -> Plan {
         automatic: true,
         again_after: [5, 30, 120].map(Duration::from_secs).into(),
         access: None,
+        // Only going through folders, which every program may. Windows would also let a service
+        // act in the name of whoever connects to it, and that leads to all rights.
+        privileges: Some(&["SeChangeNotifyPrivilege"]),
     }
 }
 
@@ -197,11 +202,13 @@ fn chosen_backups(dir: &Path) -> Result<Option<PathBuf>, Failed> {
     let db = Db::open(&db)?;
     // The server finds a database that is up to date already, so its log will not say this.
     if let Some(Err(e)) = db.kept() {
-        eprintln!(
-            "Uyarı: Veritabanının biçimi değişti, ama önceki hâlinin kopyası alınamadı: {e}. Önceki sürüm onu artık açamaz."
-        );
-        eprintln!(
-            "Warning: The database has a new format now, but it could not be copied before: {e}. The earlier version cannot open it any more."
+        warn(
+            format_args!(
+                "Uyarı: Veritabanının biçimi değişti, ama önceki hâlinin kopyası alınamadı: {e}. Önceki sürüm onu artık açamaz."
+            ),
+            format_args!(
+                "Warning: The database has a new format now, but it could not be copied before: {e}. The earlier version cannot open it any more."
+            ),
         );
     }
     let chosen: Option<String> = db.run_blocking(|c| setting(c, "storage"))?;
@@ -266,20 +273,43 @@ fn open_up(folder: &Path, data: &Held, account: &str) -> Result<(), Failed> {
 /// The database is again as the earlier program has left it, and nobody else gets the data
 /// folder while this lives.
 struct PutBack {
-    /// What the new program has made of the database.
-    raised: PathBuf,
+    /// What the new program has made of the database, if it has changed it.
+    raised: Option<PathBuf>,
     _alone: DataLock,
 }
 
-/// While the service stands still. Returns the way back for the database, for the case that
-/// the new program changes it and then fails. Only an earlier program that is `another` one
-/// needs that, and only when it works with this folder.
-fn settle(
+/// `None` when there is nothing to go back to.
+type WentBack = Result<Option<PutBack>, Failed>;
+
+/// The data folder of a server that was stopped just now. After a crash Windows starts it again
+/// up to two minutes later, also when it has worked and was stopped on purpose meanwhile. So it
+/// may be there once more. `stop_again` returns whether there was one.
+fn take(dir: &Path, stop_again: &impl Fn() -> Result<bool, Failed>) -> Result<DataLock, Failed> {
+    for _ in 0..3 {
+        match DataLock::take(dir) {
+            Err(e) if e.code == Failed::IN_USE => {
+                // It may also have ended by itself just now.
+                if !stop_again()? {
+                    break;
+                }
+            }
+            taken => return taken,
+        }
+    }
+    DataLock::take(dir)
+}
+
+/// While the service stands still. Returns the data folder, which nobody else gets as long as
+/// that lives, and the way back for the database, for the case that the new program changes it
+/// and then fails. Only an earlier program that is `another` one needs that, and only when it
+/// works with this folder.
+fn settle<Stop: Fn() -> Result<bool, Failed>>(
     dir: &Path,
     backups: Option<PathBuf>,
     is_known: bool,
     is_another: bool,
-) -> Result<impl FnOnce() -> Result<Option<PutBack>, Failed> + use<>, Failed> {
+    stop_again: Stop,
+) -> Result<(DataLock, impl FnOnce() -> WentBack + use<Stop>), Failed> {
     let account = service_sid(SERVER);
     let wrong = |e| refused(dir, e);
     make_for(dir, &account).map_err(wrong)?;
@@ -287,7 +317,7 @@ fn settle(
     let held = Held::open(dir).map_err(wrong)?;
     check_place(held.path(), DATA, true)?;
     // A server that somebody has started by hand would lose its folder.
-    let _alone = DataLock::take(held.path())?;
+    let alone = take(held.path(), &stop_again)?;
     // Before the database is opened: only a folder that we trust is read.
     close(&held, &account, check_owners)?;
     let open = outside(dir, backups, is_known)?;
@@ -297,14 +327,15 @@ fn settle(
     }
     let before = (is_known && is_another).then(|| Db::before(&held.path().join("otcenter.db")));
     let before = before.transpose()?;
-    let dir = dir.to_owned();
-    Ok(move || {
+    // The folder stays held until then: the new server has worked in it meanwhile.
+    let way_back = move || {
         let Some(before) = before else {
             return Ok(None);
         };
-        let alone = DataLock::take(&dir)?;
+        let alone = take(held.path(), &stop_again)?;
+        check_database(held.path())?;
         match before.put_back() {
-            Ok(raised) => Ok(raised.map(|raised| PutBack {
+            Ok(raised) => Ok(Some(PutBack {
                 raised,
                 _alone: alone,
             })),
@@ -315,12 +346,14 @@ fn settle(
             )),
             Err(e) => Err(e.into()),
         }
-    })
+    };
+    Ok((alone, way_back))
 }
 
 /// What an installation asks of Windows. Tests stand in for it.
 trait Manager {
-    fn stop(&self) -> Result<(), Failed>;
+    /// Returns whether it was running, or on its way.
+    fn stop(&self) -> Result<bool, Failed>;
     fn install(&self, plan: &Plan) -> Result<(), Failed>;
     fn start(&self) -> Result<(), Failed>;
     /// It neither runs nor is it on the way to that.
@@ -330,7 +363,7 @@ trait Manager {
 struct Windows;
 
 impl Manager for Windows {
-    fn stop(&self) -> Result<(), Failed> {
+    fn stop(&self) -> Result<bool, Failed> {
         stop(SERVER)
     }
 
@@ -353,26 +386,36 @@ fn is_up(state: Option<State>) -> bool {
 }
 
 /// Puts `new` in the place of the server that was there. When any step fails the plant is
-/// watched as before, whatever was wrong with the new settings. `settle` returns the way back
-/// for the database. `is_moved`: the earlier program lies somewhere else than Windows believes.
-fn exchange<Back>(
+/// watched as before, whatever was wrong with the new settings. `settle` returns what keeps the
+/// data folder closed to every server, and the way back for the database. `was_running` becomes
+/// true as well when Windows brings the earlier server up only now, after a crash, and it has to
+/// be stopped.
+fn exchange<Alone, Back>(
     service: &impl Manager,
     new: &Plan,
     earlier: Option<&Plan>,
-    is_moved: bool,
-    was_running: bool,
-    settle: impl FnOnce() -> Result<Back, Failed>,
+    was_running: &Cell<bool>,
+    settle: impl FnOnce() -> Result<(Alone, Back), Failed>,
 ) -> Result<(), Failed>
 where
-    Back: FnOnce() -> Result<Option<PutBack>, Failed>,
+    Back: FnOnce() -> WentBack,
 {
-    let mut way_back = None;
+    let (mut way_back, mut goes_on) = (None, false);
     let change = || {
-        service.stop()?;
         // Before the new settings: the data folder counts as known from then on, so it has to
         // be closed to others.
-        way_back = Some(settle()?);
+        let settled = service.stop().and_then(|was_up| {
+            was_running.set(was_running.get() || was_up);
+            settle()
+        });
+        // What is stopped from here on is the new one.
+        goes_on = was_running.get();
+        let (alone, back) = settled?;
+        way_back = Some(back);
+        // The earlier one that comes up only now does not get the data, and Windows tries it
+        // again a little later.
         service.install(new)?;
+        drop(alone);
         service.start()
     };
     let Err(e) = change() else {
@@ -383,9 +426,8 @@ where
     if is_changed && !service.has_ended() {
         return Err(e);
     }
-    // With the same settings there is nothing to go back to. But where a program was moved away
-    // the new one lies now, and Windows would start that.
-    let earlier = earlier.filter(|plan| (is_changed || is_moved) && *plan != new);
+    // With the same settings there is nothing to go back to.
+    let earlier = earlier.filter(|plan| is_changed && *plan != new);
     let way_back = way_back.filter(|_| earlier.is_some());
     // Windows starts a server that has crashed again after a few seconds. Until the earlier one
     // is registered it finds the data folder locked, and cannot change the database once more.
@@ -407,9 +449,9 @@ where
         }
     };
     let settings = earlier.map_or(Ok(()), |plan| service.install(plan));
-    let data = data.map(|back| back.raised);
+    let data = data.and_then(|back| back.raised);
     // Also when Windows did not take all of the settings: they are secondary now.
-    let started = match was_running {
+    let started = match goes_on {
         true => service.start(),
         false => Ok(()),
     };
@@ -443,7 +485,7 @@ where
                 format!("The earlier settings could not be put back completely: {reason}"),
             )
         }
-        (Ok(()), Ok(())) if was_running => (
+        (Ok(()), Ok(())) if goes_on => (
             "Sunucu önceki ayarlarıyla yeniden çalışıyor.".into(),
             "The server runs again with its earlier settings.".into(),
         ),
@@ -480,50 +522,18 @@ fn check(dir: &Path, listen: SocketAddr, backups: Option<PathBuf>) -> Result<Vec
     outside(dir, backups, true)
 }
 
-/// Where the installed program lies now, if this one has taken its place.
-fn moved(
-    to: Option<PathBuf>,
-    installed: Option<&Path>,
-    own: &Path,
-) -> Result<Option<PathBuf>, Failed> {
-    let Some(to) = to.map(std::path::absolute).transpose()? else {
-        return Ok(None);
-    };
-    if !to.is_file() {
-        let at = to.display();
-        return Err(Failed::new(
-            Failed::OTHER,
-            format!("Önceki program burada yok: {at}"),
-            format!("The earlier program is not here: {at}"),
-        ));
-    }
-    let is_own = |at: &Path| lower(at) == lower(own);
-    Ok((installed.is_some_and(is_own) && !is_own(&to)).then_some(to))
-}
-
-/// `earlier`: where the program of the installed service lies now, because the setup needed its
-/// place for this one.
+/// During an update the setup has registered the earlier server where its copy lies
+/// (`service hold`), so the way back leads there.
 pub fn install_service(
     dir: &Path,
     listen: SocketAddr,
     backups: Option<PathBuf>,
-    earlier: Option<PathBuf>,
 ) -> Result<(), Failed> {
     needs_administrator()?;
     let program = std::env::current_exe()?;
     let before = command(SERVER)?;
-    let installed = before.as_ref().map(|(program, _)| program.as_path());
-    let moved = moved(earlier, installed, &program)?;
-    let is_moved = moved.is_some();
-    let look = || {
-        for folder in check(dir, listen, backups.clone())? {
-            std::fs::create_dir_all(&folder).map_err(|e| refused(&folder, e))?;
-        }
-        Ok::<_, Failed>(())
-    };
-    // After the programs were changed even this must not fail without a way back.
-    if !is_moved {
-        look()?;
+    for folder in check(dir, listen, backups.clone())? {
+        std::fs::create_dir_all(&folder).map_err(|e| refused(&folder, e))?;
     }
     warn_about_place(&program);
     let new = plan(&program, dir, listen);
@@ -532,27 +542,28 @@ pub fn install_service(
         .as_ref()
         .and_then(|(_, given)| option(given, "--data"));
     let is_known = known.is_some_and(|at| lower(at.as_ref()) == lower(dir));
-    let earlier = before.map(|(program, arguments)| Plan {
-        program: moved.unwrap_or(program),
+    let earlier = before.map(|(at, arguments)| Plan {
+        // The setup of the same version was run once more: there is no earlier one.
+        program: match is_copy_of(&at, &program) {
+            true => program.clone(),
+            false => at,
+        },
         arguments,
         ..new.clone()
     });
     let is_another = |plan: &Plan| lower(&plan.program) != lower(&program);
     let is_another = earlier.as_ref().is_some_and(is_another);
-    let was_running = is_up(state(SERVER)?);
-    exchange(
-        &Windows,
-        &new,
-        earlier.as_ref(),
-        is_moved,
-        was_running,
-        || {
-            if is_moved {
-                look()?;
-            }
-            settle(dir, backups.clone(), is_known, is_another)
-        },
-    )?;
+    let was_running = Cell::new(is_up(state(SERVER)?));
+    let stop_again =
+        || stop(SERVER).inspect(|was_up| was_running.set(was_running.get() || *was_up));
+    exchange(&Windows, &new, earlier.as_ref(), &was_running, || {
+        settle(dir, backups, is_known, is_another, stop_again)
+    })?;
+    // Without this the next update does not trust the program unless it runs at that moment.
+    if let Err(e) = note_that_it_works(&program) {
+        eprintln!("Uyarı: Programın çalıştığı not edilemedi: {e}");
+        eprintln!("Warning: Cannot note that the program works: {e}");
+    }
     // Only now: a folder above that was missing has been made, with the rights of its place.
     if let Some(above) = movable_by_others(dir) {
         let above = above.display();
@@ -662,10 +673,7 @@ pub fn run_service(dir: PathBuf, listen: SocketAddr) -> Result<(), Failed> {
 
 #[cfg(test)]
 mod tests {
-    use std::{
-        cell::{Cell, RefCell},
-        fs,
-    };
+    use std::{cell::RefCell, fs};
 
     use super::*;
 
@@ -697,6 +705,28 @@ mod tests {
         let again = plan.failure_actions().actions.unwrap();
         let pauses: Vec<_> = again.iter().map(|a| a.delay.as_secs()).collect();
         assert_eq!(pauses, [5, 30, 120]);
+    }
+
+    /// No service holds the data folder.
+    fn never() -> Result<bool, Failed> {
+        Ok(false)
+    }
+
+    #[test]
+    fn a_server_that_windows_has_started_once_more_is_stopped_again() {
+        let dir = tempfile::tempdir().unwrap();
+        let server = RefCell::new(DataLock::take(dir.path()).ok());
+        assert!(take(dir.path(), &|| Ok(server.take().is_some())).is_ok());
+        // Somebody has started it by hand. Nobody stops that one.
+        server.replace(DataLock::take(dir.path()).ok());
+        let code = |stop: fn() -> _| take(dir.path(), &stop).err().unwrap().code;
+        assert_eq!(code(never), Failed::IN_USE);
+        // One that comes back again and again
+        assert_eq!(code(|| Ok(true)), Failed::IN_USE);
+        assert_eq!(code(|| Err(Failed::other("?"))), Failed::OTHER);
+        // One that ends by itself just when it should be stopped
+        let ends = || Ok(server.take().is_none());
+        assert!(take(dir.path(), &ends).is_ok());
     }
 
     #[test]
@@ -799,10 +829,10 @@ mod tests {
     }
 
     impl Manager for Trial {
-        fn stop(&self) -> Result<(), Failed> {
+        fn stop(&self) -> Result<bool, Failed> {
             // Also when Windows says that it took too long.
-            self.runs.set(false);
-            self.go("stop", true)
+            let was_up = self.runs.replace(false);
+            self.go("stop", true).map(|()| was_up)
         }
 
         fn install(&self, plan: &Plan) -> Result<(), Failed> {
@@ -838,7 +868,7 @@ mod tests {
     }
 
     /// The database was not changed.
-    fn no_way() -> Result<Option<PutBack>, Failed> {
+    fn no_way() -> WentBack {
         Ok(None)
     }
 
@@ -856,8 +886,8 @@ mod tests {
                 runs: Cell::new(was_running),
                 steps: RefCell::default(),
             };
-            let settle = || trial.go("settle", true).map(|()| no_way);
-            let done = exchange(&trial, &new, before, false, was_running, settle);
+            let settle = || trial.go("settle", true).map(|()| ((), no_way));
+            let done = exchange(&trial, &new, before, &Cell::new(was_running), settle);
             (done, trial)
         };
         for bad in ["stop", "settle", "install", "start"] {
@@ -911,9 +941,10 @@ mod tests {
         );
     }
 
-    /// The setup has put the new program where the earlier one was, and that one elsewhere.
+    /// The setup has put the new program where the earlier one was, and has registered the copy of
+    /// that one before.
     #[test]
-    fn a_program_that_was_moved_is_always_found_again() {
+    fn after_an_update_that_failed_the_copy_stays_registered() {
         let new = new_plan();
         let earlier = Plan {
             program: r"D:\new\previous\otcenter.exe".into(),
@@ -927,40 +958,17 @@ mod tests {
                 bad,
                 always: false,
                 is_slow: false,
-                // Windows knows only the place where the new program lies now.
-                installed: RefCell::new(Some(new.clone())),
+                installed: RefCell::new(Some(earlier.clone())),
                 runs: Cell::new(was_running),
                 steps: RefCell::default(),
             };
-            let settle = || trial.go("settle", true).map(|()| no_way);
-            let done = exchange(&trial, &new, Some(&earlier), true, was_running, settle);
-            let text = done.unwrap_err().text;
-            assert!(text.contains("its earlier settings"), "{bad}: {text}");
+            let settle = || trial.go("settle", true).map(|()| ((), no_way));
+            let was_running_then = Cell::new(was_running);
+            let done = exchange(&trial, &new, Some(&earlier), &was_running_then, settle);
+            assert_eq!(done.unwrap_err().code, Failed::NO_START);
             assert_eq!(trial.installed.borrow().as_ref(), Some(&earlier), "{bad}");
             assert_eq!(trial.runs.get(), was_running, "{bad}");
         }
-    }
-
-    #[test]
-    fn only_the_program_in_whose_place_this_one_lies_was_moved() {
-        let dir = tempfile::tempdir().unwrap();
-        let own = dir.path().join("otcenter.exe");
-        let to = dir.path().join("previous.exe");
-        for file in [&own, &to] {
-            fs::write(file, "x").unwrap();
-        }
-        let get = |to: &Path, installed: Option<&Path>| moved(Some(to.into()), installed, &own);
-        let capitals = PathBuf::from(own.to_string_lossy().to_uppercase());
-        assert_eq!(get(&to, Some(&own)), Ok(Some(to.clone())));
-        assert_eq!(get(&to, Some(&capitals)), Ok(Some(to.clone())));
-        // It was installed somewhere else and is still there, or not at all.
-        assert_eq!(get(&to, Some(Path::new(r"D:\otcenter.exe"))), Ok(None));
-        assert_eq!(get(&to, Some(&to)), Ok(None));
-        assert_eq!(get(&to, None), Ok(None));
-        assert_eq!(get(&own, Some(&own)), Ok(None));
-        assert_eq!(moved(None, Some(&own), &own), Ok(None));
-        let e = get(&dir.path().join("gone.exe"), Some(&own)).unwrap_err();
-        assert!(e.text.contains("The earlier program is not here"), "{e}");
     }
 
     #[test]
@@ -976,11 +984,10 @@ mod tests {
                 steps: RefCell::default(),
             };
             let settle = || {
-                Ok(|| -> Result<Option<PutBack>, Failed> {
-                    panic!("this program can read what it has written")
-                })
+                let no_way = || -> WentBack { panic!("this program can read what it has written") };
+                Ok(((), no_way))
             };
-            exchange(&trial, &new, Some(&new), false, was_running, settle).unwrap_err();
+            exchange(&trial, &new, Some(&new), &Cell::new(was_running), settle).unwrap_err();
             let mut steps = vec!["stop", "install", "start"];
             // Nobody touches a server that is still starting.
             steps.extend((was_running && !is_slow).then_some("start"));
@@ -1000,19 +1007,94 @@ mod tests {
             steps: RefCell::default(),
         };
         let settle = || {
-            Ok(|| -> Result<Option<PutBack>, Failed> { panic!("the server works with its data") })
+            let no_way = || -> WentBack { panic!("the server works with its data") };
+            Ok(((), no_way))
         };
-        let e = exchange(&trial, &new, Some(&earlier), true, true, settle).unwrap_err();
+        let e = exchange(&trial, &new, Some(&earlier), &Cell::new(true), settle).unwrap_err();
         assert_eq!(e.text, "Olmadı\nIt failed", "nothing else is promised");
         assert_eq!(*trial.steps.borrow(), ["stop", "install", "start"]);
         assert_eq!(trial.installed.borrow().as_ref(), Some(&new));
+    }
+
+    /// Windows starts it after a crash, although it stood still when all this began.
+    #[test]
+    fn a_server_that_comes_back_in_the_middle_goes_on_as_well() {
+        let (new, earlier) = (new_plan(), earlier_plan());
+        // Before the new one is registered it is the earlier one, and after that the new one.
+        for (bad, was_running, goes_on) in [
+            ("settle", false, true),
+            ("start", false, false),
+            ("start", true, true),
+        ] {
+            let trial = Trial {
+                bad,
+                always: false,
+                is_slow: false,
+                installed: RefCell::new(Some(earlier.clone())),
+                runs: Cell::new(was_running),
+                steps: RefCell::default(),
+            };
+            let stopped = Cell::new(was_running);
+            let settle = || {
+                if bad == "settle" {
+                    stopped.set(true);
+                }
+                trial.go("settle", true)?;
+                let back = || {
+                    stopped.set(true);
+                    no_way()
+                };
+                Ok(((), back))
+            };
+            exchange(&trial, &new, Some(&earlier), &stopped, settle).unwrap_err();
+            assert_eq!(trial.runs.get(), goes_on, "{bad}");
+            assert_eq!(trial.installed.borrow().as_ref(), Some(&earlier), "{bad}");
+        }
+    }
+
+    /// Windows could start the earlier one until the new one is registered.
+    #[test]
+    fn nobody_gets_the_data_before_the_new_server_starts() {
+        struct Alone<'a>(&'a Trial);
+        impl Drop for Alone<'_> {
+            fn drop(&mut self) {
+                self.0.steps.borrow_mut().push("free");
+            }
+        }
+        for (bad, steps) in [
+            ("", &["stop", "settle", "install", "free", "start"][..]),
+            (
+                "install",
+                &["stop", "settle", "install", "free", "install", "start"],
+            ),
+        ] {
+            let trial = Trial {
+                bad,
+                always: false,
+                is_slow: false,
+                installed: RefCell::new(Some(earlier_plan())),
+                runs: Cell::new(true),
+                steps: RefCell::default(),
+            };
+            let settle = || trial.go("settle", true).map(|()| (Alone(&trial), no_way));
+            let earlier = Some(earlier_plan());
+            let done = exchange(
+                &trial,
+                &new_plan(),
+                earlier.as_ref(),
+                &Cell::new(true),
+                settle,
+            );
+            assert_eq!(done.is_ok(), bad.is_empty());
+            assert_eq!(*trial.steps.borrow(), steps);
+        }
     }
 
     #[test]
     fn the_earlier_program_gets_its_database_back() {
         let (new, earlier) = (new_plan(), earlier_plan());
         let dir = tempfile::tempdir().unwrap();
-        let run = |put_back: &dyn Fn() -> Result<Option<PutBack>, Failed>| {
+        let run = |put_back: &dyn Fn() -> WentBack| {
             let trial = Trial {
                 bad: "start",
                 always: false,
@@ -1025,7 +1107,9 @@ mod tests {
                 trial.steps.borrow_mut().push("put back");
                 put_back()
             };
-            let done = exchange(&trial, &new, Some(&earlier), false, true, || Ok(back));
+            let was_running = Cell::new(true);
+            let settle = || Ok(((), back));
+            let done = exchange(&trial, &new, Some(&earlier), &was_running, settle);
             let e = done.unwrap_err();
             assert_eq!(e.code, Failed::NO_START);
             (e.text, trial)
@@ -1039,7 +1123,7 @@ mod tests {
         };
         let (text, trial) = run(&|| {
             Ok(Some(PutBack {
-                raised: r"D:\new\otcenter.db.v9-1".into(),
+                raised: Some(r"D:\new\otcenter.db.v9-1".into()),
                 _alone: DataLock::take(dir.path())?,
             }))
         });
@@ -1101,13 +1185,14 @@ mod tests {
             assert!(e.text.contains("belongs to another user"), "{e}");
             // Also when the service has worked in this folder.
             for is_known in [false, true] {
-                let e = settle(dir.path(), None, is_known, false).err().unwrap();
+                let e = settle(dir.path(), None, is_known, false, never);
+                let e = e.err().unwrap();
                 assert!(e.text.contains("belongs to another user"), "{e}");
             }
             assert_eq!(icacls(dir.path(), &[]), rights, "it stays as it was");
             give(path, "S-1-5-32-544");
         }
-        assert!(settle(dir.path(), None, true, false).is_ok());
+        assert!(settle(dir.path(), None, true, false, never).is_ok());
         assert_ne!(icacls(dir.path(), &[]), rights);
     }
 
@@ -1173,9 +1258,9 @@ mod tests {
         let e = open_up(&link, &data, &account).unwrap_err();
         assert!(e.text.contains("cannot be the backup folder"), "{e}");
         assert!(!may(&programs));
-        let e = settle(&link, None, true, false).err().unwrap();
+        let e = settle(&link, None, true, false, never).err().unwrap();
         assert!(e.text.contains("a link to another place"), "{e}");
-        let e = settle(&link.join("."), None, true, false).err();
+        let e = settle(&link.join("."), None, true, false, never).err();
         assert!(e.is_some() && !may(&programs));
     }
 
@@ -1202,15 +1287,21 @@ mod tests {
             db.run_blocking(|c| Ok(c.pragma_update(None, "user_version", version + 1)?))
                 .unwrap();
         };
-        let back = settle(dir.path(), None, true, true).unwrap();
-        assert!(back().unwrap().is_none(), "nobody has raised it");
+        // The new one may just be starting again, also when it has not raised it yet.
+        let (alone, back) = settle(dir.path(), None, true, true, never).unwrap();
+        assert!(DataLock::take(dir.path()).is_err(), "nobody gets it");
+        drop(alone);
+        let back = back().unwrap().unwrap();
+        assert!(back.raised.is_none(), "nobody has raised it");
+        assert!(DataLock::take(dir.path()).is_err(), "nobody gets it yet");
+        drop(back);
         for (is_known, is_another) in [(true, false), (false, true), (true, true)] {
-            let back = settle(dir.path(), None, is_known, is_another).unwrap();
+            let (_, back) = settle(dir.path(), None, is_known, is_another, never).unwrap();
             raise();
             let done = back().unwrap();
             assert_eq!(done.is_some(), is_known && is_another);
             if let Some(done) = done {
-                assert!(done.raised.exists());
+                assert!(done.raised.as_ref().unwrap().exists());
                 assert!(DataLock::take(dir.path()).is_err(), "nobody gets it yet");
                 drop(done);
                 assert!(Db::open(&path).is_ok());

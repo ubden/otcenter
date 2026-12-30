@@ -1,12 +1,12 @@
 //! Versions of a device: list, look inside, compare, download, add files.
 
-use std::io::Write;
+use std::io::{Cursor, Read, Write};
 
 use axum::{
     Json,
     body::{Body, Bytes},
     extract::{Multipart, Path, Query, State, multipart::MultipartError},
-    http::{StatusCode, header},
+    http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
 use futures_util::{Stream, TryStreamExt};
@@ -43,8 +43,58 @@ pub async fn list(
     State(app): State<App>,
     _: Viewer,
     Path(id): Path<String>,
-) -> ApiResult<Json<Vec<Version>>> {
-    Ok(Json(app.db.run(move |c| versions(c, &id)).await?))
+    headers: HeaderMap,
+) -> ApiResult<Response> {
+    let list = app.db.run(move |c| versions(c, &id)).await?;
+    let is_packed = takes_gzip(&headers);
+    let (body, is_packed) = blocking(move || {
+        let json = serde_json::to_vec(&list)?;
+        Ok(match is_packed && json.len() >= PACKED_FROM {
+            true => (gzip(&json)?, true),
+            false => (json, false),
+        })
+    })
+    .await?;
+    let mut r = ([(header::CONTENT_TYPE, "application/json")], body).into_response();
+    let head = r.headers_mut();
+    head.insert(header::VARY, header::ACCEPT_ENCODING.into());
+    if is_packed {
+        head.insert(header::CONTENT_ENCODING, HeaderValue::from_static("gzip"));
+    }
+    Ok(r)
+}
+
+/// A device with thousands of versions has megabytes of changed paths, which repeat all the time.
+/// For a short list the work is not worth it.
+const PACKED_FROM: usize = 64 * 1024;
+
+fn takes_gzip(headers: &HeaderMap) -> bool {
+    let all = headers.get_all(header::ACCEPT_ENCODING).iter();
+    all.filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(','))
+        .any(|way| {
+            let (name, weight) = way.split_once(";q=").unwrap_or((way, "1"));
+            name.trim() == "gzip" && weight.trim().parse().is_ok_and(|w: f32| w > 0.0)
+        })
+}
+
+/// The archive library packs the same way. Only the frame around it differs (RFC 1952).
+fn gzip(plain: &[u8]) -> StoreResult<Vec<u8>> {
+    let bad = |e: zip::result::ZipError| StoreError::Io(std::io::Error::other(e));
+    let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    let fast = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated)
+        .compression_level(Some(1));
+    zip.start_file("", fast).map_err(bad)?;
+    zip.write_all(plain)?;
+    let mut zip = zip.finish_into_readable().map_err(bad)?;
+    let mut packed = zip.by_index_raw(0).map_err(bad)?;
+    // Deflate, no name, no time, fastest, from an unknown system.
+    let mut out = vec![0x1f, 0x8b, 8, 0, 0, 0, 0, 0, 4, 255];
+    packed.read_to_end(&mut out)?;
+    out.extend(packed.crc32().to_le_bytes());
+    out.extend((plain.len() as u32).to_le_bytes());
+    Ok(out)
 }
 
 #[derive(Debug, Serialize, TS)]

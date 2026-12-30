@@ -44,6 +44,11 @@ pub trait Installer: Send + Sync {
 
     /// Returns when the setup has been started. It stops this server soon after that.
     async fn start(&self, order: &Handover) -> Result<(), Trouble>;
+
+    /// A setup is open on this computer.
+    fn is_at_work(&self) -> bool {
+        false
+    }
 }
 
 /// The service `OTCenterCard`.
@@ -78,6 +83,10 @@ impl Installer for Helper {
             Ok(true) => CanInstall::Yes,
             _ => CanInstall::NoHelper,
         }
+    }
+
+    fn is_at_work(&self) -> bool {
+        otc_service::is_setup_open()
     }
 
     async fn start(&self, order: &Handover) -> Result<(), Trouble> {

@@ -6,12 +6,12 @@ import { useI18n } from '../../i18n'
 import { usePrefs } from '../../prefs'
 import { cx, ErrorNote } from '../../ui/base'
 import { DeviceForm } from '../device/DeviceForm'
-import { useAreaStates } from './AreaNav'
 import { areaOptions, trail, within } from './areas'
 import { DeviceMenu, type MenuAt } from './DeviceMenu'
 import { ISLAND } from './island'
 import { SectionRow } from './SectionRow'
 import { Moved } from './tools'
+import { useAreaStates } from './useAreaStates'
 import { useDragging } from './useDragging'
 import { useStable } from './useStable'
 
@@ -119,7 +119,7 @@ export function Sections({ area, areas }: { area: Area; areas: Area[] }) {
             over={over === r.area.id && dragged?.area_id !== r.area.id}
             grip={engineer && rows.length > 1 ? grip : undefined}
             onMenu={setMenu}
-            onAddDevice={engineer ? () => setAdding(r.area.id) : undefined}
+            onAddDevice={engineer ? setAdding : undefined}
           />
         ))}
       </div>
