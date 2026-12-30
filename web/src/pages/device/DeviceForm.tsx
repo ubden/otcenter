@@ -2,7 +2,7 @@ import { type FormEvent, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { api } from '../../api/client'
-import { type Entry, useAreas, useChange, useDevices, useDrivers, useLibrary, useStatuses } from '../../api/queries'
+import { type Entry, useAreas, useChange, useDevices, useDrivers, useLibrary, useStatus } from '../../api/queries'
 import type { ConnectionResult, Device, DeviceInput } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, ErrorNote, Field, Input, Modal, Select } from '../../ui/base'
@@ -43,7 +43,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   const toast = useToasts((s) => s.show)
   const lib = useLibrary()
   const areas = useAreas().data ?? []
-  const statuses = useStatuses()
+  const status = useStatus(device?.id)
   const [picking, setPicking] = useState(!device && !entry)
   const [moving, flow] = useFlow<string>()
   const [password, setPassword] = useState('')
@@ -142,7 +142,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   }
 
   const tested = test.data ? statusOf(test.data, test.submittedAt) : null
-  const known = device && connectionOf(device) === connectionOf(f) ? statuses.get(device.id) : null
+  const known = device && connectionOf(device) === connectionOf(f) ? status : null
   const newKey = unconfirmedKey(tested ?? known)
   const certificate = unknownCertificate(test.error)
   const named = recognise(lib.entries, tested?.identity)

@@ -1,20 +1,10 @@
-import type { Condition, Device, DeviceStatus, Model } from '../api/types'
+import type { DeviceStatus, Model } from '../api/types'
 import { deviceImage, type Lamps, lampsFrom, MARGIN, SHOWCASE } from '../drawings'
-import { type Key, useI18n } from '../i18n'
+import { useI18n } from '../i18n'
+import { alarming, RESTS, type Shown } from './attention'
 import { cx } from './base'
 
-/** `none` is a device that OTCenter was told not to contact. */
-export type Shown = Condition | 'none'
-
-export const shown = (d: Device, s: DeviceStatus | undefined): Shown =>
-  !d.driver || !d.host ? 'none' : (s?.condition ?? 'unknown')
-
-/** Worst first, for sorting and for summing up an area. */
-export const URGENCY: Shown[] = ['fault', 'offline', 'warning', 'unknown', 'reachable', 'ok', 'none']
-export const worst = (list: Shown[]): Shown => URGENCY.find((c) => list.includes(c)) ?? 'none'
-
-/** Whether a device needs somebody. Every page counts by this. */
-export const alarming = (c: Shown) => c === 'fault' || c === 'offline' || c === 'warning'
+export { alarming, type Shown, shown, URGENCY, worst } from './attention'
 
 export const STATE_COLOR: Record<Shown, string> = {
   ok: 'text-ok',
@@ -22,16 +12,26 @@ export const STATE_COLOR: Record<Shown, string> = {
   warning: 'text-warn',
   fault: 'text-fault',
   offline: 'text-offline',
+  told: 'text-warn',
   unknown: 'text-ink-3',
   none: 'text-ink-3',
 }
 
 /** Why a device is in its state: what it reports itself, or why it does not answer. */
 export function useReason() {
-  const { t, text } = useI18n()
+  const { t, text, ago } = useI18n()
   return (s: DeviceStatus | undefined) => {
-    const found = s?.diagnostics.find((x) => x.severity !== 'info')
-    return found ? text(found.text) : s?.error_kind ? t(`err_device_${s.error_kind}`) : ''
+    const seen = (severity: string) => s?.diagnostics.find((x) => x.severity === severity)
+    // Without a finding, the trouble that nobody could look for this time is the reason.
+    const known = s?.condition === 'fault' || s?.condition === 'warning' ? [...s.told.faults, ...s.told.warnings] : []
+    const found = seen('fault') ?? seen('warning') ?? known[0]
+    if (found) return text(found.text)
+    const failed = s?.error_kind ? t(`err_device_${s.error_kind}`) : ''
+    if (s?.condition !== 'unknown') return failed
+    // Nobody hears the device now. What it had last must not be out of sight.
+    const last = s.told.faults[0] ?? s.told.warnings[0]
+    const had = last ? `${text(last.text)} (${ago(last.since)})` : RESTS.includes(s.told.mode) && t(`m_${s.told.mode}`)
+    return [had, failed].filter(Boolean).join(' · ')
   }
 }
 
@@ -65,6 +65,19 @@ export function Mark({ c, size = 14, className }: { c: Shown; size?: number; cla
           <path d="M3.8 12.2 12.2 3.8" stroke="currentColor" strokeWidth="2" />
         </>
       )}
+      {c === 'told' && (
+        <>
+          <path
+            d="M8 2.4 14.4 14H1.6Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeDasharray="2.9 1.7"
+            strokeLinejoin="round"
+          />
+          <path d="M8 6.4v3.2M8 11v1.3" stroke="currentColor" strokeWidth="1.6" />
+        </>
+      )}
       {c === 'unknown' && (
         <circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeDasharray="2.6 2.2" />
       )}
@@ -78,13 +91,7 @@ export function StateLabel({ c, className }: { c: Shown; className?: string }) {
   return (
     <span className={cx('inline-flex items-center gap-1.5', className)}>
       <Mark c={c} />
-      <span
-        className={
-          ['ok', 'reachable', 'none', 'unknown'].includes(c) ? 'text-ink-2' : cx(STATE_COLOR[c], 'font-medium')
-        }
-      >
-        {t(`c_${c}` as Key)}
-      </span>
+      <span className={alarming(c) ? cx(STATE_COLOR[c], 'font-medium') : 'text-ink-2'}>{t(`c_${c}`)}</span>
     </span>
   )
 }

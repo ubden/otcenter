@@ -188,9 +188,9 @@ RunMode [B, alanlardan türetildi]: bit0=1 ve kip `04` → Run; bit0=1 ve `02` �
 | 2 | 0500–055F | Özel G/Ç birimi ayarı hatası | Special I/O unit setting error |
 | 0 | — | Diğer ölümcül olmayan hata | Other non-fatal error |
 
-Bit 11 ve 1 ayrılmıştır. Bit ile hata kodunu eşleştirmem [B]; kodların kendisi [Ü W342 s.207-208], yalnız `80CF` W339 s.539'dan (W342 onu saymaz; CJ2'de ayrıca `80CE` vardır). Ek kodlar: 008A yerleşik analog G/Ç, 00D1/00D2 seçenek kartı, 00F1 flash bellek. Hata kodu yalnız **en ağır** olana aittir; öbür bitleri de ayrı ayrı bildir.
+Bit 11 ve 1 ayrılmıştır. Bit ile hata kodunu eşleştirmem [B]; kodların kendisi [Ü W342 s.207-208], yalnız `80CF` W339 s.539'dan (W342 onu saymaz; CJ2'de ayrıca `80CE` vardır). Ek kodlar: 008A yerleşik analog G/Ç, 00D1/00D2 seçenek kartı, 00F1 flash bellek. Hata kodu yalnız **en ağır** olana aittir; öbür bitleri de ayrı ayrı bildir. Daha ağır bir hata gelince öncekinin kodu kaybolur ama biti açık kalır: bit açıkken ona ait kodların hiçbiri bitmiş sayılmaz [B].
 
-**NJ:** kip ve yürüme durumu gerçek; MONITOR yoktur. İki hata word'ü yalnız `0000` ya da `0001` olur: ölümcül = major fault, öbürü = partial ya da minor fault. Bit tablosunu uygulama; "major fault" / "partial or minor fault" diye tek kayıt üret. Pil, flash, ileti ve hata kodu hep 0'dır [Ü W518 s.2-4]. **NX** aynı davranır [Ü W596 s.2-3, 2-4].
+**NJ:** kip ve yürüme durumu gerçek; MONITOR yoktur. İki hata word'ü yalnız `0000` ya da `0001` olur: ölümcül = major fault, öbürü = partial ya da minor fault. Bit tablosunu uygulama; "major fault" / "partial or minor fault" diye tek kayıt üret; ikisi de `0001` olduğundan koda sınıfı eklenir (`0001.major`, `0001.minor`). Pil, flash, ileti ve hata kodu hep 0'dır [Ü W518 s.2-4]. **NX** aynı davranır [Ü W596 s.2-3, 2-4].
 
 ### 4.2 0620 CYCLE TIME READ [Ü W342 s.196-197]
 İstek verisi **yalnız `01`**. `00` istatistiği sıfırlar, yani yazmadır; izin listesi parametreyi de sınamalıdır. Yanıt 14 bayt: bitiş kodu, ortalama (4), en büyük (4), en küçük (4); birim 0,1 ms; ortalama son 8 çevrimdir. PROGRAM kipinde yürütülemez: 0601'de kip `00` ise hiç gönderme. NJ'de gerçek çevrim değil, birincil görev süresi gelir [Ü W518 s.2-4]; o adla göster. NX'te yok.

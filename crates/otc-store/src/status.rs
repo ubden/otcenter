@@ -1,9 +1,50 @@
-use otc_core::{Condition, Diagnostic, ErrorKind, Identity, Metric, RunMode};
+use otc_core::{Condition, Diagnostic, ErrorKind, Identity, Metric, RunMode, Severity, Text};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use ts_rs::TS;
 
 use crate::{StoreError, StoreResult};
+
+/// A fault or a warning whose end nobody has seen yet.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct Standing {
+    pub code: String,
+    pub text: Text,
+    pub since: i64,
+}
+
+/// What was told about a device and has not ended as far as anybody knows. It outlasts the
+/// time in which the device is not heard.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(default)]
+#[ts(export)]
+pub struct Told {
+    pub faults: Vec<Standing>,
+    pub warnings: Vec<Standing>,
+    /// The last one that was known.
+    pub mode: RunMode,
+}
+
+impl Told {
+    /// For a state that was stored before anybody kept this.
+    fn of(condition: Condition, mode: RunMode, found: &[Diagnostic], since: i64) -> Self {
+        let told = |wanted: Condition, severity: Severity| {
+            let fits = |d: &&Diagnostic| condition == wanted && d.severity == severity;
+            let standing = |d: &Diagnostic| Standing {
+                code: d.code.clone(),
+                text: d.text.clone(),
+                since,
+            };
+            found.iter().filter(fits).map(standing).collect()
+        };
+        Self {
+            faults: told(Condition::Fault, Severity::Fault),
+            warnings: told(Condition::Warning, Severity::Warning),
+            mode,
+        }
+    }
+}
 
 /// Latest known state of a device.
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
@@ -24,6 +65,7 @@ pub struct DeviceStatus {
     pub last_seen: Option<i64>,
     /// When the current condition began.
     pub since: i64,
+    pub told: Told,
 }
 
 /// Unit enum variants as the plain text SQLite stores.
@@ -47,22 +89,30 @@ pub(crate) fn json<T: DeserializeOwned>(s: String) -> rusqlite::Result<T> {
 }
 
 const COLUMNS: &str = "device_id, condition, mode, latency_ms, error_kind, error_text, identity, diagnostics, metrics, \
-                       checked_at, last_seen, since";
+                       checked_at, last_seen, since, told";
 
 fn row(r: &Row) -> rusqlite::Result<DeviceStatus> {
+    let condition = enum_from(r.get(1)?)?;
+    let mode = enum_from(r.get(2)?)?;
+    let diagnostics: Vec<_> = json(r.get(7)?)?;
+    let since = r.get(11)?;
+    let told: Option<String> = r.get(12)?;
+    // One row in a form that nobody knows must not hide the state of all devices.
+    let told = told.and_then(|told| json(told).ok());
     Ok(DeviceStatus {
+        told: told.unwrap_or_else(|| Told::of(condition, mode, &diagnostics, since)),
         device_id: r.get(0)?,
-        condition: enum_from(r.get(1)?)?,
-        mode: enum_from(r.get(2)?)?,
+        condition,
+        mode,
         latency_ms: r.get(3)?,
         error_kind: r.get::<_, Option<String>>(4)?.map(enum_from).transpose()?,
         error_text: r.get(5)?,
         identity: r.get::<_, Option<String>>(6)?.map(json).transpose()?,
-        diagnostics: json(r.get(7)?)?,
+        diagnostics,
         metrics: json(r.get(8)?)?,
         checked_at: r.get(9)?,
         last_seen: r.get(10)?,
-        since: r.get(11)?,
+        since,
     })
 }
 
@@ -90,11 +140,23 @@ pub fn forget_identity(c: &Connection, device_id: &str) -> StoreResult<()> {
     Ok(())
 }
 
-/// Stores the state and one history point.
-pub fn save_status(c: &mut Connection, s: &DeviceStatus) -> StoreResult<()> {
-    let tx = c.transaction()?;
-    tx.execute(
-        &format!("INSERT OR REPLACE INTO device_status ({COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)"),
+/// From now on something else answers for this device, so nothing that was found before says
+/// anything about it. The identity stays: it shows whether it is still the same device.
+pub fn forget_findings(c: &Connection, device_id: &str) -> StoreResult<()> {
+    c.execute(
+        "UPDATE device_status SET condition = 'unknown', mode = 'unknown', latency_ms = NULL,
+             error_kind = NULL, error_text = NULL, diagnostics = '[]', metrics = '[]',
+             since = ?2, told = '{}' WHERE device_id = ?1",
+        params![device_id, crate::now_ms()],
+    )?;
+    Ok(())
+}
+
+/// Stores the state and one history point. Call it in one transaction with the events that
+/// tell about it: what is noted as told has to be told.
+pub fn save_status(c: &Connection, s: &DeviceStatus) -> StoreResult<()> {
+    c.execute(
+        &format!("INSERT OR REPLACE INTO device_status ({COLUMNS}) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)"),
         params![
             s.device_id,
             enum_text(&s.condition)?,
@@ -107,14 +169,14 @@ pub fn save_status(c: &mut Connection, s: &DeviceStatus) -> StoreResult<()> {
             serde_json::to_string(&s.metrics)?,
             s.checked_at,
             s.last_seen,
-            s.since
+            s.since,
+            serde_json::to_string(&s.told)?
         ],
     )?;
-    tx.execute(
+    c.execute(
         "INSERT OR REPLACE INTO sample (device_id, at, condition, latency_ms) VALUES (?1, ?2, ?3, ?4)",
         params![s.device_id, s.checked_at, enum_text(&s.condition)?, s.latency_ms],
     )?;
-    tx.commit()?;
     Ok(())
 }
 

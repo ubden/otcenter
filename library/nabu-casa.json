@@ -1,0 +1,213 @@
+{
+  "vendor": {
+    "id": "nabu-casa",
+    "name": "Nabu Casa",
+    "country": {
+      "tr": "ABD",
+      "en": "USA"
+    }
+  },
+  "families": [
+    {
+      "id": "nabu-casa.connect",
+      "name": "Home Assistant Connect",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Home Assistant için üretilen, USB ile bağlanan Zigbee veya Thread koordinatörü. Zigbee yazılımıyla Zigbee2MQTT'de de çalışır; OTCenter yalnız Zigbee2MQTT'yi okur. Emniyet işlevleri için kullanılmaz.",
+        "en": "Zigbee or Thread coordinator on USB, made for Home Assistant. With its Zigbee firmware it also works with Zigbee2MQTT; OTCenter reads only Zigbee2MQTT. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "Home Assistant"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Zigbee"
+        },
+        {
+          "name": "Thread",
+          "note": {
+            "tr": "Aynı anda yalnız biri çalışır: Zigbee veya Thread.",
+            "en": "Only one at a time: Zigbee or Thread."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tek başına OTCenter'a bilgi vermez. Türü, sürümü ve adresi, takılı olduğu Zigbee2MQTT kurulumundan okunur; OTCenter'a o kurulum eklenir.",
+            "en": "Gives OTCenter nothing on its own. Its type, version and address come from the Zigbee2MQTT installation it is plugged into; add that installation to OTCenter."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ağ bağlantısı yoktur. Çubuk çalışmazsa bu, Zigbee2MQTT kurulumunun durumunda görülür.",
+            "en": "It has no network connection. If the stick fails, the state of the Zigbee2MQTT installation shows it."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter çubuğa bir şey yazmaz. Çubuk değişince izlenecek adımlar Zigbee2MQTT kurulumunda gösterilir.",
+            "en": "OTCenter writes nothing to the stick. The steps for replacing it are shown at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur.",
+            "en": "It has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "Connect ZBT-1 datasheet v2.0",
+          "url": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/connect-zbt-1/Home-Assistant-Connect-ZBT-1_Datasheet_v2_0.pdf"
+        },
+        {
+          "title": "Connect ZBT-1 product page",
+          "url": "https://www.home-assistant.io/connectzbt1/"
+        },
+        {
+          "title": "Connect ZBT-2 product page",
+          "url": "https://www.home-assistant.io/connect/zbt-2"
+        },
+        {
+          "title": "Connect ZBT-2 device overview",
+          "url": "https://support.nabucasa.com/hc/en-us/articles/31369010717213-Home-Assistant-Connect-ZBT-2-device-overview"
+        },
+        {
+          "title": "Connect ZBT-2 status light",
+          "url": "https://support.nabucasa.com/hc/en-us/articles/31368700350109"
+        },
+        {
+          "title": "Connect ZBT-2 reset",
+          "url": "https://raw.githubusercontent.com/NabuCasa/support/main/src/connect-zbt-2/data-handling/zbt-2-reset.md"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "nabu-casa.connect.zbt-2",
+          "name": "Connect ZBT-2",
+          "size": {
+            "width": 83,
+            "height": 179,
+            "depth": 83,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-C"
+            }
+          ],
+          "supply": "5 V DC (USB-C), 500 mA",
+          "chip": "EFR32MG24, ESP32-S3",
+          "radio": "Zigbee / Thread, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "nabu-casa-connect",
+            "params": {
+              "generation": 2
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Çizim, USB-C girişinin olduğu yüzü gösterir. Üstteki ışık normal çalışmada yanmaz; kurulumda hızlı yanıp sönüyorsa anten dik değildir. USB-C'nin yanındaki küçük düğmeyi basılı tutmak çubuktaki Zigbee ağını siler. 0 ile 65 °C arası.",
+            "en": "Type \"ember\" in Zigbee2MQTT. The drawing shows the side with the USB-C socket. The light at the top is off in normal operation; fast blinking during setup means the antenna is not upright. Holding the small button next to USB-C erases the Zigbee network in the stick. 0 to 65 °C."
+          }
+        },
+        {
+          "id": "nabu-casa.connect.zbt-1",
+          "name": "Connect ZBT-1",
+          "order_code": "NC-ZBT-9710",
+          "size": {
+            "width": 18,
+            "height": 38.5,
+            "depth": 4.5,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB), 150 mA",
+          "chip": "EFR32MG21",
+          "radio": "Zigbee 3.0 / Thread, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "nabu-casa-connect",
+            "params": {
+              "generation": 1
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Artık üretilmiyor, yazılım güncellemesi sürüyor. Önceki adı Home Assistant SkyConnect (HASKYCNCT). Ön yüzünde yazı değil, beyaz bir işaret vardır. Kapalı yerde kullanılır.",
+            "en": "Type \"ember\" in Zigbee2MQTT. No longer produced, still receives software updates. Formerly Home Assistant SkyConnect (HASKYCNCT). Its front carries a white sign instead of the name. For indoor use."
+          }
+        }
+      ]
+    }
+  ]
+}

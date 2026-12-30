@@ -11,6 +11,7 @@ const NONE = {
   radio: null,
   pins: [],
   io: [],
+  failsafe: false,
   note: { tr: '', en: '' },
 }
 
@@ -53,7 +54,7 @@ export const DEVICES = {
     supply: '24 V DC',
     drawing: {
       template: 'siemens-s7-300',
-      params: { leds: ['BF1', 'BF2', 'MAINT', 'SF', 'DC5V', 'FRCE', 'RUN', 'STOP'], compact: false },
+      params: { leds: ['SF', 'BF1', 'BF2', 'MAINT', 'DC5V', 'FRCE', 'RUN', 'STOP'], compact: false },
     },
   },
   s7317: {
@@ -61,7 +62,7 @@ export const DEVICES = {
     id: 'siemens.s7-300.cpu-317-2-pn-dp',
     name: 'CPU 317-2 PN/DP',
     order_code: '6ES7317-2EK14-0AB0',
-    size: { width: 40, height: 125, depth: 130, confirmed: false },
+    size: { width: 40, height: 125, depth: 130, confirmed: true },
     ports: [
       { kind: 'mpi', count: 1, label: 'X1 MPI/DP' },
       { kind: 'ethernet', count: 2, label: 'X2 P1 / P2' },
@@ -69,7 +70,7 @@ export const DEVICES = {
     supply: '24 V DC',
     drawing: {
       template: 'siemens-s7-300',
-      params: { leds: ['BF1', 'BF2', 'MAINT', 'SF', 'DC5V', 'FRCE', 'RUN', 'STOP'], compact: false },
+      params: { leds: ['SF', 'BF1', 'BF2', 'MAINT', 'DC5V', 'FRCE', 'RUN', 'STOP'], compact: false },
     },
   },
   s71516: {
@@ -132,7 +133,7 @@ export const DEVICES = {
     ],
     drawing: {
       template: 'schneider-m580',
-      params: { variant: 'standard', leds: ['RUN', 'ERR', 'I/O', 'ETH MS', 'ETH NS'] },
+      params: { variant: 'standard', leds: ['RUN', 'ERR', 'I/O', 'DL', 'BACKUP', 'ETH MS', 'ETH NS'] },
     },
   },
   dvp32: {

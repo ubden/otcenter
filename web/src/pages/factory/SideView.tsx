@@ -9,6 +9,8 @@ import { LiveDrawing } from '../../ui/LiveDrawing'
 import { StageSurface } from '../../ui/stage'
 import { backupOf } from '../device/history/way'
 import { hasScreen } from '../device/ScreenTab'
+import { flagName, isReporter } from '../device/values/readings'
+import { useReadings } from '../device/values/Values'
 import { SIDE } from './island'
 import type { DeviceNode } from './PlanNodes'
 
@@ -47,7 +49,8 @@ export function SideView({ device, place, ...rest }: Props) {
 }
 
 function Details({ data, place, onStep, onClose, onTakeOff }: Omit<Props, 'device'> & { data: Data }) {
-  const { t, ago, duration } = useI18n()
+  const { t, text, ago, duration, locale } = useI18n()
+  const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   const { device: d, status: s, entry } = data
   const area = useAreas().data?.find((a) => a.id === d.area_id)
   const backups = useBackupList().data
@@ -61,20 +64,43 @@ function Details({ data, place, onStep, onClose, onTakeOff }: Omit<Props, 'devic
   // Leaves room for the facts on a low screen
   const low = innerHeight < 820
   const answers = s?.latency_ms != null && c !== 'offline' && c !== 'none'
+  const reporter = isReporter(entry, d.driver)
+  const { flags, values, heard, error } = useReadings(d, s, reporter)
+  // These were true once.
+  const old = (!!error || c === 'offline') && 'opacity-55'
   const rows: [string, ReactNode][] = [
-    [
-      t('response_time'),
-      c !== 'none' && (
-        <span key={s?.checked_at} className="fresh tabular-nums">
-          {answers ? `${Math.max(1, s.latency_ms ?? 1)} ms` : '–'}
-        </span>
-      ),
-    ],
+    ...(reporter
+      ? [
+          ...flags.map((f): [string, ReactNode] => [
+            flagName(f, t),
+            <span key={f.id} className={cx('font-medium', f.alarm && 'text-warn', old)}>
+              {f.word ? t(f.word) : '–'}
+            </span>,
+          ]),
+          ...values.map((m): [string, ReactNode] => [
+            text(m.label),
+            <span key={m.id} className={cx('font-medium tabular-nums', old)}>
+              {`${amount.format(m.value)} ${m.unit}`}
+            </span>,
+          ]),
+          [t('look_heard'), heard && ago(heard)] as [string, ReactNode],
+        ]
+      : [
+          [
+            t('response_time'),
+            c !== 'none' && (
+              <span key={s?.checked_at} className="fresh tabular-nums">
+                {answers ? `${Math.max(1, s.latency_ms ?? 1)} ms` : '–'}
+              </span>
+            ),
+          ] as [string, ReactNode],
+        ]),
     [t('look_checked'), c !== 'none' && s && ago(s.checked_at)],
     [t('last_seen'), c === 'offline' && (s?.last_seen ? ago(s.last_seen) : t('never_seen'))],
     [
       t('last_backup'),
       backups &&
+        (saved.at || !reporter) &&
         (saved.at ? (
           <>
             {ago(saved.at)}
@@ -132,7 +158,9 @@ function Details({ data, place, onStep, onClose, onTakeOff }: Omit<Props, 'devic
             >
               <Mark c={c} size={15} />
               {t(`c_${c}`)}
-              {s && c !== 'none' && <span className="font-normal text-ink-3">{duration(Date.now() - s.since)}</span>}
+              {s && c !== 'none' && c !== 'told' && (
+                <span className="font-normal text-ink-3">{duration(Date.now() - s.since)}</span>
+              )}
             </p>
             {why && (
               <p className="mt-0.5 text-ink-2" title={s?.error_text ?? undefined}>

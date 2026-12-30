@@ -18,6 +18,7 @@ export const statusOf = (r: ConnectionResult, at: number): DeviceStatus => ({
   checked_at: at,
   last_seen: at,
   since: at,
+  told: { faults: [], warnings: [], mode: r.health.mode },
 })
 
 /** The device beside its form: the chosen model, and what the connection test found on it. */

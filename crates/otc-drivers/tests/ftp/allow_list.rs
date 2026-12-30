@@ -1,6 +1,7 @@
 //! Nothing but the permitted lines may reach the wire.
 
 use super::*;
+use otc_drivers::ftp::Haul;
 
 /// The allow-list written down a second time, from section 5.1 of the protocol note and the
 /// tables of section 3. `folder` is the one that was entered last.
@@ -330,17 +331,103 @@ async fn all_functions_together_send_only_permitted_commands() {
                 driver.leave(&ep).await.unwrap();
             }
         }
-        let state = sim.device.state();
-        let mut folder = "";
-        for line in &state.seen {
-            assert!(is_permitted(line, folder), "{line} in {folder}");
-            folder = line.strip_prefix("CWD ").unwrap_or(folder);
-        }
-        assert_eq!(state.harm, [""; 0]);
-        assert_eq!(state.open, 0, "every connection was given back");
-        let ends = state.seen.iter().filter(|l| *l == "QUIT").count();
-        assert_eq!(ends, state.sessions as usize, "each session was closed");
-        lines += state.seen.len();
+        lines += only_permitted(&sim);
     }
     assert!(lines > 500, "{lines}");
+}
+
+/// Looks through everything that the device has heard, and returns the number of lines.
+fn only_permitted(sim: &FtpSim) -> usize {
+    let lines = permitted(sim);
+    let state = sim.device.state();
+    let ends = state.seen.iter().filter(|l| *l == "QUIT").count();
+    assert_eq!(ends, state.sessions as usize, "each session was closed");
+    lines
+}
+
+fn permitted(sim: &FtpSim) -> usize {
+    let state = sim.device.state();
+    let mut folder = "";
+    for line in &state.seen {
+        assert!(is_permitted(line, folder), "{line} in {folder}");
+        folder = line.strip_prefix("CWD ").unwrap_or(folder);
+    }
+    assert_eq!(state.harm, [""; 0]);
+    assert_eq!(state.open, 0, "every connection was given back");
+    state.seen.len()
+}
+
+#[tokio::test]
+async fn fetching_data_files_sends_only_permitted_commands() {
+    let mut lines = 0;
+    for kind in ["got2000", "weintek", "dop100"] {
+        for form in [ListForm::Unix, ListForm::Dos, ListForm::Other] {
+            for passive in [true, false] {
+                let (sim, ep) = panel(kind).await;
+                let ep = ep.with_option("active", "on");
+                {
+                    let mut state = sim.device.state();
+                    (state.list_form, state.knows_passive) = (form, passive);
+                    // Names that would be commands if they were taken as they are.
+                    let line = "-rw-r--r--   1 root     root     1 Dec 28 12:00 ";
+                    for name in ["../x.csv", "x.csv\r\nDELE y.csv", "/x.csv", "x;y.csv"] {
+                        let folder = if kind == "got2000" { "A:/" } else { "/" };
+                        let line = format!("{line}{name}");
+                        state.extra_lines.push((folder.into(), line));
+                    }
+                }
+                let mut haul = Haul::open(&ep, UNHURRIED).await.unwrap();
+                let all: Vec<_> = (0..haul.files().len()).collect();
+                for i in &all {
+                    haul.fetch(*i, 1 << 20, true).await.unwrap();
+                }
+                haul.look_again(&all).await.unwrap();
+                haul.close().await;
+                lines += only_permitted(&sim);
+            }
+        }
+    }
+    assert!(lines > 300, "{lines}");
+}
+
+#[tokio::test]
+async fn a_file_is_given_up_without_a_word() {
+    for takes_offence in [false, true] {
+        let (sim, ep) = panel("got2000").await;
+        sim.device.edit_file("A:/alarm/LOG00001.CSV", &[b'1'; 5000]);
+        {
+            let mut state = sim.device.state();
+            let how = Drip::of(1, Duration::from_millis(40));
+            state.dripping.insert("A:/alarm/LOG00001.CSV".into(), how);
+            state.takes_offence = takes_offence;
+        }
+        let limits = Limits {
+            patience: Duration::from_millis(500),
+            ..UNHURRIED
+        };
+        let mut haul = Haul::open(&ep, limits).await.unwrap();
+        let all: Vec<_> = (0..haul.files().len()).collect();
+        for i in &all {
+            haul.fetch(*i, 1 << 20, true).await.unwrap();
+        }
+        assert_eq!(haul.slow(), 1);
+        haul.look_again(&all).await.unwrap();
+        haul.close().await;
+        // A panel that takes offence ends its session itself.
+        match takes_offence {
+            true => assert!(permitted(&sim) > 10),
+            false => assert!(only_permitted(&sim) > 10),
+        }
+    }
+}
+
+#[tokio::test]
+async fn consent_to_encryption_is_not_yet_encryption() {
+    let (sim, ep) = modicon().await;
+    let mut c = FtpClient::connect(&ep, SCHNEIDER.0).await.unwrap();
+    assert_eq!(c.command("AUTH TLS").await.unwrap().code, 234);
+    for line in ["PBSZ 0", "PROT P", "USER otc-oku", "PASS x"] {
+        blocked(&mut c, line).await;
+    }
+    assert_eq!(seen(&sim), ["AUTH TLS"]);
 }

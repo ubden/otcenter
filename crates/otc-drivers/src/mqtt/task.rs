@@ -105,10 +105,8 @@ async fn keep(hub: &Hub, client: &AsyncClient) -> Ending {
         }
         let idle = hub.drop_idle();
         for filters in idle.chunks(FILTERS_AT_ONCE) {
-            if send(client, Packet::Unsubscribe(filters.to_vec()))
-                .await
-                .is_err()
-            {
+            let packet = Packet::Unsubscribe(filters.to_vec());
+            if send(client, hub.list(), packet).await.is_err() {
                 return Ending::Lost(Why::Dropped);
             }
         }
@@ -139,7 +137,7 @@ fn next_batch(hub: &Hub) -> Option<Batch> {
 
 async fn subscribe(hub: &Hub, client: &AsyncClient, batch: Batch) -> Result<(), ()> {
     let filters = batch.iter().flat_map(|(_, f)| f.clone()).collect();
-    let notice = send(client, Packet::Subscribe(filters))
+    let notice = send(client, hub.list(), Packet::Subscribe(filters))
         .await
         .map_err(drop)?
         .ok_or(())?;

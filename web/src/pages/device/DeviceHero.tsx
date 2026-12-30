@@ -19,8 +19,11 @@ import { cx, DriverSays, working } from '../../ui/base'
 import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown, useReason } from '../../ui/device'
 import { LiveDrawing } from '../../ui/LiveDrawing'
 import { DISPLAY, STAGE_ACTION, STAGE_PRIMARY } from '../../ui/stage'
-import { backupOf, useBackupNow } from './history/way'
+import { useBackupNow } from './history/useBackupNow'
+import { backupOf } from './history/way'
 import { hasScreen } from './ScreenTab'
+import { isReporter } from './values/readings'
+import { useReadings, Values } from './values/Values'
 
 interface HeroProps {
   device: Device
@@ -38,6 +41,7 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
   const area = useAreas().data?.find((a) => a.id === d.area_id)
   const c = shown(d, s)
   const bad = alarming(c)
+  const reporter = isReporter(entry, d.driver)
   const why = useReason()(s)
   const where = (
     <>
@@ -51,7 +55,8 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
     <>
       <Mark c={c} size={16} />
       {t(`c_${c}`)}
-      {s && <span className="font-normal text-ink-3">{duration(Date.now() - s.since)}</span>}
+      {/* For the last known trouble this would be the time since nobody hears the device. */}
+      {s && c !== 'told' && <span className="font-normal text-ink-3">{duration(Date.now() - s.since)}</span>}
     </>
   )
   const name = { viewTransitionName: `device-${d.id}` }
@@ -85,7 +90,12 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
         {bad && <span aria-hidden="true" className={cx('stage-halo look-halo', STATE_COLOR[c])} />}
         <div className="look-device relative w-full" style={name}>
           {entry ? (
-            <LiveDrawing model={entry.model} status={s ?? null} fit={{ w: 460, h: 320, max: 3 }} lampList />
+            <LiveDrawing
+              model={entry.model}
+              status={s ?? null}
+              fit={{ w: 460, h: 320, max: reporter ? 5 : 3 }}
+              lampList
+            />
           ) : (
             <DeviceArt model={undefined} className="mx-auto" />
           )}
@@ -107,9 +117,31 @@ export function DeviceHero({ device: d, status: s, entry, open, compact }: HeroP
             <DriverSays kind={s?.error_kind} words={s?.error_text} />
           </p>
         )}
-        <Readouts device={d} status={s} />
+        {reporter ? <Reported device={d} status={s} /> : <Readouts device={d} status={s} />}
         <HeroActions device={d} entry={entry} c={c} open={open} className="mt-8" />
       </div>
+    </div>
+  )
+}
+
+const MANY = 6
+
+/** A sensor has no program and no response time of its own; its values are what counts. */
+function Reported({ device: d, status: s }: { device: Device; status: DeviceStatus | undefined }) {
+  const { t, ago } = useI18n()
+  const { flags, values, heard, error } = useReadings(d, s)
+  return (
+    <div className="mt-7 border-t border-ink/12 pt-6">
+      {flags.length + values.length > 0 && (
+        <Values
+          flags={flags.slice(0, MANY)}
+          values={values.slice(0, Math.max(0, MANY - flags.length))}
+          stale={!!error || shown(d, s) === 'offline'}
+        />
+      )}
+      <p className="mt-6 text-[13px] text-ink-3">
+        {heard ? t('values_heard', { t: ago(heard) }) : t('values_heard_unknown')}
+      </p>
     </div>
   )
 }

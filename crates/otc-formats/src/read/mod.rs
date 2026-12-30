@@ -51,6 +51,10 @@ fn derive(reader: Reader, bytes: &[u8], out: &mut Output) -> Result<(), String> 
         Reader::Mc7 => mc7::read(bytes, out),
         Reader::Esp => esp::read(bytes, out),
         Reader::NodeRed(kind) => node_red::read(kind, bytes, out),
+        Reader::Secret => {
+            withhold(out);
+            Ok(())
+        }
         _ if bytes.len() > MAX_SOURCE => {
             Err(format!("the file is larger than {} MB", MAX_SOURCE >> 20))
         }
@@ -66,6 +70,13 @@ fn derive(reader: Reader, bytes: &[u8], out: &mut Output) -> Result<(), String> 
         Reader::Codesys => with_root(bytes, out, codesys::read),
         Reader::Xml => with_root(bytes, out, any_xml),
     }
+}
+
+/// Says that there is something, and nothing about what.
+fn withhold(out: &mut Output) {
+    let mut lines = Lines::default();
+    lines.line(0, "holds passwords, content not shown");
+    out.add(&["passwords"], Lang::Plain, lines);
 }
 
 fn with_root(
@@ -90,6 +101,11 @@ fn source_text(bytes: &[u8]) -> Result<Cow<'_, str>, String> {
     } else {
         Err("the file is not text".into())
     }
+}
+
+/// The content of a file that is text, whatever its encoding and its name.
+pub fn as_text(bytes: &[u8]) -> Option<Cow<'_, str>> {
+    source_text(bytes).ok()
 }
 
 fn plain_text(bytes: &[u8], lang: Lang, out: &mut Output) -> Result<(), String> {

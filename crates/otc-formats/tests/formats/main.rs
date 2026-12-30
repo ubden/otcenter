@@ -11,6 +11,7 @@ mod schneider;
 mod sensitivity;
 mod simatic;
 mod standards;
+mod zigbee;
 
 use otc_formats::{DerivedText, Lang, Reading};
 

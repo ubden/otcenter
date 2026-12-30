@@ -1,6 +1,7 @@
 //! Answers to `LIST`. No standard gives their form and no manual shows one, so the two
 //! usual forms are read and every other line is kept as it came.
 
+use super::place::join;
 use crate::boards::text::clean;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,11 +51,15 @@ impl Listing {
     /// files from folders.
     pub fn of_names(bytes: &[u8], folder: &str) -> Self {
         let mut listing = Self::default();
+        let folder = join(folder, "");
         for raw in lines(bytes) {
             let line = String::from_utf8_lossy(raw);
-            let name = line.strip_prefix(folder).unwrap_or(&line);
+            let name = line.strip_prefix(&folder).unwrap_or(&line);
+            if matches!(name, "." | "..") {
+                continue;
+            }
             listing.entries.push(Entry {
-                name: name.trim_start_matches('/').into(),
+                name: name.into(),
                 kind: Kind::File,
                 size: None,
                 date: String::new(),
@@ -217,9 +222,12 @@ mod tests {
 
     #[test]
     fn names_may_come_with_their_folder() {
-        let names = b"/usr/App/Application.app\r\nApplication.crc\r\n/etc/passwd\r\n";
+        let names =
+            b".\r\n..\r\n/usr/App/Application.app\r\nApplication.crc\r\n/usr/Apple\r\n/x\r\n";
         let listing = Listing::of_names(names, "/usr/App");
         let names: Vec<_> = listing.entries.iter().map(|e| e.name.as_str()).collect();
-        assert_eq!(names, ["Application.app", "Application.crc", "etc/passwd"]);
+        // The last two lie somewhere else, and a name with a slash is never asked for.
+        let wanted = ["Application.app", "Application.crc", "/usr/Apple", "/x"];
+        assert_eq!(names, wanted);
     }
 }

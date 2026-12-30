@@ -153,6 +153,7 @@ async fn health_follows_the_fault_switch() {
         (Condition::Ok, RunMode::Unknown)
     );
     assert_eq!(well.contact, Contact::Device);
+    assert_eq!(well.unjudged, [""; 0]);
 
     node.set(NodeState::brown_out);
     let bad = answer(verdict, |h| codes(h) == ["node.reset"]).await;
@@ -241,6 +242,12 @@ async fn an_unreadable_message_ends_what_was_known() {
     let report = answer(verdict, |h| h.condition != Condition::Ok).await;
     assert_eq!(codes(&report), ["node.no_health"]);
     assert!(report.metrics.is_empty());
+    // The board is there, but nobody knows how it is.
+    assert_eq!(report.contact, Contact::Device);
+    for code in ["node.reset", "node.memory", "node.wifi"] {
+        assert!(report.leaves_open(code), "{code}");
+    }
+    assert!(!report.leaves_open("node.returned"));
     broker.publish("otc/v1/dolum-1/status", b"{", false);
     let lost = answer(async || NodeDriver.identify(&ep).await, Result::is_err).await;
     assert!(matches!(lost, Err(DriverError::Protocol(_))), "{lost:?}");

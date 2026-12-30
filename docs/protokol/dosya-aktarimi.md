@@ -67,8 +67,9 @@ Uyarı: belgeler PDF metninden okundu, şekiller görülmedi. FX5, Q/L/iQ-R ve G
 | 530, `230`'dan **sonra** | GOT'un hata tablosu 530'u dosya yok, izin yok, dosya açılamadı ve desteklenmeyen kip için de verir; aynı kılavuzun örneğinde ise dosya yok hatası 550'dir [Ü GOT s.10-266, 10-275] | parola hatası **sayılmaz**; 550 gibi işlenir |
 | 550 | dosya yok **ya da izin yok**; ayrılamaz | `missing` listesine sunucu metniyle |
 | 425, 426 | veri kanalı açılmadı, koptu | `Io` |
+| 450, 451, 452 | şimdi olmaz: dosya meşgul, yerel hata [Ü RFC 959 §4.2]. İzin eksikliği **değildir** | programın klasöründe ve dosyalarında `Precondition`, `Protected` değil; öbür dosyalar `missing` listesine |
 | 500, 501, 502, 504 | komut ya da seçenek yok (GOT: `NLST` seçeneklerine 501; `CWD` hedefi dizin değilse de 501) | seçeneksiz `LIST`'e geç |
-| 221, istenmeden | GOT: komut okunamadı, sunucu kapatıyor [Ü GOT s.10-275] | `Io` |
+| 221, istenmeden | GOT: komut okunamadı, sunucu kapatıyor [Ü GOT s.10-275]. 2xx olduğu için bir komutun olumlu yanıtı sanılmamalı | `Io` |
 
 ### 2.2 FTPS
 | Tür | Akış |
@@ -126,6 +127,7 @@ Zarf (EtherNet/IP, SendRRData, 44818) ve yol kodlaması `ethernet-ip.md`'dedir. 
 **FTP çalışma durumu vermez.** Bağlanabilmek yalnız "dosya sunucusu yanıt veriyor" demektir; `RunMode::Unknown` kalır. İşe yarayan ek bilgiler:
 - M241 ve M251: `/usr/Syslog` içinde `PlcLog.txt`, `FwLog.txt`, `crashC1.txt`, `crashC2.txt`, `crashBoot.txt` [Ü M241 s.25-26; M251 s.24]. Çökme dosyalarının varlığı `Info` düzeyinde bildirilir; tarihi bilinmiyorsa arıza sayılmaz. İçerik Schneider desteği içindir, yorumlanmaz. M262'de `crash.txt` ve `LoggerFile_*.mel` [Ü M262 s.31].
 - PanelView Plus, GOT, Weintek, Delta, ABB: yok, burada dur.
+- Sunucuya en çok on dakikada bir girilir, arada ping atılır. Ping yanıt verirken sunucu iki kez üst üste hata verirse Omron on dakika [Ü W506 s.10-6], ötekiler bir dakika [B] rahat bırakılır.
 
 ### 3.3 Değişiklik izi
 Hepsinde **`confidence` = `Hint`**; hiçbir üretici dosya tarihini ya da özetini program sağlaması diye tanımlamaz.

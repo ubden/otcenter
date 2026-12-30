@@ -25,6 +25,7 @@ pub enum Refusal {
     Download,
     Busy,
     Load,
+    Storage,
     /// No reason, or one that this version of the contract does not know.
     Unknown,
 }
@@ -34,6 +35,12 @@ impl Refusal {
     pub(super) fn in_reply(reply: &Reply) -> Option<Self> {
         let no = matches!(reply.state.as_str(), "refused" | "failed");
         no.then(|| Self::of(reply.why.as_deref()))
+    }
+
+    /// The order that was refused for this reason will be refused every time. A busy board
+    /// may follow it later, and of an unknown reason nobody can say.
+    pub(super) fn is_final(self) -> bool {
+        !matches!(self, Self::Busy | Self::Unknown)
     }
 
     fn of(why: Option<&str>) -> Self {
@@ -50,6 +57,7 @@ impl Refusal {
             Some("download") => Self::Download,
             Some("busy") => Self::Busy,
             Some("load") => Self::Load,
+            Some("storage") => Self::Storage,
             _ => Self::Unknown,
         }
     }
@@ -97,12 +105,16 @@ impl Refusal {
                 "The board could not fetch the file from the server. Check that it can reach the server, the firewall and the certificate stored in the board.",
             ),
             Self::Busy => (
-                "Kart başka bir yüklemeyle meşgul veya çalışan programı henüz onaylanmadı. Birkaç dakika bekleyip yeniden deneyin.",
-                "The board is busy with another load, or its running program is not confirmed yet. Wait a few minutes and try again.",
+                "Kart başka bir yüklemeyle meşgul, çalışan programı henüz onaylanmadı veya karta az önce geçersiz bir komut geldi. Birkaç dakika bekleyip yeniden deneyin.",
+                "The board is busy with another load, its running program is not confirmed yet, or it has just got a command that was not valid. Wait a few minutes and try again.",
             ),
             Self::Load => (
                 "Kartta bekleyen yükleme bu değil. Başka biri yükleme başlatmış veya kart yeniden başlamış olabilir; yüklemeye baştan başlayın.",
                 "This is not the load that waits in the board. Somebody else may have started one, or the board has restarted; begin the load again.",
+            ),
+            Self::Storage => (
+                "Kart kalıcı belleğini (flaş) okuyamıyor veya yazamıyor. Kartı yeniden başlatıp bir kez daha deneyin; yinelenirse kartı değiştirin.",
+                "The board cannot read or write its permanent memory (flash). Restart it and try once more; if it repeats, replace the board.",
             ),
             Self::Unknown => (
                 "Kart, OTCenter'ın tanımadığı bir nedenle reddetti. Karttaki OTCenter kitaplığının sürümünü denetleyin.",
@@ -153,6 +165,9 @@ pub enum Failed {
     Broker(Trouble),
     /// The board runs its old program: the new one did not hold or never began.
     OldProgram,
+    /// The board has not accepted the order and seems to run its old program. Until the end of
+    /// the job it may still start the new one, when the order reaches it late or is repeated.
+    NotTaken { minutes: u64 },
     /// Neither the old nor the new one.
     OtherProgram,
     /// A board with another MAC address answers under this name.
@@ -291,6 +306,16 @@ impl Failed {
                 "Yükleme başarısız: kart eski programıyla çalışıyor. Yeni program tutunamadı veya hiç başlamadı; Wi-Fi ve MQTT ayarlarını ve programın kendisini denetleyin.",
                 "The load has failed: the board runs its old program. The new one did not hold or never began; check its Wi-Fi and MQTT settings and the program itself.",
             ),
+            Self::NotTaken { minutes } => {
+                return Text::new(
+                    format!(
+                        "Kart yeniden başlatma komutunu kabul ettiğini bildirmedi; bilindiği kadarıyla eski programıyla çalışıyor. Yeni program kartta hazır duruyor ve en çok {minutes} dakika daha kendiliğinden başlayabilir. Bu süre bitene kadar makineyi güvenli durumda tutun veya kartın beslemesini kesip yeniden verin; böylece bekleyen program silinir."
+                    ),
+                    format!(
+                        "The board has not said that it accepts the order to restart; as far as is known it runs its old program. The new program lies ready in the board and may still start by itself for up to {minutes} minutes. Keep the machine in a safe state until then, or switch the board off and on; that drops the waiting program."
+                    ),
+                );
+            }
             Self::OtherProgram => (
                 "Kart ne eski ne yeni programı çalıştırıyor. Makineyi güvenli durumda tutun; karta başka kimin program yüklediğini bulun.",
                 "The board runs neither the old nor the new program. Keep the machine in a safe state and find out who else loads programs into it.",

@@ -37,6 +37,13 @@ fn mode_from_szl(value: u8) -> RunMode {
     }
 }
 
+/// The LEDs that [`led_finding`] knows.
+const LEDS: [u16; 6] = [0x01, 0x06, 0x08, 0x0B, 0x0C, 0x15];
+
+fn led_code(id: u16) -> String {
+    format!("LED {id:#06x}")
+}
+
 fn led_finding(id: u16) -> Option<(Severity, Text)> {
     Some(match id & 0xFF {
         0x01 => (
@@ -216,18 +223,23 @@ impl Driver for S7Driver {
             .first()
             .map_or(Ok(RunMode::Unknown), |r| r.u8_at(3).map(mode_from_szl))?;
         let mut findings = Vec::new();
+        // An LED that is not in the list is not off.
+        let mut unread = LEDS.to_vec();
         for r in optional(c.szl(0x0019, 0).await)?.unwrap_or_default() {
+            let id = r.be16(0)?;
+            unread.retain(|led| *led != id);
             if r.u8_at(2)? != 0
-                && let Some((severity, text)) = led_finding(r.be16(0)?)
+                && let Some((severity, text)) = led_finding(id)
             {
                 findings.push(Diagnostic {
                     severity,
-                    code: format!("LED {:#06x}", r.be16(0)?),
+                    code: led_code(id),
                     text,
                 });
             }
         }
-        Ok(HealthReport::assess(mode, findings, vec![]))
+        let unread = unread.into_iter().map(led_code);
+        Ok(HealthReport::assess(mode, findings, vec![]).unjudged(unread))
     }
 
     async fn fingerprint(&self, ep: &Endpoint) -> DriverResult<Fingerprint> {

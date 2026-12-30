@@ -10,6 +10,9 @@ import { clock, useSeconds } from '../../../ui/clock'
 import { fileSize } from '../history/words'
 import { stepOf, stepsOf, workOf } from './state'
 
+/** What is over is told as over. */
+const PAST = { fetching: 'load_step_fetched', restarting: 'load_step_restarted' } as const
+
 /** The way of a program into the board. Only the step that goes on now is explained. */
 export function Underway({ job }: { job: Job }) {
   const { t } = useI18n()
@@ -38,7 +41,9 @@ export function Underway({ job }: { job: Job }) {
               {i < at ? <Check size={14} strokeWidth={2.6} /> : i + 1}
             </span>
             <div className="min-w-0 flex-1 pt-[3px]">
-              <p className={i === at ? 'font-semibold' : undefined}>{t(`load_step_${step}`)}</p>
+              <p className={i === at ? 'font-semibold' : undefined}>
+                {t(i < at && step in PAST ? PAST[step as keyof typeof PAST] : `load_step_${step}`)}
+              </p>
               {i === at && (
                 <div className="mt-1 flex flex-col gap-4">
                   <p className="max-w-prose text-ink-2">{t(`load_step_${step}_p`)}</p>

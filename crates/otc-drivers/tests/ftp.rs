@@ -6,18 +6,22 @@ mod backup;
 mod encryption;
 #[path = "ftp/frames.rs"]
 mod frames;
+#[path = "ftp/haul.rs"]
+mod haul;
 #[path = "ftp/hostile.rs"]
 mod hostile;
+#[path = "ftp/strange.rs"]
+mod strange;
 #[path = "ftp/trouble.rs"]
 mod trouble;
 
 use std::{sync::LazyLock, time::Duration};
 
 use otc_core::*;
-use otc_drivers::ftp::{FtpClient, FtpDriver, OMRON, Profile};
+use otc_drivers::ftp::{FtpClient, FtpDriver, Limits, OMRON, Profile};
 use otc_sim::{
     Behavior,
-    ftp::{FtpDevice, FtpSim, ListForm, Trouble},
+    ftp::{Drip, FtpDevice, FtpSim, ListForm, Trouble},
 };
 use rcgen::{CertifiedKey, generate_simple_self_signed};
 
@@ -28,6 +32,11 @@ const QUICK_OMRON: FtpDriver = FtpDriver(&[Profile {
     settle: Duration::from_millis(30),
     ..OMRON
 }]);
+
+const UNHURRIED: Limits = Limits {
+    time: Duration::from_secs(300),
+    patience: Duration::from_secs(20),
+};
 
 struct Certificate {
     pem: String,
@@ -53,7 +62,7 @@ fn m241() -> FtpDevice {
 
 fn endpoint(port: u16) -> Endpoint {
     let mut ep = Endpoint::new("127.0.0.1").with_port(port);
-    ep.timeout = Duration::from_secs(2);
+    ep.timeout = Duration::from_secs(5);
     ep.credentials = Some(Credentials {
         username: "otc-oku".into(),
         password: "Gizli parola 1".into(),

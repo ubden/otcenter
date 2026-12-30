@@ -8,7 +8,7 @@ use quick_xml::events::Event;
 use quick_xml::reader::Reader as XmlReader;
 
 use super::{mc7, text};
-use crate::{Format, Lang, esp, node_red};
+use crate::{Format, Lang, esp, node_red, zigbee};
 
 /// Which reader derives text from a file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -28,6 +28,8 @@ pub enum Reader {
     Mc7,
     Esp,
     NodeRed(node_red::Kind),
+    /// Holds passwords, so nothing of it is read.
+    Secret,
     Zip,
     Cfb,
 }
@@ -174,6 +176,14 @@ const NODE_RED_SECRETS: Known = known(
     Reader::NodeRed(node_red::Kind::Secrets),
     &[],
 );
+const ZIGBEE2MQTT: Known = known(
+    "zigbee2mqtt",
+    "Zigbee2MQTT backup or settings",
+    "",
+    SecurityMetadata,
+    Reader::Secret,
+    &[],
+);
 
 /// Formats known by their extension. The ones without a reader of their own are not documented.
 #[rustfmt::skip]
@@ -278,6 +288,12 @@ pub fn find(path: &str, bytes: &[u8]) -> (Format, Reader) {
         Content::Esp(esp::Kind::Table) => Some(&ESP[1]),
         Content::Esp(esp::Kind::Flash) => Some(&ESP[2]),
         Content::Xml => root.and_then(by_root),
+        Content::Zip if zigbee::is_backup(bytes) => Some(&ZIGBEE2MQTT),
+        Content::Text
+            if zigbee::is_secret(path, &text::decode(head), || text::decode(bytes).into()) =>
+        {
+            Some(&ZIGBEE2MQTT)
+        }
         Content::Text => node_red::kind(path, &text::decode(head)).map(|kind| match kind {
             node_red::Kind::Flows => &NODE_RED,
             node_red::Kind::Modules => &NODE_RED_MODULES,
@@ -416,7 +432,12 @@ pub fn names() -> impl Iterator<Item = (&'static str, &'static str)> {
     KNOWN
         .iter()
         .chain([&SIMATIC, &PLCOPEN])
-        .chain([&NODE_RED, &NODE_RED_MODULES, &NODE_RED_SECRETS])
+        .chain([
+            &NODE_RED,
+            &NODE_RED_MODULES,
+            &NODE_RED_SECRETS,
+            &ZIGBEE2MQTT,
+        ])
         .chain(&ESP)
         .map(|k| (k.id, k.name))
 }

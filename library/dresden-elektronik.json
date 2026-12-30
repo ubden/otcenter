@@ -1,0 +1,207 @@
+{
+  "vendor": {
+    "id": "dresden-elektronik",
+    "name": "dresden elektronik",
+    "country": {
+      "tr": "Almanya",
+      "en": "Germany"
+    }
+  },
+  "families": [
+    {
+      "id": "dresden-elektronik.conbee",
+      "name": "ConBee",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Bir bilgisayarı Zigbee ağının koordinatörü yapan, anteni içinde USB çubuğu. Üreticinin deCONZ yazılımıyla veya Zigbee2MQTT ile çalışır; OTCenter yalnız Zigbee2MQTT'yi okur. Emniyet işlevleri için kullanılmaz.",
+        "en": "USB stick with a built-in antenna that makes a computer the coordinator of a Zigbee network. Works with deCONZ of its maker or with Zigbee2MQTT; OTCenter reads only Zigbee2MQTT. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "deCONZ",
+        "Phoscon App",
+        "GCFFlasher"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tek başına OTCenter'a bilgi vermez. Türü, sürümü ve adresi, takılı olduğu Zigbee2MQTT kurulumundan okunur; OTCenter'a o kurulum eklenir.",
+            "en": "Gives OTCenter nothing on its own. Its type, version and address come from the Zigbee2MQTT installation it is plugged into; add that installation to OTCenter."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ağ bağlantısı yoktur. Çubuk çalışmazsa bu, Zigbee2MQTT kurulumunun durumunda görülür.",
+            "en": "It has no network connection. If the stick fails, the state of the Zigbee2MQTT installation shows it."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Zigbee2MQTT bu türün kendi bilgisini yedekleyemez. Çubuk bozulursa bütün cihazlar yeniden eşleştirilir.",
+            "en": "It has no program. Zigbee2MQTT cannot back up the data of this type of stick. If it breaks, all devices have to be paired again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter çubuğa bir şey yazmaz. Çubuk değişince izlenecek adımlar Zigbee2MQTT kurulumunda gösterilir.",
+            "en": "OTCenter writes nothing to the stick. The steps for replacing it are shown at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur.",
+            "en": "It has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "ConBee II technical specifications",
+          "url": "https://phoscon.de/en/conbee2/techspec"
+        },
+        {
+          "title": "ConBee II installation",
+          "url": "https://phoscon.de/en/conbee2/install"
+        },
+        {
+          "title": "ConBee III technical specifications",
+          "url": "https://phoscon.de/conbee3/techspec"
+        },
+        {
+          "title": "ConBee III product page",
+          "url": "https://phoscon.de/en/conbee3"
+        },
+        {
+          "title": "ConBee III installation",
+          "url": "https://phoscon.de/en/conbee3/install"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: deCONZ",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/deconz.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "dresden-elektronik.conbee.conbee-2",
+          "name": "ConBee II",
+          "order_code": "600107",
+          "size": {
+            "width": 60,
+            "height": 18,
+            "depth": 9,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB)",
+          "chip": "ATSAMR21B18",
+          "memory": "256 kB flash",
+          "radio": "Zigbee, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "dresden-elektronik-conbee",
+            "params": {
+              "generation": 2
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"deconz\". Fişi örten siyah kapak çizimde yarı saydamdır. Çubuğun üzerinde adı yazmaz, yalnız üreticinin işareti vardır. -20 ile 55 °C arası. Üretici, USB uzatma kablosuyla ve USB 2.0 girişinde kullanılmasını önerir.",
+            "en": "Type \"deconz\" in Zigbee2MQTT. The black cap over the plug is half transparent in the drawing. The stick does not carry its name, only the sign of its maker. -20 to 55 °C. The maker recommends an extension cable and a USB 2.0 socket."
+          }
+        },
+        {
+          "id": "dresden-elektronik.conbee.conbee-3",
+          "name": "ConBee III",
+          "order_code": "600115",
+          "size": {
+            "width": 18,
+            "height": 60,
+            "depth": 9,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB)",
+          "chip": "EFR32MG21",
+          "memory": "1024 kB flash",
+          "radio": "Zigbee, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "dresden-elektronik-conbee",
+            "params": {
+              "generation": 3
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"deconz\". Çubuğun üzerinde adı yazmaz. Küçük delikteki düğmeyi en az 15 saniye basılı tutmak fabrika ayarına döndürür: ağ anahtarı değişir, cihazlar ağdan kopar. -20 ile 55 °C arası. Üretici, USB uzatma kablosuyla ve USB 2.0 girişinde kullanılmasını önerir.",
+            "en": "Type \"deconz\" in Zigbee2MQTT. The stick does not carry its name. Holding the button in the small hole for at least 15 seconds resets it to factory settings: the network key changes and the devices lose their network. -20 to 55 °C. The maker recommends an extension cable and a USB 2.0 socket."
+          }
+        }
+      ]
+    }
+  ]
+}

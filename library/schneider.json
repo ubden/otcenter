@@ -398,15 +398,17 @@
             "width": 80,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "rs485",
               "count": 1,
-              "label": ""
+              "label": "PORT 1"
             }
           ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
           "drawing": {
             "template": "schneider-twido",
             "params": {
@@ -415,8 +417,8 @@
             }
           },
           "note": {
-            "tr": "TWDLCxxA10DRF tipleri; xx besleme ve seriye göre değişir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The TWDLCxxA10DRF types; xx depends on supply and series. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "TWDLCAA10DRF ve TWDLCDA10DRF tipleri; yalnızca besleme değişir. İkinci seri port yeri yoktur.",
+            "en": "The types TWDLCAA10DRF and TWDLCDA10DRF; only the supply differs. There is no place for a second serial port."
           }
         },
         {
@@ -426,15 +428,17 @@
             "width": 80,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "rs485",
               "count": 1,
-              "label": ""
+              "label": "PORT 1"
             }
           ],
+          "digital_inputs": 9,
+          "digital_outputs": 7,
           "drawing": {
             "template": "schneider-twido",
             "params": {
@@ -443,8 +447,8 @@
             }
           },
           "note": {
-            "tr": "TWDLCxxA16DRF tipleri. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The TWDLCxxA16DRF types. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "TWDLCAA16DRF ve TWDLCDA16DRF tipleri; yalnızca besleme değişir. PORT 2 için yuva vardır; seri adaptör ayrı takılır.",
+            "en": "The types TWDLCAA16DRF and TWDLCDA16DRF; only the supply differs. There is a place for PORT 2; its serial adapter is plugged separately."
           }
         },
         {
@@ -455,17 +459,18 @@
             "width": 95,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "rs485",
               "count": 1,
-              "label": ""
+              "label": "PORT 1"
             }
           ],
           "digital_inputs": 14,
           "digital_outputs": 10,
+          "supply": "100-240 V AC",
           "drawing": {
             "template": "schneider-twido",
             "params": {
@@ -474,8 +479,40 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "TWDLCDA24DRF aynı gövdededir, beslemesi 24 V DC olur. PORT 2 için yuva vardır; seri adaptör ayrı takılır.",
+            "en": "TWDLCDA24DRF has the same body with a 24 V DC supply. There is a place for PORT 2; its serial adapter is plugged separately."
+          }
+        },
+        {
+          "id": "schneider.twido.twdlcaa40drf",
+          "name": "Twido kompakt 40 G/Ç",
+          "order_code": "TWDLCAA40DRF",
+          "size": {
+            "width": 157,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 1"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "compact",
+              "io": 40
+            }
+          },
+          "note": {
+            "tr": "Ethernet yoktur. Çıkışlar 14 röle ve 2 transistördür. TWDLCDA40DRF aynı gövdededir, beslemesi 24 V DC olur. PORT 2 için yuva vardır; seri adaptör ayrı takılır.",
+            "en": "No Ethernet. The outputs are 14 relay and 2 transistor. TWDLCDA40DRF has the same body with a 24 V DC supply. There is a place for PORT 2; its serial adapter is plugged separately."
           }
         },
         {
@@ -486,13 +523,13 @@
             "width": 157,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "rs485",
               "count": 1,
-              "label": ""
+              "label": "PORT 1"
             },
             {
               "kind": "ethernet",
@@ -511,24 +548,24 @@
             }
           },
           "note": {
-            "tr": "Bir veri föyü kopyası derinlik 70, yükseklik 95 ve genişlik 90 mm verir. Bu genişlik 40 noktalı gövdeye uymadığı için kullanılmadı. Çıkışlar 14 röle ve 2 transistördür. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "A data sheet copy gives depth 70, height 95 and width 90 mm. That width does not fit a 40 point body, so it was not used. The outputs are 14 relay and 2 transistor. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ethernet portu arka yüzdedir, önden görünmez. Çıkışlar 14 röle ve 2 transistördür. TWDLCDE40DRF aynı gövdededir, beslemesi 24 V DC olur. PORT 2 için yuva vardır; seri adaptör ayrı takılır.",
+            "en": "The Ethernet port is on the back and cannot be seen from the front. The outputs are 14 relay and 2 transistor. TWDLCDE40DRF has the same body with a 24 V DC supply. There is a place for PORT 2; its serial adapter is plugged separately."
           }
         },
         {
           "id": "schneider.twido.modular-20",
           "name": "Twido modüler 20 G/Ç",
           "size": {
-            "width": 35,
+            "width": 35.4,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "rs485",
               "count": 1,
-              "label": ""
+              "label": "PORT 1"
             },
             {
               "kind": "expansion",
@@ -536,16 +573,99 @@
               "label": ""
             }
           ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-twido",
             "params": {
               "body": "modular",
-              "io": 20
+              "io": 20,
+              "terminals": "he10",
+              "blocks": 1
             }
           },
           "note": {
-            "tr": "Modüler gövdenin varlığı donanım kılavuzunun adından bilinir; ayrıntıları okunmadı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The modular body is known from the title of the hardware guide; its details were not read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "TWDLMDA20DTK ve TWDLMDA20DUK tipleri; giriş ve çıkışlar tek bir HE10 bağlantısındadır. Yalnızca çıkış türü değişir.",
+            "en": "The types TWDLMDA20DTK and TWDLMDA20DUK; the inputs and outputs are on one HE10 connector. Only the output type differs."
+          }
+        },
+        {
+          "id": "schneider.twido.twdlmda20drt",
+          "name": "Twido modüler 20 G/Ç, vidalı klemens",
+          "order_code": "TWDLMDA20DRT",
+          "size": {
+            "width": 47.5,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "modular",
+              "io": 20,
+              "terminals": "screw",
+              "blocks": 2
+            }
+          },
+          "note": {
+            "tr": "Klemens sayısı çizimde yaklaşıktır.",
+            "en": "The number of terminals in the drawing is approximate."
+          }
+        },
+        {
+          "id": "schneider.twido.twdlmda40dtk",
+          "name": "Twido modüler 40 G/Ç",
+          "order_code": "TWDLMDA40DTK",
+          "size": {
+            "width": 47.5,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-twido",
+            "params": {
+              "body": "modular",
+              "io": 40,
+              "terminals": "he10",
+              "blocks": 2
+            }
+          },
+          "note": {
+            "tr": "İki HE10 bağlantısı vardır. TWDLMDA40DUK aynı ön yüzdedir, yalnızca çıkış türü değişir.",
+            "en": "Has two HE10 connectors. TWDLMDA40DUK has the same front, only the output type differs."
           }
         }
       ]
@@ -1012,6 +1132,22 @@
         {
           "title": "Schneider FAQ: Twido replacement by M221",
           "url": "https://www.se.com/us/en/faqs/FA305186/"
+        },
+        {
+          "title": "TM221C16T data sheet",
+          "url": "https://mouser.com/datasheet/2/357/1/Modicon_M221_TM221C16T_document-2928960.pdf"
+        },
+        {
+          "title": "TM221CE16U data sheet",
+          "url": "https://docs.rs-online.com/c625/A700000016166622.pdf"
+        },
+        {
+          "title": "TM221C40R data sheet",
+          "url": "https://indmall.in/datasheets/schneider/plc/schneider-electric-tm221c40r.pdf"
+        },
+        {
+          "title": "TM221CE40T data sheet",
+          "url": "https://mouser.com/datasheet/2/357/Modicon_M221_TM221CE40T-1789007.pdf"
         }
       ],
       "models": [
@@ -1037,6 +1173,11 @@
               "label": "SL1"
             },
             {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": "SD"
@@ -1053,6 +1194,150 @@
           "note": {
             "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221c16t",
+          "name": "TM221C16T",
+          "order_code": "TM221C16T",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 9,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 16,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır.",
+            "en": "Its outputs are transistor type; the front is that of the relay type."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221ce16r",
+          "name": "TM221CE16R",
+          "order_code": "TM221CE16R",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 9,
+          "digital_outputs": 7,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 16,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Ölçü, aynı gövdeli TM221CE16U tipinin belgesinden alındı.",
+            "en": "The size comes from the document of the TM221CE16U, which has the same body."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221ce16t",
+          "name": "TM221CE16T",
+          "order_code": "TM221CE16T",
+          "size": {
+            "width": 95,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 9,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 16,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221CE16U tipinin belgesinden alındı.",
+            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221CE16U, which has the same body."
           }
         },
         {
@@ -1077,6 +1362,11 @@
               "label": "SL1"
             },
             {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": "SD"
@@ -1095,6 +1385,54 @@
           "note": {
             "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221c24t",
+          "name": "TM221C24T",
+          "order_code": "TM221C24T",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221C24R tipinin belgesinden alındı.",
+            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221C24R, which has the same body."
           }
         },
         {
@@ -1143,6 +1481,146 @@
           }
         },
         {
+          "id": "schneider.m221.tm221ce24t",
+          "name": "TM221CE24T",
+          "order_code": "TM221CE24T",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221CE24R tipinin belgesinden alındı.",
+            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221CE24R, which has the same body."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221c40r",
+          "name": "TM221C40R",
+          "order_code": "TM221C40R",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 40,
+              "cartridges": 2
+            }
+          }
+        },
+        {
+          "id": "schneider.m221.tm221c40t",
+          "name": "TM221C40T",
+          "order_code": "TM221C40T",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 70,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221C40R tipinin belgesinden alındı.",
+            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221C40R, which has the same body."
+          }
+        },
+        {
           "id": "schneider.m221.tm221ce40r",
           "name": "TM221CE40R",
           "order_code": "TM221CE40R",
@@ -1185,6 +1663,54 @@
           "note": {
             "tr": "Bir RS sayfası 95 mm genişlik verir; üretici sayfası 160 mm yazar. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "One RS page gives a width of 95 mm; the vendor page says 160 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m221.tm221ce40t",
+          "name": "TM221CE40T",
+          "order_code": "TM221CE40T",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 70,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m221",
+            "params": {
+              "body": "compact",
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır.",
+            "en": "Its outputs are transistor type; the front is that of the relay type."
           }
         },
         {
@@ -1542,9 +2068,60 @@
         {
           "title": "M241 PLCSystem Library Guide EIO0000003065",
           "url": "https://media.distributordatasolutions.com/228/schneider_synd_us_xlsx/944f88d7a982d97396fc161705784531ce1cf4c9.pdf"
+        },
+        {
+          "title": "M241 Hardware Guide EIO0000003083",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003083&p_File_name=M241-Hardware-Guide-EN-EIO0000003083-06.pdf"
         }
       ],
       "models": [
+        {
+          "id": "schneider.m241.tm241c24r",
+          "name": "TM241C24R",
+          "order_code": "TM241C24R",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+          }
+        },
         {
           "id": "schneider.m241.tm241c24t",
           "name": "TM241C24T",
@@ -1588,8 +2165,60 @@
             }
           },
           "note": {
-            "tr": "T yerine R veya U ile biten tiplerde yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Types ending in R or U instead of T differ only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241ce24r",
+          "name": "TM241CE24R",
+          "order_code": "TM241CE24R",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
           }
         },
         {
@@ -1642,6 +2271,63 @@
           "note": {
             "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241cec24r",
+          "name": "TM241CEC24R",
+          "order_code": "TM241CEC24R",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 24,
+              "cartridges": 1
+            }
+          },
+          "note": {
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
           }
         },
         {
@@ -1702,6 +2388,152 @@
           }
         },
         {
+          "id": "schneider.m241.tm241c40r",
+          "name": "TM241C40R",
+          "order_code": "TM241C40R",
+          "size": {
+            "width": 190,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241c40t",
+          "name": "TM241C40T",
+          "order_code": "TM241C40T",
+          "size": {
+            "width": 190,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+          }
+        },
+        {
+          "id": "schneider.m241.tm241ce40r",
+          "name": "TM241CE40R",
+          "order_code": "TM241CE40R",
+          "size": {
+            "width": 190,
+            "height": 90,
+            "depth": 95,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL2"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "schneider-m241",
+            "params": {
+              "io": 40,
+              "cartridges": 2
+            }
+          },
+          "note": {
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+          }
+        },
+        {
           "id": "schneider.m241.tm241ce40t",
           "name": "TM241CE40T",
           "order_code": "TM241CE40T",
@@ -1749,8 +2581,8 @@
             }
           },
           "note": {
-            "tr": "T yerine R veya U ile biten tiplerde yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Types ending in R or U instead of T differ only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
           }
         }
       ]
@@ -2518,6 +3350,10 @@
         {
           "title": "Firmware compatibility rules EIO0000002634",
           "url": "https://iportal.se.com/Contents/docs/SQD-BMEP583040_USER%20GUIDE.PDF"
+        },
+        {
+          "title": "Modicon M340 Setup Guide 35012676.16",
+          "url": "https://do1jvmih5t6vs.cloudfront.net/userfiles/ad/documents/schneider_electric_bmxp342020h_user_manual.pdf"
         }
       ],
       "models": [
@@ -2599,6 +3435,96 @@
           }
         },
         {
+          "id": "schneider.m340.bmxp342010",
+          "name": "BMX P34 2010",
+          "order_code": "BMXP342010",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CANopen"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "SER COM",
+                "CARD ERR",
+                "CAN RUN",
+                "CAN ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu yoktur. BMXP3420102 yeni sürümüdür. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "It has no Ethernet port. BMXP3420102 is its newer version. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "schneider.m340.bmxp3420102",
+          "name": "BMX P34 20102",
+          "order_code": "BMXP3420102",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CANopen"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "SER COM",
+                "CARD ERR",
+                "CAN RUN",
+                "CAN ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu yoktur. Ön yüzü BMXP342010 ile aynıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "It has no Ethernet port. Its front equals that of BMXP342010. The size is an estimate, not read in a document."
+          }
+        },
+        {
           "id": "schneider.m340.bmxp342020",
           "name": "BMX P34 2020",
           "order_code": "BMXP342020",
@@ -2642,6 +3568,53 @@
           "note": {
             "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m340.bmxp342030",
+          "name": "BMX P34 2030",
+          "order_code": "BMXP342030",
+          "size": {
+            "width": 33,
+            "height": 100,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CANopen"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m340",
+            "params": {
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "CARD ERR",
+                "ETH ACT",
+                "ETH STS",
+                "ETH 100",
+                "CAN RUN",
+                "CAN ERR"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Seri portu yoktur. BMXP3420302 yeni sürümüdür. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "It has no serial port. BMXP3420302 is its newer version. The size is an estimate, not read in a document."
           }
         },
         {
@@ -2841,9 +3814,133 @@
         {
           "title": "M580 redundant CPU data sheet",
           "url": "https://www.farnell.com/datasheets/3982330.pdf"
+        },
+        {
+          "title": "M580 Hardware Reference Manual EIO0000001578, 12/2018 (copy)",
+          "url": "https://www.standardelectricsupply.com/userfiles/documents/ad/schneider/schneider_electric_bmxeia0100_user_manual.pdf"
+        },
+        {
+          "title": "BMEP582040S data sheet",
+          "url": "https://asset.conrad.com/media10/add/160267/c1/-/de/002913483DS00/karta-katalogowa-2913483-modul-rozszerzen-schneider-electric-bmep582040s.pdf"
+        },
+        {
+          "title": "BMEH582040S data sheet",
+          "url": "https://docs.rs-online.com/bddb/A700000013929617.pdf"
+        },
+        {
+          "title": "BMEH584040S data sheet",
+          "url": "https://res.cloudinary.com/sonepar-fr/raw/upload/s--EyZihRKs--/v1/documents/1887/BMEH584040S_document.pdf"
+        },
+        {
+          "title": "BMEH586040S data sheet",
+          "url": "https://asset.conrad.com/media10/add/160267/c1/-/de/002912102DS00/karta-katalogowa-2912102-modul-rozszerzen-schneider-electric-bmeh586040s.pdf"
         }
       ],
       "models": [
+        {
+          "id": "schneider.m580.bmep581020",
+          "name": "BME P58 1020",
+          "order_code": "BMEP581020",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet üzerinden yalnızca dağıtık G/Ç kullanır, uzak G/Ç rafı yoktur.",
+            "en": "Uses distributed I/O only over Ethernet, no remote I/O racks."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep582020",
+          "name": "BME P58 2020",
+          "order_code": "BMEP582020",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet üzerinden yalnızca dağıtık G/Ç kullanır, uzak G/Ç rafı yoktur.",
+            "en": "Uses distributed I/O only over Ethernet, no remote I/O racks."
+          }
+        },
         {
           "id": "schneider.m580.bmep582040",
           "name": "BME P58 2040",
@@ -2884,6 +3981,8 @@
                 "RUN",
                 "ERR",
                 "I/O",
+                "DL",
+                "BACKUP",
                 "ETH MS",
                 "ETH NS"
               ]
@@ -2892,6 +3991,158 @@
           "note": {
             "tr": "Üretici sayfası bu ölçüyü yeni gri tasarım için verir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
             "en": "The vendor page gives this size for the new grey design. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep583020",
+          "name": "BME P58 3020",
+          "order_code": "BMEP583020",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet üzerinden yalnızca dağıtık G/Ç kullanır, uzak G/Ç rafı yoktur.",
+            "en": "Uses distributed I/O only over Ethernet, no remote I/O racks."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep583040",
+          "name": "BME P58 3040",
+          "order_code": "BMEP583040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          }
+        },
+        {
+          "id": "schneider.m580.bmep584020",
+          "name": "BME P58 4020",
+          "order_code": "BMEP584020",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Ethernet üzerinden yalnızca dağıtık G/Ç kullanır, uzak G/Ç rafı yoktur.",
+            "en": "Uses distributed I/O only over Ethernet, no remote I/O racks."
           }
         },
         {
@@ -2934,24 +4185,27 @@
                 "RUN",
                 "ERR",
                 "I/O",
+                "DL",
+                "BACKUP",
                 "ETH MS",
                 "ETH NS"
               ]
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü donanım kılavuzundan okundu; derinlik açık kart kapağıyladır.",
+            "en": "The size was read in the hardware manual; the depth includes the card door."
           }
         },
         {
-          "id": "schneider.m580.bmep584040s",
-          "name": "BME P58 4040S",
-          "order_code": "BMEP584040S",
+          "id": "schneider.m580.bmep585040",
+          "name": "BME P58 5040",
+          "order_code": "BMEP585040",
           "size": {
             "width": 64.6,
             "height": 134.6,
-            "confirmed": false
+            "depth": 130.3,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2978,21 +4232,239 @@
           "drawing": {
             "template": "schneider-m580",
             "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          }
+        },
+        {
+          "id": "schneider.m580.bmep586040",
+          "name": "BME P58 6040",
+          "order_code": "BMEP586040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 130.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "standard",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS"
+              ]
+            }
+          }
+        },
+        {
+          "id": "schneider.m580.bmep582040s",
+          "name": "BME P58 2040S",
+          "order_code": "BMEP582040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
               "variant": "safety",
               "leds": [
                 "RUN",
                 "ERR",
                 "I/O",
+                "DL",
+                "BACKUP",
                 "ETH MS",
                 "ETH NS",
                 "SRUN",
-                "SMOD"
+                "SMOD",
+                "FORCED IO"
               ]
             }
           },
           "note": {
-            "tr": "SIL3 güvenlik işlemcisidir. SRUN ve SMOD LED adları tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "SIL3 safety processor. The LED names SRUN and SMOD are a guess. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "SIL3 güvenlik işlemcisidir; güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Genişlik okunmadı, standart tipin değeri yazıldı; yükseklik ve derinlik veri föyünden okundu.",
+            "en": "SIL3 safety processor; the safety program is not written remotely, an authorised person does it with the vendor tool. The width was not read and is that of the standard type; height and depth were read in the data sheet."
+          }
+        },
+        {
+          "id": "schneider.m580.bmep584040s",
+          "name": "BME P58 4040S",
+          "order_code": "BMEP584040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "safety",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "SRUN",
+                "SMOD",
+                "FORCED IO"
+              ]
+            }
+          },
+          "note": {
+            "tr": "SIL3 güvenlik işlemcisidir; güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Genişlik okunmadı, standart tipin değeri yazıldı; yükseklik ve derinlik veri föyünden okundu.",
+            "en": "SIL3 safety processor; the safety program is not written remotely, an authorised person does it with the vendor tool. The width was not read and is that of the standard type; height and depth were read in the data sheet."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh582040",
+          "name": "BME H58 2040",
+          "order_code": "BMEH582040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "REMOTE RUN",
+                "PRIM",
+                "STBY"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. Genişlik okunmadı; yükseklik ve derinlik aynı serinin veri föylerinden alındı.",
+            "en": "Processor for redundant systems. The width was not read; height and depth come from data sheets of the same series."
           }
         },
         {
@@ -3040,19 +4512,284 @@
                 "RUN",
                 "ERR",
                 "I/O",
+                "DL",
+                "BACKUP",
                 "ETH MS",
                 "ETH NS",
                 "A",
                 "B",
+                "REMOTE RUN",
                 "PRIM",
-                "STBY",
-                "REMOTE RUN"
+                "STBY"
               ]
             }
           },
           "note": {
-            "tr": "Yedekli çalışma işlemcisidir. Yalnızca 135 mm derinlik veri föyünden okundu. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Processor for redundant systems. Only the 135 mm depth was read in a data sheet. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yedekli çalışma işlemcisidir. Genişlik okunmadı; yükseklik ve derinlik aynı serinin veri föylerinden alındı.",
+            "en": "Processor for redundant systems. The width was not read; height and depth come from data sheets of the same series."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh586040",
+          "name": "BME H58 6040",
+          "order_code": "BMEH586040",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "REMOTE RUN",
+                "PRIM",
+                "STBY"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. Genişlik okunmadı; yükseklik ve derinlik aynı serinin veri föylerinden alındı.",
+            "en": "Processor for redundant systems. The width was not read; height and depth come from data sheets of the same series."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh582040s",
+          "name": "BME H58 2040S",
+          "order_code": "BMEH582040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "safety": true,
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "REMOTE RUN",
+                "PRIM",
+                "STBY",
+                "SRUN",
+                "SMOD",
+                "FORCED IO"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. SIL3 güvenlik işlemcisidir; güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Genişlik okunmadı, standart tipin değeri yazıldı; yükseklik ve derinlik veri föyünden okundu.",
+            "en": "Processor for redundant systems. SIL3 safety processor; the safety program is not written remotely, an authorised person does it with the vendor tool. The width was not read and is that of the standard type; height and depth were read in the data sheet."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh584040s",
+          "name": "BME H58 4040S",
+          "order_code": "BMEH584040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "safety": true,
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "REMOTE RUN",
+                "PRIM",
+                "STBY",
+                "SRUN",
+                "SMOD",
+                "FORCED IO"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. SIL3 güvenlik işlemcisidir; güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Genişlik okunmadı, standart tipin değeri yazıldı; yükseklik ve derinlik veri föyünden okundu.",
+            "en": "Processor for redundant systems. SIL3 safety processor; the safety program is not written remotely, an authorised person does it with the vendor tool. The width was not read and is that of the standard type; height and depth were read in the data sheet."
+          }
+        },
+        {
+          "id": "schneider.m580.bmeh586040s",
+          "name": "BME H58 6040S",
+          "order_code": "BMEH586040S",
+          "size": {
+            "width": 64.6,
+            "height": 134.6,
+            "depth": 135,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Service"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Device Network"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "HSBY"
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "schneider-m580",
+            "params": {
+              "variant": "redundant",
+              "safety": true,
+              "leds": [
+                "RUN",
+                "ERR",
+                "I/O",
+                "DL",
+                "BACKUP",
+                "ETH MS",
+                "ETH NS",
+                "A",
+                "B",
+                "REMOTE RUN",
+                "PRIM",
+                "STBY",
+                "SRUN",
+                "SMOD",
+                "FORCED IO"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Yedekli çalışma işlemcisidir. SIL3 güvenlik işlemcisidir; güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Genişlik okunmadı, standart tipin değeri yazıldı; yükseklik ve derinlik veri föyünden okundu.",
+            "en": "Processor for redundant systems. SIL3 safety processor; the safety program is not written remotely, an authorised person does it with the vendor tool. The width was not read and is that of the standard type; height and depth were read in the data sheet."
           }
         }
       ]

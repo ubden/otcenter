@@ -1,7 +1,9 @@
 //! What is wrong with the way to the broker, apart from what is wrong with a device.
 
-use otc_core::{Diagnostic, DriverError, HealthReport, Severity, Text};
+use otc_core::{Diagnostic, DriverError, Endpoint, HealthReport, Severity, Text};
 use rumqttc::{ConnectReturnCode, ConnectionError, StateError, TlsError, mqttbytes};
+
+use super::settings::Settings;
 
 /// Why the broker cannot be used. A closed list: the words of a library or of a stranger
 /// never reach the user.
@@ -13,7 +15,8 @@ pub enum Why {
     Dropped,
     NotMqtt,
     Busy,
-    Oversized,
+    /// With the size of the message in bytes.
+    Oversized(usize),
     Certificate,
     Handshake,
     Authorities,
@@ -34,7 +37,7 @@ impl Why {
             | ConnectionError::FlushTimeout
             | ConnectionError::MqttState(StateError::AwaitPingResp) => Self::Silent,
             ConnectionError::MqttState(StateError::Deserialization(e)) => match e {
-                mqttbytes::Error::PayloadSizeLimitExceeded(_) => Self::Oversized,
+                mqttbytes::Error::PayloadSizeLimitExceeded(size) => Self::Oversized(*size),
                 _ => Self::NotMqtt,
             },
             ConnectionError::MqttState(StateError::Io(e)) | ConnectionError::Io(e) => {
@@ -92,7 +95,12 @@ impl Why {
                 "şu an kimseyi kabul etmiyor. Sunucunun kayıtlarına bakın",
                 "takes no clients at the moment. Look at the log of the broker",
             ),
-            Self::Oversized => (
+            // Connections differ in what they take, and this much is too large for most.
+            Self::Oversized(size) if size > 16 << 20 => (
+                "16 MB'tan büyük bir ileti gönderdi, bağlantı kesildi. İletiyi gönderen cihazı bulun",
+                "sent a message above 16 MB, so the connection was closed. Find the device that wrote it",
+            ),
+            Self::Oversized(_) => (
                 "1 MB'tan büyük bir ileti gönderdi, bağlantı kesildi. İletiyi gönderen cihazı bulun",
                 "sent a message above 1 MB, so the connection was closed. Find the device that wrote it",
             ),
@@ -134,7 +142,7 @@ impl Trouble {
     /// The device may be well, only nobody can tell: its state is unknown, not offline.
     /// Every device behind the broker carries the same code and the same words, so they
     /// can be shown as one alarm.
-    pub fn report(&self) -> HealthReport {
+    pub fn report(&self, ep: &Endpoint) -> HealthReport {
         let code = match self.why {
             Why::Certificate | Why::Handshake | Why::Authorities => "mqtt.tls",
             Why::Refused => "mqtt.login",
@@ -145,7 +153,15 @@ impl Trouble {
             code: code.into(),
             text: self.text(),
         };
-        HealthReport::way_lost(finding)
+        let report = HealthReport::way_lost(finding);
+        // Where the broker did answer, only those with the same settings are cut off.
+        match (self.why, Settings::of(ep)) {
+            (Why::Certificate | Why::Handshake | Why::Authorities, Ok(s)) => {
+                report.behind(&s.tls_step())
+            }
+            (Why::Refused | Why::Oversized(_), Ok(s)) => report.behind(&s.account_step()),
+            _ => report,
+        }
     }
 }
 
@@ -175,4 +191,59 @@ impl From<Fault> for DriverError {
 /// `Unreachable` with a text for people.
 pub fn gone(text: String) -> Fault {
     Fault::Device(DriverError::Unreachable(text))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{super::settings::route, *};
+
+    /// One wrong account or certificate must not look like a broker that failed for everybody,
+    /// and what is reported has to be on the way that the driver names.
+    #[test]
+    fn a_trouble_names_the_part_of_the_way_that_it_is_about() {
+        let ep = Endpoint::new("10.0.0.9");
+        let steps = route(&ep).steps;
+        for (why, step) in [
+            (Why::Silent, None),
+            (Why::PortClosed, None),
+            (Why::NoSuchHost, None),
+            (Why::Dropped, None),
+            (Why::NotMqtt, None),
+            (Why::Busy, None),
+            (Why::Certificate, Some(0)),
+            (Why::Handshake, Some(0)),
+            (Why::Authorities, Some(0)),
+            (Why::Refused, Some(1)),
+            (Why::Oversized(2 << 20), Some(1)),
+        ] {
+            let broker = "10.0.0.9:1883".into();
+            let report = Trouble { broker, why }.report(&ep);
+            assert_eq!(
+                report.lost,
+                step.map(|i: usize| steps[i].clone()),
+                "{why:?}"
+            );
+        }
+    }
+
+    /// The broker itself is fine when somebody has only set the switch wrong.
+    #[test]
+    fn a_plain_and_an_encrypted_connection_are_two_ways() {
+        let ep = |host: &str, tls: &str| {
+            let mut ep = Endpoint::new(host);
+            ep.port = Some(1883);
+            ep.with_option("tls", tls)
+        };
+        let name = |tls| route(&ep("Broker", tls)).address;
+        assert_eq!(name("off"), "broker:1883");
+        assert_eq!(name("on"), "broker:1883 (TLS)");
+        let broker = Settings::of(&ep("10.0.0.9", "on")).unwrap().name();
+        let text = Trouble {
+            broker,
+            why: Why::Dropped,
+        }
+        .text();
+        let begin = "The MQTT broker 10.0.0.9:1883 (TLS) closed the connection.";
+        assert!(text.en.starts_with(begin), "{}", text.en);
+    }
 }

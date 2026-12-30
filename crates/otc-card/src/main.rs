@@ -1,5 +1,8 @@
 //! `otcenter-card`: answers with one JSON object per line, for people and for OTCenter.
 
+#[cfg(windows)]
+mod service;
+
 use std::{
     fs::{self, File},
     io::{self, Write},
@@ -32,6 +35,15 @@ struct Args {
     /// Work only if no other program has locked this file, and lock it meanwhile
     #[arg(long, global = true, value_name = "FILE")]
     lock: Option<PathBuf>,
+    /// Open files with the rights that the service has handed on under this number
+    #[cfg(windows)]
+    #[arg(long, hide = true, value_name = "NUMBER")]
+    files_as: Option<usize>,
+    /// Work in this folder, so that its disk is never taken for a card. Only after the start:
+    /// Windows also looks for libraries in the folder where a program begins
+    #[cfg(windows)]
+    #[arg(long, hide = true, value_name = "FOLDER")]
+    work_in: Option<PathBuf>,
     #[command(subcommand)]
     task: Task,
 }
@@ -65,6 +77,10 @@ enum Task {
         #[arg(long)]
         content: Option<Kind>,
     },
+    /// The Windows service that opens cards for OTCenter
+    #[cfg(windows)]
+    #[command(subcommand)]
+    Service(service::Command),
 }
 
 /// What happens to the present content of the card.
@@ -141,7 +157,18 @@ impl Source {
 }
 
 fn main() -> ExitCode {
-    match run(Args::parse()) {
+    let args = Args::parse();
+    #[cfg(windows)]
+    let args = match args.task {
+        Task::Service(command) => return service::carry_out(command),
+        _ => args,
+    };
+    #[cfg(windows)]
+    if let Err(e) = begin(&args) {
+        say(&json!({ "event": "error", "code": "helper_failed", "message": e.to_string() }));
+        return ExitCode::FAILURE;
+    }
+    match run(args) {
         Ok(answer) => {
             say(&answer);
             ExitCode::SUCCESS
@@ -151,6 +178,17 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// The folder is opened with the rights that were handed on, like everything else.
+#[cfg(windows)]
+fn begin(args: &Args) -> io::Result<()> {
+    if let Some(number) = args.files_as {
+        otc_card::act_as(number)?;
+    }
+    args.work_in
+        .as_ref()
+        .map_or(Ok(()), std::env::set_current_dir)
 }
 
 /// When nobody listens any more the work goes on: a half written card is worse than silence.
@@ -227,6 +265,8 @@ fn run(args: Args) -> CardResult<Value> {
             trial::make(&card, megabytes, content)?;
             Ok(json!({ "event": "done" }))
         }
+        #[cfg(windows)]
+        Task::Service(_) => unreachable!("carried out in main"),
     }
 }
 

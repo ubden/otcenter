@@ -1,4 +1,4 @@
-import { box, disc, each, housing, label, path, type Scene, screen, type Template } from './kit.ts'
+import { box, disc, each, housing, label, lcd, led, path, type Scene, screen, type Template } from './kit.ts'
 
 const PETROL = '#009999'
 const TURQUOISE = '#7FD0CE'
@@ -349,6 +349,119 @@ const OP_TEN: OldKeys = {
   title: [9.2, 67.5, 6],
   pad: [71, 93.5, 12, 91],
   slots: true,
+}
+
+/** Grey key of the small membrane panels; the second function stands small in the corner. */
+function foilKey(a: Area, name: string, second = '') {
+  const fill = name === 'ACK' ? '#F6C945' : name === 'ENTER' ? '#2DB46A' : '#96979B'
+  const digit = /^[\d.,]$/.test(name)
+  const arrow = ARROWS[name]
+  const words = name.split(' ')
+  const size = digit ? 4.4 : 3.1
+  const cx = a.x + a.w / 2
+  const cy = a.y + a.h / 2 + (second ? 0.8 : 0)
+  return (
+    box(a.x, a.y, a.w, a.h, { fill, r: 0.5, stroke: '#7D7E82', sw: 0.2 }) +
+    (arrow
+      ? path(
+          name === 'up'
+            ? `M${cx} ${cy - 3}l3 5.4h-6Z`
+            : name === 'down'
+              ? `M${cx} ${cy + 3}l3 -5.4h-6Z`
+              : name === 'left'
+                ? `M${cx - 3} ${cy}l5.4 -3v6Z`
+                : `M${cx + 3} ${cy}l-5.4 -3v6Z`,
+          { fill: INK },
+        )
+      : words
+          .map((word, i) =>
+            label(cx, cy + size * 0.36 + (i - (words.length - 1) / 2) * 3.8, word, {
+              size,
+              anchor: 'middle',
+              color: name === 'SHIFT' ? WHITE : INK,
+              max: a.w - 1.4,
+            }),
+          )
+          .join('')) +
+    label(a.x + a.w - 0.9, a.y + 2.7, second, { size: 2.1, anchor: 'end', color: WHITE, max: a.w - 1.8 })
+  )
+}
+
+/** Function key with its dark name tab. Only the K keys have a lamp; its state is not read. */
+const tabKey = (x: number, y: number, d: number, name: string) =>
+  box(x, y, d, d, { fill: '#96979B', r: 0.5, stroke: '#7D7E82', sw: 0.2 }) +
+  box(x, y - d * 0.17, d * 0.4, d * 0.42, { fill: '#3A3F44', r: 0.3 }) +
+  label(x + d * 0.06, y + d * 0.01, name, { size: d * 0.17, color: WHITE }) +
+  (name.startsWith('K') ? box(x + d * 0.07, y + d * 0.07, d * 0.14, d * 0.14, { fill: '#6A7076' }) : '')
+
+const grid = (x: number, y: number, pitch: number, d: number, rows: (string | [string, string])[][]) =>
+  rows
+    .map((row, r) =>
+      row
+        .map((key, c) => {
+          const [name, second] = typeof key === 'string' ? [key, ''] : key
+          return name ? foilKey({ x: x + c * pitch, y: y + r * pitch, w: d, h: d }, name, second) : ''
+        })
+        .join(''),
+    )
+    .join('')
+
+/** OP 73 lies flat with 8 system keys; OP 77 stands upright with a digit block. Places in mm. */
+const panels70: Template = (s) => {
+  const { w, h, lamps } = s
+  const flat = w > h
+  const glass = flat ? { x: 24, y: 22, w: 81.8, h: 25.4 } : { x: 23, y: 23.8, w: 104, h: 42.6 }
+  const blue = flat ? { x: 21.3, y: 39, w: 87.2, h: 17.7 } : { x: 18.7, y: 55.7, w: 112.2, h: 21.8 }
+  const text = flat ? ['LINE 1', 'TEMP   72 C', 'RUN'] : ['LINE 1', 'TEMP   72 C', 'LEVEL  48 %', 'RUN']
+  return (
+    oldBody(s, { strips: 5.4, edge: '#C2C0BE', face: '#D2D0CD' }) +
+    field(blue, TURQUOISE, 0.6) +
+    lcd(glass.x + 0.8, glass.y + 0.8, glass.w - 1.6, glass.h - 1.6, text, lamps.power, {
+      back: '#A9BC4E',
+      ink: '#25301A',
+    }) +
+    (flat
+      ? each(4, (i) => tabKey(27.8 + i * 20.1, 51.6, 14.2, `F${i + 1}`)) +
+        grid(110.4, 12.8, 15.1, 14.3, [
+          [
+            ['left', 'DEL'],
+            ['right', 'INS'],
+          ],
+          [
+            ['up', 'TAB'],
+            ['ESC', 'HELP'],
+          ],
+          [['down', '+/-'], 'ACK'],
+          ['SHIFT', 'ENTER'],
+        ])
+      : each(
+          4,
+          (i) => tabKey(29 + i * 25.6, 70.8, 15.3, `F${i + 1}`) + tabKey(29 + i * 25.6, 90.6, 15.3, `K${i + 1}`),
+        ) +
+        path('M129.4 82l1.7 3h-3.4Z', { fill: '#E8C22E', stroke: INK, sw: 0.2 }) +
+        led(129.4, 87.6, false, 'yellow', { w: 2.4, h: 2.4 }) +
+        label(129.4, 94.6, 'HELP', { size: 2, anchor: 'middle', color: INK }) +
+        led(129.4, 97.4, false, 'green', { w: 2.4, h: 2.4 }) +
+        grid(15.6, 110.7, 16, 15, [
+          [['7', 'E'], ['8', 'F'], '9'],
+          [['4', 'C'], ['5', 'D'], '6'],
+          [['1', 'A'], ['2', 'B'], '3'],
+          [
+            ['.', 'HOME'],
+            ['0', 'END'],
+            [',', '+/-'],
+          ],
+        ]) +
+        grid(68.7, 108.8, 16.05, 15, [
+          ['', 'up', ''],
+          ['left', '', 'right'],
+          ['', 'down', ''],
+        ]) +
+        grid(68.7, 158.8, 16.05, 15, [['SHIFT', 'INS DEL', 'TAB']]) +
+        grid(118.7, 108.8, 16.05, 15, [['HELP'], ['ESC'], ['ACK']]) +
+        foilKey({ x: 117.6, y: 157.6, w: 17.2, h: 17.2 }, 'ENTER')) +
+    header(s, 9.6, w - 9.4, flat ? 8.3 : 9.8, 'SIMATIC PANEL', INK)
+  )
 }
 
 const panels170: Template = (s) =>
@@ -931,6 +1044,7 @@ export const siemensHmi: Record<string, Template> = {
   'siemens-unified-basic': unifiedBasic,
   'siemens-unified-comfort': unifiedComfort,
   'siemens-key-panels': keyPanel,
+  'siemens-panels-70': panels70,
   'siemens-panels-170': panels170,
   'siemens-panels-270': panels270,
   'siemens-panels-177': panels177,

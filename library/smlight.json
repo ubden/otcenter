@@ -1,0 +1,379 @@
+{
+  "vendor": {
+    "id": "smlight",
+    "name": "SMLIGHT",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "smlight.slzb-06",
+      "name": "SLZB-06",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ethernet, Wi-Fi veya USB ile bağlanan Zigbee koordinatörü; Ethernet kablosundan beslenebilir (PoE). OTCenter yalnız ağda yanıt verip vermediğine bakar. Emniyet işlevleri için kullanılmaz.",
+        "en": "Zigbee coordinator connected by Ethernet, Wi-Fi or USB; it can be powered over the Ethernet cable (PoE). OTCenter only checks whether it answers on the network. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "SLZB-OS"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası. Parola belirlenmemişse ağdaki herkes ayarları değiştirebilir; HTTPS yoktur.",
+            "en": "Web page. Without a password, everybody in the network can change the settings; there is no HTTPS."
+          }
+        },
+        {
+          "name": "Zigbee (TCP)",
+          "port": 6638,
+          "note": {
+            "tr": "Radyoya giden yol. Yalnız Zigbee2MQTT bağlanır; OTCenter bu portu yoklamaz.",
+            "en": "The way to the radio. Only Zigbee2MQTT connects to it; OTCenter leaves this port alone."
+          }
+        },
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "driver": "ping",
+      "other_drivers": [
+        {
+          "driver": "tcp",
+          "when": {
+            "tr": "Web sayfasının açık olup olmadığına bakmak için. Port 80 denetlenir, sayfa okunmaz.",
+            "en": "To see whether the web page is up. Port 80 is checked, the page is not read."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter bu cihazın web sayfasını okumaz. Radyonun türü, sürümü ve adresi, onu kullanan Zigbee2MQTT kurulumundan gelir; o kurulum da OTCenter'a eklenir.",
+            "en": "OTCenter does not read the web page of this device. Type, version and address of the radio come from the Zigbee2MQTT installation that uses it; add that installation to OTCenter as well."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca cihazın ağda yanıt verdiğini gösterir. Zigbee ağının durumu Zigbee2MQTT kurulumundan gelir. USB ile bağlıysa yanıt alınmaz.",
+            "en": "Only shows that the device answers on the network. The state of the Zigbee network comes from the Zigbee2MQTT installation. There is no answer if it is connected by USB."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter cihaza bir şey yazmaz. Yazılımı kendi web sayfasından yenilenir.",
+            "en": "OTCenter writes nothing to the device. Its firmware is updated on its own web page."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur; web sayfası tarayıcıda açılır.",
+            "en": "It has no screen; its web page opens in a browser."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "SLZB-06xU product page",
+          "url": "https://smlight.tech/us/slzb06"
+        },
+        {
+          "title": "SLZB-06 manual: getting started",
+          "url": "https://smlight.tech/manual/slzb-06/guide/getting-started/"
+        },
+        {
+          "title": "SLZB-06 series manual",
+          "url": "https://smlight.tech/support/manuals/books/slzb-06xmrxmrxuultima-series"
+        },
+        {
+          "title": "SLZB-OS API overview",
+          "url": "https://smlight.tech/support/manuals/books/slzb-os/page/api-overview"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: zStack",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/zstack.html"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "smlight.slzb-06.slzb-06",
+          "name": "SLZB-06",
+          "order_code": "SLZB-06",
+          "size": {
+            "width": 190,
+            "height": 175,
+            "depth": 24,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "RJ45"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-C"
+            }
+          ],
+          "supply": "5 V DC (USB-C), PoE 802.3af",
+          "chip": "ESP32, CC2652P",
+          "radio": "Zigbee, Wi-Fi 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "smlight-slzb-06",
+            "params": {}
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"zstack\". Güncel sürümü SLZB-06U. Gövdesi 160 x 28 x 24 mm; antenle toplam ölçü yaklaşıktır. RJ45 sağ uçtaki dar yüzdedir, çizimde görünmez. Lambalar: sarı besleme, mavi USB modu, yeşil ağ yeni cihazlara açık; kırmızı ayrılmıştır. Sıraları doğrulanmadığı için çizimde renksizdir.",
+            "en": "Type \"zstack\" in Zigbee2MQTT. The current version is SLZB-06U. The body is 160 x 28 x 24 mm; the total with the antenna is approximate. RJ45 is on the narrow face at the right end and not visible in the drawing. Lamps: yellow for power, blue for USB mode, green while the network is open for new devices; red is reserved. Their order was not confirmed, so the drawing shows them without colour."
+          }
+        },
+        {
+          "id": "smlight.slzb-06.slzb-06m",
+          "name": "SLZB-06M",
+          "order_code": "SLZB-06M",
+          "size": {
+            "width": 190,
+            "height": 175,
+            "depth": 24,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "RJ45"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-C"
+            }
+          ],
+          "supply": "5 V DC (USB-C), PoE 802.3af",
+          "chip": "ESP32, EFR32MG21",
+          "radio": "Zigbee, Wi-Fi 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "smlight-slzb-06",
+            "params": {}
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\"; Zigbee2MQTT bu modeli Wi-Fi üzerinden kullanmayı uygun görmez. Güncel sürümü SLZB-06MU. Gövdesi 160 x 28 x 24 mm; antenle toplam ölçü yaklaşıktır. RJ45 sağ uçtaki dar yüzdedir, çizimde görünmez. Lambalar: sarı besleme, mavi USB modu, yeşil ağ yeni cihazlara açık; kırmızı ayrılmıştır. Sıraları doğrulanmadığı için çizimde renksizdir.",
+            "en": "Type \"ember\" in Zigbee2MQTT, which calls this model unsuitable for use over Wi-Fi. The current version is SLZB-06MU. The body is 160 x 28 x 24 mm; the total with the antenna is approximate. RJ45 is on the narrow face at the right end and not visible in the drawing. Lamps: yellow for power, blue for USB mode, green while the network is open for new devices; red is reserved. Their order was not confirmed, so the drawing shows them without colour."
+          }
+        }
+      ]
+    },
+    {
+      "id": "smlight.slzb-07",
+      "name": "SLZB-07",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Bir bilgisayarı Zigbee ağının koordinatörü yapan, döner antenli küçük USB çubuğu. Zigbee2MQTT ile çalışır. Emniyet işlevleri için kullanılmaz.",
+        "en": "Small USB stick with a swivel antenna that makes a computer the coordinator of a Zigbee network. Works with Zigbee2MQTT. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tek başına OTCenter'a bilgi vermez. Türü, sürümü ve adresi, takılı olduğu Zigbee2MQTT kurulumundan okunur; OTCenter'a o kurulum eklenir.",
+            "en": "Gives OTCenter nothing on its own. Its type, version and address come from the Zigbee2MQTT installation it is plugged into; add that installation to OTCenter."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ağ bağlantısı yoktur. Çubuk çalışmazsa bu, Zigbee2MQTT kurulumunun durumunda görülür.",
+            "en": "It has no network connection. If the stick fails, the state of the Zigbee2MQTT installation shows it."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter çubuğa bir şey yazmaz. Çubuk değişince izlenecek adımlar Zigbee2MQTT kurulumunda gösterilir.",
+            "en": "OTCenter writes nothing to the stick. The steps for replacing it are shown at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur.",
+            "en": "It has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "SLZB-07 product page",
+          "url": "https://smlight.tech/product/slzb-07"
+        },
+        {
+          "title": "CNX Software: SLZB-07",
+          "url": "https://www.cnx-software.com/2023/10/11/smlight-slzb-07-low-cost-compact-zigbee-3-0-usb-adapter/"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "smlight.slzb-07.slzb-07",
+          "name": "SLZB-07",
+          "order_code": "SLZB-07",
+          "size": {
+            "width": 81,
+            "height": 101,
+            "depth": 10,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB)",
+          "chip": "EFR32MG21",
+          "radio": "Zigbee 3.0, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "smlight-slzb-07",
+            "params": {}
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Gövde fişle birlikte 54 x 18 x 10 mm; anten dikken toplam ölçü yaklaşıktır. 5 ile 35 °C arası. Ağ bağlantısı ve web sayfası yoktur.",
+            "en": "Type \"ember\" in Zigbee2MQTT. The body with plug is 54 x 18 x 10 mm; the total with the antenna up is approximate. 5 to 35 °C. It has no network connection and no web page."
+          }
+        }
+      ]
+    }
+  ]
+}

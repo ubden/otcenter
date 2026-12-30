@@ -1,0 +1,491 @@
+{
+  "vendor": {
+    "id": "aqara",
+    "name": "Aqara",
+    "country": {
+      "tr": "Çin",
+      "en": "China"
+    }
+  },
+  "families": [
+    {
+      "id": "aqara.sensor",
+      "name": "Aqara Sensor",
+      "class": "sensor",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "Aqara Home"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Sıcaklık, kapı, su kaçağı, titreşim ve hareket için düğme pilli küçük Zigbee sensörleri. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır ve pilli sensör yalnız arada bir haber verir.",
+        "en": "Small Zigbee sensors with a coin cell for temperature, doors, water leaks, vibration and motion. These are consumer products: they are not made for safety functions, and a battery sensor reports only now and then."
+      },
+      "sources": [
+        {
+          "title": "Aqara Temperature and Humidity Sensor specifications",
+          "url": "https://aqara.com/us/product/temperature-humidity-sensor/specs/"
+        },
+        {
+          "title": "Aqara Door and Window Sensor specifications",
+          "url": "https://aqara.com/us/product/door-and-window-sensor/specs/"
+        },
+        {
+          "title": "Aqara Water Leak Sensor specifications",
+          "url": "https://www.aqara.com/en/product/water-sensor/specs/"
+        },
+        {
+          "title": "Aqara Vibration Sensor specifications",
+          "url": "https://www.aqara.com/eu/product/vibration-sensor/specs/"
+        },
+        {
+          "title": "Aqara Motion Sensor P1 specifications",
+          "url": "https://www.aqara.com/en/product/motion-sensor-p1/specs/"
+        },
+        {
+          "title": "Zigbee2MQTT device page, WSDCGQ11LM",
+          "url": "https://www.zigbee2mqtt.io/devices/WSDCGQ11LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, MCCGQ11LM",
+          "url": "https://www.zigbee2mqtt.io/devices/MCCGQ11LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SJCGQ11LM",
+          "url": "https://www.zigbee2mqtt.io/devices/SJCGQ11LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, DJT11LM",
+          "url": "https://www.zigbee2mqtt.io/devices/DJT11LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, RTCGQ14LM",
+          "url": "https://www.zigbee2mqtt.io/devices/RTCGQ14LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı, pil ve sinyal gücü görülür. Pilli cihaz çoğu zaman uyur; sessizlik arıza sayılmaz, 25 saati aşarsa yalnız bilgi olarak yazılır. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report, the battery and the signal. A battery device sleeps most of the time; silence is not taken as a fault and is only noted after 25 hours. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Canlı görünümde kapı \"contact\" (true = kapalı), su \"water_leak\", titreşim \"vibration\", hareket \"occupancy\" adıyla görünür. Sıcaklık, nem ve pil gibi sayısal ölçümler sağlık bölümünde gösterilir.",
+            "en": "In the live view a door appears as \"contact\" (true = closed), water as \"water_leak\", vibration as \"vibration\" and motion as \"occupancy\". Measured numbers such as temperature, humidity and battery are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "aqara.sensor.wsdcgq11lm",
+          "name": "Temperature and Humidity Sensor",
+          "order_code": "WSDCGQ11LM",
+          "size": {
+            "width": 36,
+            "height": 36,
+            "depth": 9,
+            "confirmed": true
+          },
+          "supply": "1 x CR2032",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "aqara-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Sıcaklık, nem ve hava basıncı ölçer: -20 ile 50 °C, yoğuşmasız %0-100 bağıl nem, 30-110 kPa. Düğme üst kenardadır, resimde görünmez.",
+            "en": "Measures temperature, humidity and air pressure: -20 to 50 °C, 0-100 % relative humidity without condensation, 30-110 kPa. The button is on the upper edge and not in the picture."
+          }
+        },
+        {
+          "id": "aqara.sensor.mccgq11lm",
+          "name": "Door and Window Sensor",
+          "order_code": "MCCGQ11LM",
+          "size": {
+            "width": 36.5,
+            "height": 41,
+            "depth": 11,
+            "confirmed": false
+          },
+          "supply": "1 x CR1632",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "aqara-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ana parça 41 x 22 x 11 mm'dir. Mıknatısın ölçüsü üreticinin resminden kestirilmiştir. En çok 22 mm aralıkla takılır. -10 ile 45 °C.",
+            "en": "The main part measures 41 x 22 x 11 mm. The size of the magnet is estimated from the maker's picture. Mount them at most 22 mm apart. -10 to 45 °C."
+          }
+        },
+        {
+          "id": "aqara.sensor.sjcgq11lm",
+          "name": "Water Leak Sensor",
+          "order_code": "SJCGQ11LM",
+          "size": {
+            "width": 50,
+            "height": 50,
+            "depth": 15,
+            "confirmed": true
+          },
+          "supply": "1 x CR2032",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "aqara-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Su kaçağı sensörü, -10 ile 55 °C. Resim üst yüzü gösterir; uçlar yere bakan alt yüzdedir.",
+            "en": "Water leak sensor, -10 to 55 °C. The picture shows the top; the probes are on the side that faces the floor."
+          }
+        },
+        {
+          "id": "aqara.sensor.djt11lm",
+          "name": "Vibration Sensor",
+          "order_code": "DJT11LM",
+          "size": {
+            "width": 36,
+            "height": 36,
+            "depth": 9,
+            "confirmed": true
+          },
+          "supply": "1 x CR2032",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "aqara-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Titreşim, eğilme ve düşme algılar; -10 ile 45 °C. Eğim açıları sayı olarak gelir. Makine titreşimini ölçen bir cihaz değildir.",
+            "en": "Detects vibration, tilt and drop; -10 to 45 °C. The angles arrive as numbers. It is no instrument for measuring machine vibration."
+          }
+        },
+        {
+          "id": "aqara.sensor.rtcgq14lm",
+          "name": "Motion Sensor P1",
+          "order_code": "RTCGQ14LM",
+          "size": {
+            "width": 33.1,
+            "height": 41.6,
+            "depth": 33.1,
+            "confirmed": true
+          },
+          "supply": "2 x CR2450",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "aqara-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kızılötesi hareket sensörü (PIR): 170°, 7 m; ışık şiddetini de ölçer. -10 ile 55 °C. Kutudan çıkan ayak çizilmemiştir. Diğer kodu MS-S02.",
+            "en": "Infrared motion sensor (PIR): 170°, 7 m; it also measures the light level. -10 to 55 °C. The stand from the box is not drawn. Its other code is MS-S02."
+          }
+        }
+      ]
+    },
+    {
+      "id": "aqara.relay",
+      "name": "Aqara Relay",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "Aqara Home"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "İki kanallı, güç ölçen Zigbee röle modülü; kontakları kuru veya gerilimli kullanılabilir. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır.",
+        "en": "Zigbee relay module with two channels and power metering; its contacts can be used dry or live. It is a consumer product and not made for safety functions."
+      },
+      "sources": [
+        {
+          "title": "Aqara Dual Relay Module T2 product page",
+          "url": "https://www.aqara.com/eu/product/dual-relay-module-t2/"
+        },
+        {
+          "title": "Aqara Dual Relay Module T2 user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0710/9220/7830/files/28fc979c3a105e7e04ec0544f5d2c223.pdf"
+        },
+        {
+          "title": "Zigbee2MQTT device page, LLKZMK12LM",
+          "url": "https://www.zigbee2mqtt.io/devices/LLKZMK12LM.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı ve sinyal gücü görülür. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report and the signal. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Rölelerin durumu \"state_l1\" ve \"state_l2\" adıyla görünür. Gösterilen, Zigbee2MQTT'nin bildirdiği durumdur. OTCenter röleyi açıp kapatmaz. Güç, akım, gerilim ve enerji sağlık bölümündedir.",
+            "en": "The states of the relays appear as \"state_l1\" and \"state_l2\". What is shown is the state that Zigbee2MQTT reports. OTCenter never switches the relay. Power, current, voltage and energy are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "aqara.relay.dcm-k01",
+          "name": "Dual Relay Module T2",
+          "order_code": "LLKZMK12LM",
+          "size": {
+            "width": 48,
+            "height": 45.5,
+            "depth": 24,
+            "confirmed": true
+          },
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "100-250 V AC, 24-60 V DC",
+          "radio": "Zigbee 2.4 GHz",
+          "pins": [
+            {
+              "id": "top",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L1",
+                  "kind": "signal",
+                  "address": "state_l1"
+                },
+                {
+                  "number": 2,
+                  "name": "L2",
+                  "kind": "signal",
+                  "address": "state_l2"
+                },
+                {
+                  "number": 3,
+                  "name": "LOUT",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "LIN",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 6,
+                  "name": "N",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "bottom",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 2,
+                  "name": "S2",
+                  "kind": "signal"
+                },
+                {
+                  "number": 3,
+                  "name": "COM",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "aqara-relay",
+            "params": {}
+          },
+          "note": {
+            "tr": "İki kanal toplamı 10 A, 30-60 V DC'de 1 A; -10 ile 40 °C. Güç yalnız AC beslemede ölçülür. LOUT ile LIN arasında köprü teli takılıyken kontaklar gerilimli çalışır, tel çıkarılınca kuru olur. Bağlarken üreticinin şemasına uyun. Uç adları üst kenarda yazar, resimde görünmez. Ray parçası kutudadır. Diğer kodu DCM-K01.",
+            "en": "10 A for both channels together, 1 A at 30-60 V DC; -10 to 40 °C. Power is metered only with an AC supply. With the jumper wire between LOUT and LIN the contacts are live, without it they are dry. Follow the wiring diagram of the maker. The names of the terminals are printed on the upper edge and not in the picture. The part for the DIN rail is in the box. Its other code is DCM-K01."
+          }
+        }
+      ]
+    }
+  ]
+}

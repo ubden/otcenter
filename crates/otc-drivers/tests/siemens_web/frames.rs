@@ -156,7 +156,7 @@ async fn the_documented_states_are_understood() {
     assert_eq!(report.mode, RunMode::Stop);
     assert_eq!(
         codes(&report),
-        ["status_subordinate", "message", "37", "2:16385"]
+        ["status_subordinate", "message", "alarm.37", "2:16385"]
     );
     let cycle = report.metrics.iter().map(|m| m.value);
     assert_eq!(cycle.collect::<Vec<_>>(), [1420.123, 1370.123, 3370.123]);

@@ -5,18 +5,20 @@ import { api } from '../../api/client'
 import {
   type Entry,
   fullName,
+  useBackupList,
   useCan,
   useChange,
   useDevices,
   useDrivers,
   useLibrary,
   useRetry,
-  useStatuses,
+  useStatus,
 } from '../../api/queries'
-import type { Device, DeviceStatus } from '../../api/types'
+import type { Device, DeviceStatus, Diagnostic } from '../../api/types'
 import { type Key, useI18n } from '../../i18n'
 import { fold } from '../../text'
 import { Button, Confirm, cx, Empty, Facts, Heading, IconButton, Loading, Tabs } from '../../ui/base'
+import { useAging } from '../../ui/clock'
 import { DeviceArt, Mark, type Shown, shown } from '../../ui/device'
 import { Failed } from '../../ui/Failed'
 import { StageLoading, StageSurface } from '../../ui/stage'
@@ -25,12 +27,16 @@ import { ModelDetails } from '../Library'
 import { CardsTab, useHasCards } from './cards/CardsTab'
 import { DeviceForm } from './DeviceForm'
 import { DeviceHero } from './DeviceHero'
+import { DataTab, useOffersData } from './data/DataTab'
 import { HistoryTab } from './HistoryTab'
+import { backupOf } from './history/way'
 import { PinsTab, useReadsPins } from './pins/PinsTab'
 import { ResponseChart } from './ResponseChart'
 import { hasScreen, ScreenTab } from './ScreenTab'
+import { isReporter } from './values/readings'
+import { ValuesTab } from './values/ValuesTab'
 
-const TABS = ['status', 'pins', 'screen', 'history', 'cards', 'connection', 'model'] as const
+const TABS = ['status', 'pins', 'screen', 'history', 'data', 'cards', 'connection', 'model'] as const
 type Tab = (typeof TABS)[number]
 
 export function DevicePage() {
@@ -42,11 +48,14 @@ export function DevicePage() {
   const { data: devices, error } = useDevices()
   const retry = useRetry()
   const device = devices?.find((d) => d.id === id)
-  const status = useStatuses().get(id)
+  const status = useStatus(id)
+  useAging()
   const lib = useLibrary()
   const engineer = useCan('engineer')
+  const backups = useBackupList().data
   const readsPins = useReadsPins(device)
   const hasCards = useHasCards(device, device && lib.byId.get(device.model_id))
+  const offersData = useOffersData(device, device && lib.byId.get(device.model_id))
   const [editing, setEditing] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const remove = useChange(() => api('DELETE', `/devices/${id}`), 'devices', 'placements')
@@ -71,6 +80,9 @@ export function DevicePage() {
     )
   }
   const entry = lib.byId.get(device.model_id)
+  const reporter = isReporter(entry, device.driver)
+  // A sensor has no program; only what somebody stored for it gets a tab.
+  const saved = !!backupOf(backups?.find((b) => b.device_id === id)).at
   // Opened from a link of its own, there is nothing in OTCenter to go back to.
   const back = () => (window.history.state?.idx ? go(-1) : go('/cihazlar'))
 
@@ -102,9 +114,12 @@ export function DevicePage() {
               onChange={(v) => setParams({ sekme: v }, { replace: true, viewTransition: true })}
               tabs={[
                 { value: 'status', label: t('tab_status') },
-                ...(readsPins ? [{ value: 'pins' as const, label: t('tab_pins') }] : []),
+                ...(readsPins ? [{ value: 'pins' as const, label: t(reporter ? 'tab_values' : 'tab_pins') }] : []),
                 ...(hasScreen(entry) ? [{ value: 'screen' as const, label: t('tab_screen') }] : []),
-                { value: 'history', label: t('tab_history') },
+                ...(!reporter || saved || tab === 'history'
+                  ? [{ value: 'history' as const, label: t('tab_history') }]
+                  : []),
+                ...(offersData || tab === 'data' ? [{ value: 'data' as const, label: t('tab_data') }] : []),
                 ...(hasCards ? [{ value: 'cards' as const, label: t('tab_cards') }] : []),
                 { value: 'connection', label: t('tab_connection') },
                 { value: 'model', label: t('tab_model') },
@@ -113,13 +128,25 @@ export function DevicePage() {
           </div>
         </div>
       </StageSurface>
-      <div role="tabpanel" aria-label={t(`tab_${tab}`)} className="px-5 py-8 sm:px-8">
-        {tab === 'status' && <StatusTab device={device} status={status} picked={entry && fullName(entry)} />}
-        {tab === 'pins' && <PinsTab key={device.id} device={device} status={status} model={entry?.model} />}
+      <div
+        role="tabpanel"
+        aria-label={t(tab === 'pins' && reporter ? 'tab_values' : `tab_${tab}`)}
+        className="px-5 py-8 sm:px-8"
+      >
+        {tab === 'status' && (
+          <StatusTab device={device} status={status} picked={entry && fullName(entry)} reporter={reporter} />
+        )}
+        {tab === 'pins' &&
+          (reporter ? (
+            <ValuesTab device={device} status={status} model={entry?.model} />
+          ) : (
+            <PinsTab key={device.id} device={device} status={status} model={entry?.model} />
+          ))}
         {tab === 'screen' && <ScreenTab device={device} entry={entry} />}
         {tab === 'history' && <HistoryTab device={device} />}
+        {tab === 'data' && <DataTab key={device.id} device={device} entry={entry} />}
         {tab === 'cards' && <CardsTab key={device.id} device={device} entry={entry} />}
-        {tab === 'connection' && <ConnectionTab device={device} status={status} entry={entry} />}
+        {tab === 'connection' && <ConnectionTab device={device} status={status} entry={entry} reporter={reporter} />}
         {tab === 'model' && entry && (
           <div className="max-w-4xl">
             <ModelDetails entry={entry} />
@@ -151,6 +178,7 @@ const NO_FINDINGS = {
   fault: 'findings_none',
   reachable: 'findings_unseen',
   offline: 'findings_silent',
+  told: 'c_unknown',
   unknown: 'c_unknown',
   none: 'findings_unwatched',
 } as const satisfies Record<Shown, Key>
@@ -162,39 +190,85 @@ function differs(seen: string, picked: string) {
   return numbers.length > 0 && !numbers.some((x) => plain(picked).includes(x))
 }
 
-function StatusTab({ device, status, picked }: { device: Device; status?: DeviceStatus; picked?: string }) {
-  const { t, text, duration, locale } = useI18n()
+function Finding({
+  code,
+  severity,
+  text,
+  since,
+}: Pick<Diagnostic, 'code' | 'severity'> & { text: string; since?: string }) {
+  return (
+    <li className="flex items-start gap-3 py-3">
+      <Mark c={severity === 'info' ? 'ok' : severity} size={16} className={cx('mt-0.5', since && 'opacity-60')} />
+      <span className="min-w-0 flex-1 font-medium">
+        {text}
+        {since && <span className="ml-2 text-[13px] font-normal text-ink-3">{since}</span>}
+      </span>
+      <code className="font-mono text-[13px] break-all text-ink-3">{code}</code>
+    </li>
+  )
+}
+
+function StatusTab({
+  device,
+  status,
+  picked,
+  reporter,
+}: {
+  device: Device
+  status?: DeviceStatus
+  picked?: string
+  /** Something else answers for the device, so the time it takes says nothing about it. */
+  reporter: boolean
+}) {
+  const { t, text, duration, ago, locale } = useI18n()
   const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
   const c = shown(device, status)
   const id = status?.identity
+  const found = status?.diagnostics ?? []
+  /** Told once, and not among what is found now: the device is silent, or could not look for it. */
+  const known = [
+    ...(status?.told.faults ?? []).map((s) => ({ ...s, severity: 'fault' as const })),
+    ...(status?.told.warnings ?? []).map((s) => ({ ...s, severity: 'warning' as const })),
+  ].filter((s) => c !== 'none' && !found.some((d) => d.code === s.code))
   const facts = IDENTITY.map((k) => [t(`id_${k}`), id?.[k]] as [string, string | null | undefined]).filter(([, v]) => v)
   return (
     <div className="grid items-start gap-x-14 gap-y-12 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <div className="flex min-w-0 flex-col gap-12">
         <section>
           <Heading>{t('findings')}</Heading>
-          {status?.diagnostics.length ? (
+          {found.length ? (
             <ul className="divide-y divide-line border-y border-line">
-              {status.diagnostics.map((d) => (
-                <li key={d.code} className="flex items-start gap-3 py-3">
-                  <Mark
-                    c={d.severity === 'fault' ? 'fault' : d.severity === 'warning' ? 'warning' : 'ok'}
-                    size={16}
-                    className="mt-0.5"
-                  />
-                  <span className="flex-1 font-medium">{text(d.text)}</span>
-                  <code className="font-mono text-[13px] text-ink-3">{d.code}</code>
-                </li>
+              {found.map((d, i) => (
+                <Finding key={`${d.code} ${i}`} code={d.code} severity={d.severity} text={text(d.text)} />
               ))}
             </ul>
           ) : (
-            <p className="text-ink-2">{t(NO_FINDINGS[c])}</p>
+            // Trouble that nobody could look for this time is not "no trouble".
+            (!known.length || c === 'offline') && <p className="text-ink-2">{t(NO_FINDINGS[c])}</p>
+          )}
+          {known.length > 0 && (
+            <>
+              <p className="mt-5 mb-2 text-[13px] text-ink-2">{t('findings_known')}</p>
+              <ul className="divide-y divide-line border-y border-line">
+                {known.map((d) => (
+                  <Finding
+                    key={`${d.severity} ${d.code}`}
+                    code={d.code}
+                    severity={d.severity}
+                    text={text(d.text)}
+                    since={ago(d.since)}
+                  />
+                ))}
+              </ul>
+            </>
           )}
         </section>
-        <section>
-          <Heading>{`${t('response_time')}, ${t('last_24h').toLocaleLowerCase()}`}</Heading>
-          <ResponseChart device={device.id} />
-        </section>
+        {!reporter && (
+          <section>
+            <Heading>{`${t('response_time')}, ${t('last_24h').toLocaleLowerCase()}`}</Heading>
+            <ResponseChart device={device.id} />
+          </section>
+        )}
         <section>
           <Heading>{t('nav_events')}</Heading>
           <Timeline device={device.id} limit={20} />
@@ -235,11 +309,25 @@ function StatusTab({ device, status, picked }: { device: Device; status?: Device
   )
 }
 
-function ConnectionTab({ device, status, entry }: { device: Device; status?: DeviceStatus; entry?: Entry }) {
+/** At a broker the server listens all the time and looks at least this often. */
+const LONGEST_AT_A_BROKER = 300
+
+function ConnectionTab({
+  device,
+  status,
+  entry,
+  reporter,
+}: {
+  device: Device
+  status?: DeviceStatus
+  entry?: Entry
+  reporter: boolean
+}) {
   const { t, text } = useI18n()
   const drivers = useDrivers().data ?? []
   const driver = drivers.find((d) => d.id === device.driver)
   const second = device.program && drivers.find((d) => d.id === device.program?.driver)
+  const every = driver?.transport === 'mqtt' ? Math.min(device.poll_seconds, LONGEST_AT_A_BROKER) : device.poll_seconds
   const port = driver?.default_port ? (device.port ?? driver.default_port) : undefined
   const rows: [string, string | undefined][] = [
     [t('protocol'), driver?.name ?? t('no_monitoring')],
@@ -251,13 +339,13 @@ function ConnectionTab({ device, status, entry }: { device: Device; status?: Dev
     ]) as [string, string][]),
     [t('device_user'), device.username],
     [t('device_password'), device.has_password ? '••••••••' : undefined],
-    [t('poll'), driver && `${device.poll_seconds} ${t('seconds')}`],
+    [t('poll'), driver && `${every} ${t('seconds')}`],
     [t('program_way'), second ? `${second.name} :${device.program?.port ?? second.default_port}` : undefined],
     [t('program_user'), device.program?.username],
     [t('note'), device.note],
   ]
   const c = shown(device, status)
-  const answers = c !== 'none' && c !== 'offline' && c !== 'unknown'
+  const answers = c === 'reachable' || c === 'ok' || c === 'warning' || c === 'fault'
   return (
     <div className="max-w-4xl">
       <section aria-label={t('path_title')} className="mb-12 flex items-center gap-5 py-4 sm:gap-7">
@@ -288,9 +376,9 @@ function ConnectionTab({ device, status, entry }: { device: Device; status?: Dev
           <span className={cx('block text-[13px]', c === 'offline' ? 'font-medium text-offline' : 'text-ink-2')}>
             {c === 'none'
               ? t('path_none')
-              : answers && status?.latency_ms != null
+              : answers && !reporter && status?.latency_ms != null
                 ? t('path_answers', { ms: Math.max(1, status.latency_ms) })
-                : t(c === 'offline' ? 'path_silent' : `c_${c}`)}
+                : t(c === 'offline' ? 'path_silent' : c === 'told' ? 'c_unknown' : `c_${c}`)}
           </span>
         </span>
         <span className="flex shrink-0 flex-col items-center gap-2 text-[13px]">

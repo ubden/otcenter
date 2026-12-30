@@ -14,7 +14,8 @@ import type { Device, DeviceStatus, Job } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { matches } from '../../text'
 import { type Shown, shown, URGENCY } from '../../ui/device'
-import { backupOf, type Changed, wayOf } from '../device/history/way'
+import { backupOf, type Changed, programOf, wayOf } from '../device/history/way'
+import { isReporter } from '../device/values/readings'
 import { within } from '../factory/areas'
 
 export const COLUMNS = ['name', 'condition', 'model', 'area', 'address', 'last_seen', 'last_backup'] as const
@@ -29,7 +30,10 @@ export interface Row {
   area: string
   address: string
   protocol: string
-  /** When the stored program was last known to be right, 0 for never, nothing while that is not known. */
+  /**
+   * When the stored program was last known to be right, 0 for never. Nothing while that is not
+   * known, and for a sensor, which has no program.
+   */
   backupAt: number | undefined
   backupFailed: boolean
   /** Another program was seen in the device since then. */
@@ -85,10 +89,10 @@ export function useRows({ q, condition, area, vendor, sort }: Wanted) {
         area: names.get(d.area_id) ?? '',
         address: d.host + (d.port ? `:${d.port}` : ''),
         protocol: driver?.name ?? '',
-        backupAt: backups && backup.at,
+        backupAt: backups && (backup.at || !isReporter(entry, d.driver) ? backup.at : undefined),
         backupFailed: backup.failed,
         changed: backup.changed,
-        reads: wayOf(d.program ? byDriver.get(d.program.driver) : driver) === 'alone',
+        reads: wayOf(byDriver.get(programOf(d).driver ?? ''), programOf(d).options) === 'alone',
         job: active.get(d.id),
       }
     })

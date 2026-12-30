@@ -11,7 +11,8 @@ import { Failed, Now, Replaced } from './history/Now'
 import { Progress } from './history/Reading'
 import { Schedule } from './history/Source'
 import { Story } from './history/Story'
-import { useBackupNow, useWay, type Way } from './history/way'
+import { useBackupNow, useWay } from './history/useBackupNow'
+import type { Way } from './history/way'
 import { LoadDialog } from './load/LoadDialog'
 import { LoadNow } from './load/LoadNow'
 import { Trust } from './load/Trust'
@@ -59,6 +60,7 @@ export function HistoryTab({ device }: { device: Device }) {
             </div>
             {takes && <LoadNow device={device} versions={versions} onImport={add} onOpen={load} />}
             <Story
+              key={device.id}
               device={device}
               versions={versions}
               places={places}
@@ -73,7 +75,7 @@ export function HistoryTab({ device }: { device: Device }) {
       <aside className="flex min-w-0 flex-col gap-10">
         <Schedule device={device} way={way} />
         <Watches device={device} />
-        {takes && engineer && <Trust />}
+        {takes && engineer && <Trust device={device} />}
       </aside>
       {loading && <LoadDialog device={device} {...loading} onClose={() => setLoading(undefined)} />}
       {over && !files && <DropHere device={device} />}

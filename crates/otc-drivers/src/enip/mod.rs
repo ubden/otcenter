@@ -93,13 +93,11 @@ async fn health(c: &mut EnipClient, port: &CipIdentity) -> DriverResult<HealthRe
     if family != Family::Other {
         c.register().await?;
     }
-    let (mode, findings, metrics) = match family {
+    let mut metrics = Vec::new();
+    let (mode, findings, open) = match family {
         // The answer to ListIdentity already holds the status word.
         Family::Other => (RunMode::Unknown, health::faults(port.status), vec![]),
-        Family::Logix => {
-            let (mode, found) = health::logix(logix_controller(c).await?.status);
-            (mode, found, vec![])
-        }
+        Family::Logix => health::logix(logix_controller(c).await?.status),
         Family::Micro800 => {
             let status = c.identity().await?.status;
             let state = match c.state().await {
@@ -107,29 +105,34 @@ async fn health(c: &mut EnipClient, port: &CipIdentity) -> DriverResult<HealthRe
                 Err(DriverError::Unsupported(_)) => None,
                 Err(e) => return Err(e),
             };
-            let (mode, found) = health::micro800(state, status);
-            (mode, found, vec![])
+            health::micro800(state, status)
         }
         Family::Slc => {
             let diagnosis = slc::Diagnosis::parse(&c.diagnosis().await?)?;
             let (mode, mut found) = slc::status(&c.slc_status().await?);
             found.extend(diagnosis.findings);
-            (mode, found, vec![])
+            let open = (!diagnosis.tells_directory).then(|| slc::BAD_DIRECTORY.into());
+            (mode, found, open.into_iter().collect())
         }
         Family::Plc5 => {
             let diagnosis = plc5::Diagnosis::parse(&c.diagnosis().await?)?;
-            let (mut found, metrics) = match diagnosis.edited {
-                Some(_) => plc5::status(&c.plc5_status(0, 15).await?),
-                None => Default::default(),
-            };
-            if diagnosis.major_fault && !found.iter().any(|d| d.severity == Severity::Fault) {
-                found.push(plc5::unnamed_fault());
+            let (mut found, mut open) = (Vec::new(), Vec::new());
+            match diagnosis.edited {
+                Some(_) => (found, metrics) = plc5::status(&c.plc5_status(0, 15).await?),
+                None => open.extend(plc5::unread()),
+            }
+            if diagnosis.major_fault {
+                // S:11 names the fault better, but it is the same one.
+                match found.iter().any(|d| d.severity == Severity::Fault) {
+                    true => open.push(plc5::UNNAMED_FAULT.into()),
+                    false => found.push(plc5::unnamed_fault()),
+                }
             }
             found.extend(diagnosis.findings);
-            (diagnosis.mode, found, metrics)
+            (diagnosis.mode, found, open)
         }
     };
-    let mut report = HealthReport::assess(mode, findings, metrics);
+    let mut report = HealthReport::assess(mode, findings, metrics).unjudged(open);
     if family == Family::Other && report.diagnostics.is_empty() {
         report.condition = Condition::Reachable;
     }

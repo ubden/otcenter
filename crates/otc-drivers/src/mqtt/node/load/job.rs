@@ -93,29 +93,42 @@ pub(super) fn is_signature(der: &[u8]) -> bool {
     (8..=72).contains(&der.len()) && der[0] == 0x30 && usize::from(der[1]) == der.len() - 2
 }
 
-/// A signed job. What was signed can no longer be changed.
+/// A signed job with the two words that belong to it. What was signed can no longer be changed.
 #[derive(Debug, Clone)]
 pub struct Order {
     job: Job,
     text: String,
     sig: String,
+    restart: String,
+    confirm: String,
 }
 
 impl Order {
-    /// `sign` gets the bytes of the job text and returns their ECDSA P-256 signature with
-    /// SHA-256 in DER form. So the key stays where it is.
-    pub fn sign(job: Job, sign: impl FnOnce(&[u8]) -> DriverResult<Vec<u8>>) -> DriverResult<Self> {
+    /// `sign` gets the bytes of a text and returns their ECDSA P-256 signature with SHA-256 in
+    /// DER form. So the key stays where it is. It is asked for all three commands at once: a
+    /// key that fails after the restart would cost the board its new program.
+    pub fn sign(
+        job: Job,
+        mut sign: impl FnMut(&[u8]) -> DriverResult<Vec<u8>>,
+    ) -> DriverResult<Self> {
         job.check()?;
         let text = serde_json::to_string(&job)
             .map_err(|_| DriverError::Precondition("the job cannot be written".into()))?;
-        let der = sign(text.as_bytes())?;
-        if !is_signature(&der) {
-            return Err(DriverError::Precondition(
-                "the job was not signed with ECDSA P-256 in DER form".into(),
-            ));
-        }
+        let mut sign = |text: &str| {
+            let der = sign(text.as_bytes())?;
+            if !is_signature(&der) {
+                return Err(DriverError::Precondition(
+                    "the job was not signed with ECDSA P-256 in DER form".into(),
+                ));
+            }
+            Ok(BASE64_STANDARD.encode(der))
+        };
+        // The board builds these texts itself. No JSON begins like them.
+        let of = format!("{} {} {}", job.device, job.mac.to_ascii_lowercase(), job.n);
         Ok(Self {
-            sig: BASE64_STANDARD.encode(der),
+            sig: sign(&text)?,
+            restart: sign(&format!("otc1 restart {of}"))?,
+            confirm: sign(&format!("otc1 confirm {of} {}", job.elf))?,
             text,
             job,
         })
@@ -128,6 +141,14 @@ impl Order {
     /// The signed text and its signature in base64.
     pub(super) fn parts(&self) -> (&str, &str) {
         (&self.text, &self.sig)
+    }
+
+    pub(super) fn restart_sig(&self) -> &str {
+        &self.restart
+    }
+
+    pub(super) fn confirm_sig(&self) -> &str {
+        &self.confirm
     }
 }
 
@@ -156,19 +177,24 @@ pub(super) mod tests {
     }
 
     #[test]
-    fn exactly_the_text_of_the_contract_is_signed() {
+    fn exactly_the_texts_of_the_contract_are_signed() {
         let mut signed = Vec::new();
-        let order = Order::sign(job("dolum-1"), |bytes| {
-            signed = bytes.to_vec();
+        let mut job = job("dolum-1");
+        job.mac = "5C:cf:7F:00:33:44".into();
+        let order = Order::sign(job, |bytes| {
+            signed.push(String::from_utf8(bytes.to_vec()).unwrap());
             Ok(der())
         })
         .unwrap();
         let text = format!(
-            r#"{{"device":"dolum-1","mac":"34:85:18:00:11:22","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0","elf":"{}","size":1048576,"sha256":"{}","url":"https://10.0.1.5:8443/iot/v1/files/x7Kq","until":1798600000,"n":42}}"#,
+            r#"{{"device":"dolum-1","mac":"5C:cf:7F:00:33:44","chip":"esp32s3","project":"dolum-olcum","version":"1.5.0","elf":"{}","size":1048576,"sha256":"{}","url":"https://10.0.1.5:8443/iot/v1/files/x7Kq","until":1798600000,"n":42}}"#,
             "4e".repeat(32),
             "5d".repeat(32)
         );
-        assert_eq!(String::from_utf8(signed).unwrap(), text);
+        let confirm = "4e".repeat(32);
+        let confirm = format!("otc1 confirm dolum-1 5c:cf:7f:00:33:44 42 {confirm}");
+        let restart = "otc1 restart dolum-1 5c:cf:7f:00:33:44 42";
+        assert_eq!(signed, [&*text, restart, &confirm]);
         assert_eq!(order.parts(), (&*text, "MAYCAQECAQE="));
     }
 
@@ -224,7 +250,16 @@ pub(super) mod tests {
             Err(DriverError::Protected("vault".into()))
         );
         for der in [vec![], vec![0x30, 9, 1], vec![7; 64], vec![0x30; 200]] {
-            assert!(Order::sign(job("a"), |_| Ok(der)).is_err());
+            assert!(Order::sign(job("a"), |_| Ok(der.clone())).is_err());
+        }
+        // The key must be good for the words that come later, too.
+        for good in 1..3 {
+            let mut asked = 0;
+            let order = Order::sign(job("a"), |_| {
+                asked += 1;
+                Ok(if asked > good { vec![] } else { der() })
+            });
+            assert!(order.is_err());
         }
     }
 }

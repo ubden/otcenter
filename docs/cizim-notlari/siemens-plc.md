@@ -39,7 +39,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## siemens-logo-9
 
-- Ölçü: 12/24RCE için 71,5 x 90 x 58 mm [D]. 230RCE genişliği 71,5 mm [D]. 230RCEo derinliği 58 mm [B].
+- Ölçü: bütün tipler 71,5 x 90 x 58 mm; Siemens veri föylerinden okundu [B].
 - Ekran [B]: 2,4 inç renkli dirençli dokunmatik, 320 x 240. Etkin alan yaklaşık 48,8 x 36,6 mm (oran hesabı).
 - Yerleşim [T]: ekran ortada, x 16–84, y 27–68. LOGO! 8 yüzündeki yön tuşları çizilmez; ekran dokunmatiktir.
 - Girişler üstte, çıkışlar altta; LOGO! 8 düzeni kullanılır [T]. Bir Ethernet portu vardır [D].
@@ -59,7 +59,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## siemens-s7-200-smart
 
-- Ölçü: SR20, ST20 ve 6ES7288-1CR20 90 x 100 x 81 mm [B]. SR30 110, ST40 125 ve ST60 175 mm [T]. Bir veri sayfasında 125 x 100 x 81 geçti, ama hangi modele ait olduğu görünmedi.
+- Ölçü: SR20, ST20 ve 6ES7288-1CR20 90 x 100 x 81 mm [B]. SR30 110, ST40 125 ve ST60 175 x 100 x 81 mm [B].
 - Gövde [T]: açık gri üst yüz, koyu gri klemens kapakları. Üst ve alt kapak %20 yüksekliğinde.
 - Orta bölüm: `board: true` ise x 35–70, y 28–66 arasında sinyal kartı kapağı [T].
 - Durum LED'leri [T]: solda, y 30–45: `RUN` yeşil, `STOP` sarı, `ERROR` kırmızı.
@@ -69,27 +69,24 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## siemens-s7-300
 
-- Ölçü: CPU 314 ve 315-2 PN/DP 40 x 125 x 130 mm [B]. 319 ve 313C için 120 mm, 317 ve 315-2 DP için 40 mm [T].
-- Gövde [T]: koyu gri dikey blok. Üstte %6 yüksekliğinde açık model etiketi, altta y 55–100 arasında menteşeli kapak.
-- LED sütunu: sol üstte, üst üste, y 8–32, yazı LED'in sağında [T]. Sıra `drawing.params.leds` içindedir [T]. Renkler: SF, BF kırmızı; DC5V yeşil; FRCE sarı; RUN yeşil; STOP sarı; MAINT sarı [T].
-- Bellek kartı (MMC) yuvası: x 15–85, y 34–40, yatay yarık, sağında küçük çıkarma düğmesi [T].
-- Kip anahtarı: y 44–52, üç konum `RUN`, `STOP`, `MRES`; küçük sürgü [T].
-- Portlar [T]: kapak altında. X1 (MPI veya MPI/DP) D-sub 9, y 58–72. X2 DP ise ikinci D-sub 9, yanında veya altında. PN tipinde X2 iki RJ45, y 76–92, etiketler `P1` ve `P2`.
-- Besleme klemensi [T]: en altta, `L+ M` çiftleri.
-- 319: gövde üç kat geniş, portlar yan yana [T].
-- 313C (`compact: true`) [T]: solda 40 mm CPU bölümü, sağda iki adet 40 kutuplu ön bağlantı kapağı.
+- Kaynak: CPU 31xC ve CPU 31x Technical specifications 03/2011; F tipleri için veri föyleri. Yerleşim bu kılavuzun şekillerinden okundu [B]; yüzdeler çizim için yaklaşıktır [T].
+- Ölçü [B]: 312, 314, 315, 317 40 mm; 319 120 mm; kompakt tipler 80 veya 120 mm genişlik. Hepsi 125 mm yüksek, 130 mm derin. Her tipin ölçüsü `size` alanındadır.
+- LED sütunu solda üst üstedir; olmayan LED'in yeri boş kalır [B]. Sıra `drawing.params.leds` içindedir.
+- Bellek kartı yuvası LED'lerin sağında diktir, yanında çıkarma düğmesi vardır; kip sürgüsü onun altındadır [B].
+- D-sub 9 yuvaları diktir. PN tipinde iki RJ45 bir şeritte yan yanadır [B].
+- Kompakt tipler: `blocks` parametresi sağdaki ön bağlantı bölümlerinin yazılarını verir.
+- F tipleri: 319F kapağında sarı etiket şeridi vardır (`failsafe`) [B, veri föyü resmi]. 315F ve 317F resimlerinde sarı parça görülmedi; yalnızca yazı değişir.
 
 ## siemens-s7-400
 
-- Ölçü: 412-2 25 x 290 x 219; 416-3 PN/DP, 412-5H ve 417-5H 50 x 290 x 219 mm [B]. 414-3 PN/DP 50 x 290 x 219 mm [D]. 417-4 50 mm [T].
-- Gövde [T]: çok ince ve uzun koyu gri kaset. Üstte ve altta rack vidası. Üstte model adı ve sipariş numarası etiketi.
-- LED bölümü: y 5–25 [T]. Adlar `drawing.params.leds` içindedir; sıraları [T]. INTF, EXTF, BUSxF, IFMxF, REDF kırmızı; FRCE, MAINT, STOP sarı; RUN, MSTR, RACK0, RACK1 yeşil veya sarı [T].
-- Bellek kartı yuvası: y 28–40, dikey yarık [T].
-- Kip anahtarı: y 42–47, üç konum `RUN`, `STOP`, `MRES` [T].
-- Portlar [T]: X1 D-sub 9 y 50–62; X2 veya X5 y 64–78. PN tipinde X5 iki RJ45.
-- `modules` değeri kadar arayüz modülü yuvası y 80–94 arasındadır [T]. H tipinde bu yuvalarda fiber eşitleme modülleri vardır [T].
-- Alt kenar: harici yedek gerilim girişi `EXT. BATT.`, küçük jak [T].
-- Güç kaynağı ve rack çizilmez. CPU slotu güç kaynağının genişliğine bağlıdır.
+- Kaynak: S7-400 CPU Specifications 03/2023 ve S7-400H System Manual 07/2014. Yerleşim şekillerden okundu [B]; yüzdeler yaklaşıktır [T].
+- Ölçü [B]: tipe göre 25 veya 50 mm genişlik, 290 mm yükseklik, 219 mm derinlik. 414-3 PN/DP ve 417-4 de bu kılavuzdan okundu.
+- LED adları LED'in solundadır [B]. Adlar `drawing.params.leds` içindedir.
+- Altında bellek kartı yuvası, kip sürgüsü ve portlar gelir. `modules` değeri kadar arayüz modülü yuvası (IF) vardır [B].
+- H tipleri (`redundant`): sağda ikinci LED sütunu bulunur; yuvalarda fiber eşitleme modülleri vardır [B].
+- Alt kenarda `EXT. BATT.` jakı vardır [B].
+- F tiplerinin resmi görülmedi; yalnızca yazı değişir.
+- Güç kaynağı ve rack çizilmez.
 
 ## siemens-s7-1200
 
@@ -102,6 +99,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 - PROFINET: alt yüzdedir ve önden görünmez [B]. Önden yalnızca alt kapağın solunda `X1 P1` yazısı çizilir [T]. Port LED'leri alt kapak açılınca görünür [B].
 - `analogOut: true` ise analog klemens bölümünde `AQ` da bulunur [T].
 - Yazı [T]: `CPU 1214C` ve `DC/DC/DC` sağ altta, y 70–76, yaklaşık 2,5 mm harf.
+- F tipleri (1212FC, 1214FC, 1215FC): orta bandın solunda ve sağında sarı şerit vardır [B, veri föyü resmi]. Ölçü standart tiple aynıdır [B].
 
 ## siemens-s7-1200-g2
 
@@ -117,7 +115,8 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## siemens-s7-1500
 
-- Ölçü: 1511-1 35, 1512C-1 110, 1516-3 70, 1517-3 PN/DP 175 mm genişlik; hepsi 147 x 129 mm [B]. 1515-2 70, 1516T 175, 1518-4 175 ve 1518-3 PN 70 mm [T].
+- Ölçü: 1511-1 ve 1513-1 35, 1511C-1 85, 1512C-1 110, 1516-3 70, 1517-3 PN/DP 175 mm genişlik; hepsi 147 x 129 mm [B]. 1511F, 1511T, 1513F 35; 1515 tipleri ve 1516F 70; 1516T, 1517F, 1517T, 1518, 1518F ve 1518-3 PN 175 mm. Bütün değerler Siemens veri föyünden, sipariş numarasıyla okundu [B].
+- 1518-3 PN: X1 ve X2 ikişer portlu, X3 tek portludur; PROFIBUS yoktur [B].
 - Kapalı kapak [B]: ön yüzde CPU durum LED'leri, ekran ve kontrol tuşları bulunur.
 - Gövde [T]: koyu gri, üstte ray kancası için 5 mm açık bant. Ön kapak neredeyse bütün yüzü kaplar; alttan açılır.
 - LED'ler: `RUN/STOP` yeşil veya sarı, `ERROR` kırmızı, `MAINT` sarı [B]. Yer: en üstte y 3–8, yan yana [T].
@@ -127,31 +126,33 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 - Yeni donanımda (6ES7516-3AP03) `STOP-ACTIVE` LED'i de belgede geçer [B]. Düğmenin yeri [T].
 - Portlar [T]: X1 iki RJ45 `P1R`, `P2R`, alt yarıda üst üste, y 60–78. `X2 P1` ve varsa `X3 P1` onların yanında veya altında. PROFIBUS D-sub 9 en altta, y 80–91.
 - Bellek kartı `SMC` yuvası [T]: ekranın altında, dikey ince yarık.
-- 1512C (`onboardIo: true`) [T]: solda 35 mm CPU bölümü, sağda iki adet 40 kutuplu ön bağlantı kapağı ve LED sütunları.
+- 1511C ve 1512C (`onboardIo: true`): solda 35 mm CPU bölümü, sağda ön bağlantı kapakları ve LED sütunları. `blocks` kapak yazılarını verir; 1511C düzeni kılavuzdan okundu [B].
 - 1516T-3 ön yüzü 1516-3 yüzünden farklıdır [B]. Fark okunamadı; 1517 şablonu kullanılır [T].
-- F tipi [T]: model adı alanında sarı şerit.
+- F tipi: gövde resimlerinde sarı parça görülmedi; sarı bant yalnızca ekran içindedir [B, veri föyü resmi].
 
 ## siemens-s7-1500-rh
 
-- Ölçü: 1515R-2 70, 1517H-3 210 mm genişlik; ikisi de 147 x 129 mm [B]. 1513R-1 35 ve 1518HF-4 210 mm [T].
+- Ölçü: 1515R-2 70, 1517H-3 210 mm genişlik; 1513R-1 35, 1518HF-4 210 mm; hepsi 147 x 129 mm [B].
 - S7-1500 düzeni kullanılır [T].
 - `sync: true` [T]: portların yanında iki eşitleme modülü yuvası, her birinde iki LC fiber göz. 1518HF için bu arayüzler dördüncü ve beşinci arayüzdür [B]; 1517H için `X3 / X4` etiketi [T].
+- 1518HF-4: sarı bant gövdede değil ekrandadır; S7-1500 F tipleriyle aynı çizilir [T].
 - R tipinde eşitleme X1 üzerinden normal ağ kablosuyla yapılır [T].
 
 ## siemens-et200sp-cpu
 
-- Ölçü: 1512SP-1 PN ve 1514SP T-2 PN 100 x 117 x 75 mm [B]. 1510SP ve 1514SP-2 için aynı değer [T].
+- Ölçü: bütün tipler 100 x 117 x 75 mm; her sipariş numarasının Siemens veri föyünden okundu [B].
+- F tipleri: sarı etiket alanı vardır [B, veri föyü resmi].
 - Gövde [T]: koyu gri, düz blok. Ekran yoktur.
 - LED'ler: `RUN/STOP`, `ERROR`, `MAINT` [B, S7-1500 ortak düzeni]. Yer: üst kenarda solda, y 5–12, yan yana [T]. Altında yeşil `PWR` LED'i [T].
 - BusAdapter: port 1 ve 2 için gereklidir [B]. Yer [T]: solda, x 4–42, y 45–88, ayrı çıkarılabilir blok; içinde iki RJ45 yan yana.
-- `X1 P3` RJ45: BusAdapter sağında, x 46–60, y 60–78 [T]. 1514SP tiplerinin port düzeni doğrulanmadı.
+- `X1 P3` RJ45: BusAdapter sağında, x 46–60, y 60–78 [T]. 1514SP tiplerinde X1 iki portu BusAdapter üzerindedir, X2 tek porttur [B].
 - Kart yuvası ve kip anahtarı `RUN STOP MRES` sağ üstte, y 18–40 [T].
 - 24 V klemensi sağ altta, 4 kutuplu [T].
 - Sunucu modülü çizilmez.
 
 ## siemens-s7-1500-software-controller
 
-- CPU 1515SP PC2: 160 x 117 x 75 mm [D]. Portlar [B]: CFast yuvası, SD yuvası, BusAdapter bağlantısı, bir Gigabit Ethernet, 2 USB 3.0, 2 USB 2.0, DisplayPort.
+- CPU 1515SP PC2: 160 x 117 x 75 mm [B]. Portlar [B]: CFast yuvası, SD yuvası, BusAdapter bağlantısı, bir Gigabit Ethernet, 2 USB 3.0, 2 USB 2.0, DisplayPort.
 - LED'ler [B]: `RUN/STOP` sarı veya yeşil, `ERROR` kırmızı, `MAINT` sarı. Yer: üst kenar, y 5–10 [T].
 - Yerleşim [T]: solda BusAdapter (x 3–26, y 45–88), ortada RJ45 ve USB sütunu, sağda DisplayPort ve kart kapağı. En sağda ET 200SP modül bağlantısı.
 - IPC427E: 262 x 140 x 56 mm [T]. Yatay metal kutu `#B9BDBF`, üst yüzü soğutma kanatlı. Portların tamamı bir uzun kenardadır. Dört küçük durum LED'i sol tarafta [T]. Çizimden önce IPC belgesi okunmalıdır.
@@ -159,5 +160,5 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 ## Okunamayan veya çelişen noktalar
 
 - Çoğu ürün kılavuzunun ön görünüş sayfası açılamadı. Yüzdeler çizim için başlangıç değeridir.
-- S7-300 ve S7-400 LED sıraları ve S7-1500 port etiketleri kılavuzla karşılaştırılmalıdır.
+- S7-1500 port etiketleri kılavuzla karşılaştırılmalıdır.
 - S7-200 224XP, 226 ve SMART SR30, ST40, ST60 giriş ve çıkış sayıları okunmadığı için veri dosyasında yoktur.

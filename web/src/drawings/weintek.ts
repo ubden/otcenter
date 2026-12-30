@@ -1,5 +1,6 @@
 import {
   box,
+  cardSlot,
   cover,
   dsub,
   each,
@@ -22,6 +23,7 @@ import {
   statusLed,
   type Template,
   terminals,
+  usb,
   vents,
 } from './kit.ts'
 
@@ -49,7 +51,8 @@ const outline = (a: Area, stroke: string, sw = 0.4, r = 1) => box(a.x, a.y, a.w,
 /** Visible picture in its true size. The wide panels are 16:9 even where their pixel count is not. */
 function picture({ w, h, model }: Scene): Area {
   const inches = model.screen?.inches ?? 7
-  const ratio = [4.3, 7, 10, 10.1, 15.6, 21.5].includes(inches) ? 16 / 9 : 4 / 3
+  const tall = !!model.screen?.px_width && model.screen.px_width / (model.screen.px_height ?? 1) === 1.6
+  const ratio = tall ? 1.6 : [4.3, 7, 10, 10.1, 15.6, 21.5].includes(inches) ? 16 / 9 : 4 / 3
   const ph = (inches * 25.4) / Math.hypot(ratio, 1)
   const k = Math.min(1, (w * 0.92) / (ph * ratio), (h * 0.86) / ph)
   const a = { w: ph * ratio * k, h: ph * k }
@@ -126,15 +129,8 @@ function flush(s: Scene) {
   )
 }
 
-const cmtX: Template = (s) =>
-  s.param<string>('bezel', 'framed') === 'glass' ? flush(s) : framed(s, { frame: '#292B2E', rim: 4.4 })
-
-const cmt: Template = (s) => framed(s, { frame: '#3B3E42', rim: 3, step: 4.6 })
-const ip: Template = (s) => framed(s, { frame: CHARCOAL, rim: 3, r: 5 })
-const ie: Template = (s) => framed(s, { frame: '#313438', rim: 3, step: 2.6 })
-
-/** Metal front of the XE series: flat aluminium and a broad black band around the picture. */
-const xe: Template = (s) => {
+/** Metal front: flat aluminium and a broad black band around the picture. */
+function metal(s: Scene) {
   const { w, h } = s
   const a = picture(s)
   const g = grow(a, 6)
@@ -148,6 +144,21 @@ const xe: Template = (s) => {
     panelLamp(s)
   )
 }
+
+const cmtX: Template = (s) => {
+  const bezel = s.param<string>('bezel', 'framed')
+  if (bezel === 'glass') return flush(s)
+  return bezel === 'metal' ? metal(s) : framed(s, { frame: '#292B2E', rim: 4.4 })
+}
+
+const cmt: Template = (s) =>
+  s.param<string>('bezel', 'framed') === 'metal' ? metal(s) : framed(s, { frame: '#3B3E42', rim: 3, step: 4.6 })
+const ip: Template = (s) => framed(s, { frame: CHARCOAL, rim: 3, r: 5 })
+const ie: Template = (s) => framed(s, { frame: '#313438', rim: 3, step: 2.6 })
+
+/** Only the 15 inch XE has a metal case; the smaller ones are plastic. */
+const xe: Template = (s) =>
+  s.param<string>('bezel', 'metal') === 'metal' ? metal(s) : framed(s, { frame: '#313438', rim: 3, step: 2.6 })
 
 /** Older metal front of the eMT series: a chamfer leads from the frame down to the glass. */
 const emt: Template = (s) => {
@@ -278,7 +289,16 @@ const headless: Template = ({ w, h, model, lamps, param }) => {
           label(w / 2, 27 + i * 20, `LAN ${i + 1}`, { size: 2.3, color: INK, anchor: 'middle' }) +
           rj45((w - 16) / 2, 28.4 + i * 20, { w: 16, h: 13.6, link: lamps.link }),
       ) +
-      label(w / 2, h - 38, 'COM1', { size: 2.3, color: INK, anchor: 'middle' }) +
+      (portCount(model, 'usb_a') ? usb(w / 2 - 6.6, 67.6, 'a') : '') +
+      (param('hdmi', false)
+        ? label(w / 2, 77.6, 'HDMI', { size: 2, color: INK, anchor: 'middle' }) + hdmi(w / 2 - 7.5, 78.4)
+        : '') +
+      (portCount(model, 'micro_sd') ? cardSlot(w / 2 - 6, 86, { w: 12, h: 2.4 }) : '') +
+      label(w / 2, h - 38, portCount(model, 'rs485') ? 'COM1-3' : 'COM1', {
+        size: 2.3,
+        color: INK,
+        anchor: 'middle',
+      }) +
       terminals((w - 21) / 2, h - 36.6, 4, { pitch: 5.25, height: 8.4, type: 'plug', color: '#3F8F55' }) +
       terminals((w - 21) / 2, h - 16, 3, {
         pitch: 7,

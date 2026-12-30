@@ -51,6 +51,8 @@ pub fn all() -> Vec<Arc<dyn Driver>> {
         Arc::new(modbus_maps::MapDriver(&modbus_maps::FBS)),
         Arc::new(mqtt::NodeDriver),
         Arc::new(mqtt::TasmotaDriver),
+        Arc::new(mqtt::Zigbee2MqttDriver::default()),
+        Arc::new(mqtt::ZigbeeDeviceDriver),
         Arc::new(tasmota::TasmotaDriver),
         Arc::new(esphome::EsphomeDriver),
         Arc::new(shelly::ShellyDriver),

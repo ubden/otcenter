@@ -1,7 +1,7 @@
 use std::{
     ops::Deref,
     path::{Path, PathBuf},
-    sync::{Arc, Mutex},
+    sync::{Arc, Mutex, Weak},
     time::Duration,
 };
 
@@ -13,6 +13,7 @@ use tokio::sync::broadcast;
 use crate::{
     auth::LoginGuard,
     cards::{CardAccess, Cards},
+    copies::{Copies, Helper},
     demo::Demo,
     error::{ApiError, ApiResult},
     jobs::Jobs,
@@ -23,6 +24,7 @@ use crate::{
     network::Network,
     pins::Pins,
     screens::Screens,
+    update::{UpdateAccess, Updates},
 };
 
 /// A driver and where it finds its device.
@@ -46,29 +48,25 @@ pub struct Inner {
     pub jobs: Jobs,
     pub cards: Cards,
     pub loads: Loads,
+    pub copies: Copies,
     pub archives: Archives,
     pub network: Network,
     pub screens: Screens,
     pub pins: Pins,
+    pub updates: Updates,
+}
+
+/// The way to memory cards, with the program for them that the environment may name.
+pub fn chosen_cards() -> CardAccess {
+    CardAccess {
+        tool: std::env::var_os("OTC_CARD_TOOL").map(Into::into),
+        ..CardAccess::default()
+    }
 }
 
 /// The archive in the backup folder; the same one for as long as the folder stays the same.
 #[derive(Default)]
 pub struct Archives(Mutex<Option<(String, Archive)>>);
-
-impl Archives {
-    pub fn get(&self, dir: &str) -> Archive {
-        let mut current = self.0.lock().unwrap();
-        match &*current {
-            Some((d, archive)) if d == dir => archive.clone(),
-            _ => {
-                let archive = Archive::new(Path::new(dir));
-                *current = Some((dir.into(), archive.clone()));
-                archive
-            }
-        }
-    }
-}
 
 /// Shared state of the running server.
 #[derive(Clone)]
@@ -82,12 +80,10 @@ impl Deref for App {
 }
 
 impl App {
+    /// Never asks GitHub for new versions, and neither does [`App::open_with`]: tests and
+    /// commands use these. The server itself is opened with [`App::open_from`].
     pub async fn open(config: Config) -> Result<Self, Box<dyn std::error::Error>> {
-        let cards = CardAccess {
-            tool: std::env::var_os("OTC_CARD_TOOL").map(Into::into),
-            trial_only: false,
-        };
-        Self::open_with(config, cards).await
+        Self::open_with(config, chosen_cards()).await
     }
 
     /// Like [`App::open`], with another way to memory cards.
@@ -95,13 +91,37 @@ impl App {
         config: Config,
         cards: CardAccess,
     ) -> Result<Self, Box<dyn std::error::Error>> {
+        Self::open_from(config, cards, UpdateAccess::nowhere()).await
+    }
+
+    /// Like [`App::open_with`], with a place where releases are.
+    pub async fn open_from(
+        config: Config,
+        cards: CardAccess,
+        updates: UpdateAccess,
+    ) -> Result<Self, Box<dyn std::error::Error>> {
         let dir = config.dir;
         std::fs::create_dir_all(&dir)
             .map_err(|e| format!("cannot use the data folder {}: {e}", dir.display()))?;
+        // The database comes last: when this program has raised it, an earlier one cannot read
+        // it any more. Whatever can fail has to fail before that.
+        let vault = Vault::open(&dir)?;
+        let library = Library::load()?;
+        let db = Db::open(&dir.join("otcenter.db"))?;
+        match db.kept() {
+            Some(Ok(copy)) => tracing::info!(
+                "the database has a new format now; as it was before it lies in {}",
+                copy.display()
+            ),
+            Some(Err(e)) => tracing::error!(
+                "the database has a new format now, and it could not be copied before: {e}"
+            ),
+            None => {}
+        }
         Ok(Self(Arc::new(Inner {
-            db: Db::open(&dir.join("otcenter.db"))?,
-            vault: Vault::open(&dir)?,
-            library: Library::load()?,
+            db,
+            vault,
+            library,
             dir,
             live: broadcast::channel(1024).0,
             monitor: Monitor::default(),
@@ -110,15 +130,52 @@ impl App {
             jobs: Jobs::default(),
             cards: Cards::new(cards),
             loads: Loads::new(config.loads),
+            copies: Copies::default(),
             archives: Archives::default(),
             network: Network::default(),
             screens: Screens::default(),
             pins: Pins::default(),
+            updates: Updates::new(updates),
         })))
+    }
+
+    /// The app that something outside of it remembers, unless it has ended.
+    pub fn again(weak: &Weak<Inner>) -> Option<Self> {
+        weak.upgrade().map(Self)
+    }
+
+    pub fn archive_in(&self, dir: &str) -> Archive {
+        let mut current = self.archives.0.lock().unwrap();
+        match &*current {
+            Some((d, archive)) if d == dir => archive.clone(),
+            _ => {
+                let helper = Arc::new(Helper(Arc::downgrade(&self.0)));
+                let archive = Archive::new(Path::new(dir)).with_rescue(helper);
+                *current = Some((dir.into(), archive.clone()));
+                archive
+            }
+        }
     }
 
     /// Starts background work: the demo plant when it was chosen, then monitoring.
     pub async fn start(&self) {
+        self.settle().await;
+        if let Err(e) = crate::update::look_back(self).await {
+            tracing::error!("cannot tell how the last update went: {e}");
+        }
+        tokio::spawn(crate::monitor::run(self.clone()));
+        tokio::spawn(crate::schedule::run(self.clone()));
+        tokio::spawn(crate::copies::run(self.clone()));
+        tokio::spawn(crate::panel_data::run(self.clone()));
+        tokio::spawn(crate::watcher::run(self.clone()));
+        tokio::spawn(crate::network::run(self.clone()));
+        tokio::spawn(crate::screens::run(self.clone()));
+        tokio::spawn(crate::update::run(self.clone()));
+    }
+
+    /// Brings the work into order that the database knows of, at the start and after a
+    /// restore.
+    pub async fn settle(&self) {
         if let Err(e) = self.db.run(|c| close_interrupted_jobs(c)).await {
             tracing::error!("cannot close interrupted jobs: {e}");
         }
@@ -133,11 +190,21 @@ impl App {
             crate::demo::resume(self).await;
         }
         tokio::spawn(crate::cards::recover(self.clone()));
-        tokio::spawn(crate::monitor::run(self.clone()));
-        tokio::spawn(crate::schedule::run(self.clone()));
-        tokio::spawn(crate::watcher::run(self.clone()));
-        tokio::spawn(crate::network::run(self.clone()));
-        tokio::spawn(crate::screens::run(self.clone()));
+    }
+
+    /// At the end of the server: tells running work to stop and waits for what ends soon.
+    /// The rest is found again at the next start. The second copy goes on there where it was,
+    /// and a load that has not restarted the board has changed nothing.
+    pub async fn stop(&self) {
+        self.copies.restores.stop();
+        self.copies.pause();
+        while self.copies.restores.is_running()
+            || self.copies.is_at_work()
+            || crate::cards::is_stopping(self)
+            || self.jobs.is_restarting()
+        {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
     }
 
     pub fn publish(&self, message: Live) {

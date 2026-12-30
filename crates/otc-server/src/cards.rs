@@ -4,6 +4,8 @@
 //! An image carries the id of the job that made it, so that a server that was interrupted
 //! knows its own leftovers.
 
+#[cfg(windows)]
+mod helper;
 mod tool;
 
 use std::{
@@ -414,6 +416,10 @@ async fn approve(
     input: &CardWriteInput,
     job: &Job,
 ) -> ApiResult<Approved> {
+    // Its card carries the safety program as well.
+    if app.library.is_failsafe(&d.model_id) {
+        return Err(ApiError::conflict("card_failsafe"));
+    }
     check_words(d, image, usual_content(&app.library, &d.model_id), input)?;
     let token = Token::parse(&input.token)?;
     let Some(record) = files.record(&image.id)? else {
@@ -685,6 +691,16 @@ pub async fn stop(app: &App, job_id: &str, actor: &str) -> ApiResult<()> {
         .await?;
     app.cards.stop.lock().unwrap().notify_one();
     Ok(())
+}
+
+/// At the end of the server: whether a copy still has to stop, after telling it so. A card
+/// that is being written goes on without us, and [`recover`] finds out how it ended.
+pub fn is_stopping(app: &App) -> bool {
+    let job = app.jobs.get(SLOT).filter(|j| !CardWork::of(j).touched);
+    if job.is_some() {
+        app.cards.stop.lock().unwrap().notify_one();
+    }
+    job.is_some()
 }
 
 /// Receives an image that was made with another program.

@@ -12,6 +12,7 @@ use tokio::{sync::watch, task::JoinSet, time::Instant};
 
 use super::{
     fetch::fetch,
+    form::{Hash, Id, One, Whole, parse},
     image::{NodeProgram, chip_number, header, is_image},
     state::NodeState,
 };
@@ -50,11 +51,21 @@ pub enum LoadTrouble {
     Deaf,
     /// Refuses `cmd/confirm`.
     Disowns,
+    /// Has no time for `cmd/confirm`, because somebody else sends too many wrong ones.
+    Flooded,
+    /// Has no time for `cmd/restart`, for the same reason.
+    Swamped,
+    /// Cannot read the number of its last job any more.
+    Forgets,
+    /// Cannot write a program into its flash memory.
+    Worn,
 }
 
 #[derive(Deserialize)]
 pub(super) struct LoadCommand {
-    pub id: String,
+    #[serde(rename = "v")]
+    _v: One,
+    pub id: Id,
     job: String,
     sig: String,
 }
@@ -66,11 +77,14 @@ struct Job {
     chip: String,
     project: String,
     version: String,
-    size: u64,
-    sha256: String,
+    /// The board reads the program's own value from the file; here only the form counts.
+    #[serde(rename = "elf")]
+    _elf: Hash,
+    size: Whole,
+    sha256: Hash,
     url: String,
-    until: i64,
-    n: u64,
+    until: Whole,
+    n: Whole,
 }
 
 pub(super) fn reply(id: &str, state: &str) -> Value {
@@ -93,7 +107,7 @@ enum Stage {
 
 struct Load {
     id: String,
-    until: i64,
+    until: u64,
     size: u64,
     stage: Stage,
     /// The last answer, for a command that arrives twice.
@@ -107,19 +121,21 @@ pub(super) struct Bay(Option<Load>);
 impl Bay {
     /// Answers `cmd/load`.
     pub fn take(&mut self, state: &mut NodeState, name: &str, command: &LoadCommand) -> Value {
-        if let Some(load) = self.0.as_ref().filter(|l| l.id == command.id) {
+        let id = &command.id.0;
+        let same = |l: &&Load| l.id == *id && (l.is_fetching() || !is_over(state, l.until));
+        if let Some(load) = self.0.as_ref().filter(same) {
             return load.said.clone();
         }
         let (job, trust) = match self.checked(state, name, command) {
             Ok(accepted) => accepted,
-            Err(why) => return refusal(&command.id, "refused", why),
+            Err(why) => return refusal(id, "refused", why),
         };
-        state.taken = job.n;
-        let said = reply(&command.id, "accepted");
+        state.taken = job.n.0;
+        let said = reply(id, "accepted");
         self.0 = Some(Load {
-            id: command.id.clone(),
-            until: job.until,
-            size: job.size,
+            id: id.clone(),
+            until: job.until.0,
+            size: job.size.0,
             stage: Stage::begin(state, job, trust.certificate),
             said: said.clone(),
         });
@@ -136,25 +152,27 @@ impl Bay {
         if let LoadTrouble::Refuses(why) = state.loading {
             return Err(why);
         }
-        let fetching = |l: &Load| matches!(l.stage, Stage::Fetching { .. });
-        if self.0.as_ref().is_some_and(fetching) || !state.confirmed {
+        if self.is_fetching() || !state.confirmed {
             return Err("busy");
         }
-        let trust = state.trust.clone().ok_or("signature")?;
-        let sig = BASE64_STANDARD.decode(&command.sig);
-        UnparsedPublicKey::new(&ECDSA_P256_SHA256_ASN1, &trust.key)
-            .verify(command.job.as_bytes(), &sig.map_err(|_| "signature")?)
-            .map_err(|_| "signature")?;
-        let job: Job = serde_json::from_str(&command.job).map_err(|_| "signature")?;
+        if state.loading == LoadTrouble::Forgets {
+            return Err("storage");
+        }
+        let trust = signed(state, &command.job, &command.sig)?;
+        let job: Job = parse(command.job.as_bytes()).ok_or("signature")?;
         match () {
             () if job.device != name || job.mac != state.mac => Err("device"),
             () if job.chip != state.chip => Err("chip"),
-            () if is_over(state, job.until) => Err("expired"),
-            () if job.n <= state.taken => Err("replayed"),
-            () if job.size == 0 => Err("size"),
-            () if job.size > state.room => Err("space"),
+            () if is_over(state, job.until.0) => Err("expired"),
+            () if job.n.0 <= state.taken => Err("replayed"),
+            () if job.size.0 == 0 => Err("size"),
+            () if job.size.0 > state.room => Err("space"),
             () => Ok((job, trust)),
         }
+    }
+
+    fn is_fetching(&self) -> bool {
+        self.0.as_ref().is_some_and(Load::is_fetching)
     }
 
     /// What there is to say about the running load.
@@ -190,30 +208,70 @@ impl Bay {
         Some(load.said.clone())
     }
 
-    /// Answers `cmd/restart` with the program that is to start.
+    /// Answers `cmd/restart` with the program that is to start. Nothing changes before the
+    /// signature was found right.
     pub fn release(
         &mut self,
         state: &NodeState,
+        name: &str,
         load: &str,
+        sig: &str,
     ) -> Result<Option<NodeProgram>, &'static str> {
-        match self.0.take() {
-            Some(Load {
-                id,
-                until,
-                stage: Stage::Ready(program),
-                ..
-            }) if id == load => {
-                if is_over(state, until) {
-                    return Err("expired");
-                }
-                Ok(program)
-            }
-            other => {
-                self.0 = other;
-                Err("load")
-            }
+        let ready = |l: &&Load| l.id == load && !l.is_fetching();
+        let until = self.0.as_ref().filter(ready).ok_or("load")?.until;
+        if state.loading == LoadTrouble::Swamped {
+            return Err("busy");
+        }
+        signed(state, &word(state, name, "restart"), sig)?;
+        match self.0.take().map(|l| l.stage) {
+            Some(Stage::Ready(program)) if !is_over(state, until) => Ok(program),
+            _ => Err("expired"),
         }
     }
+
+    /// Whether `cmd/confirm` may be carried out.
+    pub fn may_confirm(
+        &self,
+        state: &NodeState,
+        name: &str,
+        elf: &str,
+        sig: &str,
+    ) -> Result<(), &'static str> {
+        if elf != state.elf || state.loading == LoadTrouble::Disowns {
+            return Err("load");
+        }
+        if self.is_fetching() || state.loading == LoadTrouble::Flooded {
+            return Err("busy");
+        }
+        if state.loading == LoadTrouble::Forgets {
+            return Err("storage");
+        }
+        let text = format!("{} {elf}", word(state, name, "confirm"));
+        signed(state, &text, sig).map(drop)
+    }
+}
+
+impl Load {
+    fn is_fetching(&self) -> bool {
+        matches!(self.stage, Stage::Fetching { .. })
+    }
+}
+
+/// The beginning of what is signed for a command without a job. The number is that of the last
+/// job this board has accepted, so a recorded signature is worth nothing after the next one.
+fn word(state: &NodeState, name: &str, what: &str) -> String {
+    let mac = state.mac.to_lowercase();
+    format!("otc1 {what} {name} {mac} {}", state.taken)
+}
+
+/// What the board trusts, when the signature belongs to exactly this text.
+fn signed(state: &NodeState, text: &str, sig: &str) -> Result<NodeTrust, &'static str> {
+    let trust = state.trust.clone().ok_or("signature")?;
+    let sig = BASE64_STANDARD.decode(sig).map_err(|_| "signature")?;
+    UnparsedPublicKey::new(&ECDSA_P256_SHA256_ASN1, &trust.key)
+        .verify(text.as_bytes(), &sig)
+        .map_err(|_| "signature")?;
+    Ok(trust)
 }
 
 impl Stage {
@@ -224,11 +282,12 @@ impl Stage {
         match state.loading {
             LoadTrouble::Pretends => work.spawn(async { Ok(None) }),
             LoadTrouble::Stalls => {
-                sender.send_replace(job.size / 2);
+                sender.send_replace(job.size.0 / 2);
                 work.spawn(std::future::pending())
             }
+            LoadTrouble::Worn => work.spawn(async { Err("storage") }),
             _ => work.spawn(async move {
-                let file = fetch(&job.url, &certificate, job.size, sender).await?;
+                let file = fetch(&job.url, &certificate, job.size.0, sender).await?;
                 examine(&file, job, chip, revision).map(Some)
             }),
         };
@@ -241,12 +300,12 @@ impl Stage {
 }
 
 /// Whether the time is up; a board without a clock takes nothing.
-fn is_over(state: &NodeState, until: i64) -> bool {
+fn is_over(state: &NodeState, until: u64) -> bool {
     let now = SystemTime::now().duration_since(UNIX_EPOCH);
-    let now = now.map_or(i64::MAX, |d| d.as_secs() as i64);
+    let now = now.map_or(u64::MAX, |d| d.as_secs());
     state
         .clock
-        .is_none_or(|ahead| now.saturating_add(ahead) >= until)
+        .is_none_or(|ahead| now.saturating_add_signed(ahead) >= until)
 }
 
 /// Whether the file is the one of the job and made for this chip.
@@ -257,7 +316,7 @@ fn examine(
     revision: Option<u16>,
 ) -> Result<NodeProgram, &'static str> {
     let sha256 = sha256_hex(file);
-    if sha256 != job.sha256 {
+    if sha256 != job.sha256.0 {
         return Err("hash");
     }
     if chip == "esp8266" {

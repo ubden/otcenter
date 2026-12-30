@@ -149,16 +149,29 @@ async fn health_of_a_pi() {
         state.failed_services.push("press-line.service".into());
     }
     let (_, codes) = read().await;
-    assert_eq!(
-        codes,
-        [
-            "linux.disk",
-            "linux.read_only",
-            "linux.failed_services",
-            "linux.clock",
-            "linux.restart"
-        ]
-    );
+    let expected = [
+        "linux.disk./",
+        "linux.read_only",
+        "linux.failed_services.press-line.service",
+        "linux.clock",
+        "linux.restart",
+    ];
+    assert_eq!(codes, expected);
+
+    // What does not answer any more is not over.
+    {
+        let mut state = sim.device.state();
+        state
+            .absent_programs
+            .extend(["df", "systemctl", "timedatectl", "vcgencmd"]);
+        state.root_read_only = false;
+    }
+    let (report, codes) = read().await;
+    assert!(!codes.iter().any(|c| expected[..4].contains(&c.as_str())));
+    for code in [expected[0], expected[2], expected[3], "pi.throttled"] {
+        assert!(report.leaves_open(code), "{code}");
+    }
+    assert!(!report.leaves_open("linux.read_only"));
 }
 
 #[tokio::test]

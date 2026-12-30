@@ -184,7 +184,7 @@ async fn half_a_file_is_never_a_backup() {
             let r = capture(&SCHNEIDER, &ep).await;
             let is_right = match trouble {
                 Trouble::Short | Trouble::Busy => matches!(r, Err(DriverError::Precondition(_))),
-                Trouble::Cut | Trouble::Unasked => matches!(r, Err(DriverError::Protocol(_))),
+                Trouble::Unasked => matches!(r, Err(DriverError::Protocol(_))),
                 _ => matches!(r, Err(DriverError::Io(_))),
             };
             assert!(is_right, "{trouble:?} {r:?}");
@@ -278,4 +278,68 @@ async fn another_service_on_the_port_is_no_file_server() {
         let got = server.await.unwrap();
         assert!(!got.contains("USER"), "{got:?}");
     }
+}
+
+#[tokio::test]
+async fn not_now_is_not_a_missing_right() {
+    // RFC 959: a code that begins with 4 is temporary.
+    for (sim, ep, driver) in [
+        (plain_modicon().await, SCHNEIDER),
+        (start(FtpDevice::nj501()).await, QUICK_OMRON),
+    ]
+    .map(|((sim, ep), driver)| (sim, ep, driver))
+    {
+        sim.device.state().trouble = Trouble::BusyFolder;
+        for r in [
+            capture(&driver, &ep).await.map(drop),
+            driver.fingerprint(&ep).await.map(drop),
+        ] {
+            assert!(
+                matches!(&r, Err(DriverError::Precondition(text)) if text.contains("450")),
+                "{r:?}"
+            );
+        }
+    }
+}
+
+#[tokio::test]
+async fn a_checksum_that_cannot_be_read_now_is_no_change() {
+    let (sim, ep) = plain_modicon().await;
+    let first = SCHNEIDER.fingerprint(&ep).await.unwrap();
+    for trouble in [Trouble::Busy, Trouble::Short] {
+        sim.device.state().trouble = trouble;
+        let r = SCHNEIDER.fingerprint(&ep).await;
+        assert!(matches!(r, Err(DriverError::Precondition(_))), "{r:?}");
+    }
+    sim.device.state().trouble = Trouble::None;
+    assert_eq!(first, SCHNEIDER.fingerprint(&ep).await.unwrap());
+}
+
+#[tokio::test]
+async fn a_growing_backup_is_noticed_without_sizes_in_the_list() {
+    let (sim, ep) = start(FtpDevice::nj501()).await;
+    {
+        let mut state = sim.device.state();
+        state.list_form = ListForm::Other;
+        state.growing.insert("/MEMCARD1/NJBackup.dat".into());
+    }
+    let r = capture(&QUICK_OMRON, &ep).await;
+    assert!(matches!(r, Err(DriverError::Precondition(_))), "{r:?}");
+    assert_eq!(count(&sim, "RETR"), 0);
+    // At rest it can be read in the same way.
+    sim.device.state().growing.clear();
+    let backup = capture(&QUICK_OMRON, &ep).await.unwrap();
+    assert_eq!(backup.artifacts.len(), 3);
+}
+
+#[tokio::test]
+async fn an_empty_file_is_no_backup() {
+    let (sim, ep) = start(FtpDevice::nj501()).await;
+    sim.device.edit_file("/MEMCARD1/NJBackup.dat", b"");
+    let r = capture(&QUICK_OMRON, &ep).await;
+    assert!(matches!(r, Err(DriverError::Precondition(_))), "{r:?}");
+    let (sim, ep) = plain_modicon().await;
+    sim.device.edit_file("/usr/App/Application.app", b"");
+    let r = capture(&SCHNEIDER, &ep).await;
+    assert!(matches!(r, Err(DriverError::Precondition(_))), "{r:?}");
 }

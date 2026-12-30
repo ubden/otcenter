@@ -37,9 +37,11 @@ const MID = '#5B6268'
 const LIGHT = '#D3D8DA'
 const INK = '#EEF2F4'
 const TEAL = '#00A0A0'
+/** Yellow parts of the fail-safe types. */
+const SAFE = '#F2C500'
 
 /** Colour display of the S7-1500: status bar, CPU name and four menu tiles. */
-function cpuDisplay(x: number, y: number, w: number, h: number, name: string, lamps: Lamps) {
+function cpuDisplay(x: number, y: number, w: number, h: number, name: string, lamps: Lamps, safe = false) {
   const lit = lamps.power
   const bar = lamps.error ? '#D6342B' : lamps.stop || lamps.warning ? '#E0A100' : TEAL
   return (
@@ -59,7 +61,8 @@ function cpuDisplay(x: number, y: number, w: number, h: number, name: string, la
         }) +
         each(4, (i) =>
           box(x + w * (0.05 + i * 0.235), y + h * 0.62, w * 0.19, h * 0.24, { fill: i ? '#35505E' : TEAL, r: 0.4 }),
-        )
+        ) +
+        (safe ? box(x, y + h * 0.91, w, h * 0.09, { fill: SAFE }) : '')
       : '')
   )
 }
@@ -131,14 +134,13 @@ const s71500: Template = (s) => {
       const step = (cpu - 8) / 3
       return (
         led(5.5 + i * step, 9, lit, color, { w: 2.6, h: 1.5 }) +
-        label(5.5 + i * step - 1.3, 13.4, name, { size: narrow ? 1.7 : 2.1, color: INK, max: step - 1 })
+        label(5.5 + i * step - 1.3, 13.4, name, { size: narrow ? 1.5 : 2.1, color: INK, max: step - (narrow ? 2 : 1) })
       )
     }) +
-    cpuDisplay(dx, 17, dw, dh, model.name, lamps) +
+    cpuDisplay(dx, 17, dw, dh, model.name, lamps, /\d[TH]?F/.test(short)) +
     keys +
     door +
-    label(cpu / 2, h - 3, short, { size: narrow ? 3 : 3.8, color: INK, anchor: 'middle', weight: 600, max: cpu - 5 }) +
-    (/\dH?F|F-/.test(short) ? box(3, h - 7.4, cpu - 6, 1.2, { fill: '#F2C500' }) : '')
+    label(cpu / 2, h - 3, short, { size: narrow ? 3 : 3.8, color: INK, anchor: 'middle', weight: 600, max: cpu - 5 })
 
   const io = param('onboardIo', false)
     ? each(2, (i) => {
@@ -146,7 +148,7 @@ const s71500: Template = (s) => {
         const mw = (w - 35) / 2
         return (
           housing(x, 0, mw, h, DARK) +
-          label(x + mw / 2, 9, i ? 'DI 32 / DQ 32' : 'AI 5 / AQ 2', {
+          label(x + mw / 2, 9, param<string[]>('blocks', ['AI 5 / AQ 2', 'DI 32 / DQ 32'])[i] ?? '', {
             size: 2.6,
             color: INK,
             anchor: 'middle',
@@ -215,7 +217,8 @@ const s71200: Template = ({ w, h, model, lamps, param }) => {
       h: 1.5,
       color: '#333B41',
     }) +
-    cover(bx, 27.5, board.w, board.h, '#E5E8EA', 1.4) +
+    (param('failsafe', false) ? each(2, (i) => box(i ? w - 2 : 0, 38, 2, 24, { fill: SAFE, r: 0.3 })) : '') +
+    cover(bx, 27.5, board.w, board.h - 2, '#E5E8EA', 1.4) +
     box(bx + 4, 33, board.w - 8, 8, { fill: '#C4CACD', r: 0.8 }) +
     label(bx + board.w / 2, 38.4, 'SB', { size: 3.4, color: '#7B858B', anchor: 'middle', weight: 600 }) +
     vents(bx + 6, 52, board.w - 12, 14, 5, { color: '#6C767C' }) +
@@ -251,7 +254,7 @@ const s71200g2: Template = ({ w, h, model, lamps, param }) => {
     cover(3, 13, w - 6, 21, '#4A5157') +
     label(7, 21, 'S7-1200 G2', { size: 3.6, color: INK, weight: 600 }) +
     label(7, 27.5, model.name, { size: 3.2, color: INK, max: w - 14 }) +
-    (param('failsafe', false) ? box(3, 30.6, w - 6, 2, { fill: '#F2C500' }) : '') +
+    (param('failsafe', false) ? box(3, 30.6, w - 6, 2, { fill: SAFE }) : '') +
     ledColumn(7.5, 42, 6.4, statusLeds(['RUN/STOP', 'ERROR', 'MAINT'], lamps), {
       size: 2.2,
       w: 3,
@@ -283,134 +286,212 @@ const s71200g2: Template = ({ w, h, model, lamps, param }) => {
   )
 }
 
+/** Lens windows without a lamp behind them. */
+const BLANK = '#2A3034'
+
+/** Lamps in fixed places from top to bottom; a place without a lamp stays a dark window. */
+function ladder(x: number, y: number, pitch: number, places: string[][], leds: string[], lamps: Lamps, left = false) {
+  return places
+    .map((names, i) => {
+      const name = names.find((n) => leds.includes(n))
+      const cy = y + i * pitch
+      return name
+        ? ledColumn(x, cy, 0, statusLeds([name], lamps), {
+            size: 1.9,
+            w: 2.2,
+            h: 1.5,
+            color: INK,
+            side: left ? 'left' : 'right',
+          })
+        : box(x - 1.1, cy - 0.75, 2.2, 1.5, { fill: BLANK, r: 0.3 })
+    })
+    .join('')
+}
+
+/** Upright memory card slot with its ejector and the mode switch below it. */
+function cardAndSwitch(x: number, y: number, slot: number, switchY: number, lamps: Lamps) {
+  return (
+    cardSlot(x, y, { w: slot, h: 3.4, vertical: true }) +
+    box(x + 0.4, y + slot + 0.4, 2.6, 3.4, { fill: TEAL, r: 0.3, stroke: '#000000', sw: 0.2 }) +
+    label(x + 5, y + slot + 3, 'PUSH', { size: 1.8, color: INK }) +
+    slider(x - 0.4, switchY, 4.2, 9.6, lamps.run ? 0 : 0.5) +
+    ['RUN', 'STOP', 'MRES'].map((t, i) => label(x + 5, switchY + 2.5 + i * 3.1, t, { size: 1.9, color: INK })).join('')
+  )
+}
+
+/** 24 V plug at the bottom left of the S7-300 CPUs. */
+const s7300Plug = (x: number, y: number) =>
+  terminals(x, y, 4, { pitch: 5, height: 9.4, type: 'plug', color: '#1D2225' }) +
+  label(x + 21, y + 2.6, 'L+', { size: 1.9, color: INK }) +
+  label(x + 21, y + 5.7, 'X20', { size: 1.9, color: INK }) +
+  label(x + 21, y + 8.8, 'M', { size: 1.9, color: INK })
+
+/** Upright 9 or 15-pin socket in its frame. */
+const upright = (x: number, y: number, length: number, name: string, nameY: number, pins = 9) =>
+  box(x - 0.9, y - 1.2, 13.2, length + 2.4, { fill: DARKER, r: 0.8 }) +
+  dsub(x, y, pins, { vertical: true, length }) +
+  label(x + 5.7, nameY, name, { size: 2, color: INK, anchor: 'middle', max: 15 })
+
 const s7300: Template = ({ w, h, model, lamps, param }) => {
   const compact = param('compact', false)
   const cpu = compact ? 40 : w
-  const leds = param<string[]>('leds', ['SF', 'DC5V', 'FRCE', 'RUN', 'STOP'])
+  const leds = param<string[]>('leds', ['SF', 'MAINT', 'DC5V', 'FRCE', 'RUN', 'STOP'])
   const pn = portCount(model, 'ethernet')
   const dp = portCount(model, 'profibus')
+  const ptp = portCount(model, 'rs422')
   const wide = cpu > 60
-  const pitch = Math.min(4.3, 30 / leds.length)
+  const cut = 58.6
+  const low = [['MAINT'], ['DC5V'], ['FRCE'], ['RUN'], ['STOP']]
+  const names = model.ports.filter((p) => p.kind !== 'micro_sd').map((p) => p.label)
   const base =
     housing(0, 0, cpu, h, MID) +
-    box(1.5, 1.5, cpu - 3, 7, { fill: LIGHT, r: 0.5 }) +
-    label(cpu / 2, 6.4, model.name.replace(/^CPU\s*/, 'CPU '), {
-      size: 3.2,
-      anchor: 'middle',
-      color: '#262D32',
-      weight: 700,
-      max: cpu - 6,
-    }) +
-    recess(3, 10.5, wide ? 34 : cpu - 6, 33, '#3A4045') +
-    ledColumn(6.5, 14, pitch, statusLeds(leds, lamps), { size: 2.4, w: 2.8, h: 1.7, color: INK }) +
-    cardSlot(wide ? 44 : 6, wide ? 20 : 46.5, { w: 26, h: 3 }) +
-    disc(wide ? 74 : 35.5, wide ? 21.5 : 48, 1.4, { fill: '#D7DCDF', stroke: '#000000', sw: 0.2 }) +
-    label(wide ? 44 : 6, wide ? 27 : 53, 'MMC', { size: 2, color: INK }) +
-    slider(wide ? 44 : 17, wide ? 33 : 52, 14, 3.4, lamps.run ? 0 : 0.5) +
-    label(wide ? 60 : 33, wide ? 35.8 : 54.8, wide ? 'RUN STOP MRES' : 'R S M', { size: 1.9, color: INK })
-  const ports = wide
-    ? recess(3, 48, w - 6, 60, '#3A4045') +
-      dsub(9, 58) +
-      label(9, 55.6, 'X1 MPI/DP', { size: 2.4, color: INK }) +
-      dsub(9, 84) +
-      label(9, 81.6, 'X2 DP', { size: 2.4, color: INK }) +
-      each(
-        pn,
-        (i) =>
-          rj45(60 + i * 20, 62, { link: lamps.link, w: 16, h: 14 }) +
-          label(60 + i * 20, 59.6, `X3 P${i + 1}`, { size: 2.4, color: INK }),
-      ) +
-      vents(60, 88, w - 72, 14, 5)
-    : dsub(4.5, 60, 9, { length: 31 }) +
-      label(4.5, 58.8, dp || !pn ? 'X1 MPI' : 'X1 MPI/DP', { size: 2.1, color: INK }) +
-      (dp ? dsub(4.5, 82, 9, { length: 31 }) + label(4.5, 80.8, 'X2 DP', { size: 2.1, color: INK }) : '') +
-      each(
-        pn,
-        (i) =>
-          rj45(4.5 + i * 16.5, 82, { link: lamps.link }) +
-          label(4.5 + i * 16.5, 80.8, `X2 P${i + 1}`, { size: 2.1, color: INK }),
-      ) +
-      (!dp && !pn ? cover(3, 78, cpu - 6, 22, '#6B7379') : '')
-  const power = group(
-    (cpu - 26) / 2,
-    110,
-    terminals(0, 0, 5, { pitch: 5.2, height: 9, color: '#23282C', names: ['L+', 'M', 'L+', 'M', '⏚'], nameColor: INK }),
-  )
-  const io = compact
-    ? each(
-        2,
-        (i) =>
-          housing(40 + i * 40, 0, 40, h, MID) +
-          box(41.5 + i * 40, 1.5, 37, 7, { fill: LIGHT, r: 0.5 }) +
-          label(60 + i * 40, 6.4, i ? 'DI 24 / DO 16' : 'AI 5 / AO 2', {
-            size: 2.6,
-            anchor: 'middle',
-            color: '#262D32',
-          }) +
-          each(16, (k) => led(45 + i * 40, 15 + k * 6, false, 'green', { r: 0.75 })) +
-          cover(50 + i * 40, 11, 27, 104, '#6B7379') +
-          box(53 + i * 40, 15, 21, 96, { fill: '#E9ECEC', r: 0.4 }) +
-          each(20, (k) => line(53 + i * 40, 19.4 + k * 4.7, 74 + i * 40, 19.4 + k * 4.7, '#8E989E', 0.2)),
+    box(0.8, cut, cpu - 1.6, h - cut - 1, { fill: DARK, r: 0.6 }) +
+    seam(0.6, cut, cpu - 0.6, cut) +
+    label(3, 5, model.name, { size: 2.7, color: INK, weight: 600, max: cpu - 6 }) +
+    (wide
+      ? ladder(12, 11, 4, [['BF1'], ['BF2'], ['BF3'], [], [], [], [], []], leds, lamps) +
+        ladder(49, 11, 4, [['SF'], [], ...low], leds, lamps) +
+        cardAndSwitch(65, 8, 27, 45, lamps) +
+        label(86, 13, 'S7-300', { size: 4.4, color: INK, weight: 600 })
+      : ladder(6, 9.6, 3.7, [['SF'], ['BF', 'BF1'], ['BF2'], [], ...low], leds, lamps) +
+        cardAndSwitch(20.5, 7.6, 27.6, 45.6, lamps) +
+        label(27.4, 12, 'S7-300', { size: 2.6, color: INK, max: 11 }))
+
+  // Two sockets one above the other with their port lamps in the strip on top.
+  const net = (x: number, y: number, k: number) =>
+    each(pn, (i) => rj45(x, y + i * (k * 0.88 + 1.4), { w: k, h: k * 0.88, link: lamps.link })) +
+    each(pn, (i) => label(x - 1, y + 6 + i * (k * 0.88 + 1.4), `P${i + 1}`, { size: 1.9, color: INK, anchor: 'end' }))
+  const portLamps = (x: number, y: number, name: string) =>
+    each(
+      pn,
+      (i) =>
+        led(x, y + i * 3.6, lamps.link, 'green', { w: 2.2, h: 1.4, name: `${name} P${i + 1}` }) +
+        label(x + 2.2, y + 0.7 + i * 3.6, `${name} P${i + 1} R`, { size: 1.8, color: INK }),
+    )
+  const lower = wide
+    ? box(6, cut + 6, 72, h - cut - 10, { fill: '#343A3F', r: 0.8 }) +
+      upright(10, 76, 27, names[0] ?? '', 106.4) +
+      upright(27, 76, 27, names[1] ?? '', 106.4) +
+      net(55, 77, 15) +
+      label(62.5, 108, 'X3 PN (LAN)', { size: 2, color: INK, anchor: 'middle' }) +
+      portLamps(54, 68, 'X3') +
+      s7300Plug(10, 109) +
+      box(84, 70, 28, 14, { fill: '#525A60', r: 0.6 }) +
+      label(86, 76, 'MAC ADD.', { size: 2, color: INK }) +
+      vents(84, 92, 28, 18, 6)
+    : pn
+      ? portLamps(5, cut + 4, 'X2') +
+        box(24, cut + 2.6, 12, 8, { fill: '#525A60', r: 0.5 }) +
+        label(25.2, cut + 7.6, 'MAC', { size: 2, color: INK }) +
+        net(9.4, 74.6, 13) +
+        label(9.4, 103, 'X2 PN', { size: 2, color: INK }) +
+        upright(26.4, 75, 27, names[0] ?? '', 106.6) +
+        s7300Plug(5, 111.4)
+      : upright(4.4, 74, 27, names[0] ?? '', cut + 11.4) +
+        (dp || ptp
+          ? upright(21.4, ptp ? 71 : 74, ptp ? 32 : 27, names[1] ?? '', ptp ? 69 : cut + 11.4, ptp ? 15 : 9)
+          : '') +
+        s7300Plug(4.4, 109)
+
+  // The label strip on the door of the wide fail-safe CPU is yellow.
+  const safe = wide && param('failsafe', false) ? box(1.6, 66, 3.4, 46, { fill: SAFE, r: 0.4 }) : ''
+
+  // Every connector block of 40 mm has a labelled door between two rows of lamps.
+  const blocks = param<string[]>('blocks', [])
+  const io = blocks
+    .map((text, i) => {
+      const x = 40 + i * 40
+      const rows = (cx: number) =>
+        each(9, (k) => box(cx, 15 + k * 4.6, 1.5, 2.6, { fill: '#8E989E', r: 0.3 })) +
+        each(9, (k) => box(cx, 67 + k * 4.6, 1.5, 2.6, { fill: '#8E989E', r: 0.3 }))
+      return (
+        housing(x, 0, 40, h, MID) +
+        cover(x + 8, 1.4, 25, h - 2.8, '#6B7379') +
+        box(x + 13, 16, 14.6, 88, { fill: '#E9ECEC', r: 0.4 }) +
+        each(12, (k) => line(x + 13, 16 + k * 8 * 0.916, x + 27.6, 16 + k * 8 * 0.916, '#8E989E', 0.25)) +
+        rows(x + 3.6) +
+        (i || blocks.length > 1 ? rows(x + 35) : '') +
+        label(x + 20.3, 9, text, { size: 2.3, anchor: 'middle', color: INK, max: 23 }) +
+        label(x + 20.3, 112, `X1${i + 1}`, { size: 2.6, anchor: 'middle', color: INK })
       )
-    : ''
-  return base + ports + power + io
+    })
+    .join('')
+  return base + safe + lower + io
 }
 
 const s7400: Template = ({ w, h, model, lamps, param }) => {
   const leds = param<string[]>('leds', ['INTF', 'EXTF', 'FRCE', 'RUN', 'STOP'])
   const wide = w > 30
   const pn = portCount(model, 'ethernet')
+  const dp = portCount(model, 'profibus')
   const modules = param('modules', 0)
-  const half = Math.ceil(leds.length / 2)
-  const columns = wide ? [leds.slice(0, half), leds.slice(half)] : [leds]
-  const x = wide ? 9.5 : 1
-  return (
-    housing(0, 0, w, h, '#666E74') +
-    screw(w / 2, 6, 2.4) +
-    screw(w / 2, h - 6, 2.4) +
-    box(2, 12, w - 4, 15, { fill: LIGHT, r: 0.5 }) +
-    label(w / 2, 18.4, model.name, { size: 3.4, anchor: 'middle', weight: 700, max: w - 6 }) +
-    label(w / 2, 24, model.order_code ?? '', { size: 2.2, anchor: 'middle', color: '#4A535A', max: w - 6 }) +
-    recess(2, 30, w - 4, 44, '#3A4045') +
-    columns
-      .map((names, i) =>
-        ledColumn(5.5 + i * (w / 2 - 1), 35, 40 / Math.max(half, wide ? 1 : leds.length), statusLeds(names, lamps), {
-          size: 2.3,
-          w: 2.6,
-          h: 1.6,
-          color: INK,
-        }),
-      )
-      .join('') +
-    cardSlot(wide ? 8 : 5, 80, { w: 32, h: 4, vertical: true }) +
-    dial(wide ? 32 : 17, 92, 4.4, lamps.run ? -40 : 0) +
-    label(wide ? 32 : 17, 101, 'RUN STOP', { size: 1.8, anchor: 'middle', color: INK }) +
-    dsub(x + (wide ? 8 : 5), 120, 9, { vertical: true, length: 31 }) +
-    label(w / 2, 117.6, 'X1', { size: 2.6, anchor: 'middle', color: INK }) +
-    (portCount(model, 'profibus')
-      ? dsub(x + (wide ? 8 : 5), 162, 9, { vertical: true, length: 31 }) +
-        label(w / 2, 159.6, 'X2', { size: 2.6, anchor: 'middle', color: INK })
-      : '') +
+  const pair = param('redundant', false)
+  const cut = 130
+  const name = (kind: string) => model.ports.find((p) => p.kind === kind)?.label ?? ''
+  const socket = (x: number, y: number, text: string) =>
+    box(x - 1.6, y - 6, 15.6, 40.6, { fill: '#454C52', r: 0.8 }) +
+    dsub(x, y, 9, { vertical: true, length: 28 }) +
+    label(x + 6, y - 2, text, { size: 2, color: INK, anchor: 'middle', max: 14.6 })
+  const net = (x: number, y: number) =>
     each(
       pn,
       (i) =>
-        rj45(wide ? 18 : 6, (portCount(model, 'profibus') ? 200 : 162) + i * 16, { link: lamps.link }) +
-        label(wide ? 34 : 6, (portCount(model, 'profibus') ? 208 : 170) + i * 16, wide ? `X5 P${i + 1}` : '', {
-          size: 2.3,
-          color: INK,
-        }),
-    ) +
-    each(modules, (i) => {
-      const y = 236 + i * 20
-      return (
-        cover(4, y, w - 8, 17, '#525A60') +
-        (param('redundant', false)
-          ? each(2, (k) => disc(w / 2 - 6 + k * 12, y + 8, 3.4, { fill: '#0B0E10', stroke: '#6FB7E8', sw: 0.8 }))
-          : screw(8, y + 8.5, 1.5) + screw(w - 8, y + 8.5, 1.5)) +
-        label(w / 2, y + 15.4, `IF${i + 1}`, { size: 2.1, anchor: 'middle', color: INK })
-      )
-    }) +
-    (modules ? '' : cover(4, 214, w - 8, 56, '#5C646A'))
+        led(x + 1, y - 3.4 + i * 23, lamps.link, 'green', { w: 2, h: 1.3, name: `X5 P${i + 1} LINK` }) +
+        led(x + 4.4, y - 3.4 + i * 23, false, 'yellow', { w: 2, h: 1.3 }) +
+        label(x + 6.6, y - 2.6 + i * 23, `X5 P${i + 1}`, { size: 2, color: INK, max: 9 }) +
+        rj45(x, y + i * 23, { link: lamps.link, h: 13.6 }),
+    )
+  const bay = (x: number, y: number, bw: number, bh: number, i: number) =>
+    cover(x, y, bw, bh, '#525A60', 0.8) +
+    (pair
+      ? each(2, (k) => disc(x + bw / 2, y + 5.4 + k * 6.4, 2.3, { fill: '#0B0E10', stroke: '#6FB7E8', sw: 0.7 }))
+      : screw(x + bw / 2, y + 5, 1.6) + screw(x + bw / 2, y + bh - 5, 1.6)) +
+    label(x + bw / 2, pair ? y - 1.4 : y + bh / 2 + 1, `IF${i + 1}`, { size: 2.3, anchor: 'middle', color: INK })
+  const top = [
+    ['INTF'],
+    ['EXTF'],
+    ['BUS1F'],
+    pair ? [] : ['BUS2F', 'BUS5F'],
+    ['IFM1F'],
+    ['IFM2F'],
+    ['FRCE'],
+    ['MAINT'],
+    ['RUN'],
+    ['STOP'],
+  ]
+  const side = [['REDF'], [], ['BUS2F'], ['BUS5F'], [], [], [], ['MSTR'], ['RACK0'], ['RACK1']]
+  return (
+    housing(0, 0, w, h, '#666E74') +
+    box(1, cut, w - 2, h - cut - 1, { fill: '#50585E', r: 0.6 }) +
+    seam(0.6, cut, w - 0.6, cut) +
+    label(2.4, 7, model.name, { size: 3, color: INK, weight: 700, max: w - 5 }) +
+    screw(w / 2, 14, 2.4) +
+    label(2.4, 23, (model.order_code ?? '').replace(/^6ES7/, ''), { size: 2.3, color: INK, max: w - 5 }) +
+    recess(1.6, 28, w - 3.2, 62, '#3A4045') +
+    ladder(13.4, 34, 5.6, top, leds, lamps, true) +
+    (pair
+      ? ladder(wide ? 34 : 22, 34, 5.6, side, leds, lamps)
+      : wide
+        ? each(10, (i) => box(39, 33.2 + i * 5.6, 2.2, 1.5, { fill: BLANK, r: 0.3 }))
+        : '') +
+    cardSlot(pair ? 22 : 17.4, 31, { w: 54, h: 4, vertical: true }) +
+    slider(8, 111, 4.6, 14, lamps.run ? 0 : 0.5) +
+    ['RUN', 'STOP', 'MRES'].map((t, i) => label(14, 114.6 + i * 4.2, t, { size: 2.1, color: INK, max: 9 })).join('') +
+    socket(pair ? 8 : 6.4, 148, name('mpi')) +
+    (dp ? (pair ? socket(30, 148, name('profibus')) : socket(6.4, 210, name('profibus'))) : '') +
+    (pn ? net(pair ? 29.5 : 5.4, 207) : '') +
+    (pair
+      ? each(
+          2,
+          (i) =>
+            led(5, 190 + i * 4, false, 'green', { w: 2, h: 1.3, name: `LINK${i + 1} OK` }) +
+            label(7, 190.8 + i * 4, `LINK${i + 1} OK`, { size: 2, color: INK }),
+        ) + each(2, (i) => bay(9, 205 + i * 24, 13, 17, i))
+      : each(modules, (i) => bay(28, 134 + i * 69, 17, 64, i))) +
+    label(4, 262, 'EXT.-BATT.', { size: 2, color: INK, max: w - 8 }) +
+    disc(8, 268, 3, { fill: '#8C959B', stroke: '#000000', sw: 0.25 }) +
+    disc(8, 268, 1.5, { fill: '#0C0F11' }) +
+    screw(w / 2, h - 7, 2.4)
   )
 }
 
@@ -551,7 +632,7 @@ const et200sp: Template = ({ w, h, model, lamps, param }) => {
     label(58.5, 11, 'PWR', { size: 2, color: INK }) +
     label(6, 24, model.name, { size: 4.6, color: INK, weight: 600, max: w * 0.56 }) +
     label(6, 30.4, 'ET 200SP', { size: 3.4, color: '#B9C1C6' }) +
-    box(6, 34, 34, 8, { fill: LIGHT, r: 0.6 }) +
+    box(6, 34, 34, 8, { fill: param('failsafe', false) ? SAFE : LIGHT, r: 0.6 }) +
     label(8, 39.4, model.order_code ?? '', { size: 2.3, color: '#262D32', max: 30 }) +
     cover(4, 50, 40, 58, '#4A5157') +
     label(7, 56, 'BusAdapter', { size: 2.4, color: INK }) +

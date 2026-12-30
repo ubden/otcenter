@@ -53,6 +53,7 @@ Bütün önyüz ölçüleri [B].
 
 - `kp300`: gövde açık gridir. Ekran tek renktir; yeşil zemin çizilebilir, arka ışık beyaz, kırmızı, yeşil ve sarı da olur [B]. Ok tuşları artı düzeninde x 68–92, y 18–44. Sağ sütunda ESC y 54, ACK (sarı) y 68, ENTER (yeşil) y 83. TAB, DEL, HELP gridir [G].
 - `kp400`: sayı tuşları 3 x 4, x 10–36, y 65–94. Ok tuşları artı düzeninde, ortası x 57, y 75. Çift ok sütunu x 72–80, y 68–82. Sağ sütun x 82–91, y 65–94: en altta ENTER (yeşil), üstünde ACK (sarı). Alt sırada x 40–75, y 87–94 dört sistem tuşu [G]. Toplam 8 F tuşu ve 26 sistem tuşu [B].
+- KTP600 mono PN, color PN ve color DP ile KTP1000 PN ve DP: önyüz ve ölçü aynıdır, ölçü çizimleri tek tek okundu [B]. Mono tipte ekran tek renktir.
 - Alttan görünüş, KTP400 mono [G]: RJ45 x 22–34, ortada iki kıskaç oluğu x 41–54, topraklama vidası x 60, iki uçlu besleme fişi x 68–78. DP tiplerinde RJ45 yerine 9 uçlu Sub-D ve arkada DIP anahtarı bulunur [B].
 
 ## siemens-basic-panels-2
@@ -147,6 +148,14 @@ Bütün önyüz ölçüleri [B].
 - KP8 ve KP8F (`columns: 2, rows: 4`) [G]: sütunlar x 21–47 ve 52–78, sıralar y 15–87 arasında eşit aralıklı. İki tipin önyüzü aynıdır.
 - Tuş yüzeyi LED'i [B]: kırmızı, mavi, yeşil, sarı, beyaz. Yanarken bütün yüz o renkle dolar: `#D8232A`, `#2C6FBF`, `#3BA55C`, `#E5B33B`, `#F5F6F6`.
 - Arka yüz, KP8 [G]: açık gri. Üstte x 33–60, y 17–25 arası siyah klemens (besleme ve giriş/çıkış). Altta y 76–90 arası yan yana iki RJ45.
+
+## siemens-panels-70
+
+- Yerler 09/2007 kılavuzunun ölçü çiziminden ve önyüz resminden okundu [G]; tuş adları ve sayıları [B].
+- Gövde açık gri, sağda ve solda koyu yan şerit. Yazı `SIMATIC PANEL`. Tek renk, sarı yeşil karakter ekranı.
+- OP 73: 153 x 83 x 28 [B], yatık. Ekran x 24–106 mm, y 22–47 mm. Altında F1–F4, LED'siz. Sağda 2 x 4 sistem tuşu: ◀ ▶, ▲ ESC, ▼ ACK, SHIFT ENTER.
+- OP 77A ve OP 77B: 150 x 186 x 38,5 [B], dik; önyüzleri aynıdır. Ekran x 23–127 mm, y 24–66 mm. F1–F4 LED'siz, K1–K4 LED'li. Sağda iki LED: ileti göstergesi ve `HELP`. Altta 3 x 4 sayı tuşu ve 11 denetim tuşu.
+- LED'ler hep sönük çizilir; durumları okunmaz. MMC yuvası OP 77B'nin yan yüzündedir, önden görünmez [B].
 
 ## siemens-panels-170
 

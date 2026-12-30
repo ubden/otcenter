@@ -18,10 +18,10 @@ const oneOf = {
   access: ['automatic', 'bridge', 'assisted', 'none'],
   evidence: ['unverified', 'documented', 'simulated', 'field_verified'],
   method: ['vnc', 'web', 'vendor_tool', 'none'],
-  driver: ['s7', 'siemens-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ftp', 'ping', 'tcp', 'otc-node',
+  driver: ['s7', 'siemens-web', 'slmp', 'fins', 'cip', 'umas', 'modbus', 'fatek', 'xgt', 'ping', 'tcp', 'otc-node',
     'tasmota-mqtt', 'tasmota', 'esphome', 'shelly', 'raspberry', 'node-red', 'schneider-m2x1', 'schneider-m221',
     'delta-dvp', 'weintek', 'fatek-fbs',
-    'schneider-ftp', 'omron-ftp', 'hmi-ftp'],
+    'schneider-ftp', 'omron-ftp', 'hmi-ftp', 'zigbee2mqtt', 'zigbee-device'],
   place: ['panel', 'project', 'computer'],
   port: ['ethernet', 'fiber', 'rs232', 'rs485', 'rs422', 'usb_a', 'usb_b', 'usb_mini', 'usb_micro', 'usb_c', 'sd',
     'micro_sd', 'cf', 'can', 'profibus', 'mpi', 'expansion', 'audio', 'hdmi'],
@@ -35,7 +35,7 @@ const keys = {
   screen: ['method', 'port', 'max_clients', 'evidence', 'setup', 'password', 'licence', 'note'],
   setup: ['place', 'title', 'steps', 'evidence', 'source'],
   model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'chip',
-    'memory', 'radio', 'pins', 'io', 'drawing', 'note'],
+    'memory', 'radio', 'pins', 'io', 'failsafe', 'drawing', 'note'],
   io: ['start', 'count'],
   pin: ['number', 'name', 'kind', 'address', 'functions', 'caution', 'x', 'y'],
 }
@@ -164,6 +164,12 @@ for (const file of files) {
       }
       if (m.drawing?.template !== f.id.replaceAll('.', '-')) at(m.id, `template must be "${f.id.replaceAll('.', '-')}"`)
       text(m.note, `${m.id}.note`)
+      // The program refuses to write to these, so the mark may not be missing or be left behind.
+      const named = data.vendor.id === 'siemens' && f.class === 'plc' && /^CPU (\d+(SP )?H?T?F|4\d\d-\dH)/.test(m.name)
+      const told = /safety program/i.test(m.note?.en ?? '')
+      if ('failsafe' in m && m.failsafe !== true) at(m.id, 'failsafe is true or left out')
+      if (!m.failsafe && (named || (told && f.class !== 'safety_plc'))) at(m.id, 'a fail-safe controller needs "failsafe": true')
+      if (m.failsafe && !told) at(m.id, 'the note has to say that the safety program is not written')
     }
   }
 }

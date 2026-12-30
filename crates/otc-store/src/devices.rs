@@ -37,6 +37,11 @@ impl Device {
         let own = self.program.as_ref().map(|p| p.driver.as_str());
         own.or(self.driver.as_deref())
     }
+
+    /// The settings of that driver.
+    pub fn program_options(&self) -> &BTreeMap<String, String> {
+        self.program.as_ref().map_or(&self.options, |p| &p.options)
+    }
 }
 
 /// A second way into a device, only for its program: some controllers show their state over

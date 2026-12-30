@@ -67,6 +67,7 @@ async fn every_reason_of_the_contract_has_its_own_words() {
         ("download", Refusal::Download),
         ("busy", Refusal::Busy),
         ("load", Refusal::Load),
+        ("storage", Refusal::Storage),
         ("moonphase", Refusal::Unknown),
     ] {
         plant.node.set(|s| s.loading = LoadTrouble::Refuses(why));
@@ -187,15 +188,195 @@ async fn a_board_that_does_not_come_back_as_it_should() {
             long,
             Failed::NotConfirmed(Refusal::Load),
         ),
+        (
+            LoadTrouble::Forgets,
+            long,
+            Failed::NotConfirmed(Refusal::Storage),
+        ),
     ] {
         let state = NodeState::filling();
         let file = file_for("esp32s3");
         let plant = Plant::on_trial(state, file, Delivery::Whole, trial).await;
-        plant.node.set(|s| s.loading = trouble);
+        // This one takes the job and has forgotten its number afterwards.
+        let later = trouble == LoadTrouble::Forgets;
+        plant
+            .node
+            .set(|s| s.loading = if later { LoadTrouble::None } else { trouble });
         let restarted = restarted(&plant).await;
+        plant.node.set(|s| s.loading = trouble);
         assert_eq!(finish(restarted).await, Err(why), "{trouble:?}");
         assert!(!(plant.runs().0 == "1.5.0" && plant.runs().1));
     }
+}
+
+/// Somebody floods the board with wrong words, and it has no time for the right one.
+#[tokio::test]
+async fn a_board_that_is_busy_is_asked_again_to_confirm() {
+    let plant = Plant::filling().await;
+    let restarted = ready(&plant).await.restart(&permit()).await.unwrap();
+    plant.node.set(|s| s.loading = LoadTrouble::Flooded);
+    let relief = async {
+        let confirmations = || {
+            let sent = published(&plant.broker).into_iter();
+            sent.filter(|(topic, _)| topic.ends_with("/cmd/confirm"))
+                .count()
+        };
+        until(|| confirmations() >= 2).await;
+        assert!(!plant.runs().1);
+        plant.node.set(|s| s.loading = LoadTrouble::None);
+    };
+    let (done, ()) = tokio::join!(finish(restarted), relief);
+    assert_eq!(done, Ok(()));
+}
+
+/// The order would be of no use to us, but to somebody who sets back the clock of the board.
+#[tokio::test]
+async fn after_the_time_of_the_job_the_order_is_not_even_sent() {
+    let plant = Plant::filling().await;
+    let board = running(&plant.endpoint()).await.unwrap();
+    let mut job = plant.job();
+    job.until = in_seconds(3);
+    let order = plant.sign(job);
+    let ready = offer(&plant, &plant.loader(), &order, &board).await;
+    let ready = ready.map_err(|e| format!("{e:?}")).unwrap();
+    pause(3100).await;
+    let stopped = ready.restart(&permit()).await.err().unwrap();
+    assert_eq!(stopped, Stopped::TooLate);
+    is_untouched(&plant, &stopped);
+    assert!(orders(&plant).is_empty());
+}
+
+/// What was sent to the board as `cmd/restart`.
+fn orders(plant: &Plant) -> Vec<String> {
+    let sent = published(&plant.broker).into_iter();
+    sent.filter(|(topic, _)| topic.ends_with("/cmd/restart"))
+        .map(|(_, payload)| payload)
+        .collect()
+}
+
+/// Somebody else in the network answers instead of the board.
+fn forge(plant: &Plant, order: &str, why: &str) {
+    let order: serde_json::Value = serde_json::from_str(order).unwrap();
+    let id = order["id"].as_str().unwrap();
+    let reply = serde_json::json!({ "v": 1, "id": id, "state": "refused", "why": why });
+    let topic = format!("otc/v1/dolum-1/reply/{id}");
+    plant.broker.publish(&topic, reply.to_string(), false);
+}
+
+#[tokio::test]
+async fn a_board_that_is_busy_is_asked_again_to_restart() {
+    let plant = Plant::filling().await;
+    let ready = ready(&plant).await;
+    plant.node.set(|s| s.loading = LoadTrouble::Swamped);
+    let relief = async {
+        until(|| orders(&plant).len() == 1).await;
+        pause(100).await;
+        assert_eq!(plant.runs().0, "1.4.0");
+        plant.node.set(|s| s.loading = LoadTrouble::None);
+    };
+    let permit = permit();
+    let (restarted, ()) = tokio::join!(ready.restart(&permit), relief);
+    assert_eq!(finish(restarted.unwrap()).await, Ok(()));
+    let orders = orders(&plant);
+    assert_eq!(orders.len(), 2);
+    assert_eq!(orders[0], orders[1]);
+}
+
+/// The order is known to everybody in the network now, and the board still has the program.
+#[tokio::test]
+async fn a_board_that_never_took_the_order_is_not_called_unchanged() {
+    for forged in [None, Some("load"), Some("expired")] {
+        let plant = Plant::filling().await;
+        let board = running(&plant.endpoint()).await.unwrap();
+        let ready = offer(&plant, &hasty(&plant), &plant.order(), &board).await;
+        plant.node.set(|s| s.loading = LoadTrouble::Swamped);
+        let lie = async {
+            until(|| orders(&plant).len() == 1).await;
+            if let Some(why) = forged {
+                forge(&plant, &orders(&plant)[0], why);
+            }
+        };
+        let permit = permit();
+        let (restarted, ()) = tokio::join!(ready.ok().unwrap().restart(&permit), lie);
+        let failed = finish(restarted.unwrap()).await.unwrap_err();
+        let Failed::NotTaken { minutes } = failed else {
+            panic!("{failed:?}");
+        };
+        assert!((1..=60).contains(&minutes), "{minutes}");
+        let text = failed.text();
+        assert!(text.tr.contains(&format!("{minutes} dakika")));
+        assert!(text.en.contains(&format!("{minutes} minutes")));
+
+        // It is true: whoever has recorded the order can still use it.
+        assert_eq!(plant.runs().0, "1.4.0");
+        plant.node.set(|s| s.loading = LoadTrouble::None);
+        let topic = "otc/v1/dolum-1/cmd/restart";
+        plant
+            .broker
+            .publish(topic, orders(&plant)[0].clone(), false);
+        until(|| plant.runs().0 == "1.5.0").await;
+    }
+}
+
+#[tokio::test]
+async fn an_order_that_is_held_back_is_not_forgotten() {
+    for blinks in [false, true] {
+        let plant = Plant::filling().await;
+        let board = running(&plant.endpoint()).await.unwrap();
+        let ready = offer(&plant, &hasty(&plant), &plant.order(), &board).await;
+        plant.node.set(|s| s.trouble = NodeTrouble::Mute);
+        let restarted = ready.ok().unwrap().restart(&permit()).await.unwrap();
+        // Losing the connection is no restart: what waits in the board goes on waiting.
+        if blinks {
+            let status = "otc/v1/dolum-1/status";
+            let was = plant.broker.retained(status).unwrap();
+            let gone = r#"{"v":1,"online":false}"#;
+            plant.broker.publish(status, gone, true);
+            plant.broker.publish(status, was, true);
+        }
+        let failed = finish(restarted).await.unwrap_err();
+        assert!(matches!(failed, Failed::NotTaken { .. }), "{failed:?}");
+    }
+}
+
+/// A refusal costs its writer nothing. The board itself follows the order a moment later.
+#[tokio::test]
+async fn a_refusal_is_not_believed_when_the_board_restarts() {
+    let plant = Plant::filling().await;
+    let ready = ready(&plant).await;
+    plant.node.set(|s| s.trouble = NodeTrouble::Mute);
+    let lie = async {
+        until(|| orders(&plant).len() == 1).await;
+        pause(100).await;
+        let order = orders(&plant)[0].clone();
+        forge(&plant, &order, "load");
+        pause(100).await;
+        plant.node.set(|s| s.trouble = NodeTrouble::None);
+        let topic = "otc/v1/dolum-1/cmd/restart";
+        plant.broker.publish(topic, order, false);
+    };
+    let permit = permit();
+    let (restarted, ()) = tokio::join!(ready.restart(&permit), lie);
+    assert_eq!(finish(restarted.unwrap()).await, Ok(()));
+}
+
+/// But the refusal of a board that has nothing to start is the end, and nothing has changed.
+#[tokio::test]
+async fn a_board_that_has_lost_the_program_refuses_for_good() {
+    let mut plant = Plant::filling().await;
+    let ready = ready(&plant).await;
+    plant.node.unplug();
+    let says = |word: &str| {
+        let status = plant.broker.retained("otc/v1/dolum-1/status").unwrap();
+        String::from_utf8(status).unwrap().contains(word)
+    };
+    until(|| says(r#""online":false"#)).await;
+    plant.node.plug_in();
+    until(|| says(r#""online":true"#)).await;
+    let stopped = ready.restart(&permit()).await.err().unwrap();
+    assert_eq!(stopped, Stopped::Refused(Refusal::Load));
+    is_untouched(&plant, &stopped);
+    assert_eq!(orders(&plant).len(), 1);
 }
 
 #[tokio::test]

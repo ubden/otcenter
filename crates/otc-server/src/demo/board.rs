@@ -10,6 +10,7 @@ use crate::{
     error::{ApiError, ApiResult},
     history::Original,
     load::JobKey,
+    network::{self, Certificate},
 };
 
 const FILE: &str = "dolum-olcum.bin";
@@ -90,23 +91,20 @@ async fn store(app: &App, device_id: &str) -> ApiResult<()> {
 }
 
 /// Tells the board the key and the certificate of this server, as a person does with a real
-/// one, and again whenever the network access was switched on.
+/// one.
 pub async fn introduce(app: App) {
-    let mut network = app.network.state.subscribe();
-    loop {
-        let certificate = network.borrow_and_update().fingerprint.clone();
-        match (JobKey::of(&app).await, certificate) {
-            (Ok(key), Some(certificate)) => {
-                let key = key.public().to_vec();
-                let trust = NodeTrust { key, certificate };
-                change(&app, |s| s.trust = Some(trust.clone()));
-            }
-            (Err(e), _) => tracing::warn!("the virtual board has no key: {}", e.code),
-            _ => {}
+    let certificate = network::certificate(&app).await;
+    match (JobKey::of(&app).await, certificate) {
+        (Ok(key), Ok((Certificate { fingerprint, .. }, _))) => {
+            let key = key.public().to_vec();
+            let trust = NodeTrust {
+                key,
+                certificate: fingerprint,
+            };
+            change(&app, |s| s.trust = Some(trust.clone()));
         }
-        if network.changed().await.is_err() {
-            return;
-        }
+        (Err(e), _) => tracing::warn!("the virtual board has no key: {}", e.code),
+        (_, Err(e)) => tracing::warn!("the virtual board has no certificate: {e}"),
     }
 }
 

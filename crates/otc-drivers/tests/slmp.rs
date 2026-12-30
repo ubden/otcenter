@@ -165,8 +165,22 @@ async fn reports_errors_as_the_manual_of_the_family_writes_them() {
         first(&h).2,
         "Son kaydedilen hata (29.12.2026 07:15:30): pil"
     );
-    let codes: Vec<_> = h.diagnostics.iter().map(|d| d.code.as_str()).collect();
-    assert_eq!(codes, ["1090H", "1900H", "SM52"]);
+    let codes = |h: &HealthReport| -> Vec<String> {
+        h.diagnostics.iter().map(|d| d.code.clone()).collect()
+    };
+    assert_eq!(codes(&h), ["1090H", "1900H", "SM52"]);
+
+    // Somebody reset the errors. The register keeps the last one, which must not keep the
+    // warning alive.
+    {
+        let mut s = sim.device.state.lock().unwrap();
+        (s.sm[0], s.sm[1], s.sm[52]) = (false, false, false);
+        s.sd[10..26].fill(0);
+    }
+    let h = SlmpDriver.health(&ep).await.unwrap();
+    assert_eq!((h.condition, h.mode), (Condition::Ok, RunMode::Run));
+    assert_eq!(codes(&h), ["SD0 = 1090H"]);
+    assert_eq!(h.diagnostics[0].severity, Severity::Info);
 
     // A time that cannot be one is left out, and a battery that recovered is only a hint.
     let (sim, ep) = tcp(MelsecCpu::r04()).await;

@@ -1,10 +1,12 @@
 import { BadgeCheck, Lock } from 'lucide-react'
 import { memo, useRef } from 'react'
 import { Link } from 'react-router'
+import type { Second } from '../../../api/copied'
 import type { Stream, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { cx } from '../../../ui/base'
 import { useNear } from '../../../ui/near'
+import { SecondSign } from '../../copies/SecondSign'
 import { LoadHere } from '../load/LoadHere'
 import { type Moment, type Places, shortName } from './life'
 import { NatureMark } from './Node'
@@ -37,11 +39,13 @@ interface EntryProps {
   onChoose: (id: string) => void
   /** Begins to load a version into the device, where that is possible at all. */
   onLoad: ((v: Version) => void) | undefined
+  /** Where it lies a second time. */
+  second: Second | null | undefined
 }
 
 /** One version on the line: its point can be chosen for comparing, the rest opens it. */
 export const Entry = memo(function Entry(props: EntryProps) {
-  const { m, places, both, dated, passing, newest, choice, onChoose, onLoad } = props
+  const { m, places, both, dated, passing, newest, choice, onChoose, onLoad, second } = props
   const { v, nature } = m
   const { t, locale, duration, text } = useI18n()
   const author = useAuthor()
@@ -154,6 +158,7 @@ export const Entry = memo(function Entry(props: EntryProps) {
               {m.until && v.stream === 'device' && (
                 <span className="text-ink-3">{t('v_stayed', { t: duration(m.until - v.at) })}</span>
               )}
+              <SecondSign at={second} />
             </span>
             {(v.approved_by || v.protected || m.same || (newest && v.missing.length > 0)) && (
               <span className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px]">

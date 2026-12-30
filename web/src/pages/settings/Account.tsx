@@ -2,7 +2,7 @@ import { type FormEvent, useState } from 'react'
 import { api } from '../../api/client'
 import { useAppState, useChange } from '../../api/queries'
 import { useI18n } from '../../i18n'
-import { Button, ErrorNote, Field } from '../../ui/base'
+import { Button, ErrorNote, Field, Heading } from '../../ui/base'
 import { PasswordInput } from '../../ui/PasswordInput'
 import { initials } from '../../ui/Shell'
 import { useToasts } from '../../ui/Toasts'
@@ -29,43 +29,47 @@ export function Account() {
     })
   }
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-3xl flex-col gap-10">
       {me && (
-        <div className="flex items-center gap-3">
-          <Initials name={initials(me.name)} />
-          <p className="min-w-0">
-            <span className="font-medium">{me.name}</span> <span className="text-ink-3">{me.username}</span>
-            <span className="block text-[13px] text-ink-2">
-              {t(`r_${me.role}`)}: {t(`r_${me.role}_p`)}
-            </span>
-          </p>
+        <div className="flex items-center gap-4 border-y border-line py-5">
+          <Initials name={initials(me.name)} large />
+          <div className="min-w-0">
+            <p className="text-xl leading-snug font-semibold tracking-[-0.01em] break-words">{me.name}</p>
+            <p className="text-ink-2">
+              {me.username} · {t(`r_${me.role}`)}
+            </p>
+            <p className="mt-0.5 max-w-prose text-[13px] text-ink-3">{t(`r_${me.role}_p`)}</p>
+          </div>
         </div>
       )}
-      <form onSubmit={submit} className="flex flex-col gap-4">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t('current_password')}>
-            <PasswordInput
-              autoComplete="current-password"
-              value={current}
-              onChange={(e) => setCurrent(e.target.value)}
-              required
-            />
-          </Field>
-          <Field label={t('new_password')} hint={t('password_rule')}>
-            <PasswordInput
-              autoComplete="new-password"
-              minLength={10}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </Field>
-        </div>
-        <ErrorNote error={change.error} />
-        <Button type="submit" busy={change.isPending} className="self-start">
-          {t('change_password')}
-        </Button>
-      </form>
+      <section>
+        <Heading>{t('change_password')}</Heading>
+        <form onSubmit={submit} className="flex flex-col gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label={t('current_password')}>
+              <PasswordInput
+                autoComplete="current-password"
+                value={current}
+                onChange={(e) => setCurrent(e.target.value)}
+                required
+              />
+            </Field>
+            <Field label={t('new_password')} hint={t('password_rule')}>
+              <PasswordInput
+                autoComplete="new-password"
+                minLength={10}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+            </Field>
+          </div>
+          <ErrorNote error={change.error} />
+          <Button type="submit" busy={change.isPending} className="self-start">
+            {t('change_password')}
+          </Button>
+        </form>
+      </section>
     </div>
   )
 }

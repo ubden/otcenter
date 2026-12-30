@@ -128,7 +128,8 @@ pub struct NodeState {
     pub clock: Option<i64>,
     /// Bytes that are free for a new program.
     pub room: u64,
-    /// `n` of the last job it accepted. Survives a restart, as everything here does.
+    /// `n` of the last job it accepted; the signatures for restart and confirmation name it.
+    /// Survives a restart, as everything here does.
     pub taken: u64,
     /// The program to return to while the new one is not confirmed.
     pub previous: Option<NodeProgram>,

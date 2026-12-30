@@ -45,7 +45,7 @@ Sonuçları:
 
 - Bağlandıktan sonra bir cihazın değeri saatlerce gelmeyebilir. Bu "değer henüz yok" demektir, 0 ya da arıza değildir. Cihazın (ya da `device_options` ile hepsinin) `retain: true` ayarı bunu değiştirir [Ü].
 - `mqtt.force_disable_retain: true` bütün kalıcı bayrakları kapatır [Ü][K]. O zaman bağlanınca hiçbir köprü konusu gelmez. Bazı bulut MQTT hizmetleri de kalıcı ileti saklamaz. Sonuç: "liste gelmedi", "cihaz yok" değil.
-- Z2M, MQTT bağlantısı kopup gelince kalıcı iletilerini yeniden yazar [K, 2.14.2'den beri]. Aynı ileti bir daha gelebilir; olay sayılmaz.
+- Z2M her bağlanıştan 2 saniye sonra kalıcı iletilerini yeniden yazar; `bridge/info` daha önce sunucudan geri gelirse yazmaz [K mqtt.ts]. `retain: true` olan cihazların değerleri de bunların arasındadır. Aynı ileti bir daha gelebilir; olay sayılmaz, cihazın konuştuğunu göstermez ve `last_seen` taşımıyorsa duran bir uyarıyı bitirmez (4.3).
 - **`<ad>` iletisi cihazın konuştuğunu kanıtlamaz.** Z2M açılırken saklı durumu yayınlar (`cache_state_send_on_startup`), `optimistic` açıkken de komuttan sonra cihazdan yanıt beklemeden durum yazar [Ü][K]. Kanıt sırası 4.3'tedir.
 
 ### 2.2 İki yazım biçimi
@@ -69,12 +69,13 @@ Okuyucu ikisini de kabul eder; başka her şey "okunamadı"dır, "offline" deği
 - `cache_state` (varsayılan açık) ile her ileti bilinen bütün değerleri taşır; kapalıysa yalnız gelenleri [Ü]. Sürücü değerleri özellik özellik birleştirir ve her birinin duyulma zamanını ayrı tutar.
 - `advanced.output`: `json` (varsayılan), `attribute` (`<ad>/<özellik>` konuları), `attribute_and_json` [Ü]. **Karar:** `attribute` desteklenmez; ayar `bridge/info` içinden okunur ve nedeni söylenir.
 - `mqtt.include_device_information` açıksa `device` adlı bir nesne eklenir [Ü]; değer değildir. `filtered_attributes`, `debounce`, `throttle` değerleri gizleyebilir ya da geciktirebilir [Ü].
-- **Boş ileti** değer değil silmedir: ad değişince ya da cihaz silinince Z2M eski `<ad>` konusuna boş kalıcı ileti yazar [K bridge.ts].
+- **Boş ileti** değer değil silmedir: ad değişince ya da cihaz silinince Z2M eski `<ad>` konusuna boş kalıcı ileti yazar [K bridge.ts]. Erişilebilirlik açıksa ad değişince eski `<ad>/availability` konusunu da boşaltır, silmede boşaltmaz [K availability.ts].
 
 ### 2.4 Ana konu ve adlar
 
 - Ana konu kurulumdan kuruluma değişir. Belge izin verilen biçimi yazmaz; `/` içerebileceği varsayılır [B].
 - **Arama:** `+/bridge/state` yalnız tek düzeyli ana konuyu bulur. Çok düzeyli ana konu elle girilir. `…/bridge/state` yazan başka yazılım olabilir; bu yüzden ancak `<t>/bridge/info` içinde metin `version` ve nesne `coordinator` görülünce "Zigbee2MQTT" denir. **Karar.**
+- **Aynı cihaz iki ana konunun arkasında görünebilir:** ana konu değişmişse eskisinin kalıcı iletileri sunucuda durur; sunucuya yazabilen biri de listeyi kendi konusuna kopyalayabilir. Hangisinin doğru olduğu iletiden anlaşılmaz. **Karar:** ikisi de ana konusuyla birlikte gösterilir, kişi seçer. Başında ya da sonunda boşluk, içinde görünmeyen karakter olan ana konu kabul edilmez; başka bir konuya benzetilmiş olabilir.
 - Z2M'in ad kuralı [K utils.ts]: boş olamaz; `/` ile başlayıp bitemez; denetim karakteri, `+` ve `#` olamaz; `/` ve rakamla bitemez. Belgeye göre `/left` gibi uç nokta adıyla da bitmez [Ü].
 - **`/`, boşluk ve ASCII dışı harf serbesttir**: `salon/priz 2`, `Kapı_Sensörü`. Var olan `permit.rs` içindeki `is_level()` boşluğu ve `/` işaretini reddeder; bu adlar için ayrı denetim gerekir.
 - Varsayılan ad IEEE adresidir. Koordinatörün adı her zaman `Coordinator`'dır [K].
@@ -128,7 +129,7 @@ Var olan koda etkisi 11. bölümdedir: bugünkü sınırlarla bu iki konu okunam
 
 - **Z2M'in yayından önce çıkardığı üç alan** [K, 2.0.0 ve 2.14.4 aynı]: `advanced.network_key`, `mqtt.password`, `frontend.auth_token`.
 - **Yerinde kalan ve gizli olabilecek alanlar** [K][B]: `mqtt.user`; içine ad ve parola yazılmış `mqtt.server`; bilinmeyen eklenti ayarları. Sertifika **yolları** görünür, içerikleri görünmez.
-- Üst düzeydeki `mqtt.server` da aynı adresi taşır. Adres gösterilmeden önce `://` ile `@` arası çıkarılır.
+- Üst düzeydeki `mqtt.server` da aynı adresi taşır. Adres gösterilmeden önce `://` ile `@` arası çıkarılır; `?` işaretinden sonrası da gizlenir, çünkü orada bir anahtar durabilir.
 - Varsayılan ağ anahtarı herkesçe bilinir (belgede yazılıdır) [Ü]. Anahtar gizlendiği için OTCenter bir kurulumun varsayılanı kullanıp kullanmadığını **bu konudan söyleyemez**; söylemeye çalışmaz.
 
 ### 3.3 Cihaz: `bridge/devices` öğesi
@@ -176,14 +177,16 @@ Var olan koda etkisi 11. bölümdedir: bugünkü sınırlarla bu iki konu okunam
 | `bridge/state` hiç gelmedi | bilinmiyor | kalıcılık kapalı, yetki yok ya da ana konu yanlış olabilir |
 | `restart_required: true` | bilgi | "ayar değişti, yeniden başlatılınca geçerli" |
 | `permit_join: true` | bilgi; beş dakikadan uzun açıksa uyarı | 2.x bir açışta en çok 254 saniye izin verir [K ZH]; 1.x sürekli açık kalabilir |
-| Z2M'in `offline` dediği cihazlar | uyarı, **tek bulgu**: sayı ve ilk birkaç ad | yalnız erişilebilirlik açıksa |
-| `interview_state` `FAILED`, ya da bir saatten uzun `PENDING` / `IN_PROGRESS` | uyarı, tek bulgu | |
+| Z2M'in `offline` dediği cihazlar | uyarı, **her cihaz için ayrı kod** (`zigbee.unreachable.<ieee>`): biri dönerken öbürü gizli kalmasın | yalnız erişilebilirlik açıksa; hakkında ileti gelmeyen cihaz "bakılamadı" sayılır, uyarısı kalkmaz |
+| `interview_state` `FAILED`, ya da bir saatten uzun `PENDING` / `IN_PROGRESS` | uyarı, her cihaz için ayrı kod | süre dolana kadar aynı kodla bilgi: OTCenter yeniden bağlanınca saat baştan başlar, ama takılmış tanıma bitmiş olmaz |
 | `supported: false` cihaz (koordinatör hariç) | bilgi, tek bulgu | |
 | `bridge/health.mqtt.queued` sürekli artıyor | bilgi | [B] |
 
 Eşikler bizim kararımızdır, üretici sınırı değildir. Süreler OTCenter'ın saatiyle, ilk **canlı** görülmeden başlar; `permit_join_end` bizim saatimizle karşılaştırılmaz.
 
-**Kalıcı "online" bugünü kanıtlamaz.** MQTT sunucusu vasiyeti yazamadan kapandıysa eski `online` yıllarca durabilir [B]. **Karar:** kurulum ancak abonelikten **sonra** canlı bir ileti gelirse "çalışıyor" sayılır. En güvenilir işaret `bridge/health`'tir: `config.health.interval` × 2 + 1 dakika içinde gelmeli. O zamana kadar metin "Zigbee2MQTT çevrimiçi yazmış, henüz canlı ileti duyulmadı" olur. 2.5.0'dan eski sürümde bu konu yoktur; orada herhangi bir canlı ileti sayılır, yokluğu bulgu değildir.
+**Kalıcı "online" bugünü kanıtlamaz.** MQTT sunucusu vasiyeti yazamadan kapandıysa eski `online` yıllarca durabilir [B]. **Karar:** kurulum ancak abonelikten **sonra** canlı bir ileti gelirse "çalışıyor" sayılır. En güvenilir işaret `bridge/health`'tir: `config.health.interval` × 2 + 1 dakika içinde gelmeli. Gelmedikçe metin "Zigbee2MQTT çevrimiçi yazmış, ama şu anda canlı ileti duyulmuyor" olur. 2.5.0'dan eski sürümde bu konu yoktur; orada herhangi bir canlı ileti sayılır, yokluğu bulgu değildir. Bir cihazın canlı iletisi de kurulumun çalıştığını gösterir.
+
+Kurulum canlı değilken **cihaz için de hüküm verilmez**: sunucudaki `last_seen` cihazın sabah konuştuğunu söyler, kurulumun öğlen durduğunu söylemez. Süre aşılmışsa giriş ve çıkış değerleri de gösterilmez.
 
 ```json
 {"response_time":1798550400000,"os":{"load_average":[0.1,0.2,0.2],"memory_used_mb":812.4,"memory_percent":20.9},
@@ -197,9 +200,9 @@ Eşikler bizim kararımızdır, üretici sınırı değildir. Süreler OTCenter'
 
 - **Varsayılan kapalıdır** (`availability.enabled: false`) [Ü][K].
 - Etkin cihaz (pille beslenmeyen yönlendirici ya da besleme türü pil dışı bilinen cihaz): 10 dakika sessizlikten sonra Z2M kendisi yoklar, yanıt yoksa `offline`. Edilgen cihaz (pilli ya da bilinmeyen): hiç yoklanmaz, **1500 dakika (25 saat)** sessizlikten sonra `offline` [Ü][K].
-- Cihaz başına `availability: true`, `false` ya da `{"timeout": …}` genel ayarı ezer [Ü]. Yeri: `bridge/info` içinde `config.devices["<ieee>"].availability`; yoksa `config.availability.enabled`. 1.x'te `availability` doğrudan evet/hayır olabilir [B].
+- Cihaz başına `availability: true`, `false` ya da `{"timeout": …}` genel ayarı ezer [Ü]. Yeri: `bridge/info` içinde `config.devices["<ieee>"].availability`; yoksa `config.device_options.availability` (kod sayar, ayar şemasında yazmaz); o da yoksa `config.availability.enabled` [K]. 1.x'te `enabled` yoktur: `availability` evet ya da dolu bir nesneyse açıktır [K 1.42.0]. 1.x'in `advanced.availability_timeout` ayarına bakılmaz; yalnız o varsa erişilebilirlik kapalı sayılır.
 - Koordinatöre ve `disabled` cihazlara yazılmaz [K].
-- Üç tuzak [K]: köprü kapanınca cihazların erişilebilirlik konuları **değişmez**; ayar sonradan kapatılırsa eski kalıcı ileti **kalır**; cihaz silinince de Z2M'in silme kodu bu konuyu temizlemez. Bu yüzden konuya yalnız köprü çevrimiçiyken, ayar o cihaz için açıkken ve ad `bridge/devices` içinde varken bakılır.
+- Üç tuzak [K]: köprü kapanınca cihazların erişilebilirlik konuları **değişmez**; ayar sonradan kapatılırsa eski kalıcı ileti **kalır**; cihaz silinince de kalır (ad değişince temizlenir, 2.3). Bu yüzden konuya yalnız köprü çevrimiçiyken, ayar o cihaz için açıkken ve ad `bridge/devices` içinde varken bakılır.
 
 ### 4.3 Tek cihaz: ne zaman ne denir
 
@@ -208,18 +211,20 @@ Cihazın konuştuğunu gösteren kanıtlar, güçlüden zayıfa:
 1. Erişilebilirlik açık, köprü canlı: `online` / `offline` Z2M'in kararıdır.
 2. `last_seen`: `advanced.last_seen` açıksa durum iletisindedir. Varsayılan `disable`; `ISO_8601` ve `ISO_8601_local` metin, `epoch` milisaniye sayısıdır [Ü]. Z2M bilgisayarının saatiyledir.
 3. `bridge/health.devices["<ieee>"].messages` iki rapor arasında **arttı** ve `process.uptime_sec` geri gitmedi: cihaz bu arada konuştu. Sayaç "son görülme" değişince artar [K eventBus.ts]. Kaydın var olması yetmez: adres değişikliği ya da ayrılma da 0 iletili kayıt açar [K]. `health.reset_on_check` açıksa sayaç her raporda sıfırlanır; o zaman 0'dan büyük olması yeter [K].
-4. Canlı `<ad>` iletisi: yalnız "değer şu anda duyuldu" der (2.1). Köprü `online` olduktan sonraki ilk dakikada gelenler saklı durum sayılır. **Karar.**
+4. Canlı `<ad>` iletisi: yalnız "değer şu anda duyuldu" der (2.1). Köprü `online` olduktan sonraki ilk dakikada gelenler saklı durum sayılır. Z2M bizden hemen önce başlamışsa bunu göremeyiz; bu yüzden aboneliğimizin ilk dakikası da böyle sayılır. **Karar.**
 
 | Durum | Düzey | Metin |
 |---|---|---|
 | MQTT ya da köprü yok | `Contact::WayLost` | "Yol kapalı, cihazın durumu bilinmiyor" |
 | Erişilebilirlik `offline` | bağlantı yok | "Zigbee2MQTT cihaza ulaşamıyor" |
-| Erişilebilirlik kapalı, kanıt 2–4 var | iyi ya da değersiz | son duyulma ve yaşı |
+| `water_leak`, `smoke`, `gas` ya da `carbon_monoxide` doğru | uyarı | "Sensör su algıladı" ve değerin yaşı. Değer bu bağlantıda henüz gelmediyse "bilinmiyor" denir ve eski uyarı durur. "Yok" değeri yalnız sunucuda saklı iletiden ya da Z2M'in açılış dakikasından geliyorsa ve iletide geçerli `last_seen` yoksa cihazın durumu öyle gösterilir, ama duran uyarı bitmez: değer uyarıdan eski olabilir. **Karar.** |
+| Erişilebilirlik kapalı, köprü canlı, kanıt 2–4 var | iyi ya da değersiz | son duyulma ve yaşı |
+| Köprü `online` yazmış ama canlı değil (4.1) | bilinmiyor (`Contact::Kept`) | yalnız son duyulma |
 | Erişilebilirlik kapalı, hiç kanıt yok | bilinmiyor (`Contact::Kept`) | "Listede var, henüz duyulmadı" |
 | Pilli cihaz 25 saatten az sessiz | **bulgu yok** | yalnız yaş |
 | 25 saatten uzun sessiz ve kanıt 2 ya da 3 ile **kanıtlı** | bilgi | "… saattir duyulmadı"; "bozuk" denmez |
 | Yalnız `<ad>` konusu sessiz | bulgu yok | veri taşımayan iletiler `last_seen` kapalıyken yayınlanmaz [K]; sessizlik kanıt değildir |
-| `battery_low: true`, ya da `battery` %10 ve altı | uyarı | değerin yaşıyla |
+| `battery_low: true`, ya da `battery` %10 ve altı | uyarı | değerin yaşıyla; bitmesi için su uyarısındaki kural geçerlidir |
 | Tanıma `FAILED`, `supported: false` | uyarı, bilgi | |
 | `disabled: true` | bilgi | sağlık hükmü yok |
 | Listeden kayboldu | uyarı | "Zigbee2MQTT bu cihazı artık listelemiyor" |
@@ -384,7 +389,7 @@ Ağın çalışmayı sürdürdüğü kaynak koddan çıkarılmıştır, gerçek 
 4. Beklerken köprü `offline` olursa iş hemen biter: "yanıt MQTT sunucusunun izin verdiğinden büyük olabilir".
 5. Kalıcı bayraklı, `transaction` değeri tutmayan ya da biçimi bozuk yanıt sayılmaz.
 6. Base64 tam çözülmeli; ZIP dizini okunmalı, her girişin CRC'si tutmalı; `configuration.yaml` ve `database.db` bulunmalı. Biri olmazsa hiçbir şey saklanmaz. Açılmış toplam boy sınırlıdır; diske bir şey açılmaz.
-7. `coordinator_backup.json` bellekte okunur: `metadata.format`, `metadata.internal.date` ve `coordinator_ieee`. Dosya yoksa, tarihi bir günden eskiyse ya da adresi `bridge/info` ile tutmuyorsa koordinatör yedeği **yok** sayılır. Bu denetim gereklidir: desteklemeyen çubukta klasörde **eski çubuğun dosyası** kalmış olabilir ve Z2M bunu söylemez [K][B]. Adresin bayt sırası doğrulanmadı; iki sıra da kabul edilir.
+7. `coordinator_backup.json` bellekte okunur: `metadata.format`, `metadata.internal.date` ve `coordinator_ieee`. Dosya yoksa, tarihi bir günden eskiyse ya da adresi `bridge/info` ile tutmuyorsa koordinatör yedeği **yok** sayılır. Bu denetim gereklidir: desteklemeyen çubukta klasörde **eski çubuğun dosyası** kalmış olabilir ve Z2M bunu söylemez [K][B]. Adresi Z-Stack okunduğu gibi, Ember bayt sırası ters yazar [K ZH]; ikisi de kabul edilir.
 8. İki yedek hiçbir zaman bayt bayt aynı olmaz: tarih her seferinde yazılır [K ZH], sayaçlar ilerler. Değişiklik ZIP özetiyle değil 3.4'teki parmak iziyle anlaşılır.
 
 | Görülen | Sonuç |
@@ -392,7 +397,7 @@ Ağın çalışmayı sürdürdüğü kaynak koddan çıkarılmıştır, gerçek 
 | Tam ZIP, taze koordinatör yedeği, tür `zstack` ya da `ember` | yedek tam; `restorable` ancak bu durumda doğru |
 | Tam ZIP, koordinatör yedeği yok ya da eski | saklanır; `missing`: "Koordinatör yedeklenemedi. Çubuk bozulursa cihazların yeniden eşleştirilmesi gerekebilir" |
 | `status: error` | hata; Z2M metni temizlenip kısaltılarak gösterilir |
-| 120 saniyede yanıt yok | hata: "yanıt yok; yazma ya da okuma yetkisi eksik olabilir". Mosquitto yetkisiz isteği sessizce atar (9), nedenler ayırt edilemez |
+| 120 saniyede yanıt yok | hata: "yanıt yok; Zigbee2MQTT durmuş ya da yazma yetkisi eksik olabilir". Mosquitto yetkisiz isteği sessizce atar (9), nedenler ayırt edilemez |
 
 **Gizlilik.** Yanıt, ağ anahtarını `<t>/#` okuyabilen **herkese** gösterir. MQTT bağlantısı TLS değilse ağı dinleyen de görür. **Karar:** ilk yedekten önce kullanıcıya söylenir; TLS yoksa sonuçta uyarı durur. Planlı yedek bilinçli açılır.
 
@@ -444,19 +449,13 @@ Git geçmişi şifreli değildir. Asıl ZIP bayt bayt saklanır; çünkü geri y
 **Karar:** metin ZIP'ten **üretilmez**. `bridge/info` ve `bridge/devices` içinden kurulur; Z2M üç sırrı orada zaten çıkarmıştır (3.2). Üstüne:
 
 - `mqtt.user` çıkarılır, `mqtt.server` içindeki ad ve parola silinir;
-- adında `key`, `password`, `token`, `secret`, `pin` ya da `auth` geçen her alanın **değeri** "gizli" yazılır; alan adı kalır ki değişikliğin yeri görülsün. Dosya yolu olan `mqtt.key` de böylece gizlenir, sakıncası yoktur;
+- adında `key`, `passw`, `passphrase`, `pwd`, `token`, `secret`, `pin`, `auth` ya da `credential` geçen, ya da adı `pass` ile biten her alanın **değeri** "gizli" yazılır (`passlist` sır değildir); alan adı kalır ki değişikliğin yeri görülsün. Dosya yolu olan `mqtt.key` de böylece gizlenir, sakıncası yoktur;
 - `config_schema` ve 3.4'te sayılan oynak alanlar yazılmaz;
 - cihaz listesi IEEE'ye göre sıralı, cihaz başına bir satırdır.
 
 Yedeğin tek yerde birleşmesi için ZIP'in sınıfı `SecurityMetadata`, metnin sınıfı `Configuration` olur.
 
-**Bugünkü kod bunu kendiliğinden sağlamaz.** 2026-12-29'da `otc-formats` ile uydurma bir Z2M ZIP'i denendi:
-
-- ZIP olarak tanındı; `database.db`, uzantısı Siemens veri bloğu kaynağıyla aynı olduğu için **açıldı ve içindeki `gpSecurityKey` okunur metne çıktı**.
-- Öteki dosyalar yalnız ad, boy ve CRC ile listelendi.
-- `configuration.yaml` ve `coordinator_backup.json` tek başına verilince **tamamı** okunur metin oldu, anahtarlarla birlikte.
-
-Gereken: Z2M ZIP'i ve bu dosyalar `noderedsecrets` gibi "sır taşır, içeriği gösterilmez" biçimi olarak tanınsın. Tanıma dosya adına değil içeriğe de baksın: ZIP içinde `configuration.yaml` ile `database.db` birlikte; JSON içinde `zigpy/open-coordinator-backup`. Kullanıcı ZIP'i elle de yükleyebilir; aynı tanıma onu da korur. Sınama, her sır için ayrı bir işaret metni koyar ve hiçbirinin metinde, parmak izinde, hatada ve günlükte çıkmadığını gösterir.
+**ZIP'i ve dosyalarını `otc-formats` tanır** (`zigbee.rs`): "sır taşır, içeriği gösterilmez". Tanıma ada değil içeriğe bakar: ZIP içinde `configuration.yaml` ile `database.db` birlikte; JSON içinde `zigpy/open-coordinator-backup`. Kullanıcı ZIP'i elle de yükleyebilir; aynı tanıma onu da korur. Tanıma olmadan `database.db` Siemens veri bloğu kaynağı sanılır ve içindeki `gpSecurityKey` okunur metne çıkar. Sınama, her sır için ayrı bir işaret metni koyar ve hiçbirinin metinde, parmak izinde, hatada ve günlükte çıkmadığını gösterir.
 
 ## 9. MQTT hesabı
 
@@ -504,7 +503,9 @@ topic deny zigbee2mqtt/bridge/logging
 
 ## 11. Var olan MQTT koduna uyum
 
-| Bugün | Zigbee için gereken |
+Tablo, sürücü yazılmadan önceki kodu anlatır; sağdaki sütun yapıldı.
+
+| O gün | Zigbee için gereken |
 |---|---|
 | `hub.rs` `MAX_PAYLOAD` 8 KB; büyüğü boş saklanır | `bridge/info`, `bridge/devices` ve `bridge/health` için ayrı, daha büyük sınır. İleti gelince küçük özete indirilir, ham metin bellekte tutulmaz |
 | `settings.rs` `MAX_PACKET` 1 MiB; aşan ileti ortak bağlantıyı keser | büyük cihaz listesi öteki cihazları düşürmemeli. Öneri: Zigbee köprü konuları için aynı sunucuya ikinci bir bağlantı, sınırı 16 MiB |
@@ -527,10 +528,10 @@ Dışarıdan gelen her sayı ve metin sınırlıdır: cihaz sayısı, `exposes` 
 4. Büyük yedekte Mosquitto'nun Z2M'i gerçekten koparıp koparmadığı: belgeden çıkarıldı.
 5. `bridge/devices` boyunun gerçek ağdaki değeri.
 6. `deconz` ve `ezsp` yedeği: belge ile kod çelişir. Geri yüklemesi denenmedi.
-7. `coordinator_ieee` alanının bayt sırası.
+7. Ember yedeğindeki ters bayt sırası yalnız kaynakta okundu; gerçek bir dosyada görülmedi.
 8. `state.json`, `zoh.save` ve ayar kopyalarının uygulamada hangi sırları taşıdığı.
 9. `bridge/health.devices` içinde koordinatörün yer alıp almadığı; cihaz saymak için kullanılmaz.
-10. `health.interval` için izin verilen en küçük değer; sürücü 1 dakikanın altını 1 sayar.
+10. `health.interval` için şema en az 1 der, üst sınır koymaz [K]; sürücü bir günden uzununu bir gün sayar.
 11. 1.x için yalnız 1.42.0'ın yazım ayarı okundu; öteki alanları denetlenmedi. 1.x'te yedek sürücüsü denenmiş sayılmaz.
 12. Home Assistant, deCONZ ve bulut satırlarının [B] işaretli bölümleri.
 

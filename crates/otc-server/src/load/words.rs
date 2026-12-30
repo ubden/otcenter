@@ -121,6 +121,7 @@ fn refused(why: Refusal) -> &'static str {
         Refusal::Download => "load_refused_download",
         Refusal::Busy => "load_refused_busy",
         Refusal::Load => "load_refused_load",
+        Refusal::Storage => "load_refused_storage",
         Refusal::Unknown => "load_refused",
     }
 }
@@ -129,6 +130,7 @@ impl From<Failed> for Ended {
     fn from(f: Failed) -> Self {
         let (end, code) = match &f {
             Failed::OldProgram => (LoadEnd::Returned, "load_returned"),
+            Failed::NotTaken { .. } => (LoadEnd::Unknown, "load_not_taken"),
             Failed::Driver(_) => (LoadEnd::Unknown, "load_settings"),
             Failed::Broker(_) => (LoadEnd::Unknown, "load_broker"),
             Failed::OtherProgram => (LoadEnd::Unknown, "load_other_program"),

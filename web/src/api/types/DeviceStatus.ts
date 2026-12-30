@@ -5,6 +5,7 @@ import type { ErrorKind } from "./ErrorKind";
 import type { Identity } from "./Identity";
 import type { Metric } from "./Metric";
 import type { RunMode } from "./RunMode";
+import type { Told } from "./Told";
 
 /**
  * Latest known state of a device.
@@ -21,4 +22,4 @@ last_seen: number | null,
 /**
  * When the current condition began.
  */
-since: number, };
+since: number, told: Told, };

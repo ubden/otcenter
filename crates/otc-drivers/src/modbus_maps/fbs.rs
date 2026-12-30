@@ -7,7 +7,7 @@ use super::{
     Checked, Trouble,
     permit::Block,
     profile::Profile,
-    state::{Bit, State, Words, optional},
+    state::{Bit, State, Words, optional, values},
     wire::{MapClient, introduce},
 };
 
@@ -122,6 +122,20 @@ pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Ident
     Ok(id)
 }
 
+fn status_bit(bit: u32) -> String {
+    format!("R4139 bit {bit}")
+}
+
+fn stop_causes() -> Vec<String> {
+    values("R4049", 1..=STOP_CAUSES.len() as u16)
+}
+
+/// Every code that can be a fault. A stop cause that no document lists is not among them.
+pub fn codes() -> Vec<String> {
+    let bits = STATUS_BITS.iter().map(|b| status_bit(b.0));
+    bits.chain(stop_causes()).collect()
+}
+
 pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> {
     let mut c = MapClient::connect(ep, profile).await?;
     verify(&mut c).await?;
@@ -135,17 +149,17 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
         },
         ..State::default()
     };
-    state.bits(status.into(), &STATUS_BITS, |bit| {
-        format!("R4139 bit {bit}")
-    });
+    state.bits(status.into(), &STATUS_BITS, status_bit);
     match state.mode {
-        RunMode::Stop => {
-            if let Some([cause @ 1..=u16::MAX]) = optional(c.registers(STOP_CAUSE).await)? {
+        RunMode::Stop => match optional(c.registers(STOP_CAUSE).await)? {
+            Some([0]) => {}
+            Some([cause]) => {
                 let words = STOP_CAUSES.get(usize::from(cause) - 1);
                 let words = *words.unwrap_or(&OTHER_CAUSE);
                 state.add_titled(Fault, format!("R4049 = {cause}"), STOPPED_BY, words);
             }
-        }
+            None => state.leave_open(stop_causes()),
+        },
         RunMode::Run => {
             if let Some(times) = optional(c.registers::<3>(SCAN).await)? {
                 let [last, longest, shortest] = times.map(f64::from);

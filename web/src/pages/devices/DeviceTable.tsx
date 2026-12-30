@@ -11,11 +11,12 @@ import { COLUMNS, type Column, type Row } from './rows'
 import { keyOf, type Task } from './useBatch'
 
 const ART = { w: 104, h: 58 }
-/** One line per device where there is room for columns, a readable block where there is not. */
+/** One line per device where there is room for columns, a readable block where there is not. In
+ *  between there is no column for the last contact, so that the names can be read. */
 const GRID =
-  'grid grid-cols-[72px_minmax(0,1fr)] gap-x-4 @4xl:gap-x-5 @4xl:grid-cols-[104px_minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(126px,1fr)_82px_92px]'
+  'grid grid-cols-[72px_minmax(0,1fr)] gap-x-4 @4xl:gap-x-5 @4xl:grid-cols-[104px_minmax(0,1.45fr)_minmax(0,1.1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(138px,1fr)_84px] @6xl:grid-cols-[104px_minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(126px,1fr)_82px_92px]'
 const GRID_PICK =
-  'grid grid-cols-[24px_72px_minmax(0,1fr)] gap-x-4 @4xl:gap-x-5 @4xl:grid-cols-[24px_104px_minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(126px,1fr)_82px_92px]'
+  'grid grid-cols-[24px_72px_minmax(0,1fr)] gap-x-4 @4xl:gap-x-5 @4xl:grid-cols-[24px_104px_minmax(0,1.45fr)_minmax(0,1.1fr)_minmax(0,1.15fr)_minmax(0,0.9fr)_minmax(138px,1fr)_84px] @6xl:grid-cols-[24px_104px_minmax(0,1.25fr)_minmax(0,1.35fr)_minmax(0,1.15fr)_minmax(0,0.85fr)_minmax(126px,1fr)_82px_92px]'
 
 interface Props {
   rows: Row[]
@@ -93,7 +94,7 @@ export function DeviceTable({ rows, sort, onSort, picked, onPick, busy, failed, 
               <th
                 key={c}
                 aria-sort={by === c ? (down ? 'descending' : 'ascending') : undefined}
-                className="hidden min-w-0 font-medium @4xl:block"
+                className={cx('hidden min-w-0 font-medium', c === 'last_seen' ? '@6xl:block' : '@4xl:block')}
               >
                 <button
                   type="button"
@@ -251,7 +252,7 @@ const DeviceRow = memo(function DeviceRow(r: RowProps) {
           to={page}
           viewTransition
           data-row
-          className="block truncate font-semibold group-hover:underline group-hover:decoration-ink/30 group-hover:underline-offset-3"
+          className="font-semibold wrap-anywhere group-hover:underline group-hover:decoration-ink/30 group-hover:underline-offset-3"
         >
           {d.name}
         </Link>
@@ -275,7 +276,7 @@ const DeviceRow = memo(function DeviceRow(r: RowProps) {
         )}
       </td>
       <td className="min-w-0 @max-4xl:mt-1.5 @max-4xl:text-[13px] @max-4xl:text-ink-2 @4xl:pt-2">
-        <span className="block truncate" title={r.model}>
+        <span className="line-clamp-2" title={r.model}>
           <span className="@4xl:hidden">{r.model}</span>
           <span className="@max-4xl:hidden">{entry?.model.name ?? r.model}</span>
         </span>
@@ -285,7 +286,7 @@ const DeviceRow = memo(function DeviceRow(r: RowProps) {
       </td>
       <td
         title={r.area}
-        className="min-w-0 @max-4xl:text-[13px] @max-4xl:wrap-anywhere @max-4xl:text-ink-2 @4xl:truncate @4xl:pt-2"
+        className="min-w-0 @max-4xl:text-[13px] @max-4xl:wrap-anywhere @max-4xl:text-ink-2 @4xl:line-clamp-2 @4xl:pt-2"
       >
         {r.area}
         <span className="font-mono text-xs @4xl:hidden">{r.address && ` · ${r.address}`}</span>
@@ -296,7 +297,7 @@ const DeviceRow = memo(function DeviceRow(r: RowProps) {
         </span>
         <span className="block truncate text-[13px] text-ink-3">{r.protocol}</span>
       </td>
-      <td className="hidden pt-2 whitespace-nowrap text-ink-2 tabular-nums @4xl:block">
+      <td className="hidden pt-2 whitespace-nowrap text-ink-2 tabular-nums @6xl:block">
         <span key={s?.checked_at} className="fresh">
           {s?.last_seen ? ago(s.last_seen) : '–'}
         </span>

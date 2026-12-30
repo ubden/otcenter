@@ -23,6 +23,7 @@ const spec = (key: string, more: Partial<OptionSpec> = {}): OptionSpec => ({
   default: '',
   ask: 'text',
   only_with: null,
+  permits: null,
   ...more,
 })
 const pin = spec('tls_sha256', { only_with: ['tls', 'on'] })

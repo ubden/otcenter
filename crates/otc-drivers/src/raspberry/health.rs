@@ -1,5 +1,5 @@
 //! Judges the state of a computer. Whatever a computer does not answer is left out: no
-//! value stands for "fine" that was not read.
+//! value stands for "fine" that was not read, and its findings stay open.
 
 use otc_core::{Diagnostic, HealthReport, Metric, Severity};
 
@@ -16,7 +16,9 @@ const HOT_PI: f64 = 80.0;
 const HOT_PC: f64 = 95.0;
 /// A clock needs some time after a start.
 const CLOCK_WAIT: f64 = 600.0;
-const MAX_NAMED: usize = 5;
+/// Each one is a finding of its own; a computer with more has one common reason.
+const MAX_SERVICES: usize = 10;
+const PLACES: [&str; 3] = ["/", "/var", "/home"];
 
 /// Answers of the reading commands; `None` where a computer gave none.
 #[derive(Default)]
@@ -44,21 +46,25 @@ pub fn judge(a: &Answers) -> HealthReport {
     let model = pi_model(&files);
     if model.is_some() {
         power(&mut r, &files, a);
+    } else if files.first("/proc/device-tree/model").is_none() {
+        r.leave_open(&["pi."]);
     }
     temperature(&mut r, &files, model.is_some());
     memory(&mut r, &files);
     disks(&mut r, a.disks.as_deref().unwrap_or(""));
     root(&mut r, &files);
-    failed_units(&mut r, a.failed.as_deref().unwrap_or(""));
+    failed_units(&mut r, a.failed.as_deref());
     clock(&mut r, a.clock.as_deref().unwrap_or(""), uptime);
     restart(&mut r, &files, a.kernels.as_deref().unwrap_or(""));
-    HealthReport::of_computer(r.found, r.metrics)
+    HealthReport::of_computer(r.found, r.metrics).unjudged(r.open)
 }
 
 #[derive(Default)]
 struct Report {
     found: Vec<Diagnostic>,
     metrics: Vec<Metric>,
+    /// Codes that nobody could look for this time.
+    open: Vec<String>,
 }
 
 impl Report {
@@ -70,6 +76,10 @@ impl Report {
         en: impl Into<String>,
     ) {
         self.found.push(finding(severity, code, tr, en));
+    }
+
+    fn leave_open(&mut self, codes: &[&str]) {
+        self.open.extend(codes.iter().map(|c| c.to_string()));
     }
 
     fn value(&mut self, id: &str, label: (&str, &str), value: Option<f64>, unit: &str) {
@@ -103,20 +113,30 @@ fn power(r: &mut Report, files: &Files, a: &Answers) {
         );
     }
     let Some(bits) = a.throttled.as_deref().and_then(throttled) else {
+        r.leave_open(&[
+            "pi.undervoltage_since_start",
+            "pi.throttled",
+            "pi.throttled_since_start",
+        ]);
         return match alarm(files) {
             Some(true) => low_voltage(r),
             Some(false) => {}
-            None => r.say(
-                Info,
-                "pi.power_unknown",
-                "Besleme ve yavaşlatma durumu okunamıyor. Hesabı cihazda \"video\" grubuna ekleyin.",
-                "The state of supply and throttling cannot be read. Add the account to the group \"video\" on the device.",
-            ),
+            None => {
+                r.leave_open(&["pi.undervoltage"]);
+                r.say(
+                    Info,
+                    "pi.power_unknown",
+                    "Besleme ve yavaşlatma durumu okunamıyor. Hesabı cihazda \"video\" grubuna ekleyin.",
+                    "The state of supply and throttling cannot be read. Add the account to the group \"video\" on the device.",
+                );
+            }
         };
     };
     let has = |bit: u32| bits & 1 << bit != 0;
     if has(0) {
         low_voltage(r);
+        // The bits since the start stay on; only the worse finding is told.
+        r.leave_open(&["pi.undervoltage_since_start"]);
     } else if has(16) {
         r.say(
             Warning,
@@ -132,7 +152,11 @@ fn power(r: &mut Report, files: &Files, a: &Answers) {
             "İşlemci şu anda yavaşlatılıyor. Soğutmayı ve beslemeyi denetleyin.",
             "The processor is being slowed down right now. Check cooling and power supply.",
         );
-    } else if (has(17) || has(18) || has(19)) && !has(16) {
+        r.leave_open(&["pi.throttled_since_start"]);
+    } else if has(17) || has(18) || has(19) {
+        if has(16) {
+            return r.leave_open(&["pi.throttled_since_start"]);
+        }
         r.say(
             Warning,
             "pi.throttled_since_start",
@@ -188,7 +212,7 @@ fn temperature(r: &mut Report, files: &Files, is_pi: bool) {
         .map(|m| (m / 100.0).round() / 10.0)
         .filter(|d| (1.0..150.0).contains(d))
     else {
-        return;
+        return r.leave_open(&["linux.hot"]);
     };
     r.value(
         "temperature",
@@ -214,10 +238,10 @@ fn memory(r: &mut Report, files: &Files) {
             .find_map(|rest| first_number(Some(rest)))
     };
     let (Some(total), Some(free)) = (kilobytes("MemTotal"), kilobytes("MemAvailable")) else {
-        return;
+        return r.leave_open(&["linux.memory"]);
     };
     if total <= 0.0 || free > total {
-        return;
+        return r.leave_open(&["linux.memory"]);
     }
     let megabytes = (free / 1024.0).round();
     r.value(
@@ -248,7 +272,7 @@ fn disks(r: &mut Report, answer: &str) {
         let Some(used) = used.strip_suffix('%').and_then(number) else {
             continue;
         };
-        if !["/", "/var", "/home"].contains(&place) || seen.contains(&place) || used > 100.0 {
+        if !PLACES.contains(&place) || seen.contains(&place) || used > 100.0 {
             continue;
         }
         seen.push(place);
@@ -268,12 +292,15 @@ fn disks(r: &mut Report, answer: &str) {
             };
             r.say(
                 severity,
-                "linux.disk",
+                &format!("linux.disk.{place}"),
                 format!("Disk dolmak üzere ({place}: %{used}). Eski kayıtları silin veya diski büyütün."),
                 format!("The disk is nearly full ({place}: {used} %). Delete old records or use a larger disk."),
             );
         }
     }
+    // Most computers have no disk of its own there, and one that has gone is not empty.
+    let unseen = PLACES.iter().filter(|p| !seen.contains(p));
+    r.open.extend(unseen.map(|p| format!("linux.disk.{p}")));
 }
 
 fn root(r: &mut Report, files: &Files) {
@@ -284,7 +311,7 @@ fn root(r: &mut Report, files: &Files) {
         .find(|w| w.len() >= 4 && w[1] == "/")
         .map(|w| (w[2], w[3]))
     else {
-        return;
+        return r.leave_open(&["linux.read_only"]);
     };
     if kind == "overlay" {
         return r.say(
@@ -324,33 +351,33 @@ fn root(r: &mut Report, files: &Files) {
     }
 }
 
-fn failed_units(r: &mut Report, answer: &str) {
-    let units: Vec<String> = answer
-        .lines()
-        .filter_map(|l| {
-            let mut words = l.split_whitespace();
-            let unit = words.next()?;
-            // unit, load, active, sub, description
-            (words.nth(1)? == "failed" && unit.contains('.')).then(|| clean(unit, 60))
-        })
-        .collect();
-    if units.is_empty() {
-        return;
+fn failed_units(r: &mut Report, answer: Option<&str>) {
+    let mut units = answer.unwrap_or("").lines().filter_map(|l| {
+        let mut words = l.split_whitespace();
+        let unit = words.next()?;
+        // unit, load, active, sub, description
+        (words.nth(1)? == "failed" && unit.contains('.')).then(|| clean(unit, 60))
+    });
+    for unit in units.by_ref().take(MAX_SERVICES) {
+        r.say(
+            Severity::Warning,
+            &format!("linux.failed_services.{unit}"),
+            format!("Çalışmayan hizmet: {unit}. Nedenini cihazda \"journalctl -u {unit}\" ile okuyun."),
+            format!("Service not running: {unit}. Read the reason on the device with \"journalctl -u {unit}\"."),
+        );
     }
-    let mut names = units[..units.len().min(MAX_NAMED)].join(", ");
-    if units.len() > MAX_NAMED {
-        names.push_str(", …");
+    let more = units.count();
+    if answer.is_none() || more > 0 {
+        r.leave_open(&["linux.failed_services."]);
     }
-    let n = units.len();
-    r.say(
-        Severity::Warning,
-        "linux.failed_services",
-        format!("Çalışmayan hizmet: {names}. Nedenini cihazda \"journalctl -u\" ile okuyun."),
-        format!(
-            "{} not running: {names}. Read the reason on the device with \"journalctl -u\".",
-            if n == 1 { "Service" } else { "Services" }
-        ),
-    );
+    if more > 0 {
+        r.say(
+            Severity::Info,
+            "linux.more_failed_services",
+            format!("{more} hizmet daha çalışmıyor."),
+            format!("{more} more services are not running."),
+        );
+    }
 }
 
 fn clock(r: &mut Report, answer: &str, uptime: Option<f64>) {
@@ -363,8 +390,10 @@ fn clock(r: &mut Report, answer: &str, uptime: Option<f64>) {
                 _ => None,
             })
     };
-    if says("NTPSynchronized") != Some(false) || uptime.is_none_or(|s| s < CLOCK_WAIT) {
-        return;
+    match says("NTPSynchronized") {
+        Some(true) => return,
+        Some(false) if uptime.is_some_and(|s| s >= CLOCK_WAIT) => {}
+        _ => return r.leave_open(&["linux.clock"]),
     }
     match says("NTP") {
         Some(false) => r.say(
@@ -459,6 +488,12 @@ mod tests {
         judge(a).diagnostics.into_iter().map(|d| d.code).collect()
     }
 
+    fn open(a: &Answers, part: &str) -> Vec<String> {
+        let mut open = judge(a).unjudged;
+        open.retain(|c| c.starts_with(part));
+        open
+    }
+
     fn value(a: &Answers, id: &str) -> Option<f64> {
         judge(a)
             .metrics
@@ -499,6 +534,22 @@ mod tests {
             };
             assert_eq!(codes(&a), expected, "{bits}");
         }
+        // What the worse finding hides is still on.
+        for (bits, hidden) in [
+            (
+                "0x50005",
+                &["pi.undervoltage_since_start", "pi.throttled_since_start"][..],
+            ),
+            ("0x50000", &["pi.throttled_since_start"]),
+            ("0x10000", &[]),
+            ("0x0", &[]),
+        ] {
+            let a = Answers {
+                throttled: Some(format!("throttled={bits}\n")),
+                ..well()
+            };
+            assert_eq!(open(&a, "pi."), hidden, "{bits}");
+        }
         let kernel = |alarm: &str| Answers {
             status: format!(
                 "{PI}/sys/class/hwmon/hwmon1/name:rpi_volt\n/sys/class/hwmon/hwmon1/in0_lcrit_alarm:{alarm}\n"
@@ -508,6 +559,13 @@ mod tests {
         };
         assert_eq!(codes(&kernel("0")), [""; 0]);
         assert_eq!(codes(&kernel("1")), ["pi.undervoltage"]);
+        // The kernel knows the supply and nothing about the speed.
+        let unread = [
+            "pi.undervoltage_since_start",
+            "pi.throttled",
+            "pi.throttled_since_start",
+        ];
+        assert_eq!(open(&kernel("0"), "pi."), unread);
     }
 
     #[test]
@@ -545,16 +603,46 @@ mod tests {
         assert_eq!(codes(&full("89%")), [""; 0]);
         assert_eq!(judge(&full("90%")).condition, Condition::Warning);
         assert_eq!(judge(&full("97%")).condition, Condition::Fault);
+        let two = Answers {
+            disks: Some(format!("{DF}/dev/sda1 9 9 0 98% /var\n").replace("32%", "95%")),
+            ..well()
+        };
+        assert_eq!(codes(&two), ["linux.disk./", "linux.disk./var"]);
+        assert_eq!(open(&two, "linux.disk"), ["linux.disk./home"]);
 
         let failed = "line.service loaded failed failed Line\n\
-            ok.service loaded active running Fine\n";
+            ok.service loaded active running Fine\n\
+            scale.service loaded failed failed Scale\n";
         let a = Answers {
             failed: Some(failed.into()),
             ..well()
         };
-        assert_eq!(codes(&a), ["linux.failed_services"]);
-        let text = &judge(&a).diagnostics[0].text;
-        assert!(text.en.contains("line.service") && !text.en.contains("ok.service"));
+        assert_eq!(
+            codes(&a),
+            [
+                "linux.failed_services.line.service",
+                "linux.failed_services.scale.service"
+            ]
+        );
+        assert_eq!(open(&a, "linux.failed"), [""; 0]);
+        let many = |n: usize| Answers {
+            failed: Some(
+                (0..n)
+                    .map(|i| format!("a{i}.service loaded failed failed A\n"))
+                    .collect(),
+            ),
+            ..well()
+        };
+        assert_eq!(open(&many(MAX_SERVICES), "linux.failed"), [""; 0]);
+        assert_eq!(codes(&many(MAX_SERVICES)).len(), MAX_SERVICES);
+        assert_eq!(
+            codes(&many(MAX_SERVICES + 1))[MAX_SERVICES..],
+            ["linux.more_failed_services"]
+        );
+        assert_eq!(
+            open(&many(MAX_SERVICES + 1), "linux.failed"),
+            ["linux.failed_services."]
+        );
 
         let clock = |text: &str| Answers {
             clock: Some(text.into()),
@@ -573,6 +661,7 @@ mod tests {
             ..clock("NTP=yes\nNTPSynchronized=no\n")
         };
         assert_eq!(codes(&early), [""; 0]);
+        assert_eq!(open(&early, "linux.clock"), ["linux.clock"]);
 
         let kernels = "6.6.51+rpt-rpi-v8\n6.6.62+rpt-rpi-v8\n6.12.1+rpt-rpi-2712\n";
         let a = Answers {
@@ -590,6 +679,19 @@ mod tests {
         });
         assert_eq!(report.condition, Condition::Ok);
         assert_eq!(report.metrics.len(), 1);
+        for code in [
+            "pi.undervoltage",
+            "linux.hot",
+            "linux.memory",
+            "linux.disk./",
+            "linux.disk./var",
+            "linux.read_only",
+            "linux.failed_services.line.service",
+            "linux.clock",
+        ] {
+            assert!(report.leaves_open(code), "{code}");
+            assert!(!judge(&well()).leaves_open(code) || code == "linux.disk./var");
+        }
         for junk in [
             "/proc/uptime:nan 1\n/proc/loadavg:-1\n",
             "/proc/uptime:inf\n/sys/class/thermal/thermal_zone0/temp:0\n",

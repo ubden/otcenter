@@ -10,7 +10,7 @@ use super::{
     permit::{Node, Rights},
     program::{missing_types, text},
     session::{Access, Link},
-    text::{finding, metric, some_of},
+    text::{finding, metric},
 };
 
 /// Below this share of the memory the system soon starts to end programs.
@@ -26,14 +26,27 @@ const LAST_DAYS: [(u32, &str, u64); 2] = [
     (3, "2025-06-30", 1_751_328_000),
 ];
 const NOTICE: u64 = 90 * 24 * 60 * 60;
+/// Missing node types that are named one by one. One missing module can offer dozens.
+const MAX_TYPES: usize = 10;
+/// Everything that is only seen behind the door.
+const INSIDE: [&str; 6] = [
+    "nodered.unsupported",
+    "nodered.not_loaded",
+    "nodered.stopped",
+    "nodered.safe",
+    "nodered.missing_types.",
+    "nodered.memory",
+];
 
 pub async fn report(ep: &Endpoint) -> DriverResult<HealthReport> {
     let link = Link::open(ep).await?;
     let mut findings = at_the_door(&link);
     let mut metrics = Vec::new();
+    // Codes that nobody could look for this time.
+    let mut open = Vec::new();
     let inside = async {
         let access = link.enter(ep, Rights::Read).await?;
-        look_around(&access, &mut findings, &mut metrics).await
+        look_around(&access, &mut findings, &mut metrics, &mut open).await
     };
     match inside.await {
         Ok(()) => {}
@@ -41,10 +54,12 @@ pub async fn report(ep: &Endpoint) -> DriverResult<HealthReport> {
         // behind a runtime that is slow with the rest.
         Err(e) if findings.iter().any(|f| f.severity == Severity::Fault) => {
             findings.push(unchecked(&e));
+            open.extend(INSIDE);
         }
         Err(e) => return Err(e),
     }
-    Ok(HealthReport::of_computer(findings, metrics))
+    let open = open.into_iter().map(String::from);
+    Ok(HealthReport::of_computer(findings, metrics).unjudged(open))
 }
 
 fn at_the_door(link: &Link) -> Vec<Diagnostic> {
@@ -80,16 +95,24 @@ async fn look_around(
     access: &Access<'_>,
     findings: &mut Vec<Diagnostic>,
     metrics: &mut Vec<Metric>,
+    open: &mut Vec<&'static str>,
 ) -> DriverResult<()> {
     let now = SystemTime::now().duration_since(UNIX_EPOCH);
     findings.extend(support(
         &access.about.version,
         now.map_or(0, |n| n.as_secs()),
     ));
+    if major(&access.about.version).is_none() {
+        open.push("nodered.unsupported");
+    }
     if let Some(program) = access.program().await? {
-        check_state(access, findings).await?;
-        check_program(access, &program.flows, findings).await?;
+        check_state(access, findings, open).await?;
+        let missing = missing_types(&program.flows, &access.node_sets().await?);
+        check_types(&missing, findings, open);
+        count_commands(&program.flows, findings);
     } else {
+        // Nothing runs, and nobody sees what else would keep it from running.
+        open.extend(["nodered.stopped", "nodered.safe", "nodered.missing_types."]);
         findings.push(finding(
             Severity::Fault,
             "nodered.not_loaded",
@@ -107,15 +130,21 @@ async fn look_around(
             "Bellek ve yük okunamıyor: tanılama kapalı, hesabın izni yok ya da Node-RED 3'ten eski.",
             "Memory and load cannot be read: diagnostics are off, the account has no right to them, or Node-RED is older than 3.",
         ));
+        open.push("nodered.memory");
         return Ok(());
     }
-    computer(&answer.expect("/diagnostics")?, findings, metrics);
+    computer(&answer.expect("/diagnostics")?, findings, metrics, open);
     Ok(())
 }
 
-async fn check_state(access: &Access<'_>, findings: &mut Vec<Diagnostic>) -> DriverResult<()> {
+async fn check_state(
+    access: &Access<'_>,
+    findings: &mut Vec<Diagnostic>,
+    open: &mut Vec<&'static str>,
+) -> DriverResult<()> {
     let answer = access.get("/flows/state").await?;
     if answer.is_unknown() {
+        open.extend(["nodered.stopped", "nodered.safe"]);
         findings.push(finding(
             Severity::Info,
             "nodered.state",
@@ -142,27 +171,32 @@ async fn check_state(access: &Access<'_>, findings: &mut Vec<Diagnostic>) -> Dri
     Ok(())
 }
 
-async fn check_program(
-    access: &Access<'_>,
-    flows: &[Node],
-    findings: &mut Vec<Diagnostic>,
-) -> DriverResult<()> {
-    let missing = missing_types(flows, &access.node_sets().await?);
-    if !missing.is_empty() {
-        let names = some_of(&missing);
-        findings.push(finding(
+fn check_types(missing: &[String], findings: &mut Vec<Diagnostic>, open: &mut Vec<&'static str>) {
+    findings.extend(missing.iter().take(MAX_TYPES).map(|kind| {
+        finding(
             Severity::Fault,
-            "nodered.missing_types",
+            &format!("nodered.missing_types.{kind}"),
             format!(
-                "Program çalışmıyor, şu düğüm türleri eksik ya da yüklenemedi: {}. Modüllerini kurun ya da bu düğümleri silin.",
-                names.tr
+                "Program çalışmıyor, şu düğüm türü eksik ya da yüklenemedi: {kind}. Modülünü kurun ya da bu düğümleri silin."
             ),
             format!(
-                "The program does not run, these node types are missing or did not load: {}. Install their modules or delete these nodes.",
-                names.en
+                "The program does not run, this node type is missing or did not load: {kind}. Install its module or delete these nodes."
             ),
+        )
+    }));
+    let more = missing.len().saturating_sub(MAX_TYPES);
+    if more > 0 {
+        open.push("nodered.missing_types.");
+        findings.push(finding(
+            Severity::Info,
+            "nodered.more_missing_types",
+            format!("{more} düğüm türü daha eksik."),
+            format!("{more} more node types are missing."),
         ));
     }
+}
+
+fn count_commands(flows: &[Node], findings: &mut Vec<Diagnostic>) {
     let commands = flows.iter().filter(|n| text(n, "type") == "exec").count();
     if commands > 0 {
         findings.push(finding(
@@ -176,28 +210,23 @@ async fn check_program(
             ),
         ));
     }
-    Ok(())
 }
 
-fn computer(d: &Diagnostics, findings: &mut Vec<Diagnostic>, metrics: &mut Vec<Metric>) {
+fn computer(
+    d: &Diagnostics,
+    findings: &mut Vec<Diagnostic>,
+    metrics: &mut Vec<Metric>,
+    open: &mut Vec<&'static str>,
+) {
     let real = |v: Option<f64>| v.filter(|v| v.is_finite() && *v >= 0.0);
     let (free, total) = (real(d.os.freemem), real(d.os.totalmem));
-    if let (Some(free), Some(total)) = (free, total)
-        && total > 0.0
-        && free / total < LITTLE_MEMORY
-        && major(&d.nodejs.version) >= Some(NODEJS_WITH_TRUE_FREE_MEMORY)
-    {
-        let (free, total) = (free / MEGABYTE, total / MEGABYTE);
-        findings.push(finding(
-            Severity::Warning,
-            "nodered.memory",
-            format!(
-                "Bilgisayarın belleği dolmak üzere: {total:.0} MB içinden {free:.0} MB boş. Çok bellek kullanan programı bulun."
-            ),
-            format!(
-                "The computer is running out of memory: {free:.0} MB of {total:.0} MB are free. Find the program that uses most of it."
-            ),
-        ));
+    match (free, total) {
+        (Some(free), Some(total))
+            if total > 0.0 && major(&d.nodejs.version) >= Some(NODEJS_WITH_TRUE_FREE_MEMORY) =>
+        {
+            findings.extend((free / total < LITTLE_MEMORY).then(|| little_memory(free, total)));
+        }
+        _ => open.push("nodered.memory"),
     }
     let mut add = |id, label, value: Option<f64>, unit| {
         metrics.extend(real(value).map(|v| metric(id, label, v, unit)));
@@ -227,6 +256,20 @@ fn computer(d: &Diagnostics, findings: &mut Vec<Diagnostic>, metrics: &mut Vec<M
         real(d.os.uptime).map(f64::round),
         "s",
     );
+}
+
+fn little_memory(free: f64, total: f64) -> Diagnostic {
+    let (free, total) = (free / MEGABYTE, total / MEGABYTE);
+    finding(
+        Severity::Warning,
+        "nodered.memory",
+        format!(
+            "Bilgisayarın belleği dolmak üzere: {total:.0} MB içinden {free:.0} MB boş. Çok bellek kullanan programı bulun."
+        ),
+        format!(
+            "The computer is running out of memory: {free:.0} MB of {total:.0} MB are free. Find the program that uses most of it."
+        ),
+    )
 }
 
 /// Whether the version still gets corrections, at a time in Unix seconds.
@@ -304,11 +347,25 @@ mod tests {
 
     use super::*;
 
-    fn read(json: Value) -> (Vec<Diagnostic>, Vec<Metric>) {
-        let (mut findings, mut metrics) = (Vec::new(), Vec::new());
+    fn read(json: Value) -> (Vec<Diagnostic>, Vec<Metric>, Vec<&'static str>) {
+        let (mut findings, mut metrics, mut open) = (Vec::new(), Vec::new(), Vec::new());
         let d = serde_json::from_value(json).unwrap();
-        computer(&d, &mut findings, &mut metrics);
-        (findings, metrics)
+        computer(&d, &mut findings, &mut metrics, &mut open);
+        (findings, metrics, open)
+    }
+
+    #[test]
+    fn a_long_list_of_missing_types_is_cut_and_says_so() {
+        let names: Vec<String> = (0..=MAX_TYPES).map(|n| format!("t{n}")).collect();
+        for (missing, last, is_open) in [
+            (&names[..MAX_TYPES], "nodered.missing_types.t9", false),
+            (&names[..], "nodered.more_missing_types", true),
+        ] {
+            let (mut findings, mut open) = (Vec::new(), Vec::new());
+            check_types(missing, &mut findings, &mut open);
+            assert_eq!(findings.last().unwrap().code, last);
+            assert_eq!(open.contains(&"nodered.missing_types."), is_open);
+        }
     }
 
     #[test]
@@ -336,12 +393,15 @@ mod tests {
                 "nodejs": {"version": version},
                 "os": {"totalmem": 1000 << 20, "freemem": free << 20},
             }))
-            .0
         };
-        assert_eq!(with("v24.24.0", 49)[0].code, "nodered.memory");
-        assert!(with("v24.24.0", 51)[0..].is_empty());
-        assert!(with("v16.20.2", 10).is_empty());
-        assert!(with("", 10).is_empty());
+        assert_eq!(with("v24.24.0", 49).0[0].code, "nodered.memory");
+        let enough = with("v24.24.0", 51);
+        assert!(enough.0.is_empty() && enough.2.is_empty());
+        for version in ["v16.20.2", ""] {
+            let unknown = with(version, 10);
+            assert!(unknown.0.is_empty(), "{version}");
+            assert_eq!(unknown.2, ["nodered.memory"], "{version}");
+        }
     }
 
     #[test]

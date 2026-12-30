@@ -47,6 +47,8 @@ async fn a_changed_key_is_an_error_of_its_own() {
     assert!(why.contains("changed") && why.contains(&known) && why.contains(&seen));
     let report = RaspberryDriver.health(&ep).await.unwrap();
     assert_eq!(report.diagnostics[0].code, "ssh.host_key_changed");
+    // Nobody looked behind the door.
+    assert!(report.leaves_open("linux.disk./") && report.leaves_open("pi.undervoltage"));
     assert_eq!(report.diagnostics[0].severity, Severity::Fault);
     assert_eq!(sim.device.state().received, []);
 

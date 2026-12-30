@@ -34,13 +34,25 @@ fn bad_reset(reason: &str) -> Option<(&'static str, &'static str)> {
     })
 }
 
-/// `age` is the time since the health message came; `alive` says whether the board has
-/// spoken since we listen, or all we have was stored by the broker.
-pub fn judge(status: &Status, health: Option<(Health, Duration)>, alive: bool) -> HealthReport {
+/// The last health message.
+pub struct Told {
+    pub health: Health,
+    /// The time since it came.
+    pub age: Duration,
+    /// By the broker. Nobody knows when the board wrote it.
+    pub is_stored: bool,
+}
+
+/// `alive` says whether the board has spoken since we listen, or all we have was stored by
+/// the broker.
+pub fn judge(status: &Status, told: Option<Told>, alive: bool) -> HealthReport {
     use Severity::{Info, Warning};
     let mut found: Vec<Diagnostic> = Vec::new();
     let mut metrics: Vec<Metric> = Vec::new();
     let small = status.chip.as_deref() == Some("esp8266");
+    // A stored message may be older than a warning that still stands.
+    let fresh = told.as_ref().filter(|t| !t.is_stored);
+    let open = unread(status, fresh.map(|t| &t.health));
     if status.returned == Some(true) {
         found.push(finding(
             Warning,
@@ -49,8 +61,8 @@ pub fn judge(status: &Status, health: Option<(Health, Duration)>, alive: bool) -
             "The new program did not hold, the old one is running. Check the program that was loaded.",
         ));
     }
-    let known = health.is_some();
-    if let Some((h, age)) = health {
+    let known = told.is_some();
+    if let Some(Told { health: h, age, .. }) = told {
         let up = h.up.map(|s| s.saturating_add(age.as_secs()));
         let rssi = h.rssi.filter(|r| is_signal(*r));
         if let Some((tr, en)) = h.reset.as_deref().and_then(bad_reset)
@@ -134,7 +146,7 @@ pub fn judge(status: &Status, health: Option<(Health, Duration)>, alive: bool) -
         );
     }
     if known && alive {
-        return HealthReport::of_computer(found, metrics);
+        return HealthReport::of_computer(found, metrics).unjudged(open);
     }
     found.push(if known {
         finding(
@@ -159,6 +171,28 @@ pub fn judge(status: &Status, health: Option<(Health, Duration)>, alive: bool) -
         },
         ..HealthReport::assess(RunMode::Unknown, found, metrics)
     }
+    .unjudged(open)
+}
+
+/// Codes that nobody can judge: the message did not come or a value is not in it.
+fn unread(status: &Status, h: Option<&Health>) -> Vec<String> {
+    let up = h.and_then(|h| h.up);
+    let has_reason = h.is_some_and(|h| h.reset.is_some());
+    [
+        ("node.returned", status.returned.is_none()),
+        // Whoever has run for an hour is past it, whatever the reason was.
+        ("node.reset", up.is_none_or(|s| s < HOUR && !has_reason)),
+        (
+            "node.unconfirmed",
+            status.confirmed.is_none() || (status.confirmed == Some(false) && up.is_none()),
+        ),
+        ("node.memory", h.is_none_or(|h| h.heap_min.is_none())),
+        ("node.wifi", !h.and_then(|h| h.rssi).is_some_and(is_signal)),
+    ]
+    .into_iter()
+    .filter(|(_, is_unread)| *is_unread)
+    .map(|(code, _)| code.into())
+    .collect()
 }
 
 /// Why a board refused, in the fixed words of the contract.
@@ -176,10 +210,17 @@ mod tests {
 
     use super::{super::wire::parse, *};
 
+    fn told(health: &str, is_stored: bool) -> Option<Told> {
+        Some(Told {
+            health: parse(format!(r#"{{"v":1{health}}}"#).as_bytes()).unwrap(),
+            age: Duration::ZERO,
+            is_stored,
+        })
+    }
+
     fn judged(status: &str, health: &str) -> HealthReport {
         let status = parse(format!(r#"{{"v":1,"online":true{status}}}"#).as_bytes()).unwrap();
-        let health = parse(format!(r#"{{"v":1{health}}}"#).as_bytes()).unwrap();
-        judge(&status, Some((health, Duration::ZERO)), true)
+        judge(&status, told(health, false), true)
     }
 
     fn codes(r: &HealthReport) -> Vec<&str> {
@@ -231,12 +272,51 @@ mod tests {
     #[test]
     fn stored_values_give_no_verdict_but_keep_their_warnings() {
         let status = parse(br#"{"v":1,"online":true}"#).unwrap();
-        let health = |text: &[u8]| Some((parse(text).unwrap(), Duration::ZERO));
-        let quiet = judge(&status, health(br#"{"v":1,"up":5}"#), false);
+        let quiet = judge(&status, told(r#","up":5"#, true), false);
         assert_eq!(quiet.condition, Condition::Unknown);
         assert_eq!(codes(&quiet), ["mqtt.retained"]);
-        let weak = judge(&status, health(br#"{"v":1,"rssi":-90}"#), false);
+        let weak = judge(&status, told(r#","rssi":-90"#, true), false);
         assert_eq!(weak.condition, Condition::Warning);
         assert_eq!(codes(&judge(&status, None, true)), ["node.no_health"]);
+    }
+
+    #[test]
+    fn what_a_board_does_not_tell_is_not_over() {
+        let (all, told) = (
+            r#","up":5,"heap_min":90000,"rssi":-60,"reset":"power_on""#,
+            r#","confirmed":true,"returned":false"#,
+        );
+        assert_eq!(judged(told, all).unjudged, [""; 0]);
+        for (left_out, code) in [
+            (r#","up":5"#, "node.reset"),
+            (r#","reset":"power_on""#, "node.reset"),
+            (r#","heap_min":90000"#, "node.memory"),
+            (r#","rssi":-60"#, "node.wifi"),
+        ] {
+            let report = judged(told, &all.replace(left_out, ""));
+            assert_eq!(report.unjudged, [code], "{left_out}");
+        }
+        assert_eq!(
+            judged("", all).unjudged,
+            ["node.returned", "node.unconfirmed"]
+        );
+        // After an hour the reason of the start does not matter.
+        let old = r#","up":3600,"heap_min":90000,"rssi":-60"#;
+        assert_eq!(judged(told, old).unjudged, [""; 0]);
+    }
+
+    /// The board has sent its pins, and its health only comes once a minute.
+    #[test]
+    fn stored_values_end_no_warning() {
+        let status = br#"{"v":1,"online":true,"confirmed":true,"returned":false}"#;
+        let well = r#","up":7200,"heap_min":90000,"rssi":-60,"reset":"power_on""#;
+        let judged = |is_stored| judge(&parse(status).unwrap(), told(well, is_stored), true);
+        assert_eq!(judged(false).unjudged, [""; 0]);
+        let report = judged(true);
+        assert_eq!(
+            (report.contact, report.condition),
+            (Contact::Device, Condition::Ok)
+        );
+        assert_eq!(report.unjudged, ["node.reset", "node.memory", "node.wifi"]);
     }
 }

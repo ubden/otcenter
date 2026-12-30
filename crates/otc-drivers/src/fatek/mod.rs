@@ -226,6 +226,8 @@ impl Driver for FatekDriver {
             if let Some(r) = optional(c.m_registers().await)? {
                 found.m_registers(&r);
                 scan = Some(r.scan);
+            } else {
+                found.no_m_registers();
             }
         } else {
             let detail = c.detail().await?;
@@ -235,9 +237,12 @@ impl Driver for FatekDriver {
                 if let Some(r) = optional(c.fbs_registers().await)? {
                     found.fbs_registers(&r, running);
                     scan = Some(r.scan);
+                } else {
+                    found.no_fbs_registers();
                 }
-                if let Some(relays) = optional(c.stop_relays().await)? {
-                    found.stop_relays(relays);
+                match optional(c.stop_relays().await)? {
+                    Some(relays) => found.stop_relays(relays),
+                    None => found.no_stop_relays(),
                 }
             }
         }
@@ -249,11 +254,8 @@ impl Driver for FatekDriver {
         let metrics = scan
             .filter(|_| mode == RunMode::Run)
             .map(health::scan_times);
-        Ok(HealthReport::assess(
-            mode,
-            found.0,
-            metrics.unwrap_or_default(),
-        ))
+        let report = HealthReport::assess(mode, found.found, metrics.unwrap_or_default());
+        Ok(report.unjudged(found.open))
     }
 
     async fn fingerprint(&self, _: &Endpoint) -> DriverResult<Fingerprint> {

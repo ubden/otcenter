@@ -221,9 +221,15 @@ pub async fn new_recovery_code(
     State(app): State<App>,
     Admin(me): Admin,
 ) -> ApiResult<Json<String>> {
-    let code = app.vault.create_recovery_code(&app.dir)?;
-    app.db
-        .run(move |c| audit(c, &me.username, "recovery_code.create", "", json!({})))
-        .await?;
-    Ok(Json(code))
+    let (vault, dir) = (app.vault.clone(), app.dir.clone());
+    let code = app.db.run(move |c| {
+        let tx = c.transaction()?;
+        let code = vault.new_recovery_code(&tx, &dir)?;
+        // The one in the second copies has to open with the new code.
+        otc_store::want_copies(&tx)?;
+        audit(&tx, &me.username, "recovery_code.create", "", json!({}))?;
+        tx.commit()?;
+        Ok(code)
+    });
+    Ok(Json(code.await?))
 }

@@ -8,9 +8,19 @@ async fn a_wrong_family_leaves_only_the_mode() {
     let ep = xgt(ep, "xgb");
     let h = XgtDriver.health(&ep).await.unwrap();
     assert_eq!((h.mode, codes(&h)), (RunMode::Run, vec!["CPU info A4"]));
+    // Nobody could look at the flags.
+    for code in ["_SYS_STATE bit 16", "_CNF_ER bit 0", "_CNF_WAR bit 31"] {
+        assert!(h.leaves_open(code), "{code}");
+    }
+    assert!(!h.leaves_open("PLC info error"));
     sim.device.state.lock().unwrap().errors = 1;
-    let h = XgtDriver.health(&ep).await.unwrap();
-    assert_eq!(codes(&h), ["PLC info 0185", "CPU info A4"]);
+    for (mode, word) in [(RunMode::Run, "0185"), (RunMode::Stop, "0285")] {
+        sim.device.set_mode(mode);
+        let h = XgtDriver.health(&ep).await.unwrap();
+        // The mode changes the word, and the same error stands.
+        assert_eq!(codes(&h), ["PLC info error", "CPU info A4"]);
+        assert!(h.diagnostics[0].text.en.contains(word));
+    }
 
     // An XBC knows neither the status request nor the name of its family, yet it has
     // the points that were asked for. They are not shown under the wrong name.

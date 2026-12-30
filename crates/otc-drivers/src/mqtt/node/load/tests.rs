@@ -12,6 +12,7 @@ use super::{
     permit::{Allowed, Command, Rights, check},
 };
 
+const SIG: &str = r#","sig":"MAYCAQECAQE=""#;
 const BOARD: &str = "dolum-1";
 const LIVE: &str = r#"{"v":1,"id":"7f3a","every_ms":1000,"for_s":20}"#;
 
@@ -23,6 +24,7 @@ fn permit(job: &str, device: &str) -> MaintenancePermit {
         safety_acknowledged: true,
         current_state_saved: true,
         identity_matches: true,
+        no_safety_program: true,
     })
     .unwrap()
 }
@@ -45,11 +47,11 @@ fn written(command: Command<'_>, board: &str) -> (String, String) {
 }
 
 fn commands(board: &str) -> [(String, String); 3] {
-    let elf = "4e".repeat(32);
+    let order = order(board);
     [
-        written(Command::Load(&order(board)), board),
-        written(Command::Restart("b21c"), board),
-        written(Command::Confirm(&elf), board),
+        written(Command::Load(&order), board),
+        written(Command::Restart(&order, "b21c"), board),
+        written(Command::Confirm(&order), board),
     ]
 }
 
@@ -115,7 +117,8 @@ fn no_message_passes_both_lists_and_only_the_known_ones_pass_one() {
             }
         }
     }
-    // Restart and confirmation name no board, so the contents of both are the same.
+    // Restart and confirmation name the board only in what is signed, which this list does not
+    // check. So the contents for both boards are the same.
     assert_eq!((loads, looks), (5, 2));
 }
 
@@ -164,13 +167,22 @@ fn what_looks_like_a_command_is_blocked() {
         ),
         (&load, format!("{}{}", load.1, " ".repeat(9000))),
         (&restart, restart.1.replace("b21c", "+")),
-        (&restart, r#"{"v":1,"id":"c03d"}"#.into()),
-        (
-            &restart,
-            r#"{"v":1,"id":"c03d","load":"b21c","now":true}"#.into(),
-        ),
+        (&restart, restart.1.replace("\"v\":1", "\"v\":2")),
+        (&restart, restart.1.replace(",\"load\":\"b21c\"", "")),
+        (&restart, restart.1.replace("}", ",\"now\":true}")),
         (&confirm, confirm.1.replace(&elf, "4e")),
         (&confirm, confirm.1.replace(&elf, &"0".repeat(64))),
+        (&confirm, confirm.1.replace(&elf, &elf.to_uppercase())),
+        (&confirm, confirm.1.replace("\"v\":1", "\"v\":2")),
+        // Without a signature, with something else in its place, or with two.
+        (&restart, restart.1.replace(SIG, "")),
+        (&restart, restart.1.replace("MAYC", "AAAA")),
+        (&restart, restart.1.replace("MAYC", "!")),
+        (&restart, restart.1.replace("}", &format!("{SIG}}}"))),
+        (&confirm, confirm.1.replace(SIG, "")),
+        (&confirm, confirm.1.replace("MAYC", "AAAA")),
+        (&confirm, confirm.1.replace("MAYC", "!")),
+        (&confirm, confirm.1.replace("}", &format!("{SIG}}}"))),
     ];
     for ((topic, right), content) in wrong {
         assert_ne!(*right, content);
@@ -214,7 +226,8 @@ fn it_listens_to_one_board_only() {
 fn a_permit_opens_only_its_own_load() {
     let own = permit("job-1", "device-1");
     let rights = Rights::new(BOARD, &own);
-    let packet = || Command::Restart("b21c").packet(BOARD, "c03d");
+    let order = order(BOARD);
+    let packet = || Command::Restart(&order, "b21c").packet(BOARD, "c03d");
     assert!(rights.allow(&own, packet()).is_ok());
     assert!(rights.allow(&permit("job-1", "device-1"), packet()).is_ok());
     for other in [permit("job-2", "device-1"), permit("job-1", "device-2")] {

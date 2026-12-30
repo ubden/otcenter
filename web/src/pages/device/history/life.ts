@@ -78,6 +78,38 @@ export function periodsOf(moments: Moment[]): Period[] {
   return out
 }
 
+/** The versions that are listed now, by their places among all of them. */
+export interface Listed {
+  from: number
+  to: number
+}
+
+/** So many versions are listed at once; more on request. */
+export const PART = 40
+/** Some newer ones stand above a version that was asked for. */
+const ABOVE = 10
+
+/**
+ * What is listed so that the version at `at` is among it. A device can have thousands, so
+ * the way to an old one does not go through all that came after it.
+ */
+export function listedWith(at: number, now: Listed): Listed {
+  // A new object also for the same places: the page goes there again when it is drawn.
+  if (at >= now.from && at < now.to) return { ...now }
+  const from = at < PART ? 0 : at - ABOVE
+  return { from, to: from + PART }
+}
+
+/** The periods with only those of their versions that are listed. */
+export function cut(periods: Period[], { from, to }: Listed): Period[] {
+  let index = 0
+  return periods.flatMap((p) => {
+    const list = p.list.slice(Math.max(0, from - index), Math.max(0, to - index))
+    index += p.list.length
+    return list.length ? [{ ...p, list }] : []
+  })
+}
+
 /** A place in the program: a file, or a text inside a file that holds several. */
 const keyOf = (file: string, text?: string) => (text ? `${file}\n${text}` : file)
 /** Short name of a place, such as `FC1` for `blocks/FC1.mc7`. A file of its own keeps its ending. */
@@ -104,11 +136,14 @@ export function placesOf(newest: VersionDetail, versions: Version[]): Places {
     const several = leaf.item.texts.length > 1
     const key = keyOf(leaf.item.path, several ? leaf.text : undefined)
     keys.add(key)
-    if (several) inside.set(leaf.item.path, [...(inside.get(leaf.item.path) ?? []), key])
+    if (!several) continue
+    const own = inside.get(leaf.item.path)
+    if (own) own.push(key)
+    else inside.set(leaf.item.path, [key])
   }
   for (const v of versions)
     if (v.stream === newest.version.stream) for (const f of v.changes.files) if (!inside.has(f.path)) keys.add(f.path)
-  const sorted = [...keys].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
+  const sorted = [...keys].sort(new Intl.Collator('en', { numeric: true }).compare)
   return { keys: sorted, index: new Map(sorted.map((k, i) => [k, i])), inside }
 }
 

@@ -1,12 +1,12 @@
 import { expect, test } from 'vitest'
-import { gather, merge } from './gather'
+import { FOLLOWED, gather, merge } from './gather'
 import type { DeviceStatus, Event, Job, Live } from './types'
 
 const status = (device_id: string, checked_at: number): Live => ({
   type: 'status',
   data: { device_id, checked_at } as DeviceStatus,
 })
-const event = (id: number): Live => ({ type: 'event', data: { id } as Event })
+const event = (id: number, kind = 'device.offline'): Live => ({ type: 'event', data: { id, kind } as Event })
 
 test('of several answers of one device only the newest counts', () => {
   const { statuses } = gather([status('a', 1), status('b', 1), status('a', 2)])
@@ -31,6 +31,17 @@ test('every event is told, but the list is asked for once', () => {
     'running/b',
     'load/b',
   ])
+})
+
+test('the lost ways are asked for only when something about them has changed', () => {
+  expect(gather([event(1)]).stale).toEqual([['events']])
+  expect(gather([event(1, 'way.back'), event(2, 'way.lost')]).stale).toEqual([['events'], ['ways']])
+})
+
+test('whatever a message changes is asked for again when the connection opens', () => {
+  const one = ['history', 'card_images', 'screen', 'data'].map((type) => ({ type, data: 'a' }) as Live)
+  const { stale } = gather([event(1, 'way.lost'), ...one, { type: 'copies' }, { type: 'inventory' }])
+  expect([...new Set([...stale.map(([key]) => key!), 'jobs'])].sort()).toEqual([...FOLLOWED].sort())
 })
 
 test('a gap in the messages asks for everything again', () => {

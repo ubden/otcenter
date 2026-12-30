@@ -55,8 +55,46 @@ function outputNames(di: number, dq: number, supply?: string | null) {
   return [...power, '⏚', ...Array.from({ length: dq }, (_, i) => (i % size ? [`Y${i}`] : [`C${i}`, `Y${i}`])).flat()]
 }
 
+/** Input side of an FBs. The MN types take pairs of wires on the first two inputs of each fast group. */
+const fbsInputs = (di: number, fast: number) => [
+  '24+',
+  '',
+  '24-',
+  'S/S',
+  ...Array.from({ length: di }, (_, i) => (i < fast * 4 && i % 4 < 2 ? [`X${i}+`, `X${i}-`] : [`X${i}`])).flat(),
+]
+
+/** Output side of an FBs: the groups are 2, 2, 2 and then 4 points, each behind its common. */
+function fbsOutputs(dq: number, fast: number, supply?: string | null) {
+  const [l, n, e] = supply?.includes('VDC') ? ['24+', '24-', ''] : ['L', 'N', '⏚']
+  const four = (from: number) =>
+    from < dq ? [`C${from}`, `Y${from}`, `Y${from + 1}`, `Y${from + 2}`, `Y${from + 3}`, ''] : []
+  if (fast) {
+    const pair = (i: number) => [`Y${i}+`, `Y${i}-`, `Y${i + 1}+`, `Y${i + 1}-`]
+    const pairs = Array.from({ length: fast }, (_, i) =>
+      i ? ['SG', '', ...pair(i * 2)] : ['SG', e!, ...pair(0)],
+    ).flat()
+    const rest = fast * 2
+    const mixed = fast === 1 ? ['C2', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6', 'Y7'] : four(rest)
+    return [l!, n!, ...pairs, ...mixed, ...(fast === 1 ? [] : [...four(rest + 4)])]
+  }
+  const head = [l!, n!, 'C0', e!, 'Y0', 'Y1', 'C2', 'Y2', 'Y3']
+  if (dq <= 4) return head
+  if (dq <= 6) return [...head, 'Y4', 'Y5']
+  const wide = dq > 10
+  const six = [...head, 'Y4', 'C4', 'Y5', 'C6', 'Y6', ...(wide ? ['Y7', ''] : ['', '', 'Y7'])]
+  if (!wide) return dq > 8 ? [...six, 'Y8', 'Y9'] : six
+  return [...six, ...four(8), ...four(12), ...four(16), ...four(20)]
+}
+
 /** Both terminal blocks with their name strips. */
-function blocks(w: number, h: number, upper: string[], lower: string[], o: { color: string; ink: string }) {
+function blocks(
+  w: number,
+  h: number,
+  upper: string[],
+  lower: string[],
+  o: { color: string; ink: string; loose?: boolean },
+) {
   const cols = Math.floor((w - 12) / PITCH)
   const bw = (cols + 0.5) * PITCH
   const x = (w - bw) / 2
@@ -66,6 +104,16 @@ function blocks(w: number, h: number, upper: string[], lower: string[], o: { col
       box(x - 0.6, y - 0.5, bw + 1.2, BLOCK_H + 1, { fill: '#000000', r: 0.8, opacity: 0.25 }) +
       box(x, y, bw, BLOCK_H, { fill: o.color, r: 0.6, stroke: '#000000', sw: 0.25 }) +
       line(x + 0.6, y + BLOCK_H / 2, x + bw - 0.6, y + BLOCK_H / 2, '#FFFFFF', 0.3, 0.14) +
+      // A block that comes off has a captive screw at each end.
+      (o.loose
+        ? [x - 1.9, x + bw + 1.9]
+            .map(
+              (cx) =>
+                box(cx - 1.9, y + 1.6, 3.8, BLOCK_H - 3.2, { fill: '#3D4043', r: 0.6 }) +
+                screw(cx, y + BLOCK_H / 2, 1.4),
+            )
+            .join('')
+        : '') +
       each(cols * 2, (i) => {
         // The outer row carries the even positions on both sides.
         const cy = i % 2 === (top ? 0 : 1) ? y + 3.4 : y + BLOCK_H - 3.4
@@ -121,17 +169,39 @@ const miniDin = (cx: number, cy: number, r: number) =>
     .map(([dx, dy]) => disc(cx + dx! * r, cy + dy! * r, r * 0.1, { fill: '#D9C27A' }))
     .join('')
 
+/** Lamps of an FBs with the number to the right of each. */
+const fbsLamps = (x: number, y: number, count: number, cols: number, letter: 'X' | 'Y', pitch: number, step: number) =>
+  each(count, (i) => {
+    const cx = x + (i % cols) * pitch
+    const cy = y + Math.floor(i / cols) * step
+    const io: Terminal = [letter === 'X' ? 'in' : 'out', i]
+    return (
+      led(cx, cy, false, 'red', { w: 1.8, h: 1.8, io }) +
+      label(cx + 2.4, cy + 0.65, String(i), { size: 1.8, color: INK, anchor: 'middle', max: 2.4 })
+    )
+  })
+
 const fbs: Template = (s) => {
   const { w, h, model, lamps, param } = s
   const { di, dq } = points(s)
+  const all = param('points', 14)
   const small = w < 80
-  const cw = small ? 26 : 38
-  const lx = cw + (small ? 8 : 10)
-  const px = lx + (small ? 11.4 : 14)
-  const cols = Math.min(16, Math.floor((w - px - 5.4) / 3.1 / 4) * 4 + 4)
-  const pitch = Math.min(6.4, (w - px - 6) / (cols - 1))
+  // MA has fixed terminals; MC and MN have removable ones and a connector for communication modules.
+  const loose = param<string>('type', 'ma') !== 'ma'
   const top = h * 0.25
   const bottom = h * 0.75
+  const cols = all > 44 ? 12 : all > 24 ? 8 : 4
+  const pitch = small ? 5.6 : 6.4
+  const gx = small ? 33.6 : Math.max(52, w * 0.52)
+  const step = 3.9
+  const inRows = Math.ceil(di / cols)
+  const outRows = Math.ceil(dq / cols)
+  const cw = small ? 26 : 29
+  const portX = small ? 11.4 : 41
+  const face = bottom - top
+  const ledY = top + 3.4 + inRows * step
+  const outY = bottom - 2.6 - (outRows - 1) * step
+  const gap = Math.min(3.8, (outY - ledY - 2.2) / 3)
   return (
     railClip(w / 2 - 5, h - 0.4, 10) +
     housing(0, 0, w, h, LIGHT, 1.5) +
@@ -141,31 +211,47 @@ const fbs: Template = (s) => {
     ]
       .map(([x, y]) => disc(x!, y!, 1.7, { fill: '#6D706D', stroke: '#8E918E', sw: 0.4 }))
       .join('') +
-    blocks(w, h, inputNames(di), outputNames(di, dq, model.supply), { color: '#2A2C2E', ink: INK }) +
+    blocks(w, h, fbsInputs(di, param('fast', 0)), fbsOutputs(dq, param('fast', 0), model.supply), {
+      color: '#2A2C2E',
+      ink: INK,
+      loose,
+    }) +
     // Raised middle face with the cover plate of the communication board on the left.
-    cover(2.2, top - 0.6, w - 4.4, bottom - top + 1.2, '#E2E3DF', 0.8) +
-    cover(4, top + 1.2, cw, 24.6, PLATE, 0.8) +
+    cover(2.2, top - 0.6, w - 4.4, face + 1.2, '#E2E3DF', 0.8) +
+    cover(4, top + 1.2, cw, small ? 24.6 : face - 2.4, PLATE, 0.8) +
     label(4 + cw / 2, top + 7.4, 'FATEK', { size: small ? 4 : 5, color: '#5A5D5A', anchor: 'middle', weight: 700 }) +
     line(7, top + 10, 1 + cw, top + 10, '#8F928E', 0.35) +
-    vents(8, top + 13.4, cw - 8, 8.4, 4, { color: '#5F625F' }) +
-    cover(4, top + 28, cw, bottom - top - 29.2, PLATE, 0.8) +
-    box(5.4, top + 29.3, 13.4, 12.8, { fill: '#B2B5B1', r: 0.8, stroke: '#7C7F7B', sw: 0.25 }) +
-    miniDin(12.1, top + 35.7, 5.2) +
-    label(20.4, top + 32.6, 'PORT0', { size: small ? 2 : 2.4, color: INK, weight: 600 }) +
-    ledColumn(21.4, top + 36, 4, statusLeds(['TX', 'RX'], lamps), { size: 2, r: 0.9, color: INK }) +
-    label(lx - 1, top + 5.2, model.name, { size: small ? 3 : 3.8, color: INK, weight: 700, max: w - lx - 5 }) +
-    line(lx - 1, top + 7.4, w - 6, top + 7.4, '#8F928E', 0.35) +
-    ledColumn(lx, top + 13, 6, statusLeds(['POW', 'RUN', 'ERR'], lamps), {
-      size: small ? 1.9 : 2.2,
-      r: 1,
-      color: INK,
-    }) +
-    label(px - 1, top + 10.4, 'IN', { size: 1.9, color: INK, weight: 700 }) +
-    pointLamps(px, top + 14.4, di, cols, pitch, 'X', { ink: INK }) +
-    label(px - 1, top + 29.6, 'OUT', { size: 1.9, color: INK, weight: 700 }) +
-    pointLamps(px, top + 33.6, dq, cols, pitch, 'Y', { ink: INK }) +
+    vents(8, top + 13.4, cw - 8, small ? 8.4 : 24, small ? 4 : 9, { color: '#5F625F' }) +
+    // PORT0 with its two lamps, below the name.
+    (small
+      ? cover(4, top + 28, cw, face - 29.2, PLATE, 0.8) +
+        miniDin(portX, top + 36, 5) +
+        label(17.6, top + 32.6, 'PORT0', { size: 2, color: INK, weight: 600 }) +
+        ledColumn(18.4, top + 36, 4, statusLeds(['TX', 'RX'], lamps), { size: 2, r: 0.9, color: INK })
+      : label(35, top + 5.6, model.name, { size: 3.6, color: INK, weight: 700, max: gx - 38 }) +
+        label(35, top + 9.6, 'PROGRAMMABLE', { size: 1.7, color: INK, max: gx - 38 }) +
+        label(35, top + 12.2, 'CONTROLLER', { size: 1.7, color: INK, max: gx - 38 }) +
+        [0, 1]
+          .map((i) =>
+            ledColumn(36.4 + i * 7, top + 19.4, 4, statusLeds([['TX', 'RX'][i]!], lamps), {
+              size: 1.9,
+              r: 0.9,
+              color: INK,
+            }),
+          )
+          .join('') +
+        box(34.6, top + 24, 12.8, 14.6, { fill: '#B2B5B1', r: 0.8, stroke: '#7C7F7B', sw: 0.25 }) +
+        miniDin(portX, top + 31.3, 5.2) +
+        label(portX, top + 42, 'PORT0', { size: 2.2, color: INK, weight: 600, anchor: 'middle' })) +
+    fbsLamps(gx, top + 3.4, di, cols, 'X', pitch, step) +
+    ledColumn(gx, ledY + 1.1, gap, statusLeds(['POW', 'RUN', 'ERR'], lamps), { size: 1.9, r: 0.95, color: INK }) +
+    label(gx + 14, ledY + 1.6, 'IN (X)', { size: 1.9, color: INK, weight: 700 }) +
+    label(gx + 14, outY - 3.4, 'OUT (Y)', { size: 1.9, color: INK, weight: 700 }) +
+    (small ? label(gx + 14, (ledY + outY) / 2, model.name, { size: 2, color: INK, weight: 700, max: 9.2 }) : '') +
+    fbsLamps(gx, outY, dq, cols, 'Y', pitch, step) +
+    (loose ? cover(0.6, h * 0.36, 3, h * 0.28, '#B2B5B1', 0.6) : '') +
     // Header for expansion units; only units from 20 points up have it.
-    (param('points', 14) >= 20 ? cover(w - 3.8, h * 0.4, 3.2, h * 0.2, '#B2B5B1', 0.6) : '')
+    (all >= 20 ? cover(w - 3.8, h * 0.4, 3.2, h * 0.2, '#B2B5B1', 0.6) : '')
   )
 }
 

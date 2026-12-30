@@ -14,17 +14,19 @@ export type Job = { id: string, kind: JobKind, device_id: string | null, reason:
  */
 actor: string, state: JobState, 
 /**
- * Megabytes for a memory card, bytes while a board fetches its program.
+ * Megabytes for a memory card and a second copy, bytes while a board fetches its program.
  */
 done: number, total: number, 
 /**
  * What is being worked on, such as a block name. For a memory card one of `check_image`,
  * `save_current`, `read`, `write` and `verify`; for a load one of `fetching`, `ready`,
- * `restarting` and `confirming`.
+ * `restarting` and `confirming`; for a second copy one of `connect`, `look`, `programs`,
+ * `history`, `database`, `images`, `screens` and `check`. For the files of a panel its name.
  */
 step: string, error_kind: ErrorKind | null, error_text: string | null, 
 /**
  * For a backup: `version` (id) and `number`, or `unchanged: true`. For a memory card:
- * `CardWork`. For a load: `LoadWork`.
+ * `CardWork`. For a load: `LoadWork`. For a second copy: `CopyWork`. For the files of a
+ * panel: `DataWork`.
  */
 result: JsonValue, created_at: number, finished_at: number | null, };

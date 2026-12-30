@@ -109,9 +109,10 @@ function Canvas({ area, areas, planWidth, onPlanFile }: Props) {
     }
   }, [!nodes.length, hasImage])
 
-  // Names have to give way again when devices come, go, move or get into trouble
+  // Names have to give way again when devices come, go, move or get into trouble, and when
+  // the library says how large they really are
   const trouble = troubled.map((x) => x.id).join()
-  useEffect(() => plan.declutter(flow.getZoom()), [placed.length, said, trouble])
+  useEffect(() => plan.declutter(flow.getZoom()), [placed.length, plan.ready, said, trouble])
 
   // --- Choosing ---
 

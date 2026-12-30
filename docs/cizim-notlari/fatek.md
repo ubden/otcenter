@@ -30,22 +30,20 @@ Bütün renk kodları ve işareti olmayan bütün konumlar **[T]** sayılır. Ko
 
 ## fatek-fbs
 
-- Ölçü: dört gövde genişliği vardır: 60, 90, 130 ve 175 mm [A]. Bütün ana birimler aynı yapıdadır, yalnızca genişlik değişir [A]. 10 ve 14 nokta 60, 20 ve 24 nokta 90, 32 ve 40 nokta 130, 60 nokta 175 mm kabul edildi [T]. Yükseklik 90, derinlik 80 [T].
-- Biçim: yatay dikdörtgen, köşe yarıçapı 1,5 mm. Üstten alta beş yatay bant: klemens, uç adları, orta yüz, uç adları, klemens.
-- Klemensler: giriş ve çıkışlar ayrı klemens bloklarındadır [A]. Üst blok y 3–17, alt blok y 83–97. Vida başları iki sıra, kaydırmalı; çap 4,5 mm, aralık yaklaşık 7,6 mm. 60 mm gövdede blok x 6–94, geniş gövdede x 3–97.
-- Uç adları: üstte y 18–23, girişler `X0`, `X1`…; altta y 77–82, çıkışlar `Y0`, `Y1`….
-- Kart kapağı: solda düz bir kapak, sol kenardan 4 mm, genişlik 38 mm, y 26–74. Haberleşme kartı takılmadığında standart kapak kullanılır, her haberleşme kartının kendi kapağı vardır [A].
-- PORT0 kapağı: ana birimdeki yerleşik portun ayrı küçük kapağı vardır [A]. Solda, kart kapağının altında veya üstünde 14 x 12 mm kare; port RS232 türünde yuvarlak mini DIN, USB türünde USB B olarak çizilir. Yazı `PORT0`.
-- LED'ler: orta yüzün sağında. Durum sütunu yukarıdan aşağı `POW`, `RUN`, `ERR`, `TX`, `RX`; ad ve sıra tahmindir. POW, RUN, TX ve RX yeşil, ERR kırmızı.
-- Nokta LED'leri: durum LED'lerinin sağında iki grup, üstte `IN` ve altta `OUT`; her noktada 2 mm kare LED, 4 mm aralık, yanan renk kırmızı. Satır başına en çok 16 LED.
-- Model adı: orta yüzün üst kısmında, 3 mm harf, örnek `FBs-24MA`.
-- Genişleme bağlantısı: sağ kenarda dar kapak, x son 4 mm, y 40–60.
-- Ray mandalı: arkada alt kenardadır; önden 10 x 3 mm küçük çıkıntı görünür. 35 mm ray ve vida delikleri vardır [A]. Vida delikleri sol üst ve sağ alt köşede, çap 4,5 mm.
-- `points`: toplam nokta sayısıdır; gövde genişliğini, vida ve LED sayısını belirler. Giriş ve çıkış dağılımı modelde yoksa (20 ve 24 nokta) LED grupları eşit bölünmez, 12/8 ve 14/10 kullanılır [T].
+- Kaynak: kullanım kılavuzu 1. bölüm [B]. Bütün ana birimler aynı yapıdadır, yalnızca gövde genişliği değişir.
+- Ölçü [B]: yükseklik 90, derinlik 80 mm. Genişlik 10 ve 14 noktada 60, 20 ve 24 noktada 90, 32 ve 40 noktada 130, 44MN ve 60 noktada 175 mm. Vida delikleri 4,5 mm.
+- Klemens [B]: 7,62 mm aralıklı iki sıra. MA'da sabit, MB, MC ve MN'de sökülür (`type: mc` veya `mn`; çizimde blokların iki ucunda vidalı kulak vardır, kulağın biçimi [T]).
+- Giriş uçları [B]: üst sıra `24V OUT + -`, `X0 X2 X4`...; alt sıra `S/S`, `X1 X3 X5`....
+- Çıkış uçları [B]: gruplar 2, 2, 2 ve sonra dörder noktadır. Gövdeye yakın sıra `Y1 Y2 Y4 Y5 Y6 Y8`..., dış sıra `C0 Y0 C2 Y3 C4 C6 Y7 C8 Y9`.... Besleme uçları (`L N`, toprak) soldadır; aralarındaki sıra [T].
+- MN [B]: ilk iki girişi ve çıkışları diferansiyeldir (`X0+ X0-`, `Y0+ Y0-`). `fast` böyle grupların sayısıdır: 20MN 1, 32MN 2, 44MN 4 (eksen sayısı).
+- Orta yüz [B, 24MC resmi]: solda haberleşme kartının kapağı; ortada `PROGRAMMABLE CONTROLLER` yazısı, `TX` ve `RX` lambaları, altında `PORT0`; sağda yukarıdan aşağı giriş lambaları (satırda dört), `POW`, `RUN`, `ERR`, sonra çıkış lambaları. 60 mm gövdede yer olmadığı için PORT0 kapağın altındadır [T]. Geniş gövdelerde satırdaki lamba sayısı 8 veya 12 kabul edildi [T].
+- PORT0 [B]: RS232 veya USB; RS232 türü çizilir.
+- Genişleme kapağı sağ kenarda, yalnızca 20 nokta ve üstünde [B]. MC ve MN'de haberleşme modülü bağlantısı vardır [B]; yeri sol kenar kabul edildi [T].
+- Adresler ondalık ve art ardadır: X0, X1 ... X35 [B].
 
 ## fatek-b1
 
-- Ölçü: kaynakta okunamadı. FBs genişlikleri kabul edildi [T].
+- Ölçü: kaynakta okunamadı. FBs genişlikleri kabul edildi [T]. Yüz düzeni FBs'in eski taslağıdır, kılavuzdaki FBs resmiyle ilgisi yoktur.
 - FBs ile aynı bant düzeni kullanılır, gövde koyu gridir ve orta yüz tek parça parlak görünür.
 - Giriş ve çıkış sayıları dağıtıcı sayfasından alındı: 6/4, 8/6, 12/8, 14/10, 24/16, 36/24 [B].
 - PORT0: orta yüzün solunda, y 40–62; RS232 [B], yuvarlak mini DIN olarak çizilir.

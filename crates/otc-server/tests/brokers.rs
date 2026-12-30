@@ -4,7 +4,11 @@
 mod common;
 
 use common::Server;
-use otc_sim::mqtt::{MqttBroker, NodePace, NodeState, Rules, Seen, VirtualNode};
+use std::time::Duration;
+
+use otc_sim::mqtt::{
+    MqttBroker, NodePace, NodeState, Rules, Seen, VirtualNode, VirtualZigbee, ZigbeeState,
+};
 use serde_json::{Value, json};
 
 const BOARD: (&str, &str) = ("dolum-1", "parola-kart");
@@ -137,6 +141,117 @@ async fn a_search_lists_the_boards_and_knows_the_ones_already_added() {
     assert_eq!(s.send("PUT", &path, sealed).await.status, 200);
     let open = add("dolum-4", OWN.0).await;
     assert_eq!(open.body["code"], "password_elsewhere", "{}", open.body);
+}
+
+/// The same two rooms at one broker: only the base topic tells them apart.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn two_zigbee_installations_at_one_broker_are_kept_apart() {
+    let mut s = Server::start().await;
+    s.set_up(false).await;
+    let broker = MqttBroker::start(([127, 0, 0, 1], 0), Rules::default()).await;
+    let broker = broker.unwrap();
+    let port = broker.addr.port();
+    let hall = VirtualZigbee::start(broker.addr, "zigbee2mqtt", None, ZigbeeState::plant());
+    let store = VirtualZigbee::start(broker.addr, "depo", None, ZigbeeState::plant());
+
+    let area = s.get("/areas").await.body[0]["id"].clone();
+    let add = async |name: &str, model: &str, driver: &str, options: Value| {
+        let device = json!({ "area_id": area, "model_id": model, "name": name, "driver": driver,
+                             "host": "127.0.0.1", "port": port, "poll_seconds": 86_400,
+                             "options": options });
+        let added = s.send("POST", "/devices", device).await;
+        assert_eq!(added.status, 200, "{}", added.body);
+        added.body["id"].as_str().unwrap().to_string()
+    };
+    let leak = "0xa4c13800000000b1";
+    // Nobody typed the usual base topic, the search names it.
+    let first = add(
+        "Salon ağı",
+        "zigbee2mqtt.bridge.runtime",
+        "zigbee2mqtt",
+        json!({ "backup": "on" }),
+    )
+    .await;
+    let sensor = add(
+        "Depo su",
+        "generic.zigbee.leak",
+        "zigbee-device",
+        json!({ "base_topic": "depo", "device": leak }),
+    )
+    .await;
+
+    let search = json!({ "host": "127.0.0.1", "port": port, "options": {} });
+    let found = s.send("POST", "/brokers/search", search).await;
+    assert_eq!(found.status, 200, "{}", found.body);
+    let known = |driver: &str, base: &str, device: Option<&str>| {
+        let boards = found.body["boards"].as_array().unwrap();
+        let fits = |b: &&Value| {
+            let c = &b["claim"];
+            c["driver"] == driver
+                && c["options"]["base_topic"] == base
+                && c["options"]["device"].as_str() == device
+        };
+        let board = boards.iter().find(fits);
+        board.unwrap_or_else(|| panic!("{}", found.body))["device_id"].clone()
+    };
+    assert_eq!(known("zigbee2mqtt", "zigbee2mqtt", None), first);
+    assert_eq!(known("zigbee2mqtt", "depo", None), Value::Null);
+    assert_eq!(known("zigbee-device", "depo", Some(leak)), sensor);
+    assert_eq!(
+        known("zigbee-device", "zigbee2mqtt", Some(leak)),
+        Value::Null
+    );
+
+    // Settings that change in between are no reason to ask for the archive again.
+    let asked = |z: &ZigbeeState| z.obeyed.len();
+    hall.set(|z| z.backup_takes = Duration::from_millis(500));
+    let path = format!("/devices/{first}/backup");
+    assert_eq!(s.send("POST", &path, json!({})).await.status, 200);
+    while hall.get(asked) == 0 {
+        tokio::time::sleep(Duration::from_millis(10)).await;
+    }
+    hall.set(|z| z.config["advanced"]["log_level"] = "debug".into());
+    let mine = |b: &Value| b["device_id"] == first && !b["verified_at"].is_null();
+    let done = |b: &Value| b.as_array().unwrap().iter().any(mine);
+    s.wait("/backups", done).await;
+    assert_eq!((hall.get(asked), store.get(asked)), (1, 0));
+
+    // The broker runs on, so the alarm names what really stopped.
+    drop(store);
+    let check = format!("/devices/{sensor}/check");
+    let told = async |kind: &str| {
+        let events = s.get("/events").await.body;
+        let of_kind = |e: &&Value| e["kind"] == kind;
+        let mut events = events["events"].as_array().unwrap().iter();
+        let event = events.find(of_kind).cloned();
+        event.map(|e| e["data"]["way"].as_str().unwrap().to_string())
+    };
+    let mut lost = None;
+    for _ in 0..50 {
+        s.send("POST", &check, json!({})).await;
+        lost = told("way.lost").await;
+        if lost.is_some() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    let name = format!("depo (127.0.0.1:{port})");
+    assert_eq!(lost.as_ref(), Some(&name));
+    assert_eq!(s.get("/ways").await.body, json!([name]));
+
+    // The only one behind it moves to the other installation. Nobody looks at the old one any
+    // more, so nobody can say that it is back.
+    let d = s.get(&format!("/devices/{sensor}")).await.body;
+    let mut moved = d.clone();
+    moved["options"]["base_topic"] = "zigbee2mqtt".into();
+    let r = s.send("PUT", &format!("/devices/{sensor}"), moved).await;
+    assert_eq!(r.status, 200, "{}", r.body);
+    assert_eq!(told("way.unused").await, Some(name));
+    assert_eq!(told("way.back").await, None);
+    assert_eq!(s.get("/ways").await.body, json!([]));
+    s.send("POST", &check, json!({})).await;
+    assert_eq!(s.get("/ways").await.body, json!([]));
+    drop(hall);
 }
 
 #[tokio::test]

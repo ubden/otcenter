@@ -23,4 +23,9 @@ pins: Array<PinRow>,
 /**
  * Built-in inputs and outputs at their factory addresses, for the live view.
  */
-io: Array<IoRange>, drawing: Drawing, note: Text, };
+io: Array<IoRange>, 
+/**
+ * Runs a safety program beside the normal one, such as an F-CPU. Nothing may be written
+ * to it, see [`Family::is_failsafe`].
+ */
+failsafe: boolean, drawing: Drawing, note: Text, };

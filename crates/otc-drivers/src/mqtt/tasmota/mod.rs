@@ -13,10 +13,10 @@ use tokio::time::Instant;
 
 use super::{
     capability,
-    hub::{Line, Memory, Subject},
+    hub::{Line, Memory, Sort, Subject},
     node::select,
     permit::{self, OnlyLists, Packet, Release, TASMOTA_ANSWERS, is_level},
-    settings::{PORT, option_specs},
+    settings::{self, PORT, option_specs},
     text::{cleaned, finding, metric},
     trouble::{Fault, gone},
 };
@@ -117,7 +117,7 @@ impl Topics {
         Subject {
             filters: filters.collect(),
             heads: vec![stat, tele],
-            sort: wire::sort,
+            sort: Sort::Slots(wire::sort),
         }
     }
 }
@@ -370,10 +370,14 @@ impl Driver for TasmotaDriver {
         Ok(id)
     }
 
+    fn route(&self, ep: &Endpoint) -> Route {
+        settings::route(ep)
+    }
+
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport> {
         let report = async { Board::open(ep).await?.health().await };
         match report.await {
-            Err(Fault::Broker(trouble)) => Ok(trouble.report()),
+            Err(Fault::Broker(trouble)) => Ok(trouble.report(ep)),
             other => Ok(other?),
         }
     }

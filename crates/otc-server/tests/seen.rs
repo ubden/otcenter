@@ -56,10 +56,11 @@ async fn a_program_loaded_past_otcenter_is_told() {
         let path = format!("/events?device={}", d["id"].as_str().unwrap());
         let events = s
             .wait(&path, |v| {
-                v.as_array().unwrap().iter().any(|e| e["kind"] == kind)
+                let mut events = v["events"].as_array().unwrap().iter();
+                events.any(|e| e["kind"] == kind)
             })
             .await;
-        let mut events = events.as_array().unwrap().iter();
+        let mut events = events["events"].as_array().unwrap().iter();
         let event = events.find(|e| e["kind"] == kind).unwrap();
         assert_eq!(event["severity"], severity, "{event}");
     }

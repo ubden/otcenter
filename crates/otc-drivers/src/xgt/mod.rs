@@ -75,6 +75,7 @@ fn mode_only(cpu: CpuInfo) -> HealthReport {
     };
     let findings = cpu.finding().into_iter().chain([gap]).collect();
     HealthReport::assess(status::mode(cpu.mode_bits()), findings, vec![])
+        .unjudged(status::unread_flags())
 }
 
 fn scan_metrics(data: &[u8]) -> DriverResult<Vec<Metric>> {
@@ -236,8 +237,14 @@ impl Driver for XgtDriver {
         };
         let mut mode = status::mode(flags.mode_bits());
         let mut findings = flags.findings(family);
-        if findings.iter().all(|d| d.severity != Severity::Fault) {
-            findings.extend(cpu.finding());
+        let mut open = Vec::new();
+        if let Some(error) = cpu.finding() {
+            // A flag says it better, but the header still says it too.
+            if findings.iter().any(|d| d.severity == Severity::Fault) {
+                open.push(error.code);
+            } else {
+                findings.push(error);
+            }
         }
         if let Some(doubt) = cpu.contradicts(mode) {
             mode = RunMode::Unknown;
@@ -250,7 +257,7 @@ impl Driver for XgtDriver {
         {
             metrics = scan_metrics(&times)?;
         }
-        Ok(HealthReport::assess(mode, findings, metrics))
+        Ok(HealthReport::assess(mode, findings, metrics).unjudged(open))
     }
 
     async fn fingerprint(&self, ep: &Endpoint) -> DriverResult<Fingerprint> {

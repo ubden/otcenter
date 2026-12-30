@@ -17,6 +17,7 @@ import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
 import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, URGENCY } from '../../ui/device'
 import { StageSurface } from '../../ui/stage'
+import { useFigure } from '../device/values/figure'
 import { useFlow } from '../library/flow'
 import { CloserLook } from './CloserLook'
 
@@ -293,7 +294,8 @@ function OnRail({
   const alarm = alarming(c)
   // Coming back from the page of the device, its drawing returns to the rail.
   const leaving = useViewTransitionState(`/cihaz/${d.id}`)
-  const timed = !alarm && c !== 'none' && c !== 'unknown' && s?.latency_ms != null
+  const figure = useFigure()(d, s, entry)
+  const answered = !alarm && c !== 'none' && c !== 'unknown'
   return (
     <Link
       ref={link}
@@ -330,7 +332,7 @@ function OnRail({
           <Mark c={c} size={11} />
           {/* A new key per check lets every fresh answer light up for a moment. */}
           <span key={s?.checked_at} className="fresh">
-            {timed ? `${Math.max(1, s.latency_ms ?? 1)} ms` : t(`c_${c}`)}
+            {(answered && figure) || t(`c_${c}`)}
           </span>
         </span>
       </span>

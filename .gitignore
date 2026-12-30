@@ -3,6 +3,10 @@
 /web/dist/
 /data/
 /installer/out/
+# Made by test programs that run without cargo; the real types are in web/src/api/types.
+/crates/*/bindings/
+# The owner's own document: it stays on this computer and is not published.
+/PLC-HMI-OT-Teknik-Katalog.md
 /tools/*
 !/tools/raspberry/
 *.log

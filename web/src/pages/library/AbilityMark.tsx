@@ -1,17 +1,18 @@
 import { cx } from '../../ui/base'
 import type { AbilityState } from './facts'
 
-/** Full: OTCenter does it. Half: a person does it. Ring: only the way is known. Line: no way is known. */
+/** Full: OTCenter does it. Half: a person does it. Ring: only the way is known. Line: no way is known, or OTCenter refuses. */
 export function AbilityMark({ state, className }: { state: AbilityState; className?: string }) {
+  const isLine = state === 'none' || state === 'refused'
   return (
     <svg
       viewBox="0 0 16 16"
       width={15}
       height={15}
       aria-hidden="true"
-      className={cx('shrink-0', state === 'none' || state === 'known' ? 'text-ink-3' : 'text-ink', className)}
+      className={cx('shrink-0', isLine || state === 'known' ? 'text-ink-3' : 'text-ink', className)}
     >
-      {state === 'none' ? (
+      {isLine ? (
         <path d="M4 8h8" stroke="currentColor" strokeWidth="1.8" />
       ) : (
         <circle

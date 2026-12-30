@@ -1,0 +1,9 @@
+# Sürümleri imzalayan anahtarların açık yarısı: her satır bir anahtar, base64, 32 bayt (Ed25519).
+# Yeni anahtar: node installer/release-key.mjs new <depo dışında bir dosya>
+# Gizli yarı bu depoya, GitHub'a ya da bir iletiye asla konmaz. Burada anahtar yoksa program
+# güncelleme kuramaz, yalnızca sürüm sayfasının bağlantısını gösterir. Ayrıntı: docs/guncelleme.md
+#
+# The public halves of the keys that sign releases: one key in a line, base64, 32 bytes (Ed25519).
+# A new key: node installer/release-key.mjs new <a file outside of the repository>
+# The private half never goes into this repository, to GitHub or into a message. Without a key
+# here the program cannot install updates and only shows the link to the page of the release.

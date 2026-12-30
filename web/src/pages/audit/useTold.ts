@@ -64,6 +64,7 @@ export function useTold() {
             Array.isArray(d.files) && d.files.join(', '),
             d.version ? t('version_n', { n: text(d.version) }) : t('import_same'),
           ]
+        case 'data.download':
         case 'version.download':
           return [text(d.file)]
         case 'version.update':
@@ -108,6 +109,22 @@ export function useTold() {
             onOff('set_backups', d.enabled),
             pair('policy_daily', timeOfDay(Number(d.daily_at))),
             pair('policy_check', d.check_minutes),
+          ]
+        case 'copy_target.create':
+        case 'copy_target.update':
+        case 'copy_target.delete':
+          return [
+            text(d.path),
+            !!d.images && t('copy_w_images'),
+            !!d.screens && t('copy_w_screens'),
+            d.enabled === false && t('copy_s_off'),
+          ]
+        case 'restore':
+          return [
+            text(d.from),
+            pair('audit_from_computer', d.computer),
+            pair('audit_from_day', d.day),
+            Number(d.missing) > 0 && t('return_missing_h', { n: Number(d.missing) }),
           ]
         case 'network.access':
           return [

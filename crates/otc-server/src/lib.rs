@@ -5,6 +5,7 @@ mod app;
 mod auth;
 mod cards;
 mod compare;
+mod copies;
 mod demo;
 mod error;
 mod history;
@@ -12,18 +13,30 @@ mod jobs;
 mod library;
 mod live;
 mod load;
+#[cfg(windows)]
+mod logs;
 mod monitor;
 mod network;
+mod panel_data;
 mod pins;
 mod reach;
 mod schedule;
 mod screens;
+mod serve;
+#[cfg(windows)]
+mod service;
+mod update;
 mod watcher;
 mod web;
 
 pub use api::router;
 pub use app::{App, Config};
 pub use cards::CardAccess;
+pub use copies::{RestoreInput, RestoreLook, RestorePhase, look, restore};
 pub use error::{ApiError, ApiResult};
 pub use library::Library;
 pub use load::LoadPace;
+pub use serve::{DataLock, serve};
+#[cfg(windows)]
+pub use service::{install_service, installed_option, remove_service, run_service, service_status};
+pub use update::{CanInstall, Handover, Installer, Trouble, UpdateAccess, UpdatePace};

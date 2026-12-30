@@ -3,12 +3,14 @@
 use axum::{
     Extension, Json,
     extract::{Path, Query, State},
-    http::StatusCode,
+    http::{StatusCode, header},
+    response::IntoResponse,
 };
 use otc_store::{Job, RunningProgram, device};
 use serde::Deserialize;
 use ts_rs::TS;
 
+use super::history::attachment;
 use crate::{
     App,
     auth::{Engineer, Viewer},
@@ -86,6 +88,39 @@ pub async fn running(
 /// secret.
 pub async fn trust(State(app): State<App>, _: Engineer) -> ApiResult<Json<LoadTrust>> {
     load::trust(&app).await.map(Json)
+}
+
+#[derive(Deserialize)]
+pub struct Clock {
+    /// Address of the time server; empty stands for one on the internet.
+    #[serde(default)]
+    time_server: String,
+}
+
+/// The settings file for the program of this board. It holds no password.
+pub async fn settings(
+    State(app): State<App>,
+    Engineer(me): Engineer,
+    Path(id): Path<String>,
+    Query(clock): Query<Clock>,
+) -> ApiResult<impl IntoResponse> {
+    let text = load::settings(&app, &id, &clock.time_server, &me.username).await?;
+    let head = [
+        (header::CONTENT_TYPE, "text/plain; charset=utf-8".into()),
+        (header::CACHE_CONTROL, "no-store".into()),
+        (header::CONTENT_DISPOSITION, attachment(load::SETTINGS_FILE)),
+    ];
+    Ok((head, text))
+}
+
+/// The library that a program needs before OTCenter can see and load its board.
+pub async fn library(_: Engineer) -> ApiResult<impl IntoResponse> {
+    let (name, zip) = load::library()?;
+    let head = [
+        (header::CONTENT_TYPE, "application/zip".into()),
+        (header::CONTENT_DISPOSITION, attachment(&name)),
+    ];
+    Ok((head, zip))
 }
 
 /// The file for a board, without a sign-in: the address itself is the secret. It goes only

@@ -79,7 +79,9 @@ pub async fn stop(
     Engineer(me): Engineer,
     Path(id): Path<String>,
 ) -> ApiResult<StatusCode> {
-    cards::stop(&app, &id, &me.username).await?;
+    if !crate::copies::stop(&app, &id, &me.username).await? {
+        cards::stop(&app, &id, &me.username).await?;
+    }
     Ok(StatusCode::NO_CONTENT)
 }
 

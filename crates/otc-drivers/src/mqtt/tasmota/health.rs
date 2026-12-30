@@ -25,7 +25,10 @@ pub fn judge(
         .and_then(|p| p.restart_reason.as_deref())
         .and_then(bad_reset)
         .or(crash.then_some(("program hatası", "a program error")));
+    let told = crash || parameters.is_some_and(|p| p.restart_reason.is_some());
     let recent = running.uptime_sec.is_some_and(|s| s < HOUR);
+    // Whoever has run for an hour is past it, whatever the reason was.
+    let knows_reset = running.uptime_sec.is_some_and(|s| s >= HOUR || told);
     if let Some((tr, en)) = reason.filter(|_| recent) {
         found.push(finding(
             Warning,
@@ -72,5 +75,12 @@ pub fn judge(
             metric("wifi_signal", label, f64::from(s), "dBm")
         }),
     ];
+    let unread = [
+        ("tasmota.reset", !knows_reset),
+        ("tasmota.memory", running.heap.is_none()),
+        ("tasmota.wifi", signal.is_none()),
+    ];
+    let unread = unread.into_iter().filter(|(_, is_unread)| *is_unread);
     HealthReport::of_computer(found, metrics.into_iter().flatten().collect())
+        .unjudged(unread.map(|(code, _)| code.into()))
 }

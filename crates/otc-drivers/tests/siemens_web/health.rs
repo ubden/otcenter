@@ -94,10 +94,14 @@ async fn alarms_count_while_they_are_active() {
     line.change(|s| s.alarms.push(alarm(38, true, "Yağ basıncı düşük\u{202e}")));
     let report = look(&line).await;
     assert_eq!(report.condition, Condition::Warning);
-    let found = find(&report, "38");
+    let found = find(&report, "alarm.38");
     assert_eq!(found.severity, Severity::Warning);
-    assert_eq!(found.text.tr, "Yağ basıncı düşük");
-    assert!(!codes(&report).contains(&"37"));
+    assert_eq!(found.text.tr, "Alarm 38: Yağ basıncı düşük");
+    assert!(!codes(&report).contains(&"alarm.37"));
+
+    // The project may have no text for it.
+    line.change(|s| s.alarms = vec![alarm(39, true, " ")]);
+    assert_eq!(find(&look(&line).await, "alarm.39").text.en, "Alarm 39");
 
     line.change(|s| s.alarms = (0..60).map(|n| alarm(n, true, "x")).collect());
     let report = look(&line).await;
@@ -105,15 +109,64 @@ async fn alarms_count_while_they_are_active() {
     assert!(more.text.en.contains("60") && more.text.en.contains("50"));
 }
 
+/// The very first look counts too: OTCenter may have been started again since the alarm.
+#[tokio::test]
+async fn an_alarm_out_of_sight_is_not_over() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| s.alarms = (0..60).map(|n| alarm(n, true, "x")).collect());
+    let report = look(&line).await;
+    find(&report, "more_alarms");
+    assert_eq!(report.unjudged, ["alarm."]);
+    assert!(report.leaves_open("alarm.700"));
+
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| {
+        let refused = vec![3, 3];
+        s.failing.insert("Alarms.Browse".into(), refused);
+    });
+    let report = look(&line).await;
+    find(&report, "not_read.alarms");
+    for code in ["alarm.700", "more_alarms"] {
+        assert!(report.leaves_open(code), "{code}");
+    }
+
+    // A whole list decides about all of them.
+    line.change(|s| s.alarms = vec![alarm(5, true, "x")]);
+    let report = look(&line).await;
+    find(&report, "alarm.5");
+    assert_eq!(report.unjudged, [""; 0]);
+}
+
 #[tokio::test]
 async fn the_hardware_status_decides_about_a_fault() {
     let line = start(cpu(Family::G2, 41)).await;
     for (own, below, condition, code) in [
         ("good", "error", Condition::Warning, "status_subordinate"),
-        ("error", "good", Condition::Fault, "status"),
-        ("maintenance_required", "good", Condition::Warning, "status"),
-        ("maintenance_demanded", "good", Condition::Warning, "status"),
-        ("something_new", "good", Condition::Ok, "status"),
+        ("error", "good", Condition::Fault, "status.error"),
+        (
+            "maintenance_required",
+            "good",
+            Condition::Warning,
+            "status.maintenance_required",
+        ),
+        (
+            "maintenance_demanded",
+            "good",
+            Condition::Warning,
+            "status.maintenance_demanded",
+        ),
+        (
+            "something_new",
+            "good",
+            Condition::Ok,
+            "status.something_new",
+        ),
+        (
+            "not_reachable",
+            "unknown",
+            Condition::Warning,
+            "status.not_reachable",
+        ),
     ] {
         line.change(|s| {
             s.hardware = (own.into(), below.into());
@@ -123,20 +176,35 @@ async fn the_hardware_status_decides_about_a_fault() {
         assert_eq!(report.condition, condition, "{own}/{below}");
         find(&report, code);
         assert_eq!(find(&report, "message").text.en, "Module removed");
+        // Only a word about the hardware itself ends an error.
+        let is_open = matches!(own, "error" | "something_new" | "not_reachable");
+        assert_eq!(report.leaves_open("status.error"), is_open, "{own}");
+        let is_open = below == "unknown";
+        assert_eq!(report.leaves_open("status_subordinate"), is_open, "{below}");
     }
 }
 
 #[tokio::test]
 async fn what_cannot_be_read_neither_hides_the_mode_nor_passes_for_good_news() {
     let line = start(cpu(Family::S71500, 42)).await;
-    for (method, form, words) in [
-        ("Modules.ReadStatus", "[]", "hardware status"),
+    for (method, form, words, code, open) in [
+        (
+            "Modules.ReadStatus",
+            "[]",
+            "hardware status",
+            "not_read.status",
+            ["status.error", "status_subordinate"],
+        ),
         (
             "Alarms.Browse",
             r#"{"entries":[{}],"count_current":1}"#,
             "alarms",
+            "not_read.alarms",
+            ["alarm.37", "more_alarms"],
         ),
     ] {
+        line.change(|s| s.alarms = vec![alarm(37, true, "x")]);
+        assert_eq!(look(&line).await.unjudged, [""; 0]);
         for is_busy in [true, false] {
             line.change(|s| {
                 if is_busy {
@@ -150,10 +218,12 @@ async fn what_cannot_be_read_neither_hides_the_mode_nor_passes_for_good_news() {
                 (report.mode, report.condition),
                 (RunMode::Run, Condition::Warning)
             );
-            assert!(find(&report, "not_read").text.en.contains(words));
+            assert!(find(&report, code).text.en.contains(words));
+            assert!(open.iter().all(|code| report.leaves_open(code)));
             line.change(|s| s.raw.clear());
         }
     }
+    line.change(|s| s.alarms.clear());
     assert_eq!(look(&line).await.condition, Condition::Ok);
     line.assert_tidy();
 }
@@ -192,12 +262,21 @@ async fn an_unread_redundancy_is_not_taken_for_a_good_one() {
     });
     let report = look(&line).await;
     assert_eq!(report.condition, Condition::Warning);
-    assert!(
-        find(&report, "not_read")
-            .text
-            .tr
-            .starts_with("Yedeklilik durumu")
-    );
+    let unread = find(&report, "not_read.redundancy");
+    assert!(unread.text.tr.starts_with("Yedeklilik durumu"));
+    assert_eq!(report.unjudged, ["not_redundant"]);
+}
+
+#[tokio::test]
+async fn unread_access_control_is_not_taken_for_switched_on() {
+    let line = start(cpu(Family::S71500, 42)).await;
+    assert_eq!(look(&line).await.unjudged, [""; 0]);
+    line.change(|s| {
+        s.raw.insert("Api.GetAuthenticationMode".into(), "7".into());
+    });
+    let report = look(&line).await;
+    assert_eq!(codes(&report), [""; 0]);
+    assert_eq!(report.unjudged, ["access_control_off"]);
 }
 
 #[tokio::test]

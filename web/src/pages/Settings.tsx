@@ -1,84 +1,106 @@
-import { type ComponentType, useRef } from 'react'
-import { useAppState, useCan } from '../api/queries'
-import type { Role } from '../api/types'
-import { type Key, useI18n } from '../i18n'
-import { PageHead } from '../ui/Shell'
-import { Account } from './settings/Account'
-import { Bridges } from './settings/Bridges'
-import { Demo } from './settings/Demo'
+import { ChevronLeft } from 'lucide-react'
+import { Suspense, useEffect, useRef } from 'react'
+import { Link, Navigate, useLocation, useParams } from 'react-router'
+import { useCan } from '../api/queries'
+import { useI18n } from '../i18n'
+import { Loading } from '../ui/base'
+import { Boundary } from './settings/Boundary'
 import { LeaveGuard } from './settings/LeaveGuard'
-import { Look } from './settings/Look'
-import { SectionNav, useSections } from './settings/Nav'
-import { Network } from './settings/Network'
-import { Backups, Screens } from './settings/Policies'
-import { Recovery } from './settings/Recovery'
-import { Users } from './settings/Users'
+import { PageList } from './settings/Nav'
+import { isPage, movedTo, pageOf, type SettingsEntry } from './settings/pages'
+import { Start } from './settings/Start'
+import { useTitle } from './settings/title'
+import { useGroups } from './settings/useGroups'
 
-interface Section {
-  /** Its name in the address, and that of its unsaved changes. */
-  id: string
-  title: Key
-  text: Key
-  Content: ComponentType
-  role?: Role
-}
-
-const SECTIONS: Section[] = [
-  { id: 'gorunum', title: 'set_look', text: 'set_look_p', Content: Look },
-  { id: 'hesap', title: 'set_account', text: 'set_account_p', Content: Account },
-  { id: 'yedekleme', title: 'set_backups', text: 'set_backups_p', Content: Backups, role: 'admin' },
-  { id: 'ekranlar', title: 'set_screens', text: 'set_screens_p', Content: Screens, role: 'admin' },
-  { id: 'ag', title: 'set_network', text: 'network_p', Content: Network, role: 'admin' },
-  { id: 'kopruler', title: 'bridges', text: 'bridges_p', Content: Bridges, role: 'admin' },
-  { id: 'kullanicilar', title: 'set_users', text: 'set_users_p', Content: Users, role: 'admin' },
-  { id: 'kurtarma', title: 'set_recovery', text: 'recovery_new_p', Content: Recovery, role: 'admin' },
-  { id: 'demo', title: 'set_demo', text: 'demo_p', Content: Demo, role: 'engineer' },
-  { id: 'hakkinda', title: 'set_about', text: 'about_marks', Content: About },
-]
-const TITLES = new Map(SECTIONS.map(({ id, title }) => [id, title]))
-
+/** The settings: a start page with all of them, and one page for each. Only the open one is loaded and asks the server. */
 export function SettingsPage() {
-  const { t } = useI18n()
-  const admin = useCan('admin')
-  const engineer = useCan('engineer')
-  const box = useRef<HTMLDivElement>(null)
-  const sections = SECTIONS.filter(({ role }) => !role || (role === 'admin' ? admin : engineer))
-  const { at, go } = useSections(
-    box,
-    sections.map((s) => s.id),
-  )
+  const { page: id } = useParams()
+  const { hash } = useLocation()
+  const groups = useGroups()
+  const old = id ? undefined : movedTo(hash)
+  if (old) return <Navigate to={old} replace />
+  if (id && !isPage(id)) return <Navigate to="/ayarlar" replace />
+  const page = isPage(id) ? pageOf(id) : undefined
   return (
     <>
-      <PageHead title={t('nav_settings')} sub={!admin && t('settings_role')} />
-      <div ref={box} className="gap-x-14 px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)]">
-        <SectionNav sections={sections} at={at} onGo={go} />
-        <div className="max-w-4xl divide-y divide-line">
-          {sections.map(({ id, title, text, Content }) => (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-h`}
-              className="grid scroll-mt-14 gap-x-12 gap-y-5 py-9 first:pt-6 lg:scroll-mt-0 lg:first:scroll-mt-24 lg:first:pt-0 xl:grid-cols-[15rem_minmax(0,1fr)]"
-            >
-              <div>
-                <h2 id={`${id}-h`} tabIndex={-1} className="text-lg font-semibold">
-                  {t(title)}
-                </h2>
-                <p className="mt-1 max-w-prose text-[13px] text-ink-2">{t(text)}</p>
-              </div>
-              <div className="min-w-0">
-                <Content />
-              </div>
-            </section>
-          ))}
+      <div className="px-5 pt-7 pb-24 sm:px-8 lg:grid lg:grid-cols-[11.5rem_minmax(0,1fr)] lg:gap-x-10 xl:gap-x-14">
+        <PageList groups={groups} at={page?.id} />
+        <div key={page?.id ?? ''} className="min-w-0 max-w-5xl">
+          {page ? <Open page={page} /> : <Overall groups={groups} />}
         </div>
       </div>
-      <LeaveGuard titles={TITLES} />
+      <LeaveGuard />
     </>
   )
 }
 
-function About() {
+function Overall({ groups }: { groups: ReturnType<typeof useGroups> }) {
   const { t } = useI18n()
-  return <p>{t('about_p', { version: useAppState().data?.version ?? '' })}</p>
+  const admin = useCan('admin')
+  return (
+    <>
+      <Head title={t('nav_settings')} text={t(admin ? 'set_start_p' : 'settings_role')} />
+      <Start groups={groups} />
+    </>
+  )
+}
+
+function Open({ page: { title, text, role, Content } }: { page: SettingsEntry }) {
+  const { t } = useI18n()
+  const allowed = useCan(role ?? 'viewer')
+  useTitle(t(title), t('nav_settings'))
+  return (
+    <>
+      <Link
+        to="/ayarlar"
+        viewTransition
+        className="-mt-2 mb-2 -ml-1.5 inline-flex h-8 items-center gap-1 rounded-lg pr-2 text-[13px] font-medium text-ink-2 hover:text-ink lg:hidden"
+      >
+        <ChevronLeft size={16} />
+        {t('nav_settings')}
+      </Link>
+      <Head title={t(title)} text={t(text)} />
+      {allowed ? (
+        <Boundary>
+          <Suspense fallback={<Loading className="px-0 py-0 sm:px-0" />}>
+            <Content />
+          </Suspense>
+        </Boundary>
+      ) : (
+        <p className="border-l-2 border-line-strong pl-4 text-ink-2">
+          {t('set_denied', { role: t(`r_${role ?? 'admin'}`) })}
+        </p>
+      )}
+    </>
+  )
+}
+
+/** Whether a page of the settings was shown since this window was loaded. */
+let opened = false
+
+function Head({ title, text }: { title: string; text: string }) {
+  const heading = useRef<HTMLHeadingElement>(null)
+  const { key } = useLocation()
+  // The way back to the first page of the window has the same key as its opening.
+  const first = useRef(key === 'default' && !opened)
+  useEffect(() => {
+    opened = true
+    // A window that opens here begins at its top. After a click in the main navigation the
+    // keyboard stays there, as on every other page.
+    const at = document.activeElement
+    if (first.current || (at && at !== document.body && !at.closest('main'))) return
+    heading.current?.focus({ preventScroll: true })
+  }, [])
+  return (
+    <header className="mb-7">
+      <h1
+        ref={heading}
+        tabIndex={-1}
+        className="w-fit rounded-md text-[26px] leading-tight font-[620] tracking-[-0.022em] outline-offset-4 [font-stretch:112%]"
+      >
+        {title}
+      </h1>
+      <p className="mt-1 max-w-prose text-ink-2">{text}</p>
+    </header>
+  )
 }

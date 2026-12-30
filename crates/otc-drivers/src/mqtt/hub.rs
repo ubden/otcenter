@@ -5,6 +5,7 @@
 //! messages. It starts with the first question and ends when the questions stop.
 
 use std::{
+    any::Any,
     collections::{HashMap, VecDeque},
     sync::{Arc, LazyLock, Mutex, MutexGuard, PoisonError},
     time::Duration,
@@ -18,8 +19,8 @@ use tokio::{
 };
 
 use super::{
-    permit::{self, Packet},
-    settings::{Settings, random},
+    permit::{List, MAX_TOPIC, Packet},
+    settings::{Purpose, Settings, random},
     task,
     trouble::{Fault, Trouble, Why},
 };
@@ -27,8 +28,9 @@ use super::{
 /// Of larger messages only the fact is kept, as if they were empty. Our own contract
 /// allows 8 KB, and so little is enough for every answer of Tasmota.
 pub const MAX_PAYLOAD: usize = 8 * 1024;
-const MAX_TOPIC: usize = 256;
-const MAX_DEVICES: usize = 1000;
+/// Topics with a memory of their own. Behind an installation of Zigbee2MQTT each device has
+/// two of them.
+const MAX_WATCHES: usize = 4000;
 /// A slot that keeps several messages holds at most this many, and at most this much.
 const MAX_LIST: usize = 48;
 const MAX_LIST_BYTES: usize = 24 * 1024;
@@ -67,13 +69,26 @@ pub enum Keep {
     Append(&'static str),
 }
 
-/// Decides by the last part of the topic and the content. Runs for every message.
-pub type Sort = fn(&str, &[u8]) -> Keep;
+/// What is learned from many messages, or from one that is too large to keep. It sees every
+/// message in full, so it has to know its own limits.
+pub trait Picture: Any + Send {
+    /// `tail` is the last part of the topic. Says whether the message was of any use.
+    fn take(&mut self, tail: &str, payload: &[u8], at: Instant, retained: bool) -> bool;
+}
+
+#[derive(Clone, Copy)]
+pub enum Sort {
+    /// Keeps messages. Decides by the last part of the topic and the content.
+    Slots(fn(&str, &[u8]) -> Keep),
+    /// Draws a picture, which starts with this function, and keeps no message.
+    Picture(fn() -> Box<dyn Picture>),
+}
 
 /// One device as the broker sees it.
 #[derive(Clone)]
 pub struct Subject {
-    /// Beginnings of its topics, each with the closing `/`. The first one names it.
+    /// Beginnings of its topics, each with the closing `/`. The first one names it. A message
+    /// to the beginning itself, without that `/`, belongs to it as well.
     pub heads: Vec<String>,
     pub filters: Vec<String>,
     pub sort: Sort,
@@ -91,6 +106,7 @@ pub struct Message {
 #[derive(Default)]
 pub struct Memory {
     slots: HashMap<&'static str, VecDeque<Message>>,
+    picture: Option<Box<dyn Picture>>,
     /// Since when the broker sends us its messages.
     opened: Option<Instant>,
     /// Arrival of the last message that was not stored.
@@ -104,6 +120,11 @@ impl Memory {
 
     pub fn all(&self, slot: &str) -> impl Iterator<Item = &Message> {
         self.slots.get(slot).into_iter().flatten()
+    }
+
+    pub fn picture<T: Picture>(&self) -> Option<&T> {
+        let picture: &dyn Any = self.picture.as_deref()?;
+        picture.downcast_ref()
     }
 
     /// The last message of a slot, if it answers something asked at `asked`.
@@ -127,18 +148,42 @@ impl Memory {
             .map_or(self.listening(), |t| t.elapsed().min(self.listening()))
     }
 
-    fn store(&mut self, keep: Keep, message: Message) {
+    /// Says whether the message was of any use.
+    fn take(&mut self, sort: Sort, tail: &str, payload: &[u8], retained: bool) -> bool {
+        let at = Instant::now();
+        let useful = match sort {
+            Sort::Picture(blank) => {
+                let picture = self.picture.get_or_insert_with(blank);
+                picture.take(tail, payload, at, retained)
+            }
+            Sort::Slots(sort) => {
+                let payload = match payload.len() {
+                    0..=MAX_PAYLOAD => payload,
+                    _ => b"",
+                };
+                let message = Message {
+                    payload: payload.to_vec(),
+                    at,
+                    retained,
+                };
+                self.store(sort(tail, payload), message)
+            }
+        };
+        if useful && !retained {
+            self.live = Some(at);
+        }
+        useful
+    }
+
+    fn store(&mut self, keep: Keep, message: Message) -> bool {
         let slot = match keep {
-            Keep::No => return,
+            Keep::No => return false,
             Keep::Last(slot) => {
                 self.slots.remove(slot);
                 slot
             }
             Keep::Append(slot) => slot,
         };
-        if !message.retained {
-            self.live = Some(message.at);
-        }
         let list = self.slots.entry(slot).or_default();
         list.push_back(message);
         while list.len() > MAX_LIST
@@ -147,6 +192,7 @@ impl Memory {
         {
             list.pop_front();
         }
+        true
     }
 }
 
@@ -206,7 +252,12 @@ fn locked<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 
 impl Hub {
     pub fn of(ep: &Endpoint) -> DriverResult<Arc<Self>> {
-        Ok(Self::with(Settings::of(ep)?, Limits::default()))
+        Self::used_for(Purpose::Boards, ep)
+    }
+
+    pub fn used_for(purpose: Purpose, ep: &Endpoint) -> DriverResult<Arc<Self>> {
+        let settings = Settings::of(ep)?.used_for(purpose);
+        Ok(Self::with(settings, Limits::default()))
     }
 
     pub fn with(settings: Settings, limits: Limits) -> Arc<Self> {
@@ -223,11 +274,20 @@ impl Hub {
             let state = h.state();
             !matches!(state.link, Link::Refused) || state.asked.elapsed() < REFUSED_FOR
         });
+        // An account that was refused on one connection is not tried on another.
+        let refused = |(s, h): (&Settings, &Arc<Self>)| {
+            s.same_account(&settings) && matches!(h.state().link, Link::Refused)
+        };
+        let is_refused = hubs.iter().any(refused);
         let hub = Arc::new(Self {
             settings: settings.clone(),
             limits,
             state: Mutex::new(State {
-                link: Link::Opening,
+                link: if is_refused {
+                    Link::Refused
+                } else {
+                    Link::Opening
+                },
                 asked: Instant::now(),
                 watches: HashMap::new(),
                 heads: HashMap::new(),
@@ -238,13 +298,25 @@ impl Hub {
             mark: format!("{:08x}", random() as u32),
         });
         hubs.insert(settings, hub.clone());
-        task::start(hub.clone());
+        if !is_refused {
+            task::start(hub.clone());
+        }
         hub
+    }
+
+    /// What this connection may carry.
+    pub(super) fn list(&self) -> List<'static> {
+        match self.settings.purpose() {
+            Purpose::Zigbee => List::Zigbee,
+            _ => List::Boards,
+        }
     }
 
     /// Lets a refused account try once more, because a person asked for it.
     pub fn forget_refusal(settings: &Settings) {
-        locked(&HUBS).retain(|s, hub| s != settings || !matches!(hub.state().link, Link::Refused));
+        locked(&HUBS).retain(|s, hub| {
+            !s.same_account(settings) || !matches!(hub.state().link, Link::Refused)
+        });
     }
 
     pub(super) fn state(&self) -> MutexGuard<'_, State> {
@@ -289,29 +361,19 @@ impl Hub {
         let mut state = self.state();
         let State { heads, watches, .. } = &mut *state;
         // The longest beginning wins: a name may itself contain a "/".
-        let found = topic.rmatch_indices('/').find_map(|(i, _)| {
-            let (head, tail) = topic.split_at(i + 1);
-            heads.get(head).map(|name| (name, tail))
+        let whole = format!("{topic}/");
+        let found = whole.rmatch_indices('/').find_map(|(i, _)| {
+            let tail = topic.get(i + 1..).unwrap_or_default();
+            heads.get(&whole[..=i]).map(|name| (name, tail))
         });
         let Some((watch, tail)) = found.and_then(|(n, tail)| Some((watches.get_mut(n)?, tail)))
         else {
             return;
         };
-        let payload = match payload.len() {
-            0..=MAX_PAYLOAD => payload,
-            _ => b"",
-        };
-        let keep = (watch.subject.sort)(tail, payload);
-        watch.memory.store(
-            keep,
-            Message {
-                payload: payload.to_vec(),
-                at: Instant::now(),
-                retained,
-            },
-        );
+        let sort = watch.subject.sort;
+        let useful = watch.memory.take(sort, tail, payload, retained);
         drop(state);
-        if keep != Keep::No {
+        if useful {
             self.changed.notify_waiters();
         }
     }
@@ -369,7 +431,7 @@ impl Hub {
 
     fn trouble(&self, why: Why) -> Fault {
         Fault::Broker(Trouble {
-            broker: self.settings.address(),
+            broker: self.settings.name(),
             why,
         })
     }
@@ -414,9 +476,9 @@ impl Hub {
 
     /// Sends one packet over the shared connection.
     pub async fn send(&self, packet: Packet, until: Instant) -> Result<(), Fault> {
-        permit::check(&packet)?;
+        self.list().check(&packet)?;
         let client = self.client(until).await?;
-        match timeout_at(until, send(&client, packet)).await {
+        match timeout_at(until, send(&client, self.list(), packet)).await {
             Ok(Ok(_)) => Ok(()),
             Ok(Err(_)) => Err(self.trouble(Why::Dropped)),
             Err(_) => Err(self.trouble(Why::Silent)),
@@ -427,9 +489,10 @@ impl Hub {
 /// The only place where something is handed to the client library.
 pub(super) async fn send(
     client: &AsyncClient,
+    list: List<'_>,
     packet: Packet,
 ) -> DriverResult<Option<SubscribeNotice>> {
-    permit::check(&packet)?;
+    list.check(&packet)?;
     let sent = match packet {
         Packet::Publish {
             topic,
@@ -479,11 +542,24 @@ impl Line {
         subject: Subject,
         patience: Duration,
     ) -> Result<Self, Fault> {
+        let line = Self::begin(hub, subject, patience)?;
+        line.ready().await?;
+        Ok(line)
+    }
+
+    /// Asks for the topics without waiting for the broker. Several lines that are begun
+    /// together share a packet; each one still has to become [`ready`](Self::ready).
+    pub(super) fn begin(
+        hub: Arc<Hub>,
+        subject: Subject,
+        patience: Duration,
+    ) -> Result<Self, Fault> {
         let Some(name) = subject.heads.first().cloned() else {
             return Err(DriverError::Precondition("the device has no topics".into()).into());
         };
         // Found out only while subscribing, a wrong filter would end the connection of all.
-        permit::check(&Packet::Subscribe(subject.filters.clone()))?;
+        hub.list()
+            .check(&Packet::Subscribe(subject.filters.clone()))?;
         let line = Self {
             hub,
             name,
@@ -491,26 +567,29 @@ impl Line {
             until: Instant::now() + patience,
         };
         line.register(subject)?;
-        line.hub.client(line.until).await?;
-        let opened = line
+        Ok(line)
+    }
+
+    pub(super) async fn ready(&self) -> Result<(), Fault> {
+        self.hub.client(self.until).await?;
+        let opened = self
             .hub
-            .wait_for(line.until, |state| {
-                if let Some(Err(e)) = line.hub.usable(state) {
+            .wait_for(self.until, |state| {
+                if let Some(Err(e)) = self.hub.usable(state) {
                     return Some(Err(e));
                 }
-                match state.watches.get(&line.name)?.access {
+                match state.watches.get(&self.name)?.access {
                     Access::Open => Some(Ok(())),
                     Access::Denied(_) => Some(Err(DriverError::Protected(format!(
                         "the MQTT broker does not let this account read {}",
-                        line.name
+                        self.name
                     ))
                     .into())),
                     Access::Pending | Access::Asked => None,
                 }
             })
             .await;
-        opened.unwrap_or_else(|| Err(line.hub.trouble(Why::Silent)))?;
-        Ok(line)
+        opened.unwrap_or_else(|| Err(self.hub.trouble(Why::Silent)))
     }
 
     fn register(&self, subject: Subject) -> DriverResult<()> {
@@ -525,10 +604,10 @@ impl Line {
             }
             watch.access = Access::Pending;
         } else {
-            if state.watches.len() >= MAX_DEVICES {
-                return Err(DriverError::Precondition(format!(
-                    "more than {MAX_DEVICES} devices behind one MQTT broker"
-                )));
+            if state.watches.len() >= MAX_WATCHES {
+                return Err(DriverError::Precondition(
+                    "too many devices behind one MQTT broker".into(),
+                ));
             }
             for head in &subject.heads {
                 state.heads.insert(head.clone(), self.name.clone());
@@ -631,7 +710,7 @@ mod tests {
         Subject {
             heads: vec![format!("otc/v1/{name}/")],
             filters: vec![format!("otc/v1/{name}/status")],
-            sort: |_, _| Keep::Last("status"),
+            sort: Sort::Slots(|_, _| Keep::Last("status")),
         }
     }
 
@@ -764,27 +843,81 @@ mod tests {
         assert!(!locked(&HUBS).contains_key(&settings));
     }
 
+    /// Notes the length of what arrives, however long it is.
+    #[derive(Default)]
+    struct Lengths(Vec<(String, usize)>);
+
+    impl Picture for Lengths {
+        fn take(&mut self, tail: &str, payload: &[u8], _: Instant, _: bool) -> bool {
+            self.0.push((tail.into(), payload.len()));
+            tail != "useless"
+        }
+    }
+
+    #[tokio::test]
+    async fn a_picture_sees_whole_messages_and_the_topic_without_a_tail() {
+        let broker = MqttBroker::start(([127, 0, 0, 1], 0), Rules::default())
+            .await
+            .unwrap();
+        broker.publish("z/kapı/pano 1", vec![b'x'; 2 << 20], true);
+        broker.publish("z/kapı/pano 1/availability", "online", true);
+        broker.publish("z/kapı", "other", true);
+        let hub = Hub::with(settings(&broker).used_for(Purpose::Zigbee), quick());
+        let subject = Subject {
+            heads: vec!["z/kapı/pano 1/".into()],
+            filters: vec!["z/kapı/pano 1".into(), "z/kapı/pano 1/availability".into()],
+            sort: Sort::Picture(|| Box::new(Lengths::default())),
+        };
+        let line = Line::on(hub, subject, PATIENCE).await.unwrap();
+        let both = |m: &Memory| {
+            let mut all = m.picture::<Lengths>()?.0.clone();
+            all.sort();
+            (all.len() == 2).then_some(all)
+        };
+        let seen = line.stored(both).await.unwrap().unwrap();
+        assert_eq!(seen, [("".into(), 2 << 20), ("availability".into(), 6)]);
+    }
+
+    /// A wrong password on one connection is not tried again on the next one.
+    #[tokio::test]
+    async fn a_refusal_holds_for_every_connection_of_the_account() {
+        let rules = Rules {
+            accounts: vec![("otc".into(), "right".into())],
+            ..Rules::default()
+        };
+        let broker = MqttBroker::start(([127, 0, 0, 1], 0), rules).await.unwrap();
+        let settings = settings(&broker);
+        let ask = async |purpose| {
+            let hub = Hub::with(settings.clone().used_for(purpose), quick());
+            let until = Instant::now() + PATIENCE;
+            matches!(hub.client(until).await, Err(Fault::Broker(t)) if t.why == Why::Refused)
+        };
+        assert!(ask(Purpose::Boards).await && ask(Purpose::Zigbee).await);
+        assert_eq!(ours(&broker).len(), 1);
+        Hub::forget_refusal(&settings);
+        assert!(ask(Purpose::Zigbee).await);
+        assert_eq!(ours(&broker).len(), 2);
+    }
+
     #[tokio::test(start_paused = true)]
     async fn memory_is_limited_and_knows_its_age() {
         let mut memory = Memory::default();
-        let message = |retained| Message {
-            payload: vec![0; 1000],
-            at: Instant::now(),
-            retained,
-        };
+        let last =
+            Sort::Slots(|slot, _| Keep::Last(if slot == "pins" { "pins" } else { "status" }));
+        let append = Sort::Slots(|_, _| Keep::Append("pins"));
         memory.opened = Some(Instant::now());
-        memory.store(Keep::Last("status"), message(true));
+        memory.take(last, "status", &[0; 1000], true);
         tokio::time::advance(Duration::from_secs(200)).await;
         assert!(!memory.alive());
         assert_eq!(memory.quiet(), Duration::from_secs(200));
         for _ in 0..100 {
-            memory.store(Keep::Append("pins"), message(false));
+            memory.take(append, "pins", &[0; 1000], false);
         }
         assert_eq!(memory.all("pins").count(), MAX_LIST_BYTES / 1000);
         assert_eq!(memory.quiet(), Duration::ZERO);
         let asked = Instant::now() + Duration::from_secs(1);
         assert!(memory.since("pins", asked).is_none());
-        memory.store(Keep::Last("pins"), message(false));
+        memory.take(last, "pins", &[0; 1000], false);
         assert_eq!(memory.all("pins").count(), 1);
     }
 }

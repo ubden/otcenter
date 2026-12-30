@@ -209,7 +209,7 @@ Profil yoksa ya da durum alanı yoksa: yanıt geldiyse `Reachable`, kip `Unknown
 | 11, 12, 13 (12 ve 13 yalnız yeni baskıda; 2014 baskısı 11'de biter) | güvenlik duvarı, DHCP, OPC UA | aynı | aynı | Firewall, DHCP, OPC UA server error |
 | 14–26 | – | – | haberleşme yolu 14, 15 · halka 16 · enkoder 17, 18 · TMSES4 19–21 · adres 22 · NTP 23 · Syslog 24 · birincil ve ikincil NTP sunucusu 25, 26 (yalnız NTP istemcisi ayarlıysa) | M262 only |
 
-Word sırası belgede yok: düşük word 60016 varsayılır [B]. Denetim: tanımsız üst bitler 1 olmalıdır; 60019 ≠ `FFFF` ise bitleri çözme, tek kayıt "sistem hatası, ham değer …" yaz.
+Word sırası belgede yok: düşük word 60016 varsayılır [B]. Denetim: tanımsız üst bitler 1 olmalıdır; 60019 ≠ `FFFF` ise bitlere ad verme; her bit kendi yazmacı ve numarasıyla ayrı kayıt olur (`%MW60016.1`). Ham değer koda girmez, çünkü ikinci bir hata onu değiştirir ve ilki bitmiş görünür.
 
 ### 4.2 `schneider-m221` (FC03, unit 255) [Ü M221P s.176]
 60012 (`EA6C`), u16: 0 uygulama yok → `Stop` + Warning · **2 → `Stop`** · **3 → `Run`** · 4 HALT → `Stop` + Fault · 5 güçsüz → `Unknown`. Başka hiçbir %SW ya da %S ağdan görünmez. 60000–60011 bu profilde okunmaz: M221 belgesi orada bir şey tanımlamıyor.

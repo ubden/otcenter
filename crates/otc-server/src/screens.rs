@@ -15,8 +15,8 @@ use axum::{
 use futures_util::{SinkExt, StreamExt, stream::SplitSink};
 use otc_core::ScreenMethod;
 use otc_store::{
-    Device, Role, ScreenCheck, ScreenEnding, ScreenPolicy, ScreenSession, ScreenSettings, User,
-    audit, close_interrupted_screens, end_screen_session, expire_recordings, new_id, now_ms,
+    Device, Recorded, Role, ScreenCheck, ScreenEnding, ScreenPolicy, ScreenSession, ScreenSettings,
+    StoreResult, User, audit, end_screen_session, expire_recordings, new_id, now_ms, open_screens,
     save_screen_check, screen_settings, session_user, start_screen_session,
 };
 use otc_vnc::{End, Recorder, Session};
@@ -417,15 +417,18 @@ pub async fn serve(app: App, user: User, token: String, device: Device, mut sock
         };
         closing = Some(tx);
     }
-    let size = match recorder {
-        Some(r) => Some(r.finish().await.0 as i64),
+    let recorded = match recorder {
+        Some(r) => {
+            r.finish().await;
+            measured(recording(&app, &session.id)).await
+        }
         None => None,
     };
     let (who, name) = (user.username, device.name);
     let stored = app
         .db
         .run(move |c| {
-            end_screen_session(c, &session.id, ending, size)?;
+            end_screen_session(c, &session.id, ending, recorded.as_ref())?;
             if control {
                 audit(
                     c,
@@ -561,19 +564,27 @@ pub async fn remember(app: &App, device_id: &str, check: ScreenCheck) {
     app.publish(Live::Screen(device_id.into()));
 }
 
+/// Reads a finished recording, which can be large.
+async fn measured(path: PathBuf) -> Option<Recorded> {
+    let read = tokio::task::spawn_blocking(move || crate::copies::recorded(&path));
+    read.await.ok()?
+}
+
+/// Closes sessions that a stopped server left open. Their recordings stay readable.
+async fn close_interrupted(app: &App) -> StoreResult<()> {
+    for id in app.db.run(|c| open_screens(c)).await? {
+        let recorded = measured(recording(app, &id)).await;
+        let ending = ScreenEnding::Interrupted;
+        app.db
+            .run(move |c| end_screen_session(c, &id, ending, recorded.as_ref()))
+            .await?;
+    }
+    Ok(())
+}
+
 /// Closes what the last run left open, then deletes old recordings every hour.
 pub async fn run(app: App) {
-    let a = app.clone();
-    let closed = app
-        .db
-        .run(move |c| {
-            close_interrupted_screens(c, |id| {
-                let size = std::fs::metadata(recording(&a, id)).ok()?.len();
-                Some(size as i64)
-            })
-        })
-        .await;
-    if let Err(e) = closed {
+    if let Err(e) = close_interrupted(&app).await {
         tracing::error!("cannot close old screen sessions: {e}");
     }
     let mut tick = interval(Duration::from_secs(3600));
@@ -615,6 +626,42 @@ async fn clean(app: &App) -> ApiResult<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn a_session_that_the_server_left_open_keeps_its_recording() {
+        let dir = tempfile::tempdir().unwrap();
+        let config = crate::Config {
+            dir: dir.path().into(),
+            loads: Default::default(),
+        };
+        let app = App::open_with(config, crate::CardAccess::default()).await;
+        let app = app.map_err(|e| e.to_string()).unwrap();
+        let made = app.db.run_blocking(|c| {
+            c.execute_batch(
+                "INSERT INTO area (id, name, created_at) VALUES ('a', 'Fabrika', 1);
+                 INSERT INTO device (id, area_id, model_id, name, created_at, updated_at)
+                 VALUES ('d', 'a', 'm', 'Panel', 1, 1);",
+            )?;
+            let with = start_screen_session(c, "d", "ayse", true, "")?;
+            Ok((with.id, start_screen_session(c, "d", "ayse", true, "")?.id))
+        });
+        let (with, without) = made.unwrap();
+        std::fs::create_dir_all(dir.path().join(FOLDER)).unwrap();
+        std::fs::write(recording(&app, &with), b"abc").unwrap();
+        close_interrupted(&app).await.unwrap();
+        let stored = |id: String| {
+            let get = "SELECT recording, recording_sha256 FROM screen_session
+                       WHERE id = ?1 AND ending = 'interrupted'";
+            let get = |c: &mut otc_store::Connection| {
+                Ok(c.query_row(get, [id], |r| Ok((r.get(0)?, r.get(1)?)))?)
+            };
+            app.db.run_blocking(get).unwrap()
+        };
+        let sha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        let seen: (Option<i64>, Option<String>) = stored(with);
+        assert_eq!(seen, (Some(3), Some(sha256.into())));
+        assert_eq!(stored(without), (None, None));
+    }
 
     fn queue(list: &[(&str, bool)]) -> Vec<Seat> {
         list.iter()

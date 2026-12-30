@@ -37,9 +37,10 @@ Bütün renk kodları ve işareti olmayan bütün konumlar **[T]** sayılır. Ko
 
 ## weintek-cmt-x
 
-- Ölçüler [B]: cMT2058XH 128 x 102 x 32; cMT2078X 200,3 x 146,3 x 35; cMT3072XH3 200,3 x 146,3 x 36; cMT2108X2 ve cMT3102X 271 x 213 x 38; cMT3162X 400 x 263 x 27,6; cMT3218XP 546 x 354 x 47,5.
+- Ölçüler [B]: 7 inç plastik tipler 200,3 x 146,3; 10,1 inç tipler 271 x 213; ötekiler veri dosyasında. Eski veri föyü alıntılarından gelen değerler veri föyleriyle düzeltildi.
 - `bezel: framed` olan modeller plastik gövdeli ve dirençli dokunmatiktir [B]. Ortak panel düzeni kullanılır.
-- `bezel: glass` olan modeller kapasitif cam yüzeylidir [B]. Cam bütün ön yüzü kaplar, 2 mm metal veya plastik kenar kalır; iç çizgi çizilmez. cMT3162X çerçevesi plastik, arkası alüminyumdur; cMT3218XP tümüyle alüminyumdur [B].
+- `bezel: glass` olan modeller kapasitif cam yüzeylidir [B]. Cam bütün ön yüzü kaplar, 2 mm metal veya plastik kenar kalır; iç çizgi çizilmez. cMT3162X çerçevesi plastik, arkası alüminyumdur; cMT3218XP tümüyle alüminyumdur [B]. cMT3108XP, cMT3152X ve cMT2166X de camlıdır [B].
+- `bezel: metal` olan modeller (cMT3072XHT, cMT2158X) alüminyum çerçeveli ve dirençli dokunmatiktir [B]; XE çerçevesiyle çizilir [T].
 - Portlar arka alt kenardadır [T]: soldan sağa güç klemensi, USB, `LAN 2`, `LAN 1` [A, cMT3162X (iV) için]; seri portlar `Con.A` ve `Con.B` adını taşır [B]. Con.A RS-485, Con.B RS-232 taşır [B]; ikisi 9 uçlu D-sub olarak çizilir [T].
 - cMT3072XH3'te microSD yuvası ve iki USB vardır [B].
 
@@ -58,31 +59,31 @@ Bütün renk kodları ve işareti olmayan bütün konumlar **[T]** sayılır. Ko
 
 ## weintek-cmt
 
-- Ölçüler: cMT3090 260,6 x 203,1 [A]; derinlik için 28,6 ve 44,5 mm çelişir. cMT3072 kesimi 192 x 138, cMT3151 kesimi 352 x 279 [A]; dış ölçüleri tahmindir.
-- Ortak panel düzeni kullanılır, çerçeve koyu gri [T].
+- Ölçüler: cMT3090 260,6 x 203,1 x 36,5; cMT3151 366 x 293 x 48,2 [B]. cMT3072 kesimi 192 x 138 [A]; dış ölçüsü tahmindir.
+- Ortak panel düzeni kullanılır, çerçeve koyu gri [T]. cMT3151 metal çerçevelidir (`bezel: metal`) [B].
 - cMT3090'da SD kart yuvası arkadadır [A].
 
 ## weintek-cmt-headless
 
-- Ölçü bulunamadı, bütün boyutlar tahmindir. Aile yer tutucu olarak çizilmelidir.
-- cMT-SVR ve cMT-FHD: yatay düz kutu, köşe yarıçapı 3 mm. Ön kenarda iki RJ45 (x 10–26 ve x 30–46, y 55–85); yanlarında `LAN 1` ve `LAN 2` yazısı. Üst solda model adı, altında üç küçük yeşil LED [T].
-- `hdmi: true` (cMT-FHD): RJ45'lerin sağında HDMI soketi x 52–66, y 66–78. HDMI çıkışı 1080p'dir [A].
+- Ölçü [B]: cMT-SVR 27 x 130 x 115; cMT-SVRX-820 ve cMT-FHDX-820 29,8 x 130 x 115. Öteki tiplerin ölçüsü bulunamadı, tahmindir.
+- cMT-SVR, SVRX ve FHDX: dik dar kutu, köşe yarıçapı 2 mm. Üstte model adı ve küçük LED'ler, altında alt alta portlar: RJ45, USB, varsa HDMI ve microSD. Portların türü ve sayısı [B], sırası ve yeri [T].
+- `hdmi: true`: portların arasında HDMI soketi vardır. HDMI çıkışı 1080p'dir [A].
 - cMT-G01: dikey ray tipi dar kutu; iki RJ45 üst üste, altta küçük klemens [T]. İki LAN ve COM1 RS-232 vardır [A].
 
 ## weintek-ip
 
-- Ölçü: MT8072iP 200,4 x 146,5 x 34, plastik gövde, dirençli dokunmatik [B]. MT8071iP aynı ölçüdedir [A].
+- Ölçü: MT6071iP, MT8071iP ve MT8072iP 200,4 x 146,5 x 34, plastik gövde, dirençli dokunmatik [B]. MT8051iP ve MT8102iP ölçüleri veri dosyasındadır [B].
 - Ortak panel düzeni kullanılır. Portlar arkada: Ethernet, USB Host, `COM1`, `COM2` [B].
 
 ## weintek-ie
 
-- Ölçüler [A]: MT8051iE 128 x 102 x 32; MT8071iE 200,3 x 146,3 x 34; MT8102iE 271 x 213 x 36,4.
+- Ölçüler [B]: MT8051iE ve MT8053iE 4,3 inç gövde 128 x 102; MT8070iE, MT8071iE ve MT8073iE 200,3 x 146,3; MT8102iE ve MT8103iE 271 x 213. MT8121iE ve derinlikler veri dosyasındadır.
 - Ortak panel düzeni kullanılır.
 - MT8051iE arka port sırası: güç, COM, USB Host, Ethernet [A]. MT8102iE'de seri portlar `Con.A` ve `Con.B` adını taşır [A].
 
 ## weintek-xe
 
-- Ölçüler [A]: MT8092XE 260,6 x 203,1; MT8121XE3 322 x 243 x 51; MT8150XE yaklaşık 366 x 293.
+- Ölçüler [B]: MT8090XE ve MT8092XE 260,6 x 203,1 x 36,5, plastik; MT8121XE3 317 x 243 x 41, plastik; MT8150XE 366 x 293 x 57, alüminyum.
 - Metal görünümlü gri çerçeve, içte siyah ekran bandı 6 mm [T].
 - Arkada 9 uçlu D-sub RS-232 ve CAN Bus portu vardır (MT8092XE) [A].
 

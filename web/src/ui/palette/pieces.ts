@@ -30,6 +30,16 @@ export function pieces(text: string, query: string): Piece[] {
   return out
 }
 
+/** Whether a page is meant: by its name, or by other words that begin with what was typed. */
+export function isMeant(query: string, name: string, words = ''): boolean {
+  const title = fold(name)
+  const others = fold(words).split(/\s+/)
+  return fold(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((w) => title.includes(w) || others.some((x) => x.startsWith(w)))
+}
+
 /** Better matches first: the name begins with it, a word of the name does, or it stands somewhere else. */
 export function closeness(name: string, query: string): number {
   const [n, q] = [fold(name), fold(query).trim()]

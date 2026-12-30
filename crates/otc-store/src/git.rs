@@ -1,11 +1,14 @@
 //! The git repository of one device: a manifest, pointers to the original files and their
 //! readable text. It can be cloned and read with any git client.
 
-use std::path::Path;
+use std::{
+    io::{Read, Write},
+    path::{Path, PathBuf},
+};
 
 use git2::{
-    FileMode, ObjectType, Oid, Repository, RepositoryInitOptions, Signature, Time, TreeWalkMode,
-    TreeWalkResult, build::TreeUpdateBuilder,
+    FileMode, Indexer, ObjectType, Oid, Repository, RepositoryInitOptions, Signature, Time,
+    TreeWalkMode, TreeWalkResult, build::TreeUpdateBuilder,
 };
 
 use crate::{StoreError, StoreResult};
@@ -110,6 +113,63 @@ impl Repo {
         )?;
         repo.reference(&format!("refs/heads/{}", c.branch), id, true, "version")?;
         Ok(id.to_string())
+    }
+
+    pub fn has(&self, commit: &str) -> bool {
+        Oid::from_str(commit).is_ok_and(|id| self.0.find_commit(id).is_ok())
+    }
+
+    /// Whether `old` is an earlier state of `new`, or the same.
+    pub fn leads_to(&self, old: &str, new: &str) -> bool {
+        let ids = Oid::from_str(old).and_then(|o| Ok((o, Oid::from_str(new)?)));
+        ids.is_ok_and(|(old, new)| {
+            old == new || self.0.graph_descendant_of(new, old).unwrap_or(false)
+        })
+    }
+
+    /// Packs everything that `wanted` commits need besides what `known` ones have, into a new
+    /// `.pack` in `dir` with its `.idx` beside it. `None` when nothing is missing.
+    pub fn pack(
+        &self,
+        wanted: &[&str],
+        known: &[&str],
+        dir: &Path,
+    ) -> StoreResult<Option<PathBuf>> {
+        let mut walk = self.0.revwalk()?;
+        for id in wanted {
+            walk.push(Oid::from_str(id)?)?;
+        }
+        for id in known.iter().filter(|id| self.has(id)) {
+            walk.hide(Oid::from_str(id)?)?;
+        }
+        let mut pack = self.0.packbuilder()?;
+        pack.insert_walk(&mut walk)?;
+        if pack.object_count() == 0 {
+            return Ok(None);
+        }
+        pack.write(dir, 0)?;
+        let name = pack.name()?.unwrap_or_default();
+        Ok(Some(dir.join(format!("pack-{name}.pack"))))
+    }
+
+    /// Takes in a pack that [`Repo::pack`] has made. Its objects are checked and get a new
+    /// index. Packs of the same history may come in any order.
+    pub fn unpack(&self, mut pack: impl Read) -> StoreResult<()> {
+        let dir = self.0.path().join("objects").join("pack");
+        std::fs::create_dir_all(&dir)?;
+        let mut indexer = Indexer::new(None, &dir, 0, false)?;
+        std::io::copy(&mut pack, &mut indexer)?;
+        indexer.flush()?;
+        indexer.commit()?;
+        self.0.odb()?.refresh()?;
+        Ok(())
+    }
+
+    pub fn set_branch(&self, branch: &str, commit: &str) -> StoreResult<()> {
+        let id = self.0.find_commit(Oid::from_str(commit)?)?.id();
+        let name = format!("refs/heads/{branch}");
+        self.0.reference(&name, id, true, "restore")?;
+        Ok(())
     }
 
     pub fn texts(&self, commit: &str) -> StoreResult<Vec<TextEntry>> {

@@ -145,7 +145,8 @@ async fn the_driver_sends_the_documented_requests() {
 /// The first request with its header, as it goes over the wire.
 #[tokio::test]
 async fn the_header_names_the_unit() {
-    use tokio::{io::AsyncReadExt, net::TcpListener};
+    use std::time::Duration;
+    use tokio::{io::AsyncReadExt, net::TcpListener, time::timeout};
     for (id, unit, expected) in [
         ("schneider-m2x1", None, "000000000005ff2b0e0100"),
         ("weintek", None, "000000000005012b0e0100"),
@@ -163,8 +164,9 @@ async fn the_header_names_the_unit() {
             frame
         };
         let d = driver(id);
+        let device = timeout(Duration::from_secs(5), device);
         let (frame, result) = tokio::join!(device, d.identify(&ep));
-        assert_eq!(frame.to_vec(), bytes(expected));
+        assert_eq!(frame.unwrap().to_vec(), bytes(expected));
         assert!(result.is_err());
     }
 }

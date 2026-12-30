@@ -197,9 +197,20 @@ pub struct Model {
     /// Built-in inputs and outputs at their factory addresses, for the live view.
     #[serde(default)]
     pub io: Vec<IoRange>,
+    /// Runs a safety program beside the normal one, such as an F-CPU. Nothing may be written
+    /// to it, see [`Family::is_failsafe`].
+    #[serde(default)]
+    pub failsafe: bool,
     pub drawing: Drawing,
     #[serde(default)]
     pub note: Text,
+}
+
+impl Family {
+    /// People rely on the safety program with their lives. OTCenter never writes to these.
+    pub fn is_failsafe(&self, model: &Model) -> bool {
+        model.failsafe || self.class == DeviceClass::SafetyPlc
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]

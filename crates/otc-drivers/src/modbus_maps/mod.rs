@@ -76,9 +76,17 @@ impl MapDriver {
     }
 }
 
-/// A wrong map says nothing about the device, except that it answers.
-fn wrong_map(shown: String) -> HealthReport {
+/// A wrong map says nothing about the device, except that it answers. So nothing that was
+/// found before is over.
+fn wrong_map(map: Map, shown: String) -> HealthReport {
     let mut state = State::default();
+    state.leave_open(match map {
+        Map::M2x1 => schneider::m2x1_codes(),
+        Map::M221 => schneider::m221_codes(),
+        Map::Dvp => dvp::codes(),
+        Map::Weintek => weintek::codes(),
+        Map::Fbs => fbs::codes(),
+    });
     state.add(
         Severity::Info,
         shown,
@@ -138,7 +146,7 @@ impl Driver for MapDriver {
         };
         match state {
             Ok(state) => Ok(state.report()),
-            Err(Trouble::Foreign(shown)) => Ok(wrong_map(shown)),
+            Err(Trouble::Foreign(shown)) => Ok(wrong_map(self.0.map, shown)),
             Err(Trouble::Driver(e)) => Err(e),
         }
     }

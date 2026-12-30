@@ -8,7 +8,9 @@ use std::{
 };
 
 use jiff::{ToSpan, ZonedDateTime, civil::Time};
-use otc_core::{Access, Condition, Confidence, Driver, DriverError, ErrorKind, Function, Severity};
+use otc_core::{
+    Access, Condition, Confidence, Driver, DriverError, DriverInfo, ErrorKind, Function, Severity,
+};
 use otc_store::{
     BackupPolicy, BackupState, Device, Reason, backup_state, backup_states, devices, note_check,
     note_look, now_ms, statuses,
@@ -25,8 +27,8 @@ const TURN: Duration = Duration::from_secs(10);
 
 /// What a driver does while the machine runs and nobody is there. Reading a program that
 /// needs the controller in STOP is left to a person.
-pub fn can(driver: &dyn Driver, function: Function) -> bool {
-    driver.info().capabilities.iter().any(|c| {
+fn can(driver: &DriverInfo, function: Function) -> bool {
+    driver.capabilities.iter().any(|c| {
         c.function == function && c.access == Access::Automatic && c.requires_stop != Some(true)
     })
 }
@@ -67,7 +69,8 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
         .map(|s| s.device_id)
         .collect();
     let slot = last_daily(&ZonedDateTime::now(), policy.daily_at);
-    for d in list.iter().filter(|d| online.contains(&d.id)) {
+    let is_asked = |d: &&Device| online.contains(&d.id) && !d.host.is_empty();
+    for d in list.iter().filter(is_asked) {
         let Some(driver) = d.program_driver().and_then(otc_drivers::by_id) else {
             continue;
         };
@@ -80,14 +83,20 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
         let look_is_due = state
             .checked_at
             .is_none_or(|t| now_ms() - t >= i64::from(policy.check_minutes) * MINUTE_MS);
-        if can(&*driver, Function::ProgramRead) {
+        let info = driver.info();
+        let held_back = info.is_held_back(Function::ProgramRead, d.program_options());
+        if can(&info, Function::ProgramRead) && !held_back {
             if backup_is_due(state, slot, now_ms()) {
-                jobs::start_backup(app, &d.id, Reason::Schedule, "", "").await?;
+                let started = jobs::start_backup(app, &d.id, Reason::Schedule, "", "").await;
+                if let Err(e) = started {
+                    // The next devices have their turn all the same.
+                    tracing::warn!("no backup of {}: {} {}", d.name, e.code, e.detail);
+                }
             } else if state.fingerprint.is_some() && look_is_due {
                 tokio::spawn(look(app.clone(), driver, d.clone()));
             }
         } else if look_is_due
-            && can(&*driver, Function::Fingerprint)
+            && can(&info, Function::Fingerprint)
             && (state.checked_at.is_none()
                 || silent
                     .lock()
@@ -102,7 +111,7 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
 }
 
 /// The latest moment at which the daily backup was due, in milliseconds.
-fn last_daily(now: &ZonedDateTime, minutes: u16) -> i64 {
+pub fn last_daily(now: &ZonedDateTime, minutes: u16) -> i64 {
     let time = Time::midnight() + i64::from(minutes).minutes();
     let at = |day: jiff::civil::Date| {
         day.to_datetime(time)

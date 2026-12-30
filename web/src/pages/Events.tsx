@@ -1,12 +1,13 @@
 import { useMemo, useRef } from 'react'
 import { useAreas, useDevices, useLibrary, useRetry } from '../api/queries'
-import type { Event } from '../api/types'
+import type { EventPage } from '../api/types'
 import { useI18n } from '../i18n'
 import { useAddress } from '../ui/address'
 import { Button, Chip, Chips, Empty, ErrorNote, focusPage, Heading, Loading } from '../ui/base'
 import { PageHead } from '../ui/Shell'
 import { Band } from './events/Band'
-import { incidents, TOPICS, type Topic } from './events/incidents'
+import { TOPICS, type Topic } from './events/incidents'
+import { loaded, waitingKey } from './events/loaded'
 import { Past } from './events/Past'
 import { PlaceSelect } from './events/PlaceSelect'
 import { Waiting } from './events/Waiting'
@@ -19,6 +20,7 @@ export { eventMark } from './events/incidents'
 
 /** The most the server gives at once. */
 const PAGE = 500
+const rowsOf = (page: EventPage) => page.events
 
 export function EventsPage() {
   const { t } = useI18n()
@@ -35,14 +37,15 @@ export function EventsPage() {
   const box = useRef<HTMLDivElement>(null)
   // A device has its own record, which reaches further back than its share of the whole plant.
   const {
+    pages,
     list: events,
     error,
     more,
     loading,
     older,
-  } = usePages<Event>(device ? `/events?device=${device}` : '/events', ['events', device || 'all'], PAGE)
+  } = usePages(device ? `/events?device=${device}` : '/events', ['events', device || 'all'], PAGE, rowsOf)
 
-  const all = useMemo(() => incidents(events ?? []), [events])
+  const { list: all, oldest, missing } = useMemo(() => loaded(pages ?? [], more), [pages, more])
   const here = useMemo(() => {
     if (!area || !areas || !devices) return all
     const inside = within(areas, area)
@@ -72,7 +75,6 @@ export function EventsPage() {
       </>
     )
   }
-  const oldest = events.at(-1)
   const filtered = !!(area || device || topic || waitingOnly)
   if (!oldest && !filtered) {
     return (
@@ -86,16 +88,17 @@ export function EventsPage() {
   }
   return (
     <>
-      <PageHead
-        title={t('nav_events')}
-        sub={open ? t(open === 1 ? 'events_waiting_one' : 'events_waiting_n', { n: open }) : t('events_clear')}
-      >
+      <PageHead title={t('nav_events')} sub={t(waitingKey(open, missing), { n: open })}>
         <PlaceSelect area={area} device={device} onChange={(place) => change({ bolum: '', cihaz: '', ...place })} />
       </PageHead>
       <div ref={box} className="flex flex-col gap-10 px-5 pb-16 sm:px-8">
         <div>
           <Chips label={t('event')} className="mb-5">
-            <Chip on={waitingOnly} count={open} onClick={() => change({ bekleyen: waitingOnly ? '' : '1' })}>
+            <Chip
+              on={waitingOnly}
+              count={missing ? undefined : open}
+              onClick={() => change({ bekleyen: waitingOnly ? '' : '1' })}
+            >
               {t('events_open')}
             </Chip>
             <span aria-hidden="true" className="mx-1.5 my-1.5 w-px shrink-0 bg-line-strong" />
@@ -113,9 +116,13 @@ export function EventsPage() {
           <Band
             list={found}
             since={oldest?.at ?? Date.now()}
-            cut={more}
+            more={more}
             onPick={(x) => jumpTo(box.current?.querySelector(`[data-ids~="${x.event.id}"]`))}
-            onDay={(day) => jumpTo(box.current?.querySelector(`[data-day="${day}"]`))}
+            onDay={(day) => {
+              const at = box.current?.querySelector<HTMLElement>(`[data-day="${day}"]`)
+              const isBefore = !!oldest && day < oldest.at
+              jumpTo(at ?? (isBefore ? box.current?.querySelector<HTMLElement>('[data-unloaded]') : undefined))
+            }}
           />
           {more && oldest && (
             <p className="mt-3 max-w-prose text-[13px] text-ink-2">
@@ -123,7 +130,7 @@ export function EventsPage() {
             </p>
           )}
         </div>
-        <Waiting list={waiting} filtered={filtered} />
+        <Waiting list={waiting} filtered={filtered} missing={missing} />
         {!found.length && (
           <Button
             className="-mt-4 self-start"
@@ -141,12 +148,20 @@ export function EventsPage() {
             {past.length ? (
               <Past list={past} />
             ) : (
-              <p className="text-ink-2">{t(filtered ? 'events_past_none' : 'events_past_start')}</p>
+              <p className="text-ink-2">
+                {t(more ? 'events_past_none_here' : filtered ? 'events_past_none' : 'events_past_start')}
+              </p>
             )}
           </section>
         )}
         {more && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div data-unloaded className="jump-mark flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg">
+            {oldest && (
+              <p className="flex basis-full items-center gap-3 text-[13px] text-ink-2">
+                <span aria-hidden="true" className="hatched h-3.5 w-14 shrink-0 rounded-[4px] opacity-50" />
+                {t('events_unloaded', { when: on(oldest.at, true) })}
+              </p>
+            )}
             <Button busy={loading} onClick={() => older()}>
               {t('events_older')}
             </Button>

@@ -1,0 +1,381 @@
+{
+  "vendor": {
+    "id": "ikea",
+    "name": "IKEA",
+    "country": {
+      "tr": "İsveç",
+      "en": "Sweden"
+    }
+  },
+  "families": [
+    {
+      "id": "ikea.sensor",
+      "name": "IKEA Smart Sensor",
+      "class": "sensor",
+      "lifecycle": "unknown",
+      "tools": [
+        "Zigbee2MQTT",
+        "IKEA Home smart"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Kapı, su kaçağı ve hareket için AAA pilli Zigbee sensörleri. IKEA 2025'te aynı işler için Matter modelleri de tanıtmıştır; onlar bu aileden değildir. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır ve pilli sensör yalnız arada bir haber verir.",
+        "en": "Zigbee sensors with AAA batteries for doors, water leaks and motion. In 2025 IKEA also introduced Matter models for the same tasks; they do not belong to this family. These are consumer products: they are not made for safety functions, and a battery sensor reports only now and then."
+      },
+      "sources": [
+        {
+          "title": "IKEA PARASOLL product page",
+          "url": "https://www.ikea.com/bh/en/p/parasoll-door-window-sensor-smart-white-80504308/"
+        },
+        {
+          "title": "IKEA BADRING product page",
+          "url": "https://www.ikea.com/bh/en/p/badring-water-leakage-sensor-smart-60504352/"
+        },
+        {
+          "title": "IKEA VALLHORN product page",
+          "url": "https://www.ikea.com/bh/en/p/vallhorn-wireless-motion-sensor-smart-white-90504341/"
+        },
+        {
+          "title": "IKEA newsroom, Matter products of 2025",
+          "url": "https://www.ikea.com/global/en/newsroom/retail/the-new-smart-home-from-ikea-matter-compatible-251106"
+        },
+        {
+          "title": "Zigbee2MQTT device page, E2013",
+          "url": "https://www.zigbee2mqtt.io/devices/E2013.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, E2202",
+          "url": "https://www.zigbee2mqtt.io/devices/E2202.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, E2134",
+          "url": "https://www.zigbee2mqtt.io/devices/E2134.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı, pil ve sinyal gücü görülür. Pilli cihaz çoğu zaman uyur; sessizlik arıza sayılmaz, 25 saati aşarsa yalnız bilgi olarak yazılır. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report, the battery and the signal. A battery device sleeps most of the time; silence is not taken as a fault and is only noted after 25 hours. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Canlı görünümde kapı \"contact\" (true = kapalı), su \"water_leak\", hareket \"occupancy\" adıyla görünür. Pil ve ışık şiddeti gibi sayılar sağlık bölümündedir.",
+            "en": "In the live view a door appears as \"contact\" (true = closed), water as \"water_leak\" and motion as \"occupancy\". Numbers such as battery and light level are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "ikea.sensor.parasoll",
+          "name": "PARASOLL",
+          "order_code": "E2013",
+          "size": {
+            "width": 40,
+            "height": 88,
+            "depth": 18,
+            "confirmed": true
+          },
+          "supply": "1 x AAA",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "ikea-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kapı ve pencere sensörü, mıknatısıyla yan yana. Toplam ölçü üreticinindir, iki parça arasındaki paylaşım kestirilmiştir. Zigbee2MQTT bu modeli yeni alım için önermez: bazı ağlarda bağlantısı kopar ve pili çabuk biter.",
+            "en": "Door and window sensor beside its magnet. The overall size is the maker's, its split between the two parts is estimated. Zigbee2MQTT advises against buying it for this purpose: in some networks it drops out and drains its battery."
+          }
+        },
+        {
+          "id": "ikea.sensor.badring",
+          "name": "BADRING",
+          "order_code": "E2202",
+          "size": {
+            "width": 40,
+            "height": 70,
+            "depth": 19,
+            "confirmed": true
+          },
+          "supply": "1 x AAA",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "ikea-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Su kaçağı sensörü, IP44. Suya değince kendisi de sesli uyarı verir.",
+            "en": "Water leak sensor, IP44. It also beeps by itself when it touches water."
+          }
+        },
+        {
+          "id": "ikea.sensor.vallhorn",
+          "name": "VALLHORN",
+          "order_code": "E2134",
+          "size": {
+            "width": 70,
+            "height": 70,
+            "depth": 39,
+            "confirmed": true
+          },
+          "supply": "2 x AAA",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "ikea-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Hareket sensörü, IP44: 120°, 5 m; ışık şiddetini de ölçer. Düğmeler arkadadır. Zigbee2MQTT sayfasında 1,5 V pillerle sorun yaşayanlar vardır.",
+            "en": "Motion sensor, IP44: 120°, 5 m; it also measures the light level. The buttons are on the back. On its Zigbee2MQTT page users report trouble with 1.5 V cells."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ikea.plug",
+      "name": "IKEA Smart Plug",
+      "class": "remote_io",
+      "lifecycle": "unknown",
+      "tools": [
+        "Zigbee2MQTT",
+        "IKEA Home smart"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Güç ve enerji ölçen Zigbee akıllı priz. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır.",
+        "en": "Zigbee smart plug that measures power and energy. It is a consumer product and not made for safety functions."
+      },
+      "sources": [
+        {
+          "title": "IKEA INSPELNING manual",
+          "url": "https://www.ikea.com/at/de/manuals/inspelning-steckdose-smart-stromzaehler__AA-2416441-7-2.pdf"
+        },
+        {
+          "title": "IKEA INSPELNING product page",
+          "url": "https://www.ikea.com/fi/en/p/inspelning-plug-smart-energy-monitor-00569836/"
+        },
+        {
+          "title": "Test with measured size, techtest.org",
+          "url": "https://techtest.org/die-guenstigste-zigbee-steckdose-mit-verbrauchsmessung-der-inspelning-zwischenstecker-von-ikea-im-test/"
+        },
+        {
+          "title": "Zigbee2MQTT device page, E22xx",
+          "url": "https://www.zigbee2mqtt.io/devices/E22xx.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı ve sinyal gücü görülür. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report and the signal. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Rölenin durumu \"state\" adıyla görünür. Gösterilen, Zigbee2MQTT'nin bildirdiği durumdur. OTCenter röleyi açıp kapatmaz. Güç, akım, gerilim ve enerji sağlık bölümündedir.",
+            "en": "The state of the relay appears as \"state\". What is shown is the state that Zigbee2MQTT reports. OTCenter never switches the relay. Power, current, voltage and energy are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "ikea.plug.inspelning",
+          "name": "INSPELNING",
+          "order_code": "E2206",
+          "size": {
+            "width": 56,
+            "height": 56,
+            "depth": 49,
+            "confirmed": false
+          },
+          "digital_outputs": 1,
+          "supply": "220-240 V AC",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "ikea-plug",
+            "params": {}
+          },
+          "note": {
+            "tr": "En çok 3680 W / 16 A (omik yük), motorda 300 W; 0 ile 35 °C, yalnız iç mekân. Ölçü techtest.org sitesindeki testten alınmıştır. Düğme ve lamba üst kenardadır, resimde görünmez. Bazı yazılım sürümlerinde (2.4.34, 2.4.45) enerji sayacı sıçrayabilir.",
+            "en": "At most 3680 W / 16 A (resistive load), 300 W for motors; 0 to 35 °C, indoors only. The size is taken from a test at techtest.org. Button and lamp are on the upper edge and not in the picture. With some firmware versions (2.4.34, 2.4.45) the energy counter can jump."
+          }
+        }
+      ]
+    }
+  ]
+}

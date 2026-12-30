@@ -1,40 +1,24 @@
 import { type ReactNode, useState } from 'react'
 import { api } from '../../../api/client'
-import { useBackupJob, useCan, useChange, useDrivers, useStatuses } from '../../../api/queries'
-import type { BackupState, Device, DriverInfo } from '../../../api/types'
+import { useBackupJob, useCan, useChange, useDrivers, useStatus } from '../../../api/queries'
+import type { Device } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, ErrorNote, Modal } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
-
-/**
- * How the program gets out of a device. `alone`: OTCenter reads it by itself. `stopped`: only
- * while somebody keeps the controller in STOP. `never`: not over the network.
- */
-export type Way = 'alone' | 'stopped' | 'never'
-
-export function wayOf(driver: DriverInfo | undefined): Way {
-  const reads = (['program_read', 'image'] as const)
-    .map((f) => driver?.capabilities.find((c) => c.function === f && c.access === 'automatic'))
-    .find(Boolean)
-  return !reads ? 'never' : reads.requires_stop ? 'stopped' : 'alone'
-}
+import { programOf, wayOf } from './way'
 
 /** Undefined until the drivers are known. */
 export function useWay(device: Device) {
   const drivers = useDrivers().data
-  return drivers && wayOf(drivers.find((d) => d.id === (device.program?.driver ?? device.driver)))
+  const { driver, options } = programOf(device)
+  return (
+    drivers &&
+    wayOf(
+      drivers.find((d) => d.id === driver),
+      options,
+    )
+  )
 }
-
-/** Another program than the stored one is in the device: `sure`, or only a sign of it. */
-export type Changed = 'sure' | 'maybe' | undefined
-
-/** How well the program of a device is kept. */
-export const backupOf = (b: BackupState | undefined) => ({
-  /** The newest moment at which the stored program is known to be right. */
-  at: Math.max(b?.verified_at ?? 0, b?.project_version_at ?? 0),
-  failed: (b?.failures ?? 0) > 0,
-  changed: (b?.changed_at == null ? undefined : b.change_is_sure ? 'sure' : 'maybe') as Changed,
-})
 
 /** Starts a backup, after a question where the controller has to stand still for it. */
 export function useBackupNow(device: Device) {
@@ -57,7 +41,7 @@ export function useBackupNow(device: Device) {
     />
   )
   return {
-    can: operator && !!way && way !== 'never',
+    can: operator && (way === 'alone' || way === 'stopped'),
     job,
     busy: run.isPending || !!job,
     error: asking ? null : run.error,
@@ -81,7 +65,7 @@ function StopFirst({
   onClose: () => void
 }) {
   const { t } = useI18n()
-  const mode = useStatuses().get(device.id)?.mode ?? 'unknown'
+  const mode = useStatus(device.id)?.mode ?? 'unknown'
   const runs = mode !== 'stop' && mode !== 'unknown'
   return (
     <Modal

@@ -80,6 +80,10 @@ pub struct Metric {
     pub unit: String,
 }
 
+/// Id of the metric that tells how many seconds ago a device itself spoke, when somebody else
+/// reports about it.
+pub const LAST_HEARD: &str = "last_heard";
+
 /// Who gave the answer. Devices behind an MQTT broker are not asked directly.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
@@ -98,6 +102,17 @@ pub enum Contact {
 pub struct HealthReport {
     #[serde(default)]
     pub contact: Contact,
+    /// What is down, when the way is lost behind the address of the device.
+    #[serde(default)]
+    pub lost: Option<String>,
+    /// The address answers, but nobody knows whether what is behind it works.
+    #[serde(default)]
+    pub unsure: bool,
+    /// Codes of findings that nobody could look for this time, for example because a sensor has
+    /// not sent its value yet. A dot at the end stands for all codes that begin like this.
+    /// Their absence does not mean that the trouble is over.
+    #[serde(default)]
+    pub unjudged: Vec<String>,
     pub condition: Condition,
     pub mode: RunMode,
     pub diagnostics: Vec<Diagnostic>,
@@ -123,6 +138,36 @@ impl HealthReport {
         }
     }
 
+    /// Names the part that is down, so that it is not taken for the address itself.
+    pub fn behind(self, lost: &str) -> Self {
+        Self {
+            lost: Some(lost.into()),
+            ..self
+        }
+    }
+
+    /// Nothing shows whether the part behind the address works.
+    pub fn unsure(self) -> Self {
+        Self {
+            unsure: true,
+            ..self
+        }
+    }
+
+    pub fn unjudged(self, codes: impl IntoIterator<Item = String>) -> Self {
+        Self {
+            unjudged: self.unjudged.into_iter().chain(codes).collect(),
+            ..self
+        }
+    }
+
+    /// Whether nobody knows if the trouble with this code is over.
+    pub fn leaves_open(&self, code: &str) -> bool {
+        self.unjudged
+            .iter()
+            .any(|u| u == code || (u.ends_with('.') && code.starts_with(u.as_str())))
+    }
+
     /// Derives the verdict from mode and findings so that all drivers judge alike.
     /// A stopped controller is a warning: it may be deliberate.
     pub fn assess(mode: RunMode, diagnostics: Vec<Diagnostic>, metrics: Vec<Metric>) -> Self {
@@ -136,6 +181,9 @@ impl HealthReport {
         };
         Self {
             contact: Contact::Device,
+            lost: None,
+            unsure: false,
+            unjudged: vec![],
             condition,
             mode,
             diagnostics,
@@ -187,6 +235,21 @@ mod tests {
         );
         let hot = HealthReport::of_computer(vec![diag(Severity::Warning)], vec![]);
         assert_eq!(hot.condition, Condition::Warning);
+    }
+
+    #[test]
+    fn a_dot_at_the_end_leaves_a_whole_group_open() {
+        let open = ["battery", "disk."].map(String::from);
+        let r = HealthReport::of_computer(vec![], vec![]).unjudged(open);
+        for (code, is_open) in [
+            ("battery", true),
+            ("battery.low", false),
+            ("disk.C", true),
+            ("disk", false),
+            ("other", false),
+        ] {
+            assert_eq!(r.leaves_open(code), is_open, "{code}");
+        }
     }
 
     #[test]

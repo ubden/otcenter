@@ -1,4 +1,5 @@
 import { type PointerEvent, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCopied } from '../../../api/copies'
 import type { Device, Stream, Version } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, cx } from '../../../ui/base'
@@ -7,12 +8,9 @@ import { useMoments } from '../../log/time'
 import { CompareDock } from './CompareDock'
 import { type Choice, Entry, laneOf, lanesWidth } from './Entry'
 import { LifeStrip } from './LifeStrip'
-import { type Moment, momentsOf, type Period, type Places, periodsOf } from './life'
+import { cut, listedWith, type Moment, momentsOf, PART, type Period, type Places, periodsOf } from './life'
 import { MAP_WIDTH } from './PartMap'
 import { Reading } from './Reading'
-
-/** So many versions are listed at once; older ones on request. */
-const PART = 40
 
 /** The versions as the story of the program, newest first. */
 export function Story({
@@ -31,12 +29,18 @@ export function Story({
   const { t } = useI18n()
   const moments = useMemo(() => momentsOf(versions), [versions])
   const periods = useMemo(() => periodsOf(moments), [moments])
-  const [limit, setLimit] = useState(PART)
+  const [listed, setListed] = useState({ from: 0, to: PART })
   const [chosen, setChosen] = useState<string[]>([])
   const wanted = useRef<string>(undefined)
-  const streams = (['device', 'project'] as const).filter((s) => versions.some((v) => v.stream === s))
+  const copied = useCopied(device.id)
+  // The same objects each time, or every version would be drawn again with each step.
+  const seconds = useMemo(() => new Map(versions.map((v) => [v.id, copied?.(v.id)])), [versions, copied])
+  const streams = useMemo(
+    () => (['device', 'project'] as const).filter((s) => versions.some((v) => v.stream === s)),
+    [versions],
+  )
   const both = streams.length > 1
-  const ends = useMemo(() => new Map(streams.map((s) => [s, endsOf(moments, s)])), [moments, streams.length])
+  const ends = useMemo(() => new Map(streams.map((s) => [s, endsOf(moments, s)])), [moments, streams])
 
   const choose = useCallback(
     (id: string) => setChosen((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old.slice(-1), id])),
@@ -52,10 +56,13 @@ export function Story({
     return older && v.number < newer.number && v.number > older.number ? 'between' : undefined
   }
 
-  const goTo = (m: Moment) => {
-    wanted.current = `v${m.v.number}`
-    setLimit((n) => Math.max(n, moments.indexOf(m) + 10))
-  }
+  const goTo = useCallback(
+    (m: Moment) => {
+      wanted.current = `v${m.v.number}`
+      setListed((now) => listedWith(moments.indexOf(m), now))
+    },
+    [moments],
+  )
   useLayoutEffect(() => {
     const el = wanted.current && document.getElementById(wanted.current)
     if (!el) return
@@ -68,7 +75,7 @@ export function Story({
     const [newest, oldest] = ends.get(s) ?? [0, -1]
     return oldest >= index && (s === 'device' || newest < index)
   }
-  let index = 0
+  let index = listed.from
   return (
     <section aria-label={t('versions')}>
       {moments.length > 1 && <LifeStrip moments={moments} streams={streams} chosen={chosen} onPick={goTo} />}
@@ -78,10 +85,18 @@ export function Story({
             {t('parts')}
           </p>
         )}
-        {(reads || streams.includes('device')) && (
+        {listed.from > 0 && (
+          <Button
+            className="mb-4 ml-14"
+            onClick={() => setListed(({ from, to }) => ({ from: Math.max(0, from - PART), to }))}
+          >
+            {t('newer_versions', { n: listed.from })}
+          </Button>
+        )}
+        {!listed.from && (reads || streams.includes('device')) && (
           <Reading device={device} lane={laneOf('device', both)} indent={lanesWidth(both)} />
         )}
-        {cut(periods, limit).map((p) => {
+        {cut(periods, listed).map((p) => {
           const first = index
           index += p.list.length
           return (
@@ -114,6 +129,7 @@ export function Story({
                     choice={choiceOf(m)}
                     onChoose={choose}
                     onLoad={onLoad}
+                    second={seconds.get(m.v.id)}
                   />
                 ))}
               </ol>
@@ -121,9 +137,9 @@ export function Story({
           )
         })}
       </PlaceTip>
-      {limit < moments.length && (
-        <Button className="mt-4 ml-14" onClick={() => setLimit(limit + PART)}>
-          {t('older_versions', { n: moments.length - limit })}
+      {listed.to < moments.length && (
+        <Button className="mt-4 ml-14" onClick={() => setListed(({ from, to }) => ({ from, to: to + PART }))}>
+          {t('older_versions', { n: moments.length - listed.to })}
         </Button>
       )}
       {newer && <CompareDock pair={older ? [older, newer] : [newer]} places={places[newer.stream]} onClear={clear} />}
@@ -136,17 +152,6 @@ const endsOf = (moments: Moment[], s: Stream): [number, number] => [
   moments.findIndex((m) => m.v.stream === s),
   moments.findLastIndex((m) => m.v.stream === s),
 ]
-
-function cut(periods: Period[], limit: number) {
-  const out: Period[] = []
-  let left = limit
-  for (const p of periods) {
-    if (left <= 0) break
-    out.push({ ...p, list: p.list.slice(0, left) })
-    left -= p.list.length
-  }
-  return out
-}
 
 function PeriodName({ p }: { p: Period }) {
   const { locale } = useI18n()

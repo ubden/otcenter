@@ -41,6 +41,8 @@ pub struct Cpu {
     pub side: Option<u8>,
     /// Access control is switched off: everybody may do everything.
     pub is_open: bool,
+    /// The CPU offers to tell about its access control but did not.
+    pub access_unread: bool,
     pub password_expires: bool,
 }
 
@@ -66,6 +68,7 @@ impl Cpu {
             has_rested: false,
             side: None,
             is_open: false,
+            access_unread: false,
             password_expires: false,
         };
         let mut answers = cpu.exchange(vec![Call::plain("Api.Browse")]).await?;
@@ -201,9 +204,10 @@ impl Cpu {
                 "this account has no rights for the web server of the CPU".into(),
             ));
         }
-        let modes: Option<Modes> = answers.spare(MODES);
-        self.is_open =
-            modes.is_some_and(|m| m.authentication_modes.iter().any(|m| m == "disabled"));
+        let modes: DriverResult<Option<Modes>> = answers.take(MODES);
+        self.access_unread = modes.is_err();
+        let is_off = |m: Modes| m.authentication_modes.iter().any(|m| m == "disabled");
+        self.is_open = modes.ok().flatten().is_some_and(is_off);
         if self.has(PAIR) {
             let pair: Pair = self.exchange(vec![Call::plain(PAIR)]).await?.need(PAIR)?;
             self.side = match pair.connected_redundancy_id {

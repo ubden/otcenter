@@ -211,7 +211,7 @@ export function Doubts({ list, className }: { list: LoadDoubt[]; className?: str
         <li key={d.code} className="[overflow-wrap:anywhere]">
           {error(new ApiError(409, d.code, d.detail))}{' '}
           {admin && NETWORK.includes(d.code) && (
-            <Link to="/ayarlar#ag" className="font-medium text-accent hover:underline">
+            <Link to="/ayarlar/ag" className="font-medium text-accent hover:underline">
               {t('load_to_network')}
             </Link>
           )}

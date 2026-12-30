@@ -62,22 +62,24 @@ Koordinatlar gövdenin sol üst köşesinden yüzdedir: x sağa, y aşağı. Log
 
 ## mitsubishi-fx3
 
-- Ölçü [T]. FX3S-30M için kılavuz alıntısında 100 mm görüldü, sütun adı okunamadığı için onaysızdır [A].
+- Ölçü [B, FX kataloğu]: FX3S 60 (10, 14), 75 (20), 100 (30) x 90 x 75. FX3G 90 (14, 24), 130 (40), 175 (60) x 90 x 86. FX3GE 130 (24), 175 (40) x 90 x 86. FX3U 130 (16), 150 (32), 182 (48), 220 (64), 285 (80), 350 (128) x 90 x 86. FX3UC 34 (16, 32), 59,7 (64), 85,4 (96) x 90 x 87.
+- `line: fx3ge`: FX3G düzeni; yerleşik Ethernet için ayrıca bir RJ45 çizilir. RJ45 yeri [T].
 - Gövde koyu gri yatay blok, üstte ve altta klemens kapakları (%22'şer). Orta yüz hafif öne çıkar.
 - `line: fx3s`, `fx3g`: solda x 4–24, y 30–70 kapak; altında üstte USB Mini-B, altta mini DIN (RS-422) ve `RUN/STOP` sürgüsü. Ortada bir (FX3S, FX3G-24M) veya iki (FX3G-40M, 60M) ek kart kapağı.
 - Durum LED'leri sağda, x 85–96, y 38–62: `POW` yeşil, `RUN` yeşil, `ERR` kırmızı; FX3G'de dördüncü olarak `ALM` kırmızı.
 - `line: fx3u`: solda çıkarılabilir üst kapak x 3–33, y 28–72. Durum LED'leri `POWER` yeşil, `RUN` yeşil, `BATT` kırmızı, `ERROR` kırmızı. Port mini DIN'dir, USB çizilmez. Sağ kenarda genişletme kapağı.
 - `line: fx3uc`: FX2NC düzeni, koyu gövde. Soket sayısı 32 noktada iki, 64 noktada dört.
-- Giriş LED'leri üstte, çıkış LED'leri altta; kırmızı, sekizli kümeler. Klemens yazısı `X0`, `Y0` ve sekizli sayım.
+- Giriş LED'leri üstte, çıkış LED'leri altta; kırmızı, sekizli kümeler. Klemens sırası her tip için donanım kılavuzundaki klemens çizimindendir (AC beslemeli tip) [B]: JY997D48601, JY997D31301, JY997D16501. FX3U-16M röleli tiptir, her çıkışın iki ucu ayrıdır; transistörlü tipte alt uçlar `COM0`–`COM7` olur. FX3GE, FX3G sırasını kullanır; JY997D49401 yalnızca ilk uçları gösterir.
 
 ## mitsubishi-iq-f
 
-- Ölçü [T]: FX5S, FX5UJ ve FX5U için yükseklik 90, derinlik 83 mm. FX5UC dardır. Üretici sayfası ölçü vermediği için hiçbiri onaylı değildir.
+- Ölçü [B]: FX5S 100 (30), 130 (40), 175 (60) x 90 x 79. FX5UJ 95, 130, 175 ve FX5U 150, 220, 285 x 90 x 83. FX5UC 42,1–82,3 x 90 x 89,1; genişlik nokta sayısına, soketli veya yaylı klemense ve röleye göre değişir.
 - Arayüzler [B]: FX5U ve FX5UC'de Ethernet, RS-485, SD yuvası. FX5UJ'de Ethernet, USB Mini-B, SD yuvası. FX5S'te Ethernet ve USB Mini-B; SD yuvası listelenmez.
 - Klemens [B]: FX5U sökülebilir klemens, M3 vida. FX5UC sonu `D` olan türde soketli, `TS` olan türde yaylı.
+- Klemens sırası [B]: SH-082452ENG ve JY997D55301, AC beslemeli tip.
 - Gövde: koyu yatay blok. Üst %22 giriş klemensi (`L N`, toprak, `S/S`, `0V`, `24V`, `X0` ...), alt %22 çıkış klemensi (`COM0`, `Y0` ...).
 - Sol bölüm x 3–25: üstte y 26–48 RJ45, etrafında küçük bağlantı LED'leri; altında y 52–72 kapak. Kapağın içinde SD yuvası ve `RUN/STOP/RESET` anahtarı. FX5UJ ve FX5S'te USB aynı kapağın içindedir.
-- FX5U'da RS-485 klemensi sol altta beş uçludur: `RDA RDB SDA SDB SG`. Yanında analog klemens (`V1+ V2+ V- V+ V-`). FX5U'da 2 analog giriş ve 1 analog çıkış vardır [B].
+- FX5U'da RS-485 klemensi sol altta beş uçludur: soldan sağa `SG SDB SDA RDB RDA`. Yanında analog klemens (`V1+ V2+ V- V+ V-`). FX5U'da 2 analog giriş ve 1 analog çıkış vardır [B].
 - Durum LED'leri x 78–96, y 30–48: `PWR` yeşil, `ERR` kırmızı, `P.RUN` yeşil, `BAT` kırmızı. P.RUN'ın yeşil, BAT'ın pil düşünce kırmızı yandığı kılavuz alıntısında geçer [A].
 - İkinci küme x 78–96, y 52–62: `CARD` yeşil [A], `RD`, `SD`, `SD/RD` yeşil.
 - G/Ç LED'leri ortada iki satır, x 34–74: `IN` y 32–46, `OUT` y 54–68. Giriş ve çıkış açıkken LED yanar [B]; renk yeşil.
@@ -86,17 +88,18 @@ Koordinatlar gövdenin sol üst köşesinden yüzdedir: x sağa, y aşağı. Log
 
 ## mitsubishi-q
 
-- Ölçü: Q03UDVCPU ve Q03UDECPU 27,4 x 98 x 115 mm [B]. Ethernet olmayan CPU derinliği 89,3 mm [T]. Q00UJCPU 245 x 98 mm [T].
+- Ölçü [B]: Ethernet portlu ve QnUDV tipleri 27,4 x 98 x 115; öteki CPU'lar 27,4 x 98 x 89,3; Q00UJCPU 245 x 98 x 98.
 - Gövde: dik ince dikdörtgen. Üst y 0–6 model adı bandı. Altta ve üstte rafa takma mandalı.
 - LED'ler y 8–22, iki sütun. Sol: `MODE` yeşil, `RUN` yeşil, `ERR.` kırmızı, `USER` kırmızı. Sağ: `BAT.` sarı, `BOOT` yeşil. Ethernet tiplerinde ek olarak `SD/RD`.
 - `form: basic` (Q01CPU): yalnızca `RUN` ve `ERR.`; y 60–72'de yuvarlak mini DIN (RS-232).
+- `form: high-performance` (Q02, QnH): solda `MODE`, `RUN`, `ERR.`, `USER`, sağda `BAT.`, `BOOT` LED'leri. Üst bölmede dik kart yuvası, beşli DIP anahtarı ve iki kol (`STOP/RUN`, `RESET/L.CLR`); alt bölmede portlar. Yerler [T].
 - `form: universal`: orta kısım y 26–50 kapak, altında kart yuvası ve çıkarma düğmesi (`card: memory`). y 54–66 USB Mini-B. y 70–84 mini DIN RS-232; Ethernet tipinde bunun yerine RJ45. En altta `RESET / STOP / RUN` kolu.
 - `form: high-speed`: `card: sd`; SD yuvası [B] y 26–44, üstünde `SD CARD` LED'i yeşil. Ethernet [B] y 70–86.
 - `form: integrated`: x 0–22 güç kaynağı ve klemens, x 22–33 CPU yüzü, x 33–100 beş boş modül yuvası.
 
 ## mitsubishi-l
 
-- Ölçü: L02CPU 70 x 90 x 95 mm, L26CPU-BT 98,5 x 90 x 95 mm [B]. 13 mm uç kapağı [B] ayrıca sağa eklenir, ölçüye dahil değildir.
+- Ölçü: L02SCPU, L02CPU, L06CPU ve L26CPU 70 x 90 x 95 mm, L26CPU-BT 98,5 x 90 x 95 mm [B]. 13 mm uç kapağı [B] ayrıca sağa eklenir, ölçüye dahil değildir.
 - Raf yoktur. Modüller yandan birbirine geçer; iki yanda üstte ve altta küçük koyu kilit mandalları çizilir.
 - `display: true`: ekran birimi L6DSPU isteğe bağlıdır [B]. x 6–48, y 8–38 küçük LCD, zemini yeşilimsi `#A9BF9A`, dört satır; altında yön tuşları, `OK` ve `ESC`. Ekran yoksa aynı yerde düz kapak vardır.
 - LED'ler x 54–94, y 6–24, iki sütun: `MODE` yeşil, `RUN` yeşil, `ERR.` kırmızı, `USER` kırmızı; `BAT.` sarı, `BOOT` yeşil, `I/O ERR.` kırmızı.
@@ -107,7 +110,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzdedir: x sağa, y aşağı. Log
 
 ## mitsubishi-iq-r
 
-- Ölçü: R04CPU 27,8 x 106 x 110 mm, R04ENCPU 56 x 106 x 110 mm [B]. Yükseklik rafa takılan kısımda 98 mm'dir [B]. R08SFCPU-SET iki modülün toplamıdır [H].
+- Ölçü [B]: RnCPU, RnPCPU, R32MTCPU ve R64MTCPU 27,8 x 106 x 110 mm, RnENCPU 56 x 106 x 110 mm. Yükseklik rafa takılan kısımda 98 mm'dir. RnSFCPU-SET iki modülün toplamıdır [H]; R16MTCPU ölçüsü onaysızdır.
 - Gövde: koyu, dik. Üst kenarda y 0–5 açma mandalı, y 5–9 model adı açık yazıyla 2,5 mm.
 - LED'ler y 10–26, iki sütun. Sol: `READY` yeşil, `ERROR` kırmızı, `P RUN` yeşil, `USER` kırmızı. Sağ: `BATTERY` sarı, `BOOT` yeşil, `CARD READY` yeşil, `CARD ACCESS` yeşil, `FUNCTION`. READY ve ERROR adları alıntıda geçer [A], renkler [T].
 - Orta kapak y 30–62: altında `RUN/STOP/RESET` anahtarı ve SD yuvası. Kartla ilgili düğme SD yuvasının yanındadır. `sd: false` ise yuva çizilmez.
@@ -155,13 +158,21 @@ Koordinatlar gövdenin sol üst köşesinden yüzdedir: x sağa, y aşağı. Log
 | GT2510-WXTBD | 252 x 194 x 48 | 217 x 135,6 | 17,5 | [B] |
 | GT2507-WTBD | 189 x 142 x 48 | 152,4 x 91,4 | 18,3 | [B] |
 | GT2107-WTBD | 189 x 142 x 48 | 152,4 x 91,4 | 18,3 | [B] |
-| GT2103-PMBD | 113 x 74 x 32 [T] | 89 x 35,6 [A] | 12 | karışık |
+| GT2715-XTBA | 397 x 300 x 60 | 304,1 x 228,1 | 46 | [B] |
+| GT2710-VTBA, GT2510-VTBA | 303 x 218 x 52 | 211 x 158 | 46 | [B] |
+| GT2708, GT2508-VTBA | 241 x 194 x 52 | 171 x 128 | 35 | [B] |
+| GT2705-VTBD | 167 x 139 x 60 | 115 x 86 | 26 | [B] |
+| GT2505-VTBD | 164 x 139 x 53,5 | 115 x 86 | 24 | [B] |
+| GT2512-STBA | 316 x 246 x 52 | 246 x 184,5 | 35 | [B] |
+| GT2310, GT2308-VTBA | 303 x 218 x 56, 241 x 194 x 56 | GT2710, GT2708 gibi | | [B] |
+| GT2104-RTBD | 128 x 102 x 40 | 95 x 54 [H] | 16 | [B] |
+| GT2103-PMBD | 113 x 74 x 32 | 89 x 35,6 [A] | 12 | [B] |
 
 - GT27 ön yüzü [B]: önde bir USB-A ve bir USB Mini-B, arkada ikinci USB-A. `POWER` LED'i mavi ve turuncu yanar. GT2712'de insan algılayıcı vardır, 1 m'ye kadar algılar.
 - Yerler [T]: USB kapağı sağ alt kenarda, x 82–94, y 91–97; LED kapağın solunda, x 78; insan algılayıcı (`human_sensor: true`) ortada altta, 8 mm yarı saydam koyu daire.
 - GT25 ve GT21 geniş türler [B]: önde yalnızca USB Mini-B, USB-A arkadadır. Gümüş türde (kod sonu SD) alttaki bant ve USB kapağı siyah kalır [B]. Alt bant yüksekliği yaklaşık %10 [T].
 - GT2107 özellik sayfasında POWER LED'i listelenmez [B]; çizilmez.
-- `series: gt23`: GOT1000 benzeri düz siyah çerçeve, 4:3 ekran [T].
+- `series: gt23`: düz siyah çerçeve, 4:3 ekran [T]. USB portları arkadadır, önde kapak çizilmez [B].
 - GT2104 ve GT2103: önde port yoktur [T]. GT2103 tek renk ekranlıdır; zemin `#DADFD8`, arka ışık birkaç renk olabilir [T].
 
 ## mitsubishi-got3000

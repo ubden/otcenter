@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useDevices, useEvents, useRetry } from '../api/queries'
 import { useI18n } from '../i18n'
+import { RecipeChange } from '../pages/device/data/RecipeChange'
 import { eventMark } from '../pages/Events'
 import { ErrorNote, Loading } from './base'
 import { Mark } from './device'
@@ -33,10 +34,13 @@ export function Timeline({ device: only, limit }: { device?: string; limit: numb
               <Mark c={eventMark(e)} />
             </span>
             {only ? (
-              <p className="flex min-w-0 flex-1 items-baseline justify-between gap-3">
-                <span>{event(e)}</span>
-                {time}
-              </p>
+              <div className="min-w-0 flex-1">
+                <p className="flex items-baseline justify-between gap-3">
+                  <span className="min-w-0 break-words">{event(e)}</span>
+                  {time}
+                </p>
+                <RecipeChange event={e} />
+              </div>
             ) : (
               <div className="min-w-0 flex-1">
                 <p className="flex items-baseline justify-between gap-3">
@@ -49,7 +53,8 @@ export function Timeline({ device: only, limit }: { device?: string; limit: numb
                   )}
                   {time}
                 </p>
-                <p className="text-ink-2">{event(e)}</p>
+                <p className="break-words text-ink-2">{event(e)}</p>
+                <RecipeChange event={e} />
               </div>
             )}
           </li>

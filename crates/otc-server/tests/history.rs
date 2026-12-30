@@ -312,25 +312,23 @@ async fn every_program_change_of_the_demo_plant_is_noticed() {
     let demo = s.get("/demo").await.body;
     let drivers = s.get("/drivers").await.body;
     // The others only tell that there is another program; see `seen.rs`.
-    let is_read = |host: &Value| {
-        let mut all = devices.as_array().unwrap().iter();
-        let driver = &all.find(|d| d["host"] == *host).unwrap()["driver"];
+    let is_read = |device: &&Value| {
+        let driver = &device["driver"];
         let mut drivers = drivers.as_array().unwrap().iter();
         let driver = drivers.find(|d| d["id"] == *driver).unwrap();
         let mut can = driver["capabilities"].as_array().unwrap().iter();
         can.any(|c| c["function"] == "program_read" && c["access"] == "automatic")
     };
-    let hosts: Vec<&str> = demo
-        .as_array()
-        .unwrap()
-        .iter()
-        .filter(|u| u["actions"].to_string().contains("edit_program") && is_read(&u["host"]))
-        .map(|u| u["host"].as_str().unwrap())
-        .collect();
-    assert!(hosts.len() >= 4, "{demo}");
-    let watch = async |host: &str| {
-        let mut all = devices.as_array().unwrap().iter();
-        let device = all.find(|d| d["host"] == host).unwrap();
+    let changeable = |device: &&Value| {
+        let mut units = demo.as_array().unwrap().iter();
+        let unit = units.find(|u| u["host"] == device["host"]);
+        unit.is_some_and(|u| u["actions"].to_string().contains("edit_program"))
+    };
+    let all = devices.as_array().unwrap().iter();
+    let all: Vec<&Value> = all.filter(changeable).filter(is_read).collect();
+    assert!(all.len() >= 5, "{demo}");
+    let watch = async |device: &Value| {
+        let host = device["host"].as_str().unwrap();
         let path = |what| format!("/devices/{}/{what}", id(device));
         for count in 1..=3 {
             let v = s
@@ -355,5 +353,5 @@ async fn every_program_change_of_the_demo_plant_is_noticed() {
             assert_eq!(backup.status, 200, "{}", backup.body);
         }
     };
-    futures_util::future::join_all(hosts.into_iter().map(watch)).await;
+    futures_util::future::join_all(all.into_iter().map(watch)).await;
 }

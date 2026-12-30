@@ -925,8 +925,8 @@
       "class": "plc",
       "lifecycle": "unknown",
       "summary": {
-        "tr": "Üçüncü kuşak kompakt PLC. Yerleşik Ethernet yoktur, haberleşme eklenti ile yapılır.",
-        "en": "Third generation compact PLC. It has no built-in Ethernet; communication uses add-ons."
+        "tr": "Üçüncü nesil kompakt PLC. FX3GE dışında yerleşik Ethernet yoktur; haberleşme ek kartla yapılır.",
+        "en": "Third generation compact PLC. Only the FX3GE has built-in Ethernet; the others communicate through add-ons."
       },
       "tools": [
         "GX Works2",
@@ -1045,9 +1045,61 @@
         {
           "title": "GOT2000 backup/restoration function",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        },
+        {
+          "title": "MELSEC FX Family catalogue (sizes, parts of the front)",
+          "url": "https://eu-assets.contentstack.com/v3/assets/blt5412ff9af9aef77f/blta16344e718c617c8/63f5e9f1d426c565034a6a31/FX_Family_ENG.pdf"
+        },
+        {
+          "title": "FX3S User's Manual, Hardware Edition, JY997D48601G (terminal layouts)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d48601/jy997d48601g.pdf"
+        },
+        {
+          "title": "FX3G User's Manual, Hardware Edition, JY997D31301U (terminal layouts)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d31301/jy997d31301u.pdf"
+        },
+        {
+          "title": "FX3U User's Manual, Hardware Edition, JY997D16501Y (terminal layouts)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d16501/jy997d16501y.pdf"
+        },
+        {
+          "title": "FX3GE hardware manual JY997D49401J (terminals)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc_fx/jy997d49401/jy997d49401j.pdf"
         }
       ],
       "models": [
+        {
+          "id": "mitsubishi.fx3.fx3s-10m",
+          "name": "FX3S-10M",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3s",
+              "terminals": "screw"
+            }
+          }
+        },
         {
           "id": "mitsubishi.fx3.fx3s-14m",
           "name": "FX3S-14M",
@@ -1055,7 +1107,7 @@
             "width": 60,
             "height": 90,
             "depth": 75,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1080,8 +1132,40 @@
             }
           },
           "note": {
-            "tr": "FX3S-10M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "FX3S-10M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "MR röle, MT transistör çıkışlıdır. 24 V DC ile beslenen DS türleri de vardır.",
+            "en": "MR has relay, MT transistor outputs. DS types take 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3s-20m",
+          "name": "FX3S-20M",
+          "size": {
+            "width": 75,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3s",
+              "terminals": "screw"
+            }
           }
         },
         {
@@ -1091,7 +1175,7 @@
             "width": 100,
             "height": 90,
             "depth": 75,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1114,10 +1198,38 @@
               "line": "fx3s",
               "terminals": "screw"
             }
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3g-14m",
+          "name": "FX3G-14M",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
           },
-          "note": {
-            "tr": "Kılavuz alıntısında 100 mm geçer, sütun adı okunamadı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "A manual excerpt shows 100 mm, but the column name was not readable. The size is an estimate, not read in a document. The port list was not read in a document."
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3g",
+              "terminals": "screw"
+            }
           }
         },
         {
@@ -1127,7 +1239,7 @@
             "width": 90,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1150,10 +1262,6 @@
               "line": "fx3g",
               "terminals": "screw"
             }
-          },
-          "note": {
-            "tr": "FX3G-14M aynı kasadadır. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "FX3G-14M has the same housing. The size is an estimate, not read in a document. The port list was not read in a document."
           }
         },
         {
@@ -1163,7 +1271,7 @@
             "width": 130,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1186,10 +1294,6 @@
               "line": "fx3g",
               "terminals": "screw"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
           }
         },
         {
@@ -1199,7 +1303,7 @@
             "width": 175,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1222,10 +1326,115 @@
               "line": "fx3g",
               "terminals": "screw"
             }
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3ge-24m",
+          "name": "FX3GE-24M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3ge",
+              "terminals": "screw"
+            }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "FX3 ailesinde yerleşik Ethernet portu olan türdür. 2 analog girişi ve 1 analog çıkışı da vardır.",
+            "en": "The FX3 type with a built-in Ethernet port. It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3ge-40m",
+          "name": "FX3GE-40M",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3ge",
+              "terminals": "screw"
+            }
+          },
+          "note": {
+            "tr": "FX3 ailesinde yerleşik Ethernet portu olan türdür. 2 analog girişi ve 1 analog çıkışı da vardır.",
+            "en": "The FX3 type with a built-in Ethernet port. It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-16m",
+          "name": "FX3U-16M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
           }
         },
         {
@@ -1235,7 +1444,7 @@
             "width": 150,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1253,10 +1462,6 @@
               "line": "fx3u",
               "terminals": "screw"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
           }
         },
         {
@@ -1266,7 +1471,7 @@
             "width": 182,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1284,10 +1489,33 @@
               "line": "fx3u",
               "terminals": "screw"
             }
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-64m",
+          "name": "FX3U-64M",
+          "size": {
+            "width": 220,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
           },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
           }
         },
         {
@@ -1297,7 +1525,7 @@
             "width": 285,
             "height": 90,
             "depth": 86,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1315,10 +1543,64 @@
               "line": "fx3u",
               "terminals": "screw"
             }
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3u-128m",
+          "name": "FX3U-128M",
+          "size": {
+            "width": 350,
+            "height": 90,
+            "depth": 86,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 64,
+          "digital_outputs": 64,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3u",
+              "terminals": "screw"
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3uc-16mt",
+          "name": "FX3UC-16MT",
+          "size": {
+            "width": 34,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3uc",
+              "terminals": "connector"
+            }
           },
           "note": {
-            "tr": "FX3U-16M, 64M ve 128M farklı genişliktedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "FX3U-16M, 64M and 128M have other widths. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Ölçü DSS türü için okundu.",
+            "en": "The size was read for the DSS type."
           }
         },
         {
@@ -1327,8 +1609,8 @@
           "size": {
             "width": 34,
             "height": 90,
-            "depth": 74,
-            "confirmed": false
+            "depth": 87,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1348,8 +1630,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Ölçü DSS türü için okundu.",
+            "en": "The size was read for the DSS type."
           }
         },
         {
@@ -1358,8 +1640,8 @@
           "size": {
             "width": 59.7,
             "height": 90,
-            "depth": 74,
-            "confirmed": false
+            "depth": 87,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1379,8 +1661,39 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Ölçü DSS türü için okundu.",
+            "en": "The size was read for the DSS type."
+          }
+        },
+        {
+          "id": "mitsubishi.fx3.fx3uc-96mt",
+          "name": "FX3UC-96MT",
+          "size": {
+            "width": 85.4,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 48,
+          "digital_outputs": 48,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-fx3",
+            "params": {
+              "line": "fx3uc",
+              "terminals": "connector"
+            }
+          },
+          "note": {
+            "tr": "Ölçü DSS türü için okundu.",
+            "en": "The size was read for the DSS type."
           }
         }
       ]
@@ -1538,6 +1851,30 @@
         {
           "title": "GOT2000 backup/restoration function",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        },
+        {
+          "title": "FX5U hardware manual JY997D53401 (sizes)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d53401(e)/jy997d53401ek.pdf"
+        },
+        {
+          "title": "FX5UC hardware manual JY997D61001 (sizes)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d61001(e)/jy997d61001el.pdf"
+        },
+        {
+          "title": "FX5UJ new product release L08877 (sizes)",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/nproduct/plcf/l08877eng/l08877eng-a.pdf"
+        },
+        {
+          "title": "FX5S new product release L08837 (sizes)",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/nproduct/plcf/l08837eng/l08837eng-b.pdf"
+        },
+        {
+          "title": "FX5S/FX5UJ/FX5U/FX5UC User's Manual (Hardware), SH-082452ENG-P (terminal layouts)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/sh082452eng/sh082452engp.pdf"
+        },
+        {
+          "title": "FX5U User's Manual (Hardware), JY997D55301U (terminal layouts)",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plcf/jy997d55301/jy997d55301u.pdf"
         }
       ],
       "models": [
@@ -1547,8 +1884,8 @@
           "size": {
             "width": 100,
             "height": 90,
-            "depth": 83,
-            "confirmed": false
+            "depth": 79,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1582,8 +1919,98 @@
             }
           },
           "note": {
-            "tr": "SD yuvası üretici tablosunda listelenmez. 40, 60 ve 80 noktalı tipler daha geniştir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The vendor table lists no SD slot. The 40, 60 and 80 point types are wider. The size is an estimate, not read in a document."
+            "tr": "Gövdede SD yuvası yoktur; kart FX5-SDCD modülüyle takılır. 80 noktalı tür de vardır, ölçüsü okunamadığı için eklenmedi.",
+            "en": "There is no SD slot in the body; a card needs the FX5-SDCD module. An 80 point type exists too; it is not listed because its size could not be read."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5s-40m",
+          "name": "FX5S-40M",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 79,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 24
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5s"
+            }
+          },
+          "note": {
+            "tr": "Gövdede SD yuvası yoktur; kart FX5-SDCD modülüyle takılır.",
+            "en": "There is no SD slot in the body; a card needs the FX5-SDCD module."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5s-60m",
+          "name": "FX5S-60M",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 79,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "supply": "100-240 V AC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 36
+            },
+            {
+              "start": "Y0",
+              "count": 24
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5s"
+            }
+          },
+          "note": {
+            "tr": "Gövdede SD yuvası yoktur; kart FX5-SDCD modülüyle takılır.",
+            "en": "There is no SD slot in the body; a card needs the FX5-SDCD module."
           }
         },
         {
@@ -1594,7 +2021,7 @@
             "width": 95,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1631,10 +2058,6 @@
             "params": {
               "line": "fx5uj"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1644,7 +2067,7 @@
             "width": 130,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1681,10 +2104,6 @@
             "params": {
               "line": "fx5uj"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1694,7 +2113,7 @@
             "width": 175,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1731,10 +2150,6 @@
             "params": {
               "line": "fx5uj"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1745,7 +2160,7 @@
             "width": 150,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1784,8 +2199,8 @@
             }
           },
           "note": {
-            "tr": "MR röle, MT transistör çıkışlıdır. D ile biten türler 24 V DC beslenir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "MR has relay, MT transistor outputs. DS and DSS types take 24 V DC. The size is an estimate, not read in a document."
+            "tr": "MR röle, MT transistör çıkışlıdır. DS ve DSS türleri 24 V DC ile beslenir.",
+            "en": "MR has relay, MT transistor outputs. DS and DSS types take 24 V DC."
           }
         },
         {
@@ -1796,7 +2211,7 @@
             "width": 220,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1833,10 +2248,6 @@
             "params": {
               "line": "fx5u"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1847,7 +2258,7 @@
             "width": 285,
             "height": 90,
             "depth": 83,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1884,10 +2295,6 @@
             "params": {
               "line": "fx5u"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1898,7 +2305,7 @@
             "width": 42.1,
             "height": 90,
             "depth": 89.1,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1936,10 +2343,6 @@
               "line": "fx5uc",
               "terminals": "connector"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1950,7 +2353,55 @@
             "width": 48.1,
             "height": 90,
             "depth": 89.1,
-            "confirmed": false
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 16
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uc",
+              "terminals": "spring"
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uc-32mr-ds-ts",
+          "name": "FX5UC-32MR/DS-TS",
+          "order_code": "FX5UC-32MR/DS-TS",
+          "size": {
+            "width": 68.2,
+            "height": 90,
+            "depth": 89.1,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1990,8 +2441,56 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
+            "tr": "Röle çıkışlıdır.",
+            "en": "It has relay outputs."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-f.fx5uc-64mt-d",
+          "name": "FX5UC-64MT/D",
+          "order_code": "FX5UC-64MT/D",
+          "size": {
+            "width": 62.2,
+            "height": 90,
+            "depth": 89.1,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "24 V DC",
+          "io": [
+            {
+              "start": "X0",
+              "count": 32
+            },
+            {
+              "start": "Y0",
+              "count": 32
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-f",
+            "params": {
+              "line": "fx5uc",
+              "terminals": "connector"
+            }
           }
         },
         {
@@ -2002,7 +2501,7 @@
             "width": 82.3,
             "height": 90,
             "depth": 89.1,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2040,10 +2539,6 @@
               "line": "fx5uc",
               "terminals": "connector"
             }
-          },
-          "note": {
-            "tr": "FX5UC-64MT/D bu ikisinin arasındadır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "FX5UC-64MT/D is between the two in width. The size is an estimate, not read in a document."
           }
         }
       ]
@@ -2197,6 +2692,26 @@
         {
           "title": "GOT2000 backup/restoration function",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        },
+        {
+          "title": "Q06HCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnHCPU_Q06HCPU_3890&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Q26UDVCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDVCPU_Q26UDVCPU_3887&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Q26UDEHCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDECPU_Q26UDEHCPU_3892&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "Q26UDHCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcq&formNm=QnUDCPU_Q26UDHCPU_3891&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "High performance QCPU, part names (third-party copy)",
+          "url": "https://manualsonline.com/manuals/mfg/mitsubishi/q02cpu.html?p=40"
         }
       ],
       "models": [
@@ -2208,7 +2723,7 @@
             "width": 245,
             "height": 98,
             "depth": 98,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2231,19 +2746,19 @@
             }
           },
           "note": {
-            "tr": "CPU, güç kaynağı ve raf tek gövdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "CPU, power supply and base are one body. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "CPU, güç kaynağı ve taban tek gövdedir. Port listesi belgeden okunmadı.",
+            "en": "CPU, power supply and base are one body. The port list was not read in a document."
           }
         },
         {
-          "id": "mitsubishi.q.q01cpu",
-          "name": "Q01CPU",
-          "order_code": "Q01CPU",
+          "id": "mitsubishi.q.q00cpu",
+          "name": "Q00CPU",
+          "order_code": "Q00CPU",
           "size": {
             "width": 27.4,
             "height": 98,
             "depth": 89.3,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2259,8 +2774,267 @@
             }
           },
           "note": {
-            "tr": "Q00CPU aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "Q00CPU has the same front. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q01cpu",
+          "name": "Q01CPU",
+          "order_code": "Q01CPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "basic"
+            }
+          },
+          "note": {
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q02cpu",
+          "name": "Q02CPU",
+          "order_code": "Q02CPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-performance",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Bu serinin USB portu olmayan tek CPU'sudur. Yalnızca RS-232 portu vardır.",
+            "en": "The only CPU of this group without a USB port. It has only the RS-232 port."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q02hcpu",
+          "name": "Q02HCPU",
+          "order_code": "Q02HCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-performance",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Program portunun altındaki DIP anahtarları ve iki ayrı kol (RUN/STOP, RESET/L.CLR) bu türe özgüdür.",
+            "en": "The DIP switches and the two separate levers (RUN/STOP and RESET/L.CLR) belong to this type."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q06hcpu",
+          "name": "Q06HCPU",
+          "order_code": "Q06HCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-performance",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Program portunun altındaki DIP anahtarları ve iki ayrı kol (RUN/STOP, RESET/L.CLR) bu türe özgüdür.",
+            "en": "The DIP switches and the two separate levers (RUN/STOP and RESET/L.CLR) belong to this type."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q12hcpu",
+          "name": "Q12HCPU",
+          "order_code": "Q12HCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-performance",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Program portunun altındaki DIP anahtarları ve iki ayrı kol (RUN/STOP, RESET/L.CLR) bu türe özgüdür.",
+            "en": "The DIP switches and the two separate levers (RUN/STOP and RESET/L.CLR) belong to this type."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q25hcpu",
+          "name": "Q25HCPU",
+          "order_code": "Q25HCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-performance",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Program portunun altındaki DIP anahtarları ve iki ayrı kol (RUN/STOP, RESET/L.CLR) bu türe özgüdür.",
+            "en": "The DIP switches and the two separate levers (RUN/STOP and RESET/L.CLR) belong to this type."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q00ucpu",
+          "name": "Q00UCPU",
+          "order_code": "Q00UCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal"
+            }
+          },
+          "note": {
+            "tr": "Bellek kartı takılmaz. Port listesi belgeden okunmadı.",
+            "en": "It takes no memory card. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q01ucpu",
+          "name": "Q01UCPU",
+          "order_code": "Q01UCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal"
+            }
+          },
+          "note": {
+            "tr": "Bellek kartı takılmaz. Port listesi belgeden okunmadı.",
+            "en": "It takes no memory card. The port list was not read in a document."
           }
         },
         {
@@ -2271,7 +3045,7 @@
             "width": 27.4,
             "height": 98,
             "depth": 89.3,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2293,8 +3067,76 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q03udcpu",
+          "name": "Q03UDCPU",
+          "order_code": "Q03UDCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q04udhcpu",
+          "name": "Q04UDHCPU",
+          "order_code": "Q04UDHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
           }
         },
         {
@@ -2305,7 +3147,7 @@
             "width": 27.4,
             "height": 98,
             "depth": 89.3,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2327,8 +3169,76 @@
             }
           },
           "note": {
-            "tr": "Q03UD ile Q26UDH arası aynı ön yüzdedir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "Q03UD to Q26UDH have the same front. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q13udhcpu",
+          "name": "Q13UDHCPU",
+          "order_code": "Q13UDHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q26udhcpu",
+          "name": "Q26UDHCPU",
+          "order_code": "Q26UDHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 89.3,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "Port listesi belgeden okunmadı.",
+            "en": "The port list was not read in a document."
           }
         },
         {
@@ -2361,8 +3271,144 @@
             }
           },
           "note": {
-            "tr": "Q04UDEH ile Q100UDEH arası aynı ön yüzde sayıldı. USB portu belgeden okunmadı.",
-            "en": "Q04UDEH to Q100UDEH are assumed to have the same front. The USB port was not read in a document."
+            "tr": "Q50UDEH ve Q100UDEH türleri de vardır. USB portu belgeden okunmadı.",
+            "en": "Q50UDEH and Q100UDEH exist too. The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q04udehcpu",
+          "name": "Q04UDEHCPU",
+          "order_code": "Q04UDEHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q06udehcpu",
+          "name": "Q06UDEHCPU",
+          "order_code": "Q06UDEHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q13udehcpu",
+          "name": "Q13UDEHCPU",
+          "order_code": "Q13UDEHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q26udehcpu",
+          "name": "Q26UDEHCPU",
+          "order_code": "Q26UDEHCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "universal",
+              "card": "memory"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
           }
         },
         {
@@ -2400,8 +3446,164 @@
             }
           },
           "note": {
-            "tr": "Q04UDV ile Q26UDV arası aynı ön yüzde sayıldı. USB portu belgeden okunmadı.",
-            "en": "Q04UDV to Q26UDV are assumed to have the same front. The USB port was not read in a document."
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q04udvcpu",
+          "name": "Q04UDVCPU",
+          "order_code": "Q04UDVCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-speed",
+              "card": "sd"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q06udvcpu",
+          "name": "Q06UDVCPU",
+          "order_code": "Q06UDVCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-speed",
+              "card": "sd"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q13udvcpu",
+          "name": "Q13UDVCPU",
+          "order_code": "Q13UDVCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-speed",
+              "card": "sd"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.q.q26udvcpu",
+          "name": "Q26UDVCPU",
+          "order_code": "Q26UDVCPU",
+          "size": {
+            "width": 27.4,
+            "height": 98,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-q",
+            "params": {
+              "form": "high-speed",
+              "card": "sd"
+            }
+          },
+          "note": {
+            "tr": "USB portu belgeden okunmadı.",
+            "en": "The USB port was not read in a document."
           }
         }
       ]
@@ -2553,6 +3755,18 @@
         {
           "title": "GOT2000 backup/restoration function",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        },
+        {
+          "title": "L06CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L06CPU_9&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "L26CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnCPU_L26CPU_11&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "L02SCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnSCPU_L02SCPU_3&lang=2&category=ex&id=spec"
         }
       ],
       "models": [
@@ -2564,7 +3778,7 @@
             "width": 70,
             "height": 90,
             "depth": 95,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2586,8 +3800,8 @@
             }
           },
           "note": {
-            "tr": "Eylül 2024'te üretimden kalktı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "Discontinued in September 2024. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Eylül 2024'te üretimi durdu. 13 mm uç kapağı ölçüye dahil değildir. Port listesi belgeden okunmadı.",
+            "en": "Discontinued in September 2024. The 13 mm end cover is not included in the size. The port list was not read in a document."
           }
         },
         {
@@ -2630,14 +3844,14 @@
           }
         },
         {
-          "id": "mitsubishi.l.l26cpu",
-          "name": "L26CPU",
-          "order_code": "L26CPU",
+          "id": "mitsubishi.l.l06cpu",
+          "name": "L06CPU",
+          "order_code": "L06CPU",
           "size": {
             "width": 70,
             "height": 90,
             "depth": 95,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2664,8 +3878,47 @@
             }
           },
           "note": {
-            "tr": "L06CPU aynı ön yüzde sayıldı. USB portu belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "L06CPU is assumed to have the same front. The USB port was not read in a document. The size is an estimate, not read in a document."
+            "tr": "L6DSPU ekran birimi isteğe bağlıdır. 13 mm uç kapağı ölçüye dahil değildir. USB portu belgeden okunmadı.",
+            "en": "The L6DSPU display unit is optional. The 13 mm end cover is not included in the size. The USB port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.l.l26cpu",
+          "name": "L26CPU",
+          "order_code": "L26CPU",
+          "size": {
+            "width": 70,
+            "height": 90,
+            "depth": 95,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-l",
+            "params": {
+              "display": true,
+              "cclink": false
+            }
+          },
+          "note": {
+            "tr": "L6DSPU ekran birimi isteğe bağlıdır. 13 mm uç kapağı ölçüye dahil değildir. USB portu belgeden okunmadı.",
+            "en": "The L6DSPU display unit is optional. The 13 mm end cover is not included in the size. The USB port was not read in a document."
           }
         },
         {
@@ -2860,6 +4113,26 @@
         {
           "title": "GOT2000 backup/restoration function",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got2000/got_solutions/case_24.html"
+        },
+        {
+          "title": "R120CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnCPU_R120CPU_3446&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "R120ENCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnENCPU_R120ENCPU_3447&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "R16PCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RnPCPU_R16PCPU_3440&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "R02CPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=RMCPU_R02CPU_3443&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "R32MTCPU specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=SSC_DG_MC_CPU1_R32MTCPU_3436&lang=2&category=ex&id=spec"
         }
       ],
       "models": [
@@ -2871,7 +4144,7 @@
             "width": 27.8,
             "height": 106,
             "depth": 110,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2894,8 +4167,80 @@
             }
           },
           "note": {
-            "tr": "R01CPU ve R02CPU bu ön yüze benzer; SD yuvası farkı ve portlar doğrulanmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "R01CPU and R02CPU look similar; the SD slot difference and the ports are not confirmed. The size is an estimate, not read in a document."
+            "tr": "SD kart yuvası yoktur.",
+            "en": "It has no SD card slot."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r01cpu",
+          "name": "R01CPU",
+          "order_code": "R01CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r02cpu",
+          "name": "R02CPU",
+          "order_code": "R02CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
           }
         },
         {
@@ -2932,10 +4277,150 @@
               "network": false,
               "sd": true
             }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r08cpu",
+          "name": "R08CPU",
+          "order_code": "R08CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
           },
-          "note": {
-            "tr": "R08, R16, R32 ve R120CPU aynı ön yüzde sayıldı.",
-            "en": "R08, R16, R32 and R120CPU are assumed to have the same front."
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r16cpu",
+          "name": "R16CPU",
+          "order_code": "R16CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r32cpu",
+          "name": "R32CPU",
+          "order_code": "R32CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r120cpu",
+          "name": "R120CPU",
+          "order_code": "R120CPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": false,
+              "sd": true
+            }
           }
         },
         {
@@ -2984,6 +4469,186 @@
           }
         },
         {
+          "id": "mitsubishi.iq-r.r08encpu",
+          "name": "R08ENCPU",
+          "order_code": "R08ENCPU",
+          "size": {
+            "width": 56,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": true,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Ağ bölümünde iki gigabit CC-Link IE portu vardır.",
+            "en": "The network part has two gigabit CC-Link IE ports."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r16encpu",
+          "name": "R16ENCPU",
+          "order_code": "R16ENCPU",
+          "size": {
+            "width": 56,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": true,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Ağ bölümünde iki gigabit CC-Link IE portu vardır.",
+            "en": "The network part has two gigabit CC-Link IE ports."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r32encpu",
+          "name": "R32ENCPU",
+          "order_code": "R32ENCPU",
+          "size": {
+            "width": 56,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": true,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Ağ bölümünde iki gigabit CC-Link IE portu vardır.",
+            "en": "The network part has two gigabit CC-Link IE ports."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r120encpu",
+          "name": "R120ENCPU",
+          "order_code": "R120ENCPU",
+          "size": {
+            "width": 56,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "general",
+              "network": true,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Ağ bölümünde iki gigabit CC-Link IE portu vardır.",
+            "en": "The network part has two gigabit CC-Link IE ports."
+          }
+        },
+        {
           "id": "mitsubishi.iq-r.r08pcpu",
           "name": "R08PCPU",
           "order_code": "R08PCPU",
@@ -2991,7 +4656,7 @@
             "width": 27.8,
             "height": 106,
             "depth": 110,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -3019,8 +4684,128 @@
             }
           },
           "note": {
-            "tr": "Süreç CPU'su. R120PCPU'ya kadar aynı ön yüzde sayıldı. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Process CPU. Types up to R120PCPU are assumed to have the same front. The port list was not read in a document. The size is an estimate, not read in a document."
+            "tr": "Proses CPU'sudur. Ethernet portu belgeden okunmadı.",
+            "en": "Process CPU. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r16pcpu",
+          "name": "R16PCPU",
+          "order_code": "R16PCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "process",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Proses CPU'sudur. Ethernet portu belgeden okunmadı.",
+            "en": "Process CPU. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r32pcpu",
+          "name": "R32PCPU",
+          "order_code": "R32PCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "process",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Proses CPU'sudur. Ethernet portu belgeden okunmadı.",
+            "en": "Process CPU. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r120pcpu",
+          "name": "R120PCPU",
+          "order_code": "R120PCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "process",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Proses CPU'sudur. Ethernet portu belgeden okunmadı.",
+            "en": "Process CPU. The Ethernet port was not read in a document."
           }
         },
         {
@@ -3050,6 +4835,7 @@
               "label": ""
             }
           ],
+          "failsafe": true,
           "drawing": {
             "template": "mitsubishi-iq-r",
             "params": {
@@ -3059,8 +4845,131 @@
             }
           },
           "note": {
-            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The port list was not read in a document. The size is an estimate, not read in a document."
+            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Ethernet portu belgeden okunmadı.",
+            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The safety program is not written remotely; an authorised person does it with the vendor tool. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r16sfcpu-set",
+          "name": "R16SFCPU-SET",
+          "order_code": "R16SFCPU-SET",
+          "size": {
+            "width": 55.6,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "safety",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Ethernet portu belgeden okunmadı.",
+            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The safety program is not written remotely; an authorised person does it with the vendor tool. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r32sfcpu-set",
+          "name": "R32SFCPU-SET",
+          "order_code": "R32SFCPU-SET",
+          "size": {
+            "width": 55.6,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "safety",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Ethernet portu belgeden okunmadı.",
+            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The safety program is not written remotely; an authorised person does it with the vendor tool. The Ethernet port was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r120sfcpu-set",
+          "name": "R120SFCPU-SET",
+          "order_code": "R120SFCPU-SET",
+          "size": {
+            "width": 55.6,
+            "height": 106,
+            "depth": 110,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "failsafe": true,
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "safety",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Güvenlik CPU'su ve güvenlik işlev modülü birlikte satılır; genişlik iki modülün toplamıdır. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Ethernet portu belgeden okunmadı.",
+            "en": "The safety CPU and the safety function module are sold together; the width is the sum of both modules. The safety program is not written remotely; an authorised person does it with the vendor tool. The Ethernet port was not read in a document."
           }
         },
         {
@@ -3095,6 +5004,74 @@
           "note": {
             "tr": "Hareket CPU'su. SSCNET III/H fiber portları listede yer almaz. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
             "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document. The size is an estimate, not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r32mtcpu",
+          "name": "R32MTCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "motion",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Hareket CPU'sudur. SSCNET III/H optik portları listede yoktur. Port listesi belgeden okunmadı.",
+            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document."
+          }
+        },
+        {
+          "id": "mitsubishi.iq-r.r64mtcpu",
+          "name": "R64MTCPU",
+          "size": {
+            "width": 27.8,
+            "height": 106,
+            "depth": 110,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "mitsubishi-iq-r",
+            "params": {
+              "kind": "motion",
+              "network": false,
+              "sd": true
+            }
+          },
+          "note": {
+            "tr": "Hareket CPU'sudur. SSCNET III/H optik portları listede yoktur. Port listesi belgeden okunmadı.",
+            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document."
           }
         }
       ]
@@ -3547,6 +5524,7 @@
           "digital_inputs": 16,
           "digital_outputs": 16,
           "supply": "24 V DC",
+          "failsafe": true,
           "drawing": {
             "template": "mitsubishi-mx-f",
             "params": {
@@ -3555,8 +5533,8 @@
             }
           },
           "note": {
-            "tr": "Güvenlik işlevli tür, 6 MB güvenlik belleği. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Type with safety functions, 6 MB safety memory. The port list was not read in a document. The size is an estimate, not read in a document."
+            "tr": "Güvenlik işlevli tür, 6 MB güvenlik belleği. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Type with safety functions, 6 MB safety memory. The safety program is not written remotely; an authorised person does it with the vendor tool. The port list was not read in a document. The size is an estimate, not read in a document."
           }
         }
       ]
@@ -3587,7 +5565,7 @@
           }
         }
       ],
-      "driver": "ftp",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -3603,8 +5581,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir ağ portu denetlenir.",
-            "en": "Only an open network port is checked."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {
@@ -4461,6 +6439,54 @@
         {
           "title": "Function list comparing GOT2000 and GOT SIMPLE models",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/functions_list.html"
+        },
+        {
+          "title": "GT2715-XTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT27_GT2715-XTBA_78&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2710-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT27_GT2710-VTBA_86&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2708-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT27_GT2708-VTBA_92&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2705-VTBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT27_GT2705-VTBD_94&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2512-STBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT25_GT2512-STBA_76&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2510-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT25_GT2510-VTBA_80&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2508-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT25_GT2508-VTBA_86&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2505-VTBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT25_GT2505-VTBD_92&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2310-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT23_GT2310-VTBA_35&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2308-VTBA specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT23_GT2308-VTBA_37&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2104-RTBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT21_GT2104-RTBD_47&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GT2103-PMBD specifications",
+          "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT21_GT2103-PMBD_48&lang=2&category=ex&id=spec"
         }
       ],
       "models": [
@@ -4472,7 +6498,7 @@
             "width": 397,
             "height": 300,
             "depth": 60,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 15,
@@ -4522,8 +6548,8 @@
             }
           },
           "note": {
-            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. Portlar GT2712 belgesinden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "BA types take 100-240 V AC, BD types 24 V DC. The ports are taken from the GT2712 document. The size is an estimate, not read in a document."
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
           }
         },
         {
@@ -4584,8 +6610,70 @@
             }
           },
           "note": {
-            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. GT2512-STBA benzer ön yüzdedir.",
-            "en": "BA types take 100-240 V AC, BD types 24 V DC. GT2512-STBA has a similar front."
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2710-vtba",
+          "name": "GT2710-VTBA",
+          "order_code": "GT2710-VTBA",
+          "size": {
+            "width": 303,
+            "height": 218,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
           }
         },
         {
@@ -4596,7 +6684,7 @@
             "width": 241,
             "height": 194,
             "depth": 52,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 8.4,
@@ -4646,8 +6734,372 @@
             }
           },
           "note": {
-            "tr": "BA türü 100-240 V AC, BD türü 24 V DC beslenir. 10,4 inç GT2710 bu iki boy arasındadır. Portlar GT2712 belgesinden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "BA types take 100-240 V AC, BD types 24 V DC. The 10.4 inch GT2710 is between the two sizes. The ports are taken from the GT2712 document. The size is an estimate, not read in a document."
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2708-vtba",
+          "name": "GT2708-VTBA",
+          "order_code": "GT2708-VTBA",
+          "size": {
+            "width": 241,
+            "height": 194,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2705-vtbd",
+          "name": "GT2705-VTBD",
+          "order_code": "GT2705-VTBD",
+          "size": {
+            "width": 167,
+            "height": 139,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt27",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2512-stba",
+          "name": "GT2512-STBA",
+          "order_code": "GT2512-STBA",
+          "size": {
+            "width": 316,
+            "height": 246,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 800,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2510-vtba",
+          "name": "GT2510-VTBA",
+          "order_code": "GT2510-VTBA",
+          "size": {
+            "width": 303,
+            "height": 218,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2508-vtba",
+          "name": "GT2508-VTBA",
+          "order_code": "GT2508-VTBA",
+          "size": {
+            "width": 241,
+            "height": 194,
+            "depth": 52,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2505-vtbd",
+          "name": "GT2505-VTBD",
+          "order_code": "GT2505-VTBD",
+          "size": {
+            "width": 164,
+            "height": 139,
+            "depth": 53.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt25",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": true
+            }
           }
         },
         {
@@ -4849,9 +7301,9 @@
           "order_code": "GT2310-VTBA",
           "size": {
             "width": 303,
-            "height": 214,
+            "height": 218,
             "depth": 56,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 10.4,
@@ -4875,6 +7327,11 @@
               "label": ""
             },
             {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "usb_mini",
               "count": 1,
               "label": ""
@@ -4892,12 +7349,74 @@
               "series": "gt23",
               "wide": false,
               "human_sensor": false,
-              "front_usb": true
+              "front_usb": false
             }
           },
           "note": {
-            "tr": "8,4 inç GT2308 daha küçüktür. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The 8.4 inch GT2308 is smaller. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
+          }
+        },
+        {
+          "id": "mitsubishi.got2000.gt2308-vtba",
+          "name": "GT2308-VTBA",
+          "order_code": "GT2308-VTBA",
+          "size": {
+            "width": 241,
+            "height": 194,
+            "depth": 56,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 8.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "mitsubishi-got2000",
+            "params": {
+              "series": "gt23",
+              "wide": false,
+              "human_sensor": false,
+              "front_usb": false
+            }
+          },
+          "note": {
+            "tr": "Sonu BA olan 100-240 V AC, BD olan 24 V DC ile beslenir.",
+            "en": "BA types take 100-240 V AC, BD types 24 V DC."
           }
         },
         {
@@ -4965,8 +7484,8 @@
           "size": {
             "width": 128,
             "height": 102,
-            "depth": 32,
-            "confirmed": false
+            "depth": 40,
+            "confirmed": true
           },
           "screen": {
             "inches": 4.3,
@@ -4980,12 +7499,22 @@
               "label": ""
             },
             {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "rs422",
               "count": 1,
               "label": ""
             },
             {
               "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
               "count": 1,
               "label": ""
             }
@@ -4999,10 +7528,6 @@
               "human_sensor": false,
               "front_usb": false
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
           }
         },
         {
@@ -5013,7 +7538,7 @@
             "width": 113,
             "height": 74,
             "depth": 32,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 3.8,
@@ -5035,6 +7560,11 @@
               "kind": "usb_mini",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "supply": "24 V DC",
@@ -5049,8 +7579,8 @@
             }
           },
           "note": {
-            "tr": "PMBDS, PMBDS2 ve PMBLS türlerinin seri portları farklıdır. PMBLS 5 V DC beslenir. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "PMBDS, PMBDS2 and PMBLS have other serial ports. PMBLS takes 5 V DC. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "PMBDS, PMBDS2 ve PMBLS türlerinin seri portları farklıdır. PMBLS 5 V DC ile beslenir.",
+            "en": "PMBDS, PMBDS2 and PMBLS have other serial ports. PMBLS takes 5 V DC."
           }
         }
       ]
@@ -5076,7 +7606,7 @@
           }
         }
       ],
-      "driver": "ftp",
+      "driver": "ping",
       "capabilities": [
         {
           "function": "identify",
@@ -5092,8 +7622,8 @@
           "access": "automatic",
           "evidence": "unverified",
           "note": {
-            "tr": "Yalnızca açık bir ağ portu denetlenir.",
-            "en": "Only an open network port is checked."
+            "tr": "Yalnızca cihazın ağda yanıt verdiğine bakılır; projenin çalıştığını göstermez.",
+            "en": "Only checks that the device answers on the network. It does not show that the project is running."
           }
         },
         {

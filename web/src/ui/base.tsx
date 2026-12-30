@@ -664,6 +664,9 @@ export function ErrorNote({ error, onRetry }: { error: unknown; onRetry?: () => 
         {error instanceof ApiError && error.code.startsWith('device_') && (
           <DriverSays kind={error.code.slice(7)} words={error.detail} />
         )}
+        {error instanceof ApiError && error.code === 'data_not_ready' && (
+          <DriverSays kind="precondition" words={error.detail} />
+        )}
       </p>
       {onRetry && (
         <Button

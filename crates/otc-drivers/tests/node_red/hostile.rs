@@ -211,6 +211,10 @@ async fn names_from_the_runtime_cannot_play_tricks() {
     sim.device
         .with(|r| r.edit("d100000000000003", "type", kind));
     let report = NodeRedDriver.health(&ep).await.unwrap();
-    let text = &find(&report, "nodered.missing_types").text.en;
+    let [found] = &report.diagnostics[..] else {
+        panic!("{:?}", codes(&report));
+    };
+    assert!(found.code.starts_with("nodered.missing_types.abx"));
+    let text = &found.text.en;
     assert!(text.contains("abx") && text.len() < 300, "{text}");
 }

@@ -136,6 +136,10 @@
         {
           "title": "TIA Portal V20 help: performance features, Basic Panel",
           "url": "https://docs.tia.siemens.cloud/r/en-us/v20/performance-features-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/performance-features-of-the-devices-basic-panels-panels-comfort-panels-rt-advanced-rt-professional/basic-panel-basic-panels"
+        },
+        {
+          "title": "Siemens data sheet by order code, e.g. 6AV6647-0AE11-3AX0",
+          "url": "https://mall.industry.siemens.com/teddatasheet/?format=pdf&mlfbs=6AV6647-0AE11-3AX0&language=en&caller=SIOS"
         }
       ],
       "models": [
@@ -214,6 +218,7 @@
         {
           "id": "siemens.basic-panels-1.ktp400-mono-pn",
           "name": "KTP400 Basic mono PN",
+          "order_code": "6AV6647-0AA11-3AX0",
           "size": {
             "width": 140,
             "height": 116,
@@ -245,6 +250,7 @@
         {
           "id": "siemens.basic-panels-1.ktp400-color-pn",
           "name": "KTP400 Basic color PN",
+          "order_code": "6AV6647-0AK11-3AX0",
           "size": {
             "width": 141,
             "height": 116,
@@ -274,8 +280,9 @@
           }
         },
         {
-          "id": "siemens.basic-panels-1.ktp600-pn",
-          "name": "KTP600 Basic color PN",
+          "id": "siemens.basic-panels-1.ktp600-mono-pn",
+          "name": "KTP600 Basic mono PN",
+          "order_code": "6AV6647-0AB11-3AX0",
           "size": {
             "width": 214,
             "height": 158,
@@ -304,13 +311,118 @@
             }
           },
           "note": {
-            "tr": "Tek renkli PN ve renkli DP tipinin önyüzü aynıdır. DP tipinde RJ45 yerine 9 uçlu Sub-D vardır.",
-            "en": "The mono PN and the color DP type have the same front. The DP type has a 9-pin Sub-D instead of RJ45."
+            "tr": "Ekran tek renklidir, 4 gri tonu vardır.",
+            "en": "The screen is monochrome with 4 shades of grey."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp600-dp",
+          "name": "KTP600 Basic color DP",
+          "order_code": "6AV6647-0AC11-3AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 6,
+              "layout": "ktp600"
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu yoktur; PROFIBUS DP veya MPI ile bağlanır. Bu yüzden ağ üzerinden erişilemez.",
+            "en": "It has no Ethernet port; it connects over PROFIBUS DP or MPI, so it cannot be reached over the network."
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp600-pn",
+          "name": "KTP600 Basic color PN",
+          "order_code": "6AV6647-0AD11-3AX0",
+          "size": {
+            "width": 214,
+            "height": 158,
+            "depth": 44,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 5.7,
+            "px_width": 320,
+            "px_height": 240
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 6,
+              "layout": "ktp600"
+            }
+          }
+        },
+        {
+          "id": "siemens.basic-panels-1.ktp1000-dp",
+          "name": "KTP1000 Basic color DP",
+          "order_code": "6AV6647-0AE11-3AX0",
+          "size": {
+            "width": 335,
+            "height": 275,
+            "depth": 60,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.4,
+            "px_width": 640,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "profibus",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-basic-panels-1",
+            "params": {
+              "touch": true,
+              "f_keys": 8,
+              "layout": "ktp1000"
+            }
+          },
+          "note": {
+            "tr": "Ethernet portu yoktur; PROFIBUS DP veya MPI ile bağlanır. Bu yüzden ağ üzerinden erişilemez.",
+            "en": "It has no Ethernet port; it connects over PROFIBUS DP or MPI, so it cannot be reached over the network."
           }
         },
         {
           "id": "siemens.basic-panels-1.ktp1000-pn",
           "name": "KTP1000 Basic color PN",
+          "order_code": "6AV6647-0AF11-3AX0",
           "size": {
             "width": 335,
             "height": 275,
@@ -337,15 +449,12 @@
               "f_keys": 8,
               "layout": "ktp1000"
             }
-          },
-          "note": {
-            "tr": "DP tipinin önyüzü aynıdır; RJ45 yerine 9 uçlu Sub-D vardır.",
-            "en": "The DP type has the same front; it has a 9-pin Sub-D instead of RJ45."
           }
         },
         {
           "id": "siemens.basic-panels-1.tp1500-pn",
           "name": "TP1500 Basic color PN",
+          "order_code": "6AV6647-0AG11-3AX0",
           "size": {
             "width": 400,
             "height": 310,
@@ -1792,7 +1901,7 @@
       "class": "hmi",
       "lifecycle": "unknown",
       "summary": {
-        "tr": "Dış ortam için Comfort panel. Önyüz boyalı alüminyumdur; ışık algılayıcısı ve cam dokunmatik ekranı vardır.",
+        "tr": "Dış ortam için Comfort panel. Önyüz boyalı alüminyumdur; ışık sensörü ve cam dokunmatik ekranı vardır.",
         "en": "Comfort Panel for outdoor use. The front is powder-coated aluminium with a light sensor and a glass touch screen."
       },
       "tools": [
@@ -4142,6 +4251,221 @@
           "note": {
             "tr": "16 giriş ve giriş veya çıkış olarak ayarlanan 16 uç. Ayrıca 4 güvenli giriş vardır.",
             "en": "16 inputs plus 16 points set as input or output. There are 4 fail-safe inputs as well."
+          }
+        }
+      ]
+    },
+    {
+      "id": "siemens.panels-70",
+      "name": "OP 73 / OP 77",
+      "class": "hmi",
+      "lifecycle": "legacy",
+      "summary": {
+        "tr": "Eski küçük tuşlu paneller: 3 ve 4,3 inç tek renk ekran. Ethernet portu yoktur.",
+        "en": "Old small key panels with a 3 or 4.3 inch monochrome screen. There is no Ethernet port."
+      },
+      "tools": [
+        "WinCC flexible"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "PROFIBUS DP / MPI"
+        },
+        {
+          "name": "S7"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Panelin Ethernet portu yoktur; model elle seçilir.",
+            "en": "The panel has no Ethernet port; pick the model by hand."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir ağ yolu yok.",
+            "en": "There is no confirmed network path."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Proje değişikliğini ucuza algılayan bir yol bulunmadı.",
+            "en": "No cheap way to detect a project change was found."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Düzenlenebilir proje panelden geri alınamaz varsayılır; kaynak proje arşivden gelmelidir.",
+            "en": "The editable project is assumed not to be recoverable from the panel; it has to come from the archive."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "Proje mühendislik yazılımından aktarılır. Aktarım sırasında çalışan ekran kapanır.",
+            "en": "The project is transferred from the engineering software. The running screen closes during the transfer."
+          }
+        },
+        {
+          "function": "image",
+          "access": "assisted",
+          "evidence": "documented",
+          "requires_stop": true,
+          "note": {
+            "tr": "ProSave ile tam yedek (.psb) alınır. Yalnızca aynı tip panele geri yüklenir ve projeye çevrilemez. Panel yeniden başlar.",
+            "en": "ProSave makes a complete backup (.psb). It restores only to the same panel type and cannot be turned into a project. The panel restarts."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Doğrulanmış bir uzaktan ekran yolu bulunmadı.",
+            "en": "No confirmed way to view the screen remotely was found."
+          }
+        }
+      ],
+      "project_files": [
+        "hmi",
+        "psb"
+      ],
+      "screen": {
+        "method": "none",
+        "evidence": "unverified",
+        "note": {
+          "tr": "Ethernet portu yoktur.",
+          "en": "There is no Ethernet port."
+        }
+      },
+      "sources": [
+        {
+          "title": "OP 73, OP 77A, OP 77B (WinCC flexible), Betriebsanleitung, 09/2007 (distributor copy)",
+          "url": "https://media.distrelec.com/Web/Downloads/e-/de/rkba_op7xx_de_de-DE.pdf"
+        },
+        {
+          "title": "OP 77B data sheet 6AV6641-0CA01-0AX1 (distributor copy)",
+          "url": "https://www.all4sps.com/mediafiles/Sonstiges/6AV6641-0CA01-0AX1.pdf"
+        }
+      ],
+      "models": [
+        {
+          "id": "siemens.panels-70.op73",
+          "name": "OP 73",
+          "order_code": "6AV6641-0AA11-0AX0",
+          "size": {
+            "width": 153,
+            "height": 83,
+            "depth": 28,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 3,
+            "px_width": 160,
+            "px_height": 48
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "IF 1B"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-70",
+            "params": {}
+          }
+        },
+        {
+          "id": "siemens.panels-70.op77a",
+          "name": "OP 77A",
+          "order_code": "6AV6641-0BA11-0AX1",
+          "size": {
+            "width": 150,
+            "height": 186,
+            "depth": 38.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 160,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "IF 1B"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-70",
+            "params": {}
+          },
+          "note": {
+            "tr": "Yandaki açıklık bellek kartı yuvası değildir.",
+            "en": "The opening at the side is not a memory card slot."
+          }
+        },
+        {
+          "id": "siemens.panels-70.op77b",
+          "name": "OP 77B",
+          "order_code": "6AV6641-0CA01-0AX1",
+          "size": {
+            "width": 150,
+            "height": 186,
+            "depth": 38.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 160,
+            "px_height": 64
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "IF 1B"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "IF 1A"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "siemens-panels-70",
+            "params": {}
+          },
+          "note": {
+            "tr": "IF 1B, RS-422 veya RS-485 olarak ayarlanır. Yanda MMC kart yuvası vardır. USB portu ana taraftır (yazıcı içindir); bilgisayara özel host-to-host kablosuyla bağlanır.",
+            "en": "IF 1B is set to RS-422 or RS-485. There is an MMC card slot at the side. The USB port is a host port (for a printer); a PC needs a special host-to-host cable."
           }
         }
       ]

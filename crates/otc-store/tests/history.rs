@@ -392,6 +392,10 @@ fn a_board_keeps_its_address_and_its_job_numbers_only_grow() {
         c.execute("UPDATE board SET load_number = 9000000000", [])?;
         assert_eq!(next_load_number(c, d)?, 9_000_000_001);
         assert_eq!(next_load_number(c, d)?, 9_000_000_002);
+        c.execute("UPDATE board SET load_number = ?1", [(1_i64 << 53) - 2])?;
+        assert_eq!(next_load_number(c, d)?, (1 << 53) - 1);
+        let over = next_load_number(c, d);
+        assert!(matches!(over, Err(StoreError::Invalid(_))), "{over:?}");
         Ok(())
     })
     .unwrap();
@@ -412,7 +416,9 @@ fn a_load_of_our_own_is_no_foreign_change() {
         assert!(note_look(c, d, &print("b"))?.is_some(), "a foreign one");
         assert!(backup_state(c, d)?.changed_at.is_some());
         expect_new_program(c, d)?;
-        assert_eq!(backup_state(c, d)?.changed_at, None);
+        let state = backup_state(c, d)?;
+        assert_eq!(state.changed_at, None);
+        assert_eq!(state.checked_at, None, "the next look is due at once");
         assert!(note_look(c, d, &print("c"))?.is_none(), "our own");
         assert!(note_look(c, d, &print("a"))?.is_some());
         Ok(())

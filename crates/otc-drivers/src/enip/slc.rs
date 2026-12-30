@@ -19,7 +19,11 @@ pub struct Diagnosis {
     /// How the processor makes this number is not described.
     pub program_id: Option<u16>,
     pub findings: Vec<Diagnostic>,
+    /// Whether the answer had the byte with the state of the file directory.
+    pub tells_directory: bool,
 }
+
+pub const BAD_DIRECTORY: &str = "06/03 24/0";
 
 impl Diagnosis {
     /// Refuses other layouts, because the files are only read from a processor that has
@@ -35,13 +39,12 @@ impl Diagnosis {
         if TELLS_EDITS.contains(&kind) {
             findings.extend(edits(d.u8_at(0)?));
         }
-        if DESCRIBED.contains(&kind)
-            && let Some(last) = d.get(23)
-        {
+        let last = d.get(23).filter(|_| DESCRIBED.contains(&kind));
+        if let Some(last) = last {
             if last & 1 == 1 {
                 findings.push(finding(
                     Fault,
-                    "06/03 24/0",
+                    BAD_DIRECTORY,
                     "Programın dosya dizini bozuk",
                     "The file directory of the program is corrupted",
                 ));
@@ -60,6 +63,7 @@ impl Diagnosis {
             processor: d.get(5..16).and_then(text),
             program_id: d.le16(20).ok(),
             findings,
+            tells_directory: last.is_some(),
         })
     }
 }

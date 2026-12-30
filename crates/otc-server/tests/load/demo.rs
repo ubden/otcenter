@@ -23,15 +23,10 @@ async fn the_demo_plant_can_be_loaded() {
     let next = versions.as_array().unwrap().iter();
     let next = next.clone().find(|v| v["number"] == 2).unwrap()["id"].clone();
     let look = format!("{base}/load?version={}", next.as_str().unwrap());
-    let closed = s.get(&look).await.body;
-    assert_eq!(closed["doubts"][0]["code"], "load_network_off", "{closed}");
-
-    let port = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-    let access = json!({ "enabled": true, "port": port.local_addr().unwrap().port(), "address": "127.0.0.1" });
-    drop(port);
-    s.send("PUT", "/network", access).await;
-    s.wait("/network", |n| n["running"] == true).await;
+    // Nobody has to open the server to the network for a board that is not real.
     s.wait(&look, |l| l["doubts"] == json!([])).await;
+    let network = s.get("/network").await.body;
+    assert_eq!(network["access"]["enabled"], false, "{network}");
 
     let act = async |action: &str| {
         let path = format!("/demo/{}", board["host"].as_str().unwrap());
@@ -58,6 +53,12 @@ async fn the_demo_plant_can_be_loaded() {
     s.wait(&look, |l| l["doubts"] == json!([])).await;
     assert_eq!(load().await["end"], "done");
     assert_eq!(s.get(&running).await.body["number"], 2);
+    // A program that comes from somewhere else is noticed again soon after the load.
+    let watched = |all: &Value| {
+        let mut all = all.as_array().unwrap().iter();
+        all.any(|b| b["device_id"] == board["id"] && b["is_watched"] == true)
+    };
+    s.wait("/backups", watched).await;
 
     // The virtual board keeps its program over a restart of the server, as a real one does.
     let again = Server::start_in(s.dir.clone(), no_cards()).await;

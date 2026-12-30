@@ -2,11 +2,21 @@ import { Printer } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { useI18n } from '../../i18n'
 import { Button, CopyButton } from '../../ui/base'
+import { Mark } from '../../ui/device'
 import { DISPLAY } from '../../ui/stage'
 
 /** The one moment at which the code can be seen. */
-export function Recovery({ code, onDone }: { code: string; onDone: () => void }) {
-  const { t } = useI18n()
+export function Recovery({
+  code,
+  copy,
+  onDone,
+}: {
+  code: string
+  /** What came of the second copy, when one was wanted. */
+  copy?: { error: unknown }
+  onDone: () => void
+}) {
+  const { t, error } = useI18n()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     // The button that led here is gone. A screen reader goes on with what must not be missed.
@@ -29,6 +39,15 @@ export function Recovery({ code, onDone }: { code: string; onDone: () => void })
         </Button>
         <CopyButton text={code} />
       </div>
+      {copy && (
+        <div className="mt-6 flex gap-2.5 rounded-xl bg-raised px-4 py-3 text-[13px]">
+          <Mark c={copy.error ? 'warning' : 'ok'} size={16} className="mt-px" />
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <p className="font-medium">{t(copy.error ? 'setup_copy_failed' : 'setup_copy_done')}</p>
+            <p className="text-ink-2">{copy.error ? error(copy.error) : t('setup_copy_done_p')}</p>
+          </div>
+        </div>
+      )}
       <dl className="mt-7 divide-y divide-line border-y border-line text-[13px] [&_dd]:text-ink-2 [&_dt]:font-medium [&>div]:py-3">
         <div>
           <dt>{t('recovery_when_h')}</dt>

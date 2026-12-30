@@ -179,6 +179,9 @@ async fn one_cause_is_reported_once() {
         codes(&ep).await,
         [(Severity::Fault, "STATUS1 bit 2".to_string())]
     );
+    // Had one of the other two places been told before, it would still stand.
+    let h = FatekDriver.health(&ep).await.unwrap();
+    assert_eq!(h.unjudged, ["R4139 bit 2", "R4049 = 3"]);
 }
 
 #[tokio::test]
@@ -289,6 +292,20 @@ async fn a_plc_without_the_special_registers_still_tells_its_mode() {
     let h = FatekDriver.health(&ep).await.unwrap();
     assert_eq!((h.condition, h.mode), (Condition::Ok, RunMode::Run));
     assert_eq!(h.metrics, []);
+    // What only they tell is not over because they were refused.
+    for code in ["R4139 bit 10", "R4049 = 1", "R4049 = 10", "M1912", "M1913"] {
+        assert!(h.leaves_open(code), "{code}");
+    }
+    assert!(!h.leaves_open("STATUS1 bit 2"));
+
+    let (sim, m) = m_series().await;
+    sim.device.set_register(35360, 1 << 9);
+    assert_eq!(codes(&m).await[0].1, "R35360 bit 9");
+    sim.device.state.lock().unwrap().r.truncate(35360);
+    let h = FatekDriver.health(&m).await.unwrap();
+    assert_eq!(h.diagnostics, []);
+    assert!(h.leaves_open("R35360 bit 9") && h.leaves_open("CPU_STATUS bit 15"));
+
     let named = ep.with_option("series", "fbs");
     let id = FatekDriver.identify(&named).await.unwrap();
     assert_eq!((id.model, id.extra.get("model_code")), (None, None));

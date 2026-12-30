@@ -1,4 +1,4 @@
-import { type MouseEvent, useMemo, useRef, useState } from 'react'
+import { type MouseEvent, memo, useMemo, useRef, useState } from 'react'
 import type { Stream } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { cx } from '../../../ui/base'
@@ -21,12 +21,14 @@ const REACH = 40
 /** Taller for more changed files; ten times as many add the same again. */
 const stem = (m: Moment) => (m.nature === 'first' ? 16 : 14 + Math.min(24, 12 * Math.log10(m.v.changes.total + 0.6)))
 
+const weight = (m: Moment) => (m.v.approved_by ? 100 : stem(m))
+
 /**
  * The life of the program at its true pace: quiet months are long, a day of commissioning is
  * a dense group. Pressing a version goes to it in the story below, which holds the same for
  * the keyboard.
  */
-export function LifeStrip({
+export const LifeStrip = memo(function LifeStrip({
   moments,
   streams,
   chosen,
@@ -41,7 +43,8 @@ export function LifeStrip({
   const box = useRef<HTMLDivElement>(null)
   const width = useWidth(box)
   const [over, setOver] = useState<Moment>()
-  const now = Date.now()
+  // Moves on once a minute, or every step of the pointer would shift and draw all points.
+  const now = Math.ceil(Date.now() / 60_000) * 60_000
   const from = moments.at(-1)?.v.at ?? now
   const x = (at: number) => SIDE + ((at - from) / Math.max(1, now - from)) * (width - 2 * SIDE - 34)
   const lane = LANE + (streams.length > 1 ? NAME : 0)
@@ -49,11 +52,21 @@ export function LifeStrip({
   const height = streams.length * lane + AXIS
   const dense = moments.length > width / 14
 
-  /** Which numbers can be written without touching each other: approved ones first, then newer ones. */
-  const labelled = useMemo(() => {
+  /**
+   * Which points and numbers there is room for. Of versions on the same pixel only one could be seen:
+   * an approved one, or else the largest change. Numbers must not touch: approved ones first, then newer ones.
+   */
+  const { drawn, labelled } = useMemo(() => {
+    const drawn = new Set<string>()
     const out = new Set<string>()
     for (const s of streams) {
       const line = moments.filter((m) => m.v.stream === s)
+      const best = new Map<number, Moment>()
+      for (const m of line) {
+        const other = best.get(Math.round(x(m.v.at)))
+        if (!other || weight(m) > weight(other)) best.set(Math.round(x(m.v.at)), m)
+      }
+      for (const m of best.values()) drawn.add(m.v.id)
       const wanted = line.filter((m, i) => {
         const near = [line[i - 1], line[i + 1]].some((n) => n && Math.abs(x(n.v.at) - x(m.v.at)) <= CROWD)
         return !dense || !near || i === 0 || m.v.approved_by
@@ -66,7 +79,7 @@ export function LifeStrip({
         out.add(m.v.id)
       }
     }
-    return out
+    return { drawn, labelled: out }
   }, [moments, streams, width])
 
   const find = (e: MouseEvent) => {
@@ -130,6 +143,7 @@ export function LifeStrip({
                 {line.toReversed().map((m) => {
                   const on = chosen.includes(m.v.id) || over === m
                   const label = on || labelled.has(m.v.id)
+                  if (!label && !drawn.has(m.v.id)) return null
                   return <Point key={m.v.id} m={m} x={x(m.v.at)} y={y} label={label} on={on} small={dense} />
                 })}
               </g>
@@ -157,9 +171,9 @@ export function LifeStrip({
       )}
     </div>
   )
-}
+})
 
-function Point({
+const Point = memo(function Point({
   m,
   x,
   y,
@@ -213,4 +227,4 @@ function Point({
       )}
     </g>
   )
-}
+})

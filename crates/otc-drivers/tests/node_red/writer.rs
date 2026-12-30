@@ -22,6 +22,7 @@ fn permit() -> MaintenancePermit {
         safety_acknowledged: true,
         current_state_saved: true,
         identity_matches: true,
+        no_safety_program: true,
     })
     .unwrap()
 }

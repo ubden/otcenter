@@ -1,9 +1,11 @@
 use axum::{
     Json,
-    extract::{Path, Query, State},
+    extract::{Query, State},
     http::StatusCode,
 };
-use otc_store::{AuditEntry, Event, acknowledge_event, audit_entries, verify_audit};
+use otc_store::{
+    AuditEntry, EventPage, acknowledge_events, audit_entries, event_page, verify_audit,
+};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -24,12 +26,10 @@ pub async fn list(
     State(app): State<App>,
     _: Viewer,
     Query(p): Query<Page>,
-) -> ApiResult<Json<Vec<Event>>> {
+) -> ApiResult<Json<EventPage>> {
     Ok(Json(
         app.db
-            .run(move |c| {
-                otc_store::events(c, p.device.as_deref(), p.before, p.limit.unwrap_or(100))
-            })
+            .run(move |c| event_page(c, p.device.as_deref(), p.before, p.limit.unwrap_or(100)))
             .await?,
     ))
 }
@@ -37,10 +37,10 @@ pub async fn list(
 pub async fn acknowledge(
     State(app): State<App>,
     Operator(me): Operator,
-    Path(id): Path<i64>,
+    Json(ids): Json<Vec<i64>>,
 ) -> ApiResult<StatusCode> {
     app.db
-        .run(move |c| acknowledge_event(c, id, &me.username))
+        .run(move |c| acknowledge_events(c, &ids, &me.username))
         .await?;
     Ok(StatusCode::NO_CONTENT)
 }

@@ -38,5 +38,15 @@ mod tests {
         assert!(odd.metrics.is_empty() && odd.diagnostics.is_empty());
         assert_eq!(of(r#"{"UptimeSec":5,"Heap":25}"#).metrics.len(), 2);
         assert!(judge(br#"{"Command":"Unknown"}"#, false).is_none());
+
+        let (reset, memory, wifi) = ("tasmota.reset", "tasmota.memory", "tasmota.wifi");
+        assert_eq!(of("{}").unjudged, [reset, memory, wifi]);
+        assert_eq!(odd.unjudged, [reset, memory, wifi]);
+        // Its reason was left out, which only matters soon after a start.
+        assert_eq!(of(r#"{"UptimeSec":5,"Heap":25}"#).unjudged, [reset, wifi]);
+        assert_eq!(of(r#"{"UptimeSec":3600,"Heap":25}"#).unjudged, [wifi]);
+        let told = br#"{"StatusSTS":{"UptimeSec":5,"Heap":25,"Wifi":{"Signal":-60}},
+            "StatusPRM":{"RestartReason":"Power On"}}"#;
+        assert_eq!(judge(told, false).unwrap().unjudged, [""; 0]);
     }
 }

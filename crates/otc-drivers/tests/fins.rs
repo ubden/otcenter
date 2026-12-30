@@ -130,6 +130,54 @@ async fn names_every_error_and_not_only_the_worst() {
     assert_eq!(codes(&h), ["A401.00", "A402.00", "00D1"]);
 }
 
+/// The CPU names the worst error only. A battery that is still low must not be over because
+/// something worse has happened.
+#[tokio::test]
+async fn a_worse_error_does_not_end_the_others() {
+    let (sim, ep) = udp(FinsPlc::cj2m()).await;
+    let set = |fatal, non_fatal, code| {
+        let mut s = sim.device.state.lock().unwrap();
+        (s.fatal, s.non_fatal, s.error_code) = (fatal, non_fatal, code);
+    };
+    let read = async || {
+        let h = FinsDriver.health(&ep).await.unwrap();
+        let codes: Vec<_> = h.diagnostics.iter().map(|d| d.code.clone()).collect();
+        (h, codes)
+    };
+    set(0, 0x0010, 0x00F7);
+    assert_eq!(read().await.1, ["00F7"]);
+    set(0x4000, 0x0010, 0x80C1);
+    let (h, codes) = read().await;
+    assert_eq!(codes, ["80C1", "A402.04"]);
+    assert!(h.leaves_open("00F7") && !h.leaves_open("009A"));
+    // The rack is back; the battery has its own code again.
+    set(0, 0x0010, 0x00F7);
+    let (h, codes) = read().await;
+    assert_eq!(codes, ["00F7"]);
+    assert!(h.leaves_open("A402.04") && !h.leaves_open("80C1"));
+    // Two alarms of the program share one bit.
+    set(0, 0x8000, 0x4102);
+    assert!(read().await.0.leaves_open("4101"));
+    // An option board has no bit of its own.
+    set(0x4000, 0x0001, 0x80C1);
+    assert!(read().await.0.leaves_open("00D1"));
+    set(0, 0, 0);
+    let (h, codes) = read().await;
+    assert!(codes.is_empty() && h.unjudged.is_empty());
+}
+
+#[tokio::test]
+async fn both_classes_of_an_nj_have_a_code_of_their_own() {
+    let (sim, ep) = udp(FinsPlc::nj501()).await;
+    {
+        let mut s = sim.device.state.lock().unwrap();
+        (s.fatal, s.non_fatal) = (1, 1);
+    }
+    let h = FinsDriver.health(&ep).await.unwrap();
+    let codes: Vec<_> = h.diagnostics.iter().map(|d| d.code.as_str()).collect();
+    assert_eq!(codes, ["0001.major", "0001.minor"]);
+}
+
 #[tokio::test]
 async fn an_nj_is_watched_but_never_asked_for_more() {
     let (sim, ep) = udp(FinsPlc::nj501()).await;

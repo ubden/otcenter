@@ -20,6 +20,8 @@ import { siemensPlc } from './siemens-plc.ts'
 import { software } from './software.ts'
 import { sonoff } from './sonoff.ts'
 import { weintek } from './weintek.ts'
+import { zigbeeCoordinators } from './zigbee-coordinators.ts'
+import { zigbeeDevices } from './zigbee-devices.ts'
 
 export type { Lamps, PartKind, Terminals } from './kit.ts'
 
@@ -44,6 +46,8 @@ export const templates: Record<string, Template> = {
   ...shelly,
   ...software,
   ...sonoff,
+  ...zigbeeCoordinators,
+  ...zigbeeDevices,
 }
 
 /** Lamps of a healthy running device, for the library. */
@@ -59,7 +63,7 @@ export function lampsFrom(s: DeviceStatus | undefined): Lamps {
     run: mode === 'run' || mode === 'monitor' || mode === 'startup',
     stop: mode === 'stop' || mode === 'program' || mode === 'pause',
     error: s.condition === 'fault',
-    warning: s.condition === 'warning' && s.diagnostics.length > 0,
+    warning: s.condition === 'warning' && s.diagnostics.length + s.told.warnings.length > 0,
   }
 }
 
@@ -124,13 +128,17 @@ export function lampSignals(model: Model): Signal[][] {
 }
 
 const cache = new Map<string, string>()
+const keyOf = (model: Model, lamps: Lamps) => `${model.id}|${Object.values(lamps).map(Number).join('')}`
+
+/** Whether the drawing is there already, so that it costs nothing to show it. */
+export const isDrawn = (model: Model, lamps: Lamps) => cache.has(keyOf(model, lamps))
 
 /**
  * The drawing as an image address. Equal devices share one image, which keeps
  * a plant view with hundreds of devices fast.
  */
 export function deviceImage(model: Model, lamps: Lamps): string {
-  const key = `${model.id}|${Object.values(lamps).map(Number).join('')}`
+  const key = keyOf(model, lamps)
   let url = cache.get(key)
   if (!url) {
     url = `data:image/svg+xml,${encodeURIComponent(drawDevice(model, lamps))}`

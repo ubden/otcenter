@@ -5899,12 +5899,12 @@
       ],
       "sources": [
         {
-          "title": "AH500 Hardware Manual (mirror, search excerpt only)",
-          "url": "https://www.manualslib.com/manual/2526279/Delta-Ah500.html?page=45"
+          "title": "AH500 hardware manual 2012 (distributor copy): front, ports, sizes",
+          "url": "https://www.rts.ua/img/forall/file/Delta/Delta_AH500HW_O_EN_20121109.pdf"
         },
         {
-          "title": "AHCPU500/510/520 Hardware Manual (mirror, listing only)",
-          "url": "https://manualmachine.com/delta/ahbp04m15a/23847566-hardware-manual"
+          "title": "AH series catalogue 2020 (distributor copy): AHCPU5x1",
+          "url": "https://www.pneu-hyd.co.th/images/Products/automation/plc/delta/ah/AH.pdf"
         }
       ],
       "models": [
@@ -5916,7 +5916,7 @@
             "width": 40,
             "height": 110,
             "depth": 103,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5943,8 +5943,8 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "16k adım program, en çok 768 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "16k steps of program, up to 768 I/O. A serial port is set to RS-232, RS-422 or RS-485."
           }
         },
         {
@@ -5955,7 +5955,7 @@
             "width": 40,
             "height": 110,
             "depth": 103,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5982,8 +5982,8 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "64k adım program, en çok 1280 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "64k steps of program, up to 1280 I/O. A serial port is set to RS-232, RS-422 or RS-485."
           }
         },
         {
@@ -5994,6 +5994,84 @@
             "width": 40,
             "height": 110,
             "depth": 103,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "serial"
+            }
+          },
+          "note": {
+            "tr": "128k adım program, en çok 2304 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "128k steps of program, up to 2304 I/O. A serial port is set to RS-232, RS-422 or RS-485."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu530-rs2",
+          "name": "AHCPU530-RS2",
+          "order_code": "AHCPU530-RS2",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "serial"
+            }
+          },
+          "note": {
+            "tr": "256k adım program, en çok 4352 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "256k steps of program, up to 4352 I/O. A serial port is set to RS-232, RS-422 or RS-485."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu501-rs2",
+          "name": "AHCPU501-RS2",
+          "order_code": "AHCPU501-RS2",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
             "confirmed": false
           },
           "ports": [
@@ -6021,8 +6099,125 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "48k adım program, en çok 768 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "48k steps of program, up to 768 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu511-rs2",
+          "name": "AHCPU511-RS2",
+          "order_code": "AHCPU511-RS2",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "serial"
+            }
+          },
+          "note": {
+            "tr": "96k adım program, en çok 1280 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "96k steps of program, up to 1280 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu521-rs2",
+          "name": "AHCPU521-RS2",
+          "order_code": "AHCPU521-RS2",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "serial"
+            }
+          },
+          "note": {
+            "tr": "192k adım program, en çok 2304 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "192k steps of program, up to 2304 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu531-rs2",
+          "name": "AHCPU531-RS2",
+          "order_code": "AHCPU531-RS2",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM1/COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "serial"
+            }
+          },
+          "note": {
+            "tr": "384k adım program, en çok 4352 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "384k steps of program, up to 4352 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
           }
         },
         {
@@ -6033,7 +6228,7 @@
             "width": 40,
             "height": 110,
             "depth": 103,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -6065,8 +6260,8 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "16k adım program, en çok 768 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "16k steps of program, up to 768 I/O. A serial port is set to RS-232, RS-422 or RS-485."
           }
         },
         {
@@ -6077,7 +6272,7 @@
             "width": 40,
             "height": 110,
             "depth": 103,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -6109,14 +6304,102 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "64k adım program, en çok 1280 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "64k steps of program, up to 1280 I/O. A serial port is set to RS-232, RS-422 or RS-485."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu520-en",
+          "name": "AHCPU520-EN",
+          "order_code": "AHCPU520-EN",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "128k adım program, en çok 2304 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "128k steps of program, up to 2304 I/O. A serial port is set to RS-232, RS-422 or RS-485."
           }
         },
         {
           "id": "delta.ah500.ahcpu530-en",
           "name": "AHCPU530-EN",
           "order_code": "AHCPU530-EN",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "256k adım program, en çok 4352 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır.",
+            "en": "256k steps of program, up to 4352 I/O. A serial port is set to RS-232, RS-422 or RS-485."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu501-en",
+          "name": "AHCPU501-EN",
+          "order_code": "AHCPU501-EN",
           "size": {
             "width": 40,
             "height": 110,
@@ -6153,8 +6436,140 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "48k adım program, en çok 768 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "48k steps of program, up to 768 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu511-en",
+          "name": "AHCPU511-EN",
+          "order_code": "AHCPU511-EN",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "96k adım program, en çok 1280 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "96k steps of program, up to 1280 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu521-en",
+          "name": "AHCPU521-EN",
+          "order_code": "AHCPU521-EN",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "192k adım program, en çok 2304 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "192k steps of program, up to 2304 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
+          }
+        },
+        {
+          "id": "delta.ah500.ahcpu531-en",
+          "name": "AHCPU531-EN",
+          "order_code": "AHCPU531-EN",
+          "size": {
+            "width": 40,
+            "height": 110,
+            "depth": 103,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "drawing": {
+            "template": "delta-ah500",
+            "params": {
+              "kind": "cpu",
+              "network": "ethernet"
+            }
+          },
+          "note": {
+            "tr": "384k adım program, en çok 4352 G/Ç. Seri port RS-232, RS-422 veya RS-485 olarak ayarlanır. Ölçü ve yüz düzeni AHCPU5x0 kılavuzundandır; bu model için ayrıca okunmadı.",
+            "en": "384k steps of program, up to 4352 I/O. A serial port is set to RS-232, RS-422 or RS-485. The size and the layout of the face are from the AHCPU5x0 manual and were not read for this model."
           }
         },
         {
@@ -6192,8 +6607,8 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Micro SD yuvası arama alıntısında görüldü. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The micro SD slot was seen in a search excerpt. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "Yedekli çalışan CPU'dur. Mikro SD yuvası arama alıntısında görüldü. Ölçü tahmindir. Port türleri kaynaktan doğrulanmadı.",
+            "en": "CPU for redundant operation. The micro SD slot was seen in a search excerpt. The size is an estimate. The port types were not confirmed from a source."
           }
         },
         {
@@ -6225,8 +6640,8 @@
             }
           },
           "note": {
-            "tr": "AH500 donanım kılavuzu açılamadı. Tam sipariş kodu doğrulanmadı. Ölçü tahmindir, belgeden okunmadı. Port türleri genel ürün bilgisidir, kaynaktan doğrulanmadı.",
-            "en": "The AH500 hardware manual could not be opened. The full order code was not confirmed. The size is an estimate, not read in a document. Port types are general product knowledge, not confirmed from a source."
+            "tr": "Tam sipariş kodu doğrulanmadı. Ölçü tahmindir. Port türleri kaynaktan doğrulanmadı.",
+            "en": "The full order code was not confirmed. The size is an estimate. The port types were not confirmed from a source."
           }
         }
       ]

@@ -88,3 +88,12 @@ async fn a_controller_that_wants_encryption_is_not_asked_to_relax() {
     );
     assert_eq!(seen(&sim), ["USER otc-oku", "QUIT"], "no password was sent");
 }
+
+#[tokio::test]
+async fn a_reply_from_before_the_encryption_is_not_believed() {
+    let (sim, ep) = modicon().await;
+    sim.device.state().trouble = Trouble::Injected;
+    let r = SCHNEIDER.health(&ep).await;
+    assert!(matches!(r, Err(DriverError::Protocol(_))), "{r:?}");
+    assert_eq!(seen(&sim), ["AUTH TLS"]);
+}

@@ -29,6 +29,8 @@ export function AuditPage() {
   )
 }
 
+const rowsOf = (page: AuditEntry[]) => page
+
 function Trail() {
   const { t } = useI18n()
   const { on } = useMoments()
@@ -36,7 +38,7 @@ function Trail() {
   const who = params.get('kim') ?? ''
   const topic = params.get('tur') ?? ''
   const period = PERIODS.find((p) => p === params.get('sure')) ?? ''
-  const { list, error, more, loading, older } = usePages<AuditEntry>('/audit', ['audit'], PAGE)
+  const { list, error, more, loading, older } = usePages('/audit', ['audit'], PAGE, rowsOf)
   const retry = useRetry()
   const broken = useAuditCheck().data?.broken_at ?? null
   const told = useTold()

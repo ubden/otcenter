@@ -3,11 +3,12 @@ import { type FocusEvent, useCallback, useEffect, useRef, useState } from 'react
 import { Link } from 'react-router'
 import { create } from 'zustand'
 import { useEventFeed } from '../api/live'
-import { useDevices, useLibrary, useStatuses } from '../api/queries'
+import { useDevices, useLibrary, useStatus } from '../api/queries'
 import type { Event } from '../api/types'
 import { useI18n } from '../i18n'
 import { cx, IconButton } from './base'
 import { DeviceArt, Mark, type Shown } from './device'
+import { covers, topics } from './topics'
 
 interface Toast {
   id: number
@@ -19,8 +20,8 @@ interface Toast {
   /** Where its action leads; the page of a device brings its drawing along. */
   to?: string
   mark?: Shown
-  /** News that make the last one about the same thing obsolete, such as "back" after "lost". */
-  about?: string
+  /** What it is about. It goes as soon as something newer tells about all of that. */
+  about?: string[]
 }
 
 /** More at once would be a list, and that is what the page of events is for. A phone has room for one. */
@@ -38,7 +39,7 @@ export const useToasts = create<{
   list: [],
   place: 'page',
   show: (t, ms = 5000) => {
-    const older = get().list.filter((x) => !t.about || x.about !== t.about)
+    const older = get().list.filter((x) => !covers(t.about, x.about))
     set({ list: [...older, { ...t, ms, at: Date.now(), id: ++counter }].slice(-KEPT) })
   },
   hide: (id) => set({ list: get().list.filter((t) => t.id !== id) }),
@@ -51,7 +52,10 @@ const MARKS: Record<string, Shown> = {
   'way.back': 'ok',
   'device.fault': 'fault',
   'device.recovered': 'ok',
+  'device.warning': 'warning',
+  'device.cleared': 'ok',
   'load.done': 'ok',
+  'copy.back': 'ok',
 }
 
 /** Announces what just happened in the plant, and confirms the user's own actions. */
@@ -74,7 +78,7 @@ export function Toasts() {
           text: event(e),
           to: d ? `/cihaz/${d.id}${program ? '?sekme=history' : ''}` : undefined,
           mark: state ?? 'warning',
-          about: state && !program ? d?.id : undefined,
+          about: topics(e),
         },
         8000,
       )
@@ -152,9 +156,9 @@ function Life({ ms, resting, onEnd }: { ms: number; resting: boolean; onEnd: () 
 
 function Item({ toast: x, slim, onClose }: { toast: Toast; slim: boolean; onClose: () => void }) {
   const { t, ago } = useI18n()
-  const statuses = useStatuses()
   const lib = useLibrary()
   const id = x.to?.match(/^\/cihaz\/([^/?]+)/)?.[1]
+  const status = useStatus(id)
   const device = useDevices().data?.find((d) => d.id === id)
   const model = lib.byId.get(device?.model_id ?? '')?.model
   const old = Date.now() - x.at > 60_000
@@ -188,7 +192,7 @@ function Item({ toast: x, slim, onClose }: { toast: Toast; slim: boolean; onClos
     <article className="toast-in flex items-center gap-3.5 rounded-2xl border border-line bg-panel p-2 pl-3 shadow-pop">
       {model ? (
         <span className="grid h-14 w-15 shrink-0 place-items-center">
-          <DeviceArt model={model} status={statuses.get(device?.id ?? '') ?? null} fit={{ w: 60, h: 56 }} />
+          <DeviceArt model={model} status={status ?? null} fit={{ w: 60, h: 56 }} />
         </span>
       ) : (
         x.mark && <Mark c={x.mark} size={18} className="ml-1" />

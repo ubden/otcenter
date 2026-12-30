@@ -85,7 +85,9 @@ function About({ result: { device, area, entry, sub } }: { result: Result }) {
               <span className="font-mono text-xs">{device.address}</span>
             </Line>
           )}
-          <Line label={t('last_backup')}>{device.backupAt ? ago(device.backupAt) : t('backup_state_none')}</Line>
+          {device.backupAt !== undefined && (
+            <Line label={t('last_backup')}>{device.backupAt ? ago(device.backupAt) : t('backup_state_none')}</Line>
+          )}
         </Lines>
       </>
     )

@@ -50,6 +50,55 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 
 Ölçüler: köşe 10 px (denetim), 16–20 px (yüzey), tam yuvarlak (sahnedeki eylem ve süzgeç). Sayfa kenarı `px-5 sm:px-8`, bölümler arası `gap-12`.
 
+## Ayarlar
+
+- `/ayarlar` bütün sayfaları gruplarıyla ve şu anki durumlarıyla gösterir, `/ayarlar/<sayfa>` tek bir sayfadır. Liste, adres, yetki, simge ve aramadaki sözcükler tek yerdedir: `pages/settings/pages.ts`. Yeni bir sayfa oraya, durum satırı `now.ts` ve `Start.tsx` içine yazılır.
+- Yalnızca açık sayfa yüklenir ve sunucuya sorar. Solda duran liste hiçbir şey sormaz, durumları yalnızca başlangıç sayfası gösterir. Dar ekranda liste yoktur, her sayfada başlangıca dönüş vardır.
+- Durum satırındaki işaret yalnızca bir şey yapılması gerekiyorsa konur; yeni sürüm oku (`news`) bir haberdir ve renksizdir. Bir kişinin kapattığı özellik arıza değildir.
+- Kaydedilmemiş bir şey varsa (`useMarkUnsaved`, pencerelerde `Typed`) ayarların başka bir sayfasına geçerken de sorulur.
+- Ayarlar `Rows` içinde `Setting` satırlarıdır: solda ad ve açıklama, sağda denetim. Kaydet düğmesi ilk değişiklikle görünür (`DraftForm`).
+- Büyüyebilen her listenin araması ve sayfaları vardır (`lists.ts`, `Pager`); süzme ve bölme bileşende değil, testli işlevlerdedir.
+- Dışarı giden bağlantı `External` ile yazılır: yeni sekmede açılır ve bunu söyler. Geliştiricinin adı ve adresleri yalnızca `maker.ts` içindedir.
+
+## Güncelleme
+
+- Panel `Hakkında` sayfasında sürümün hemen altındadır (`pages/settings/Update.tsx`). Tek cümle ne olduğunu söyler, altında yalnızca ona ait olanlar durur. Hangi durumda ne yazacağı `release.ts` içindedir ve testlidir.
+- "Güncel" sözü yalnızca GitHub son üç gün içinde yanıt verdiyse yazılır. Daha eskiyse veya yayımlanan sürümün dosyaları doğru değilse "son denetimde yoktu" denir ve son başarılı denetimin zamanı yazar.
+- GitHub'a ulaşılamaması arıza rengi almaz; yanında yeni sürümün elle nasıl kurulacağı ve sürümler sayfasının bağlantısı vardır. Uyarı işareti yalnızca imzası veya dosyaları yanlış olan sürümde ve kurulamayan sürümde görünür.
+- Yöneticiler kurar ve ayarları değiştirir, mühendisler durumu görür ve denetleyebilir, diğerleri yalnızca sürümü görür. Yetkisi olmayan için sunucuya soru gitmez.
+- Yeni sürüm arıza değildir: `Ayarlar` girişinde ve özet sayfasında yalnızca yöneticinin gördüğü renksiz bir ok (`NewerSign`) vardır.
+- Açık kalan her pencere sunucunun sürümünü ilk aldığı yanıtla karşılaştırır (`bornWith`). Sürüm değiştiyse bunu söyler ve dört saniye sonra kendini yeniden yükler (`NewVersion`, kurallar `restart.ts`). Kaydedilmemiş ayar, sayfaya yazılmış bir şey, açık bir pencere veya kumanda edilen bir panel varsa yeniden yüklemez, yalnızca düğmeyi gösterir. Arama kutusuna yazılan sayılmaz. Bir kez düğme gösterildiyse sonradan kendiliğinden yüklemez.
+
+## İkinci kopya
+
+- Yer çizimleri (`drawings/places.ts`) cihaz çizimleri gibi özgündür. Işıkları yalnızca oraya ulaşıldığı bilindiğinde yanar, kopya sürerken sarıdır.
+- `Way`: yedek klasöründen kopyanın yerine giden yol. Kesik çizgi eksik sürüm olduğunu, düz çizgi hepsinin gittiğini, ortadaki işaret kopyanın alınamadığını söyler. Sürerken yol ilerleme çubuğu olur. Geri dönüşte aynı parça ters yönde kullanılır.
+- "Dene" sonuçlarını geldikçe satır satır yazar (`useTrial`, `TrialLines`). Yer iyi cevap vermeden form ilerlemez; klasör, tür veya hesap değişirse yeniden denenir.
+- Yedeklerle aynı diskteki kopya her yerde uyarıdır: denemede, kartta (kopya sürerken de) ve genel bakışta.
+- Genel bakışta tek satır vardır ve en kötü durumu söyler (`summaryOf`). Yedeklerle aynı diskteki kopya, başka bir yer varken "hepsi kopyalandı" dedirtmez. Sürümlerdeki işaret yalnızca açık bir yer varken görünür.
+- Elle durdurulan kopya arıza değildir. "Geri okundu" cümlesi yalnızca okunan dosya sayısını söyler, bütün kopyanın denetlendiğini söylemez.
+
+## Reçeteler ve kayıtlar
+
+- Kendi sekmesidir (`pages/device/data`), program geçmişinin yanındadır ama içinde değildir. "Yedek", "sürüm" ve "program değişti" sözcükleri burada geçmez; panelin projesinin gelmediği her durumda yazılıdır.
+- Boş durum bir yol çizimidir: gelenler düz çizgi, gelmeyen proje kesik çizgi. Form aynı yerde açılır.
+- Üstteki cümle son turu söyler (`stateOf`). Bir kişi gerekiyorsa ne yapacağını yazar ve ana düğme ayarlardır; kendiliğinden düzelecekse ne zaman deneneceğini yazar.
+- `ChangeLine`: bütün reçeteler aynı zaman ölçeğinde. Büyük nokta son hâl, küçük noktalar öncekiler, dikey çizgi panelden silindiği an.
+- `SheetView` yalnızca görünen satırları çizer. Eski değer üstü çizili, yenisi kalın ve zeminlidir; renk tek başına anlam taşımaz. Tablo olarak okunamayan yazı satır satır, yazı olmayan dosya yalnızca indirilerek açılır.
+- Olaylarda her reçete değişikliği kendi satırıdır ve değişen değeri söyler: "Limon, Sıcaklık (°C): 65 → 67". Kimin değiştirdiği bilinmez, yazılmaz.
+
+## Windows programının açılış sayfası
+
+- Arayüz henüz yokken görünür (`crates/otc-desktop/src/words.rs`, `start.css`). Renkler `styles.css` ile aynıdır; orada değişen renk burada da değişir. Açık ve koyu tema Windows'u izler. Windows'un dili veya bölgesi Türkçeyse metin Türkçedir.
+- Tek sütun: ne oldu, bu ne demek ve ne yapmalı, varsa programın verdiği neden, tek düğme. Beklenirken düğme yoktur.
+- Başlık çubuğu arayüzün temasını izler. F11 ve Ctrl+0 önce sayfaya gider; sayfa kullanmazsa pencerenindir.
+- Sayfa başlığındaki `(3)` biçimi arızalı cihaz sayısıdır ve bildirimi başlatır; biçimi değişirse `rules.rs` da değişir.
+
+## Kurulum dosyası
+
+- Tek sayfa, tek düğme: masaüstü simgesi, güvenlik duvarı kutusu ve "Kur". Klasör ve lisans sorulmaz. Dil Windows'un bölgesinden gelir.
+- Hata kutusu önce ne olduğunu, sonra ne yapılacağını, en sonda programın kendi nedenini söyler. Metinler `installer/otcenter.iss` içindedir, iki dilde.
+
 ## Her ekranda aranan
 
 - 390 px genişlikte yatay taşma yok, dokunma alanı en az 32 px.

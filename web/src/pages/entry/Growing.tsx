@@ -24,6 +24,7 @@ export function Growing({ a, step, onStep }: { a: Answers; step: number; onStep?
     areas.length ? t('setup_n_areas', { n: areas.length }) : a.plant,
     a.username && a.name ? `${a.name} (${a.username})` : a.name,
     a.storage,
+    a.copy.wanted ? a.copy.path : t('setup_copy_none'),
     t(a.demo ? 'setup_demo' : 'setup_empty'),
   ]
   return (

@@ -1,4 +1,9 @@
-use std::{fs, path::Path};
+use std::{
+    fs,
+    io::{self, Write},
+    path::Path,
+    sync::{Arc, RwLock},
+};
 
 use chacha20poly1305::{
     XChaCha20Poly1305, XNonce,
@@ -10,7 +15,9 @@ use sha2::{Digest, Sha256};
 use crate::{StoreError, StoreResult, new_id, set_setting, setting, users::random_bytes};
 
 const KEY_FILE: &str = "master.key";
-const RECOVERY_FILE: &str = "recovery.key";
+pub const RECOVERY_FILE: &str = "recovery.key";
+/// Setting with the hash of the recovery file as it was made.
+const RECOVERY_HASH: &str = "recovery_sha256";
 /// Crockford base32: no I, L, O or U, so a printed code can be typed back.
 const ALPHABET: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
@@ -21,7 +28,45 @@ const ALPHABET: &[u8; 32] = b"0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 /// that code nobody can read the backups on another computer.
 #[derive(Clone)]
 pub struct Vault {
-    key: [u8; 32],
+    /// Shared by all clones, because a restore replaces it while the server runs.
+    key: Arc<RwLock<[u8; 32]>>,
+}
+
+/// Whether this can be a recovery file at all: nonce, key and check value.
+pub fn looks_like_recovery(file: &[u8]) -> bool {
+    file.len() == 24 + 32 + 16
+}
+
+fn recovery_hash(file: &[u8]) -> String {
+    let hash = Sha256::digest(file);
+    hash.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Stores what the recovery file of this installation is from now on.
+pub fn note_recovery(c: &Connection, file: &[u8]) -> StoreResult<()> {
+    set_setting(c, RECOVERY_HASH, &recovery_hash(file))
+}
+
+/// Whether this is the recovery file as it was made. `None` for an installation from before its
+/// hash was kept.
+pub fn is_recovery_sound(c: &Connection, file: &[u8]) -> StoreResult<Option<bool>> {
+    let known: Option<String> = setting(c, RECOVERY_HASH)?;
+    Ok(known.map(|known| known == recovery_hash(file)))
+}
+
+/// Writes a key file. It is on the disk before it takes the place of the old one, so a power cut
+/// leaves one of the two and never a half.
+fn write_whole(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    let temp = path.with_extension("new");
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    let mut file = options.open(&temp)?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    drop(file);
+    fs::rename(temp, path)
 }
 
 fn seal(key: &[u8; 32], context: &[u8], plain: &[u8]) -> StoreResult<Vec<u8>> {
@@ -73,19 +118,26 @@ fn code_key(code: &str) -> StoreResult<[u8; 32]> {
 }
 
 impl Vault {
+    fn with(key: Vec<u8>, damaged: &'static str) -> StoreResult<Self> {
+        let key: [u8; 32] = key.try_into().map_err(|_| StoreError::Crypto(damaged))?;
+        Ok(Self {
+            key: Arc::new(key.into()),
+        })
+    }
+
+    fn key(&self) -> [u8; 32] {
+        *self.key.read().unwrap_or_else(|p| p.into_inner())
+    }
+
     /// Creates the key on first start, otherwise opens it.
     pub fn open(dir: &Path) -> StoreResult<Self> {
         let path = dir.join(KEY_FILE);
         if path.exists() {
             let key = machine::open(&fs::read(&path)?)?;
-            return Ok(Self {
-                key: key
-                    .try_into()
-                    .map_err(|_| StoreError::Crypto("key file is damaged"))?,
-            });
+            return Self::with(key, "key file is damaged");
         }
         let vault = Self {
-            key: random_bytes()?,
+            key: Arc::new(random_bytes()?.into()),
         };
         vault.write_key(dir)?;
         Ok(vault)
@@ -93,27 +145,28 @@ impl Vault {
 
     fn write_key(&self, dir: &Path) -> StoreResult<()> {
         fs::create_dir_all(dir)?;
-        let path = dir.join(KEY_FILE);
-        fs::write(&path, machine::seal(&self.key)?)?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&path, fs::Permissions::from_mode(0o600))?;
-        }
-        Ok(())
+        let sealed = machine::seal(&self.key())?;
+        Ok(write_whole(&dir.join(KEY_FILE), &sealed)?)
     }
 
-    /// Makes a new recovery code; an older one stops working.
+    /// Makes a new recovery code and stores what its file is. When the work ends between the
+    /// two, the file does not fit the hash and goes to no second copy. Nobody has seen its code
+    /// then, and the next new code puts it right.
+    pub fn new_recovery_code(&self, c: &Connection, dir: &Path) -> StoreResult<String> {
+        let code = self.create_recovery_code(dir)?;
+        note_recovery(c, &fs::read(dir.join(RECOVERY_FILE))?)?;
+        Ok(code)
+    }
+
+    /// Makes a new recovery code; the file here no longer opens with an older one.
     pub fn create_recovery_code(&self, dir: &Path) -> StoreResult<String> {
         let raw = random_bytes::<40>()?;
         let code: String = raw
             .iter()
             .map(|b| ALPHABET[(b & 31) as usize] as char)
             .collect();
-        fs::write(
-            dir.join(RECOVERY_FILE),
-            seal(&code_key(&code)?, b"recovery", &self.key)?,
-        )?;
+        let sealed = seal(&code_key(&code)?, b"recovery", &self.key())?;
+        write_whole(&dir.join(RECOVERY_FILE), &sealed)?;
         Ok(code
             .as_bytes()
             .chunks(5)
@@ -124,25 +177,31 @@ impl Vault {
 
     /// Rebuilds the key on a new computer from the data folder and the printed code.
     pub fn recover(dir: &Path, code: &str) -> StoreResult<Self> {
-        let key = unseal(
-            &code_key(code)?,
-            b"recovery",
-            &fs::read(dir.join(RECOVERY_FILE))?,
-        )?;
-        let vault = Self {
-            key: key
-                .try_into()
-                .map_err(|_| StoreError::Crypto("recovery file is damaged"))?,
-        };
+        let vault = Self::from_recovery(&fs::read(dir.join(RECOVERY_FILE))?, code)?;
         vault.write_key(dir)?;
         Ok(vault)
+    }
+
+    /// Opens the content of a recovery file. Writes nothing.
+    pub fn from_recovery(file: &[u8], code: &str) -> StoreResult<Self> {
+        let key = unseal(&code_key(code)?, b"recovery", file)?;
+        Self::with(key, "recovery file is damaged")
+    }
+
+    /// Goes on with the key of another installation, whose recovery file this is.
+    pub fn become_other(&self, dir: &Path, other: &Self, recovery: &[u8]) -> StoreResult<()> {
+        fs::create_dir_all(dir)?;
+        write_whole(&dir.join(RECOVERY_FILE), recovery)?;
+        other.write_key(dir)?;
+        *self.key.write().unwrap_or_else(|p| p.into_inner()) = other.key();
+        Ok(())
     }
 
     /// A password for one purpose, stable for the life of the master key.
     pub fn derive(&self, purpose: &str) -> String {
         let mut h = Sha256::new();
         h.update(b"otcenter-derive-v1:");
-        h.update(self.key);
+        h.update(self.key());
         h.update(purpose.as_bytes());
         h.finalize().iter().map(|b| format!("{b:02x}")).collect()
     }
@@ -152,7 +211,7 @@ impl Vault {
         // Binding the id stops a stored secret from being moved to another record.
         c.execute(
             "INSERT INTO secret (id, ciphertext) VALUES (?1, ?2)",
-            params![id, seal(&self.key, id.as_bytes(), plain.as_bytes())?],
+            params![id, seal(&self.key(), id.as_bytes(), plain.as_bytes())?],
         )?;
         Ok(id)
     }
@@ -182,7 +241,7 @@ impl Vault {
             })
             .optional()?
             .ok_or(StoreError::NotFound("secret"))?;
-        String::from_utf8(unseal(&self.key, id.as_bytes(), &data)?)
+        String::from_utf8(unseal(&self.key(), id.as_bytes(), &data)?)
             .map_err(|_| StoreError::Crypto("not text"))
     }
 }

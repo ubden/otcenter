@@ -11,7 +11,7 @@ use tokio::{
     net::{TcpListener, TcpStream},
 };
 
-use super::{FtpDevice, Model, SimFile, State, Trouble};
+use super::{Drip, FtpDevice, Model, SimFile, State, Trouble};
 use crate::Behavior;
 
 trait Stream: AsyncRead + AsyncWrite + Send + Unpin {}
@@ -74,6 +74,7 @@ pub async fn serve(stream: TcpStream, device: Arc<FtpDevice>, mood: Behavior) {
         let mut state = device.state();
         state.sessions += 1;
         state.open += 1;
+        state.most_open = state.most_open.max(state.open);
         let is_full = state.open > state.places;
         let greeting = match (is_full, state.model) {
             (false, _) => format!("220 {}", state.greeting),
@@ -171,7 +172,11 @@ impl Session {
                 }
                 "AUTH" => match (&self.device.acceptor, argument) {
                     (Some(acceptor), "TLS") if !self.encrypted => {
-                        say(&mut wire, "234 Proceed with negotiation.").await?;
+                        let more = match self.device.state().trouble {
+                            Trouble::Injected => "\r\n200 PBSZ=0",
+                            _ => "",
+                        };
+                        say(&mut wire, &format!("234 Proceed with negotiation.{more}")).await?;
                         wire = Box::new(acceptor.accept(wire).await?);
                         self.encrypted = true;
                     }
@@ -305,7 +310,15 @@ impl Session {
 
     /// `false` ends the session.
     async fn transfer(&mut self, wire: &mut Wire, verb: &str, argument: &str) -> io::Result<bool> {
-        let trouble = self.device.state().trouble;
+        let mut trouble = self.device.state().trouble;
+        if verb == "RETR" {
+            let delay = self.device.state().delay;
+            tokio::time::sleep(delay).await;
+            if self.device.state().damaged.contains(&self.full(argument)) {
+                trouble = Trouble::Broken;
+            }
+        }
+        let shuts = verb == "RETR" && self.device.state().shutting.contains(&self.folder);
         if trouble == Trouble::TimedOut {
             say(wire, "421 Timeout, closing control connection").await?;
             return Ok(false);
@@ -313,8 +326,12 @@ impl Session {
         let (content, is_file) = match verb {
             "RETR" if trouble == Trouble::Busy => (Err(format!("450 {argument}: file busy")), true),
             "RETR" => (self.read(argument), true),
+            _ if trouble == Trouble::BusyFolder => (Err("450 Busy, try later.".into()), false),
             _ => (self.list(verb, argument), false),
         };
+        if shuts {
+            self.device.state().closed.insert(self.folder.clone());
+        }
         let data = std::mem::replace(&mut self.data, Data::None);
         let mut bytes = match content {
             Ok(bytes) => bytes,
@@ -347,7 +364,26 @@ impl Session {
         if is_file && matches!(trouble, Trouble::Broken | Trouble::Cut | Trouble::Short) {
             bytes.truncate(bytes.len() / 2);
         }
-        out.write_all(&bytes).await?;
+        let drip = {
+            let state = self.device.state();
+            let place = match is_file {
+                true => self.full(argument),
+                false => self.folder.clone(),
+            };
+            state.dripping.get(&place).copied()
+        };
+        let sent = match drip {
+            None => out.write_all(&bytes).await,
+            Some(drip) => drop_by_drop(&mut out, &bytes, drip).await,
+        };
+        if drip.is_some() && sent.is_err() {
+            if self.device.state().takes_offence {
+                return Ok(false);
+            }
+            say(wire, "426 Connection closed; transfer aborted.").await?;
+            return Ok(true);
+        }
+        sent?;
         out.shutdown().await?;
         drop(out);
         match trouble {
@@ -379,7 +415,7 @@ impl Session {
                 names.map(|name| format!("{name}\r\n")).collect()
             }
         };
-        state.grow(&folder);
+        state.move_on(&folder);
         Ok(text.into_bytes())
     }
 
@@ -437,6 +473,17 @@ impl Session {
             _ => format!("/{}", parts.join("/")),
         }
     }
+}
+
+async fn drop_by_drop(out: &mut Wire, bytes: &[u8], drip: Drip) -> io::Result<()> {
+    let (first, rest) = bytes.split_at(drip.at_once.min(bytes.len()));
+    out.write_all(first).await?;
+    for part in rest.chunks(drip.part.max(1)) {
+        out.write_all(part).await?;
+        out.flush().await?;
+        tokio::time::sleep(drip.pause).await;
+    }
+    Ok(())
 }
 
 fn address(text: &str) -> Option<SocketAddr> {

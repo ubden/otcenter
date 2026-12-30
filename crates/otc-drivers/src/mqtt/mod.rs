@@ -1,11 +1,11 @@
-//! Boards that report to an MQTT broker: ESP boards with our own library and boards
-//! with Tasmota.
+//! Devices that report to an MQTT broker: ESP boards with our own library, boards with
+//! Tasmota, and Zigbee networks behind Zigbee2MQTT.
 //!
 //! `Endpoint::host` is the broker and the option `device` names the board. All devices
 //! behind one broker and account share a connection, see [`hub`]. Broker trouble is told
 //! apart from a device that is gone: `health` then answers "unknown" with the finding
-//! `mqtt.broker` or `mqtt.tls`. Sources: `docs/protokol/otc-dugumu.md` and
-//! `docs/arastirma/iot-baglanti.md`.
+//! `mqtt.broker` or `mqtt.tls`. Sources: `docs/protokol/otc-dugumu.md`,
+//! `docs/arastirma/iot-baglanti.md` and `docs/protokol/zigbee2mqtt.md`.
 //!
 //! The drivers only read. The one part that writes is [`load`]: it is no driver, has its
 //! own connection and allow-list, and sends nothing without a permit.
@@ -19,16 +19,18 @@ mod task;
 pub(crate) mod tasmota;
 pub(crate) mod text;
 mod trouble;
+mod zigbee;
 
 use otc_core::{Access, Capability, DriverResult, Endpoint, Evidence, Function, Text};
 use tokio::time::Instant;
 
-pub use node::{NodeDriver, load};
+pub use node::{NodeDriver, Station, load, station};
 pub use permit::Packet;
 pub use search::{Claim, Found, Kind, search};
-pub use settings::broker_of;
+pub use settings::{Encryption, broker_of};
 pub use tasmota::TasmotaDriver;
 pub use trouble::{Trouble, Why};
+pub use zigbee::{BASE_TOPIC as ZIGBEE_TOPIC, Zigbee2MqttDriver, ZigbeeDeviceDriver};
 
 /// Sends one packet over the shared connection of this broker. Everything outside the
 /// allow-list is `Blocked` before a connection is made.

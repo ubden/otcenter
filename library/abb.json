@@ -151,6 +151,14 @@
         {
           "title": "ABB AC500 help: command line commands",
           "url": "https://help.plc.abb.com/commandlinecommands.html"
+        },
+        {
+          "title": "ABB AC500 help: terminals of the onboard inputs and outputs, PM50x2",
+          "url": "https://help.plc.abb.com/pm50xx_onboard_ios_connections_2.html"
+        },
+        {
+          "title": "PM554 and PM564 installation instructions 2CDC125090M6802, 03/2010 (terminals and front)",
+          "url": "https://library.e.abb.com/public/84f9b17205814976a7a4e0b894995be9/2CDC125090M6802.pdf"
         }
       ],
       "models": [
@@ -188,10 +196,46 @@
               "io_rows": 1,
               "relay": false
             }
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5012-r-eth",
+          "name": "PM5012-R-ETH",
+          "order_code": "1SAP122700R0172",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
           },
           "note": {
-            "tr": "PM5012-R-ETH röle çıkışlı eşidir, kodu 1SAP122700R0172.",
-            "en": "PM5012-R-ETH is the relay version, code 1SAP122700R0172."
+            "tr": "Çıkışlar röledir.",
+            "en": "The outputs are relays."
           }
         },
         {
@@ -235,8 +279,89 @@
           }
         },
         {
+          "id": "abb.ac500-eco.pm5032-r-eth",
+          "name": "PM5032-R-ETH",
+          "order_code": "1SAP123500R0172",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 2,
+              "io_rows": 2,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Çıkışlar röledir. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "The outputs are relays. It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5052-t-eth",
+          "name": "PM5052-T-ETH",
+          "order_code": "1SAP124000R0172",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 1,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
           "id": "abb.ac500-eco.pm5052-r-eth",
           "name": "PM5052-R-ETH",
+          "order_code": "1SAP124100R0172",
           "size": {
             "width": 82,
             "height": 135,
@@ -269,13 +394,14 @@
             }
           },
           "note": {
-            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır. Sipariş kodu kesin okunmadığı için yazılmadı.",
-            "en": "It also has 2 channels that can be set as input or output. The order code is left out because it was not read with certainty."
+            "tr": "Çıkışlar röledir. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "The outputs are relays. It also has 2 channels that can be set as input or output."
           }
         },
         {
           "id": "abb.ac500-eco.pm5072-t-2eth",
           "name": "PM5072-T-2ETH",
+          "order_code": "1SAP124500R0173",
           "size": {
             "width": 82,
             "height": 135,
@@ -313,8 +439,174 @@
             }
           },
           "note": {
-            "tr": "Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır. PM5082-T-2ETH ve PM5092-T-2ETH aynı ön yüze sahiptir. Sipariş kodu kesin okunmadığı için yazılmadı.",
-            "en": "It also has 2 channels that can be set as input or output. PM5082-T-2ETH and PM5092-T-2ETH have the same front. The order code is left out because it was not read with certainty."
+            "tr": "8 MB bellek. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "8 MB memory. It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5072-t-2ethw",
+          "name": "PM5072-T-2ETHW",
+          "order_code": "1SAP124400R0173",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH2"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 2,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Geniş sıcaklık aralıklı tiptir. 8 MB bellek. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "Type for a wide temperature range. 8 MB memory. It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5082-t-2eth",
+          "name": "PM5082-T-2ETH",
+          "order_code": "1SAP124600R0173",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH2"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 2,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "18 MB bellek. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "18 MB memory. It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm5092-t-2eth",
+          "name": "PM5092-T-2ETH",
+          "order_code": "1SAP124700R0173",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 73.05,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETH2"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 3,
+              "eth": 2,
+              "slots": 3,
+              "io_rows": 2,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "24 MB bellek. Ayrıca giriş veya çıkış olarak ayarlanan 2 kanal vardır.",
+            "en": "24 MB memory. It also has 2 channels that can be set as input or output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm554-tp",
+          "name": "PM554-TP",
+          "order_code": "1SAP120600R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
           }
         },
         {
@@ -354,6 +646,37 @@
           }
         },
         {
+          "id": "abb.ac500-eco.pm554-rp",
+          "name": "PM554-RP",
+          "order_code": "1SAP120700R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          }
+        },
+        {
           "id": "abb.ac500-eco.pm554-rp-ac",
           "name": "PM554-RP-AC",
           "order_code": "1SAP120800R0001",
@@ -382,6 +705,81 @@
               "io_rows": 1,
               "relay": true
             }
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm556-tp-eth",
+          "name": "PM556-TP-ETH",
+          "order_code": "1SAP121200R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "512 kB bellek.",
+            "en": "512 kB memory."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm564-tp",
+          "name": "PM564-TP",
+          "order_code": "1SAP120900R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": false
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
           }
         },
         {
@@ -425,6 +823,156 @@
           }
         },
         {
+          "id": "abb.ac500-eco.pm564-rp",
+          "name": "PM564-RP",
+          "order_code": "1SAP121000R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm564-rp-ac",
+          "name": "PM564-RP-AC",
+          "order_code": "1SAP121100R0001",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 0,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm564-rp-eth",
+          "name": "PM564-RP-ETH",
+          "order_code": "1SAP121000R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
+          "id": "abb.ac500-eco.pm564-rp-eth-ac",
+          "name": "PM564-RP-ETH-AC",
+          "order_code": "1SAP121100R0071",
+          "size": {
+            "width": 82,
+            "height": 135,
+            "depth": 74,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 6,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "abb-ac500-eco",
+            "params": {
+              "gen": 2,
+              "eth": 1,
+              "slots": 1,
+              "io_rows": 1,
+              "relay": true
+            }
+          },
+          "note": {
+            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "It also has 2 analogue inputs and 1 analogue output."
+          }
+        },
+        {
           "id": "abb.ac500-eco.pm566-tp-eth",
           "name": "PM566-TP-ETH",
           "order_code": "1SAP121500R0071",
@@ -460,8 +1008,8 @@
             }
           },
           "note": {
-            "tr": "Ayrıca 2 analog giriş ve 1 analog çıkış vardır. Kanal sayısı PM564 ile aynı kabul edildi.",
-            "en": "It also has 2 analogue inputs and 1 analogue output. The channel count is assumed to match the PM564."
+            "tr": "512 kB bellek. Ayrıca 2 analog giriş ve 1 analog çıkış vardır.",
+            "en": "512 kB memory. It also has 2 analogue inputs and 1 analogue output."
           }
         }
       ]
@@ -884,8 +1432,58 @@
             }
           },
           "note": {
-            "tr": "320 MB bellek. PM5685-2ETH kodu 1SAP152500R0378. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
-            "en": "320 MB memory. PM5685-2ETH has code 1SAP152500R0378. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+            "tr": "160 MB bellek. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "160 MB memory. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
+          }
+        },
+        {
+          "id": "abb.ac500.pm5685",
+          "name": "PM5685-2ETH",
+          "order_code": "1SAP152500R0378",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "ETHERNET 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 3,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "320 MB bellek. Ölçü yalnızca CPU modülüdür; takıldığı klemens tabanı 135 mm yüksekliktedir. Kart yuvası dışındaki portlar klemens tabanındadır.",
+            "en": "320 MB memory. The size is the CPU module alone; the terminal base it sits on is 135 mm high. All ports except the card slot are on the terminal base."
           }
         },
         {
@@ -1019,8 +1617,53 @@
             }
           },
           "note": {
-            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. 2 MB bellek. PM592-ETH kodu 1SAP150200R0271. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. 2 MB memory. PM592-ETH has code 1SAP150200R0271. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. 2 MB bellek. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. 2 MB memory. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "abb.ac500.pm592-eth",
+          "name": "PM592-ETH",
+          "order_code": "1SAP150200R0271",
+          "size": {
+            "width": 67.5,
+            "height": 76,
+            "depth": 54,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "MC"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "abb-ac500",
+            "params": {
+              "gen": 2,
+              "xc": false
+            }
+          },
+          "note": {
+            "tr": "V2 kuşağıdır. Program okuma notu V3 içindir; V2 yolu denenmedi. 4 MB bellek ve 4 GB depolama. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "V2 generation. The program read note is about V3; the V2 route was not tried. 4 MB memory and 4 GB storage. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
           }
         }
       ]

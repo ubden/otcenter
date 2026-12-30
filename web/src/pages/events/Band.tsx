@@ -1,11 +1,13 @@
-import { type KeyboardEvent, useMemo, useRef, useState } from 'react'
-import { useDevices, useStatuses } from '../../api/queries'
+import { type KeyboardEvent, memo, useMemo, useRef, useState } from 'react'
+import { useDevices } from '../../api/queries'
 import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
 import { Mark, STATE_COLOR } from '../../ui/device'
 import { useWidth } from '../../ui/scroll'
 import { useMoments } from '../log/time'
-import { type DayRow, dayRows, ending, eventMark, type Incident, type Piece } from './incidents'
+import { type DayRow, dayRows, eventMark, type Incident, isEndless, type Piece } from './incidents'
+import { hourOf } from './loaded'
+import { useEnding } from './useEnding'
 import { useSpans } from './words'
 
 const DAYS = 7
@@ -21,19 +23,38 @@ const APART = 13
  * The last days as strips of hours below each other, so that something that comes back at the
  * same hour stands in one column. Colour is left only where nobody has looked yet.
  */
-export function Band({
-  list,
-  since,
-  cut,
-  onPick,
-  onDay,
-}: {
+export function Band(props: Props) {
+  const ending = useEnding()
+  const { list } = props
+  const running = useMemo(() => list.filter((x) => !x.moment && (x.to === null || x.blind)), [list])
+  const endless = running.filter((x) => isEndless(ending(x))).map((x) => x.event.id)
+  // Every device that speaks asks for this again, and hardly ever is anything else to be drawn.
+  return <Strips {...props} endless={endless.join(' ')} minute={Math.floor(Date.now() / 60_000)} />
+}
+
+interface Props {
   list: Incident[]
-  /** Before this moment nothing is known here. */
+  /** Before this moment not everything is here. */
   since: number
-  cut: boolean
+  /** There is more on the server from before that. */
+  more: boolean
   onPick: (x: Incident) => void
   onDay: (day: number) => void
+}
+
+const Strips = memo(function Strips({
+  list,
+  since,
+  more,
+  onPick,
+  onDay,
+  endless,
+  minute,
+}: Props & {
+  /** The ids of those without a known end. */
+  endless: string
+  /** The strip only has to move on once a minute. */
+  minute: number
 }) {
   const { t, event } = useI18n()
   const { dayShort } = useMoments()
@@ -46,12 +67,13 @@ export function Band({
   const width = useWidth(track)
   const [active, setActive] = useState<Piece>()
   const now = Date.now()
-  // The strip only has to move on once a minute.
-  const minute = Math.floor(now / 60_000)
-  const rows = useMemo(
-    () => dayRows(list, since, now, DAYS, (APART / (width || 800)) * 24 * HOUR),
-    [list, since, minute, width],
-  )
+  const rows = useMemo(() => {
+    // A bar up to now would say that it lasts. Without a known end only the beginning is shown.
+    const open = new Set(endless.split(' '))
+    const until = (x: Incident) => (open.has(String(x.event.id)) ? x.from : (x.to ?? now))
+    // Days that are not loaded are drawn as well, or they would seem to have had nothing.
+    return dayRows(list, more ? 0 : since, now, DAYS, (APART / (width || 800)) * 24 * HOUR, until)
+  }, [list, since, more, minute, width, endless])
   const tall = rows.length < 3 ? LANE.days : LANE.week
   // The one that Tab reaches: what waits, or else the newest.
   const first = useMemo(() => {
@@ -88,7 +110,7 @@ export function Band({
               className="relative min-w-0 flex-1"
               style={{ height: row.lanes * tall + AIR * 2 }}
             >
-              <Hours row={row} since={since} now={now} cut={cut} />
+              <Hours row={row} since={since} now={now} more={more} />
               {row.pieces.map((p) => (
                 <PieceMark
                   key={p.x.event.id}
@@ -115,27 +137,27 @@ export function Band({
       </div>
     </section>
   )
-}
+})
 
 const share = (at: number, { day, end }: DayRow) => ((at - day) / (end - day)) * 100
 
-/** Hours that have passed are filled, hours without a record hatched, hours to come empty. */
-function Hours({ row, since, now, cut }: { row: DayRow; since: number; now: number; cut: boolean }) {
+/** Hours that have passed are filled, hours that are not loaded hatched, hours to come empty. */
+function Hours({ row, since, now, more }: { row: DayRow; since: number; now: number; more: boolean }) {
   return (
     <div className="absolute inset-0 flex gap-[2px]" aria-hidden="true">
       {HOURS.map((h) => {
         const from = row.day + h * HOUR
         const gone = Math.min(1, Math.max(0, (now - from) / HOUR))
-        const unknown = from + HOUR <= since
+        const state = hourOf(from, since, more)
         return (
           <span
             key={h}
             className={cx(
               'relative flex-1 overflow-hidden rounded-[4px]',
-              unknown && cut ? 'hatched opacity-50' : 'ring-1 ring-line ring-inset',
+              state === 'unloaded' ? 'hatched opacity-50' : 'ring-1 ring-line ring-inset',
             )}
           >
-            {gone > 0 && !unknown && (
+            {gone > 0 && state === 'known' && (
               <span className="absolute inset-y-0 left-0 bg-ink/7" style={{ width: `${gone * 100}%` }} />
             )}
           </span>
@@ -197,9 +219,9 @@ function PieceMark({
 function Tip({ p, name, row, below }: { p: Piece; name: string; row: DayRow; below: boolean }) {
   const { event } = useI18n()
   const { range, length } = useSpans()
-  const status = useStatuses().get(p.x.event.device_id ?? '')
+  const ending = useEnding()
   const at = share((p.from + p.to) / 2, row)
-  const more = length(p.x, ending(p.x, status))
+  const more = length(p.x, ending(p.x))
   return (
     <span
       aria-hidden="true"

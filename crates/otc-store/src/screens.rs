@@ -333,31 +333,33 @@ pub fn start_screen_session(
     screen_session(c, &id)
 }
 
+/// Size and SHA-256 of a finished recording. No hash when it could not be read just then.
+pub type Recorded = (u64, Option<String>);
+
 pub fn end_screen_session(
     c: &Connection,
     id: &str,
     ending: ScreenEnding,
-    recording: Option<i64>,
+    recorded: Option<&Recorded>,
 ) -> StoreResult<()> {
     c.execute(
-        "UPDATE screen_session SET ended_at = ?2, ending = ?3, recording = ?4 WHERE id = ?1",
-        params![id, now_ms(), enum_text(&ending)?, recording],
+        "UPDATE screen_session SET ended_at = ?2, ending = ?3, recording = ?4, recording_sha256 = ?5
+         WHERE id = ?1",
+        params![
+            id,
+            now_ms(),
+            enum_text(&ending)?,
+            recorded.map(|r| r.0 as i64),
+            recorded.and_then(|r| r.1.as_deref())
+        ],
     )?;
     Ok(())
 }
 
-/// Closes sessions that a stopped server left open. Their recordings stay readable, so
-/// `size` is asked for the size of each file.
-pub fn close_interrupted_screens(
-    c: &Connection,
-    size: impl Fn(&str) -> Option<i64>,
-) -> StoreResult<()> {
+/// Ids of the sessions that have not ended, such as those that a stopped server left open.
+pub fn open_screens(c: &Connection) -> StoreResult<Vec<String>> {
     let mut q = c.prepare("SELECT id FROM screen_session WHERE ended_at IS NULL")?;
-    let open: Vec<String> = q.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
-    for id in open {
-        end_screen_session(c, &id, ScreenEnding::Interrupted, size(&id))?;
-    }
-    Ok(())
+    Ok(q.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?)
 }
 
 /// Ids whose recording is still wanted; the others are forgotten in the same step.

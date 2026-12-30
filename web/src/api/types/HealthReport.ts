@@ -5,4 +5,18 @@ import type { Diagnostic } from "./Diagnostic";
 import type { Metric } from "./Metric";
 import type { RunMode } from "./RunMode";
 
-export type HealthReport = { contact: Contact, condition: Condition, mode: RunMode, diagnostics: Array<Diagnostic>, metrics: Array<Metric>, };
+export type HealthReport = { contact: Contact, 
+/**
+ * What is down, when the way is lost behind the address of the device.
+ */
+lost: string | null, 
+/**
+ * The address answers, but nobody knows whether what is behind it works.
+ */
+unsure: boolean, 
+/**
+ * Codes of findings that nobody could look for this time, for example because a sensor has
+ * not sent its value yet. A dot at the end stands for all codes that begin like this.
+ * Their absence does not mean that the trouble is over.
+ */
+unjudged: Array<string>, condition: Condition, mode: RunMode, diagnostics: Array<Diagnostic>, metrics: Array<Metric>, };

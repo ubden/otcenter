@@ -1,11 +1,14 @@
 import { BadgeCheck, Download, MessageSquareText, SquarePen } from 'lucide-react'
 import { useState } from 'react'
 import { api } from '../../../api/client'
+import type { Second } from '../../../api/copied'
+import { useCopied } from '../../../api/copies'
 import { useCan, useChange } from '../../../api/queries'
 import type { CardImage, CardImageInput } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, ErrorNote, Field, IconButton, Input, Modal } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
+import { SecondSign } from '../../copies/SecondSign'
 import { fileSize } from '../history/words'
 import { useCardWords } from './ChooseCard'
 import { useVerdict } from './Ended'
@@ -13,11 +16,12 @@ import { useVerdict } from './Ended'
 /** The images of the cards of a device, newest first. */
 export function ImageList({ images, onWrite }: { images: CardImage[]; onWrite: ((i: CardImage) => void) | undefined }) {
   const [noting, setNoting] = useState<CardImage>()
+  const copied = useCopied(images[0]?.device_id ?? '')
   return (
     <>
       <ul className="divide-y divide-line border-y border-line">
         {images.map((i) => (
-          <Row key={i.id} image={i} onWrite={onWrite} onNote={() => setNoting(i)} />
+          <Row key={i.id} image={i} second={copied?.(i.id, true)} onWrite={onWrite} onNote={() => setNoting(i)} />
         ))}
       </ul>
       {noting && <NoteForm image={noting} onClose={() => setNoting(undefined)} />}
@@ -27,10 +31,12 @@ export function ImageList({ images, onWrite }: { images: CardImage[]; onWrite: (
 
 function Row({
   image: i,
+  second,
   onWrite,
   onNote,
 }: {
   image: CardImage
+  second: Second | null | undefined
   onWrite: ((i: CardImage) => void) | undefined
   onNote: () => void
 }) {
@@ -61,6 +67,7 @@ function Row({
             .filter(Boolean)
             .join(' · ')}
         </p>
+        <SecondSign at={second} className="mt-0.5 text-[13px] text-ink-2" />
         {i.note && (
           <p className="mt-2 flex max-w-prose items-start gap-2 break-words">
             <MessageSquareText size={15} className="mt-[3px] shrink-0 text-ink-3" aria-hidden="true" />

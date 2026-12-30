@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { FileChange, Version, VersionDetail } from '../../../api/types'
-import { approvedOf, momentsOf, periodsOf, placesOf, shortName, touchedBy } from './life'
+import { approvedOf, cut, listedWith, momentsOf, PART, periodsOf, placesOf, shortName, touchedBy } from './life'
 
 const version = (number: number, more: Partial<Version> = {}): Version => ({
   id: `v${number}`,
@@ -94,4 +94,23 @@ test('texts inside a file are places of their own', () => {
   const texts = [{ path: 'tags.data', kind: 'changed' as const }]
   expect(touchedBy([{ ...change('Line.L5X', true), texts }], places).map((x) => shortName(x.key))).toEqual(['tags'])
   expect(touchedBy([change('Line.L5X', null, 'added')], places)).toHaveLength(2)
+})
+
+test('the way to an old version does not list everything that came after it', () => {
+  const start = { from: 0, to: PART }
+  expect(listedWith(5, start)).toEqual(start)
+  expect(listedWith(5, start)).not.toBe(start)
+  const far = listedWith(1990, start)
+  expect(far.to - far.from).toBe(PART)
+  expect(1990 >= far.from && 1990 < far.to).toBe(true)
+  // The newest ones begin at the very first.
+  expect(listedWith(3, far)).toEqual(start)
+})
+
+test('a part of the list keeps the periods it touches', () => {
+  const months = periodsOf(momentsOf(Array.from({ length: 300 }, (_, i) => version(300 - i))))
+  const some = cut(months, { from: 100, to: 140 })
+  expect(some.flatMap((p) => p.list.map((m) => m.v.number))).toEqual(Array.from({ length: 40 }, (_, i) => 200 - i))
+  expect(some.every((p) => months.some((m) => m.key === p.key))).toBe(true)
+  expect(cut(months, { from: 0, to: 999 }).flatMap((p) => p.list)).toHaveLength(300)
 })

@@ -7,6 +7,7 @@ pub mod esp;
 pub mod ladder;
 mod node_red;
 mod read;
+mod zigbee;
 
 use otc_core::ArtifactClass;
 use serde::Serialize;
@@ -14,7 +15,7 @@ use ts_rs::TS;
 
 /// Raise this when the derived text of an unchanged file would look different, so that
 /// a new OTCenter version is not mistaken for a changed program.
-pub const READER_VERSION: u32 = 2;
+pub const READER_VERSION: u32 = 3;
 
 /// What a file is, judged by its content first and its extension second.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -76,6 +77,11 @@ pub fn detect(path: &str, bytes: &[u8]) -> Format {
 /// Id and name of every format that [`detect`] can report, except `unknown`.
 pub fn names() -> impl Iterator<Item = (&'static str, &'static str)> {
     read::names()
+}
+
+/// The content of a file when it is text, in whatever encoding and under whatever name.
+pub fn as_text(bytes: &[u8]) -> Option<std::borrow::Cow<'_, str>> {
+    read::as_text(bytes)
 }
 
 /// `None` when the format is not readable. A damaged file of a readable format is an error text.

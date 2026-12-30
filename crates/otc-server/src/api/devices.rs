@@ -5,10 +5,11 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use otc_core::{Credentials, Endpoint, HealthReport, Identity};
+use otc_core::{Ask, Credentials, Driver, Endpoint, HealthReport, Identity};
 use otc_store::{
     Device, DeviceInput, DeviceStatus, Placement, Sample, Way, audit, create_device, delete_device,
-    device, devices, now_ms, place_devices, set_device_secret, update_device,
+    device, devices, forget_findings, now_ms, place_devices, set_device_secret, status,
+    update_device,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -81,6 +82,51 @@ pub async fn create(
     Ok(Json(d))
 }
 
+/// By which certificate the broker or the device is known. It is renewed every few years.
+const CERTIFICATE: [&str; 2] = ["tls_sha256", "tls_ca"];
+
+/// Whether both have the same port. An empty one means the usual port of the driver, which may
+/// be another one with encryption.
+fn is_same_port(driver: &dyn Driver, a: &Device, b: &Device) -> bool {
+    let means = |d: &Device, port, other| {
+        let [port, other] = [port, other].map(|port| {
+            let mut ep = Endpoint::new(&d.host);
+            (ep.port, ep.options) = (port, d.options.clone());
+            driver.route(&ep).address
+        });
+        // There is no address when the settings are wrong.
+        !port.is_empty() && port == other
+    };
+    let is_usual = |d: &Device| means(d, d.port, None);
+    (is_usual(a) && is_usual(b)) || [a, b].iter().any(|d| means(d, a.port, b.port))
+}
+
+/// Whether the settings still mean the same device. Switches and certificates only say how it
+/// is reached.
+fn is_same_source(a: &Device, b: &Device) -> bool {
+    let host = |d: &Device| d.host.trim().to_lowercase();
+    if a.driver != b.driver || host(a) != host(b) {
+        return false;
+    }
+    let driver = a.driver.as_deref().and_then(otc_drivers::by_id);
+    if a.port != b.port && !driver.as_ref().is_some_and(|d| is_same_port(&**d, a, b)) {
+        return false;
+    }
+    let specs = driver.map(|d| d.info().options).unwrap_or_default();
+    let mut keys = a.options.keys().chain(b.options.keys());
+    keys.all(|key| {
+        let spec = specs.iter().find(|o| o.key == *key);
+        // The form also stores what was not typed.
+        let value = |d: &Device| match d.options.get(key).map(|v| v.trim()) {
+            None | Some("") => spec.map(|o| o.default.clone()).unwrap_or_default(),
+            Some(v) => v.to_string(),
+        };
+        let is_switch = spec.is_some_and(|o| o.ask == Ask::Switch);
+        let is_way = is_switch || CERTIFICATE.contains(&key.as_str());
+        key == pins::OPTION || is_way || value(a) == value(b)
+    })
+}
+
 pub async fn update(
     State(app): State<App>,
     Engineer(me): Engineer,
@@ -89,25 +135,35 @@ pub async fn update(
 ) -> ApiResult<Json<Device>> {
     validate(&app, &input)?;
     let before = app.connections(&id).await;
-    let loads = app.clone();
+    let live = app.clone();
     let d = app
         .db
         .run(move |c| {
-            load::idle(&loads, &id)?;
-            let old = device(c, &id)?;
-            let d = update_device(c, &id, &input)?;
+            load::idle(&live, &id)?;
+            let c = c.transaction()?;
+            let old = device(&c, &id)?;
+            let d = update_device(&c, &id, &input)?;
             let mut detail = json!({ "id": d.id, "host": [old.host, d.host], "driver": [old.driver, d.driver], "name": [old.name, d.name] });
             let [was, is] = [&old, &d].map(|d| d.program.as_ref().map(|p| &p.driver));
             if was != is {
                 detail["program"] = json!([was, is]);
             }
-            audit(c, &me.username, "device.update", &d.name, detail)?;
+            audit(&c, &me.username, "device.update", &d.name, detail)?;
+            let is_new = !is_same_source(&old, &d);
+            if is_new {
+                forget_findings(&c, &id)?;
+            }
+            let events = monitor::settle(&c)?;
+            let state = status(&c, &id)?.filter(|_| is_new);
+            c.commit()?;
+            live.publish(Live::Inventory);
+            state.into_iter().for_each(|s| live.publish(Live::Status(s)));
+            events.into_iter().for_each(|e| live.publish(Live::Event(e)));
             Ok(d)
         })
         .await?;
     app.leave(before, &d.id).await;
     app.monitor.soon(&d.id);
-    app.publish(Live::Inventory);
     Ok(Json(d))
 }
 
@@ -120,25 +176,32 @@ pub async fn remove(
     if app.jobs.has_card_work(&id) {
         return Err(ApiError::conflict("card_device_busy"));
     }
-    let (gone, loads) = (id.clone(), app.clone());
+    let (gone, live) = (id.clone(), app.clone());
     let before = app.connections(&id).await;
     app.db
         .run(move |c| {
-            load::idle(&loads, &id)?;
-            let d = device(c, &id)?;
-            delete_device(c, &id)?;
+            load::idle(&live, &id)?;
+            let c = c.transaction()?;
+            let d = device(&c, &id)?;
+            delete_device(&c, &id)?;
             audit(
-                c,
+                &c,
                 &me.username,
                 "device.delete",
                 &d.name,
                 json!({ "id": id, "model": d.model_id, "host": d.host }),
-            )
+            )?;
+            let events = monitor::settle(&c)?;
+            c.commit()?;
+            live.publish(Live::Inventory);
+            events
+                .into_iter()
+                .for_each(|e| live.publish(Live::Event(e)));
+            Ok(())
         })
         .await?;
     app.leave(before, &gone).await;
     app.monitor.forget(&gone);
-    app.publish(Live::Inventory);
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -156,6 +219,13 @@ pub struct DevicePassword {
     pub program: bool,
 }
 
+/// Whether somebody only typed the usual port into the empty field.
+fn is_usual_port(d: &Device, port: Option<u16>) -> bool {
+    let driver = d.driver.as_deref().and_then(otc_drivers::by_id);
+    let typed = Device { port, ..d.clone() };
+    port.is_some() && driver.is_some_and(|driver| is_same_port(&*driver, d, &typed))
+}
+
 /// The stored password of a device, but only for the address and the account it was entered for.
 async fn stored_password(
     app: &App,
@@ -166,13 +236,14 @@ async fn stored_password(
     username: &str,
 ) -> ApiResult<Option<String>> {
     let d = app.db.run(move |c| device(c, &from)).await?;
-    let (its_port, its_user, secret) = match (way, d.program) {
-        (Way::Device, _) => (d.port, d.username, d.secret_id),
-        (Way::Program, Some(p)) => (p.port, p.username, p.secret_id),
+    let (its_port, its_user, secret) = match (way, &d.program) {
+        (Way::Device, _) => (d.port, &d.username, &d.secret_id),
+        (Way::Program, Some(p)) => (p.port, &p.username, &p.secret_id),
         (Way::Program, None) => return Ok(None),
     };
-    let same = d.host.eq_ignore_ascii_case(host) && its_port == port && its_user == username;
-    let Some(secret) = secret.filter(|_| same) else {
+    let same_port = its_port == port || (way == Way::Device && is_usual_port(&d, port));
+    let same = d.host.eq_ignore_ascii_case(host) && same_port && its_user == username;
+    let Some(secret) = secret.clone().filter(|_| same) else {
         return Ok(None);
     };
     let vault = app.vault.clone();
@@ -207,33 +278,40 @@ pub async fn set_password(
         };
         input.password = Some(known.ok_or_else(|| ApiError::conflict("password_elsewhere"))?);
     }
-    let (vault, loads) = (app.vault.clone(), app.clone());
+    let (vault, live) = (app.vault.clone(), app.clone());
     let before = app.connections(&id).await;
     let d = app
         .db
         .run(move |c| {
-            load::idle(&loads, &id)?;
+            load::idle(&live, &id)?;
+            let c = c.transaction()?;
             let secret = input
                 .password
                 .filter(|p| !p.is_empty())
-                .map(|p| vault.put(c, &p))
+                .map(|p| vault.put(&c, &p))
                 .transpose()?;
-            if way == Way::Program && device(c, &id)?.program.is_none() {
+            if way == Way::Program && device(&c, &id)?.program.is_none() {
                 return Err(otc_store::StoreError::Invalid("program"));
             }
-            set_device_secret(c, &id, way, secret.as_deref())?;
-            let d = device(c, &id)?;
+            set_device_secret(&c, &id, way, secret.as_deref())?;
+            let d = device(&c, &id)?;
             let stored = match way {
                 Way::Device => d.has_password,
                 Way::Program => d.program.as_ref().is_some_and(|p| p.has_password),
             };
             audit(
-                c,
+                &c,
                 &me.username,
                 "device.password",
                 &d.name,
                 json!({ "id": id, "stored": stored }),
             )?;
+            // An account is part of the way.
+            let events = monitor::settle(&c)?;
+            c.commit()?;
+            events
+                .into_iter()
+                .for_each(|e| live.publish(Live::Event(e)));
             Ok(d)
         })
         .await?;
@@ -252,7 +330,14 @@ pub async fn check(
     for (driver, ep) in app.connections(&d.id).await {
         driver.try_again(&ep).await;
     }
-    monitor::check(&app, &d.id).await.map(Json)
+    // It goes on when the person closes the page: whoever asked, the answer is noted.
+    let check = tokio::spawn(async move { monitor::check(&app, &d.id).await });
+    check.await.map_err(ApiError::internal)?.map(Json)
+}
+
+/// The ways to devices that are lost now, named as in the events about them.
+pub async fn lost_ways(State(app): State<App>, _: Viewer) -> ApiResult<Json<Vec<String>>> {
+    Ok(Json(app.db.run(|c| monitor::lost(c)).await?))
 }
 
 /// What the terminals show right now.
@@ -377,4 +462,109 @@ pub async fn test(
         health,
         identity: driver.identify(&ep).await.ok(),
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_usual_port_may_be_typed_or_left_empty() {
+        let broker = |port: Option<u16>, tls: &str| -> Device {
+            serde_json::from_value(json!({
+                "id": "d", "area_id": "a", "model_id": "m", "name": "Su", "asset_tag": "",
+                "note": "", "driver": "zigbee-device", "host": "10.0.0.9", "port": port,
+                "options": { "device": "0x01", "tls": tls }, "username": "", "has_password": true,
+                "poll_seconds": 60, "program": null, "created_at": 0, "updated_at": 0
+            }))
+            .unwrap()
+        };
+        assert!(is_usual_port(&broker(None, "off"), Some(1883)));
+        assert!(is_usual_port(&broker(None, "on"), Some(8883)));
+        // The password was not entered for these.
+        assert!(!is_usual_port(&broker(None, "off"), Some(8883)));
+        assert!(!is_usual_port(&broker(Some(1884), "off"), Some(1883)));
+        assert!(!is_usual_port(&broker(Some(1883), "off"), None));
+    }
+
+    #[test]
+    fn only_what_means_another_device_makes_old_findings_void() {
+        let sensor = |options: serde_json::Value| -> Device {
+            serde_json::from_value(json!({
+                "id": "d", "area_id": "a", "model_id": "m", "name": "Su", "asset_tag": "",
+                "note": "", "driver": "zigbee-device", "host": "10.0.0.9", "port": null,
+                "options": options, "username": "", "has_password": false, "poll_seconds": 60,
+                "program": null, "created_at": 0, "updated_at": 0
+            }))
+            .unwrap()
+        };
+        let old = sensor(json!({ "device": "0x01" }));
+        for (options, same) in [
+            // Stored by the form, although nobody typed it.
+            (
+                json!({ "device": "0x01", "base_topic": "zigbee2mqtt" }),
+                true,
+            ),
+            (json!({ "device": "0x01", "tls": "on", "io": "" }), true),
+            // The certificate of the broker was renewed.
+            (
+                json!({ "device": "0x01", "tls_sha256": "ab".repeat(32) }),
+                true,
+            ),
+            (json!({ "device": "0x02" }), false),
+            (json!({ "device": "0x01", "base_topic": "depo" }), false),
+        ] {
+            let new = sensor(options.clone());
+            assert_eq!(is_same_source(&old, &new), same, "{options}");
+            assert_eq!(is_same_source(&new, &old), same, "{options}");
+        }
+        let moved = Device {
+            host: "10.0.0.8".into(),
+            ..old.clone()
+        };
+        assert!(!is_same_source(&old, &moved));
+    }
+
+    /// Correcting the form must not end an alarm without a word.
+    #[test]
+    fn the_same_address_in_other_letters_is_the_same_device() {
+        let at = |driver: &str, host: &str, port: Option<u16>, tls: &str| -> Device {
+            serde_json::from_value(json!({
+                "id": "d", "area_id": "a", "model_id": "m", "name": "x", "asset_tag": "",
+                "note": "", "driver": driver, "host": host, "port": port,
+                "options": { "tls": tls }, "username": "", "has_password": false,
+                "poll_seconds": 60, "program": null, "created_at": 0, "updated_at": 0
+            }))
+            .unwrap()
+        };
+        let plain = |port| at("zigbee2mqtt", "Broker.local", port, "off");
+        let sealed = |port| at("zigbee2mqtt", "Broker.local", port, "on");
+        for (a, b, same) in [
+            (
+                at("s7", "PLC-1", None, ""),
+                at("s7", " plc-1 ", Some(102), ""),
+                true,
+            ),
+            (
+                at("s7", "plc-1", None, ""),
+                at("s7", "plc-1", Some(1102), ""),
+                false,
+            ),
+            (plain(None), plain(Some(1883)), true),
+            (sealed(None), sealed(Some(8883)), true),
+            (plain(Some(1883)), sealed(Some(8883)), true),
+            (plain(None), sealed(Some(1883)), true),
+            (plain(Some(1884)), sealed(Some(1884)), true),
+            (plain(None), plain(Some(8883)), false),
+            // Here somebody has to give the port, so there is no usual one.
+            (
+                at("slmp", "q", None, ""),
+                at("slmp", "q", Some(5007), ""),
+                false,
+            ),
+        ] {
+            assert_eq!(is_same_source(&a, &b), same, "{:?} {:?}", a.port, b.port);
+            assert_eq!(is_same_source(&b, &a), same, "{:?} {:?}", b.port, a.port);
+        }
+    }
 }

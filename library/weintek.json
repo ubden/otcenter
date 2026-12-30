@@ -331,6 +331,46 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek cMT3072XH2 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3072XH2"
+        },
+        {
+          "title": "Weintek cMT3072XHT product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3072XHT"
+        },
+        {
+          "title": "Weintek cMT3092X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3092X"
+        },
+        {
+          "title": "Weintek cMT1106X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT1106X"
+        },
+        {
+          "title": "Weintek cMT3108XH product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3108XH"
+        },
+        {
+          "title": "Weintek cMT3108XP product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3108XP"
+        },
+        {
+          "title": "Weintek cMT2128X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2128X"
+        },
+        {
+          "title": "Weintek cMT2158X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2158X"
+        },
+        {
+          "title": "Weintek cMT3152X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT3152X"
+        },
+        {
+          "title": "Weintek cMT2166X product page",
+          "url": "https://www.weintek.com/Product/Model/cMT2166X"
         }
       ],
       "models": [
@@ -431,6 +471,59 @@
           }
         },
         {
+          "id": "weintek.cmt-x.cmt3072xh2",
+          "name": "cMT3072XH2",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 35,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm.",
+            "en": "Panel cutout 192 x 138 mm."
+          }
+        },
+        {
           "id": "weintek.cmt-x.cmt3072xh3",
           "name": "cMT3072XH3",
           "size": {
@@ -479,8 +572,157 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. Önceki sürümler cMT3072X, XH ve XH2 adını taşır.",
-            "en": "Panel cutout 192 x 138 mm. Earlier versions are named cMT3072X, XH and XH2."
+            "tr": "Panel kesimi 192 x 138 mm. Önceki sürümler cMT3072X ve cMT3072XH adını taşır.",
+            "en": "Panel cutout 192 x 138 mm. Earlier versions are named cMT3072X and cMT3072XH."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3072xht",
+          "name": "cMT3072XHT",
+          "size": {
+            "width": 200.4,
+            "height": 146.5,
+            "depth": 36,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "metal"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. Alüminyum gövdelidir.",
+            "en": "Panel cutout 192 x 138 mm. The case is aluminium."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3092x",
+          "name": "cMT3092X",
+          "size": {
+            "width": 260.6,
+            "height": 203.1,
+            "depth": 44.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9.7,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 250 x 192 mm.",
+            "en": "Panel cutout 250 x 192 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt1106x",
+          "name": "cMT1106X",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 38,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm. Tek Ethernet portu vardır.",
+            "en": "Panel cutout 260 x 202 mm. It has one Ethernet port."
           }
         },
         {
@@ -582,6 +824,329 @@
           "note": {
             "tr": "Panel kesimi 260 x 202 mm.",
             "en": "Panel cutout 260 x 202 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3108xh",
+          "name": "cMT3108XH",
+          "size": {
+            "width": 266,
+            "height": 196,
+            "depth": 40,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 255 x 185 mm.",
+            "en": "Panel cutout 255 x 185 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3108xp",
+          "name": "cMT3108XP",
+          "size": {
+            "width": 266,
+            "height": 196,
+            "depth": 42.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1280,
+            "px_height": 800
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 255 x 185 mm. Kapasitif cam yüzey, plastik gövde.",
+            "en": "Panel cutout 255 x 185 mm. Capacitive glass, plastic case."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt2128x",
+          "name": "cMT2128X",
+          "size": {
+            "width": 317,
+            "height": 243,
+            "depth": 41,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "microSD"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 305 x 231 mm.",
+            "en": "Panel cutout 305 x 231 mm."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt2158x",
+          "name": "cMT2158X",
+          "size": {
+            "width": 366,
+            "height": 293,
+            "depth": 48.2,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Line Out"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "metal"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt3152x",
+          "name": "cMT3152X",
+          "size": {
+            "width": 366,
+            "height": 293,
+            "depth": 51.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Line Out"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 352 x 279 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka.",
+            "en": "Panel cutout 352 x 279 mm. Capacitive glass, plastic bezel, aluminium rear."
+          }
+        },
+        {
+          "id": "weintek.cmt-x.cmt2166x",
+          "name": "cMT2166X",
+          "size": {
+            "width": 400,
+            "height": 263,
+            "depth": 27.6,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 15.6,
+            "px_width": 1920,
+            "px_height": 1080
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-x",
+            "params": {
+              "bezel": "glass"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. Tek Ethernet portu vardır.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. It has one Ethernet port."
           }
         },
         {
@@ -1584,6 +2149,10 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek cMT3151 data sheet (distributor copy)",
+          "url": "https://www.rusavtomatika.com/manuals/cMT3151.pdf"
         }
       ],
       "models": [
@@ -1613,8 +2182,8 @@
           "size": {
             "width": 260.6,
             "height": 203.1,
-            "depth": 44.5,
-            "confirmed": false
+            "depth": 36.5,
+            "confirmed": true
           },
           "screen": {
             "inches": 9.7,
@@ -1623,9 +2192,29 @@
           },
           "ports": [
             {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
               "kind": "rs485",
               "count": 2,
-              "label": "COM2/COM3"
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "Con.A"
             },
             {
               "kind": "sd",
@@ -1633,13 +2222,14 @@
               "label": "SD"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 250 x 192 mm. Derinlik için kaynaklar çelişir: 28,6 ve 44,5 mm.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 250 x 192 mm. Sources disagree on the depth: 28.6 and 44.5 mm."
+            "tr": "Panel kesimi 250 x 192 mm.",
+            "en": "Panel cutout 250 x 192 mm."
           }
         },
         {
@@ -1648,18 +2238,66 @@
           "size": {
             "width": 366,
             "height": 293,
-            "confirmed": false
+            "depth": 48.2,
+            "confirmed": true
           },
           "screen": {
-            "inches": 15
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "can",
+              "count": 1,
+              "label": "CAN Bus"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Line Out"
+            }
+          ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt",
-            "params": {}
+            "params": {
+              "bezel": "metal"
+            }
           },
           "note": {
-            "tr": "Ölçü doğrulanmadı. Panel kesimi bir satıcı tablosunda 352 x 279 mm olarak geçer; dış ölçü bundan tahmin edildi.",
-            "en": "The size is not confirmed. A seller table gives the panel cutout as 352 x 279 mm; the outer size is estimated from it."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. COM1 RS-485, COM3 RS-232 de taşır. İki görüntü girişi vardır.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. COM1 also carries RS-485 and COM3 also RS-232. It has two video inputs."
           }
         }
       ]
@@ -1903,6 +2541,18 @@
         {
           "title": "Weintek EBPro User Manual, Ch. 5 System Parameter Settings",
           "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/EBPro/UserManual/eng/UserManual_separate_chapter/Chapter_05_System_Parameter_Settings.pdf"
+        },
+        {
+          "title": "Weintek cMT-SVR-100 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT-SVR-100"
+        },
+        {
+          "title": "Weintek cMT-SVRX-820 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT-SVRX-820"
+        },
+        {
+          "title": "Weintek cMT-FHDX-820 product page",
+          "url": "https://www.weintek.com/Product/Model/cMT-FHDX-820"
         }
       ],
       "models": [
@@ -1910,18 +2560,39 @@
           "id": "weintek.cmt-headless.cmt-svr",
           "name": "cMT-SVR",
           "size": {
-            "width": 110,
-            "height": 80,
-            "depth": 30,
-            "confirmed": false
+            "width": 27,
+            "height": 130,
+            "depth": 115,
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "ethernet",
               "count": 2,
               "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "microSD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
             "params": {
@@ -1929,8 +2600,56 @@
             }
           },
           "note": {
-            "tr": "Ölçü doğrulanmadı. Kaynakta ölçü bulunamadı, kaba tahmindir. İki Ethernet portu ve bir COM portu vardır.",
-            "en": "The size is not confirmed. No size was found in a source; this is a rough guess. It has two Ethernet ports and a COM port."
+            "tr": "Ölçü ve portlar cMT-SVR-100 ve 102 tipinindir. 200 ve 202 tiplerinde tek Ethernet portu vardır. Portların yüzdeki yeri belgeden alınmadı.",
+            "en": "Size and ports are those of the types cMT-SVR-100 and 102. The types 200 and 202 have one Ethernet port. The position of the ports on the face is not taken from a document."
+          }
+        },
+        {
+          "id": "weintek.cmt-headless.cmt-svrx-820",
+          "name": "cMT-SVRX-820",
+          "size": {
+            "width": 29.8,
+            "height": 130,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "microSD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-headless",
+            "params": {
+              "hdmi": false
+            }
+          },
+          "note": {
+            "tr": "Portların yüzdeki yeri belgeden alınmadı.",
+            "en": "The position of the ports on the face is not taken from a document."
           }
         },
         {
@@ -1963,6 +2682,59 @@
           "note": {
             "tr": "Ölçü doğrulanmadı. Kaba tahmindir. HDMI çıkışı 1920 x 1080 noktadır.",
             "en": "The size is not confirmed. This is a rough guess. The HDMI output is 1920 x 1080."
+          }
+        },
+        {
+          "id": "weintek.cmt-headless.cmt-fhdx-820",
+          "name": "cMT-FHDX-820",
+          "size": {
+            "width": 29.8,
+            "height": 130,
+            "depth": 115,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": "microSD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "COM2/COM3"
+            },
+            {
+              "kind": "hdmi",
+              "count": 1,
+              "label": "HDMI"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-cmt-headless",
+            "params": {
+              "hdmi": true
+            }
+          },
+          "note": {
+            "tr": "HDMI çıkışı en çok 1920 x 1080 noktadır. Portların yüzdeki yeri belgeden alınmadı.",
+            "en": "The HDMI output goes up to 1920 x 1080. The position of the ports on the face is not taken from a document."
           }
         },
         {
@@ -2217,9 +2989,63 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek iE / XE / iP series brochure, 2023 (distributor copy)",
+          "url": "https://www.wolfautomation.com/content/weintek-ie-xe-ip-series-hmi-brochure.pdf"
+        },
+        {
+          "title": "Weintek MT6071iP data sheet (distributor copy)",
+          "url": "https://www.rusavtomatika.com/manuals/MT6071iP.pdf"
         }
       ],
       "models": [
+        {
+          "id": "weintek.ip.mt8051ip",
+          "name": "MT8051iP",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "12-24 VDC",
+          "drawing": {
+            "template": "weintek-ip",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+          }
+        },
         {
           "id": "weintek.ip.mt8072ip",
           "name": "MT8072iP",
@@ -2273,20 +3099,135 @@
             "width": 200.4,
             "height": 146.5,
             "depth": 34,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 7,
             "px_width": 800,
             "px_height": 480
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "12-24 VDC",
           "drawing": {
             "template": "weintek-ip",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Çözünürlük MT8072iP ile aynı kabul edildi, portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. The resolution is assumed equal to the MT8072iP; the ports could not be read."
+            "tr": "Panel kesimi 192 x 138 mm.",
+            "en": "Panel cutout 192 x 138 mm."
+          }
+        },
+        {
+          "id": "weintek.ip.mt6071ip",
+          "name": "MT6071iP",
+          "size": {
+            "width": 200.4,
+            "height": 146.5,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ip",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. Ethernet portu yoktur; ağdan izlenemez.",
+            "en": "Panel cutout 192 x 138 mm. It has no Ethernet port, so it cannot be watched over the network."
+          }
+        },
+        {
+          "id": "weintek.ip.mt8102ip",
+          "name": "MT8102iP",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 36.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "12-24 VDC",
+          "drawing": {
+            "template": "weintek-ip",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm.",
+            "en": "Panel cutout 260 x 202 mm."
           }
         }
       ]
@@ -2553,6 +3494,22 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek iE / XE / iP series brochure, 2023 (distributor copy)",
+          "url": "https://www.wolfautomation.com/content/weintek-ie-xe-ip-series-hmi-brochure.pdf"
+        },
+        {
+          "title": "Weintek MT8073iE data sheet (distributor copy)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8073iE.pdf"
+        },
+        {
+          "title": "Weintek MT8103iE data sheet (distributor copy)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8103iE.pdf"
+        },
+        {
+          "title": "Weintek MT8121iE data sheet (distributor copy)",
+          "url": "https://www.rusavtomatika.com/manuals/MT8121iE.pdf"
         }
       ],
       "models": [
@@ -2563,10 +3520,12 @@
             "width": 128,
             "height": 102,
             "depth": 32,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
-            "inches": 4.3
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
           },
           "ports": [
             {
@@ -2590,13 +3549,106 @@
               "label": "COM3"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-ie",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8053ie",
+          "name": "MT8053iE",
+          "size": {
+            "width": 128,
+            "height": 102,
+            "depth": 32,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8070ie",
+          "name": "MT8070iE",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 192 x 138 mm. COM1 also carries RS-485."
           }
         },
         {
@@ -2606,10 +3658,12 @@
             "width": 200.3,
             "height": 146.3,
             "depth": 34,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
-            "inches": 7
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
           },
           "ports": [
             {
@@ -2639,8 +3693,54 @@
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm."
+            "tr": "Panel kesimi 192 x 138 mm.",
+            "en": "Panel cutout 192 x 138 mm."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8073ie",
+          "name": "MT8073iE",
+          "size": {
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 34,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "COM1/COM3"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 192 x 138 mm. COM3 RS-485 de taşır.",
+            "en": "Panel cutout 192 x 138 mm. COM3 also carries RS-485."
           }
         },
         {
@@ -2650,10 +3750,12 @@
             "width": 271,
             "height": 213,
             "depth": 36.4,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
-            "inches": 10.1
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
           },
           "ports": [
             {
@@ -2668,22 +3770,125 @@
             },
             {
               "kind": "rs485",
-              "count": 1,
+              "count": 3,
               "label": "Con.A"
             },
             {
               "kind": "rs232",
-              "count": 1,
+              "count": 2,
               "label": "Con.B"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-ie",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 260 x 202 mm. Ethernet ve USB, MT8071iE ile aynı kabul edildi.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 260 x 202 mm. Ethernet and USB are assumed equal to the MT8071iE."
+            "tr": "Panel kesimi 260 x 202 mm.",
+            "en": "Panel cutout 260 x 202 mm."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8103ie",
+          "name": "MT8103iE",
+          "size": {
+            "width": 271,
+            "height": 213,
+            "depth": 36.4,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 3,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 260 x 202 mm. Wi-Fi vardır.",
+            "en": "Panel cutout 260 x 202 mm. It has Wi-Fi."
+          }
+        },
+        {
+          "id": "weintek.ie.mt8121ie",
+          "name": "MT8121iE",
+          "size": {
+            "width": 322,
+            "height": 243,
+            "depth": 51,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-ie",
+            "params": {}
+          },
+          "note": {
+            "tr": "Panel kesimi 305 x 231 mm. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
+            "en": "Panel cutout 305 x 231 mm. COM1 also carries RS-485. The type of the USB Client socket is a guess."
           }
         }
       ]
@@ -2950,16 +4155,21 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek iE / XE / iP series brochure, 2023 (distributor copy)",
+          "url": "https://www.wolfautomation.com/content/weintek-ie-xe-ip-series-hmi-brochure.pdf"
         }
       ],
       "models": [
         {
-          "id": "weintek.xe.mt8092xe",
-          "name": "MT8092XE",
+          "id": "weintek.xe.mt8090xe",
+          "name": "MT8090XE",
           "size": {
             "width": 260.6,
             "height": 203.1,
-            "confirmed": false
+            "depth": 36.5,
+            "confirmed": true
           },
           "screen": {
             "inches": 9.7,
@@ -2968,44 +4178,147 @@
           },
           "ports": [
             {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1/COM3"
+              "label": "Con.B"
+            }
+          ],
+          "supply": "24 VDC",
+          "drawing": {
+            "template": "weintek-xe",
+            "params": {
+              "bezel": "framed"
+            }
+          },
+          "note": {
+            "tr": "Panel kesimi 250 x 192 mm.",
+            "en": "Panel cutout 250 x 192 mm."
+          }
+        },
+        {
+          "id": "weintek.xe.mt8092xe",
+          "name": "MT8092XE",
+          "size": {
+            "width": 260.6,
+            "height": 203.1,
+            "depth": 36.5,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 9.7,
+            "px_width": 1024,
+            "px_height": 768
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "Con.A"
+            },
+            {
+              "kind": "rs232",
+              "count": 2,
+              "label": "Con.B"
             },
             {
               "kind": "can",
               "count": 1,
-              "label": "CAN Bus"
+              "label": "Con.A"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-xe",
-            "params": {}
+            "params": {
+              "bezel": "framed"
+            }
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. RS-232 bağlantısı 9 uçlu D-sub soketidir. Diğer portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The RS-232 connection is a 9-pin D-sub. The other ports could not be read."
+            "tr": "Panel kesimi 250 x 192 mm.",
+            "en": "Panel cutout 250 x 192 mm."
           }
         },
         {
           "id": "weintek.xe.mt8121xe3",
           "name": "MT8121XE3",
           "size": {
-            "width": 322,
+            "width": 317,
             "height": 243,
-            "depth": 51,
-            "confirmed": false
+            "depth": 41,
+            "confirmed": true
           },
           "screen": {
-            "inches": 12.1
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-xe",
-            "params": {}
+            "params": {
+              "bezel": "framed"
+            }
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Ekran boyutu model adından çıkarıldı, portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The screen size is taken from the model name; the ports could not be read."
+            "tr": "Panel kesimi 305 x 231 mm. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
+            "en": "Panel cutout 305 x 231 mm. COM1 also carries RS-485. The type of the USB Client socket is a guess."
           }
         },
         {
@@ -3014,7 +4327,8 @@
           "size": {
             "width": 366,
             "height": 293,
-            "confirmed": false
+            "depth": 57,
+            "confirmed": true
           },
           "screen": {
             "inches": 15,
@@ -3023,23 +4337,46 @@
           },
           "ports": [
             {
-              "kind": "rs485",
-              "count": 2,
-              "label": "COM1/COM3"
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": "USB Client"
             },
             {
               "kind": "rs232",
               "count": 1,
               "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM3"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-xe",
-            "params": {}
+            "params": {
+              "bezel": "metal"
+            }
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 352 x 279 mm. Dış ölçü alıntıda belirsizdir. Diğer portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 352 x 279 mm. The outer size is ambiguous in the excerpt. The other ports could not be read."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. COM1 also carries RS-485. The type of the USB Client socket is a guess."
           }
         }
       ]

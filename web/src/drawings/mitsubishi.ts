@@ -132,6 +132,66 @@ function outputs(count: number, groups: number[], first = 0) {
   return names
 }
 
+/** Terminal names from a short text: `Y4-13` stands for the octal numbers 4 to 13, `.` for an unused place. */
+const run = (text: string) =>
+  text.split(' ').flatMap((t) => {
+    const [, letter = '', from = '', to = ''] = /^([XY])(\d+)-(\d+)$/.exec(t) ?? []
+    if (!letter) return [t === '.' ? '•' : t]
+    const first = Number.parseInt(from, 8)
+    return Array.from({ length: Number.parseInt(to, 8) - first + 1 }, (_, i) => letter + (first + i).toString(8))
+  })
+
+const SMALL = 'L ⏚ N S/S'
+const LARGE = `${SMALL} . 0V 24V`
+const SINGLES = '24V 0V COM0 Y0 COM1 Y1 COM2 Y2'
+const FIFTHS = '24V 0V COM0 Y0-3 . COM1 Y4-7 . COM2 Y10-13 . COM3 Y14-17 .'
+
+/**
+ * Input and output side of the AC types, from the terminal layouts of the hardware manuals.
+ * The order is a zigzag from the left: first the inner row on top and the outer row below.
+ */
+const FX_TERMINALS: Record<string, [string, string]> = {
+  'fx3s-10': [`${SMALL} X0-5 . .`, `${SINGLES} COM3 Y3 . .`],
+  'fx3s-14': [`${SMALL} X0-7`, `${SINGLES} Y3-5 .`],
+  'fx3s-20': [`${SMALL} X0-13`, `${SINGLES} COM3 Y3 COM4 Y4-7 .`],
+  'fx3s-30': [`${SMALL} S/S S/S X0-17`, `${SINGLES} Y3-5 COM3 Y6-11 COM4 Y12-15 .`],
+  'fx3g-14': [`${SMALL} X0-7 . . . . . .`, `${SINGLES} COM3 Y3 COM4 Y4 COM5 Y5 . . . .`],
+  'fx3g-24': [`${SMALL} X0-15`, `${SINGLES} COM3 Y3-5 COM4 Y6-11 .`],
+  'fx3g-40': [`${SMALL} X0-27`, `${SINGLES} Y3 . COM3 Y4-7 . COM4 Y10-13 . COM5 Y14-17 .`],
+  'fx3g-60': [`${SMALL} X0-43`, `${SINGLES} Y3 . COM3 Y4-7 . COM4 Y10-13 . COM5 Y14-17 . COM6 Y20-23 . COM7 Y24-27 .`],
+  'fx3u-16': [`${LARGE} X0-7 . . . . .`, '. . Y0 Y0 Y1 Y1 Y2 Y2 Y3 Y3 Y4 Y4 Y5 Y5 Y6 Y6 Y7 Y7 . .'],
+  'fx3u-32': [`${LARGE} X0-17 .`, 'COM1 Y0-3 . COM2 Y4-7 . COM3 Y10-13 . COM4 Y14-17 .'],
+  'fx3u-48': [`${LARGE} X0-27 .`, 'COM1 Y0-3 . COM2 Y4-7 . COM3 Y10-13 . COM4 Y14-27 COM5'],
+  'fx3u-64': [`${LARGE} 0V 24V X0-37 .`, 'COM1 Y0-3 . COM2 Y4-7 . COM3 Y10-13 . COM4 Y14-17 . COM5 Y20-37 COM6'],
+  'fx3u-80': [
+    `${LARGE} 0V 24V X0-17 . . X20-27 . . X30-37 . . X40-47 .`,
+    'COM1 Y0-3 . COM2 Y4-7 . COM3 Y10-13 . COM4 Y14-17 . COM5 Y20-27 . . . COM6 Y30-37 . COM7 Y40-47 .',
+  ],
+  'fx3u-128': [
+    `${LARGE} 0V 24V X0-77 .`,
+    'COM1 Y0-3 COM2 Y4-7 COM3 Y10-13 COM4 Y14-17 COM5 Y20-27 COM6 Y30-37 COM7 Y40-47 COM8 Y50-57 COM9 Y60-67 COM10 Y70-77',
+  ],
+  'fx5s-30': [`${SMALL} X0-17`, '24V 0V COM0 Y0-3 COM1 Y4-7 COM2 Y10-12 COM3 Y13-15'],
+  'fx5s-40': [`${SMALL} X0-27`, FIFTHS],
+  'fx5s-60': [`${SMALL} X0-43`, `${FIFTHS} COM4 Y20-23 . COM5 Y24-27 .`],
+  'fx5uj-24': [`${SMALL} X0-15`, '24V 0V COM0 Y0-2 COM1 Y3-5 COM2 Y6-11 .'],
+  'fx5uj-40': [`${SMALL} X0-27`, FIFTHS],
+  'fx5uj-60': [`${SMALL} X0-43`, `${FIFTHS} COM4 Y20-23 . COM5 Y24-27 .`],
+  'fx5u-32': [`${LARGE} X0-17 .`, 'COM0 Y0-3 . COM1 Y4-7 . COM2 Y10-13 . COM3 Y14-17 .'],
+  'fx5u-64': [`${LARGE} 0V 24V X0-37 .`, 'COM0 Y0-3 . COM1 Y4-7 . COM2 Y10-13 . COM3 Y14-17 . COM4 Y20-37 COM5'],
+  'fx5u-80': [
+    `${LARGE} 0V 24V X0-17 . . X20-27 . . X30-37 . . X40-47 .`,
+    'COM0 Y0-3 . COM1 Y4-7 . COM2 Y10-13 . COM3 Y14-17 . COM4 Y20-27 . . . COM5 Y30-37 . COM6 Y40-47 .',
+  ],
+}
+
+/** The two lists for a type such as "FX3U-64M"; a type without a layout gets screws without names. */
+function fxTerminals(s: Scene): [string[], string[]] {
+  const [, series = '', points = ''] = /(FX\w+)-(\d+)/.exec(s.model.name) ?? []
+  const lists = FX_TERMINALS[`${series.toLowerCase().replace('fx3ge', 'fx3g')}-${points}`]
+  return lists ? [run(lists[0]), run(lists[1])] : [[], []]
+}
+
 interface FxLook {
   body: string
   face: string
@@ -143,6 +203,8 @@ interface FxLook {
   lens: string
   /** The flaps over the terminals are drawn closed. */
   flap?: boolean
+  /** The names come from the maker's layout: their number gives the columns and the zigzag starts inside. */
+  exact?: boolean
 }
 
 /** Height of a terminal block with its name strip. */
@@ -153,7 +215,9 @@ const BLOCK = 21
  * carry a dot, as on the real blocks.
  */
 function fxBlock(x: number, y: number, w: number, list: string[], look: FxLook, bottom: boolean) {
-  const columns = Math.max(Math.ceil(list.length / 2), Math.round(w / 9.6))
+  const columns =
+    look.exact && list.length ? Math.ceil(list.length / 2) : Math.max(Math.ceil(list.length / 2), Math.round(w / 9.6))
+  const swap = look.exact && !bottom ? 1 : 0
   const names = Array.from({ length: columns * 2 }, (_, i) => list[i] ?? '•')
   const pitch = w / (columns + 0.5)
   const cx = (i: number) => x + pitch * (Math.floor(i / 2) + (i % 2 ? 1 : 0.5))
@@ -173,7 +237,7 @@ function fxBlock(x: number, y: number, w: number, list: string[], look: FxLook, 
       line(x + 0.6, blockY + 7.1, x + w - 0.6, blockY + 7.1, '#000000', 0.3, 0.6) +
       names
         .map((_, i) => {
-          const top = tier(i % 2)
+          const top = tier((i + swap) % 2)
           return (
             (i > 1 || i % 2
               ? line(cx(i) - pitch / 2, top + 0.5, cx(i) - pitch / 2, top + 6.6, '#000000', 0.35, 0.55)
@@ -189,7 +253,7 @@ function fxBlock(x: number, y: number, w: number, list: string[], look: FxLook, 
     box(x, stripY, w, 4.8, { fill: look.strip, r: 0.3 }) +
     names
       .map((name, i) =>
-        label(cx(i), stripY + ((i % 2 === 0) !== bottom ? 2 : 4.2), name, {
+        label(cx(i), stripY + (((i + swap) % 2 === 0) !== bottom ? 2 : 4.2), name, {
           size: Math.min(1.9, pitch * 0.26),
           color: look.stripInk,
           anchor: 'middle',
@@ -267,6 +331,7 @@ const FX1: FxLook = {
 }
 const FX2: FxLook = { ...FX1, body: '#C9C9C2', face: '#D6D6CF', block: '#24272A' }
 const FX3: FxLook = {
+  exact: true,
   body: '#34373A',
   face: '#4D5256',
   block: '#1D2022',
@@ -276,6 +341,7 @@ const FX3: FxLook = {
   lens: RED_LENS,
 }
 const FX5: FxLook = {
+  exact: true,
   body: '#25282B',
   face: '#33373B',
   block: '#3C4145',
@@ -416,13 +482,41 @@ const fx2: Template = (s) =>
     ? fxNarrow(s, FX2, ['POWER', 'RUN', 'BATT.V', 'PROG-E'], '#4B5054')
     : fx2n(s)
 
+/** FX3GE: an FX3G with a part on its left for Ethernet and the analogue terminals. */
+function fx3ge(s: Scene) {
+  const { w, h, lamps } = s
+  const part = 40
+  const plug = (y: number, names: string[], title: string, ty: number) =>
+    terminals(5, y, names.length, { pitch: 6, height: 8, type: 'screw', color: FX3.block }) +
+    names.map((t, i) => label(8 + i * 6, ty, t, { size: 1.8, color: INK, anchor: 'middle' })).join('') +
+    label(5, title === 'INPUT' ? ty + 5.4 : ty - 4.8, `ANALOG ${title}`, { size: 1.8, color: INK })
+  return (
+    group(
+      part,
+      0,
+      fx3({
+        ...s,
+        w: w - part,
+        param: (key, fallback) => (key === 'line' ? ('fx3g' as typeof fallback) : s.param(key, fallback)),
+      }),
+    ) +
+    housing(0, 0, part, h, FX3.body) +
+    cover(1.6, 16, part - 3.2, h - 32, FX3.face, 1) +
+    plug(3.4, ['V1+', 'I1+', 'V2+', 'I2+', 'VI-'], 'INPUT', 14.6) +
+    rj45(6, 40, { link: lamps.link }) +
+    label(6, 57, '10BASE-T/100BASE-TX', { size: 1.7, color: INK, max: 24 }) +
+    ledColumn(26, 38, 4, lampRows(['100M', 'SD/RD', 'ERR', 'OPEN'], lamps), { size: 1.9, r: 1, color: INK, max: 9 }) +
+    plug(h - 11.4, ['V+', 'I+', 'VI-'], 'OUTPUT', h - 13)
+  )
+}
+
 const fx3: Template = (s) => {
   const { w, h, model, lamps, param } = s
   const kind = param<string>('line', 'fx3u')
+  if (kind === 'fx3ge') return fx3ge(s)
   if (kind === 'fx3uc') return fxNarrow(s, FX3, ['POWER', 'RUN', 'BATT', 'ERROR'], '#17191B')
   const out = outputsOf(s)
-  const top = ['⏚', 'L', 'N', 'S/S', '0V', '24V', ...octal('X', inputsOf(s))]
-  const bottom = outputs(out, kind === 'fx3u' ? [4, 4, 4, 4, 8] : [1, 1, 2, 4, 4, 4, 8], kind === 'fx3u' ? 1 : 0)
+  const [top, bottom] = fxTerminals(s)
   const panel = (x: number, y: number, pw: number, ph: number) => box(x, y, pw, ph, { fill: '#1B1E20', r: 0.7 })
 
   if (kind === 'fx3u') {
@@ -584,19 +678,14 @@ const iqF: Template = (s) => {
   const board = Math.min(50, x - boardX - 3)
   const outY = h - BLOCK - 2.6 - ioHeight(block, out)
   return (
-    fxBody(
-      s,
-      FX5,
-      ['⏚', 'L', 'N', 'S/S', '0V', '24V', ...octal('X', inputsOf(s))],
-      outputs(out, kind === 'fx5u' ? [4, 4, 4, 4, 8] : [1, 1, 2, 4, 4, 4, 8]),
-    ) +
+    fxBody(s, FX5, ...fxTerminals(s)) +
     // Left: network port, below it the cover with card slot, switch and small terminals.
     each(portCount(model, 'ethernet'), (i) => rj45(5 + i * 16, 24, { link: lamps.link })) +
     label(20.6, 31, 'ETHERNET', { size: 1.7, color: INK, max: 11 }) +
     recess(4, 37.4, bay, h - 60.6, '#17191B') +
     (sd ? cardSlot(6, 42.6, { w: 21, h: 3, name: 'SD' }) : vents(6, 41, 21, 5, 3)) +
     (serial
-      ? smallPlug(6, 51.4, ['RDA', 'RDB', 'SDA', 'SDB', 'SG'], 'RS-485') +
+      ? smallPlug(6, 51.4, ['SG', 'SDB', 'SDA', 'RDB', 'RDA'], 'RS-485') +
         smallPlug(28.4, 51.4, ['V1+', 'V2+', 'V-', 'V+', 'V-'], 'ANALOG') +
         slider(34, 42.8, 11, 3, lamps.run ? 0 : 0.5) +
         label(39.5, 41.4, 'RUN STOP', { size: 1.7, color: INK, anchor: 'middle', max: 13 })
@@ -768,9 +857,64 @@ const seriesA: Template = (s) => {
 const Q_BODY = '#D8D9D4'
 
 /** Front of a Q CPU, one slot of 27.4 mm wide. */
+/** Q02(H) to Q25H: card with eject button, five DIP switches, two levers, USB type B above the RS-232 port. */
+function qHighPerformance(x: number, w: number, h: number, s: Scene) {
+  const { model, lamps } = s
+  const usbB = portCount(model, 'usb_b') > 0
+  const lever = (lx: number, ly: number, names: [string, string], at: number) =>
+    slider(lx, ly, 8.4, 3, at) +
+    label(lx + 0.2, ly - 0.9, names[0], { size: 1.5, color: PRINT }) +
+    label(lx + 8.4, ly + 5, names[1], { size: 1.5, color: PRINT, anchor: 'end' })
+  return group(
+    x,
+    0,
+    housing(0, 0, w, h, Q_BODY, 0.8) +
+      box(w / 2 - 6, 0.7, 12, 2, { fill: '#8D959A', r: 0.5 }) +
+      box(0.8, 3.6, w - 1.6, 7, { fill: '#4B5054', r: 0.5 }) +
+      label(w / 2, 8.3, model.name, {
+        size: fitted(model.name, w - 3, 3.4),
+        color: INK,
+        anchor: 'middle',
+        weight: 700,
+      }) +
+      box(1.6, 12, w - 3.2, 16.4, { fill: '#ECEDE9', r: 0.5 }) +
+      ledColumn(4, 15, 3.7, lampRows(['MODE', 'RUN', 'ERR.', 'USER'], lamps), {
+        size: 1.9,
+        r: 1,
+        color: PRINT,
+        max: 8.6,
+      }) +
+      ledColumn(15.4, 15, 3.7, lampRows(['BAT.', 'BOOT'], lamps), { size: 1.9, r: 1, color: PRINT, max: 8.6 }) +
+      // Upper bay: memory card, DIP switches and the two levers.
+      recess(1.6, 30, w - 3.2, 31, '#A6A9A5') +
+      cardSlot(3.4, 32, { w: 23, h: 4.6, vertical: true }) +
+      button(3.2, 56, 5, 3.4, '#6A7074') +
+      label(9, 58.6, 'EJECT', { size: 1.4, color: PRINT }) +
+      box(11.6, 32, 12.6, 11, { fill: '#23282B', r: 0.4 }) +
+      each(
+        5,
+        (i) =>
+          slider(12.6 + i * 2.3, 34, 1.4, 5.2, 1) +
+          label(13.3 + i * 2.3, 41.8, String(i + 1), { size: 1.5, color: INK, anchor: 'middle' }),
+      ) +
+      lever(13.6, 45.6, ['STOP', 'RUN'], lamps.run ? 1 : 0) +
+      lever(13.6, 53.4, ['RESET', 'L.CLR'], 0.5) +
+      // Lower bay: ports.
+      recess(1.6, 63, w - 3.2, 28, '#A6A9A5') +
+      (usbB
+        ? usb(w - 15.6, 64.4, 'b') + label(3.4, 71, 'USB', { size: 1.9, color: PRINT, weight: 600 })
+        : box(3.6, 65, w - 7.2, 8, { fill: '#7D817E', r: 0.6 })) +
+      miniDin(w / 2, 81.6, 5.2) +
+      label(w / 2, 89.8, 'RS-232', { size: 1.8, color: PRINT, anchor: 'middle' }) +
+      box(w / 2 - 6, h - 5.2, 12, 2.8, { fill: '#8D959A', r: 0.5, stroke: '#000000', sw: 0.2 }),
+  )
+}
+
 function qCpu(x: number, w: number, h: number, s: Scene) {
   const { model, lamps, param } = s
-  const basic = param<string>('form', 'universal') === 'basic'
+  const form = param<string>('form', 'universal')
+  if (form === 'high-performance') return qHighPerformance(x, w, h, s)
+  const basic = form === 'basic'
   const sd = param<string>('card', '') === 'sd'
   const memory = param<string>('card', '') === 'memory'
   const eth = portCount(model, 'ethernet') > 0

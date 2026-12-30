@@ -53,7 +53,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 **`gen: "s"`** [G]
 
-- Ölçü tahmin: 30 x 90 x 64 [T].
+- Ölçü: 30 x 90 x 60 [B, XGB kataloğu].
 - En üstte kırmızı etiket x 10–75, y 1–6, beyaz `XGB`; altında model adı. Üst yarı (y 0–48) açık lila gri.
 - LED'ler sağ üstte x 72–88, y 9–20: `PWR`, `RUN`, `ERR`. Renk: kırmızı, yeşil, kırmızı [B, XEC kılavuzundan aktarıldı].
 - Solda yuvarlak programlama soketi, merkez x 38, y 33, çap 11 mm. Sağında küçük `RUN/STOP` anahtarı, y 28–38.
@@ -72,7 +72,7 @@ E ve SU gövdeleri H ile aynı düzende, yalnızca genişlikleri farklı kabul e
 
 **`body: "h"`, `"su"`, `"e"`**
 
-- Ölçü: 32H 114 x 90 x 64, 64H 180 x 90 x 64; ray ayaklarıyla yükseklik 100 [B, XEC kılavuzu]. SU ve E tahmin.
+- Ölçü [B]: 32H 114 x 90 x 64, 64H 180 x 90 x 64; ray ayaklarıyla yükseklik 100. E tipi 10 ve 14 nokta 97 x 90 x 64, 20 ve 30 nokta 135 x 90 x 64. SU ölçüleri tahmindir [T]. E tipinde seçenek yuvası 10 ve 14 noktada bir, 20 ve 30 noktada ikidir [B].
 - Üst klemens kapağı y 0–28, ortasında küçük ▽; alt kapak y 72–100, ortasında △ [G]. Kapaklar açık gri, hafif çizgili.
 - Orta bant y 30–70 daha koyu [G]. Solda x 0–25 menteşeli kapak, üzerinde `▷ OPEN`. Altında USB, RS-232C yuvası ve RUN/STOP anahtarı vardır; kapalı çizin.
 - Kapağın sağında kırmızı `XGB` etiketi x 27–37, y 33–39; altında model adı [G].

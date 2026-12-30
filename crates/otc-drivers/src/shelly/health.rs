@@ -4,13 +4,11 @@ use otc_core::{Diagnostic, HealthReport, Metric, Severity};
 use serde_json::Value;
 
 use super::parts::{name_of, number, parts};
-use crate::boards::{
-    some_of,
-    text::{clean, finding, is_signal, metric},
-};
+use crate::boards::text::{clean, finding, is_signal, metric};
 
 const WEAK_SIGNAL: f64 = -80.0;
 const LOW_BATTERY: f64 = 20.0;
+const MAX_ERRORS: usize = 32;
 
 /// Errors a part of the device reports: the word of the documentation, how bad it is, and
 /// what it means for a person.
@@ -89,26 +87,33 @@ fn no_password() -> Diagnostic {
     )
 }
 
-fn error(word: &str, places: &[&str]) -> Diagnostic {
-    // Without a place it is the device as a whole.
-    let places = match places {
-        [] => String::new(),
-        places => format!(": {}", some_of(places)),
-    };
+/// An error of one part, by its key and the name to show. Every part has a code of its own:
+/// one that recovers must not end the trouble of another.
+fn error(word: &str, (key, shown): (&str, &str)) -> Diagnostic {
     match ERRORS.iter().find(|(known, ..)| *known == word) {
         Some((known, severity, tr, en)) => finding(
             *severity,
-            &format!("shelly.{known}"),
-            format!("{tr}{places}."),
-            format!("{en}{places}."),
+            &format!("shelly.{known}.{key}"),
+            format!("{tr}: {shown}."),
+            format!("{en}: {shown}."),
         ),
         None => finding(
             Severity::Warning,
-            "shelly.error",
-            format!("Cihaz bir hata bildiriyor ({word}){places}."),
-            format!("The device reports an error ({word}){places}."),
+            &format!("shelly.error.{word}.{key}"),
+            format!("Cihaz bir hata bildiriyor ({word}): {shown}."),
+            format!("The device reports an error ({word}): {shown}."),
         ),
     }
+}
+
+/// The device as a whole.
+fn too_hot() -> Diagnostic {
+    finding(
+        Severity::Fault,
+        "shelly.overtemp",
+        "Aşırı ısındı, kendini kapattı. Yükü ve havalandırmayı denetleyin.",
+        "Too hot, it has switched off. Check load and ventilation.",
+    )
 }
 
 fn weak_signal(dbm: f64) -> Diagnostic {
@@ -167,11 +172,19 @@ fn signal(rssi: &Value) -> Option<f64> {
 pub fn judge(has_password: bool, status: &Value, config: &Value) -> HealthReport {
     use Severity::{Info, Warning};
     let mut found = Vec::new();
+    // Codes that nobody could look for this time.
+    let mut unjudged = Vec::new();
     if !has_password {
         found.push(no_password());
     }
     let mqtt = &config["mqtt"];
     let uses_mqtt = mqtt["enable"].as_bool() == Some(true);
+    let connected = status["mqtt"]["connected"].as_bool();
+    if mqtt["enable"].as_bool().is_none() {
+        unjudged.extend(["shelly.mqtt_control", "shelly.mqtt_lost"].map(String::from));
+    } else if uses_mqtt && connected.is_none() {
+        unjudged.push("shelly.mqtt_lost".into());
+    }
     // Two doors to the same relay; both are open as delivered.
     let doors = ["enable_control", "enable_rpc"];
     let open: Vec<&str> = doors
@@ -187,20 +200,17 @@ pub fn judge(has_password: bool, status: &Value, config: &Value) -> HealthReport
             format!("Whoever may write to the MQTT broker can control this device without its password ({open} is on). Turn it off in the MQTT settings of the device if nobody needs it."),
         ));
     }
-    if uses_mqtt && status["mqtt"]["connected"].as_bool() == Some(false) {
+    if uses_mqtt && connected == Some(false) {
         found.push(mqtt_lost());
     }
 
     let all = parts(status);
-    let shown: Vec<String> = all
-        .iter()
-        .map(|p| match name_of(config, p.key) {
-            name if name.is_empty() => p.key.to_owned(),
-            name => format!("{name} ({})", p.key),
-        })
-        .collect();
-    let mut errors: Vec<(String, Vec<&str>)> = Vec::new();
-    for (part, shown) in all.iter().zip(&shown) {
+    let mut errors: Vec<Diagnostic> = Vec::new();
+    for part in &all {
+        let shown = match name_of(config, part.key) {
+            name if name.is_empty() => part.key.to_owned(),
+            name => format!("{name} ({})", part.key),
+        };
         let words = part.status.get("errors").and_then(Value::as_array);
         for word in words.into_iter().flatten().filter_map(Value::as_str) {
             // Some name the value as well: `out_of_range:voltage`. With a word that is not
@@ -210,40 +220,40 @@ pub fn judge(has_password: bool, status: &Value, config: &Value) -> HealthReport
                 true => known.to_owned(),
                 false => clean(word, 40),
             };
-            let has_room = errors.len() < 32;
-            match errors.iter_mut().find(|(w, _)| *w == word) {
-                Some((_, places)) if places.last() == Some(&shown.as_str()) => {}
-                Some((_, places)) => places.push(shown),
-                None if has_room => errors.push((word, vec![shown])),
-                None => {}
+            let error = error(&word, (part.key, &shown));
+            if !errors.iter().any(|e| e.code == error.code) {
+                errors.push(error);
             }
         }
     }
-    found.extend(errors.iter().map(|(word, places)| error(word, places)));
+    if errors.len() > MAX_ERRORS {
+        errors.truncate(MAX_ERRORS);
+        unjudged.push("shelly.error.".into());
+        unjudged.extend(ERRORS.iter().map(|(word, ..)| format!("shelly.{word}.")));
+    }
+    found.extend(errors);
 
-    let runs_out = all.iter().any(|p| {
-        let battery = p
-            .status
-            .get("battery")
-            .and_then(|b| number(b.get("percent")));
-        let external = p
-            .status
-            .get("external")
-            .and_then(|e| e["present"].as_bool());
-        p.kind == "devicepower"
-            && external != Some(true)
-            && battery.is_some_and(|b| b < LOW_BATTERY)
-    });
-    if runs_out {
-        found.push(finding(
-            Warning,
-            "shelly.battery",
-            "Pil zayıf, yakında değiştirin.",
-            "The battery is low, replace it soon.",
-        ));
+    for part in all.iter().filter(|p| p.kind == "devicepower") {
+        let external = part.status.get("external");
+        if external.and_then(|e| e["present"].as_bool()) == Some(true) {
+            continue;
+        }
+        let code = format!("shelly.battery.{}", part.key);
+        let battery = part.status.get("battery");
+        match battery.and_then(|b| number(b.get("percent"))) {
+            Some(percent) if percent < LOW_BATTERY => found.push(finding(
+                Warning,
+                &code,
+                "Pil zayıf, yakında değiştirin.",
+                "The battery is low, replace it soon.",
+            )),
+            Some(_) => {}
+            None => unjudged.push(code),
+        }
     }
     let signal = signal(&status["wifi"]["rssi"]);
     found.extend(signal.filter(|s| *s < WEAK_SIGNAL).map(weak_signal));
+    unjudged.extend(signal.is_none().then(|| "shelly.wifi".into()));
     let sys = &status["sys"];
     if sys["restart_required"].as_bool() == Some(true) {
         found.push(finding(
@@ -269,34 +279,43 @@ pub fn judge(has_password: bool, status: &Value, config: &Value) -> HealthReport
         found,
         metrics(&sys["uptime"], &sys["ram_free"], signal, hottest),
     )
+    .unjudged(unjudged)
 }
 
 /// The first generation.
 pub fn judge_old(has_password: bool, status: &Value, settings: &Value) -> HealthReport {
     let mut found = Vec::new();
+    // Codes that nobody could look for this time.
+    let mut unjudged = Vec::new();
     if !has_password {
         found.push(no_password());
     }
-    if settings["mqtt"]["enable"].as_bool() == Some(true)
-        && status["mqtt"]["connected"].as_bool() == Some(false)
-    {
-        found.push(mqtt_lost());
+    let connected = status["mqtt"]["connected"].as_bool();
+    match (settings["mqtt"]["enable"].as_bool(), connected) {
+        (Some(true), Some(false)) => found.push(mqtt_lost()),
+        (None, _) | (Some(true), None) => unjudged.push("shelly.mqtt_lost".into()),
+        _ => {}
     }
-    if status["overtemperature"].as_bool() == Some(true) {
-        found.push(error("overtemp", &[]));
+    match status["overtemperature"].as_bool() {
+        Some(true) => found.push(too_hot()),
+        Some(false) => {}
+        None => unjudged.push("shelly.overtemp".into()),
     }
-    let relays = status["relays"].as_array().into_iter().flatten().take(16);
-    let too_much: Vec<String> = (0..)
-        .zip(relays)
-        .filter(|(_, r)| r["overpower"].as_bool() == Some(true))
-        .map(|(i, _): (u32, _)| format!("relay:{i}"))
-        .collect();
-    if !too_much.is_empty() {
-        let places: Vec<&str> = too_much.iter().map(String::as_str).collect();
-        found.push(error("overpower", &places));
+    let relays = status["relays"].as_array();
+    if relays.is_none() {
+        unjudged.push("shelly.overpower.".into());
+    }
+    for (i, relay) in (0..16).zip(relays.into_iter().flatten()) {
+        let key = format!("relay:{i}");
+        match relay["overpower"].as_bool() {
+            Some(true) => found.push(error("overpower", (&key, &key))),
+            Some(false) => {}
+            None => unjudged.push(format!("shelly.overpower.{key}")),
+        }
     }
     let signal = signal(&status["wifi_sta"]["rssi"]);
     found.extend(signal.filter(|s| *s < WEAK_SIGNAL).map(weak_signal));
+    unjudged.extend(signal.is_none().then(|| "shelly.wifi".into()));
     if status["has_update"].as_bool() == Some(true) {
         let newer = status["update"]["new_version"].as_str();
         found.extend(newer.map(update));
@@ -307,6 +326,7 @@ pub fn judge_old(has_password: bool, status: &Value, settings: &Value) -> Health
         found,
         metrics(&status["uptime"], &status["ram_free"], signal, hottest),
     )
+    .unjudged(unjudged)
 }
 
 #[cfg(test)]
@@ -355,21 +375,32 @@ mod tests {
         assert_eq!(
             codes(&report),
             [
-                "shelly.error",
-                "shelly.out_of_range",
-                "shelly.overtemp",
-                "shelly.error"
+                // What is behind the colon is the reason here.
+                "shelly.error.cal_abort:timeout_open.cover:0",
+                "shelly.out_of_range.pm1:0",
+                "shelly.overtemp.switch:0",
+                "shelly.error.melted.switch:0",
+                "shelly.overtemp.switch:1"
             ]
         );
         let texts: Vec<_> = report.diagnostics.iter().map(|d| &d.text.en).collect();
-        // What is behind the colon is the reason here.
         assert!(texts[0].contains("(cal_abort:timeout_open)"), "{texts:?}");
         assert!(texts[1].ends_with(": pm1:0."), "{texts:?}");
-        assert!(
-            texts[2].ends_with(": switch:0, Fan (switch:1)."),
-            "{texts:?}"
-        );
-        assert!(texts[3].contains("(melted)"), "{texts:?}");
+        assert!(texts[4].ends_with(": Fan (switch:1)."), "{texts:?}");
+    }
+
+    #[test]
+    fn what_a_long_list_of_errors_leaves_out_stays_open() {
+        let of = |n: usize| {
+            let words: Vec<String> = (0..n).map(|i| format!("e{i}")).collect();
+            judge(true, &json!({"switch:0": {"errors": words}}), &json!({}))
+        };
+        let last = format!("shelly.error.e{MAX_ERRORS}.switch:0");
+        assert!(!of(MAX_ERRORS).leaves_open(&last));
+        let cut = of(MAX_ERRORS + 1);
+        assert_eq!(cut.diagnostics.len(), MAX_ERRORS);
+        assert!(cut.leaves_open(&last) && cut.leaves_open("shelly.overtemp.switch:0"));
+        assert!(!cut.leaves_open("shelly.no_password"));
     }
 
     #[test]
@@ -380,6 +411,20 @@ mod tests {
             codes(&judge(true, &status, &json!({}))).len()
         };
         assert_eq!((of(false), of(true)), (1, 0));
+        let unknown = json!({"devicepower:0": {"battery": {"percent": null}}});
+        assert!(judge(true, &unknown, &json!({})).leaves_open("shelly.battery.devicepower:0"));
+    }
+
+    #[test]
+    fn relays_of_the_first_generation_have_a_finding_each() {
+        let relays = json!([{"overpower": true}, {"overpower": false}, {}, {"overpower": true}]);
+        let report = judge_old(true, &json!({"relays": relays}), &json!({}));
+        assert_eq!(
+            codes(&report),
+            ["shelly.overpower.relay:0", "shelly.overpower.relay:3"]
+        );
+        assert!(!report.leaves_open("shelly.overpower.relay:1"));
+        assert!(report.leaves_open("shelly.overpower.relay:2"));
     }
 
     #[test]
@@ -391,7 +436,19 @@ mod tests {
         ] {
             for report in [judge(true, &odd, &odd), judge_old(true, &odd, &odd)] {
                 assert!(report.metrics.is_empty() && report.diagnostics.is_empty());
+                assert!(
+                    report.leaves_open("shelly.wifi") && report.leaves_open("shelly.mqtt_lost")
+                );
             }
+            assert!(judge(true, &odd, &odd).leaves_open("shelly.mqtt_control"));
+            let old = judge_old(true, &odd, &odd);
+            assert!(
+                old.leaves_open("shelly.overtemp") && old.leaves_open("shelly.overpower.relay:0")
+            );
         }
+        // It is on, and the status does not tell whether it is connected.
+        let report = judge(true, &json!({}), &json!({"mqtt": {"enable": true}}));
+        assert!(report.leaves_open("shelly.mqtt_lost"));
+        assert!(!report.leaves_open("shelly.mqtt_control"));
     }
 }

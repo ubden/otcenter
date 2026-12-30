@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ApiError } from '../../api/client'
-import { useCompared, useDevices, useLibrary, useRetry, useStatuses, useVersion, useVersions } from '../../api/queries'
+import { useCompared, useDevices, useLibrary, useRetry, useStatus, useVersion, useVersions } from '../../api/queries'
 import type { TextView } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, Empty, ErrorNote, Loading } from '../../ui/base'
@@ -22,7 +22,7 @@ export function VersionPage() {
   const retry = useRetry()
   const [params, setParams] = useSearchParams()
   const device = useDevices().data?.find((d) => d.id === id)
-  const status = useStatuses().get(id)
+  const status = useStatus(id)
   const lib = useLibrary()
   const { data: versions, error: versionsError } = useVersions(id)
   const { data: detail, error } = useVersion(version)

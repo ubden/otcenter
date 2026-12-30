@@ -1,6 +1,7 @@
 import { type Entry, useDrivers } from '../../api/queries'
 import type { Capability, Model } from '../../api/types'
 import { type Key, useI18n } from '../../i18n'
+import { handsOut } from '../device/data/state'
 import { readsProgram } from '../devices/connection'
 
 const PORT: Record<string, string> = {
@@ -48,6 +49,10 @@ export function usePortNames() {
       .join(', ')
 }
 
+/** Runs a safety program, which people rely on with their lives. The server refuses to write to it. */
+export const isFailsafe = ({ family, model }: Pick<Entry, 'family' | 'model'>) =>
+  model.failsafe || family.class === 'safety_plc'
+
 export const FACTS = [
   'id_order_code',
   'dims',
@@ -90,12 +95,14 @@ export function useFacts() {
 
 /**
  * `ready`: OTCenter does it by itself today. `guided`: a person does it with the software of
- * the vendor. `known`: there is a way, but OTCenter does not have it yet.
+ * the vendor. `known`: there is a way, but OTCenter does not have it yet. `refused`: OTCenter
+ * does not do it on purpose.
  */
-export type AbilityState = 'ready' | 'guided' | 'known' | 'none'
+export type AbilityState = 'ready' | 'guided' | 'known' | 'none' | 'refused'
 
 interface Ability {
-  function: Capability['function']
+  /** Recipes and logs of a panel are no program, so the library lists them apart. */
+  function: Capability['function'] | 'data'
   state: AbilityState
   /** How sure this is, in words. */
   proof: string
@@ -121,12 +128,23 @@ const ORDER: Capability['function'][] = [
 export function useAbilities() {
   const { t, text, locale } = useI18n()
   const drivers = useDrivers().data ?? []
-  return ({ family: f }: Entry): Ability[] => {
+  return ({ family: f, model }: Entry): Ability[] => {
     const driver = drivers.find((d) => d.id === f.driver)
     // These two only knock on the door.
     const reachOnly = driver?.id === 'tcp' || driver?.id === 'ping'
     const helpers = new Set(f.other_drivers.map((o) => o.driver))
-    return ORDER.flatMap((name) => {
+    const files = handsOut(f, model)
+    const data: Ability[] = files
+      ? [
+          {
+            function: 'data',
+            state: 'ready',
+            proof: `${t('e_documented')}, ${t('e_simulated').toLocaleLowerCase(locale)}`,
+            notes: [t('f_data_p')],
+          },
+        ]
+      : []
+    const own = ORDER.flatMap((name) => {
       const said = f.capabilities.find((c) => c.function === name)
       const own = driver?.capabilities.find((c) => c.function === name)
       // The program can come over a second connection beside the usual one.
@@ -137,6 +155,7 @@ export function useAbilities() {
         { function: name, state, proof, notes: notes.filter(Boolean) },
       ]
       const note = text(said?.note)
+      if (name === 'program_write' && isFailsafe({ family: f, model })) return row('refused', '', t('failsafe_p'))
       if (does && (reachOnly || (name === 'health' && said?.access !== 'automatic'))) {
         const more = note && said?.access !== 'none'
         const limit = reachOnly ? text(does.note) : undefined
@@ -163,5 +182,6 @@ export function useAbilities() {
       const shows = name === 'screen' && (f.screen?.method === 'vnc' || f.screen?.method === 'web')
       return row(shows ? 'ready' : 'known', proof, note)
     })
+    return [...own, ...data]
   }
 }

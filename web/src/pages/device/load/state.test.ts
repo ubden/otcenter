@@ -85,6 +85,13 @@ test('a board that answers again settles an unknown end', () => {
   expect(troubleOf([lost], { ...running, elf: 'ab' }, 10)).toBeUndefined()
 })
 
+test('a program that may still start is not forgotten while the old one runs', () => {
+  const waiting = ended({ end: 'unknown', code: 'load_not_taken', until: 20 })
+  const running = { version: null, number: null, elf: 'ab', at: 2 }
+  expect(troubleOf([waiting], running, 10)).toBe(waiting)
+  expect(troubleOf([waiting], running, 20)).toBeUndefined()
+})
+
 test('reasons in the file are told apart from those of the board', () => {
   expect(isInTheFile({ code: 'load_chip', detail: '' })).toBe(true)
   expect(isInTheFile({ code: 'load_network_off', detail: '' })).toBe(false)

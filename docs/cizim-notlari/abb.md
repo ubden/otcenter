@@ -35,7 +35,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 **gen 3 (PM50xx)**
 
-- Ölçü: 82 x 135 x 73,05. Üst ve altta taşan bağlama kulaklarıyla yükseklik 149,5 [B]. Kulaklar x 50–70 arasındadır [G].
+- Ölçü: 82 x 135 x 73,05; PM5012'den PM5092'ye kadar ortak ölçü çizimi [B]. Üst ve altta taşan bağlama kulaklarıyla yükseklik 149,5 [B]. Kulaklar x 50–70 arasındadır [G].
 - Gövde [G]: koyu gri kutu, üç dikey sütun. Dikişler x 29 ve x 64'te. Köşe yarıçapı 1 mm.
 - Sol sütun [G], yukarıdan aşağı:
   - `MC` mikro kart yuvası, sağ üstte, y 3–6. y 11'de yatay basamak.
@@ -45,7 +45,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
   - y 66–80 küçük tip yazısı ve kare kod yeri. Kare kodu düz gri kare olarak çizin.
   - Besleme klemensi y 83–96, üç kutup, turuncu mandallı. Sol alt köşede vida deliği.
 - Orta sütun [G]: y 1–4 kırmızı şerit, solda "ABB", altında model adı. Sonra üst üste ek kart kapakları: y 4–37, 37–69, 69–100. `params.slots` kadar kapakta ince çerçeve çizin; kalanını düz bırakın [T].
-- Sağ sütun [G]: açık gri yaylı klemens bloğu x 70–85, y 4–97, y 52'de ikiye bölünür. Üstte 13, altta 12 kutup. Yanında turuncu mandal çizgisi. `params.io_rows` 1 ise alt blok yoktur.
+- Sağ sütun [G]: açık gri yaylı klemens bloğu x 70–85, y 4–97, y 52'de ikiye bölünür. Üstte 13, altta 12 kutup. Yanında turuncu mandal çizgisi. `params.io_rows` 1 ise alt blok yoktur. Uç sırası ABB yardımındaki uç tablolarındandır (Table 39–42): ilk uç `COM`, sonda `UP` ve `ZP`; röleli tipte her grubun ortak ucu `R` [B].
 - Kanal LED'leri [B]: hepsi sarı, 1,5 mm kare, x 92–95. Girişler `I0…I11`; transistör çıkış `O0…O7`, röle çıkış `NO0…NO5` (`params.relay`); ayarlanabilir kanallar `C12`, `C13`. PM5012'de `I0…I5` ve `O0…O3` veya `NO0…NO3`.
 - LED renkleri [B]: PWR yeşil, RUN yeşil, ERR kırmızı, MC sarı, MOD1 sarı.
 
@@ -53,12 +53,12 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 - Ölçü: 82 x 135 x 74 [B].
 - Gövde [G]: açık gri. Üstte tam genişlikte ince kırmızı şerit y 0–4, solda "ABB", sağda model adı [T].
-- y 5–20 arasında sağda LED pencereleri: `PWR` yeşil, `RUN` yeşil, `ERR` kırmızı; yanında kanal LED'leri [G, renkler T].
+- y 5–20: solda `PWR`, `RUN` yeşil, `ERR` kırmızı; sağda dörder LED'lik dört sütun kanal LED'i, sarı [B, 2CDC125090M6802].
 - y 22'de yatay basamak; altı biraz geridedir [G].
-- Sol ve orta: y 28–55 ek kart kapağı ve küçük RUN/STOP anahtarı [G].
-- Sağ: dikey klemens sütunu x 76–100, y 22–97 [G].
+- Sol: y 23–52 seçenek kapağı; üstünde RUN/STOP anahtarı, SD kart yuvası ve COM2 yeri [B, 2CDC125090M6802].
+- Sağ: 20 uçlu tek dikey klemens. Yazılar kılavuzdan [B]: PM554-T ve PM564-R-AC gösterilir; PM554-R ve PM564-T bu iki tipin giriş ve çıkış bölümlerinden birleştirildi [T].
 - Sol alt: COM1 için 9 kutuplu dişi D-sub, x 8–28, y 75–95, yuvarlatılmış çerçeve [G]. Etiketi `COM1`.
-- `params.eth` 1 ise D-sub üstünde RJ45, x 8–28, y 58–70 [T]. Besleme klemensi 5 kutupludur [B]; altta x 40–65 [T].
+- `params.eth` 1 ise D-sub üstünde RJ45, x 8–28, y 58–70 [T]. Besleme klemensi 5 kutupludur, altta x 40–70: `L+ M FE L+ M`, AC tipte `L N FE L+ M` [B].
 
 ## abb-ac500
 

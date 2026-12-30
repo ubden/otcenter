@@ -9,7 +9,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+async function send(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<Response> {
   const raw = body instanceof Blob || body instanceof FormData
   let res: Response
   try {
@@ -26,5 +26,13 @@ export async function api<T>(method: string, path: string, body?: unknown, signa
     const error = await res.json().catch(() => ({}))
     throw new ApiError(res.status, error.code ?? 'internal', error.detail ?? '')
   }
+  return res
+}
+
+export async function api<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
+  const res = await send(method, path, body, signal)
   return res.status === 204 ? (undefined as T) : res.json()
 }
+
+/** For an answer that is a file and not JSON. */
+export const apiFile = async (path: string) => (await send('GET', path)).blob()

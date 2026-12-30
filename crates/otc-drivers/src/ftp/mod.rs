@@ -8,6 +8,7 @@
 mod backup;
 mod client;
 mod data;
+mod haul;
 mod identity;
 mod listing;
 mod look;
@@ -22,6 +23,7 @@ use async_trait::async_trait;
 use otc_core::*;
 
 pub use client::FtpClient;
+pub use haul::{Again, DataFile, Haul, Limits, Why};
 pub use profile::{Brand, DOP100, Folder, GOT2000, OMRON, Profile, SCHNEIDER, WEINTEK};
 pub use reply::Reply;
 
@@ -155,8 +157,8 @@ fn capabilities(brand: Brand) -> Vec<Capability> {
             ),
             capability(
                 Function::Health,
-                "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. FTP sunucusu PLC ayarlarında açık olmalıdır.",
-                "Only shows that the file server answers. The FTP server has to be switched on in the PLC settings.",
+                "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. FTP sunucusu PLC ayarlarında açık olmalıdır. Sunucu şifreleme bilmez; ad ve parola ağda okunabilir.",
+                "Only shows that the file server answers. The FTP server has to be switched on in the PLC settings. It knows no encryption, so name and password can be read on the network.",
             ),
             capability(
                 Function::Fingerprint,
@@ -177,8 +179,8 @@ fn capabilities(brand: Brand) -> Vec<Capability> {
             ),
             capability(
                 Function::Health,
-                "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. Bağlantı kısa süre bir FTP yerini kullanır; bazı GOT modellerinde tek yer vardır.",
-                "Only shows that the file server answers. A connection briefly takes one FTP place; some GOT models have only one.",
+                "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. Bağlantı kısa süre bir FTP yerini kullanır; bazı GOT modellerinde tek yer vardır. Şifreleme yoktur; ad ve parola ağda okunabilir.",
+                "Only shows that the file server answers. A connection briefly takes one FTP place; some GOT models have only one. There is no encryption, so name and password can be read on the network.",
             ),
             // The files that can be read are data. To call them the program would let
             // somebody believe that the panel is backed up.

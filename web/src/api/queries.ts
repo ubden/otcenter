@@ -2,6 +2,8 @@ import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/re
 import { useMemo } from 'react'
 import { useI18n } from '../i18n'
 import { ApiError, api } from './client'
+import { indexed } from './indexed'
+import { keptJobs, keptStates } from './kept'
 import type { Entry } from './names'
 import type {
   Account,
@@ -17,7 +19,7 @@ import type {
   DeviceScreen,
   DeviceStatus,
   DriverInfo,
-  Event,
+  EventPage,
   Job,
   LibraryData,
   NetworkState,
@@ -26,6 +28,7 @@ import type {
   Sample,
   ScreenPolicy,
   TextView,
+  Update,
   Version,
   VersionDetail,
   Watch,
@@ -48,7 +51,15 @@ const load =
   () =>
     api<T>('GET', path)
 
-export const useAppState = () => useQuery({ queryKey: ['state'], queryFn: load<AppState>('/state'), staleTime: 0 })
+let born: string | undefined
+/** The version of the server that this window was loaded from: the one in its first answer. */
+export const bornWith = () => born
+const loadState = async () => {
+  const state = await load<AppState>('/state')()
+  born ??= state.version
+  return state
+}
+export const useAppState = () => useQuery({ queryKey: ['state'], queryFn: loadState, staleTime: 0 })
 export const useAreas = () => useQuery({ queryKey: ['areas'], queryFn: load<Area[]>('/areas') })
 export const useDevices = () => useQuery({ queryKey: ['devices'], queryFn: load<Device[]>('/devices') })
 export const usePlacements = () => useQuery({ queryKey: ['placements'], queryFn: load<Placement[]>('/placements') })
@@ -65,7 +76,8 @@ export const useAuditCheck = () =>
 export const useEvents = (device?: string, limit = 200) =>
   useQuery({
     queryKey: ['events', device ?? 'all', limit],
-    queryFn: load<Event[]>(`/events?limit=${limit}${device ? `&device=${device}` : ''}`),
+    queryFn: load<EventPage>(`/events?limit=${limit}${device ? `&device=${device}` : ''}`),
+    select: (page) => page.events,
   })
 
 export const useSamples = (device: string, hours: number) =>
@@ -75,27 +87,46 @@ export const useSamples = (device: string, hours: number) =>
     refetchInterval: 15_000,
   })
 
-export const useStatusList = () => useQuery({ queryKey: ['status'], queryFn: load<DeviceStatus[]>('/status') })
-export const useStatuses = () => {
-  const { data } = useStatusList()
-  return useMemo(() => new Map((data ?? []).map((s) => [s.device_id, s])), [data])
-}
+const loadStatuses = () => keptStates.load(load<DeviceStatus[]>('/status'))
+export const useStatusList = () => useQuery({ queryKey: ['status'], queryFn: loadStatuses })
+const statusIndex = indexed((s: DeviceStatus) => s.device_id)
+export const useStatuses = () => statusIndex(useStatusList().data)
+/** The state of one device. What asks for it is not drawn again when another device speaks. */
+export const useStatus = (id: string | undefined) =>
+  useQuery({
+    queryKey: ['status'],
+    queryFn: loadStatuses,
+    select: (list) => list.find((s) => s.device_id === id) ?? null,
+  }).data ?? undefined
+
+/** The ways to devices that are lost now, named as in the events about them. */
+export const useLostWays = () => useQuery({ queryKey: ['ways'], queryFn: load<string[]>('/ways') })
 
 /** The list itself, for places that have to tell "no backup" from "not known yet". */
 export const useBackupList = () => useQuery({ queryKey: ['backups'], queryFn: load<BackupState[]>('/backups') })
-export const useBackups = () => {
-  const { data } = useBackupList()
-  return useMemo(() => new Map((data ?? []).map((b) => [b.device_id, b])), [data])
-}
+const backupIndex = indexed((b: BackupState) => b.device_id)
+export const useBackups = () => backupIndex(useBackupList().data)
 export const useBackupPolicy = () =>
   useQuery({ queryKey: ['backup-policy'], queryFn: load<BackupPolicy>('/backups/policy') })
-export const useJobs = () => useQuery({ queryKey: ['jobs'], queryFn: load<Job[]>('/jobs') })
+export const useJobs = () => useQuery({ queryKey: ['jobs'], queryFn: () => keptJobs.load(load<Job[]>('/jobs')) })
+/** Shows a job that was just ordered before the server speaks of it. */
+export const addJob = (job: Job) => queryClient.setQueryData<Job[]>(['jobs'], (old) => keptJobs.add(old, job))
 /** The backup of a device that is waiting or running. Work with its memory card is something else. */
 export const useBackupJob = (device: string) =>
   useJobs().data?.find((j) => j.kind === 'backup' && j.device_id === device && !j.finished_at)
 export const useWatches = () => useQuery({ queryKey: ['watches'], queryFn: load<Watch[]>('/watches') })
 export const useBridges = () => useQuery({ queryKey: ['bridges'], queryFn: load<Bridge[]>('/bridges') })
 export const useNetwork = () => useQuery({ queryKey: ['network'], queryFn: load<NetworkState>('/network') })
+/** What is known about new versions. Only engineers and administrators may ask, so `on` says whether to. */
+export const useUpdate = (on: boolean, follow = false) =>
+  useQuery({
+    queryKey: ['update'],
+    queryFn: load<Update>('/update'),
+    enabled: on,
+    // Every step comes live too. This is for the one that was faster than the answer to the order.
+    refetchInterval: ({ state: { data } }) =>
+      follow && data && data.state !== 'idle' && data.state !== 'ready' ? 5000 : false,
+  })
 export const useScreen = (device: string) =>
   useQuery({ queryKey: ['screen', device], queryFn: load<DeviceScreen>(`/devices/${device}/screen`) })
 export const useScreenPolicy = () =>
@@ -140,7 +171,7 @@ function sorted(data: LibraryData | undefined, other: string) {
 
 let last: { data: LibraryData | undefined; other: string; index: ReturnType<typeof sorted> } | undefined
 /** Every device on a page asks for the library, so it is sorted once for all of them. */
-function indexed(data: LibraryData | undefined, other: string) {
+function sortedOnce(data: LibraryData | undefined, other: string) {
   if (!last || last.data !== data || last.other !== other) last = { data, other, index: sorted(data, other) }
   return last.index
 }
@@ -153,7 +184,7 @@ export function useLibrary() {
     queryFn: load<LibraryData>('/library'),
     staleTime: Infinity,
   })
-  const index = indexed(data, t('brand_other'))
+  const index = sortedOnce(data, t('brand_other'))
   return useMemo(() => ({ ready: !!data, error, ...index }), [data, error, index])
 }
 
@@ -170,9 +201,7 @@ export function useChange<In, Out = void>(run: (input: In) => Promise<Out>, ...r
 export function useOrder<In>(order: (input: In) => Promise<Job>) {
   const start = useMutation({
     mutationFn: order,
-    onSuccess: (job) =>
-      // A live message may have been faster and knows more.
-      queryClient.setQueryData<Job[]>(['jobs'], (old = []) => (old.some((j) => j.id === job.id) ? old : [job, ...old])),
+    onSuccess: (job) => addJob(job),
   })
   const job = useJobs().data?.find((j) => j.id === start.data?.id) ?? start.data
   return { start, job }

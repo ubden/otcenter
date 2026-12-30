@@ -243,6 +243,8 @@ const slc500: Template = ({ w, h, model, lamps, param }) => {
   const kind = param<string>('channel1', 'dh485')
   const [run, flt, batt, force, comm, serial] = param<string[]>('leds', [])
   const leds = [run, force, flt, comm, batt, serial].filter((x) => x !== undefined)
+  // The 5/01 and 5/02 have neither key switch nor channel 0, only DH-485 and the battery door.
+  const early = !portCount(model, 'rs232')
   const bay = 62
   const side = (y: number, text: string) => label(6.8, y, text, { size: 2, color: INK, anchor: 'middle', rotate: -90 })
   return (
@@ -260,50 +262,185 @@ const slc500: Template = ({ w, h, model, lamps, param }) => {
     }) +
     recess(3.4, 15.4, w - 6.8, 19, PIT, 0.5) +
     lampGrid(6.4, 19.2, 2, 14, 5.6, leds, lamps, { size: 2.2 }) +
-    keySwitch(w / 2, 50, 4.4, 2) +
-    recess(3.4, bay, w - 6.8, h - bay - 7.5, '#24282B', 0.6) +
-    side(bay + 15, kind === 'ethernet' ? 'CH 1  ENET' : kind === 'dh_plus' ? 'CH 1  DH+' : 'CH 1  DH485') +
-    (kind === 'ethernet'
-      ? rj45(11.5, bay + 9, { link: lamps.link, w: 15, h: 13 })
-      : kind === 'dh_plus'
-        ? miniDin(19.5, bay + 8.4, 5) +
-          terminals(12, bay + 17.4, 3, { pitch: 5, height: 9, color: PLUG_GREEN, type: 'plug' })
-        : jack(12, bay + 9.5)) +
-    line(4.6, bay + 31, w - 4.6, bay + 31, '#FFFFFF', 0.25, 0.25) +
-    side(bay + 52, 'CH 0  RS232') +
-    dsub(13, bay + 37, 9, { vertical: true, male: true, length: 31 })
+    (early
+      ? cover(3.4, 38, w - 6.8, 58, '#3E4347', 0.8) +
+        box(w / 2 - 6, 41, 12, 2, { fill: '#1C1F21', r: 0.8 }) +
+        label(w / 2, 66, 'BATTERY', { size: 2.2, color: DIM, anchor: 'middle' }) +
+        label(w / 2, 70, 'MEMORY MODULE', { size: 1.9, color: DIM, anchor: 'middle', max: w - 10 }) +
+        recess(3.4, 100, w - 6.8, h - 107.5, '#24282B', 0.6) +
+        label(w / 2, 107, 'DH-485', { size: 2.2, color: INK, anchor: 'middle', weight: 600 }) +
+        jack(w / 2 - 7, 111)
+      : keySwitch(w / 2, 50, 4.4, 2) + channels())
   )
+  function channels() {
+    return (
+      recess(3.4, bay, w - 6.8, h - bay - 7.5, '#24282B', 0.6) +
+      side(bay + 15, kind === 'ethernet' ? 'CH 1  ENET' : kind === 'dh_plus' ? 'CH 1  DH+' : 'CH 1  DH485') +
+      (kind === 'ethernet'
+        ? rj45(11.5, bay + 9, { link: lamps.link, w: 15, h: 13 })
+        : kind === 'dh_plus'
+          ? miniDin(19.5, bay + 8.4, 5) +
+            terminals(12, bay + 17.4, 3, { pitch: 5, height: 9, color: PLUG_GREEN, type: 'plug' })
+          : jack(12, bay + 9.5)) +
+      line(4.6, bay + 31, w - 4.6, bay + 31, '#FFFFFF', 0.25, 0.25) +
+      side(bay + 52, 'CH 0  RS232') +
+      dsub(13, bay + 37, 9, { vertical: true, male: true, length: 31 })
+    )
+  }
 }
 
 /* ----------------------------------------------------------- MicroLogix */
 
-/** Terminal names in groups that start with their common. */
-const grouped = (prefix: string, count: number, size: number, common: string) =>
-  Array.from({ length: count }, (_, i) => [...(i % size ? [] : [common]), `${prefix}${i}`]).flat()
+/**
+ * Terminal names from a short text: `I4-7` stands for four inputs, `O3` for one output, `V2` for the
+ * supply of an output group and `?` for a terminal whose name was not found.
+ */
+const strip = (text: string, input: string, output: string, digits = 1) =>
+  text.split(' ').flatMap((t) => {
+    const [, kind, from, to] = /^([IO])(\d+)(?:-(\d+))?$/.exec(t) ?? []
+    if (!kind) return [t === '?' ? '' : t.replace(/^V(?=\d?$)/, 'VAC/DC')]
+    const first = Number(from)
+    return Array.from(
+      { length: Number(to ?? from) - first + 1 },
+      (_, i) => (kind === 'I' ? input : output) + String(first + i).padStart(digits, '0'),
+    )
+  })
 
-/** Closed terminal door with the wire openings along its outer edge. */
-function flap(x: number, y: number, w: number, h: number, names: string[], up: boolean, fill: string) {
-  const pitch = (w - 8) / names.length
-  const slotY = up ? y + 1.2 : y + h - 4.4
+/** Upper and lower terminals of a MicroLogix, in the order of the maker's terminal layouts. */
+function micrologixTerminals(series: string, code: string, points: number) {
+  const dc = /B[WBX]B|DWD/.test(code)
+  const fet = /B[BX]B/.test(code)
+  const [plus, minus] = code.endsWith('DWD') ? ['+12/24V', '-'] : dc ? ['+24V', '24V-'] : ['L1', 'L2/N']
+  // Only BWA types feed the sensors.
+  const feed = /BWA/.test(code)
+  const free = feed ? '+24V 24V-' : 'NU NU'
+  const big = points > 24
+  const each1 = 'V O0 V O1 V O2 V O3'
+  if (series === '1000') {
+    if (points === 20)
+      return [
+        strip(`${'? '.repeat(14)}I10-11 SHD IA/0 IA/1 IA- SHD IA/2 IA/3 IA-`, 'I/', 'O/'),
+        strip(`${plus} ${minus} ⏚ ${'? '.repeat(7)}V O4-7 NU SHD OA/0V OA/0I OA-`, 'I/', 'O/'),
+      ]
+    const out = fet
+      ? `V O0 V O1 24V+ O2-${big ? 11 : 5} 24V- NU`
+      : big
+        ? 'V O0 V O1 V O2-3 V O4-7 V O8-11'
+        : `${each1} ${points === 10 ? 'NU NU NU' : 'V O4-5'}`
+    return [
+      strip(`${free} COM I0-3 COM ${big ? 'I4-19' : points === 10 ? 'I4-5 NU NU NU NU' : 'I4-9'}`, 'I/', 'O/'),
+      strip(`${plus} ${minus} ⏚ ${out}`, 'I/', 'O/'),
+    ]
+  }
+  if (series === '1100')
+    return [
+      strip(`${free} COM I0-3 COM I4-9 COM IV1(+) IV2(+)`, 'I/', 'O/'),
+      strip(`${plus} ${minus} ⏚ NU ${fet ? 'V O0 V O1 NU NU 24V+ O2-5 24V-' : `${each1} V O4 V O5`} NU`, 'I/', 'O/'),
+    ]
+  if (series === '1200') {
+    const out = fet
+      ? big
+        ? 'V0 O0 V1 O1 VDC2 O2-9 COM2 V3 O10-11 V4 O12-15'
+        : 'V0 O0 V1 O1 VDC2 O2-6 COM2 V3 O7-9'
+      : `V0 O0 V1 O1 V2 O2-3 V3 ${big ? 'O4-7 V4 O8-11 V5 O12-15' : 'O4-5 V4 O6-9'}`
+    return [
+      strip(`${feed ? '24COM +24V' : 'NC NC'} COM0 I0-3 COM1 I4-7 ${big ? 'COM2 I8-23' : 'I8-13'}`, 'IN', 'OUT'),
+      strip(`${plus} ⏚ NEUT ${out}`, 'IN', 'OUT'),
+    ]
+  }
+  if (series === '1400') {
+    const out = fet
+      ? 'V0 O0 V1 O1 VDC2 O2-7 COM2 V3 O8 V4 O9 V5 O10-11'
+      : 'V0 O0 V1 O1 V2 O2 V3 O3 V4 O4-5 V5 O6-7 V6 O8-11'
+    return [
+      strip('COM0 I0-3 COM1 I4-7 COM2 I8-11 COM3 I12-19 ANA IV0(+) IV1(+) IV2(+) IV3(+)', 'IN', 'OUT'),
+      strip(`${plus} ⏚ ${dc ? 'NEUT' : minus} ${out} ANA OV0 OV1`, 'IN', 'OUT'),
+    ]
+  }
+  return [
+    strip(`${feed ? '+24V COM' : 'NU NU'} COM0 I0-3 COM1 I4-7 COM2 I8-${fet ? 15 : 11}`, 'I/', 'O/'),
+    strip(
+      fet
+        ? '+24V COM ⏚ V0 O0 V1 O1 VDC2 O2-7 COM2 V3 O8-9 V4 O10-11'
+        : 'L1 L2 ⏚ V0 O0 V1 O1 V2 O2 V3 O3 V4 O4-7 V5 O8-11',
+      'I/',
+      'O/',
+    ),
+  ]
+}
+
+const LIGHT = '#D3D7D8'
+const PALE = '#E3E6E6'
+const PRINT = '#3B4348'
+const FAINT = '#6C757A'
+
+/** Terminal row under a clear cover: screws in two staggered lines, from line `first` on, and the names inside. */
+function clearCover(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  names: string[],
+  up: boolean,
+  first: 0 | 1,
+  dark = false,
+) {
+  const pitch = (w - 6) / names.length
+  const rows = up ? [y + 2.8, y + h - 5] : [y + 5, y + h - 2.8]
+  const r = Math.min(1.7, pitch * 0.42)
   return (
-    cover(x, y, w, h, fill, 0.8) +
-    each(names.length, (i) => box(x + 4 + (i + 0.18) * pitch, slotY, pitch * 0.64, 3.2, { fill: '#15181A', r: 0.4 })) +
+    box(x, y, w, h, { fill: dark ? '#23282B' : '#AEB9BF', r: 0.8, stroke: '#7F8A90', sw: 0.3 }) +
     names
-      .map((t, i) =>
-        label(x + 4 + (i + 0.5) * pitch, up ? y + 7 : y + h - 6, t, {
-          size: Math.min(1.8, pitch * 0.42),
-          color: DIM,
-          anchor: 'middle',
-          max: pitch * 0.94,
-        }),
-      )
-      .join('')
+      .map((t, i) => {
+        const cx = x + 3 + (i + 0.5) * pitch
+        const cy = rows[(i + first) % 2]!
+        return (
+          disc(cx, cy, r, { fill: '#E9ECEC', stroke: '#626B70', sw: 0.2 }) +
+          line(cx - r * 0.6, cy, cx + r * 0.6, cy, '#50585D', 0.3) +
+          label(cx, up ? cy + r + 1.9 : cy - r - 0.6, t, {
+            size: Math.min(1.7, pitch * 0.42),
+            color: dark ? INK : PRINT,
+            anchor: 'middle',
+            max: pitch * 1.85,
+          })
+        )
+      })
+      .join('') +
+    box(x + 0.6, y + 0.6, w - 1.2, h * 0.3, { fill: '#FFFFFF', r: 0.5, opacity: 0.16 })
   )
 }
 
-const ML_BODY = '#4C5155'
-const ML_FACE = '#373B3E'
-const ML_FLAP = '#5A5F64'
+/** Finger-safe terminal band: wire openings and names on the light body. */
+function slotBand(y: number, w: number, names: string[], up: boolean) {
+  const pitch = (w - 12) / names.length
+  const cx = (i: number) => 6 + (i + 0.5) * pitch
+  return names
+    .map(
+      (t, i) =>
+        each(2, (k) =>
+          box(cx(i) - pitch * 0.3, y + (up ? 0 : 3.6) + k * 4, pitch * 0.6, 2.6, { fill: '#33393D', r: 0.5 }),
+        ) +
+        label(cx(i), up ? y + 10 : y + 2, t, {
+          size: Math.min(1.7, pitch * 0.4),
+          color: PRINT,
+          anchor: 'middle',
+          max: pitch * 0.94,
+        }),
+    )
+    .join('')
+}
+
+/** Rows of input or output lamps without numbers, with their name at the end. */
+const dots = (x: number, y: number, pitch: number, per: number, count: number, side: 'in' | 'out') =>
+  each(count, (i) =>
+    led(x + (i % per) * pitch, y + Math.floor(i / per) * 3.3, false, 'yellow', {
+      w: 1.9,
+      h: 1.3,
+      off: '#4A5257',
+      io: [side, i],
+    }),
+  ) +
+  label(x + Math.min(per, count) * pitch + 0.4, y + 0.7, side.toUpperCase(), { size: 1.8, color: PRINT, weight: 600 })
 
 /** Trim potentiometers of the MicroLogix 1200 and 1500. */
 const trims = (x: number, y: number) =>
@@ -311,44 +448,75 @@ const trims = (x: number, y: number) =>
     2,
     (i) =>
       dial(x + i * 8, y, 2.4, i ? 50 : -30, '#C9CED1') +
-      label(x + i * 8, y + 5.2, String(i), { size: 1.8, color: DIM, anchor: 'middle' }),
+      label(x + i * 8, y + 5.2, String(i), { size: 1.8, color: FAINT, anchor: 'middle' }),
   )
 
-function micrologix1500(s: Scene, di: number, dq: number) {
-  const { w, h, lamps, param } = s
-  const cpu = w * 0.36
-  const y = 36
-  const mid = h - 2 * y
+/** Diamond pad with four arrows, ESC and OK beside it. */
+const diamondPad = (cx: number, cy: number, r: number) =>
+  path(`M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}z`, {
+    fill: '#5E676C',
+    stroke: '#33393D',
+    sw: 0.4,
+  }) +
+  (['▴', '▸', '▾', '◂'] as const)
+    .map((t, i) => {
+      const a = (i * Math.PI) / 2
+      return label(cx + Math.sin(a) * r * 0.55, cy - Math.cos(a) * r * 0.55 + r * 0.14, t, {
+        size: r * 0.4,
+        color: INK,
+        anchor: 'middle',
+      })
+    })
+    .join('')
+
+function micrologix1500(s: Scene, di: number, dq: number, upper: string[], lower: string[]) {
+  const { w, h, model, lamps, param } = s
+  const px = w * 0.67
+  const names = param<string[]>('leds', [])
   return (
-    housing(0, 0, w, h, ML_BODY, 2) +
-    flap(2, 2, w - 4, y - 4, ['+24', 'COM', ...grouped('I/', di, 4, 'COM')], true, ML_FLAP) +
-    flap(2, h - y + 2, w - 4, y - 4, ['L1', 'L2', '⏚', ...grouped('O/', dq, 2, 'VAC')], false, ML_FLAP) +
-    // Write-on strips and finger tabs of the two terminal doors.
-    box(6, 12.4, w - 12, 5.4, { fill: '#D5D9DB', r: 0.5 }) +
-    box(6, h - 17.8, w - 12, 5.4, { fill: '#D5D9DB', r: 0.5 }) +
-    box(w - 26, y - 5.4, 16, 2, { fill: '#2A2E31', r: 0.8 }) +
-    box(w - 26, h - y + 3.4, 16, 2, { fill: '#2A2E31', r: 0.8 }) +
-    label(7, y - 7, 'MicroLogix 1500', { size: 4.6, color: INK, weight: 600 }) +
-    label(7, h - y + 9.6, s.model.order_code ?? '', { size: 2.6, color: INK }) +
-    // The processor plugs into the left part of the base.
-    cover(2, y, cpu - 3, mid, '#3E4347', 1.2) +
-    modeSlide(7, y + 7, 13, 2.1) +
-    label(7, y + 5, 'MODE', { size: 1.9, color: DIM }) +
-    trims(29, y + 10) +
-    recess(6, y + 25, 21, 9, '#2A2E31', 0.8) +
-    label(16.5, y + 30.6, 'DATA ACCESS', { size: 1.8, color: DIM, anchor: 'middle', max: 18 }) +
-    cover(30, y + 23, cpu - 35, 38, '#4B5054', 0.8) +
-    label(30 + (cpu - 35) / 2, y + 43, 'MEMORY', { size: 1.9, color: DIM, anchor: 'middle', max: cpu - 38 }) +
-    miniDin(16.5, y + 48, 5.8) +
-    label(16.5, y + 60.4, 'CH 0', { size: 2, color: INK, anchor: 'middle' }) +
-    box(cpu + 1, y, w - cpu - 3, mid, { fill: ML_FACE, r: 1 }) +
-    recess(cpu + 6, y + 6, w - cpu - 13, mid - 12, PIT) +
-    label(cpu + 10, y + 13, 'IN', { size: 2.2, color: INK, weight: 600 }) +
-    pointLamps(cpu + 20, y + 12.2, 6.4, di, 'in') +
-    label(cpu + 10, y + 23, 'OUT', { size: 2.2, color: INK, weight: 600 }) +
-    pointLamps(cpu + 20, y + 22.2, 6.4, dq, 'out') +
-    line(cpu + 9, y + 30, w - 10, y + 30, '#FFFFFF', 0.25, 0.25) +
-    lampGrid(cpu + 12, y + 38, 3, 29, 9, param<string[]>('leds', []), lamps, { size: 2.6 })
+    housing(0, 0, w, h, LIGHT, 2) +
+    box(1, h - 9, w - 2, 8, { fill: '#23282B', r: 1 }) +
+    clearCover(10, 3, w * 0.72, 17, upper, true, 0) +
+    clearCover(10, h - 31, w * 0.72, 19, lower, false, 1, true) +
+    cover(3, 23, px - 6, h - 57, PALE, 1.4) +
+    label(px - 7, 31, 'MicroLogix 1500', { size: 4.2, color: PRINT, anchor: 'end', weight: 600 }) +
+    label(px - 7, 35.6, model.order_code ?? '', { size: 2.4, color: FAINT, anchor: 'end' }) +
+    // Shown with the lower door open: mode switch, potentiometers and channel 0 of the processor.
+    recess(7, 42, px - 14, h - 80, '#5B6468', 1) +
+    label(11, 48, 'MODE', { size: 1.9, color: INK }) +
+    modeSlide(11, 50, 13, 2.1) +
+    trims(36, 53) +
+    miniDin(60, 58, 5.6) +
+    label(60, 70, 'CH 0', { size: 2, color: INK, anchor: 'middle' }) +
+    cover(74, 46, px - 85, h - 88, '#7C868B', 0.8) +
+    label(74 + (px - 85) / 2, 62, 'MEMORY', { size: 1.9, color: INK, anchor: 'middle', max: px - 88 }) +
+    label(11, h - 44, 'DATA ACCESS', { size: 1.9, color: INK }) +
+    box(px, 23, w - px - 4, h - 57, { fill: PALE, r: 1, stroke: '#9AA3A8', sw: 0.3 }) +
+    box(px + 2, 26, w - px - 8, 3, { fill: '#5CB5C9', r: 0.4 }) +
+    label(px + 4, 28.3, 'IN', { size: 2, color: '#FFFFFF', weight: 600 }) +
+    each(
+      di,
+      (i) =>
+        led(px + 7 + (i % 4) * 10, 34 + Math.floor(i / 4) * 4.4, false, 'yellow', {
+          w: 2,
+          h: 1.3,
+          off: '#4A5257',
+          io: ['in', i],
+        }) + label(px + 9.2 + (i % 4) * 10, 34.8 + Math.floor(i / 4) * 4.4, String(i), { size: 1.8, color: PRINT }),
+    ) +
+    box(px + 2, 51, w - px - 8, 3, { fill: '#D0566A', r: 0.4 }) +
+    label(px + 4, 53.3, 'OUT', { size: 2, color: '#FFFFFF', weight: 600 }) +
+    each(
+      dq,
+      (i) =>
+        led(px + 7 + (i % 4) * 10, 59 + Math.floor(i / 4) * 4.4, false, 'yellow', {
+          w: 2,
+          h: 1.3,
+          off: '#4A5257',
+          io: ['out', i],
+        }) + label(px + 9.2 + (i % 4) * 10, 59.8 + Math.floor(i / 4) * 4.4, String(i), { size: 1.8, color: PRINT }),
+    ) +
+    lampGrid(px + 7, 78, 2, 22, 6.4, names, lamps, { size: 2.2, color: PRINT })
   )
 }
 
@@ -359,219 +527,297 @@ const micrologix: Template = (s) => {
   const half = { 16: [10, 6], 32: [20, 12], 40: [24, 16] }[points] ?? (series === '1500' ? [12, 12] : [14, 10])
   const di = model.digital_inputs ?? half[0]!
   const dq = model.digital_outputs ?? half[1]!
-  if (series === '1500') return micrologix1500(s, di, dq)
+  const [ai] = param<number[]>('analog', [0, 0])
+  const code = model.order_code ?? ''
+  const [upper = [], lower = []] = micrologixTerminals(series, code, points)
+  if (series === '1500') return micrologix1500(s, di, dq, upper, lower)
 
   const leds = param<string[]>('leds', [])
-  const upper = ['+24', 'COM', ...grouped('I/', di, 4, 'COM')]
-  const lower = ['L1', 'L2', '⏚', ...grouped('O/', dq, 2, 'VAC')]
-  const name = `MicroLogix ${series}`
-  const cy = h / 2
+  const status = (x: number, y: number, dy: number, size = 2) =>
+    lampGrid(x, y, 1, 19, dy, leds, lamps, { size, color: PRINT })
+  const base = railClip(w * 0.2, -1.4) + railClip(w * 0.75, -1.4) + housing(0, 0, w, h, LIGHT, 1.8)
+  const port = (cx: number, cy: number, name: string, r = 5) =>
+    miniDin(cx, cy, r) + label(cx, cy + r + 3.4, name, { size: 1.8, color: PRINT, anchor: 'middle' })
 
   if (series === '1000') {
-    // The oldest type shows its screws; there are no doors.
-    const row = (names: string[], y: number, side: 'top' | 'bottom') =>
-      terminals(5, y, names.length, {
-        pitch: (w - 10) / names.length,
-        height: 8.6,
-        color: '#23272A',
-        names,
-        nameColor: INK,
-        nameSide: side,
-      })
-    const lx = w * 0.23
-    const lp = Math.min(4.6, (w * 0.5) / di)
-    return (
-      railClip(w * 0.2, -1.4) +
-      railClip(w * 0.75, -1.4) +
-      housing(0, 0, w, h, '#45494D', 1.5) +
-      row(upper, 2.4, 'bottom') +
-      row(lower, h - 11, 'top') +
-      cover(3, 15.6, w - 6, h - 31.2, '#303437', 1.2) +
-      box(3.6, 16.6, w - 7.2, 1.3, { fill: '#2F5F9E' }) +
-      miniDin(13, cy + 1, 5.6) +
-      label(13, cy + 11.6, 'COMM', { size: 1.9, color: DIM, anchor: 'middle' }) +
-      label(lx, 24, 'IN', { size: 2.1, color: INK, weight: 600 }) +
-      pointLamps(lx + 7, 23.3, lp, di, 'in') +
-      label(lx, cy + 2, name, { size: 4.6, color: INK, weight: 600 }) +
-      label(lx, cy + 6.4, model.order_code ?? '', { size: 2.3, color: DIM }) +
-      label(lx, h - 21, 'OUT', { size: 2.1, color: INK, weight: 600 }) +
-      pointLamps(lx + 7, h - 21.7, lp, dq, 'out') +
-      recess(w - 25, 20.5, 19, h - 41, PIT) +
-      lampGrid(w - 21.6, 26, 1, 17, (h - 52) / 3, leds, lamps, { size: 2.2 })
-    )
-  }
-
-  const fh = 17
-  const base =
-    railClip(w * 0.2, -1.4) +
-    railClip(w * 0.75, -1.4) +
-    housing(0, 0, w, h, ML_BODY, 1.8) +
-    flap(1.6, 1.6, w - 3.2, fh - 1, upper, true, ML_FLAP) +
-    flap(1.6, h - fh - 0.6, w - 3.2, fh - 1, lower, false, ML_FLAP) +
-    box(1.6, fh + 1.8, w - 3.2, h - 2 * fh - 3.4, { fill: ML_FACE, r: 0.6 }) +
-    label(5, 14.6, name, { size: 3.4, color: INK, weight: 600 }) +
-    label(w - 5, 14.6, model.order_code ?? '', { size: 2.2, color: DIM, anchor: 'end' })
-
-  if (series === '1200') {
-    const mw = Math.min(36, w * 0.3)
-    const mx = w * 0.27
-    const wx = mx + mw + 5
-    const ww = w - 5 - wx
-    const cols = di > 14 ? 12 : Math.min(di, 7)
-    const lp = Math.min(4.6, (ww - 7) / cols)
-    const rows = (count: number, y: number, side: 'in' | 'out') =>
-      each(Math.ceil(count / cols), (r) =>
-        pointLamps(wx + 5, y + r * 5, lp, Math.min(cols, count - r * cols), side, r * cols),
-      )
+    const end = 24 + Math.min(10, di) * 3.2 + 6
     return (
       base +
-      miniDin(14, 34, 5.8) +
-      label(14, 45, 'CH 0', { size: 2, color: INK, anchor: 'middle' }) +
-      trims(10, 55) +
-      cover(mx, 23, mw, h - 46, '#474C50', 1) +
-      box(mx + mw * 0.3, 26, mw * 0.4, 2.2, { fill: '#23272A', r: 0.6 }) +
-      label(mx + mw / 2, cy + 1, 'MEMORY / RTC', { size: 2, color: DIM, anchor: 'middle', max: mw - 5 }) +
-      recess(wx, 21.6, ww, h - 43.2, PIT) +
-      label(wx + 2, 25.2, 'IN', { size: 1.8, color: INK, weight: 600 }) +
-      rows(di, 27.6, 'in') +
-      label(wx + 2, 40.2, 'OUT', { size: 1.8, color: INK, weight: 600 }) +
-      rows(dq, 42.6, 'out') +
-      line(wx + 2, 53, wx + ww - 2, 53, '#FFFFFF', 0.25, 0.25) +
-      lampGrid(wx + 4, 57.4, 2, ww / 2, 5.6, leds, lamps, { size: 2.1 })
+      slotBand(2.4, w, upper, true) +
+      slotBand(h - 13.4, w, lower, false) +
+      box(4, 15.6, w - 8, h - 31.2, { fill: PALE, r: 1.2, stroke: '#A4ACB0', sw: 0.35 }) +
+      cover(5.6, 17.4, 14.6, h - 34.8, LIGHT, 0.8) +
+      port(12.9, 37, 'COMM') +
+      dots(25, 21, 3.2, 10, di, 'in') +
+      status(25, 30, 4.6) +
+      dots(25, 51, 3.2, 10, dq, 'out') +
+      each(2, (i) => line(end + 8 + i * 2.4, 19, end + i * 2.4, 60, '#7D878C', 0.4)) +
+      label(w - 7, 42, 'MicroLogix 1000', { size: 4, color: PRINT, anchor: 'end', weight: 600, max: w - end - 18 }) +
+      (ai ? label(w - 7, 47, 'ANALOG', { size: 2.6, color: '#3E68A8', anchor: 'end' }) : '') +
+      label(w - 7, 58, code, { size: 2.3, color: FAINT, anchor: 'end' })
     )
   }
 
-  // 1100 and 1400 carry a display with keys.
+  if (series === '1200') {
+    const cw = w * 0.72
+    const cols = di > 14 ? 12 : 7
+    const ix = w * 0.32
+    const second = portCount(model, 'rs232') > 1
+    return (
+      base +
+      clearCover(6, 2, cw, 16, upper, true, 1) +
+      clearCover(6, h - 19, cw, 17, lower, false, 0) +
+      box(3, 20, w - 6, h - 41, { fill: PALE, r: 1, stroke: '#A4ACB0', sw: 0.35 }) +
+      label(5, 25.4, code, { size: 2.3, color: FAINT }) +
+      label(ix - 2, 26, 'MicroLogix 1200', { size: 3.4, color: PRINT, weight: 600, max: w * 0.38 }) +
+      cover(4.6, 29, second ? 29 : 16, 38, LIGHT, 0.8) +
+      port(12.4, 44, 'CH 0') +
+      (second ? port(26, 44, 'PROG/HMI', 4.6) : '') +
+      each(2, (g) => {
+        const side = g ? 'out' : 'in'
+        const count = g ? dq : di
+        const y = 32 + g * 17
+        return (
+          label(ix + (second ? 4 : 0), y + 0.4, side.toUpperCase(), { size: 1.8, color: PRINT, weight: 600 }) +
+          each(count, (i) => {
+            const x = ix + (second ? 6 : 2) + (i % cols) * 4
+            const row = y + 3.4 + Math.floor(i / cols) * 5.6
+            return (
+              led(x, row, false, 'yellow', { w: 1.8, h: 1.2, off: '#4A5257', io: [side, i] }) +
+              label(x, row + 2.9, String(i), { size: 1.6, color: PRINT, anchor: 'middle' })
+            )
+          })
+        )
+      }) +
+      status(w * 0.72, 24, 4.6, 1.9) +
+      // Door of the memory and clock module, with the two potentiometers below.
+      cover(w * 0.72, 52, w * 0.28 - 6, 14, LIGHT, 0.8) +
+      label(w * 0.86 - 3, 59.8, 'MEMORY / RTC', { size: 1.7, color: FAINT, anchor: 'middle', max: w * 0.28 - 8 }) +
+      trims(w * 0.86 - 3, 10)
+    )
+  }
+
+  // 1100 and 1400 carry a display with a pad; the states of the inputs and outputs stand on it.
   const big = series === '1400'
-  const dx = big ? 64 : 29
-  const dw = big ? 54 : 44
-  const dh = big ? 27 : 20
-  const dy = big ? 27.5 : 26
-  const lp = Math.min(3.6, (w - dx - 12) / di)
-  const keys = '#6B7176'
+  const [dx, dy, dw, dh] = big ? [73, 28.6, 34, 25] : [43, 25, 34, 21]
+  const face = big ? 40 : 24
+  const picture = (side: 'in' | 'out', count: number, y: number) =>
+    each(count, (i) =>
+      led(dx + 3.4 + (i % 10) * 3, y + Math.floor(i / 10) * 2.7, false, 'yellow', {
+        w: 1.8,
+        h: 1.6,
+        off: lamps.power ? '#2F5A2A' : '#55605C',
+        io: [side, i],
+      }),
+    )
+  const key = (x: number, y: number, name: string) => button(x, y, 8.4, 5.6, '#5E676C', name, INK)
   return (
     base +
-    miniDin(13, 31, 5.6) +
-    label(13, 41, 'CH 0', { size: 1.9, color: INK, anchor: 'middle' }) +
-    each(portCount(model, 'ethernet'), () => rj45(6, 47, { link: lamps.link })) +
-    label(13, 62.6, 'CH 1  ENET', { size: 1.9, color: INK, anchor: 'middle', max: 16 }) +
     (big
-      ? dsub(27, 34, 9, { male: true, length: 29 }) +
-        label(41.5, 50, 'CH 2', { size: 1.9, color: INK, anchor: 'middle' })
-      : '') +
-    label(dx - 1, 22.9, 'IN', { size: 1.7, color: INK, anchor: 'end', weight: 600 }) +
-    pointLamps(dx + 2, 21.6, lp, di, 'in') +
-    label(dx - 1, h - 21.7, 'OUT', { size: 1.7, color: INK, anchor: 'end', weight: 600 }) +
-    pointLamps(dx + 2, h - 23.6, lp, dq, 'out') +
-    lcd(dx, dy, dw, dh, [name, '', mode(lamps)], lamps.power, big ? { back: '#3C78C8', ink: '#F4F8FF' } : {}) +
+      ? clearCover(38, 2, w - 44, 19, upper, true, 1) + clearCover(66, h - 22, w - 72, 20, lower, false, 0)
+      : slotBand(2.4, w, upper, true) + slotBand(h - 13.4, w, lower, false)) +
+    box(face, big ? 23 : 15.4, w - face - 4, big ? 43 : 58, { fill: PALE, r: 1, stroke: '#A4ACB0', sw: 0.35 }) +
+    box(face + 1.6, big ? 25 : 18, big ? 27 : 17, big ? 38 : 32, {
+      fill: '#F1F3F2',
+      r: 0.8,
+      stroke: '#B8BFC2',
+      sw: 0.25,
+    }) +
+    status(face + 5, big ? 33 : 23, 4.6, big ? 2.1 : 1.8) +
+    label(face + 3, big ? 57 : 44, 'MicroLogix', {
+      size: big ? 3.4 : 2.6,
+      color: PRINT,
+      weight: 600,
+      max: big ? 24 : 14,
+    }) +
+    label(face + (big ? 27 : 17), big ? 61 : 47.6, series, { size: 2.6, color: PRINT, anchor: 'end' }) +
+    lcd(dx, dy, dw, dh, [mode(lamps), '', ''], lamps.power, { back: '#8FCB6E', ink: '#17301A' }) +
+    picture('in', di, dy + dh * 0.5) +
+    picture('out', dq, dy + dh * 0.77) +
+    label(w - 7, big ? 63 : 70.6, code, { size: 2.2, color: FAINT, anchor: 'end' }) +
     (big
-      ? cursorPad(dx + dw + 17, 38, 7, keys) +
-        button(dx + dw + 5, 54, 11, 6.4, keys, 'ESC') +
-        button(dx + dw + 18, 54, 11, 6.4, keys, 'OK')
-      : button(dx, 51.6, 9.4, 6, keys, 'ESC') +
-        cursorPad(dx + dw / 2, 54.6, 5.2, keys) +
-        button(dx + dw - 9.4, 51.6, 9.4, 6, keys, 'OK')) +
-    recess(w - 27, 28, 22, 34, PIT) +
-    lampGrid(w - 23, 33.4, 1, 20, 7.6, leds, lamps, { size: 2.4 })
+      ? recess(3, 23, 17, 34, '#AEB7BB', 0.8) +
+        dsub(5.6, 25.4, 9, { male: true, vertical: true, length: 29 }) +
+        label(11.5, 21.4, 'CH 2', { size: 1.9, color: PRINT, anchor: 'middle' }) +
+        cover(22, 23, 16, 34, LIGHT, 0.8) +
+        port(11.5, 67, 'CH 0') +
+        rj45(24, 61, { link: lamps.link }) +
+        label(31, 76.4, 'CH 1  ENET', { size: 1.8, color: PRINT, anchor: 'middle', max: 16 }) +
+        diamondPad(122, 41, 8.6) +
+        key(133, 28.6, 'ESC') +
+        key(133, 47.8, 'OK')
+      : port(12, 27, 'CH 0') +
+        rj45(5, 55, { link: lamps.link }) +
+        label(12, 52.6, 'CH 1  ENET', { size: 1.8, color: PRINT, anchor: 'middle', max: 17 }) +
+        diamondPad(60, 60, 7.6) +
+        key(42, 57.2, 'ESC') +
+        key(69.6, 57.2, 'OK') +
+        cover(86, 18, 17, 47, LIGHT, 0.8))
   )
 }
 
 /* ------------------------------------------------------------- Micro800 */
 
-const MICRO_BODY = '#3F4347'
+const GREEN_BLOCK = '#2E8B57'
+
+/** Input and output terminals by the number of points, from the user manuals; 21 is the transistor type with 20. */
+const MICRO800: Record<number, [string, string]> = {
+  10: ['COM0 I0-3 COM1 I4-5 NC NC NC NC', '+DC24 -DC24 CM0 O0 CM1 O1 CM2 O2 CM3 O3 NC NC'],
+  16: ['COM0 I0-3 COM1 I4-9', '+DC24 -DC24 CM0 O0 CM1 O1 CM2 O2 CM3 O3-5'],
+  20: ['+DC10 -DC24 I0-3 COM0 I4-11 NU', '+DC24 -DC24 -DC24 VO-0 NU CM0 O0 CM1 O1 CM2 O2-3 CM3 O4-6'],
+  21: ['+DC10 -DC24 I0-3 COM0 I4-11 NU', '+DC24 -DC24 -DC24 VO-0 NU +CM0 O0-3 -CM0 +CM1 O4-6 -CM1'],
+  24: ['COM0 I0-7 COM1 I8-13', '+DC24 -DC24 CM0 O0 CM1 O1 CM2 O2-5 CM3 O6-9'],
+  48: [
+    'COM0 I0-5 COM1 I6-11 COM2 I12-19 COM3 I20-27',
+    '+DC24 -DC24 CM0 O0 CM1 O1 CM2 O2 CM3 O3 CM4 O4 CM5 O5 CM6 O6 CM7 O7-11 CM8 O12-15 CM9 O16-19',
+  ],
+}
 
 const micro800: Template = ({ w, h, model, lamps, param }) => {
   const points = param<number>('points', 24)
   const plugins = param('plugins', 0)
   const di = model.digital_inputs ?? Math.round(points * (points === 12 ? 0.667 : 0.583))
   const dq = model.digital_outputs ?? points - di
-  const two = (n: number) => String(n).padStart(2, '0')
-  const spread = (kind: string, count: number, size: number, common: string) =>
-    Array.from({ length: count }, (_, i) => [...(i % size ? [] : [common]), `${kind}-${two(i)}`]).flat()
-  const upper = spread('I', di, 8, 'COM')
-  const lower = ['DC+', 'DC-', ...spread('O', dq, 4, 'CM')]
-  const row = (names: string[], y: number, side: 'top' | 'bottom') => {
-    const pitch = Math.min(7, (w - 8) / names.length)
-    return terminals((w - names.length * pitch) / 2, y, names.length, {
+  const code = model.order_code ?? ''
+  // No terminal layout was found for Micro810 and L20E: their terminals have no names.
+  const known = code.includes('L20E') ? undefined : MICRO800[points === 20 && code.includes('QBB') ? 21 : points]
+  const blank = (count: number) => Array(count).fill('?').join(' ')
+  const [top, bottom] = known ?? (points === 20 ? [blank(16), blank(16)] : [blank(di), blank(5)])
+  const [upper, lower] = [strip(top, 'I-', 'O-', 2), strip(bottom, 'I-', 'O-', 2)]
+  // Blocks that can be taken off are green; the fixed ones have the colour of the body.
+  const removable = points > 20 || code.endsWith('R')
+  const row = (names: string[], y: number, side: 'top' | 'bottom', x0: number, x1: number) => {
+    const pitch = Math.min(6.6, (x1 - x0) / names.length)
+    return terminals((x0 + x1 - names.length * pitch) / 2, y, names.length, {
       pitch,
-      height: 9,
-      color: '#1F2325',
+      height: 8.6,
+      color: removable ? GREEN_BLOCK : '#8A9297',
       names,
-      nameColor: INK,
+      nameColor: PRINT,
       nameSide: side,
     })
   }
   const shell =
-    railClip(w * 0.18, -1.4) +
-    railClip(w * 0.76, -1.4) +
-    housing(0, 0, w, h, MICRO_BODY, 2.4) +
-    row(upper, 2.4, 'bottom') +
-    row(lower, h - 11.4, 'top') +
-    box(1.4, 14.8, w - 2.8, h - 29.6, { fill: '#50555A', r: 1.4 })
+    railClip(w * 0.18, -1.4) + railClip(w * 0.76, -1.4) + housing(0, 0, w, h, LIGHT, 2) + vents(w - 3, 30, 1.4, 30, 9)
   const name = model.name.split(' ')[0] ?? ''
 
   if (param('lcd', false)) {
     // The Micro810 has a plug-in display in place of plug-in modules.
     return (
       shell +
-      label(6, 20.6, name, { size: 3, color: INK, weight: 600 }) +
-      label(w - 6, 20.6, '2080-LC10', { size: 2, color: DIM, anchor: 'end' }) +
-      cover(6, 23.4, w - 12, h - 41, '#2E3235', 1.4) +
-      lcd(11, 27.2, w - 22, 19.6, [name, '', mode(lamps)], lamps.power, { back: '#B9D0E6', ink: '#16232E' }) +
-      button(10, 55, 11, 7, '#666C71', 'ESC') +
-      cursorPad(w / 2, 58.6, 5.6, '#666C71') +
-      button(w - 21, 55, 11, 7, '#666C71', 'OK')
+      row(upper, 3, 'bottom', 5, w - 5) +
+      row(lower, h - 11.6, 'top', 5, w - 5) +
+      led(8, 19.4, lamps.power, 'green', { r: 1, name: 'PWR' }) +
+      label(10.4, 20.1, 'PWR', { size: 1.7, color: PRINT }) +
+      box(5, 22.6, w - 10, h - 47, { fill: PALE, r: 1.4, stroke: '#7F8A90', sw: 0.5 }) +
+      box(w * 0.4, 20.8, w * 0.2, 3, { fill: LIGHT, r: 1.2, stroke: '#7F8A90', sw: 0.3 }) +
+      box(8, 27.4, 41, 34, { fill: '#2C3236', r: 2 }) +
+      lcd(11, 30.4, 35, 28, [name, '', mode(lamps)], lamps.power, { back: '#A9B7B4', ink: '#16232E' }) +
+      button(54, 26.4, 10, 5.4, '#7D878C', 'ESC', INK) +
+      cursorPad(59, 44.4, 5, '#7D878C') +
+      button(54, 57, 10, 5.4, '#7D878C', 'OK', INK) +
+      label(7, h - 19.4, name, { size: 2.6, color: PRINT, weight: 600 }) +
+      label(w - 7, h - 19.4, code || '2080-LC10', { size: 2, color: FAINT, anchor: 'end' })
     )
   }
 
   const usbB = portCount(model, 'usb_b') > 0
   const net = portCount(model, 'ethernet') > 0
-  const card = portCount(model, 'micro_sd') > 0
-  const px = 17.4
-  const left = card ? 35.4 : 34.4
-  const pw = Math.min(34, (w - left - 3.4) / Math.max(plugins, 1))
-  const x0 = w - 3 - pw * plugins
-  const pTop = 23.4
-  const ph = h - 2 * pTop
-  const area = pw * plugins
-  const lamps0 = Math.min(3.6, (area - 9) / di)
-  return (
-    shell +
-    recess(3, 17.4, 13, h - 34.8, '#24282A') +
-    lampGrid(5.4, 22, 1, 13, Math.min(6.6, (h - 44) / 6), param<string[]>('leds', []), lamps, { size: 1.8 }) +
-    (usbB ? usb(px + 1.6, 17.8, 'b') + miniDin(px + 7.6, net ? 38 : 42, 5.2) : '') +
-    (usbB && !net ? label(px + 7.6, 52, 'RS232/485', { size: 1.7, color: INK, anchor: 'middle', max: 15 }) : '') +
-    // The Micro820 has a terminal block for the serial port and a card slot.
-    (card
-      ? group(px + 1.4, 17.8, terminals(0, 0, 4, { pitch: 3.6, height: 7.4, type: 'plug', color: '#1F2325' })) +
-        label(px + 8.6, 28, 'RS232/485', { size: 1.6, color: INK, anchor: 'middle', max: 15 }) +
-        cover(px + 0.8, 31, 15.6, 9, '#3A3E42', 0.6) +
-        cardSlot(px + 2.6, 35.4, { w: 12, h: 2.2 }) +
-        label(px + 8.6, 34, 'microSD', { size: 1.5, color: DIM, anchor: 'middle' })
-      : '') +
-    (net
-      ? rj45(px + 0.6, 48, { link: lamps.link }) +
-        label(px + 7.6, 63, 'ENET', { size: 1.8, color: INK, anchor: 'middle' })
-      : '') +
-    (x0 - px > 36 ? vents(px + 20, 26, x0 - px - 24, h - 52, 9) : '') +
-    label(x0 + 1, 18.8, name, { size: 2.7, color: INK, weight: 600 }) +
-    pointLamps(x0 + 18 > w - 6 - di * lamps0 ? w - 4 - di * lamps0 : x0 + 18, 17.4, lamps0, di, 'in') +
-    each(plugins, (i) => {
-      const x = x0 + i * pw
+  const leds = param<string[]>('leds', [])
+  const plug = (x: number, y: number, pw: number, ph: number, i: number) =>
+    cover(x + 0.5, y, pw - 1.2, ph, PALE, 0.8) +
+    disc(x + pw - 3.4, y + 2.6, 1.1, { fill: '#2C3236' }) +
+    disc(x + 3, y + ph - 2.8, 1.1, { fill: '#2C3236' }) +
+    label(x + pw / 2 - 0.2, y + ph / 2 + 1, String(i + 1), { size: 4, color: '#A4ACB0', anchor: 'middle', weight: 600 })
+  /** Numbers that light up by themselves. */
+  const numbers = (x: number, y: number, per: number, pitch: number, count: number, side: 'in' | 'out') =>
+    each(count, (i) => {
+      const cx = x + (i % per) * pitch
+      const cy = y + Math.floor(i / per) * 3.5
       return (
-        cover(x + 0.6, pTop, pw - 1.6, ph, '#33373B', 1) +
-        box(x + pw / 2 - 5, pTop + 1.4, 10, 2, { fill: '#1C1F21', r: 0.6 }) +
-        box(x + pw / 2 - 5, pTop + ph - 3.4, 10, 2, { fill: '#1C1F21', r: 0.6 }) +
-        box(x + 4, pTop + 8, pw - 8.4, ph - 16, { fill: '#3E4347', r: 0.8 }) +
-        label(x + pw / 2 - 0.2, pTop + ph / 2 + 1, String(i + 1), {
-          size: 4,
-          color: '#6F777C',
-          anchor: 'middle',
-          weight: 600,
-        })
+        led(cx, cy, false, 'yellow', { w: pitch * 0.78, h: 2.5, off: '#C3C9CB', io: [side, i] }) +
+        label(cx, cy + 0.7, String(i), { size: 1.8, color: PRINT, anchor: 'middle' })
       )
     }) +
-    pointLamps(w - 4 - dq * lamps0, h - 21, lamps0, dq, 'out')
+    label(
+      x + per * pitch - pitch * 0.5,
+      y + Math.ceil(count / per) * 3.5 - 2.8 + (count % per ? 0 : 3.2),
+      side.toUpperCase(),
+      {
+        size: 1.6,
+        color: PRINT,
+        anchor: 'end',
+        weight: 600,
+      },
+    )
+
+  if (!usbB) {
+    // Micro820: serial port on a six-pole block, card slot and Ethernet.
+    const x0 = 38
+    const pw = (w - x0 - 3) / Math.max(plugins, 1)
+    return (
+      shell +
+      row(upper, 2.6, 'bottom', 5, w - 5) +
+      row(lower, h - 11.2, 'top', 5, w - 5) +
+      box(3, 16.4, 15, h - 32.6, { fill: PALE, r: 0.8, stroke: '#A4ACB0', sw: 0.3 }) +
+      numbers(5, 19.4, 4, 3.6, di, 'in') +
+      lampGrid(5.2, 33.6, 1, 13, 4.1, leds, lamps, { size: 1.7, color: PRINT }) +
+      numbers(5, 56, 4, 3.6, dq, 'out') +
+      label(4.6, 70, name, { size: 2.5, color: PRINT, weight: 600, max: 13 }) +
+      terminals(20, 17, 6, { pitch: 2.8, height: 6.6, type: 'plug', color: GREEN_BLOCK }) +
+      label(28.4, 26.4, 'RS232/485', { size: 1.6, color: PRINT, anchor: 'middle', max: 15 }) +
+      cover(20.4, 28.6, 16, 8.4, LIGHT, 0.6) +
+      cardSlot(22.4, 33, { w: 12, h: 2.2 }) +
+      label(28.4, 31.6, 'microSD', { size: 1.5, color: PRINT, anchor: 'middle' }) +
+      (net
+        ? rj45(21.4, 40, { link: lamps.link }) +
+          label(28.4, 55.4, 'ENET', { size: 1.7, color: PRINT, anchor: 'middle' })
+        : '') +
+      (portCount(model, 'usb_c')
+        ? usb(24, 59, 'c') + label(28.4, 66.4, 'USB', { size: 1.7, color: PRINT, anchor: 'middle' })
+        : '') +
+      each(plugins, (i) => plug(x0 + i * pw, 17, pw, h - 38, i)) +
+      label(w - 4, h - 17.6, code, { size: 2, color: FAINT, anchor: 'end' })
+    )
+  }
+
+  const wide = points >= 48
+  const x0 = wide ? 54 : 37.4
+  const pw = Math.min(34.5, (w - x0 - (w > 120 ? 14 : 2)) / Math.max(plugins, 1))
+  const end = x0 + pw * plugins
+  const states = leds.filter((n) => n !== 'MS' && n !== 'NS')
+  return (
+    shell +
+    row(upper, 3, 'bottom', x0, end) +
+    row(lower, h - 11.6, 'top', x0, end) +
+    // Ports lie in a column of their own at the left end.
+    box(1.4, 15, 18, h - 17, { fill: PALE, r: 1, stroke: '#A4ACB0', sw: 0.35 }) +
+    label(2.4, 6.6, code, { size: 2.2, color: PRINT, max: x0 - 6 }) +
+    (net
+      ? label(2.4, 13, 'MAC ID', { size: 1.7, color: PRINT }) + rj45(3.4, 17.6, { link: lamps.link })
+      : cover(3.4, 17.6, 14, 12, LIGHT, 0.6)) +
+    miniDin(10.4, 38.4, 5) +
+    label(10.4, 47, 'RS232/485', { size: 1.5, color: PRINT, anchor: 'middle', max: 15 }) +
+    usb(4.4, 48.6, 'b') +
+    slider(4.8, 66, 11, 3.6, 0.5) +
+    label(10.4, 74, 'RUN REM PRG', { size: 1.6, color: PRINT, anchor: 'middle', max: 15 }) +
+    box(20.4, 17, x0 - 21.4, h - 27, { fill: PALE, r: 0.8, stroke: '#A4ACB0', sw: 0.3 }) +
+    numbers(22.8, 20, wide ? 10 : 4, wide ? 3.2 : 3.7, di, 'in') +
+    lampGrid(
+      23,
+      34.6,
+      2,
+      7,
+      1,
+      leds.filter((n) => n === 'MS' || n === 'NS'),
+      lamps,
+      { size: 1.7, color: PRINT },
+    ) +
+    lampGrid(23, 39.4, 1, 14, 4.2, states, lamps, { size: 1.8, color: PRINT }) +
+    numbers(22.8, 62, wide ? 10 : 4, wide ? 3.2 : 3.7, dq, 'out') +
+    label(21.6, h - 11.6, name, { size: 2.8, color: PRINT, weight: 600, max: x0 - 24 }) +
+    each(plugins, (i) => plug(x0 + i * pw, 17, pw, h - 34, i)) +
+    (w - end > 6 ? cover(end + 0.6, 17, w - end - 4, h - 34, PALE, 0.8) : '')
   )
 }
 

@@ -72,7 +72,10 @@ impl Status {
         let mut findings = self.errors(mode);
         findings.extend(self.battery());
         findings.extend(self.reason(mode));
+        // The flag alone has a code only while no error is named; it is still on then.
+        let named = self.relay(0) && word(&self.errors, 0) != 0;
         HealthReport::assess(mode, findings, self.scan_times())
+            .unjudged(named.then(|| "SM0".into()))
     }
 
     /// Q and L manuals list errors in decimal, the others in hexadecimal.
@@ -98,14 +101,17 @@ impl Status {
         if last != 0 {
             let (tr, en) = self.meaning(last);
             let (tr_time, en_time) = self.time().unwrap_or_default();
-            let recorded = self.relay(0) || mode == RunMode::Stop || present.contains(&last);
+            let code = self.code(last);
+            let stands = self.relay(0) || mode == RunMode::Stop || present.contains(&last);
+            // The register keeps an error that is over. Under the same code the warning
+            // would never end.
+            let (severity, code) = match stands {
+                true => (severity(last), code),
+                false => (Severity::Info, format!("SD0 = {code}")),
+            };
             found.push(Diagnostic {
-                severity: if recorded {
-                    severity(last)
-                } else {
-                    Severity::Info
-                },
-                code: self.code(last),
+                severity,
+                code,
                 text: Text::new(
                     format!("Son kaydedilen hata{tr_time}: {tr}"),
                     format!("Last recorded error{en_time}: {en}"),

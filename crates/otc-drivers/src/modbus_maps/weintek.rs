@@ -122,6 +122,15 @@ pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Ident
     Ok(id)
 }
 
+fn low_space(bit: u32) -> String {
+    format!("LB-{}", 9035 + bit)
+}
+
+/// Every code that can be a warning.
+pub fn codes() -> Vec<String> {
+    LOW_SPACE_BITS.iter().map(|b| low_space(b.0)).collect()
+}
+
 pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> {
     let mut c = MapClient::connect(ep, profile).await?;
     project(&mut c).await?;
@@ -142,8 +151,9 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
             }
         }
     }
-    if let Some(low) = optional(c.bits(LOW_SPACE).await)? {
-        state.bits(low, &LOW_SPACE_BITS, |bit| format!("LB-{}", 9035 + bit));
+    match optional(c.bits(LOW_SPACE).await)? {
+        Some(low) => state.bits(low, &LOW_SPACE_BITS, low_space),
+        None => state.leave_open(codes()),
     }
     if optional(c.bits(UPLOAD_OFF).await)? == Some(1) {
         state.add(Info, "LB-9033", UPLOAD_DISABLED);

@@ -1,4 +1,7 @@
-use std::{net::SocketAddr, path::PathBuf};
+use std::{
+    net::SocketAddr,
+    path::{Path, PathBuf},
+};
 
 use axum::{
     Json,
@@ -81,11 +84,12 @@ pub struct SetupResult {
 }
 
 /// Creates the folder and proves that it is writable.
-fn prepare_storage(path: &str, suggestion: PathBuf) -> ApiResult<String> {
+pub fn prepare_storage(path: &str, suggestion: PathBuf) -> ApiResult<String> {
     let dir = if path.trim().is_empty() {
         suggestion
     } else {
-        PathBuf::from(path.trim())
+        // Without a separator at the end, so that the same folder is always written alike.
+        Path::new(path.trim()).components().collect()
     };
     if !dir.is_absolute() {
         return Err(ApiError::invalid("invalid_storage"));
@@ -95,11 +99,16 @@ fn prepare_storage(path: &str, suggestion: PathBuf) -> ApiResult<String> {
         .and_then(|()| std::fs::write(&probe, b"ok"))
         .and_then(|()| std::fs::remove_file(&probe))
         .map_err(|e| {
-            ApiError::new(
-                axum::http::StatusCode::UNPROCESSABLE_ENTITY,
-                "invalid_storage",
-                e.to_string(),
-            )
+            let at = dir.display().to_string();
+            // The person has rights there, but the account of the service has not.
+            let is_foreign = e.kind() == std::io::ErrorKind::PermissionDenied
+                && crate::serve::is_service()
+                && !at.starts_with(r"\\");
+            let (code, detail) = match is_foreign {
+                true => ("storage_rights", at),
+                false => ("invalid_storage", e.to_string()),
+            };
+            ApiError::new(axum::http::StatusCode::UNPROCESSABLE_ENTITY, code, detail)
         })?;
     Ok(dir.display().to_string())
 }
@@ -115,6 +124,9 @@ pub async fn setup(
     }
     if app.db.run(|c| has_users(c)).await? {
         return Err(ApiError::conflict("already_set_up"));
+    }
+    if app.copies.restores.is_running() {
+        return Err(ApiError::conflict("restore_running"));
     }
     let storage = prepare_storage(&input.storage, app.dir.join("backups"))?;
     let vault = app.vault.clone();
@@ -147,7 +159,7 @@ pub async fn setup(
                 json!({ "storage": storage }),
             )?;
             let token = start_session(&tx, &user.id)?;
-            let code = vault.create_recovery_code(&dir)?;
+            let code = vault.new_recovery_code(&tx, &dir)?;
             tx.commit()?;
             Ok((user, token, code))
         })
@@ -163,4 +175,24 @@ pub async fn setup(
         }),
     )
         .into_response())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_backup_folder_is_always_written_alike() {
+        let dir = tempfile::tempdir().unwrap();
+        let wanted = dir.path().join("Yedek").display().to_string();
+        let end = std::path::MAIN_SEPARATOR;
+        for given in [
+            wanted.clone(),
+            format!(" {wanted}{end} "),
+            format!("{wanted}{end}{end}"),
+        ] {
+            assert_eq!(prepare_storage(&given, PathBuf::new()).unwrap(), wanted);
+        }
+        assert!(prepare_storage("Yedek", PathBuf::new()).is_err());
+    }
 }

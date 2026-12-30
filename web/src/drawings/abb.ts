@@ -62,8 +62,8 @@ const channels = (letter: string, count: number, from = 0) =>
 
 /** C12 and C13 can be set up as either, so they belong to neither. */
 const terminalOf = (name: string): Terminal | undefined => {
-  const [, letter, number] = name.match(/^(I|O|NO)(\d+)$/) ?? []
-  return letter ? [letter === 'I' ? 'in' : 'out', Number(number)] : undefined
+  const [, letter, number] = name.match(/^(DI|DO|I|O|NO)(\d+)$/) ?? []
+  return letter ? [letter.endsWith('I') ? 'in' : 'out', Number(number)] : undefined
 }
 
 const ecoV3: Template = ({ w, h, model, lamps, param }) => {
@@ -71,8 +71,14 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
   const b = w * 0.64
   const slots = param('slots', 1)
   const twoRows = param('io_rows', 2) > 1
-  const inputs = channels('I', model.digital_inputs ?? 12)
-  const outputs = channels(param('relay', false) ? 'NO' : 'O', model.digital_outputs ?? 8)
+  const relay = param('relay', false)
+  const inputs = ['COM', ...channels('I', model.digital_inputs ?? 12)]
+  const outputs = channels(relay ? 'NO' : 'O', model.digital_outputs ?? 8)
+  // Relays come in two groups, each with its own common; transistor outputs take their supply at the end.
+  const half = outputs.length / 2
+  const lower = relay
+    ? [...outputs.slice(0, half), `R0..${half - 1}`, ...outputs.slice(half), `R${half}..${2 * half - 1}`]
+    : outputs
   const eth = Math.max(param('eth', 1), portCount(model, 'ethernet'))
 
   const socket = (i: number) => {
@@ -158,15 +164,17 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
           const cy = y + (i + 0.5) * pitch
           return (
             label(w * 0.86, cy + 0.65, name, { size: 1.8, color: INK_LIGHT, max: 3.8 }) +
-            led(w * 0.94, cy, false, 'yellow', { w: 1.5, h: 1.5, io: terminalOf(name) })
+            (/^(I|O|NO|C)\d/.test(name)
+              ? led(w * 0.94, cy, false, 'yellow', { w: 1.5, h: 1.5, io: terminalOf(name) })
+              : '')
           )
         })
         .join('')
     )
   }
   const right = twoRows
-    ? block(5.4, 13, inputs) + block(70.6, 12, [...outputs, '', ...channels('C', 2, 12)])
-    : block(5.4, 13, [...inputs, '', ...outputs]) +
+    ? block(5.4, 13, inputs) + block(70.6, 12, [...lower, ...channels('C', 2, 12), 'UP', 'ZP'])
+    : block(5.4, 13, [...inputs, ...lower, ...(relay ? [] : ['UP', 'ZP'])]) +
       box(b + 2.6, 71.4, w - b - 5.2, h - 75, { fill: '#535456', r: 0.8, stroke: '#0B0F12', sw: 0.25 }) +
       box(b + 3, 71.8, w - b - 6, 0.4, { fill: '#FFFFFF', opacity: 0.16 })
 
@@ -186,33 +194,37 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
   const eth = Math.max(param('eth', 0), portCount(model, 'ethernet')) > 0
   const mains = model.supply?.includes('AC') ?? false
   const step = h * 0.22
-  const tx = w * 0.77
-  const poles = [9, 11]
-  const pitch = (h * 0.97 - step - 3.4) / 20
-  const inputs = channels('I', model.digital_inputs ?? 8)
-  const outputs = channels('O', model.digital_outputs ?? 6)
-  const analog = /^PM56/.test(model.name) ? ['AI0', 'AI1', 'AO0'] : []
-  const row = (names: string[], y: number) =>
-    names
-      .map(
-        (name, i) =>
-          led(43 + i * 4.7, y, false, 'yellow', { w: 1.8, h: 1.8, io: terminalOf(name) }) +
-          label(43 + i * 4.7, y - 1.7, name, { size: 1.7, color: INK, anchor: 'middle' }),
-      )
-      .join('')
-  const block = (k: number) => {
-    const y = step + 2 + k * (9 * pitch + 1.4)
-    const names = k ? ['', ...outputs, '', ...analog] : [...inputs]
-    return (
-      group(w - 1.4, y, terminals(0, 0, poles[k]!, { pitch, height: w - 1.4 - tx, color: '#A3A7A5' }), 90) +
+  const tx = w * 0.79
+  const pitch = 5.05
+  const relay = param('relay', false)
+  const analog = /^PM56/.test(model.name)
+  const inputs = channels('DI', model.digital_inputs ?? 8)
+  const outputs = channels(relay ? 'NO' : 'DO', model.digital_outputs ?? 6)
+  // One block with 20 terminals, in the order that the installation sheet prints on the front.
+  const names = [
+    `C0..${inputs.length - 1}`,
+    ...inputs,
+    ...(analog ? ['AI0', 'AI1', 'AOI', 'AOU', 'M'] : ['---', '---', '---']),
+    ...(relay ? [...outputs.slice(0, 3), 'R0..2', ...outputs.slice(3), 'R3..5'] : [...outputs, 'UP', 'ZP']),
+  ]
+  // Channel lamps stand in columns of four.
+  const columns = [
+    inputs.slice(0, 4),
+    [...inputs.slice(4), ...(analog ? ['AI0', 'AI1'] : [])],
+    outputs.slice(0, 4),
+    [...outputs.slice(4), ...(analog ? ['AO'] : [])],
+  ]
+  const channelLamps = columns
+    .map((names, c) =>
       names
-        .slice(0, poles[k])
-        .map((name, i) =>
-          label(tx - 0.9, y + (i + 0.5) * pitch + 0.6, name, { size: 1.8, color: INK, anchor: 'end', max: 4.4 }),
+        .map(
+          (name, i) =>
+            label(47.4 + c * 8.8, 10.6 + i * 4.4, name, { size: 1.8, color: INK, anchor: 'end', max: 4.6 }) +
+            led(49.6 + c * 8.8, 10 + i * 4.4, false, 'yellow', { w: 2.2, h: 1.9, io: terminalOf(name) }),
         )
-        .join('')
+        .join(''),
     )
-  }
+    .join('')
   return (
     railClip(w * 0.5, -1.8, w * 0.2) +
     railClip(w * 0.5, h - 0.4, w * 0.2) +
@@ -221,19 +233,31 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
     label(4, 13.4, 'AC500-eCo', { size: 3.4, color: INK, weight: 600 }) +
     label(4, 18, model.order_code ?? '', { size: 2, color: '#5F6567', max: 24 }) +
     ledColumn(29.6, 11.4, 5, statusLeds(['PWR', 'RUN', 'ERR'], lamps), { size: 2, w: 2, h: 1.8, color: INK }) +
-    row(inputs, 13.4) +
-    row(outputs, 21.4) +
+    channelLamps +
     // Below the step the front stands a little further back.
     box(0.4, step, w - 0.8, h - step - 1.5, { fill: '#000000', opacity: 0.06 }) +
     box(0.4, step, w - 0.8, 1.1, { fill: '#000000', opacity: 0.2 }) +
-    block(0) +
-    block(1) +
-    cover(4.5, h * 0.27, 35, h * 0.26, '#DADCD9', 1.2) +
-    box(18, h * 0.27 + 2.6, 8, 2.2, { fill: '#9DA19F', r: 1.1 }) +
-    vents(10, h * 0.27 + 20, 24, 10, 4, { color: '#6C7274' }) +
-    slider(47, h * 0.27 + 3, 4.2, 11, lamps.run ? 0 : lamps.stop ? 1 : 0.5) +
-    label(46, h * 0.27 + 6.2, 'RUN', { size: 1.7, color: INK, anchor: 'end' }) +
-    label(46, h * 0.27 + 13, 'STOP', { size: 1.7, color: INK, anchor: 'end' }) +
+    group(w - 6, step + 1.6, terminals(0, 0, names.length, { pitch, height: w - 6 - tx, color: '#A3A7A5' }), 90) +
+    names
+      .map((name, i) =>
+        label(tx - 0.9, step + 1.6 + (i + 0.5) * pitch + 0.6, name, {
+          size: 1.9,
+          color: INK,
+          anchor: 'end',
+          max: 6,
+        }),
+      )
+      .join('') +
+    // Cover over the options: switch, card slot and the place of the second serial port.
+    cover(1.4, h * 0.235, 36, h * 0.29, '#DADCD9', 1) +
+    box(4, h * 0.235 + 11, 6, 13, { fill: '#C3C6C3', r: 0.5, stroke: '#7E8486', sw: 0.25 }) +
+    slider(4.6, h * 0.235 + 27, 3.4, 6, lamps.run ? 0 : lamps.stop ? 1 : 0.5) +
+    label(9, h * 0.235 + 28.8, 'RUN', { size: 1.6, color: INK }) +
+    label(9, h * 0.235 + 32.8, 'STOP', { size: 1.6, color: INK }) +
+    cardSlot(16.6, h * 0.235 + 6, { w: 24, h: 2.6, vertical: true }) +
+    label(18, h * 0.235 + 36, 'SD CARD', { size: 1.6, color: INK, anchor: 'middle' }) +
+    box(26, h * 0.235 + 8, 8.4, 24, { fill: '#C3C6C3', r: 0.5, stroke: '#7E8486', sw: 0.25 }) +
+    label(30.2, h * 0.235 + 36, 'COM2', { size: 1.6, color: INK, anchor: 'middle' }) +
     (eth
       ? rj45(6.6, h * 0.578, { w: 15, h: 13.4, link: lamps.link }) +
         label(23.4, h * 0.578 + 7.4, 'ETH', { size: 2.3, color: INK })
@@ -245,7 +269,7 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
       pitch: 5,
       height: 10,
       color: '#A3A7A5',
-      names: mains ? ['L', 'L', 'N', 'N', '⏚'] : ['L+', 'L+', 'M', 'M', '⏚'],
+      names: [...(mains ? ['L', 'N'] : ['L+', 'M']), 'FE', 'L+', 'M'],
       nameColor: INK,
     })
   )

@@ -279,6 +279,7 @@ pub async fn find(server: &Server, id: &str, test: impl Fn(&Value) -> bool) -> V
 
 pub async fn kinds(server: &Server, path: &str, field: &str) -> Vec<String> {
     let list = server.get(path).await.body;
+    let list = list.get("events").unwrap_or(&list);
     let list = list.as_array().unwrap_or_else(|| panic!("{list}")).iter();
     list.rev()
         .map(|e| e[field].as_str().unwrap().into())

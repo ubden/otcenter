@@ -56,8 +56,11 @@ fn major_fault(status: u16) -> bool {
     status & 0x0C00 != 0
 }
 
+/// Mode, findings, and the codes that nobody could judge.
+pub type Verdict = (RunMode, Vec<Diagnostic>, Vec<String>);
+
 /// The other bits have this meaning only in a Logix controller.
-pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
+pub fn logix(status: u16) -> Verdict {
     let (state, key) = (status >> 4 & 0xF, status >> 12 & 3);
     let mode = match (state, key) {
         // A major fault stops the program, whatever the other bits still say.
@@ -69,7 +72,9 @@ pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
         _ => RunMode::Unknown,
     };
     let mut found = faults(status);
-    let code = format!("Status={status:04X}");
+    // Only the four bits of the state: the key and the minor faults change the word.
+    let code = format!("Status/4-7={state}");
+    let mut open = Vec::new();
     match state {
         1 => found.push(finding(
             Warning,
@@ -83,7 +88,9 @@ pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
             "Flash bellek bozuk",
             "Flash memory is bad",
         )),
-        5 if !major_fault(status) => found.push(finding(
+        // Still faulted, but bit 10 or 11 says it better.
+        5 if major_fault(status) => open.push(code),
+        5 => found.push(finding(
             Fault,
             code,
             "Denetleyici hata durumunda (Faulted)",
@@ -111,12 +118,12 @@ pub fn logix(status: u16) -> (RunMode, Vec<Diagnostic>) {
         d.text.tr.push_str(". Hata kodunu Studio 5000 gösterir");
         d.text.en.push_str(". Studio 5000 shows the fault code");
     }
-    (mode, found)
+    (mode, found, open)
 }
 
 /// Attribute 8 of a Micro800, seen on one Micro850 only. 4 and 5 are the general CIP
 /// meaning. The status word does not tell RUN from PROGRAM there.
-pub fn micro800(state: Option<u8>, status: u16) -> (RunMode, Vec<Diagnostic>) {
+pub fn micro800(state: Option<u8>, status: u16) -> Verdict {
     let mode = match state {
         Some(3) if major_fault(status) => RunMode::Unknown,
         Some(3) => RunMode::Run,
@@ -124,13 +131,15 @@ pub fn micro800(state: Option<u8>, status: u16) -> (RunMode, Vec<Diagnostic>) {
         _ => RunMode::Unknown,
     };
     let mut found = faults(status);
-    if matches!(state, Some(4 | 5)) && !major_fault(status) {
-        found.push(finding(
-            Fault,
-            format!("State={}", state.unwrap_or_default()),
-            "Ana hata var",
-            "Major fault",
-        ));
+    let code = |state: u8| format!("State={state}");
+    let mut open = Vec::new();
+    match state {
+        Some(state @ (4 | 5)) if major_fault(status) => open.push(code(state)),
+        Some(state @ (4 | 5)) => {
+            found.push(finding(Fault, code(state), "Ana hata var", "Major fault"));
+        }
+        Some(_) => {}
+        None => open.extend([4, 5].map(code)),
     }
-    (mode, found)
+    (mode, found, open)
 }

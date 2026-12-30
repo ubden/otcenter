@@ -75,7 +75,7 @@ pub async fn one(
     let archive = app.archive().await?;
     blocking(move || {
         let texts = archive
-            .repo(&v.device_id)?
+            .repo_of(&v)?
             .texts(&v.commit_id)?
             .into_iter()
             .map(|t| VersionText {
@@ -114,7 +114,8 @@ pub async fn compared(
     }
     let archive = app.archive().await?;
     blocking(move || {
-        let repo = archive.repo(&new.device_id)?;
+        archive.repo_of(&old)?;
+        let repo = archive.repo_of(&new)?;
         compare::versions(&repo, (&old, &old_files), (&new, &new_files)).map(Json)
     })
     .await
@@ -149,7 +150,7 @@ pub async fn text(
     }
     let archive = app.archive().await?;
     blocking(move || {
-        let repo = archive.repo(&new.device_id)?;
+        let repo = archive.repo_of(&new)?;
         let find = |commit: &str| -> StoreResult<Option<String>> {
             let entry = repo
                 .texts(commit)?
@@ -185,7 +186,7 @@ pub(super) fn attachment(name: &str) -> String {
     format!("attachment; filename*=UTF-8''{safe}")
 }
 
-async fn send(file: tokio::fs::File, name: &str) -> ApiResult<Response> {
+pub(super) async fn send(file: tokio::fs::File, name: &str) -> ApiResult<Response> {
     let size = file.metadata().await?.len();
     Ok((
         [

@@ -65,6 +65,18 @@ impl Reply {
         format!("{} {}", self.code, self.text).trim_end().to_owned()
     }
 
+    /// RFC 959: the same request may succeed later. This says nothing about rights.
+    pub fn is_temporary(&self) -> bool {
+        self.code / 100 == 4
+    }
+
+    pub fn not_now(&self, what: &str) -> DriverError {
+        DriverError::Precondition(format!(
+            "{what} cannot be read right now ({})",
+            self.shown()
+        ))
+    }
+
     /// For a reply that does not fit the question.
     pub fn unexpected(&self) -> DriverError {
         DriverError::protocol(format!("the file server answered '{}'", self.shown()))

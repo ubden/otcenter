@@ -15,8 +15,8 @@
       "class": "plc",
       "lifecycle": "unknown",
       "summary": {
-        "tr": "Kompakt PLC. Ana birimler aynı yapıdadır, yalnızca gövde genişliği değişir. Ethernet için ek kart veya modül gerekir.",
-        "en": "Compact PLC. The main units share one structure and differ only in case width. Ethernet needs an extra board or module."
+        "tr": "Kompakt PLC. MA temel, MC gelişmiş, MN hareket türüdür; gövde genişliği nokta sayısına göre değişir. Ethernet için ek kart veya modül gerekir.",
+        "en": "Compact PLC. MA is the basic, MC the advanced and MN the motion type; the case width depends on the points. Ethernet needs an extra board or module."
       },
       "tools": [
         "WinProLadder"
@@ -143,11 +143,11 @@
       ],
       "sources": [
         {
-          "title": "FBs-PLC hardware manual, chapter 1 (search excerpt only)",
-          "url": "https://www.scribd.com/document/697397704/Chapter-1"
+          "title": "FBs-PLC user manual, hardware chapter 1: front, terminals, sizes (third-party copy)",
+          "url": "https://www.electroniclinic.com/wp-content/uploads/2020/03/fatek-plc-manual.pdf"
         },
         {
-          "title": "FBs-PLC catalogue (distributor copy, search excerpt only)",
+          "title": "FBs-PLC catalogue (distributor copy)",
           "url": "https://www.logicbus.com.mx/pdf/catalogos/FBs_PLC_Catalog_en.pdf"
         },
         {
@@ -163,7 +163,7 @@
             "width": 60,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -191,8 +191,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 60 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 60 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed."
           }
         },
         {
@@ -202,7 +202,7 @@
             "width": 60,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -230,8 +230,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 60 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 60 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed."
           }
         },
         {
@@ -241,7 +241,7 @@
             "width": 90,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -269,8 +269,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 90 mm atanması ile yükseklik ve derinlik tahmindir. Giriş ve çıkış dağılımı kaynakta net okunamadı. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 90 mm to this model, and the height and depth, are estimates. The split of inputs and outputs could not be read clearly. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir. Aynı gövdenin sökülebilir klemensli MB türü de vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed. There is also an MB type with removable terminals in the same case."
           }
         },
         {
@@ -280,7 +280,7 @@
             "width": 90,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -308,8 +308,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 90 mm atanması ile yükseklik ve derinlik tahmindir. Giriş ve çıkış dağılımı kaynakta net okunamadı. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 90 mm to this model, and the height and depth, are estimates. The split of inputs and outputs could not be read clearly. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir. Aynı gövdenin sökülebilir klemensli MB türü de vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed. There is also an MB type with removable terminals in the same case."
           }
         },
         {
@@ -319,7 +319,7 @@
             "width": 130,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -347,8 +347,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 130 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 130 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir. Aynı gövdenin sökülebilir klemensli MB türü de vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed. There is also an MB type with removable terminals in the same case."
           }
         },
         {
@@ -358,7 +358,7 @@
             "width": 130,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -386,8 +386,8 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 130 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 130 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir. Aynı gövdenin sökülebilir klemensli MB türü de vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed. There is also an MB type with removable terminals in the same case."
           }
         },
         {
@@ -397,7 +397,7 @@
             "width": 175,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -425,8 +425,411 @@
             }
           },
           "note": {
-            "tr": "Kılavuz alıntısı 60, 90, 130 ve 175 mm genişlikte dört gövde verir. Bu modele 175 mm atanması ile yükseklik ve derinlik tahmindir. PORT0, siparişe göre RS232 veya USB olur. MC ve MN türleri ayrı model olarak eklenmedi.",
-            "en": "A manual excerpt gives four case widths of 60, 90, 130 and 175 mm. Assigning 175 mm to this model, and the height and depth, are estimates. PORT0 is RS232 or USB depending on the order. The MC and MN types are not listed as separate models."
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sabittir. Aynı gövdenin sökülebilir klemensli MB türü de vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals are fixed. There is also an MB type with removable terminals in the same case."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-10mc",
+          "name": "FBs-10MC",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "io": [
+            {
+              "start": "X0",
+              "count": 6
+            },
+            {
+              "start": "Y0",
+              "count": 4
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 10,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-14mc",
+          "name": "FBs-14MC",
+          "size": {
+            "width": 60,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
+          "io": [
+            {
+              "start": "X0",
+              "count": 8
+            },
+            {
+              "start": "Y0",
+              "count": 6
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 14,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-20mc",
+          "name": "FBs-20MC",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "io": [
+            {
+              "start": "X0",
+              "count": 12
+            },
+            {
+              "start": "Y0",
+              "count": 8
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 20,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-24mc",
+          "name": "FBs-24MC",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "io": [
+            {
+              "start": "X0",
+              "count": 14
+            },
+            {
+              "start": "Y0",
+              "count": 10
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 24,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-32mc",
+          "name": "FBs-32MC",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "io": [
+            {
+              "start": "X0",
+              "count": 20
+            },
+            {
+              "start": "Y0",
+              "count": 12
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 32,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-40mc",
+          "name": "FBs-40MC",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "io": [
+            {
+              "start": "X0",
+              "count": 24
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 40,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-60mc",
+          "name": "FBs-60MC",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 36,
+          "digital_outputs": 24,
+          "io": [
+            {
+              "start": "X0",
+              "count": 36
+            },
+            {
+              "start": "Y0",
+              "count": 24
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 60,
+              "type": "mc"
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. Klemensler sökülür; haberleşme modülü takılabilir ve gerçek zaman saati vardır.",
+            "en": "PORT0 is RS232 or USB depending on the order. The terminals come off; it takes communication modules and has a real time clock."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-20mn",
+          "name": "FBs-20MN",
+          "size": {
+            "width": 90,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "io": [
+            {
+              "start": "X0",
+              "count": 12
+            },
+            {
+              "start": "Y0",
+              "count": 8
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 20,
+              "type": "mn",
+              "fast": 1
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. 1 eksen için 5 V diferansiyel giriş ve çıkışı vardır. Klemensler sökülür.",
+            "en": "PORT0 is RS232 or USB depending on the order. It has 5 V differential inputs and outputs for 1 axis. The terminals come off."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-32mn",
+          "name": "FBs-32MN",
+          "size": {
+            "width": 130,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "io": [
+            {
+              "start": "X0",
+              "count": 20
+            },
+            {
+              "start": "Y0",
+              "count": 12
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 32,
+              "type": "mn",
+              "fast": 2
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. 2 eksen için 5 V diferansiyel giriş ve çıkışı vardır. Klemensler sökülür.",
+            "en": "PORT0 is RS232 or USB depending on the order. It has 5 V differential inputs and outputs for 2 axes. The terminals come off."
+          }
+        },
+        {
+          "id": "fatek.fbs.fbs-44mn",
+          "name": "FBs-44MN",
+          "size": {
+            "width": 175,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PORT0"
+            }
+          ],
+          "digital_inputs": 28,
+          "digital_outputs": 16,
+          "io": [
+            {
+              "start": "X0",
+              "count": 28
+            },
+            {
+              "start": "Y0",
+              "count": 16
+            }
+          ],
+          "drawing": {
+            "template": "fatek-fbs",
+            "params": {
+              "points": 44,
+              "type": "mn",
+              "fast": 4
+            }
+          },
+          "note": {
+            "tr": "PORT0, siparişe göre RS232 veya USB olur. 4 eksen için 5 V diferansiyel giriş ve çıkışı vardır. Klemensler sökülür.",
+            "en": "PORT0 is RS232 or USB depending on the order. It has 5 V differential inputs and outputs for 4 axes. The terminals come off."
           }
         }
       ]

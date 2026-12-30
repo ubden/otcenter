@@ -31,6 +31,10 @@ describe('model of a found device', () => {
     expect(modelOf(claim({ model: 's26r2tpf de' }), 'tasmota-mqtt', library)).toBe(plug)
     expect(modelOf(claim({ model: 'shellypro4pm' }), 'shelly', library)).toBe(pro)
   })
+  it('knows an installation of Zigbee2MQTT whatever its radio is', () => {
+    const bridge = entry('Zigbee2MQTT', 'Zigbee2MQTT', '', ['zigbee2mqtt'])
+    expect(modelOf(claim({ model: 'zStack3x0' }), 'zigbee2mqtt', [...library, bridge])).toBe(bridge)
+  })
   it('stays open when it is not certain', () => {
     expect(modelOf(claim({ model: 'S2' }), 'tasmota-mqtt', library)).toBeUndefined()
     expect(modelOf(claim({ model: 'Generic' }), 'tasmota-mqtt', library)).toBeUndefined()

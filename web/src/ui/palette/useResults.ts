@@ -14,7 +14,7 @@ import {
   Settings,
   SunMoon,
 } from 'lucide-react'
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -26,17 +26,21 @@ import { hasScreen } from '../../pages/device/ScreenTab'
 import { type Row as Device, useRows } from '../../pages/devices/rows'
 import { within } from '../../pages/factory/areas'
 import { asked } from '../../pages/library/search'
+import { addressOf } from '../../pages/settings/pages'
+import { useGroups } from '../../pages/settings/useGroups'
 import { usePrefs } from '../../prefs'
 import { fold, matches } from '../../text'
-import { shown } from '../device'
+import { alarming, shown } from '../attention'
 import { useToasts } from '../Toasts'
-import { closeness } from './pieces'
+import { closeness, isMeant } from './pieces'
 
 export interface Result {
   /** Also the name under which it is remembered. */
   id: string
   title: string
   sub: string
+  /** Other words by which a page is found. */
+  words?: string
   icon?: LucideIcon
   device?: Device
   area?: { area: Area; devices: Device[] }
@@ -133,6 +137,32 @@ export function useResults(query: string, onAdd: () => void) {
   const areas = useAreas().data
   const lib = useLibrary()
   const commandsOf = useDeviceCommands()
+  const settings = useGroups()
+
+  /** The closest first. Each title is looked at once: while sorting it would be thousands of times. */
+  const near = useCallback(
+    (list: Result[]) =>
+      list
+        .map((x) => ({ x, by: closeness(x.title, q) }))
+        .sort((a, b) => a.by - b.by)
+        .map(({ x }) => x),
+    [q],
+  )
+  const model = useCallback(
+    (e: Entry): Result => ({
+      id: `model:${e.model.id}`,
+      title: fullName(e),
+      sub: [e.family.name, e.model.order_code].filter(Boolean).join(' · '),
+      entry: e,
+      run: () => go(`/kutuphane?model=${e.model.id}`),
+    }),
+    [go],
+  )
+  // Apart from the rest, which is asked for again whenever a device speaks.
+  const inLibrary = useMemo(
+    () => (q ? near(lib.entries.filter(asked(q)).map(model)).slice(0, 6) : []),
+    [q, lib, near, model],
+  )
 
   const known = useMemo(() => {
     const device = (r: Device): Result => ({
@@ -153,15 +183,22 @@ export function useResults(query: string, onAdd: () => void) {
         run: () => go(`/fabrika?bolum=${a.id}`),
       }
     }
-    const model = (e: Entry): Result => ({
-      id: `model:${e.model.id}`,
-      title: fullName(e),
-      sub: [e.family.name, e.model.order_code].filter(Boolean).join(' · '),
-      entry: e,
-      run: () => go(`/kutuphane?model=${e.model.id}`),
-    })
     const pages = PAGES.filter(([to]) => to !== '/denetim' || admin).map(
       ([to, name, icon]): Result => ({ id: `page:${to}`, title: t(name), sub: '', icon, run: () => go(to) }),
+    )
+    // Only shown when somebody looks for them; the page with all of them stands among the others.
+    const inSettings = settings.flatMap((g) =>
+      g.pages.map((p): Result => {
+        const to = addressOf(p.id)
+        return {
+          id: `page:${to}`,
+          title: t(p.title),
+          sub: t('nav_settings'),
+          words: `${t(p.words)} ${p.also ?? ''}`,
+          icon: p.icon,
+          run: () => go(to),
+        }
+      }),
     )
     const dark = document.documentElement.dataset.theme === 'dark'
     const actions: Result[] = [
@@ -181,11 +218,11 @@ export function useResults(query: string, onAdd: () => void) {
         run: () => usePrefs.getState().set({ lang: lang === 'tr' ? 'en' : 'tr' }),
       },
     ]
-    return { device, area, model, pages, actions }
-  }, [everything.rows, areas, t, lang, go, engineer, admin, onAdd])
+    return { device, area, pages, inSettings, actions }
+  }, [everything.rows, areas, t, lang, go, engineer, admin, onAdd, settings])
 
   const groups = useMemo((): Group[] => {
-    const { device, area, model, pages, actions } = known
+    const { device, area, pages, inSettings, actions } = known
     if (!q) {
       const last = recent.flatMap((id): Result[] => {
         const key = id.slice(id.indexOf(':') + 1)
@@ -195,10 +232,10 @@ export function useResults(query: string, onAdd: () => void) {
         if (a) return [area(a)]
         const e = id.startsWith('model:') && lib.byId.get(key)
         if (e) return [model(e)]
-        return [...pages, ...actions].filter((x) => x.id === id)
+        return [...pages, ...inSettings, ...actions].filter((x) => x.id === id)
       })
       const rest = (list: Result[]) => list.filter((x) => !last.some((y) => y.id === x.id))
-      const urgent = (r: Device) => ['fault', 'offline', 'warning'].includes(r.c)
+      const urgent = (r: Device) => alarming(r.c)
       const calm = everything.rows.filter((r) => !urgent(r))
       return [
         { name: 'pal_recent', list: last },
@@ -209,7 +246,6 @@ export function useResults(query: string, onAdd: () => void) {
         { name: 'pal_pages', list: rest(pages) },
       ]
     }
-    const near = (list: Result[]) => list.toSorted((a, b) => closeness(a.title, q) - closeness(b.title, q))
     const words = fold(q).split(/\s+/)
     const commands = everything.rows
       .flatMap(commandsOf)
@@ -223,10 +259,13 @@ export function useResults(query: string, onAdd: () => void) {
         name: 'pal_actions',
         list: near([...actions.filter((x) => matches(q, x.title, x.sub)), ...commands]).slice(0, 6),
       },
-      { name: 'pal_pages', list: pages.filter((x) => matches(q, x.title)) },
-      { name: 'nav_library', list: near(lib.entries.filter(asked(q)).map(model)).slice(0, 6) },
+      {
+        name: 'pal_pages',
+        list: near([...pages, ...inSettings].filter((x) => isMeant(q, x.title, x.words))).slice(0, 6),
+      },
+      { name: 'nav_library', list: inLibrary },
     ]
-  }, [q, known, everything.rows, found.rows, areas, lib, recent, commandsOf])
+  }, [q, known, everything.rows, found.rows, areas, lib, inLibrary, near, model, recent, commandsOf])
 
   return { groups: groups.filter((g) => g.list.length), ready: everything.ready, error: everything.error }
 }

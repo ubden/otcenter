@@ -13,13 +13,13 @@ use tokio::time::Instant;
 
 use super::{
     capability,
-    hub::{Line, Memory, Subject},
+    hub::{Line, Memory, Sort, Subject},
     permit::{NODE_ANSWERS, Packet, is_node_name},
-    settings::{PORT, option_specs},
+    settings::{self, Encryption, PORT, Settings, option_specs},
     text::cleaned,
     trouble::{Fault, gone},
 };
-use wire::{Health, Reply, Report, Status, parse};
+use wire::{Reply, Report, Status, parse};
 
 /// ESP boards with our own library.
 pub struct NodeDriver;
@@ -44,6 +44,29 @@ fn device(ep: &Endpoint) -> DriverResult<&str> {
     }
 }
 
+/// What the program of a board has to know to report as this device.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Station {
+    /// The name of the board in the contract.
+    pub board: String,
+    /// The broker as this computer reaches it.
+    pub broker: String,
+    pub port: u16,
+    pub encryption: Encryption,
+}
+
+/// Reads the options of a device. Needs no account and connects to nothing.
+pub fn station(ep: &Endpoint) -> DriverResult<Station> {
+    let settings = Settings::of(ep)?;
+    let (broker, port) = settings.place();
+    Ok(Station {
+        board: device(ep)?.into(),
+        broker: broker.into(),
+        port,
+        encryption: settings.encryption(),
+    })
+}
+
 struct Board {
     line: Line,
     name: String,
@@ -56,7 +79,7 @@ impl Board {
         let subject = Subject {
             filters: NODE_ANSWERS.iter().map(|a| format!("{head}{a}")).collect(),
             heads: vec![head],
-            sort: wire::sort,
+            sort: Sort::Slots(wire::sort),
         };
         Ok(Self {
             line: Line::open(ep, subject).await?,
@@ -89,11 +112,15 @@ impl Board {
 
     async fn health(&self) -> Result<HealthReport, Fault> {
         let status = self.status().await?;
-        let health: Option<(Health, Duration)> = self
+        let told = self
             .line
             .stored(|m| {
                 let h = m.last("health")?;
-                Some((parse(&h.payload)?, h.at.elapsed()))
+                Some(health::Told {
+                    health: parse(&h.payload)?,
+                    age: h.at.elapsed(),
+                    is_stored: h.retained,
+                })
             })
             .await?;
         let heard = self.line.wait(|m| Some((m.alive(), m.quiet()))).await?;
@@ -105,8 +132,8 @@ impl Board {
             )));
         }
         // Pins may still come while the health values have stopped.
-        let health = health.filter(|(_, age)| *age < SILENCE);
-        Ok(health::judge(&status, health, alive))
+        let told = told.filter(|t| t.age < SILENCE);
+        Ok(health::judge(&status, told, alive))
     }
 
     /// The pins as they are now. Asks the board to report changes for a while and
@@ -310,10 +337,14 @@ impl Driver for NodeDriver {
         Ok(id)
     }
 
+    fn route(&self, ep: &Endpoint) -> Route {
+        settings::route(ep)
+    }
+
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport> {
         let report = async { Board::open(ep).await?.health().await };
         match report.await {
-            Err(Fault::Broker(trouble)) => Ok(trouble.report()),
+            Err(Fault::Broker(trouble)) => Ok(trouble.report(ep)),
             other => Ok(other?),
         }
     }

@@ -34,6 +34,12 @@ pub enum Live {
     CardImages(String),
     /// Settings, sessions or the last check of this device's screen changed.
     Screen(String),
+    /// Settings, state or files of the data of this panel changed.
+    Data(String),
+    /// The state of a second copy changed.
+    Copies,
+    /// What is known about a new version, or how far its installation is.
+    Update,
     /// The device or area list changed; fetch it again.
     Inventory,
     /// Messages were lost; fetch everything again.

@@ -4,7 +4,7 @@
 mod common;
 
 use std::{
-    fs,
+    fs::{self, File},
     path::{Path, PathBuf},
     process::Command,
     sync::{Arc, OnceLock},
@@ -12,7 +12,7 @@ use std::{
 };
 
 use common::{Reply, Server};
-use otc_server::CardAccess;
+use otc_server::{App, CardAccess, Config, LoadPace, router};
 use otc_store::{
     CardImage, CardImageOrigin, Db, Job, JobKind, JobState, Reason, add_card_image, new_id,
     save_job,
@@ -42,12 +42,22 @@ fn real_tool() -> PathBuf {
             .chain([changed(&source.join("Cargo.toml"))])
             .max()
             .flatten();
-        // Asking Cargo each time would wait for every other build on this computer.
-        if changed(&tool) < newest {
+        // Asking Cargo each time would wait for every other build on this computer. The program
+        // itself does not show it: Cargo leaves its time alone when there is nothing to build.
+        let asked = Path::new(env!("CARGO_TARGET_TMPDIR")).join("otcenter-card.asked");
+        if !tool.exists() || changed(&asked) < newest {
+            let before = File::create(&asked).unwrap();
             let built = Command::new(env!("CARGO"))
                 .args(["build", "--quiet", "--package", "otc-card"])
+                // Where `tool` is looked for, whatever the settings around the tests say.
+                .arg("--target-dir")
+                .arg(target)
                 .status();
-            assert!(built.unwrap().success());
+            if !built.is_ok_and(|b| b.success()) {
+                drop(before);
+                fs::remove_file(&asked).unwrap();
+                panic!("otcenter-card does not build");
+            }
         }
         tool
     };
@@ -58,6 +68,7 @@ fn access(tool: PathBuf) -> CardAccess {
     CardAccess {
         tool: Some(tool),
         trial_only: true,
+        pipe: None,
     }
 }
 
@@ -84,6 +95,48 @@ fn fake_tool(dir: &Path) -> PathBuf {
     path
 }
 
+/// The service for cards in this process, for the account that runs the tests.
+#[cfg(windows)]
+struct Helped {
+    pipe: String,
+    /// Ends it like a crash.
+    crash: Option<tokio::sync::oneshot::Sender<()>>,
+}
+
+#[cfg(windows)]
+impl Helped {
+    fn new(dir: &Path) -> Self {
+        let pipe = format!(r"\\.\pipe\OTCenterCardTest-{}", new_id());
+        let helper = otc_card::Helper {
+            pipe: pipe.clone(),
+            access: otc_service::pipe_list(&otc_service::own_sid().unwrap()),
+            program: real_tool(),
+            folders: otc_card::Folders {
+                data: dir.into(),
+                backups: dir.join("backups"),
+                trial_only: true,
+            },
+            updates: None,
+            idle: Duration::from_secs(300),
+        };
+        let (crash, crashed) = tokio::sync::oneshot::channel::<()>();
+        std::thread::spawn(move || {
+            let runtime = tokio::runtime::Builder::new_current_thread()
+                .enable_all()
+                .build()
+                .unwrap();
+            runtime.block_on(async {
+                tokio::select! {
+                    ended = helper.run(|| {}, std::future::pending()) => ended.unwrap(),
+                    _ = crashed => {}
+                }
+            });
+        });
+        let crash = Some(crash);
+        Self { pipe, crash }
+    }
+}
+
 struct Bench {
     s: Server,
     panel: String,
@@ -93,8 +146,12 @@ impl Bench {
     /// A server with one device, a panel whose cards have nothing known on them.
     async fn new(tool: impl FnOnce(&Path) -> PathBuf) -> Self {
         let dir = Arc::new(tempfile::tempdir().unwrap());
-        let tool = access(tool(dir.path()));
-        let mut s = Server::start_in(dir, tool).await;
+        let access = access(tool(dir.path()));
+        Self::with(dir, access).await
+    }
+
+    async fn with(dir: Arc<tempfile::TempDir>, access: CardAccess) -> Self {
+        let mut s = Server::start_in(dir, access).await;
         assert_eq!(s.set_up(false).await.status, 200);
         let mut b = Self {
             s,
@@ -106,6 +163,18 @@ impl Bench {
 
     async fn real() -> Self {
         Self::new(|_| real_tool()).await
+    }
+
+    /// The same through the pipe of the service for cards. Without it nothing would work.
+    #[cfg(windows)]
+    async fn helped() -> (Self, Helped) {
+        let dir = Arc::new(tempfile::tempdir().unwrap());
+        let helped = Helped::new(dir.path());
+        let access = CardAccess {
+            pipe: Some(helped.pipe.clone()),
+            ..access("no-such-program".into())
+        };
+        (Self::with(dir, access).await, helped)
     }
 
     async fn device(&self, model: &str, name: &str) -> String {
@@ -282,7 +351,17 @@ fn but(order: &Value, key: &str, value: impl Into<Value>) -> Value {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn a_card_is_copied_kept_and_written_back() {
-    let b = Bench::real().await;
+    copied_kept_and_written_back(Bench::real().await).await;
+}
+
+#[cfg(windows)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_card_is_copied_kept_and_written_back_by_the_service() {
+    let (b, _helped) = Bench::helped().await;
+    copied_kept_and_written_back(b).await;
+}
+
+async fn copied_kept_and_written_back(b: Bench) {
     let card = b.insert("Panel", 8, None);
     let first = fs::read(&card).unwrap();
 
@@ -428,10 +507,13 @@ async fn a_card_is_written_only_when_every_gate_is_passed() {
     let gone = like(|i| i.origin = CardImageOrigin::Upload);
     let mut other = like(|_| {});
     other.device_id = plc.clone();
-    let ids = [&torn, &gone, &other].map(|i| i.id.clone());
+    let safe = b.device("siemens.s7-1500.cpu-1516f-3", "Kapı PLC").await;
+    let mut guarded = like(|_| {});
+    guarded.device_id = safe;
+    let ids = [&torn, &gone, &other, &guarded].map(|i| i.id.clone());
     b.db()
         .run_blocking(|c| {
-            [&torn, &gone, &other]
+            [&torn, &gone, &other, &guarded]
                 .iter()
                 .try_for_each(|i| add_card_image(c, i))
         })
@@ -446,6 +528,10 @@ async fn a_card_is_written_only_when_every_gate_is_passed() {
     assert_eq!(r.body["detail"], "device");
     let r = b.write(&ids[2], but(&for_plc, "other_kind", true)).await;
     assert_eq!(code(&r), (409, "file_missing"), "the next gate");
+    // Nobody can confirm this away: the card carries a safety program.
+    let sure = but(&but(&good, "device_name", "Kapı PLC"), "other_kind", true);
+    let r = b.write(&ids[3], sure).await;
+    assert_eq!(code(&r), (409, "card_failsafe"));
 
     // Somebody has put another image and its check values in this place.
     let beside = b.images_dir(&b.panel).join(format!("{id}.img.json"));
@@ -626,7 +712,85 @@ async fn a_lost_request_does_not_block_the_cards_for_ever() {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn copying_stops_but_writing_goes_on() {
-    let b = Bench::real().await;
+    stops_or_goes_on(Bench::real().await).await;
+}
+
+#[cfg(windows)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn copying_by_the_service_stops_but_writing_goes_on() {
+    let (b, _helped) = Bench::helped().await;
+    stops_or_goes_on(b).await;
+}
+
+/// Neither a service that ends in the middle nor one for another folder is a riddle.
+#[cfg(windows)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_service_that_is_lost_is_only_an_error() {
+    let (b, mut helped) = Bench::helped().await;
+    let card = b.insert("Panel", 24, None);
+    let r = b.copy(1000).await;
+    let id = r.body["id"].as_str().unwrap().to_string();
+    b.job(&id, |j| j["step"] == "read").await;
+    drop(helped.crash.take());
+    let job = b.end(r).await;
+    assert_eq!(job["result"]["code"], "card_tool_failed", "{job}");
+    assert_eq!((b.images().await.len(), b.files().len()), (0, 0));
+    assert!(card.exists());
+
+    let (dir, other) = (
+        Arc::new(tempfile::tempdir().unwrap()),
+        tempfile::tempdir().unwrap(),
+    );
+    let helped = Helped::new(other.path());
+    let access = CardAccess {
+        pipe: Some(helped.pipe.clone()),
+        ..access("no-such-program".into())
+    };
+    let b = Bench::with(dir, access).await;
+    let r = b.s.get("/cards").await;
+    assert_eq!(code(&r), (409, "card_helper_folder"));
+    assert!(
+        r.body["detail"].to_string().contains("backups"),
+        "{}",
+        r.body
+    );
+}
+
+/// The end of the server, as the service and Ctrl+C bring it.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_end_of_the_server_stops_a_copy_and_leaves_nothing_behind() {
+    let dir = Arc::new(tempfile::tempdir().unwrap());
+    let config = Config {
+        dir: dir.path().into(),
+        loads: LoadPace::default(),
+    };
+    let app = App::open_with(config, access(real_tool())).await.unwrap();
+    app.start().await;
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let pages = router(app.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>();
+    tokio::spawn(axum::serve(listener, pages).into_future());
+    let mut s = Server {
+        addr,
+        cookie: String::new(),
+        dir,
+    };
+    assert_eq!(s.set_up(false).await.status, 200);
+    let mut b = Bench {
+        s,
+        panel: String::new(),
+    };
+    b.panel = b.device("siemens.comfort.tp900", "Dolum paneli").await;
+    b.insert("Panel", 24, None);
+    let r = b.copy(1000).await;
+    let id = r.body["id"].as_str().unwrap().to_string();
+    b.job(&id, |j| j["step"] == "read").await;
+    timeout(Duration::from_secs(10), app.stop()).await.unwrap();
+    assert_eq!(b.end(r).await["result"]["code"], "card_stopped");
+    assert_eq!((b.images().await.len(), b.files().len()), (0, 0));
+}
+
+async fn stops_or_goes_on(b: Bench) {
     let stop = async |job: &str| {
         let path = format!("/jobs/{job}/stop");
         b.s.send("POST", &path, Value::Null).await

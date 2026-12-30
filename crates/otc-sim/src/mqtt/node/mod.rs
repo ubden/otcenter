@@ -1,6 +1,7 @@
 //! A virtual board that speaks `docs/protokol/otc-dugumu.md`.
 
 mod fetch;
+mod form;
 mod image;
 mod load;
 mod state;
@@ -12,11 +13,12 @@ use std::{
     time::Duration,
 };
 
-use serde::{Deserialize, de::DeserializeOwned};
+use serde::Deserialize;
 use serde_json::{Value, json};
 use tokio::{task::JoinHandle, time::Instant};
 
 use super::{packet::Publish, station::Station};
+use form::{Id, One, Whole, parse};
 use load::{Bay, LoadCommand, refusal, reply};
 
 pub use image::{NodeProgram, program_file};
@@ -166,21 +168,30 @@ enum Next {
 }
 
 #[derive(Deserialize)]
+struct Watch {
+    #[serde(rename = "v")]
+    _v: One,
+    id: Id,
+    every_ms: Whole,
+    for_s: Whole,
+}
+
+#[derive(Deserialize)]
 struct Restart {
-    id: String,
+    #[serde(rename = "v")]
+    _v: One,
+    id: Id,
     load: String,
+    sig: String,
 }
 
 #[derive(Deserialize)]
 struct Confirm {
-    id: String,
+    #[serde(rename = "v")]
+    _v: One,
+    id: Id,
     elf: String,
-}
-
-/// `None` for everything that is not version 1 of the contract.
-fn parse<T: DeserializeOwned>(payload: &[u8]) -> Option<T> {
-    let value: Value = serde_json::from_slice(payload).ok()?;
-    (value["v"] == 1).then(|| serde_json::from_value(value).ok())?
+    sig: String,
 }
 
 impl Board {
@@ -382,17 +393,17 @@ impl Board {
                 let Some(ask) = parse::<Restart>(&command.payload) else {
                     return Ok(Next::GoOn);
                 };
-                match self.bay.release(state, &ask.load) {
-                    Ok(program) => (reply(&ask.id, "accepted"), Next::Restart(program)),
-                    Err(why) => (refusal(&ask.id, "refused", why), Next::GoOn),
+                let program = self.bay.release(state, &self.name, &ask.load, &ask.sig);
+                match program {
+                    Ok(program) => (reply(&ask.id.0, "accepted"), Next::Restart(program)),
+                    Err(why) => (refusal(&ask.id.0, "refused", why), Next::GoOn),
                 }
             }
             "/cmd/confirm" if state.loading != LoadTrouble::Deaf => {
                 let Some(ask) = parse::<Confirm>(&command.payload) else {
                     return Ok(Next::GoOn);
                 };
-                let right = ask.elf == state.elf && state.loading != LoadTrouble::Disowns;
-                (self.confirm(&ask.id, right), Next::GoOn)
+                (self.confirm(&ask), Next::GoOn)
             }
             _ => return Ok(Next::GoOn),
         };
@@ -400,21 +411,23 @@ impl Board {
         Ok(next)
     }
 
-    fn confirm(&self, id: &str, right: bool) -> Value {
-        if !right {
-            return refusal(id, "refused", "load");
-        }
+    fn confirm(&self, ask: &Confirm) -> Value {
         let mut state = self.state.lock().unwrap();
+        let may = self.bay.may_confirm(&state, &self.name, &ask.elf, &ask.sig);
+        if let Err(why) = may {
+            return refusal(&ask.id.0, "refused", why);
+        }
         (state.confirmed, state.previous) = (true, None);
-        reply(id, "accepted")
+        reply(&ask.id.0, "accepted")
     }
 
     /// Answers `cmd/pins`.
     fn watch(&self, state: &NodeState, payload: &[u8]) -> Option<(Value, Next)> {
-        let ask: Value = serde_json::from_slice(payload).ok()?;
-        let id = ask["id"].as_str()?;
-        let every = ask["every_ms"].as_u64().filter(|n| *n >= 200)?;
-        let seconds = ask["for_s"].as_u64().filter(|n| (1..=60).contains(n))?;
+        let ask: Watch = parse(payload)?;
+        let (id, every, seconds) = (&ask.id.0, ask.every_ms.0, ask.for_s.0);
+        if !(200..=60_000).contains(&every) || !(1..=60).contains(&seconds) {
+            return None;
+        }
         if state.trouble == NodeTrouble::Busy {
             return Some((refusal(id, "refused", "busy"), Next::GoOn));
         }

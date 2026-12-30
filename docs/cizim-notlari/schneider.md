@@ -8,7 +8,8 @@ Veri dosyası: `library/schneider.json`. Şablon adı aile kimliğidir, noktalar
 - **[D]** Distribütör sayfası.
 - **[T]** Tahmin veya genel ürün bilgisi. Bu çalışmada kaynaktan okunmadı.
 - Üretici sayfalarının çoğu doğrudan okumayı reddetti (HTTP 403), PDF belgeler de açılmadı. [B] ve [D] bilgileri çoğunlukla arama sonucundaki özet ve alıntılardan geldi. Doğrudan okunan sayfalar: Zelio katalog sayfası, TM221CE40R ürün sayfası ve bir Twido SSS sayfası. Zelio sayfasındaki sayıların hangi ölçü çizgisine ait olduğu yazmıyordu.
-- **Hiçbir bilgi fotoğraftan alınmadı.** Bütün renk kodları, yüzdeler, yerleşimler ve kapak biçimleri, yanında işaret olmasa da **[T]** sayılır. Çizimden önce gerçek ürün görselleriyle karşılaştırın.
+- Twido, M340 ve M580 yerleşimi daha sonra üretici kılavuzlarının şekillerinden okundu; ilgili bölümlerde [B] ile yazılıdır. M241 kılavuzundan ölçü ve LED adları okundu.
+- **Diğer ailelerde hiçbir bilgi resimden alınmadı.** Orada bütün renk kodları, yüzdeler, yerleşimler ve kapak biçimleri, yanında işaret olmasa da **[T]** sayılır. Çizimden önce gerçek ürün görselleriyle karşılaştırın.
 
 Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y aşağı. Ölçüler genişlik x yükseklik x derinlik, mm. Logo çizilmez.
 
@@ -45,13 +46,12 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## schneider-twido
 
-- Ölçü: hepsi tahmindir. Bir veri föyü kopyası 40 noktalı tip için 90 genişlik, 95 yükseklik, 70 derinlik yazar; genişlik inandırıcı bulunmadı.
-- `body: compact` [T]: krem gri yatay kutu. Üstte ve altta %18 yükseklikte menteşeli klemens kapağı. Üstte girişler ve sensör beslemesi, altta besleme ve çıkışlar.
-- LED alanı [T]: sağ üst bölümde, x 60–95, y 26–48. Üst satır `PWR` yeşil, `RUN` yeşil, `ERR` kırmızı, `STAT` yeşil. Altında `IN` ve `OUT` sıraları, yeşil küçük kareler; toplam sayı `io` kadar.
-- Portlar [T]: sol altta kapak altında yuvarlak 8 uçlu mini-DIN seri port, x 6–16, y 55–72. Üstünde bir veya iki analog ayar düğmesi.
-- 40 noktalı tip: RJ45 solda, x 5–16, y 32–50 [T]; yanında `LAN ST` LED'i [B]. Ayrıca `L ACT` [T]. Pil yuvası kapağı ortada [T].
-- `body: modular` [T]: dar dik modül. Üstte LED sütunları, ortada seri port, altta sökülebilir klemens; sağda genişletme bağlantısı.
-- Yazı: `Twido` sol üstte 5 mm, referans altında 2,5 mm [T].
+- Kaynak: Twido Hardware Guide 35011387, 05/2009 (kopya).
+- Ölçü [B]: kompakt 10 ve 16 noktalı 80 x 90 x 70, 24 noktalı 95 x 90 x 70, 40 noktalı 157 x 90 x 70. Modüler 20 noktalı HE10 tipi 35,4 x 90 x 70; vidalı 20 noktalı ve 40 noktalı tipler 47,5 x 90 x 70.
+- `body: compact`: krem gri kutu [T renk]. Üstte ve altta klemens kapağı, solda menteşeli kapak, sağda LED alanı [B]. Klemens yazıları kılavuzdaki bağlantı çizimlerindendir (35011387, s. 119-122) [B]; vidaların tam yeri [T].
+- Sol kapağın arkasında yukarıdan aşağı: seri port 1, analog ayar düğmeleri, seri port 2 yeri [B]. 10 ve 16 noktalı tipte bir düğme vardır; 10 noktalı tipte port 2 yeri yoktur [B]. Çizim kapağı açık gösterir.
+- 40DRF: `BAT` LED'i vardır; pil bölümü ve TWDLCAE40DRF Ethernet portu arka yüzdedir [B]. Ethernetli tipte `LAN ACT` ve `LAN ST` LED'leri vardır [B].
+- `body: modular`: solda ayar düğmesi, analog giriş, seri port 1, kartuş kapakları ve 24 V klemensi; sağda LED alanı ve giriş çıkış blokları [B]. `terminals`: `he10` veya `screw`; `blocks`: blok sayısı. Vidalı bloktaki uç sayısı yaklaşıktır [T].
 
 ## schneider-m200
 
@@ -64,10 +64,10 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## schneider-m221
 
-- Ölçü: 16 noktalı kompakt 95 x 90 x 70 [D], 24 noktalı 110 x 90 x 70 [B, üretici grubu sayfası], 40 noktalı 160 x 90 x 70 [B]. Kitap tipi 70 x 90 x 70 [B ve D].
+- Ölçü: 16 noktalı kompakt 95 x 90 x 70 [D], 24 noktalı 110 x 90 x 70 [B, üretici grubu sayfası], 40 noktalı 160 x 90 x 70 [B]. TM221C16T, TM221C40R ve TM221CE40T veri föyünden okundu; föyü okunmayan tiplerde aynı gövdeli tipin değeri yazıldı. Kitap tipi 70 x 90 x 70 [B ve D].
 - Gövdede SD yuvası, USB, Ethernet, seri hat, çalıştır/durdur anahtarı ve kartuş yuvası bulunur [B]. Yerleri aşağıda [T].
 - `body: compact` [T]: koyu gri kutu; üst %19 giriş klemensi, alt %19 besleme ve çıkış klemensi, ikisi de sökülebilir ve vidalı.
-  - Sol sütun, x 3–22: üstte SD yuvası y 24–30; mini USB y 33–39; çalıştır/durdur anahtarı y 42–48; en altta RJ45 portlar y 52–76. Ethernetli tipte Ethernet solda, seri `SL1` sağında; diğerlerinde yalnızca `SL1`.
+  - Sol sütun, x 3–22: üstte SD yuvası y 24–30; mini USB y 33–39; çalıştır/durdur anahtarı y 42–48; en altta RJ45 portlar y 52–76. Solda `SL1`, sağında Ethernetli tipte `ETH`, diğerlerinde ikinci seri port `SL2` [B, TM221C16T ve TM221C40R veri föyleri; yer T].
   - Kartuş yuvası, düz kapaklı: 16 ve 24 noktalı tipte bir, 40 noktalı tipte iki tane (`cartridges`). Birincisi x 30–52, y 50–76; ikincisi hemen sağında. Her kapak yaklaşık 35 mm.
   - LED alanı x 30–92, y 26–44.
 - `body: book` [T]: dikey dar gövde. Üst %25 kontrol alanı, altında iki giriş çıkış bloğu yan yana. `terminals: screw` ise iki sökülebilir klemens sütunu, x 8–46 ve x 54–92, y 45–95. `terminals: he10` ise aynı yerde 20 uçlu iki dikey konnektör, açık gri `#B9BCBE`, yanlarda mandal. Portlar gövdenin altına bakar, önden yalnızca kapakları görünür.
@@ -76,7 +76,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## schneider-m241
 
-- Ölçü: 24 noktalı 150 x 90 x 95, 40 noktalı 190 x 90 x 95 [D]. Kaynak üç sayıyı eksen adı olmadan verir; eksenlere dağıtım çıkarımdır.
+- Ölçü: 24 noktalı 150 x 90 x 95, 40 noktalı 190 x 90 x 95 [D]. Donanım kılavuzu EIO0000003083 genişlikleri doğrular; yüksekliği ray mandalıyla 94,5 mm, derinliği 87,5 mm verir [B].
 - Önde bulunan parçalar [B, yardım sayfası]: çalıştır/durdur anahtarı, SD yuvası, pil yuvası, kartuş yuvası, giriş ve çıkış LED'leri, CANopen sonlandırma anahtarı, 24 V DC besleme, sağda TM3/TM2 ve solda TM4 veri yolu konnektörleri, koruyucu kapak, durum LED'leri. Yan taraf bilgisi [T].
 - Yerleşim [T]: üst %20 giriş klemensi, alt %20 çıkış klemensi, ortası düz yüz.
   - Sol sütun x 3–18: SD yuvası y 24–30, pil kapağı y 33–42, çalıştır/durdur anahtarı y 45–51. Mini USB x 3–9, y 54–60, kapaklı.
@@ -106,20 +106,19 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 ## schneider-m340
 
 - Ölçü: BMXP342000 33 x 100 x 115 [D]. Diğer işlemciler aynı ön yüzde sayıldı [T].
-- Gövde [T]: ince dik modül, raf üstüne vidalanır; üstte ve altta vida. Üst %18 LED alanı, altında port sütunu, en altta kart kapağı.
-- LED'ler [B, BMXP342020 veri föyü]: `RUN` yeşil, `ERR` kırmızı, `I/O` kırmızı, `SER COM` sarı, `CARD ERR` kırmızı, `ETH ACT` yeşil, `ETH STS` yeşil, `ETH 100` kırmızı. Dizi `leds` parametresindedir; 342020 dışındaki diziler ve sıra [T]. CAN LED'leri: `CAN RUN` yeşil, `CAN ERR` kırmızı [T]. Üç sütun, 2 mm kareler, y 5–17.
-- Portlar [T], x 25–75, yukarıdan aşağı: mini USB y 22–28; RJ45 seri port (siyah çerçeve) y 34–48; varsa RJ45 Ethernet (yeşil çerçeve) y 52–66. CANopen tipinde 9 uçlu D-sub y 54–76.
-- Hafıza kartı: altta kapak, y 82–93, arkasında SD biçimli kart [T]. Port listesine yazılmadı.
+- Kaynak: M340 Setup Guide 35012676.16. Parçaların sırası şekillerden okundu [B]; yüzdeler yaklaşıktır [T].
+- LED alanı en üsttedir. Sıralar [B]: `RUN`, `ERR`, `I/O`; `CAN RUN`, `CAN ERR`; `SER COM`, `CARD ERR`; `ETH ACT`, `ETH STS`; `ETH 100`. Tipte olmayan LED'in yeri boştur. Yeni sürümde son LED'in adı `ETH LNK` olur.
+- Mini USB sağ üsttedir. Hafıza kartı kapağı solda, dik durur [B].
+- Portlar sağda [B]: 1000 ve 2000 altta tek seri RJ45 (siyah çerçeve). 2010 ortada seri RJ45, altta 9 uçlu CANopen. 2020 ortada Ethernet RJ45 (yeşil çerçeve), altta seri RJ45. 2030 ortada Ethernet, altta CANopen.
 - Yazı: `P34 2020` en üstte 3 mm beyaz [T].
 
 ## schneider-m580
 
-- Ölçü: BMEP582040 64 x 130 x 135, yeni gri tasarım [B]. BMEP584040 64,6 x 134,6 x 130,3 [D]. Yedekli tipte kutu derinliği 135 [B].
-- Gövde [T]: iki yuva genişliğinde modül. Üst %20 LED bloğu, altında menteşeli saydam olmayan ön kapak; portlar kapaksız alt yarıda.
-- `variant: standard` gri; `safety` ise kapakta kırmızı bölüm `#C2202B`; `redundant` ise standart gövde ve ek LED'ler.
-- LED'ler: `ETH MS` ve `ETH NS` yeşil veya kırmızı [B]; `RUN` yeşil, `ERR` kırmızı, `REMOTE RUN` yeşil [B]; `A`, `B`, `PRIM`, `STBY` yedekli tipte vardır [B], yeşil [T]. `I/O` kırmızı [T]. Güvenlik tipinde güvenlik kipi ve bakım kipi LED'leri vardır [B]; `SRUN` ve `SMOD` adları [T].
-- Portlar [T]: mini USB x 12–24, y 30–36. `Service` RJ45 x 12–40, y 44–56. İki `Device Network` RJ45 x 12–40, y 60–72 ve y 76–88. Sağ yarıda SD kart kapağı x 58–88, y 32–44; döner adres anahtarları x 58–88, y 50–72. Yedekli tipte `HSBY` SFP yuvası x 55–90, y 76–88 ve A/B seçici anahtarı.
-- Yazı: `BME P58 4040` üstte 3 mm [T].
+- Ölçü: standart işlemciler 64,6 x 134,6 x 116; kart kapağıyla 130,3 derinlik [B, Hardware Reference EIO0000001578, 12/2018]. BMEP582040 için üretici sayfası 64 x 130 x 135 verir [B]. Güvenlik ve yedekli tiplerde yükseklik 134,6 ve derinlik 135 [B]; genişlik okunmadı.
+- Yerleşim kılavuz şeklinden [B], yüzdeler [T]: sağ üstte LED alanı, solunda kod etiketi. Solda `M580` yazılı SD kart kapağı. Sağ sütunda yukarıdan aşağı mini USB, `Service` RJ45, iki `Device Network` RJ45; yedekli tipte en altta `HSBY` SFP yuvası ve `Hsby Diag` LED'i.
+- LED'ler [B]: `RUN`, `ERR`, `I/O`, `DL`, `BACKUP`, `ETH MS`, `ETH NS`. Yedekli tipte ayrıca `A`, `B`, `REMOTE RUN`, `PRIM`, `STBY`. Güvenlik tipinde ayrıca `SRUN`, `SMOD`, `FORCED IO` [B, veri föyleri].
+- `variant`: `standard` gri, `safety` kırmızı, `redundant` ek portlu. Güvenlikli yedekli tip için `variant: redundant` ve `safety: true` birlikte yazılır. Kılavuz iki tür arasındaki tek görünür farkın kırmızı renk olduğunu yazar [B]; tonu [T].
+- 58 x020 ve x040 tiplerinin ön yüzü aynıdır; yalnızca yazı değişir.
 
 ## schneider-premium
 

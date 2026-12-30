@@ -267,6 +267,13 @@ pub struct Alarm {
     pub alarm_text: String,
 }
 
+impl Alarm {
+    /// One that is `outgoing` is over and only waits for somebody to acknowledge it.
+    pub fn is_active(&self) -> bool {
+        self.status == "incoming"
+    }
+}
+
 #[derive(Deserialize)]
 pub struct Events {
     #[serde(default)]

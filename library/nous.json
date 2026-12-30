@@ -1047,6 +1047,368 @@
           }
         }
       ]
+    },
+    {
+      "id": "nous.zigbee-din",
+      "name": "DIN Zigbee",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "Nous Smart Home"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Bir modül genişliğinde ray tipi Zigbee enerji ölçerleri: röleli tek fazlı ve rölesiz üç fazlı. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır.",
+        "en": "Zigbee energy meters for the DIN rail, one module wide: single-phase with a relay and three-phase without one. These are consumer products and not made for safety functions."
+      },
+      "sources": [
+        {
+          "title": "NOUS D1Z product page",
+          "url": "https://nous.technology/product/d1z.html"
+        },
+        {
+          "title": "NOUS D4Z product page",
+          "url": "https://nous.technology/product/d4z.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, D1Z",
+          "url": "https://www.zigbee2mqtt.io/devices/D1Z.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, D4Z",
+          "url": "https://www.zigbee2mqtt.io/devices/D4Z.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı ve sinyal gücü görülür. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report and the signal. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "D1Z rölesinin durumu \"state\" adıyla görünür. Gösterilen, Zigbee2MQTT'nin bildirdiği durumdur. OTCenter röleyi açıp kapatmaz. D4Z'nin giriş ve çıkışı yoktur. Güç, akım, gerilim ve enerji sağlık bölümündedir.",
+            "en": "The state of the relay in the D1Z appears as \"state\". What is shown is the state that Zigbee2MQTT reports. OTCenter never switches the relay. The D4Z has no inputs or outputs. Power, current, voltage and energy are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "nous.zigbee-din.d1z",
+          "name": "D1Z",
+          "order_code": "D1Z",
+          "size": {
+            "width": 19,
+            "height": 92,
+            "depth": 72,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "90-240 V AC",
+          "radio": "Zigbee 2.4 GHz",
+          "pins": [
+            {
+              "id": "power",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "power"
+                }
+              ]
+            },
+            {
+              "id": "load",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "signal",
+                  "address": "state"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "nous-zigbee-din",
+            "params": {}
+          },
+          "note": {
+            "tr": "16 A, IP20. Şebeke üstten, yük alttan bağlanır. Resim yeni kutuyu gösterir; eski kutu 82 x 18 x 50 mm'dir ve ikisi de gönderilebilir.",
+            "en": "16 A, IP20. Mains enters at the top, the load leaves at the bottom. The picture shows the new housing; the old one is 82 x 18 x 50 mm and either may be delivered."
+          }
+        },
+        {
+          "id": "nous.zigbee-din.d4z",
+          "name": "D4Z",
+          "order_code": "D4Z",
+          "size": {
+            "width": 18,
+            "height": 113.7,
+            "depth": 65,
+            "confirmed": true
+          },
+          "supply": "220-240 V AC, 380-415 V AC",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "nous-zigbee-din",
+            "params": {}
+          },
+          "note": {
+            "tr": "Üç fazlı ölçer, rölesi yoktur. Her fazda bir akım trafosuyla 120 A'ya kadar ölçer, IP20. Geçmeli klemenslerin uçları arka arkaya dizilidir ve önden görünmez; sıraları için üreticinin şemasına bakın.",
+            "en": "Three-phase meter without a relay. It measures up to 120 A with one current transformer per phase, IP20. The poles of the plug-in terminals lie behind each other and cannot be seen from the front; see the diagram of the maker for their order."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nous.zigbee-plug",
+      "name": "Zigbee Smart Socket",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "Nous Smart Home"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Güç ve enerji ölçen Zigbee akıllı priz. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır.",
+        "en": "Zigbee smart plug that measures power and energy. It is a consumer product and not made for safety functions."
+      },
+      "sources": [
+        {
+          "title": "NOUS A1Z product page",
+          "url": "https://nous.technology/product/a1z-1.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, A1Z",
+          "url": "https://www.zigbee2mqtt.io/devices/A1Z.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı ve sinyal gücü görülür. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report and the signal. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Rölenin durumu \"state\" adıyla görünür. Gösterilen, Zigbee2MQTT'nin bildirdiği durumdur. OTCenter röleyi açıp kapatmaz. Güç, akım, gerilim ve enerji sağlık bölümündedir.",
+            "en": "The state of the relay appears as \"state\". What is shown is the state that Zigbee2MQTT reports. OTCenter never switches the relay. Power, current, voltage and energy are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "nous.zigbee-plug.a1z",
+          "name": "A1Z",
+          "order_code": "A1Z",
+          "size": {
+            "width": 46,
+            "height": 46,
+            "depth": 72,
+            "confirmed": true
+          },
+          "digital_outputs": 1,
+          "supply": "110-230 V AC",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "nous-zigbee-plug",
+            "params": {}
+          },
+          "note": {
+            "tr": "Üretici sayfasında en yüksek yük 10 A yazar, prizin üstünde ise 3680 W. 0 ile 40 °C, IP20. Düğme yandadır, resimde görünmez.",
+            "en": "The maker's page gives a maximum load of 10 A, the print on the socket says 3680 W. 0 to 40 °C, IP20. The button is on the side and not in the picture."
+          }
+        }
+      ]
     }
   ]
 }

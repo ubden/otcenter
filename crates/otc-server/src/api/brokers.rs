@@ -1,10 +1,10 @@
 //! Boards that announce themselves at an MQTT broker.
 
-use std::time::Duration;
+use std::{collections::BTreeMap, time::Duration};
 
 use axum::{Json, extract::State};
 use otc_core::Endpoint;
-use otc_drivers::mqtt::{self, Claim};
+use otc_drivers::mqtt::{self, Claim, ZIGBEE_TOPIC};
 use otc_store::{Device, devices};
 use serde::Serialize;
 use ts_rs::TS;
@@ -67,9 +67,14 @@ fn reads(d: &Device, broker: &Endpoint, claim: &Claim) -> bool {
     let mut ep = Endpoint::new(&d.host);
     ep.port = d.port;
     ep.options = d.options.clone();
+    let place = |options: &BTreeMap<String, String>| {
+        let topic = options.get("base_topic").map(|t| t.trim());
+        let topic = topic.filter(|t| !t.is_empty()).unwrap_or(ZIGBEE_TOPIC);
+        (options.get("device").cloned(), topic.to_owned())
+    };
     d.driver.is_some()
         && d.driver == claim.driver
-        && d.options.get("device") == claim.options.get("device")
+        && place(&d.options) == place(&claim.options)
         && mqtt::broker_of(&ep)
             .is_ok_and(|b| mqtt::broker_of(broker).is_ok_and(|a| a.eq_ignore_ascii_case(&b)))
 }

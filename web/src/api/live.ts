@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { gather, merge } from './gather'
+import { askAgain } from './again'
+import { FOLLOWED, gather } from './gather'
+import { keptJobs, keptStates } from './kept'
 import { queryClient } from './queries'
 import type { DeviceStatus, Event, Job, Live } from './types'
 
@@ -16,11 +18,11 @@ export function useEventFeed(listener: Listener) {
 
 function apply(messages: Live[]) {
   const { statuses, jobs, events, stale, resync } = gather(messages)
-  if (statuses.size)
-    queryClient.setQueryData<DeviceStatus[]>(['status'], (old = []) => merge(old, statuses, (s) => s.device_id))
-  if (jobs.size) queryClient.setQueryData<Job[]>(['jobs'], (old = []) => merge(old, jobs, (j) => j.id, true))
-  if (resync) queryClient.invalidateQueries()
-  else for (const queryKey of stale) queryClient.invalidateQueries({ queryKey })
+  if (statuses.size) queryClient.setQueryData<DeviceStatus[]>(['status'], (old) => keptStates.hear(old, statuses))
+  if (jobs.size) queryClient.setQueryData<Job[]>(['jobs'], (old) => keptJobs.hear(old, jobs))
+  if (resync) askAgain(queryClient)
+  else for (const queryKey of stale) askAgain(queryClient, queryKey)
+  if (!resync && messages.some((m) => m.type === 'update')) askAgain(queryClient, ['update'])
   for (const e of events) for (const l of listeners) l(e)
 }
 
@@ -51,8 +53,10 @@ export function useLive() {
       socket = new WebSocket(`${location.origin.replace(/^http/, 'ws')}/api/v1/live`)
       let opened = false
       socket.onopen = () => {
-        // Anything may have changed while we were not listening.
-        if (wait > 1000) queryClient.invalidateQueries()
+        // Anything may have changed while we were not listening. Before the first opening that is
+        // only the moment since the lists were asked for.
+        if (wait > 1000) askAgain(queryClient)
+        else for (const key of [...FOLLOWED, 'update']) askAgain(queryClient, [key])
         opened = true
         wait = 1000
         setConnected(true)

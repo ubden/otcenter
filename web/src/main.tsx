@@ -3,19 +3,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
 import { queryClient, useAppState } from './api/queries'
-import { AuditPage } from './pages/Audit'
-import { DevicesPage } from './pages/Devices'
-import { DevicePage } from './pages/device/DevicePage'
-import { PlaybackPage, ScreenPage } from './pages/device/ScreenPage'
-import { VersionPage } from './pages/device/VersionPage'
-import { EventsPage } from './pages/Events'
 import { Door } from './pages/entry/Door'
-import { FactoryPage } from './pages/factory/FactoryPage'
-import { LibraryPage } from './pages/Library'
 import { Login } from './pages/Login'
-import { Overview } from './pages/Overview'
-import { SettingsPage } from './pages/Settings'
 import { Setup } from './pages/Setup'
+import { fetchAhead, pages } from './routes'
 import { Shell } from './ui/Shell'
 import './prefs'
 import './styles.css'
@@ -32,20 +23,7 @@ function Gate() {
 const router = createBrowserRouter([
   {
     element: <Gate />,
-    children: [
-      { path: '/', element: <Overview /> },
-      { path: '/fabrika', element: <FactoryPage /> },
-      { path: '/cihazlar', element: <DevicesPage /> },
-      { path: '/cihaz/:id', element: <DevicePage /> },
-      { path: '/cihaz/:id/surum/:version', element: <VersionPage /> },
-      { path: '/cihaz/:id/ekran', element: <ScreenPage /> },
-      { path: '/cihaz/:id/kayit/:session', element: <PlaybackPage /> },
-      { path: '/kutuphane', element: <LibraryPage /> },
-      { path: '/olaylar', element: <EventsPage /> },
-      { path: '/denetim', element: <AuditPage /> },
-      { path: '/ayarlar', element: <SettingsPage /> },
-      { path: '*', element: <Navigate to="/" replace /> },
-    ],
+    children: [...pages, { path: '*', element: <Navigate to="/" replace /> }],
   },
 ])
 
@@ -56,3 +34,5 @@ createRoot(document.getElementById('root')!).render(
     </QueryClientProvider>
   </StrictMode>,
 )
+
+window.addEventListener('load', () => setTimeout(fetchAhead, 3000))

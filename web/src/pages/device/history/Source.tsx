@@ -23,7 +23,7 @@ export function Schedule({ device, way }: { device: Device; way: Way }) {
   const state = states?.find((s) => s.device_id === device.id)
   const on = state?.automatic ?? true
   const alone = way === 'alone'
-  const limit = way === 'never' ? 'program_not_readable' : 'program_needs_stop'
+  const limit = way === 'never' ? 'program_not_readable' : way === 'held' ? 'program_held' : 'program_needs_stop'
   return (
     <section>
       <Heading>{t(alone ? 'schedule' : 'schedule_watch')}</Heading>
@@ -55,7 +55,7 @@ export function Schedule({ device, way }: { device: Device; way: Way }) {
                   : t(alone ? 'schedule_only_hand' : 'watch_automatic_off')}
               {!alone && on && state?.checked_at && ` ${t('looked', { t: ago(state.checked_at) })}.`}
               {admin && on && (
-                <Link to="/ayarlar#yedekleme" className="ml-1.5 font-medium text-accent hover:underline">
+                <Link to="/ayarlar/yedekleme" className="ml-1.5 font-medium text-accent hover:underline">
                   {t('nav_settings')}
                 </Link>
               )}

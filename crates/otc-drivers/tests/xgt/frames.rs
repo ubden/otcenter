@@ -197,7 +197,9 @@ async fn a_contradictory_mode_is_unknown() {
         let h = XgtDriver.health(&xgt(ep, "xgb")).await.unwrap();
         assert_eq!(h.condition, Condition::Unknown);
         assert_eq!(h.mode, RunMode::Unknown);
-        assert_eq!(codes(&h), [format!("PLC info {high:02X}00")]);
+        assert_eq!(codes(&h), ["PLC info mode"]);
+        let word = format!("PLC info {high:02X}00");
+        assert!(h.diagnostics[0].text.en.contains(&word));
         peer.await.unwrap();
     }
 }

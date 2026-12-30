@@ -1,4 +1,5 @@
 import type { Key } from '../../i18n'
+import { saveFile } from '../../ui/save'
 import type { Row } from './rows'
 
 /** The rows as a file for a spreadsheet. */
@@ -23,10 +24,6 @@ export function downloadCsv(rows: Row[], t: (key: Key) => string) {
     ['note', (r) => r.d.note],
   ]
   const lines = [columns.map(([key]) => cell(t(key))), ...rows.map((r) => columns.map(([, value]) => cell(value(r))))]
-  const url = URL.createObjectURL(
-    new Blob([`\ufeff${lines.map((l) => l.join(';')).join('\r\n')}`], { type: 'text/csv' }),
-  )
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'otcenter-envanter.csv' })
-  a.click()
-  URL.revokeObjectURL(url)
+  const text = `\ufeff${lines.map((l) => l.join(';')).join('\r\n')}`
+  saveFile('otcenter-envanter.csv', new Blob([text], { type: 'text/csv' }))
 }

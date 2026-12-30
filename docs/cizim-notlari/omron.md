@@ -56,7 +56,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-cp1e
 
-- Ölçü: normal tip 66, 86, 130, 150, 195 x 90 x 85; E(S), N(S) tipleri aynı genişlikte 79 derinlik [B].
+- Ölçü: normal tip 66, 86, 130, 150, 195 x 90 x 85; E(S), N(S) tipleri aynı genişlikte 79 derinlik [B]. E ve ES tiplerinde yalnızca USB vardır; NS tipinde RS-232C, NS1 tipinde RS-232C ve RS-485 klemensi bulunur [B].
 - Gövde [T]: siyaha yakın mat gövde. Üst ve alt %18 klemens bloğu; vidalar kendi kapağının altındadır. Orta alan hafif öne çıkıktır.
 - USB portu [T]: sol üstte küçük kapak, x 4–14, y 24–42, yanında `PERIPHERAL`.
 - Durum LED'leri [T]: USB kapağının sağında, tek sütun altı satır, x 18–26, y 24–60, sırası `leds` parametresindedir. POWER ve RUN yeşil, ERR/ALM kırmızı, INH, PRPHL ve BKUP sarı.
@@ -99,7 +99,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-cj1
 
-- Ölçü: 31, 49 veya 62 x 90 x 65 [T]. Belgeden okunmadı.
+- Ölçü: 31, 49 veya 62 x 90 x 65. Yükseklik ve derinlik veri föyünde yazar [B]; genişlik modele göre değişir ve okunmadı [T]. CJ1M-CPU1, CPU2 ve CJ1G/H tiplerinin her biri kendi içinde aynı önyüzü kullanır [T].
 - Gövde [T]: koyu gri dar modül. Üstte ve altta sarı kaydırma mandalı; yan ünite bu mandallarla kilitlenir. Üniteler arasında 1 mm birleşim çizgisi.
 - Üst bölüm, y 4–26: solda `CJ1M` ve `CPU13` yazıları, sağda LED sütunu. LED sırası `leds` parametresindedir. RUN yeşil, ERR/ALM kırmızı, diğerleri turuncu; renkler CS1 kılavuzuna benzetildi [T].
 - Pil bölmesi: y 27–40, `OPEN` yazılı kapak; altında DIP anahtarı [T].
@@ -109,7 +109,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-cj2
 
-- Ölçü: CJ2H 48,8 x 90 x 65; CJ2H-EIP 79,8 x 90 x 65; CJ2M-CPU1 31 x 90 x 75; CJ2M-CPU3 62 x 90 x 75 [B]. Üst ve alt mandal çıkıntısı 2,7'şer mm [B].
+- Ölçü: CJ2H 48,8 x 90 x 65; CJ2H-EIP 79,8 x 90 x 65; CJ2M-CPU1 31 x 90 x 75; CJ2M-CPU3 62 x 90 x 75 [B]. Üst ve alt mandal çıkıntısı 2,7'şer mm [B]. Aynı sıradaki CPU'ların (CPU64–68, CPU11–15, CPU31–35) önyüzünde yalnızca model adı değişir [B].
 - Gövde [T]: koyu gri. Üstte ve altta sarı kaydırma mandalı; mandalların varlığı [B].
 - LED'ler üst bölümdedir [B]. CJ2H'de tek sütun, yukarıdan aşağı: `RUN`, `ERR/ALM`, `INH`, `PRPHL`, `COMM`, `BKUP` [B]. RUN yeşil, ERR/ALM kırmızı, diğerleri sarı [B]. CJ2M-CPU3'te COMM yoktur [B].
 - Yazı: LED'lerin solunda alt alta `SYSMAC`, `CJ2H`, `CPU64-EIP`, `PROGRAMMABLE CONTROLLER` [B]. Seri adı 4 mm, diğerleri 1,5–2 mm [T].
@@ -132,7 +132,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-nj
 
-- Ölçü: 90 x 90 x 90 [B]; üst ve alt çıkıntı 2,7'şer mm [B]. NJ501, NJ301 ve NJ101 aynı çizimi kullanır [B].
+- Ölçü: 90 x 90 x 90 [B]; üst ve alt çıkıntı 2,7'şer mm [B]. NJ501, NJ301 ve NJ101 aynı çizimi kullanır [B]. Eksen sayısı, veritabanı, robot, CNC ve SECS/GEM tipleri önyüzde yalnızca adla ayrılır.
 - Gövde [T]: parlak siyaha yakın yüz. Üstte ve altta sarı kaydırma mandalı [T renk, B parça].
 - Yazı: sol üstte `series_text` (`NJ501`, `NJ301`, `NJ101`), 5 mm harf [T].
 - Sol yarı, yukarıdan aşağı: SD kart kapağı, CPU LED'leri, SD kart güç düğmesi, DIP anahtarı, pil konnektörü ve pil bölmesi [B, parça numaralarının sırası]. SD kapağı x 4–40, y 14–40 [T].
@@ -142,7 +142,7 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-nx1p
 
-- Ölçü: 154 veya 130 x 100 x 71, uç kapağı dahil [B]. SD kapağı yukarı açılınca derinlik 96,3 olur [B].
+- Ölçü: 154 (1040, 1140) veya 130 (9024) x 100 x 71, uç kapağı dahil [B]. DT ile DT1 yalnızca çıkış tipinde ayrılır: NPN ve PNP [B]. SD kapağı yukarı açılınca derinlik 96,3 olur [B].
 - Gövde [T]: koyu gri. Sağ kenarda 12 mm genişlikte uç kapağı ayrı parça olarak görünür [B parça, T genişlik].
 - Üst şerit: giriş klemensi, vidasız (yaylı), sökülebilir; solunda SD kapağı [B]. SD kapağının altında SD yuvası, DIP anahtarı ve kart güç düğmesi vardır [B]. SD kapağı x 2–18, y 4–28; klemens x 22–88, y 4–24 [T].
 - Alt şerit: solda iki RJ45, sağda çıkış klemensi [B]. Port 1 en solda, port 2 onun sağında [B]. RJ45'ler x 3–14 ve x 16–27, y 70–94; çıkış klemensi x 40–88, y 78–96 [T].
@@ -154,14 +154,14 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 ## omron-nx102
 
-- Ölçü: 72 x 100 x 90 [A, Omron ürün sayfası alıntısı].
+- Ölçü: 72 x 100 x 90 [B, P130]. Bütün tipler aynı gövdededir.
 - Yerleşim tümüyle [T]: siyah gövde, sağda ince uç kapağı. Sol üstte LED sütunu, altında SD kapağı. Altta üç RJ45: `PORT1` ve `PORT2` EtherNet/IP, `PORT3` EtherCAT. Besleme klemensi sağ üstte, vidasız 8 uçlu blok.
 - LED'ler [T]: `POWER`, `RUN`, `ERROR`, `BUSY`, `SD PWR`, `SD BUSY`; renkler NX701 gibi.
 - RJ45'ler x 8–32, dikey dizili, y 40–56, y 58–74, y 76–92 [T].
 
 ## omron-nx502
 
-- Ölçü: 135 x 100 x 120 [A, Omron ürün sayfası alıntısı].
+- Ölçü: 135 x 100 x 120 [B, P159]. Bütün tipler aynı gövdededir.
 - Yerleşim tümüyle [T]: siyah gövde, üst yarıda soğutma ızgarası, sol üstte `NX502` yazısı ve LED'ler. Altta yan yana üç RJ45, x 8–60, y 70–92. SD kapağı sağ üstte. Besleme klemensi sağ kenarda.
 - LED adları NX102 ile aynı alındı [T].
 
@@ -208,7 +208,7 @@ Bu ailenin hiçbir belgesi açılamadı; ölçü ve yerleşim [T]. Çözünürl�
 
 ## omron-nb
 
-- Ölçü: NB3Q 129,8 x 103,8 x 52,8; NB5Q 184 x 142 x 46; NB7W 202 x 148 x 46; NB10W 268,8 x 210,8 x 54 [B].
+- Ölçü: NB3Q 129,8 x 103,8 x 52,8; NB5Q 184 x 142 x 46; NB7W 202 x 148 x 46; NB10W 268,8 x 210,8 x 54 [B]. TW00B, TW01B, TW10B ve TW11B tiplerinin önyüzü aynıdır; yalnızca arkadaki portlar değişir [B].
 - Pano kesiti: 119 x 93, 172,4 x 131, 191 x 137, 258 x 200 [B]. İç basamak çizgisi NB3Q'da 118,5 mm, NB5Q'da 172,2 mm, NB10W'da 257 mm genişlikte çizilir [B].
 - Çerçeve: açık gümüş gri, `#C9C6C1`; köşe yarıçapı 3 mm. Dış kenarda ikinci ince çizgi vardır [G].
 - Ekran çevresi: çerçeve içinde siyah dikdörtgen [G]. NB7W'de x 15–86, y 15–85; görüntü x 18–82, y 20–80 [G, yaklaşık: resmin en-boy oranı gövde ölçüsüne tam uymuyor, hangi model olduğu yazılı değil]. NB3Q'da siyah alan x 18–82, y 22–82 [G, yaklaşık]. NB5Q ve NB10W'de siyah alan x 14–86, y 13–87 [G, yaklaşık].

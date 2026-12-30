@@ -78,7 +78,71 @@ async fn the_three_families_are_told_apart() {
     plc.memory().naming = Naming::Unknown;
     let (_sim, ep) = tcp(plc).await;
     let h = m2x1.health(&ep).await.unwrap();
-    assert_eq!(codes(&h), [(Warning, "%MW60016 = FFFD FFFF FFFF FFFF")]);
+    assert_eq!(codes(&h), [(Warning, "%MW60016.1")]);
+}
+
+/// An area that a device does not answer any more ends none of its alarms.
+#[tokio::test]
+async fn what_was_not_read_is_not_over() {
+    type Area = std::ops::Range<u16>;
+    type Codes = &'static [&'static str];
+    let cases: [(Maker, &str, Area, Codes, Codes); 5] = [
+        (
+            MapDevice::m241,
+            "schneider-m2x1",
+            60_016..60_020,
+            &["i_lwSystemFault_1 bit 1", "%MW60016.1"],
+            &["%MW60024 = 3", "%MW60026 = 0", "%MW60012 = 4"],
+        ),
+        (
+            MapDevice::m241,
+            "schneider-m2x1",
+            60_024..60_027,
+            &["%MW60024 = 3", "%MW60025 = 2", "%MW60026 = 0"],
+            &["i_lwSystemFault_1 bit 1", "%MW60012 = 4"],
+        ),
+        (
+            MapDevice::dvp,
+            "delta-dvp",
+            0x0C28..0x0C2D,
+            &["M1064", "M1067", "D1067 = 0E19", "M1068"],
+            &["M1004", "M1009", "M1075"],
+        ),
+        (
+            MapDevice::dvp,
+            "delta-dvp",
+            0x0C33..0x0C34,
+            &["M1075"],
+            &["M1064", "M1068"],
+        ),
+        (MapDevice::weintek, "weintek", 9035..9039, &["LB-9036"], &[]),
+    ];
+    for (device, id, area, open, judged) in cases {
+        let (sim, ep) = tcp(device()).await;
+        let all = driver(id).health(&ep).await.unwrap();
+        for code in open.iter().chain(judged) {
+            assert!(!all.leaves_open(code), "{id} {code}");
+        }
+        {
+            let mut memory = sim.device.memory();
+            memory.registers.retain(|a, _| !area.contains(a));
+            memory.coils.retain(|a, _| !area.contains(a));
+        }
+        let h = driver(id).health(&ep).await.unwrap();
+        for code in open {
+            assert!(h.leaves_open(code), "{id} {code}");
+        }
+        for code in judged {
+            assert!(!h.leaves_open(code), "{id} {code}");
+        }
+    }
+    // The cause of a stop is only looked for while the PLC stands still.
+    let (sim, ep) = tcp(MapDevice::fbs()).await;
+    sim.device.memory().registers.remove(&4049);
+    let fbs = driver("fatek-fbs");
+    assert!(!fbs.health(&ep).await.unwrap().leaves_open("R4049 = 2"));
+    sim.device.set(4139, &[0]);
+    assert!(fbs.health(&ep).await.unwrap().leaves_open("R4049 = 2"));
 }
 
 /// Value 2 is RUN on an M241 and STOP on an M221. Neither may be shown while the
@@ -137,23 +201,39 @@ async fn a_dvp_names_its_errors() {
         codes(&h),
         [
             (Warning, "M1009"),
-            (Fault, "M1004, D1004 = 0C01"),
+            (Fault, "M1004"),
             (Fault, "M1066"),
-            (Warning, "D1067 = 0E19, D1068 = 312"),
+            (Warning, "D1067 = 0E19"),
             (Fault, "M1075"),
         ]
     );
+    let text = &h.diagnostics[1].text;
+    assert_eq!(text.en, "Syntax error in the program (D1004 = 0C01)");
     let text = &h.diagnostics[3].text;
-    assert_eq!(text.en, "Error while the program runs: division by zero");
-    assert_eq!(text.tr, "Program çalışırken hata: sıfıra bölme");
+    let en = "Error while the program runs: division by zero (D1068 = 312)";
+    assert_eq!(text.en, en);
+    let tr = "Program çalışırken hata: sıfıra bölme (D1068 = 312)";
+    assert_eq!(text.tr, tr);
+    // The record of an earlier error is hidden by the one of now.
+    assert!(!h.leaves_open("M1068"));
+    sim.device.set_coil(0x0C2C, true);
+    let h = dvp.health(&ep).await.unwrap();
+    assert_eq!(codes(&h)[3], (Warning, "D1067 = 0E19"));
+    assert!(h.leaves_open("M1068"));
+    // Without the registers nobody knows which error it is, only that there is one.
+    (sim.device.memory().registers).retain(|a, _| *a != 0x142B);
+    let h = dvp.health(&ep).await.unwrap();
+    assert_eq!(codes(&h)[3], (Warning, "M1067"));
+    assert!(h.leaves_open("D1067 = 0E19"));
 
     // The next start clears M1067 and D1067, but not M1068 and D1068.
     let (sim, ep) = tcp(MapDevice::dvp()).await;
     sim.device.set_coil(0x0C2C, true);
     sim.device.set(0x142B, &[0, 312]);
     let h = dvp.health(&ep).await.unwrap();
-    assert_eq!(codes(&h), [(Warning, "M1068, D1068 = 312")]);
-    assert!(h.diagnostics[0].text.en.contains("earlier"));
+    assert_eq!(codes(&h), [(Warning, "M1068")]);
+    let text = &h.diagnostics[0].text.en;
+    assert!(text.contains("earlier") && text.contains("D1068 = 312"));
 
     // M1069 may stand for a password, but only one open project says so.
     let (sim, ep) = tcp(MapDevice::dvp()).await;
@@ -217,6 +297,14 @@ async fn a_map_on_a_foreign_device_is_noticed_and_shows_no_values() {
             assert_eq!(h.diagnostics.len(), 1, "{what}");
             let map = h.diagnostics[0].text.en.contains("address map");
             assert!(map, "{what}");
+            let code = match profile.id {
+                "schneider-m2x1" => "%MW60012 = 4",
+                "schneider-m221" => "%SW6 = 4",
+                "delta-dvp" => "M1008",
+                "weintek" => "LB-9035",
+                _ => "R4139 bit 4",
+            };
+            assert!(h.leaves_open(code), "{what}");
             let mut errors = vec![
                 d.identify(&ep).await.unwrap_err(),
                 d.fingerprint(&ep).await.unwrap_err(),
@@ -295,6 +383,17 @@ async fn the_check_values_of_the_note_are_used() {
         assert_eq!(h.condition, Condition::Reachable);
         let e = driver(id).identify(&ep).await.unwrap_err();
         assert!(e.to_string().contains(shown), "{e}");
+    }
+    // Many devices give 0 for registers without a meaning. An M221 has no check value.
+    for (device, id) in PLANT.into_iter().filter(|p| p.1 != "schneider-m221") {
+        let plc = device();
+        for b in driver(id).0.blocks.iter().filter(|b| b.function == 3) {
+            plc.set(b.first, &vec![0; b.count.into()]);
+        }
+        let (_sim, ep) = tcp(plc).await;
+        let h = driver(id).health(&ep).await.unwrap();
+        let state = (h.mode, h.condition, h.metrics.len());
+        assert_eq!(state, (RunMode::Unknown, Condition::Reachable, 0), "{id}");
     }
     // The smallest FBs has the model code 0.
     let plc = MapDevice::fbs();

@@ -516,6 +516,237 @@
           }
         }
       ]
+    },
+    {
+      "id": "generic.zigbee",
+      "name": "Zigbee cihazı",
+      "class": "sensor",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Kütüphanede bulunmayan, Zigbee2MQTT'nin tanıdığı Zigbee cihazları için. Emniyet işlevleri için kullanılmaz; pilli sensör yalnız arada bir haber verir.",
+        "en": "For Zigbee devices that are not in the library but known to Zigbee2MQTT. Not made for safety functions; a battery sensor reports only now and then."
+      },
+      "sources": [
+        {
+          "title": "Zigbee2MQTT supported devices",
+          "url": "https://www.zigbee2mqtt.io/supported-devices/"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı, pil ve sinyal gücü görülür. Pilli cihaz çoğu zaman uyur; sessizlik arıza sayılmaz, 25 saati aşarsa yalnız bilgi olarak yazılır. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report, the battery and the signal. A battery device sleeps most of the time; silence is not taken as a fault and is only noted after 25 hours. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Zigbee2MQTT'nin bildirdiği açık/kapalı değerler kendi adlarıyla görünür: \"contact\" (true = kapalı), \"occupancy\", \"water_leak\", \"state\". OTCenter hiçbir şeyi açıp kapatmaz. Sayısal ölçümler sağlık bölümündedir.",
+            "en": "On/off values appear under the names that Zigbee2MQTT gives them: \"contact\" (true = closed), \"occupancy\", \"water_leak\", \"state\". OTCenter never switches anything. Measured numbers are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uzaktan görüntü alınamaz.",
+            "en": "No picture can be fetched from outside."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "generic.zigbee.contact",
+          "name": "Kapı sensörü",
+          "size": {
+            "width": 45,
+            "height": 60,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        },
+        {
+          "id": "generic.zigbee.temperature",
+          "name": "Sıcaklık sensörü",
+          "size": {
+            "width": 50,
+            "height": 50,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        },
+        {
+          "id": "generic.zigbee.motion",
+          "name": "Hareket sensörü",
+          "size": {
+            "width": 50,
+            "height": 60,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        },
+        {
+          "id": "generic.zigbee.leak",
+          "name": "Su kaçağı sensörü",
+          "size": {
+            "width": 55,
+            "height": 55,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        },
+        {
+          "id": "generic.zigbee.plug",
+          "name": "Akıllı priz",
+          "size": {
+            "width": 58,
+            "height": 62,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        },
+        {
+          "id": "generic.zigbee.relay",
+          "name": "Röle modülü",
+          "size": {
+            "width": 50,
+            "height": 46,
+            "confirmed": false
+          },
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "generic-zigbee",
+            "params": {}
+          },
+          "note": {
+            "tr": "Resim ve ölçü temsilidir.",
+            "en": "Picture and size stand for no particular device."
+          }
+        }
+      ]
     }
   ]
 }

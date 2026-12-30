@@ -39,22 +39,45 @@ impl CpuInfo {
         let differs = self.mode_bits() != 0 && mode(self.mode_bits()) != mode_of_flags;
         differs.then(|| Diagnostic {
             severity: Severity::Info,
-            code: format!("PLC info {:04X}", self.word),
+            code: "PLC info mode".into(),
             text: Text::new(
-                "PLC çalışma durumunu aynı yanıtta iki farklı şekilde bildiriyor; durum bilinmiyor sayıldı.",
-                "The PLC tells two different operating modes in one answer; the mode is taken as unknown.",
+                format!(
+                    "PLC çalışma durumunu aynı yanıtta iki farklı şekilde bildiriyor (PLC info {:04X}); durum bilinmiyor sayıldı.",
+                    self.word
+                ),
+                format!(
+                    "The PLC tells two different operating modes in one answer (PLC info {:04X}); the mode is taken as unknown.",
+                    self.word
+                ),
             ),
         })
     }
 
-    /// The one finding the header can give.
+    /// The one finding the header can give. The word also holds the mode and the position
+    /// of the CPU, so it is no part of the code.
     pub fn finding(self) -> Option<Diagnostic> {
         (self.has_error() || self.mode_bits() & ERROR != 0).then(|| Diagnostic {
             severity: Severity::Fault,
-            code: format!("PLC info {:04X}", self.word),
-            text: Text::new("CPU hata bildiriyor", "The CPU reports an error"),
+            code: Self::ERROR_CODE.into(),
+            text: Text::new(
+                format!("CPU hata bildiriyor (PLC info {:04X})", self.word),
+                format!("The CPU reports an error (PLC info {:04X})", self.word),
+            ),
         })
     }
+
+    pub const ERROR_CODE: &str = "PLC info error";
+}
+
+/// Codes of all flags, for the case that the flags cannot be trusted.
+pub fn unread_flags() -> impl Iterator<Item = String> {
+    ["_SYS_STATE", "_CNF_ER", "_CNF_WAR"]
+        .into_iter()
+        .flat_map(|word| (0..32).map(move |bit| flag_code(word, bit)))
+}
+
+fn flag_code(word: &str, bit: u32) -> String {
+    format!("{word} bit {bit}")
 }
 
 pub fn mode(bits: u32) -> RunMode {
@@ -152,7 +175,7 @@ fn set_bits(word: u32) -> impl Iterator<Item = u32> {
 fn diagnostic(word: &str, bit: u32, severity: Severity, text: Text) -> Diagnostic {
     Diagnostic {
         severity,
-        code: format!("{word} bit {bit}"),
+        code: flag_code(word, bit),
         text,
     }
 }

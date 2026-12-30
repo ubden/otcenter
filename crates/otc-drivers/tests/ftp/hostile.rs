@@ -103,3 +103,58 @@ async fn a_size_that_is_a_lie_spoils_the_backup() {
         .any(|t| t.en.contains("they were being read: /recipe/recipe.rcp"));
     assert!(said, "{:?}", backup.missing);
 }
+
+#[tokio::test]
+async fn a_file_that_is_listed_twice_is_read_once() {
+    let (sim, ep) = plain_modicon().await;
+    let line = "-rw-r--r-- 1 root root 150000 Dec  1 09:05 Application.app";
+    let twice = ("/usr/App".to_owned(), line.to_owned());
+    sim.device.state().extra_lines.push(twice);
+    let backup = capture(&SCHNEIDER, &ep).await.unwrap();
+    let names = backup.artifacts.iter().map(|a| &a.path);
+    // The store of versions refuses a version with a name that comes twice.
+    assert_eq!(names.filter(|p| p.ends_with("Application.app")).count(), 1);
+    let read = seen(&sim)
+        .into_iter()
+        .filter(|l| l == "RETR Application.app");
+    assert_eq!(read.count(), 1);
+}
+
+#[tokio::test]
+async fn a_path_that_is_too_long_does_not_spoil_the_rest() {
+    let (sim, ep) = plain_modicon().await;
+    let long = "x".repeat(190);
+    sim.device
+        .edit_file(&format!("/usr/Log/{long}/{long}/{long}/a.log"), b"x");
+    let backup = capture(&SCHNEIDER, &ep).await.unwrap();
+    let has = |name: &str| backup.artifacts.iter().any(|a| a.path.ends_with(name));
+    assert!(has("Application.app") && !has("a.log"));
+    let said = backup.missing.iter().any(|t| t.en.contains(&long));
+    assert!(said, "{:?}", backup.missing);
+}
+
+#[tokio::test]
+async fn too_much_of_a_side_matter_does_not_spoil_the_look() {
+    let (sim, ep) = modicon().await;
+    let of = |line: &str| {
+        line.split_once(' ')
+            .map(|(f, l)| (f.to_owned(), l.to_owned()))
+    };
+    let mut lines: Vec<_> = (0..40)
+        .filter_map(|n| {
+            of(&format!(
+                "/usr/Syslog -rw-r--r-- 1 root root 9 Dec  1 09:05 crash{n:02}.txt"
+            ))
+        })
+        .collect();
+    lines.extend(of(
+        "/usr/Syslog -rw-r--r-- 1 root root 9 Dec  1 09:05 crash/../x.txt",
+    ));
+    sim.device.state().extra_lines = lines;
+    let report = SCHNEIDER.health(&ep).await.unwrap();
+    assert_eq!(report.diagnostics.len(), 11, "the answer and ten records");
+
+    sim.device.edit_file("/sys/OS/Version.ini", &[b'x'; 70_000]);
+    let id = SCHNEIDER.identify(&ep).await.unwrap();
+    assert!(!id.extra.contains_key("version_ini"));
+}

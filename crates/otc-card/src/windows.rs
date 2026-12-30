@@ -9,11 +9,7 @@ use std::{
     fs::{File, OpenOptions},
     io::{self, Read, Seek, SeekFrom, Write},
     mem::{offset_of, size_of},
-    os::windows::{
-        ffi::OsStringExt,
-        fs::OpenOptionsExt,
-        io::{AsRawHandle, FromRawHandle, OwnedHandle},
-    },
+    os::windows::{ffi::OsStringExt, fs::OpenOptionsExt, io::AsRawHandle},
     path::{Path, PathBuf},
     ptr::{null, null_mut},
     slice,
@@ -24,7 +20,6 @@ use windows_sys::Win32::{
         ERROR_ACCESS_DENIED, ERROR_FILE_NOT_FOUND, ERROR_SHARING_VIOLATION, ERROR_WRITE_PROTECT,
         GENERIC_READ, GENERIC_WRITE, INVALID_HANDLE_VALUE,
     },
-    Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation},
     Storage::FileSystem::{
         BusTypeFileBackedVirtual, BusTypeMmc, BusTypeSd, BusTypeUsb, BusTypeVirtual,
         FILE_FLAG_NO_BUFFERING, FILE_FLAG_WRITE_THROUGH, FILE_SHARE_READ, FILE_SHARE_WRITE,
@@ -40,13 +35,10 @@ use windows_sys::Win32::{
             StorageDeviceProperty, VOLUME_DISK_EXTENTS,
         },
         SystemInformation::GetWindowsDirectoryW,
-        Threading::{GetCurrentProcess, OpenProcessToken},
     },
 };
 
-use crate::{
-    Access, Bus, CardError, CardResult, Content, Disk, Holds, Raw, Volume, disk::recognise,
-};
+use crate::{Bus, CardError, CardResult, Content, Disk, Holds, Raw, Volume, disk::recognise};
 
 /// `CTL_CODE(IOCTL_VOLUME_BASE, 0, METHOD_BUFFERED, FILE_ANY_ACCESS)`
 const IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS: u32 = 0x0056_0000;
@@ -54,32 +46,6 @@ const MAX_DISKS: u32 = 64;
 /// Fits every sector size in use.
 const ALIGN: usize = 4096;
 const BUFFER: usize = 4 << 20;
-
-pub fn access() -> Access {
-    let mut token = null_mut();
-    // SAFETY: the handle of the own process needs no closing, `token` is written on success.
-    if unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) } == 0 {
-        return Access::Rights;
-    }
-    // SAFETY: just opened, and closed only by this value.
-    let token = unsafe { OwnedHandle::from_raw_handle(token) };
-    let mut elevation = TOKEN_ELEVATION::default();
-    let mut length = 0;
-    // SAFETY: the structure and its length belong together.
-    let ok = unsafe {
-        GetTokenInformation(
-            token.as_raw_handle(),
-            TokenElevation,
-            (&raw mut elevation).cast(),
-            size_of::<TOKEN_ELEVATION>() as u32,
-            &mut length,
-        )
-    };
-    match ok != 0 && elevation.TokenIsElevated != 0 {
-        true => Access::Ready,
-        false => Access::Rights,
-    }
-}
 
 pub fn list() -> CardResult<Vec<Disk>> {
     let volumes = volumes()?;

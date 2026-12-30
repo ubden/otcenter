@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { closeness, pieces } from './pieces'
+import { closeness, isMeant, pieces } from './pieces'
 
 const marked = (text: string, query: string) =>
   pieces(text, query)
@@ -26,4 +26,14 @@ test('names that begin with the query come first', () => {
     'Mikrokompresör',
     'Pano',
   ])
+})
+
+test('a page is found by its name and by the beginning of other words', () => {
+  const network = ['Ağ erişimi', 'lan port adres sertifika bağlantı'] as const
+  expect(isMeant('ag eris', ...network)).toBe(true)
+  expect(isMeant('sertif', ...network)).toBe(true)
+  expect(isMeant('ağ port', ...network)).toBe(true)
+  // In the middle of another word it means nothing.
+  expect(isMeant('lanti', ...network)).toBe(false)
+  expect(isMeant('yedek', ...network)).toBe(false)
 })

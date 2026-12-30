@@ -46,11 +46,7 @@ pub fn read(kind: Kind, bytes: &[u8], out: &mut Output) -> Result<(), String> {
             }
             add_sorted("modules", lines, out);
         }
-        Kind::Secrets => {
-            let mut lines = Lines::default();
-            lines.line(0, "holds passwords, content not shown");
-            out.add(&["passwords"], Lang::Plain, lines);
-        }
+        Kind::Secrets => super::withhold(out),
     }
     Ok(())
 }

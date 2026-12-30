@@ -106,9 +106,11 @@ async fn tell(app: &App, job: Job, ended: &Ended) -> ApiResult<()> {
 }
 
 pub async fn finish(app: &App, key: &str, a: &Approved, ended: Ended) {
-    let Some(job) = app.jobs.change(key, |j| close(j, &ended)) else {
+    // Nobody may see the end while the device is still taken by this load.
+    let Some(mut job) = app.jobs.get(key) else {
         return;
     };
+    close(&mut job, &ended);
     app.loads.listeners.lock().unwrap().remove(&job.id);
     let elf = Some(a.program.elf.clone());
     // When this fails, the job stays open in the database and the next start closes it.

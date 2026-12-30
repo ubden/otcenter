@@ -200,6 +200,11 @@ async fn the_demo_plant_is_monitored_live() {
             .is_some_and(|l| l.len() == devices.as_array().unwrap().len())
     })
     .await;
+    // Every machine is there before it is looked at for the first time.
+    let events = s.get("/events?limit=500").await.body["events"].clone();
+    let events = events.as_array().unwrap().iter();
+    let mut offline = events.filter(|e| e["kind"] == "device.offline");
+    assert_eq!(offline.next(), None);
 
     // The virtual machine runs, so its terminals change while somebody looks.
     let io = format!("/devices/{id}/io");
@@ -224,6 +229,48 @@ async fn the_demo_plant_is_monitored_live() {
         s.wait(&io, |v| v["report"]["points"] != *first).await;
     }
 
+    // Four sensors stand behind one wireless installation, and only one of them finds water.
+    let behind = |name: &str| {
+        let mut all = devices.as_array().unwrap().iter();
+        let device = all.find(|d| d["name"] == name).unwrap();
+        assert_eq!(device["host"], "127.77.0.45");
+        device["id"].as_str().unwrap().to_owned()
+    };
+    let (store, leak) = (behind("Soğuk depo"), behind("Su sensörü"));
+    let check = |id: &str| format!("/devices/{id}/check");
+    let cold = s.send("POST", &check(&store), Value::Null).await.body;
+    let mut metrics = cold["metrics"].as_array().unwrap().iter();
+    let temperature = metrics.find(|m| m["id"] == "temperature").unwrap();
+    assert!((3.0..6.0).contains(&temperature["value"].as_f64().unwrap()));
+    s.send("POST", "/demo/127.77.0.45", json!("fault")).await;
+    s.wait(&format!("/devices/{leak}/io"), |v| {
+        let points = v["report"]["points"].as_array();
+        points.is_some_and(|p| {
+            p.iter()
+                .any(|p| p["address"] == "water_leak" && p["value"] == 1.0)
+        })
+    })
+    .await;
+    s.wait("/status", condition(leak.clone(), "warning")).await;
+    let cold = s.send("POST", &check(&store), Value::Null).await.body;
+    assert_eq!(cold["condition"], "ok", "{cold}");
+    s.send("POST", "/demo/127.77.0.45", json!("clear")).await;
+    s.wait("/status", condition(leak, "ok")).await;
+
+    // Its backup holds the keys of the network, so somebody has to allow it first.
+    let net = behind("Zigbee ağı");
+    let mut all = devices.as_array().unwrap().iter();
+    let mut settings = all.find(|d| d["id"] == net.as_str()).unwrap().clone();
+    let (path, backup) = (format!("/devices/{net}"), format!("/devices/{net}/backup"));
+    settings["options"]["backup"] = json!("off");
+    let saved = s.send("PUT", &path, settings.clone()).await;
+    assert_eq!(saved.status, 200, "{}", saved.body);
+    let refused = s.send("POST", &backup, json!({})).await;
+    assert_eq!(refused.body["code"], "backup_held_back");
+    settings["options"]["backup"] = json!("on");
+    s.send("PUT", &path, settings).await;
+    assert_eq!(s.send("POST", &backup, json!({})).await.status, 200);
+
     s.send("POST", &format!("/demo/{host}"), json!("stop"))
         .await;
     s.wait("/status", condition(id.clone(), "warning")).await;
@@ -234,7 +281,7 @@ async fn the_demo_plant_is_monitored_live() {
         .await;
     assert_eq!(checked.body["condition"], "fault");
     let events = s.get(&format!("/events?device={id}")).await.body;
-    let kinds: Vec<_> = events
+    let kinds: Vec<_> = events["events"]
         .as_array()
         .unwrap()
         .iter()
@@ -370,15 +417,27 @@ async fn several_plants_run_on_one_computer() {
     assert_eq!(different.len(), all.len(), "{all:?}");
 }
 
-/// Address and port of each virtual device, after all of them were started.
+/// Address and port of each virtual device, after all of them were started. A Zigbee device
+/// has none of its own; it has to be asked where its installation speaks.
 async fn plant_ports(s: &Server) -> Vec<(String, u64)> {
     let units = s.get("/demo").await.body.as_array().unwrap().len();
     let devices = s.get("/devices").await.body;
-    let devices = devices.as_array().unwrap();
+    let place = |d: &Value| (d["host"].clone(), d["port"].clone());
+    let (wireless, devices): (Vec<&Value>, Vec<&Value>) = devices
+        .as_array()
+        .unwrap()
+        .iter()
+        .partition(|d| d["driver"] == "zigbee-device");
     assert_eq!(units, devices.len(), "a virtual device did not start");
+    for w in &wireless {
+        let mut behind = devices.iter().filter(|d| d["driver"] == "zigbee2mqtt");
+        assert!(behind.any(|d| place(d) == place(w)), "{w}");
+    }
     let mut out = vec![];
     for d in devices {
-        let port = match d["port"].as_u64() {
+        let data = format!("/devices/{}/data", d["id"].as_str().unwrap());
+        let data = s.get(&data).await.body["way"]["port"].as_u64();
+        let port = match d["port"].as_u64().or(data) {
             Some(p) => p,
             None => {
                 let screen = format!("/devices/{}/screen", d["id"].as_str().unwrap());

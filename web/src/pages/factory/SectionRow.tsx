@@ -6,7 +6,7 @@ import { useChange, useLibrary, useStatuses } from '../../api/queries'
 import type { Area, Device, DeviceStatus } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, Confirm, cx, ErrorNote, IconButton } from '../../ui/base'
-import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown } from '../../ui/device'
+import { alarming, DeviceArt, Mark, type Shown, STATE_COLOR, shown, URGENCY } from '../../ui/device'
 import type { MenuAt } from './DeviceMenu'
 import { sizeOf } from './PlanNodes'
 import type { useDragging } from './useDragging'
@@ -181,7 +181,7 @@ function Head({
   const [deleting, setDeleting] = useState(false)
   const rename = useChange((name: string) => api<Area>('PATCH', `/areas/${area.id}`, { name }), 'areas')
   const remove = useChange(() => api('DELETE', `/areas/${area.id}`), 'areas')
-  const troubles = (['fault', 'offline', 'warning'] as const)
+  const troubles = URGENCY.filter(alarming)
     .map((c) => ({ c, n: devices.filter((d) => shown(d, statuses.get(d.id)) === c).length }))
     .filter((x) => x.n > 0)
   const all = state?.n ?? 0

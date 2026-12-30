@@ -16,10 +16,12 @@ import { useEffect, useRef, useState } from 'react'
 import { matchPath, NavLink, Outlet, useLocation } from 'react-router'
 import { api } from '../api/client'
 import { useLive } from '../api/live'
-import { queryClient, useAppState, useCan, useDevices, useStatuses } from '../api/queries'
+import { queryClient, useAppState, useCan, useDevices, useLostWays, useStatuses } from '../api/queries'
 import { type Key, useI18n } from '../i18n'
+import { NewVersion } from '../pages/settings/NewVersion'
+import { UpdateMark } from '../pages/settings/UpdateMark'
+import { troubles as troublesOf } from './attention'
 import { Button, cx, IconButton } from './base'
-import { alarming, shown } from './device'
 import { Palette } from './Palette'
 import { usePageScroll } from './scroll'
 import { Toasts } from './Toasts'
@@ -40,7 +42,7 @@ export function Shell() {
   const user = useAppState().data?.user
   const devices = useDevices().data ?? []
   const statuses = useStatuses()
-  const troubles = devices.map((d) => shown(d, statuses.get(d.id))).filter(alarming)
+  const troubles = troublesOf(devices, statuses, useLostWays().data)
   const [searching, setSearching] = useState(false)
   const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
@@ -71,7 +73,7 @@ export function Shell() {
   const here = matchPath('/cihaz/:id/*', pathname)?.params.id
   const title = here
     ? devices.find((d) => d.id === here)?.name
-    : items.filter(([to]) => to === pathname).map(([, key]) => t(key))[0]
+    : items.filter(([to]) => to === pathname || pathname.startsWith(`${to}/`)).map(([, key]) => t(key))[0]
   useEffect(() => {
     // The number is seen even while another tab is open.
     document.title = [troubles.length > 0 && `(${troubles.length})`, title && `${title} ·`, 'OTCenter']
@@ -166,15 +168,14 @@ export function Shell() {
                   <span
                     className={cx(
                       'ml-auto min-w-5 rounded-full px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums dark:text-[#2a0b09]',
-                      troubles.every((c) => c === 'warning') ? 'bg-warn' : 'bg-fault',
+                      troubles.every((c) => c === 'warning' || c === 'told') ? 'bg-warn' : 'bg-fault',
                     )}
                   >
                     <span aria-hidden="true">{troubles.length}</span>
-                    <span className="sr-only">
-                      {t(troubles.length === 1 ? 'hl_warning_one' : 'hl_warning', { n: troubles.length })}
-                    </span>
+                    <span className="sr-only">{t('attention_n', { n: troubles.length })}</span>
                   </span>
                 )}
+                {to === '/ayarlar' && <UpdateMark />}
               </NavLink>
             </li>
           ))}
@@ -213,6 +214,7 @@ export function Shell() {
       </main>
       {searching && <Palette onClose={() => setSearching(false)} />}
       <Toasts />
+      <NewVersion />
     </div>
   )
 }

@@ -81,10 +81,12 @@ export function troubleOf(jobs: Job[], running: RunningProgram | null | undefine
     .filter((j) => j.finished_at)
     .reduce<Job | undefined>((a, b) => (a && a.finished_at! >= b.finished_at! ? a : b), undefined)
   if (last?.state !== 'failed') return undefined
-  const { end, code } = workOf(last)
+  const { end, code, until } = workOf(last)
   if (code === 'load_stopped') return undefined
   // The board runs what it ran before; that is no news forever.
   if (end === 'unchanged' && now - last.finished_at! > DAY) return undefined
+  // The new program still lies ready in the board, whatever it runs now.
+  if (code === 'load_not_taken' && now < until) return last
   // The board has said since then what it runs.
   if (end === 'unknown' && running?.elf) return undefined
   return last

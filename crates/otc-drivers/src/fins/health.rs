@@ -165,6 +165,34 @@ const NON_FATAL: [Fault; 14] = [
     fault(0, &[], "Diğer hata", "Other non-fatal error"),
 ];
 
+/// Error codes without a bit of their own.
+const WITHOUT_BIT: [u16; 4] = [0x008A, 0x00D1, 0x00D2, 0x00F1];
+
+/// The CPU gives the code of the most serious error only. When a worse one comes, the code
+/// of the others is gone but their bits stay on: then nobody knows which errors of such a
+/// bit are over.
+pub fn unjudged(family: Family, status: &[u8]) -> DriverResult<Vec<String>> {
+    let mut open = Vec::new();
+    if matches!(family, Family::Nj | Family::Nx) {
+        return Ok(open);
+    }
+    for (word, name, table) in [
+        (status.be16(2)?, "A401", &FATAL[..]),
+        (status.be16(4)?, "A402", &NON_FATAL[..]),
+    ] {
+        for bit in (0..16u8).filter(|bit| word >> bit & 1 == 1) {
+            open.push(format!("{name}.{bit:02}"));
+            let known = table.iter().filter(|f| f.bit == bit);
+            let codes = known.flat_map(|f| f.codes).flat_map(|(a, b)| *a..=*b);
+            open.extend(codes.map(|code| format!("{code:04X}")));
+        }
+    }
+    if status.be16(4)? & 1 == 1 {
+        open.extend(WITHOUT_BIT.map(|code| format!("{code:04X}")));
+    }
+    Ok(open)
+}
+
 pub fn findings(family: Family, status: &[u8]) -> DriverResult<Vec<Diagnostic>> {
     let (fatal, non_fatal) = (status.be16(2)?, status.be16(4)?);
     let mut found = Vec::new();
@@ -252,16 +280,19 @@ fn add_fal_details(text: &mut Text, code: u16, message: Option<&str>) {
     text.en.push_str(&details);
 }
 
-/// NJ and NX only tell that there is an error of a class, in place of the bits.
+/// NJ and NX only tell that there is an error of a class, in place of the bits. Both words
+/// hold the same number, so the class belongs to the code.
 fn summary(fatal: u16, non_fatal: u16) -> impl Iterator<Item = Diagnostic> {
     [
         (
             fatal,
+            "major",
             Severity::Fault,
             Text::new("Ağır hata (major fault)", "Major fault"),
         ),
         (
             non_fatal,
+            "minor",
             Severity::Warning,
             Text::new(
                 "Kısmi veya hafif hata (partial/minor fault)",
@@ -271,9 +302,9 @@ fn summary(fatal: u16, non_fatal: u16) -> impl Iterator<Item = Diagnostic> {
     ]
     .into_iter()
     .filter(|(word, ..)| *word != 0)
-    .map(|(word, severity, text)| Diagnostic {
+    .map(|(word, class, severity, text)| Diagnostic {
         severity,
-        code: format!("{word:04X}"),
+        code: format!("{word:04X}.{class}"),
         text,
     })
 }

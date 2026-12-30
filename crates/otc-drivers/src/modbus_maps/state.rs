@@ -14,10 +14,25 @@ pub struct State {
     pub mode: RunMode,
     pub found: Vec<Diagnostic>,
     pub metrics: Vec<Metric>,
+    /// Codes that nobody could look for this time.
+    pub open: Vec<String>,
 }
 
 impl State {
     pub fn add(&mut self, severity: Severity, code: impl Into<String>, (tr, en): Words) {
+        self.say(severity, code, tr.into(), en.into());
+    }
+
+    /// A finding that needs the name of its register to be understood.
+    pub fn add_titled(&mut self, severity: Severity, code: String, title: Words, (tr, en): Words) {
+        let [tr, en] =
+            [(title.0, tr), (title.1, en)].map(|(title, text)| format!("{title}: {text}"));
+        self.say(severity, code, tr, en);
+    }
+
+    /// A finding with a value in its words. The value does not belong into the code: with
+    /// another one it would pass for another trouble.
+    pub fn say(&mut self, severity: Severity, code: impl Into<String>, tr: String, en: String) {
         self.found.push(Diagnostic {
             severity,
             code: code.into(),
@@ -25,13 +40,8 @@ impl State {
         });
     }
 
-    /// A finding that needs the name of its register to be understood.
-    pub fn add_titled(&mut self, severity: Severity, code: String, title: Words, (tr, en): Words) {
-        self.found.push(Diagnostic {
-            severity,
-            code,
-            text: Text::new(format!("{}: {tr}", title.0), format!("{}: {en}", title.1)),
-        });
+    pub fn leave_open(&mut self, codes: impl IntoIterator<Item = String>) {
+        self.open.extend(codes);
     }
 
     /// One finding for every bit of the table that is 1. `name` gives the vendor's name
@@ -78,8 +88,13 @@ impl State {
         if report.condition == Condition::Unknown {
             report.condition = Condition::Reachable;
         }
-        report
+        report.unjudged(self.open)
     }
+}
+
+/// The codes of a register that names one trouble at a time.
+pub fn values(name: &str, all: impl IntoIterator<Item = u16>) -> Vec<String> {
+    all.into_iter().map(|v| format!("{name} = {v}")).collect()
 }
 
 /// Turns "the device does not offer this" into `None` and keeps real failures.

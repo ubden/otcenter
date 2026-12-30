@@ -269,4 +269,22 @@ async fn values_that_change_while_they_are_read_are_not_used() {
         let r = driver("schneider-m221").fingerprint(&ep).await;
         assert_eq!(r.err().map(|e| e.kind()), kind);
     }
+
+    // The serial number, next to a mode that may well change.
+    let name = "2b0e0101000002010a544d3234314345323454020b30352e30312e31322e3036";
+    let plc = |serial: &str, mode: &str| {
+        let version = "0105060c0105060c";
+        format!("0320101a0701{serial}0000{version}0000000000000000{mode}ffff00000000")
+    };
+    for (again, serial) in [("303a", None), ("3039", Some("12345"))] {
+        let ep = scripted(vec![
+            frame(0, name),
+            frame(1, &plc("3039", "0002")),
+            frame(2, &plc(again, "0001")),
+            frame(3, "8302"),
+        ])
+        .await;
+        let id = driver("schneider-m2x1").identify(&ep).await.unwrap();
+        assert_eq!(id.serial.as_deref(), serial);
+    }
 }

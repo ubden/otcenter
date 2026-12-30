@@ -2,6 +2,7 @@
 
 use std::{
     net::{IpAddr, Ipv4Addr, SocketAddr},
+    sync::Arc,
     time::Duration,
 };
 
@@ -10,13 +11,20 @@ use axum_server::{Handle, tls_rustls::RustlsConfig};
 use otc_store::{StoreError, set_setting, setting};
 use rcgen::{CertificateParams, DnType, KeyPair, date_time_ymd};
 use serde::{Deserialize, Serialize};
-use tokio::{net::UdpSocket, sync::watch};
+use tokio::{
+    net::UdpSocket,
+    sync::{Mutex, watch},
+    task::JoinHandle,
+};
 use ts_rs::TS;
 
 use crate::{App, error::ApiResult, web::Encrypted};
 
 pub const KEY: &str = "network";
 const CERTIFICATE: &str = "certificate";
+/// The largest TLS record we send: its header of 5 bytes and the content, before encryption.
+/// A receiver has to hold a whole record, and the usual 16 KB do not fit into an ESP8266.
+const RECORD: usize = 4096;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -54,9 +62,12 @@ pub struct NetworkState {
     pub addresses: Vec<String>,
 }
 
+type Serving = JoinHandle<Result<(), String>>;
+
 pub struct Network {
     pub changed: watch::Sender<()>,
     pub state: watch::Sender<NetworkState>,
+    inside: Mutex<Option<(SocketAddr, Serving)>>,
 }
 
 impl Default for Network {
@@ -64,6 +75,7 @@ impl Default for Network {
         Self {
             changed: watch::Sender::new(()),
             state: watch::Sender::default(),
+            inside: Mutex::default(),
         }
     }
 }
@@ -110,7 +122,7 @@ pub async fn own_address_towards(host: &str) -> Option<Ipv4Addr> {
     }
 }
 
-async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
+pub async fn certificate(app: &App) -> Result<(Certificate, String), StoreError> {
     kept_certificate(app, CERTIFICATE, "OTCenter").await
 }
 
@@ -214,11 +226,32 @@ pub async fn run(app: App) {
     }
 }
 
+/// The encrypted listener for the virtual devices, which run on this computer. It starts when
+/// one of them needs it, and no other computer can reach it, so trying a virtual board does
+/// not need the network access.
+pub async fn inside(app: &App) -> Option<SocketAddr> {
+    let mut place = app.network.inside.lock().await;
+    if let Some((at, serving)) = &*place
+        && !serving.is_finished()
+    {
+        return Some(*at);
+    }
+    let handle = Handle::new();
+    let at = (Ipv4Addr::LOCALHOST, 0).into();
+    let serving = tokio::spawn(serve(app.clone(), at, handle.clone()));
+    let at = handle.listening().await?;
+    *place = Some((at, serving));
+    Some(at)
+}
+
 async fn serve(app: App, at: SocketAddr, handle: Handle<SocketAddr>) -> Result<(), String> {
     let (cert, key) = certificate(&app).await.map_err(|e| e.to_string())?;
     let tls = RustlsConfig::from_pem(cert.pem.into_bytes(), key.into_bytes())
         .await
         .map_err(|e| e.to_string())?;
+    let mut config = Arc::unwrap_or_clone(tls.get_inner());
+    config.max_fragment_size = Some(RECORD);
+    tls.reload_from_config(Arc::new(config));
     let service = crate::router(app)
         .layer(Extension(Encrypted))
         .into_make_service_with_connect_info::<SocketAddr>();

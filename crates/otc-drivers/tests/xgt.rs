@@ -189,6 +189,9 @@ async fn faults_and_warnings_are_named() {
     assert_eq!(text(7), "High-speed link 2 error");
     assert_eq!(text(8), "P2P 2 error");
 
+    // The header told the error before a flag named it; it has not gone since.
+    assert!(h.leaves_open("PLC info error"));
+
     // The lists of XBC and XBM have neither a fuse nor a battery.
     let (sim, ep) = tcp(XgtPlc::xbc()).await;
     let set = |errors, warnings| {

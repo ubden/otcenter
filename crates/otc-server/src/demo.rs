@@ -2,6 +2,7 @@
 
 mod board;
 mod station;
+mod wireless;
 
 use std::{collections::HashMap, io, net::SocketAddr, sync::Mutex, time::Duration};
 
@@ -22,9 +23,10 @@ use otc_sim::{
     vnc::{PanelOptions, VncSim},
 };
 use otc_store::{
-    Area, DeviceInput, Placement, ProgramWay, ScreenInput, Way, areas, create_area, create_device,
-    devices, place_devices, replace_driver, replace_model, set_area_plan, set_device_secret,
-    set_port, set_program_port, set_screen, set_setting, setting,
+    Area, DataWayInput, DeviceInput, Placement, ProgramWay, ScreenInput, Way, areas, create_area,
+    create_device, devices, place_devices, replace_driver, replace_model, set_area_plan,
+    set_data_port, set_data_way, set_device_secret, set_port, set_program_port, set_screen,
+    set_setting, setting,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -84,6 +86,8 @@ pub enum DemoAction {
     Connect,
     /// Changes the program the way an engineering tool would, without telling OTCenter.
     EditProgram,
+    /// As if somebody had changed a value at the panel.
+    EditRecipe,
     Protect,
     Unprotect,
     /// The board has no room for a new program.
@@ -131,6 +135,7 @@ const PI_ACCOUNT: (&str, &str) = ("otcenter", "sim-raspberry");
 const FLOWS_ACCOUNT: (&str, &str) = ("izleme", "demo");
 const CPU_ACCOUNT: (&str, &str) = ("izleme", "sim-s7-1500");
 const FILES_ACCOUNT: (&str, &str) = ("otc-oku", "sim-m241");
+const DATA_ACCOUNT: (&str, &str) = ("uploadhis", "sim-dop100");
 /// Setting with the certificate of the virtual controllers that have one.
 const CPU_CERTIFICATE: &str = "demo_certificate";
 const NODE_NAME: &str = "dolum-1";
@@ -139,7 +144,7 @@ const SWITCH_NAME: &str = "pompa";
 /// Stands for the memory card of the virtual panel.
 const TRIAL_CARD: &str = "Deneme kartı (Dolum paneli)";
 
-const PLANT: [Spec; 20] = [
+const PLANT: [Spec; 26] = [
     Spec {
         host: "127.77.0.11",
         kind: "s7",
@@ -218,7 +223,7 @@ const PLANT: [Spec; 20] = [
         tag: "ESP-401",
         area: 3,
         at: (200.0, 200.0),
-        plan: (930.0, 480.0),
+        plan: (1000.0, 450.0),
     },
     Spec {
         host: "127.77.0.42",
@@ -228,7 +233,7 @@ const PLANT: [Spec; 20] = [
         tag: "ESP-402",
         area: 3,
         at: (520.0, 200.0),
-        plan: (380.0, 1010.0),
+        plan: (400.0, 990.0),
     },
     Spec {
         host: "127.77.0.43",
@@ -288,7 +293,7 @@ const PLANT: [Spec; 20] = [
         tag: "PLC-205",
         area: 1,
         at: (200.0, 440.0),
-        plan: (1600.0, 200.0),
+        plan: (1740.0, 280.0),
     },
     Spec {
         host: "127.77.0.26",
@@ -318,7 +323,7 @@ const PLANT: [Spec; 20] = [
         tag: "PLC-304",
         area: 2,
         at: (1160.0, 200.0),
-        plan: (560.0, 1180.0),
+        plan: (600.0, 1190.0),
     },
     Spec {
         host: "127.77.0.27",
@@ -340,7 +345,79 @@ const PLANT: [Spec; 20] = [
         at: (200.0, 440.0),
         plan: (200.0, 800.0),
     },
+    Spec {
+        host: "127.77.0.45",
+        kind: wireless::INSTALLATION,
+        model: "zigbee2mqtt.bridge.runtime",
+        name: "Zigbee ağı",
+        tag: "ZB-405",
+        area: 3,
+        at: (200.0, 440.0),
+        plan: (950.0, 1150.0),
+    },
+    Spec {
+        host: "127.77.0.45",
+        kind: wireless::SENSOR,
+        model: "aqara.sensor.wsdcgq11lm",
+        name: wireless::COLD_STORE,
+        tag: "TT-208",
+        area: 1,
+        at: (1160.0, 440.0),
+        plan: (1560.0, 1180.0),
+    },
+    Spec {
+        host: "127.77.0.45",
+        kind: wireless::SENSOR,
+        model: "aqara.sensor.mccgq11lm",
+        name: wireless::CABINET_DOOR,
+        tag: "ZS-306",
+        area: 2,
+        at: (520.0, 440.0),
+        plan: (770.0, 910.0),
+    },
+    Spec {
+        host: "127.77.0.45",
+        kind: wireless::SENSOR,
+        model: "sonoff.zigbee-sensor.snzb-05p",
+        name: wireless::LEAK,
+        tag: "LS-307",
+        area: 2,
+        at: (840.0, 440.0),
+        plan: (820.0, 980.0),
+    },
+    Spec {
+        host: "127.77.0.45",
+        kind: wireless::SENSOR,
+        model: "nous.zigbee-plug.a1z",
+        name: wireless::PLUG,
+        tag: "PW-209",
+        area: 1,
+        at: (200.0, 680.0),
+        plan: (1510.0, 430.0),
+    },
+    Spec {
+        host: "127.77.0.28",
+        kind: DATA_PANEL,
+        model: "delta.dop-107.dop-107eg",
+        name: "Şurup paneli",
+        tag: "HMI-210",
+        area: 1,
+        at: (520.0, 680.0),
+        plan: (1880.0, 1180.0),
+    },
 ];
+
+/// A panel that answers a ping and hands out its recipes and logs over FTP.
+const DATA_PANEL: &str = "data-panel";
+
+impl Spec {
+    fn driver(&self) -> &'static str {
+        match self.kind {
+            DATA_PANEL => "ping",
+            kind => kind,
+        }
+    }
+}
 
 /// The driver of the controller that hands out its program as files, over another protocol.
 const FILES_BESIDE: &str = "schneider-m2x1";
@@ -358,6 +435,8 @@ fn options(spec: &Spec, certificate: &str) -> Vec<(String, String)> {
         "otc-node" => of(&[("device", NODE_NAME)]),
         "tasmota-mqtt" => of(&[("device", SWITCH_NAME)]),
         "siemens-web" => of(&[("tls_sha256", certificate)]),
+        wireless::INSTALLATION => of(&[("backup", "on")]),
+        wireless::SENSOR => of(&[("device", wireless::address(spec.name))]),
         "raspberry" => of(&[
             ("host_key", &Raspberry::new(RaspberryModel::Pi4).host_key()),
             ("folders", PROGRAM_FOLDER),
@@ -438,6 +517,10 @@ async fn launch(
     }
     if spec.kind == FILES_BESIDE {
         let (station, port) = station::with_files(spec, &certificate.pem, key).await?;
+        return Ok((Unit::Station(Box::new(station)), port));
+    }
+    if spec.kind == DATA_PANEL {
+        let (station, port) = station::data_panel(spec).await?;
         return Ok((Unit::Station(Box::new(station)), port));
     }
     let broker = || first(spec.host, 1883, |a| MqttBroker::start(a, Rules::default()));
@@ -525,6 +608,8 @@ struct Started {
     ports: HashMap<&'static str, u16>,
     /// Where a program comes over a second protocol.
     program_ports: HashMap<&'static str, u16>,
+    /// Where a panel hands out its files.
+    data_ports: HashMap<&'static str, u16>,
     certificate: String,
 }
 
@@ -532,7 +617,9 @@ struct Started {
 async fn start(app: &App) -> ApiResult<Started> {
     let papers = kept_certificate(app, CPU_CERTIFICATE, "PLC-203").await?;
     let (mut ports, mut program_ports) = (HashMap::new(), HashMap::new());
-    for spec in &PLANT {
+    let mut data_ports = HashMap::new();
+    // What stands behind the wireless installation is started with it.
+    for spec in PLANT.iter().filter(|s| s.kind != wireless::SENSOR) {
         match launch(spec, &papers).await {
             Ok((unit, port)) => {
                 if let Unit::Station(station) = &unit
@@ -540,8 +627,12 @@ async fn start(app: &App) -> ApiResult<Started> {
                 {
                     program_ports.insert(spec.host, port);
                 }
+
                 app.demo.0.lock().unwrap().insert(spec.host.into(), unit);
-                ports.insert(spec.host, port);
+                match spec.kind {
+                    DATA_PANEL => data_ports.insert(spec.host, port),
+                    _ => ports.insert(spec.host, port),
+                };
             }
             Err(e) => tracing::warn!("virtual device {} did not start: {e}", spec.name),
         }
@@ -552,6 +643,7 @@ async fn start(app: &App) -> ApiResult<Started> {
     Ok(Started {
         ports,
         program_ports,
+        data_ports,
         certificate: papers.0.fingerprint,
     })
 }
@@ -585,6 +677,7 @@ pub async fn resume(app: &App) {
 /// The virtual devices may stand on other ports than at the last start.
 async fn follow(app: &App, started: &Started) -> ApiResult<()> {
     let (ports, program_ports) = (started.ports.clone(), started.program_ports.clone());
+    let data_ports = started.data_ports.clone();
     app.db
         .run(move |c| {
             for (host, port) in ports {
@@ -592,6 +685,9 @@ async fn follow(app: &App, started: &Started) -> ApiResult<()> {
             }
             for (host, port) in program_ports {
                 set_program_port(c, host, port)?;
+            }
+            for (host, port) in data_ports {
+                set_data_port(c, host, port)?;
             }
             Ok(())
         })
@@ -610,7 +706,7 @@ async fn renew(app: &App) -> ApiResult<()> {
         .run(move |c| {
             for spec in drawn {
                 replace_model(c, spec.host, PLAIN_MODEL, spec.model)?;
-                replace_driver(c, spec.host, PLAIN_DRIVER, spec.kind)?;
+                replace_driver(c, spec.host, PLAIN_DRIVER, spec.driver())?;
             }
             Ok(())
         })
@@ -718,6 +814,7 @@ pub async fn install(app: &App) -> ApiResult<()> {
 async fn create(app: &App, started: &Started, from: usize, plan: Option<String>) -> ApiResult<()> {
     let (ports, certificate) = (started.ports.clone(), started.certificate.clone());
     let program_ports = started.program_ports.clone();
+    let data_ports = started.data_ports.clone();
     let known: Vec<_> = PLANT[from..]
         .iter()
         .map(|s| {
@@ -736,6 +833,7 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
             };
             let mut spots = vec![];
             let mut panels = vec![];
+            let mut data_panels = vec![];
             let existing = areas(&tx)?;
             let mut places: Vec<Area> = vec![];
             for name in AREAS {
@@ -765,13 +863,13 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
                         name: spec.name.into(),
                         asset_tag: spec.tag.into(),
                         note: String::new(),
-                        driver: Some(spec.kind.into()),
+                        driver: Some(spec.driver().into()),
                         host: spec.host.into(),
                         port: ports
                             .get(spec.host)
                             .copied()
-                            .filter(|_| spec.kind != "ping"),
-                        options: match spec.kind {
+                            .filter(|_| spec.driver() != "ping"),
+                        options: match spec.driver() {
                             "modbus" | "ping" => Default::default(),
                             _ => defaults
                                 .into_iter()
@@ -793,6 +891,9 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
                 }
                 if spec.kind == "ping" {
                     panels.push((d.id.clone(), ports.get(spec.host).copied()));
+                }
+                if spec.kind == DATA_PANEL {
+                    data_panels.push((d.id.clone(), data_ports.get(spec.host).copied()));
                 }
                 for (area_id, (x, y)) in [(&places[spec.area].id, spec.at), (&plant.id, spec.plan)]
                 {
@@ -822,6 +923,17 @@ async fn create(app: &App, started: &Started, from: usize, plan: Option<String>)
                     control_password: None,
                 };
                 set_screen(c, &vault, &id, &screen)?;
+            }
+            for (id, port) in data_panels {
+                let way = DataWayInput {
+                    port,
+                    options: [("panel".to_owned(), "dop100".to_owned())].into(),
+                    username: DATA_ACCOUNT.0.into(),
+                    password: Some(DATA_ACCOUNT.1.into()),
+                    every_hours: 1,
+                    ..DataWayInput::usual("hmi-ftp")
+                };
+                set_data_way(c, &vault, &id, &way)?;
             }
             Ok(())
         })

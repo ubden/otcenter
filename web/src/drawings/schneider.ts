@@ -249,37 +249,80 @@ const zelio: Template = ({ w, h, model, lamps, param }) => {
 
 const CREAM = '#D6D5CC'
 
+/** Lid of a Twido base, opened: potentiometers and the round serial ports behind it. */
+const twidoPort = (cx: number, cy: number, name: string, r = 5.2) =>
+  miniDin(cx, cy, r) + label(cx, cy + r + 2.6, name, { size: 1.8, anchor: 'middle', color: INK })
+
 function twidoModular({ w, h, lamps, param }: Scene) {
   const io = param('io', 20)
   const di = Math.round(io * 0.6)
-  const strip = (y: number, count: number) =>
-    group(w - 2, y, terminals(0, 0, count, { pitch: 3.5, height: 7.5, color: '#3A3E41' }), 90)
-  return (
-    housing(0, 0, w, h, CREAM, 1.5) +
-    box(2, 2, w - 4, 15, { fill: '#5B6166', r: 0.8 }) +
-    lampGrid(4.4, 4.8, ['PWR', 'RUN', 'ERR', 'STAT'], lamps, { cols: 2, dx: 9.4, dy: 3.4, size: 1.7 }) +
-    each(io, (i) => {
-      const out = i >= di
-      const k = out ? i - di : i
-      return led(4.4 + k * 2.3, out ? 14.6 : 11.8, false, 'green', {
-        w: 1.2,
+  const he10 = param<string>('terminals', 'he10') === 'he10'
+  const blocks = param('blocks', 1)
+  const left = w > 40 ? 20 : 18.4
+  const rx = left + 1
+  const rw = w - rx - 2.4
+  const per = w > 40 ? 12 : 8
+  const pitch = (rw - 3.6) / Math.max(per - 1, 1)
+  const lampRow = (y: number, side: 'in' | 'out', count: number) =>
+    each(count, (i) =>
+      led(rx + 1.8 + (i % per) * pitch, y + Math.floor(i / per) * 2.3, false, 'green', {
+        w: 0.9,
         h: 1.2,
         off: LENS,
-        io: [out ? 'out' : 'in', k],
-      })
+        io: [side, i],
+      }),
+    )
+  const top = 27
+  const long = h - top - 4
+  const slot = rw / blocks
+  return (
+    housing(0, 0, w, h, CREAM, 1.5) +
+    label(2.6, 6, 'Twido', { size: 3.6, weight: 700, color: DARK_INK, max: left - 4 }) +
+    recess(1.8, 8.4, left - 2, h - 11, '#4B5054', 0.8) +
+    dial(6, 13.4, 2.1, -50, '#F2F1EA') +
+    box(10.4, 11.4, 6, 4, { fill: '#E3E2DA', r: 0.4, stroke: '#000000', sw: 0.2 }) +
+    label(13.4, 18.4, 'AI', { size: 1.7, color: INK, anchor: 'middle' }) +
+    twidoPort(left / 2 + 0.8, 26.6, 'PORT 1') +
+    each(2, (i) => cover(3, 38 + i * 15.4, left - 4.4, 14, '#E3E2DA', 0.8)) +
+    label(left / 2 + 0.8, 71.8, '24 V DC', { size: 1.7, color: INK, anchor: 'middle' }) +
+    terminals(left / 2 + 0.8 - 6.6, 73, 3, { pitch: 4.4, height: 9, color: '#3A3E41' }) +
+    box(rx, 2.6, rw, 21, { fill: '#5B6166', r: 0.8 }) +
+    lampGrid(rx + 1.8, 5, ['PWR', 'RUN', 'ERR', 'STAT'], lamps, { cols: 2, dx: rw / 2 - 0.4, dy: 3.2, size: 1.7 }) +
+    label(rx + 1.2, 12, 'IN', { size: 1.5, color: INK }) +
+    lampRow(13.6, 'in', di) +
+    label(rx + 1.2, 19, 'OUT', { size: 1.5, color: INK }) +
+    lampRow(20.4, 'out', io - di) +
+    each(blocks, (b) => {
+      const x = rx + b * slot
+      if (!he10)
+        return group(
+          x + slot - 0.6,
+          top,
+          terminals(0, 0, 13, { pitch: long / 13, height: slot - 1.2, color: '#3A3E41' }),
+          90,
+        )
+      const cx = x + slot / 2
+      return (
+        box(cx - 4.4, top, 8.8, long, { fill: '#B9BCBE', r: 0.6, stroke: '#000000', sw: 0.25 }) +
+        box(cx - 3.2, top + 5, 6.4, long - 10, { fill: '#1A1D1F', r: 0.3 }) +
+        each(26, (i) =>
+          box(cx - 1.9 + (i % 2) * 2.7, top + 7 + Math.floor(i / 2) * ((long - 15) / 12), 1.1, 1.1, {
+            fill: '#C9A24A',
+          }),
+        ) +
+        each(2, (i) => box(cx - 2.6, top + 0.8 + i * (long - 4.2), 5.2, 2.6, { fill: '#5A5F63', r: 0.5 }))
+      )
     }) +
-    label(3.4, 21.6, 'Twido', { size: 3.6, weight: 700, color: DARK_INK, max: 18 }) +
-    cover(3, 24, w - 15.5, 26, '#E3E2DA', 1) +
-    line(5, 27, w - 15, 27, '#8A897F', 0.4) +
-    vents(6, 40, w - 21.5, 7, 4, { color: '#5C5B54' }) +
-    dial(6.6, 55.4, 2.2, -50, '#F2F1EA') +
-    miniDin((w - 9.5) / 2 + 0.6, 63.4, 5.2) +
-    label((w - 9.5) / 2 + 0.6, 71, 'PORT 1', { size: 1.8, anchor: 'middle', color: DARK_INK }) +
-    strip(20.4, 10) +
-    strip(56.6, 8) +
-    terminals(3, h - 14, 3, { pitch: 5, height: 9, color: '#3A3E41', names: ['24V', '0V', '⏚'], nameColor: DARK_INK }) +
-    box(w - 1.6, 32, 1.6, 20, { fill: '#B4B3A9', stroke: '#000000', sw: 0.2 })
+    box(w - 1.4, 32, 1.4, 20, { fill: '#B4B3A9', stroke: '#000000', sw: 0.2 })
   )
+}
+
+/** Output side of the compact bases by number of points; the 40-point types start with two transistor outputs. */
+const TWIDO_OUTPUTS: Record<number, string> = {
+  10: 'COM0 0 1 2 COM1 3',
+  16: 'COM0 0 1 2 3 COM1 4 5 COM2 6',
+  24: 'COM0 0 1 2 3 COM1 4 5 6 7 COM2 8 COM3 9',
+  40: 'V0+ V0- 0 V1+ V1- 1 COM2 2 3 4 5 COM3 6 7 8 9 COM4 10 11 12 13 COM5 14 COM6 15',
 }
 
 const twido: Template = (s) => {
@@ -291,12 +334,24 @@ const twido: Template = (s) => {
   const eth = portCount(model, 'ethernet') > 0
   const flap = h * 0.185
   const perRow = io > 24 ? 12 : Math.max(di, 8)
-  const pitch = 2.9
-  const pw = Math.max(perRow * pitch + 9, 38)
+  const pitch = 2.6
+  const pw = Math.max(perRow * pitch + 9, 33)
   const px = w - pw - 4
+  const lid = 23
+  const py = flap + 6
   const rows = Math.ceil(di / perRow)
-  const names = (up: boolean, i: number) =>
-    i < 3 ? (up ? ['+', '−', 'C'] : ['L', 'N', '⏚'])[i]! : i - 3 < (up ? di : dq) ? String(i - 3) : ''
+  // The order is that of the wiring diagrams in the hardware guide.
+  const inputs = Array.from({ length: di }, (_, i) => String(i))
+  const upper = [
+    '+24V',
+    '0V',
+    ...(io > 24 ? ['COM0', ...inputs.slice(0, 12), 'COM1', ...inputs.slice(12)] : ['COM', ...inputs]),
+  ]
+  const lower = [
+    ...(model.supply?.includes('AC') === false ? ['+24V', '0V', '⏚'] : ['L', 'N', '⏚']),
+    ...(TWIDO_OUTPUTS[io]?.split(' ') ?? []),
+  ]
+  const names = (up: boolean, i: number) => (up ? upper : lower)[i] ?? ''
   const terminalFlap = (y: number, up: boolean) => {
     const count = Math.floor((w - 10) / 5)
     const x0 = (w - count * 5) / 2
@@ -308,54 +363,53 @@ const twido: Template = (s) => {
           size: 1.9,
           color: '#5C5B54',
           anchor: 'middle',
+          max: 4.5,
         }),
       ) +
       box(w / 2 - 5, up ? y + 4.6 : y + flap - 5.6, 10, 1.1, { fill: '#8A897F', r: 0.5, opacity: 0.6 })
     )
   }
-  return (
-    railClip(w * 0.3, -1.6, 7) +
-    housing(0, 0, w, h, CREAM, 2) +
-    terminalFlap(1, true) +
-    terminalFlap(h - flap - 1, false) +
-    label(5, flap + 7.4, 'Twido', { size: 5, weight: 700, color: DARK_INK }) +
-    label(5, flap + 11.2, model.order_code ?? '', { size: 2.3, color: '#5C5B54', max: px - 9 }) +
-    box(px, flap + 3.6, pw, 26, { fill: '#5B6166', r: 1.2, stroke: '#0B0F12', sw: 0.25 }) +
-    lampGrid(px + 3, flap + 7, ['PWR', 'RUN', 'ERR', 'STAT'], lamps, { cols: 4, dx: (pw - 3) / 4, dy: 4 }) +
-    each(rows, (r) =>
-      each(Math.min(perRow, di - r * perRow), (i) =>
-        led(px + 8 + i * pitch, flap + 12.4 + r * 3, false, 'green', {
-          w: 1.4,
-          h: 1.4,
-          off: LENS,
-          io: ['in', r * perRow + i],
-        }),
-      ),
-    ) +
-    label(px + 2, flap + 13.1, 'IN', { size: 1.8, color: INK }) +
-    each(dq, (i) =>
-      led(px + 8 + (i % perRow) * pitch, flap + 21 + Math.floor(i / perRow) * 3, false, 'green', {
+  const status = ['PWR', 'RUN', 'ERR', 'STAT', ...(io > 24 ? ['BAT'] : []), ...(eth ? ['LAN ACT', 'LAN ST'] : [])]
+  const first = py + (io > 24 ? 12.4 : 8.4)
+  const dots = (count: number, y: number, side: 'in' | 'out') =>
+    each(count, (i) =>
+      led(px + 8 + (i % perRow) * pitch, y + Math.floor(i / perRow) * 2.8, false, 'green', {
         w: 1.4,
         h: 1.4,
         off: LENS,
-        io: ['out', i],
+        io: [side, i],
       }),
+    )
+  return (
+    railClip(w * 0.3, h - 0.6, 7) +
+    housing(0, 0, w, h, CREAM, 2) +
+    terminalFlap(1, true) +
+    terminalFlap(h - flap - 1, false) +
+    box(1.6, flap + 1.4, w - 3.2, 3.2, { fill: '#3A3E41', r: 0.4 }) +
+    label(w - 4, flap + 3.8, 'Twido', { size: 2.5, weight: 700, color: INK, anchor: 'end' }) +
+    recess(3, py, lid, h - 2 * flap - 8, '#4B5054', 0.8) +
+    twidoPort(3 + lid / 2, py + 7, 'PORT 1') +
+    each(io > 16 ? 2 : 1, (i) =>
+      dial(3 + lid / 2 + (io > 16 ? i * 8 - 4 : 0), py + 20.4, 2.4, i ? 40 : -50, '#F2F1EA'),
     ) +
-    label(px + 2, flap + 21.7, 'OUT', { size: 1.8, color: INK, max: 4.4 }) +
-    miniDin(11.5, h - flap - 10, 5.6) +
-    each(io > 16 ? 2 : 1, (i) => dial(23 + i * 7, h - flap - 7, 2.4, i ? 40 : -50, '#F2F1EA')) +
-    label(20.6, h - flap - 11, 'PORT 1', { size: 1.9, color: DARK_INK }) +
-    (eth
-      ? rj45(38, h - flap - 17, { link: lamps.link }) +
-        label(38, h - flap - 18.4, 'RJ45', { size: 1.9, color: DARK_INK }) +
-        lampGrid(56, h - flap - 13.6, ['LAN ST', 'L ACT'], lamps, { cols: 1, dx: 14, dy: 4.6, color: DARK_INK }) +
-        cover(w * 0.47, flap + 4, 26, 26, '#E3E2DA', 1) +
-        disc(w * 0.47 + 13, flap + 17, 8.6, { fill: '#C9C8BE', stroke: '#8A897F', sw: 0.4 }) +
-        box(w * 0.47 + 7, flap + 16.3, 12, 1.4, { fill: '#8A897F', r: 0.4 })
+    (io > 10
+      ? disc(3 + lid / 2, py + 33, 6.6, { fill: '#8D9498', stroke: '#000000', sw: 0.25 }) +
+        disc(3 + lid / 2, py + 33, 5.4, { fill: '#E3E2DA', stroke: '#8A897F', sw: 0.3 }) +
+        label(3 + lid / 2, py + 33.8, 'PORT 2', { size: 1.8, anchor: 'middle', color: DARK_INK })
       : '') +
-    cover(px, flap + 32, pw, h - 2 * flap - 35, '#E3E2DA', 1) +
-    box(px + pw / 2 - 6, flap + 33.4, 12, 1.1, { fill: '#8A897F', r: 0.5, opacity: 0.6 }) +
-    vents(px + 5, h - flap - 11.4, pw - 10, 5.4, 3, { color: '#5C5B54' })
+    cover(4.4 + lid, py, px - lid - 6.4, h - 2 * flap - 8, '#E3E2DA', 0.8) +
+    box(px, py, pw, first - py + 6 + (rows + Math.ceil(dq / perRow)) * 2.8, {
+      fill: '#33383C',
+      r: 1,
+      stroke: '#0B0F12',
+      sw: 0.25,
+    }) +
+    lampGrid(px + 3, py + 3, status, lamps, { cols: 4, dx: (pw - 3) / 4, dy: 4, size: 1.7 }) +
+    label(px + 1.6, first + 0.7, 'IN', { size: 1.7, color: INK }) +
+    dots(di, first, 'in') +
+    label(px + 1.6, first + rows * 2.8 + 4, 'OUT', { size: 1.7, color: INK, max: 4.4 }) +
+    dots(dq, first + rows * 2.8 + 3.3, 'out') +
+    label(px, h - flap - 5, model.order_code ?? '', { size: 2.3, color: '#5C5B54', max: pw })
   )
 }
 
@@ -478,7 +532,7 @@ const m221: Template = (s) => {
   const cols = w > 140 ? 8 : 4
   const pitch = Math.min(4, (pw - 14) / di)
   const cartX = w - 4 - carts * 34.6
-  const textX = eth ? 38 : 25
+  const textX = 38
   return (
     railClip(w * 0.25, -1.6, 7) +
     housing(0, 0, w, h, MODICON, 2) +
@@ -494,7 +548,8 @@ const m221: Template = (s) => {
     ioRow(px + 10, w > 140 ? 39 : 40, io - di, 'OUT', pitch) +
     label(4, 55.6, 'SL1', { size: 2, color: INK }) +
     rj45(4, 56.8, { shell: '#4C5155' }) +
-    (eth ? label(20, 55.6, 'ETH', { size: 2, color: INK }) + rj45(20, 56.8, { link: lamps.link }) : '') +
+    label(20, 55.6, eth ? 'ETH' : 'SL2', { size: 2, color: INK }) +
+    rj45(20, 56.8, eth ? { link: lamps.link } : { shell: '#4C5155' }) +
     nameplate(textX, 56.6, 'M221', model.name, cartX - textX - 2) +
     label(textX, 67.6, 'Modicon', { size: 2.4, color: DIM, max: cartX - textX - 2 }) +
     each(carts, (i) => cartridge(cartX + i * 34.6 + 0.8, 47, 33, 24, i + 1)) +
@@ -646,82 +701,114 @@ const m262: Template = ({ w, h, model, lamps, param }) => {
   )
 }
 
+/** Lamps of the M340 in the places of the manual: column and row. */
+const M340_LAMPS: Record<string, [number, number]> = {
+  RUN: [0, 0],
+  ERR: [1, 0],
+  'I/O': [2, 0],
+  'CAN RUN': [0, 1],
+  'CAN ERR': [1.5, 1],
+  'SER COM': [0, 2],
+  'CARD ERR': [1.5, 2],
+  'ETH ACT': [0, 3],
+  'ETH STS': [1.5, 3],
+  'ETH 100': [1.5, 4],
+}
+
 const m340: Template = ({ w, h, model, lamps, param }) => {
   const leds = param<string[]>('leds', ['RUN', 'ERR', 'I/O'])
   const can = portCount(model, 'can') > 0
   const eth = portCount(model, 'ethernet') > 0
   const serial = portCount(model, 'rs485') > 0
-  const x = (w - 14) / 2
-  const socket = (y: number, name: string, shell: string, link: boolean) =>
-    box(x - 1.3, y - 1.3, 16.6, 14.6, { fill: shell, r: 0.8, stroke: '#000000', sw: 0.25 }) +
+  const x = 14.4
+  // The ring around a socket tells the ports apart: black for serial, green for Ethernet.
+  const socket = (y: number, name: string, ring: string, link: boolean) =>
+    box(x - 1.3, y - 1.3, 16.6, 14.6, { fill: ring, r: 0.8, stroke: '#000000', sw: 0.25 }) +
     rj45(x, y, { link }) +
-    label(x - 2.4, y + 6, name, { size: 1.9, color: INK, anchor: 'middle', rotate: -90 })
+    label(x + 7, y - 2, name, { size: 1.9, color: INK, anchor: 'middle' })
+  const net = (y: number) => socket(y, 'ETHERNET', '#2FA84A', lamps.link)
+  const bus = (y: number) => socket(y, 'SERIAL', '#121516', false)
   return (
     housing(0, 0, w, h, '#45494C', 1.2) +
     box(1.4, 1.2, w - 2.8, 5, { fill: '#2B2E30', r: 0.5 }) +
     label(w / 2, 4.8, model.name, { size: 2.9, color: '#FFFFFF', anchor: 'middle', weight: 600, max: w - 5 }) +
-    recess(1.8, 7.4, w - 3.6, 14.4, '#121516') +
-    lampGrid(3.5, 10.4, leds, lamps, { cols: 3, dx: 9.7, dy: 4.4, size: 1.8 }) +
-    usb((w - 7.8) / 2, 25, 'mini') +
-    label(w / 2 + 5, 28, 'USB', { size: 1.9, color: INK }) +
-    (serial ? socket(34.6, 'SER', '#121516', false) : '') +
-    (eth ? socket(serial ? 53.6 : 34.6, 'ETH', '#2FA84A', lamps.link) : '') +
+    recess(1.8, 7.2, w - 3.6, 17, '#121516') +
+    leds
+      .map((name) => {
+        const [col, row] = M340_LAMPS[name] ?? [0, 0]
+        return lampGrid(3.6 + col * 9.7, 9.4 + row * 3.2, [name], lamps, {
+          cols: 1,
+          dx: col % 1 || !col ? 12 : 9.6,
+          dy: 1,
+          size: 1.7,
+        })
+      })
+      .join('') +
+    // Memory card door on the left, with the round lamp and grip on top.
+    cover(2.6, 27, 8, 33, '#5A5F63', 0.8) +
+    disc(6.6, 31.6, 2.4, { fill: '#2B2E30', stroke: '#000000', sw: 0.2 }) +
+    label(7.4, 50, 'CARD', { size: 2, color: INK, anchor: 'middle', rotate: -90 }) +
+    box(4.4, 57.4, 4.4, 1.4, { fill: '#2B2E30', r: 0.4 }) +
+    usb(17.6, 27, 'mini') +
+    label(27, 30, 'USB', { size: 1.7, color: INK, max: 4.4 }) +
+    (eth ? net(39) : serial && can ? bus(39) : '') +
     (can
-      ? dsub((w - 11.7) / 2, 51.4, 9, { vertical: true, length: 29, male: true }) +
-        label((w - 11.7) / 2 - 1.6, 66, 'CANopen', { size: 1.9, color: INK, anchor: 'middle', rotate: -90 })
-      : eth
-        ? ''
-        : box(5, 53, w - 10, 16, { fill: '#3B3F42', r: 0.8 })) +
-    cover(3.4, 82, w - 6.8, 11.4, '#5A5F63', 0.8) +
-    box(w / 2 - 5, 90.6, 10, 1.4, { fill: '#2B2E30', r: 0.5 }) +
-    label(w / 2, 87.4, 'CARD', { size: 2, color: INK, anchor: 'middle' }) +
+      ? dsub(15.6, 63, 9, { vertical: true, length: 29, male: true }) +
+        label(11.4, 77.5, 'CANopen', { size: 1.9, color: INK, anchor: 'middle', rotate: -90 })
+      : serial
+        ? bus(72)
+        : '') +
+    box(2.6, 64, 5, 26, { fill: '#3B3F42', r: 0.5 }) +
     screw(w / 2, h - 3.2, 1.9)
   )
 }
 
 const m580: Template = ({ w, h, model, lamps, param }) => {
-  const variant = param<string>('variant', 'standard')
-  const leds = param<string[]>('leds', ['RUN', 'ERR', 'I/O', 'ETH MS', 'ETH NS'])
-  const door = variant === 'safety' ? SAFETY : '#777B7F'
-  const hot = variant === 'redundant'
-  const x = 9
-  const rx = w * 0.5
-  const rw = w - rx - 3.5
+  const leds = param<string[]>('leds', ['RUN', 'ERR', 'I/O', 'DL', 'BACKUP', 'ETH MS', 'ETH NS'])
+  const safety = param('safety', param<string>('variant', 'standard') === 'safety')
+  const hot = param<string>('variant', 'standard') === 'redundant'
+  const x = 41
   const socket = (y: number, name: string) =>
     box(x - 1.2, y - 1.2, 17.4, 15.4, { fill: '#2FA84A', r: 0.8, stroke: '#000000', sw: 0.25 }) +
     rj45(x, y, { w: 15, h: 13, link: lamps.link }) +
-    label(x - 2.6, y + 6.5, name, { size: 1.9, color: INK, anchor: 'middle', rotate: -90, max: 15 })
-  const doorEnd = hot ? h * 0.6 : h * 0.7
+    label(x - 2.6, y + 6.5, name, { size: 1.9, color: INK, anchor: 'middle', rotate: -90, max: 14 })
+  const lw = 29
   return (
-    housing(0, 0, w, h, '#5F6367', 1.6) +
+    housing(0, 0, w, h, safety ? '#8E1F28' : '#5F6367', 1.6) +
     box(2, 1.8, w - 4, 6.4, { fill: '#2B2E30', r: 0.6 }) +
     label(4, 6.3, model.name, { size: 3.6, color: '#FFFFFF', weight: 600, max: w * 0.55 }) +
     label(w - 4, 6.2, 'M580', { size: 2.8, color: DIM, anchor: 'end' }) +
-    recess(3, 10.4, w - 6, 21.6, '#121516') +
-    lampGrid(6.4, 14.4, leds, lamps, { cols: 3, dx: (w - 9) / 3, dy: 4.7, size: 2.1 }) +
-    seam(rx - 2, 34, rx - 2, h - 5) +
-    usb(x + 3.6, 37, 'mini') +
-    label(x - 2.6, 39.4, 'USB', { size: 1.9, color: INK, anchor: 'middle', rotate: -90 }) +
-    socket(47, 'SERVICE') +
-    socket(67, 'DEVICE 1') +
-    socket(84.6, 'DEVICE 2') +
-    cover(3.5, h - 28, rx - 9, 22, '#6C7074', 0.8) +
-    codeLabel(6, h - 25, 9) +
-    cover(rx, 35, rw, doorEnd - 35, door, 1) +
-    box(rx + 2.5, 38, rw - 5, 13, { fill: '#E4E6E7', r: 0.5 }) +
-    each(3, (i) => line(rx + 4, 41.4 + i * 3.2, rx + rw - 4 - i * 3, 41.4 + i * 3.2, '#8D9498', 0.5)) +
-    (variant === 'safety'
-      ? label(rx + rw / 2, 62, 'SAFETY', { size: 3.6, color: '#FFFFFF', anchor: 'middle', weight: 700, max: rw - 5 })
-      : '') +
-    vents(rx + 5, doorEnd - 11, rw - 10, 8, 4) +
+    codeLabel(4, 11, 10) +
+    recess(19.4, 10, w - 22.4, 22.4, '#121516') +
+    lampGrid(21.2, 12.8, leds, lamps, { cols: 3, dx: 14, dy: 4.2, size: 1.5 }) +
+    box(3, 34.6, w - 6, 5, { fill: '#E4E6E7', r: 0.5 }) +
+    label(4.6, 38, 'MAC', { size: 1.9, color: DARK_INK }) +
+    label(w / 2, 38, 'IP ADDRESS', { size: 1.9, color: DARK_INK }) +
+    // Door of the memory card, over the whole left side.
+    cover(3, 42, lw, h - 50, safety ? SAFETY : '#777B7F', 1.4) +
+    box(3 + lw / 2 - 6, 46, 12, 2, { fill: '#2B2E30', r: 0.8 }) +
+    label(3 + lw / 2, 62, safety ? 'M580S' : 'M580', {
+      size: 5,
+      color: '#FFFFFF',
+      anchor: 'middle',
+      weight: 700,
+      max: lw - 6,
+    }) +
+    label(3 + lw / 2, h - 22, 'SD', { size: 2.6, color: INK, anchor: 'middle', weight: 600 }) +
+    vents(7, h - 18, lw - 8, 8, 4) +
+    seam(35, 42, 35, h - 6) +
+    usb(x + 3.6, 43, 'mini') +
+    label(x + 1.6, 46, 'USB', { size: 1.8, color: INK, anchor: 'end' }) +
+    socket(51.4, 'SERVICE') +
+    socket(70.4, 'DEVICE') +
+    socket(86.4, 'NETWORK') +
     (hot
-      ? recess(rx, doorEnd + 3, rw, 14, PIT) +
-        label(rx + 2, doorEnd + 6.4, 'HSBY', { size: 2.1, color: INK }) +
-        fiber(rx + 5, doorEnd + 7.4, rw - 10, 8)
-      : '') +
-    cover(rx, h - 28, rw, 22, '#777B7F', 0.8) +
-    label(rx + rw / 2, h - 20, 'SD', { size: 2.8, color: INK, anchor: 'middle', weight: 600 }) +
-    box(rx + rw / 2 - 5, h - 9.6, 10, 1.6, { fill: '#2B2E30', r: 0.5 })
+      ? recess(x - 1.2, 104.6, 17.4, 14.4, PIT) +
+        fiber(x + 1, 108.4, 13, 9) +
+        label(x - 2.6, 112, 'HSBY', { size: 1.9, color: INK, anchor: 'middle', rotate: -90 }) +
+        led(x + 1, 122.6, false, 'green', { r: 0.9, name: 'Hsby Diag' }) +
+        label(x + 3, 123.3, 'Hsby Diag', { size: 1.8, color: INK })
+      : vents(x, 108, 15, 14, 6))
   )
 }
 

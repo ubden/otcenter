@@ -49,13 +49,26 @@ impl Jobs {
     pub fn has_card_work(&self, device_id: &str) -> bool {
         let active = self.active.lock().unwrap();
         active.values().any(|j| {
-            !matches!(j.kind, JobKind::Backup | JobKind::Load)
+            !matches!(j.kind, JobKind::Backup | JobKind::Load | JobKind::Data)
                 && j.device_id.as_deref() == Some(device_id)
         })
     }
 
     pub fn get(&self, key: &str) -> Option<Job> {
         self.active.lock().unwrap().get(key).cloned()
+    }
+
+    pub fn find(&self, id: &str) -> Option<Job> {
+        let active = self.active.lock().unwrap();
+        active.values().find(|j| j.id == id).cloned()
+    }
+
+    /// Whether a board is starting with a new program and its answer is still to come.
+    pub fn is_restarting(&self) -> bool {
+        let active = self.active.lock().unwrap();
+        active
+            .values()
+            .any(|j| j.kind == JobKind::Load && j.step == "restarting")
     }
 
     pub fn change(&self, key: &str, f: impl FnOnce(&mut Job)) -> Option<Job> {
@@ -130,8 +143,12 @@ pub async fn start_backup(
         matches!(c.function, Function::ProgramRead | Function::Image)
             && c.access == Access::Automatic
     };
-    if !driver.info().capabilities.iter().any(gives) {
+    let info = driver.info();
+    if !info.capabilities.iter().any(gives) {
         return Err(ApiError::conflict("program_not_read"));
+    }
+    if info.is_held_back(Function::ProgramRead, d.program_options()) {
+        return Err(ApiError::conflict("backup_held_back"));
     }
     let job = queued(JobKind::Backup, device_id, reason, actor);
     let (app, device_id, note) = (app.clone(), device_id.to_string(), note.to_string());
@@ -209,12 +226,19 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
     };
     app.publish(Live::Job(job.clone()));
 
+    // Where a person has to allow the reading, the device is asked once. It makes the copy itself
+    // in one piece, so a change around it does no harm: the next look notices it.
+    let info = driver.info();
+    let once = info
+        .options
+        .iter()
+        .any(|o| o.permits == Some(Function::ProgramRead));
     let mut before = fingerprint(&*driver, &ep).await?;
     let mut attempt = 1;
     let capture: Capture = loop {
         let capture = driver.capture(&ep, &reporter(app, device_id)).await?;
         let after = fingerprint(&*driver, &ep).await?;
-        if after == before {
+        if after == before || once {
             break capture;
         }
         // Blocks from before and after an edit together would be a program that never existed.
@@ -240,8 +264,9 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
     })
 }
 
-fn reporter(app: &App, device_id: &str) -> Progress {
-    let (app, id) = (app.clone(), device_id.to_string());
+/// Shows the progress of the job with this key.
+pub fn reporter(app: &App, key: &str) -> Progress {
+    let (app, id) = (app.clone(), key.to_string());
     let sent = Mutex::new(None::<Instant>);
     Progress::new(move |done, total, step| {
         let job = app.jobs.change(&id, |j| {

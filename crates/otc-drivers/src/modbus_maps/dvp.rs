@@ -121,6 +121,32 @@ pub async fn identify(ep: &Endpoint, profile: &'static Profile) -> Checked<Ident
     Ok(id)
 }
 
+fn status_bit(bit: u32) -> String {
+    format!("M{}", 1000 + bit)
+}
+
+fn error_bit(bit: u32) -> String {
+    format!("M{}", 1064 + bit)
+}
+
+fn execution_code(code: u16) -> String {
+    format!("D1067 = {code:04X}")
+}
+
+/// M1064 to M1068.
+fn error_codes() -> Vec<String> {
+    let bits = (0..5).map(error_bit);
+    let codes = EXECUTION_CODES.iter().map(|e| execution_code(e.0));
+    bits.chain(codes).collect()
+}
+
+/// Every code that can be a warning or a fault. An execution error that no document lists
+/// is not among them.
+pub fn codes() -> Vec<String> {
+    let others = ["M1004", "M1008", "M1009", "M1075"].map(String::from);
+    others.into_iter().chain(error_codes()).collect()
+}
+
 pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> {
     let mut c = MapClient::connect(ep, profile).await?;
     verify(&mut c).await?;
@@ -132,23 +158,32 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
         },
         ..State::default()
     };
-    state.bits(status, &STATUS_BITS, |bit| format!("M{}", 1000 + bit));
+    state.bits(status, &STATUS_BITS, status_bit);
     if status >> 4 & 1 == 1 {
-        let code = match optional(c.registers(SYNTAX).await)? {
-            Some([code]) => format!("M1004, D1004 = {code:04X}"),
-            None => "M1004".into(),
+        let (tr, en) = SYNTAX_ERROR;
+        let detail = match optional(c.registers(SYNTAX).await)? {
+            Some([code]) => format!(" (D1004 = {code:04X})"),
+            None => String::new(),
         };
-        state.add(Fault, code, SYNTAX_ERROR);
+        let [tr, en] = [tr, en].map(|text| format!("{text}{detail}"));
+        state.say(Fault, "M1004", tr, en);
     }
     if let Some(errors) = optional(c.bits(ERRORS).await)? {
-        state.bits(errors, &ERROR_BITS, |bit| format!("M{}", 1064 + bit));
+        state.bits(errors, &ERROR_BITS, error_bit);
         let [now, kept] = [3, 4].map(|bit| errors >> bit & 1 == 1);
         if now || kept {
             execution_error(&mut state, now, optional(c.registers(EXECUTION).await)?);
         }
+        if now && kept {
+            state.leave_open(["M1068".into()]);
+        }
+    } else {
+        state.leave_open(error_codes());
     }
-    if optional(c.bits(FLASH).await)? == Some(1) {
-        state.add(Fault, "M1075", FLASH_ERROR);
+    match optional(c.bits(FLASH).await)? {
+        Some(1) => state.add(Fault, "M1075", FLASH_ERROR),
+        Some(_) => {}
+        None => state.leave_open(["M1075".into()]),
     }
     if state.mode == RunMode::Run
         && let Some(times) = optional(c.registers::<3>(SCAN).await)?
@@ -162,19 +197,28 @@ pub async fn health(ep: &Endpoint, profile: &'static Profile) -> Checked<State> 
 /// The next start clears M1067 and the code in D1067. M1068 and the step in D1068 stay
 /// until somebody clears them, so alone they tell of an error that is over.
 fn execution_error(state: &mut State, now: bool, details: Option<[u16; 2]>) {
-    match details {
-        Some([code, step]) if now => {
-            let words = EXECUTION_CODES.iter().find(|e| e.0 == code);
-            state.add_titled(
-                Warning,
-                format!("D1067 = {code:04X}, D1068 = {step}"),
-                EXECUTION_ERROR,
-                words.map_or(OTHER_CODE, |e| e.1),
-            );
-        }
-        Some([_, step]) => state.add(Warning, format!("M1068, D1068 = {step}"), EARLIER_ERROR),
-        None if now => state.add(Warning, "M1067", EXECUTION_ERROR),
-        None => state.add(Warning, "M1068", EARLIER_ERROR),
+    let code = details.map(|[code, _]| code).filter(|_| now);
+    let step = match details {
+        Some([_, step]) => format!(" (D1068 = {step})"),
+        None => String::new(),
+    };
+    let ((tr, en), name) = match (now, code) {
+        (true, Some(code)) => (EXECUTION_ERROR, execution_code(code)),
+        (true, None) => (EXECUTION_ERROR, "M1067".into()),
+        (false, _) => (EARLIER_ERROR, "M1068".into()),
+    };
+    let known = code.map(|code| {
+        let words = EXECUTION_CODES.iter().find(|e| e.0 == code);
+        words.map_or(OTHER_CODE, |e| e.1)
+    });
+    let [tr, en] = [(tr, known.map(|w| w.0)), (en, known.map(|w| w.1))].map(|(text, known)| {
+        let known = known.map(|k| format!(": {k}")).unwrap_or_default();
+        format!("{text}{known}{step}")
+    });
+    state.say(Warning, name, tr, en);
+    // It is on, only nobody could read which one it is.
+    if now && code.is_none() {
+        state.leave_open(EXECUTION_CODES.iter().map(|e| execution_code(e.0)));
     }
 }
 

@@ -723,6 +723,10 @@
         {
           "title": "XG5000 user manual V1.6",
           "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        },
+        {
+          "title": "LS XGB catalogue (distributor copy)",
+          "url": "https://www.acomee.com.mx/catalogos/catalogosl/LS-INDUSTRIAL-SYSTEMS%20XGB%20PLC.pdf"
         }
       ],
       "models": [
@@ -733,8 +737,8 @@
           "size": {
             "width": 30,
             "height": 90,
-            "depth": 64,
-            "confirmed": false
+            "depth": 60,
+            "confirmed": true
           },
           "ports": [
             {
@@ -768,10 +772,6 @@
               "io": 16,
               "conn": 1
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -781,8 +781,8 @@
           "size": {
             "width": 30,
             "height": 90,
-            "depth": 64,
-            "confirmed": false
+            "depth": 60,
+            "confirmed": true
           },
           "ports": [
             {
@@ -816,10 +816,6 @@
               "io": 16,
               "conn": 1
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -829,8 +825,8 @@
           "size": {
             "width": 30,
             "height": 90,
-            "depth": 64,
-            "confirmed": false
+            "depth": 60,
+            "confirmed": true
           },
           "ports": [
             {
@@ -864,10 +860,6 @@
               "io": 32,
               "conn": 2
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -1158,9 +1150,54 @@
         {
           "title": "XG5000 user manual V1.6",
           "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        },
+        {
+          "title": "XGB CPU (E-type) installation guide V4.5, 2024 (copy)",
+          "url": "https://manuals.plus/m/b8011b1271abe6d9710da1bf3a7a8d67f980d0f2dbb79cb455bf492a38963e57_optim.pdf"
+        },
+        {
+          "title": "LS XGB catalogue (distributor copy)",
+          "url": "https://www.acomee.com.mx/catalogos/catalogosl/LS-INDUSTRIAL-SYSTEMS%20XGB%20PLC.pdf"
         }
       ],
       "models": [
+        {
+          "id": "ls.xbc.xbc-dr10e",
+          "name": "XBC-DR10E",
+          "order_code": "XBC-DR10E",
+          "size": {
+            "width": 97,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "e",
+              "io": 10
+            }
+          },
+          "note": {
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
+          }
+        },
         {
           "id": "ls.xbc.xbc-dr14e",
           "name": "XBC-DR14E",
@@ -1169,7 +1206,7 @@
             "width": 97,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1194,8 +1231,45 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr20e",
+          "name": "XBC-DR20E",
+          "order_code": "XBC-DR20E",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "e",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
           }
         },
         {
@@ -1206,7 +1280,7 @@
             "width": 135,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1241,8 +1315,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
           }
         },
         {
@@ -1285,6 +1359,43 @@
             "params": {
               "body": "su",
               "io": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr30su",
+          "name": "XBC-DR30SU",
+          "order_code": "XBC-DR30SU",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "su",
+              "io": 30
             }
           },
           "note": {
@@ -1387,6 +1498,48 @@
           }
         },
         {
+          "id": "ls.xbc.xbc-dr32h",
+          "name": "XBC-DR32H",
+          "order_code": "XBC-DR32H",
+          "size": {
+            "width": 114,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "h",
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "Çıkışlar röledir.",
+            "en": "The outputs are relays."
+          }
+        },
+        {
           "id": "ls.xbc.xbc-dn32h",
           "name": "XBC-DN32H",
           "order_code": "XBC-DN32H",
@@ -1394,7 +1547,7 @@
             "width": 114,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1432,10 +1585,48 @@
               "body": "h",
               "io": 32
             }
+          }
+        },
+        {
+          "id": "ls.xbc.xbc-dr64h",
+          "name": "XBC-DR64H",
+          "order_code": "XBC-DR64H",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xbc",
+            "params": {
+              "body": "h",
+              "io": 64
+            }
           },
           "note": {
-            "tr": "Ölçü, aynı gövdeli XEC tipinin kılavuzundan alındı; bu model için ayrıca okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is taken from the manual of the XEC type with the same body; it was not read for this model. The size is an estimate, not read in a document."
+            "tr": "Çıkışlar röledir.",
+            "en": "The outputs are relays."
           }
         },
         {
@@ -1446,7 +1637,7 @@
             "width": 180,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1484,10 +1675,6 @@
               "body": "h",
               "io": 64
             }
-          },
-          "note": {
-            "tr": "Ölçü, aynı gövdeli XEC tipinin kılavuzundan alındı; bu model için ayrıca okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The size is taken from the manual of the XEC type with the same body; it was not read for this model. The size is an estimate, not read in a document."
           }
         },
         {
@@ -1683,9 +1870,54 @@
         {
           "title": "XG5000 user manual V1.6",
           "url": "https://www.ls-electric.com/upload/customer/download/1298/XG5000_English_Manual_V1.6.pdf"
+        },
+        {
+          "title": "XGB CPU (E-type) installation guide V4.5, 2024 (copy)",
+          "url": "https://manuals.plus/m/b8011b1271abe6d9710da1bf3a7a8d67f980d0f2dbb79cb455bf492a38963e57_optim.pdf"
+        },
+        {
+          "title": "LS XGB catalogue (distributor copy)",
+          "url": "https://www.acomee.com.mx/catalogos/catalogosl/LS-INDUSTRIAL-SYSTEMS%20XGB%20PLC.pdf"
         }
       ],
       "models": [
+        {
+          "id": "ls.xec.xec-dr10e",
+          "name": "XEC-DR10E",
+          "order_code": "XEC-DR10E",
+          "size": {
+            "width": 97,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "e",
+              "io": 10
+            }
+          },
+          "note": {
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
+          }
+        },
         {
           "id": "ls.xec.xec-dr14e",
           "name": "XEC-DR14E",
@@ -1694,7 +1926,7 @@
             "width": 97,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1729,8 +1961,45 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr20e",
+          "name": "XEC-DR20E",
+          "order_code": "XEC-DR20E",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "e",
+              "io": 20
+            }
+          },
+          "note": {
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
           }
         },
         {
@@ -1741,7 +2010,7 @@
             "width": 135,
             "height": 90,
             "depth": 64,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1776,8 +2045,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "RS-232C veya RS-485 olarak ayarlanan bir haberleşme portu vardır.",
+            "en": "It has one communication port that is set to RS-232C or RS-485."
           }
         },
         {
@@ -1820,6 +2089,43 @@
             "params": {
               "body": "su",
               "io": 20
+            }
+          },
+          "note": {
+            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr30su",
+          "name": "XEC-DR30SU",
+          "order_code": "XEC-DR30SU",
+          "size": {
+            "width": 135,
+            "height": 90,
+            "depth": 64,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "su",
+              "io": 30
             }
           },
           "note": {
@@ -1922,6 +2228,48 @@
           }
         },
         {
+          "id": "ls.xec.xec-dr32h",
+          "name": "XEC-DR32H",
+          "order_code": "XEC-DR32H",
+          "size": {
+            "width": 114,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "h",
+              "io": 32
+            }
+          },
+          "note": {
+            "tr": "Çıkışlar röledir.",
+            "en": "The outputs are relays."
+          }
+        },
+        {
           "id": "ls.xec.xec-dn32h",
           "name": "XEC-DN32H",
           "order_code": "XEC-DN32H",
@@ -1967,6 +2315,48 @@
               "body": "h",
               "io": 32
             }
+          }
+        },
+        {
+          "id": "ls.xec.xec-dr64h",
+          "name": "XEC-DR64H",
+          "order_code": "XEC-DR64H",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 64,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 32,
+          "digital_outputs": 32,
+          "supply": "100-240 V AC",
+          "drawing": {
+            "template": "ls-xec",
+            "params": {
+              "body": "h",
+              "io": 64
+            }
+          },
+          "note": {
+            "tr": "Çıkışlar röledir.",
+            "en": "The outputs are relays."
           }
         },
         {

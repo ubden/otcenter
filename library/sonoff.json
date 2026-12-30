@@ -306,7 +306,7 @@
             }
           },
           "note": {
-            "tr": "10 A. Klemensler iki uçtaki vidalı kapakların altındadır. Düğme GPIO9’dadır. Kartın GND hattı şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya algılayıcı takılmaz.",
+            "tr": "10 A. Klemensler iki uçtaki vidalı kapakların altındadır. Düğme GPIO9’dadır. Kartın GND hattı şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya sensör takılmaz.",
             "en": "10 A. The terminals are under the screwed covers at both ends. The button is on GPIO9. The GND of the board is connected to mains; never attach a serial adapter or a sensor while mains voltage is on."
           }
         }
@@ -1257,7 +1257,7 @@
             "params": {}
           },
           "note": {
-            "tr": "Kanal başına 10 A, toplam 15 A. S1 ve S2 anahtarları doğrudan faz hattından değil, modülün L In ucundan beslenir; bu uçlarda şebeke gerilimi olur. Kartın GND hattı da şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya algılayıcı takılmaz.",
+            "tr": "Kanal başına 10 A, toplam 15 A. S1 ve S2 anahtarları doğrudan faz hattından değil, modülün L In ucundan beslenir; bu uçlarda şebeke gerilimi olur. Kartın GND hattı da şebekeye bağlıdır; şebeke gerilimi varken seri dönüştürücü veya sensör takılmaz.",
             "en": "10 A per channel, 15 A in total. The switches on S1 and S2 are fed from the L In terminal of the module, not straight from the live wire; these terminals carry mains voltage. The GND of the board is connected to mains too; never attach a serial adapter or a sensor while mains voltage is on."
           }
         }
@@ -1528,7 +1528,7 @@
         "yaml"
       ],
       "summary": {
-        "tr": "Sıcaklık ve nem algılayıcısı takılan, göstergeli Wi-Fi anahtarı; DIN rayına takılabilir. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
+        "tr": "Sıcaklık ve nem sensörü takılan, göstergeli Wi-Fi anahtarı; DIN rayına takılabilir. Satıldığı hâliyle üreticinin kendi yazılımı çalışır ve OTCenter bunu okuyamaz; yalnız Tasmota veya ESPHome yüklendikten sonra izlenir.",
         "en": "Wi-Fi switch with a display and a socket for a temperature and humidity sensor; it can be mounted on a DIN rail. As sold it runs the maker's own firmware, which OTCenter cannot read; it can be monitored only after Tasmota or ESPHome has been installed."
       },
       "sources": [
@@ -1693,7 +1693,7 @@
             }
           },
           "note": {
-            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. Üst kenarda algılayıcı yuvası (GPIO25) ve 5-30 V, 1 A kuru kontak (GPIO4) vardır. 20 A sürümü (THR320D) aynı kutudadır.",
+            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. Üst kenarda sensör yuvası (GPIO25) ve 5-30 V, 1 A kuru kontak (GPIO4) vardır. 20 A sürümü (THR320D) aynı kutudadır.",
             "en": "16 A. The picture shows it without the cover of the terminals at the bottom. The sensor socket (GPIO25) and a dry contact for 5-30 V, 1 A (GPIO4) are at the upper edge. The 20 A version (THR320D) has the same housing."
           }
         }
@@ -2115,6 +2115,1127 @@
           "note": {
             "tr": "Kanal başına 2 A, toplam 4 A. Klemensler arkadadır; sıra arkadan bakışa göre soldan sağadır, en soldaki uç boştur. Beyaz sürümü de vardır.",
             "en": "2 A per channel, 4 A in total. The terminals are at the back; their order is from left to right as seen from behind, the leftmost one is not used. There is also a white version."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.zigbee-sensor",
+      "name": "SNZB",
+      "class": "sensor",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "eWeLink"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Sıcaklık, nem, hareket, kapı ve su kaçağı için pilli Zigbee sensörleri. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır ve pilli sensör yalnız arada bir haber verir.",
+        "en": "Battery-powered Zigbee sensors for temperature, humidity, motion, doors and water leaks. These are consumer products: they are not made for safety functions, and a battery sensor reports only now and then."
+      },
+      "sources": [
+        {
+          "title": "SONOFF SNZB-02D user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02D_EN_V1.1.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-02P user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02P_EN_V1.2.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-02LD user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02LD_EN_V1.0.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-03P user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-03P_EN_V1.1.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-04P user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-04P_EN_V1.1.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-05P user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-05P_EN_V1.0.pdf"
+        },
+        {
+          "title": "SONOFF SNZB-05P product page",
+          "url": "https://sonoff.tech/products/sonoff-zigbee-water-leak-sensor-snzb-05p"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-02D",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-02D.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-02P",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-02P.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-02LD",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-02LD.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-03P",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-03P.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-04P",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-04P.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, SNZB-05P",
+          "url": "https://www.zigbee2mqtt.io/devices/SNZB-05P.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı, pil ve sinyal gücü görülür. Pilli cihaz çoğu zaman uyur; sessizlik arıza sayılmaz, 25 saati aşarsa yalnız bilgi olarak yazılır. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report, the battery and the signal. A battery device sleeps most of the time; silence is not taken as a fault and is only noted after 25 hours. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Canlı görünümde hareket \"occupancy\", kapı \"contact\" (true = kapalı), kutunun açılması \"tamper\", su \"water_leak\" adıyla görünür. Sıcaklık, nem ve pil gibi sayısal ölçümler sağlık bölümünde gösterilir.",
+            "en": "In the live view motion appears as \"occupancy\", a door as \"contact\" (true = closed), an opened housing as \"tamper\" and water as \"water_leak\". Measured numbers such as temperature, humidity and battery are shown with the health."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Göstergesi olan modellerin görüntüsü uzaktan alınamaz.",
+            "en": "The picture of the models with a display cannot be fetched from outside."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.zigbee-sensor.snzb-02d",
+          "name": "SNZB-02D",
+          "order_code": "SNZB-02D",
+          "size": {
+            "width": 59.5,
+            "height": 62.5,
+            "depth": 18.5,
+            "confirmed": true
+          },
+          "supply": "1 x CR2450",
+          "chip": "EFR32MG22",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Göstergeli sıcaklık ve nem ölçer. -9,9 ile 60 °C arası, yalnız iç mekân. Düğme arkadadır.",
+            "en": "Thermometer and hygrometer with a display. -9.9 to 60 °C, indoors only. The button is on the back."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-sensor.snzb-02p",
+          "name": "SNZB-02P",
+          "order_code": "SNZB-02P",
+          "size": {
+            "width": 45,
+            "height": 45,
+            "depth": 17.7,
+            "confirmed": true
+          },
+          "supply": "1 x CR2477",
+          "chip": "EFR32MG22",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Göstergesiz sıcaklık ve nem ölçer. -10 ile 60 °C arası, yalnız iç mekân. Düğme yandadır.",
+            "en": "Thermometer and hygrometer without a display. -10 to 60 °C, indoors only. The button is on the side."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-sensor.snzb-02ld",
+          "name": "SNZB-02LD",
+          "order_code": "SNZB-02LD",
+          "size": {
+            "width": 58.5,
+            "height": 62.8,
+            "depth": 21.8,
+            "confirmed": true
+          },
+          "supply": "1 x CR2477",
+          "chip": "TLSR8656",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kablolu sondası olan göstergeli termometre, IP65. Gövde -10 ile 60 °C, sonda -40 ile 115 °C arasında çalışır. 1,5 m sonda kablosu alttan çıkar; resimde yalnız başı görünür. Nem ölçmez.",
+            "en": "Thermometer with a display and a probe on a cable, IP65. The body works from -10 to 60 °C, the probe from -40 to 115 °C. The 1.5 m probe cable leaves at the bottom; the picture shows only its beginning. It does not measure humidity."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-sensor.snzb-03p",
+          "name": "SNZB-03P",
+          "order_code": "SNZB-03P",
+          "size": {
+            "width": 44,
+            "height": 65,
+            "depth": 44,
+            "confirmed": true
+          },
+          "supply": "1 x CR2477",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kızılötesi hareket sensörü (PIR): 110°, 6 m. -10 ile 60 °C arası, yalnız iç mekân. Resim yandan görünüştür; ayağı mıknatıslıdır.",
+            "en": "Infrared motion sensor (PIR): 110°, 6 m. -10 to 60 °C, indoors only. The picture shows it from the side; its foot is magnetic."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-sensor.snzb-04p",
+          "name": "SNZB-04P",
+          "order_code": "SNZB-04P",
+          "size": {
+            "width": 47.5,
+            "height": 50.5,
+            "depth": 21.9,
+            "confirmed": false
+          },
+          "supply": "1 x CR2477",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kapı ve pencere sensörü. Verici 50,5 x 32 x 21,9 mm, mıknatıs 27 x 12 x 12,4 mm'dir; aralarındaki boşluk temsilidir. En çok 20 mm aralıkla, çizgileri aynı hizaya gelecek biçimde takılır. -10 ile 60 °C.",
+            "en": "Door and window sensor. The transmitter measures 50.5 x 32 x 21.9 mm, the magnet 27 x 12 x 12.4 mm; the gap between them is only an example. Mount them at most 20 mm apart with their marks in line. -10 to 60 °C."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-sensor.snzb-05p",
+          "name": "SNZB-05P",
+          "order_code": "SNZB-05P",
+          "size": {
+            "width": 48,
+            "height": 48,
+            "depth": 21.6,
+            "confirmed": true
+          },
+          "supply": "1 x CR2477",
+          "chip": "EFR32MG22",
+          "radio": "Zigbee 2.4 GHz",
+          "drawing": {
+            "template": "sonoff-zigbee-sensor",
+            "params": {}
+          },
+          "note": {
+            "tr": "Su kaçağı sensörü, IP67, -10 ile 60 °C. Resim, yere bakan yüzü gösterir: su, iki altın renkli uca değince algılanır. Uzatma kablosu ayrıca satılır.",
+            "en": "Water leak sensor, IP67, -10 to 60 °C. The picture shows the side that faces the floor: water is detected when it touches the two gold pins. An extension cable is optional."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.zigbee-relay",
+      "name": "MINI Zigbee",
+      "class": "remote_io",
+      "lifecycle": "active",
+      "tools": [
+        "Zigbee2MQTT",
+        "eWeLink"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin kullandığı MQTT sunucusuna bağlanır. Cihazın kendi IP adresi yoktur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. The device has no IP address of its own."
+          }
+        },
+        {
+          "name": "Zigbee",
+          "note": {
+            "tr": "Cihaz önce Zigbee2MQTT ile eşleştirilir. OTCenter eşleştirme yapmaz.",
+            "en": "The device is first paired with Zigbee2MQTT. OTCenter does not pair devices."
+          }
+        }
+      ],
+      "project_files": [],
+      "summary": {
+        "tr": "Duvar anahtarının arkasındaki kutuya sığan Zigbee röleleri; nötr hattı gerekir. Tüketici ürünüdür: emniyet işlevleri için yapılmamıştır.",
+        "en": "Zigbee relays that fit into the box behind a wall switch; they need a neutral wire. These are consumer products and not made for safety functions."
+      },
+      "sources": [
+        {
+          "title": "SONOFF ZBMINIR2 user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_ZBMINIR2_EN_V1.2.pdf"
+        },
+        {
+          "title": "SONOFF ZBMINIR2 product page",
+          "url": "https://sonoff.tech/products/sonoff-zbmini-extreme-zigbee-smart-switch-zbminir2"
+        },
+        {
+          "title": "SONOFF MINI-ZB2GS user manual",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_MINI-ZB2GS_EN_V1.0.pdf"
+        },
+        {
+          "title": "SONOFF MINI-ZB2GS product page",
+          "url": "https://sonoff.tech/products/sonoff-mini-duo-2-gang-zigbee-smart-switch-mini-zb2gs"
+        },
+        {
+          "title": "Zigbee2MQTT device page, ZBMINIR2",
+          "url": "https://www.zigbee2mqtt.io/devices/ZBMINIR2.html"
+        },
+        {
+          "title": "Zigbee2MQTT device page, MINI-ZB2GS",
+          "url": "https://www.zigbee2mqtt.io/devices/MINI-ZB2GS.html"
+        },
+        {
+          "title": "Zigbee2MQTT exposes",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/exposes.html"
+        },
+        {
+          "title": "Zigbee2MQTT device availability",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/device-availability.html"
+        }
+      ],
+      "driver": "zigbee-device",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Üretici, model ve varsa yazılım sürümü Zigbee2MQTT'nin cihaz listesinden okunur.",
+            "en": "Vendor, model and, if known, the firmware version are read from the device list of Zigbee2MQTT."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Son haberin yaşı ve sinyal gücü görülür. Zigbee2MQTT bir cihazın yanıt vermediğini ancak \"availability\" ayarı açıksa bildirir.",
+            "en": "Shows the age of the last report and the signal. Zigbee2MQTT reports a device as offline only if its \"availability\" setting is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Rölenin durumu \"state\", iki kanallı modelde \"state_l1\" ve \"state_l2\" adıyla görünür. Gösterilen, Zigbee2MQTT'nin bildirdiği durumdur. OTCenter röleyi açıp kapatmaz. Duvar anahtarının konumu bildirilmez.",
+            "en": "The state of the relay appears as \"state\", on the model with two channels as \"state_l1\" and \"state_l2\". What is shown is the state that Zigbee2MQTT reports. OTCenter never switches the relay. The position of the wall switch is not reported."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Cihaz listesindeki değişiklik Zigbee2MQTT kurulumunda izlenir.",
+            "en": "There is no program in the device. Changes to the device list are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazda program yoktur. Ağın bilgisi ve cihaz adları Zigbee2MQTT kurulumunun yedeğindedir.",
+            "en": "There is no program in the device. The network data and the device names are in the backup of the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnızca okur: ayar değiştirmez, yazılım güncellemesi başlatmaz.",
+            "en": "OTCenter only reads: it changes no settings and starts no firmware update."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın belleği Zigbee üzerinden okunamaz.",
+            "en": "The memory of the device cannot be read over Zigbee."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Cihazın ekranı yoktur.",
+            "en": "The device has no screen."
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.zigbee-relay.zbminir2",
+          "name": "ZBMINIR2",
+          "order_code": "ZBMINIR2",
+          "size": {
+            "width": 39.5,
+            "height": 33,
+            "depth": 16.8,
+            "confirmed": true
+          },
+          "digital_inputs": 1,
+          "digital_outputs": 1,
+          "supply": "100-240 V AC",
+          "chip": "EFR32MG21",
+          "radio": "Zigbee 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "L Out",
+                  "kind": "signal",
+                  "address": "state"
+                },
+                {
+                  "number": 4,
+                  "name": "L In",
+                  "kind": "power"
+                },
+                {
+                  "number": 5,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 6,
+                  "name": "S2",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-zigbee-relay",
+            "params": {}
+          },
+          "note": {
+            "tr": "10 A (omik yük), -10 ile 40 °C. Duvar anahtarı S1 ile S2 arasına bağlanır. Bu uçlara N veya toprak bağlanmaz.",
+            "en": "10 A (resistive load), -10 to 40 °C. The wall switch goes between S1 and S2. Never connect N or earth to them."
+          }
+        },
+        {
+          "id": "sonoff.zigbee-relay.mini-zb2gs",
+          "name": "MINI-ZB2GS",
+          "order_code": "MINI-ZB2GS",
+          "size": {
+            "width": 45,
+            "height": 39.4,
+            "depth": 16.8,
+            "confirmed": true
+          },
+          "digital_inputs": 2,
+          "digital_outputs": 2,
+          "supply": "110-240 V AC",
+          "chip": "EFR32MG21",
+          "radio": "Zigbee 2.4 GHz",
+          "pins": [
+            {
+              "id": "terminals",
+              "pins": [
+                {
+                  "number": 1,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 2,
+                  "name": "L",
+                  "kind": "power"
+                },
+                {
+                  "number": 3,
+                  "name": "N",
+                  "kind": "power"
+                },
+                {
+                  "number": 4,
+                  "name": "L1",
+                  "kind": "signal",
+                  "address": "state_l1"
+                },
+                {
+                  "number": 5,
+                  "name": "L2",
+                  "kind": "signal",
+                  "address": "state_l2"
+                },
+                {
+                  "number": 6,
+                  "name": "S1",
+                  "kind": "signal"
+                },
+                {
+                  "number": 7,
+                  "name": "S2",
+                  "kind": "signal"
+                }
+              ]
+            }
+          ],
+          "drawing": {
+            "template": "sonoff-zigbee-relay",
+            "params": {}
+          },
+          "note": {
+            "tr": "Kanal başına 10 A, toplam 16 A (omik yük), -10 ile 40 °C. L1 ve L2 çıkıştır, S1 ve S2 duvar anahtarlarınındır. S1 ve S2 uçlarına N veya toprak bağlanmaz.",
+            "en": "10 A per channel, 16 A in total (resistive load), -10 to 40 °C. L1 and L2 are outputs, S1 and S2 belong to the wall switches. Never connect N or earth to S1 or S2."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.zbdongle",
+      "name": "Zigbee 3.0 USB Dongle Plus",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Bir bilgisayarı Zigbee ağının koordinatörü yapan antenli USB çubuğu. Zigbee2MQTT ile çalışır. Emniyet işlevleri için kullanılmaz.",
+        "en": "USB stick with an antenna that makes a computer the coordinator of a Zigbee network. Works with Zigbee2MQTT. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "SONOFF Dongle Flasher"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tek başına OTCenter'a bilgi vermez. Türü, sürümü ve adresi, takılı olduğu Zigbee2MQTT kurulumundan okunur; OTCenter'a o kurulum eklenir.",
+            "en": "Gives OTCenter nothing on its own. Its type, version and address come from the Zigbee2MQTT installation it is plugged into; add that installation to OTCenter."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ağ bağlantısı yoktur. Çubuk çalışmazsa bu, Zigbee2MQTT kurulumunun durumunda görülür.",
+            "en": "It has no network connection. If the stick fails, the state of the Zigbee2MQTT installation shows it."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter çubuğa bir şey yazmaz. Çubuk değişince izlenecek adımlar Zigbee2MQTT kurulumunda gösterilir.",
+            "en": "OTCenter writes nothing to the stick. The steps for replacing it are shown at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur.",
+            "en": "It has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "ZBDongle-P specifications",
+          "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/SONOFF_ZBDongle-P_Specifications.pdf"
+        },
+        {
+          "title": "ZBDongle-P hardware specification",
+          "url": "https://dongle.sonoff.tech/guide/zbdongle-p/hardware_specification-2/"
+        },
+        {
+          "title": "ZBDongle-P quick guide V1.6",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/Quick_Guide_ZBDongle-P_V1.6.pdf?v=1797582654"
+        },
+        {
+          "title": "ZBDongle-E specifications",
+          "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/SONOFF_ZBDongle-E_Specifications.pdf"
+        },
+        {
+          "title": "ZBDongle-E hardware specification",
+          "url": "https://dongle.sonoff.tech/guide/zbdongle-e/hardware_specification/"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: zStack",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/zstack.html"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.zbdongle.zbdongle-p",
+          "name": "ZBDongle-P",
+          "order_code": "ZBDongle-P",
+          "size": {
+            "width": 107,
+            "height": 103,
+            "depth": 13.5,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB), 100 mA",
+          "chip": "CC2652P",
+          "radio": "Zigbee 3.0, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "sonoff-zbdongle",
+            "params": {
+              "plug": 14.7,
+              "body": 64.8,
+              "brand": 6.1,
+              "bar": 32.5
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"zstack\". Gövde, fiş ve anten yuvasıyla 87 x 25,5 x 13,5 mm; anten dikken toplam ölçü yaklaşıktır. -10 ile 40 °C arası, kapalı yerde. Lambası ve düğmeleri kutunun içindedir.",
+            "en": "Type \"zstack\" in Zigbee2MQTT. The body with plug and antenna socket is 87 x 25.5 x 13.5 mm; the total with the antenna up is approximate. -10 to 40 °C, indoors. Its lamp and buttons are inside the case."
+          }
+        },
+        {
+          "id": "sonoff.zbdongle.zbdongle-e",
+          "name": "ZBDongle-E",
+          "order_code": "ZBDongle-E",
+          "size": {
+            "width": 95,
+            "height": 103,
+            "depth": 13.5,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB), 100 mA",
+          "chip": "EFR32MG21",
+          "radio": "Zigbee 3.0, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "sonoff-zbdongle",
+            "params": {
+              "plug": 14,
+              "body": 54,
+              "brand": 5.3,
+              "bar": 24.7
+            }
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Gövde, fiş ve anten yuvasıyla 75 x 25,5 x 13,5 mm; anten dikken toplam ölçü yaklaşıktır. -10 ile 40 °C arası, kapalı yerde.",
+            "en": "Type \"ember\" in Zigbee2MQTT. The body with plug and antenna socket is 75 x 25.5 x 13.5 mm; the total with the antenna up is approximate. -10 to 40 °C, indoors."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.dongle-plus-mg24",
+      "name": "Dongle Plus MG24",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "ZBDongle çubuklarının yeni kuşağı: metal gövdeli, uzun antenli USB koordinatörü. Zigbee2MQTT ile çalışır. Emniyet işlevleri için kullanılmaz.",
+        "en": "The newer generation of the ZBDongle sticks: USB coordinator with a metal body and a long antenna. Works with Zigbee2MQTT. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "SONOFF Dongle Flasher"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "Zigbee"
+        },
+        {
+          "name": "Thread",
+          "note": {
+            "tr": "Yalnız başka bir yazılım yüklenirse.",
+            "en": "Only with other firmware."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Tek başına OTCenter'a bilgi vermez. Türü, sürümü ve adresi, takılı olduğu Zigbee2MQTT kurulumundan okunur; OTCenter'a o kurulum eklenir.",
+            "en": "Gives OTCenter nothing on its own. Its type, version and address come from the Zigbee2MQTT installation it is plugged into; add that installation to OTCenter."
+          }
+        },
+        {
+          "function": "health",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ağ bağlantısı yoktur. Çubuk çalışmazsa bu, Zigbee2MQTT kurulumunun durumunda görülür.",
+            "en": "It has no network connection. If the stick fails, the state of the Zigbee2MQTT installation shows it."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter çubuğa bir şey yazmaz. Çubuk değişince izlenecek adımlar Zigbee2MQTT kurulumunda gösterilir.",
+            "en": "OTCenter writes nothing to the stick. The steps for replacing it are shown at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur.",
+            "en": "It has no screen."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "Dongle-PMG24 hardware specification",
+          "url": "https://dongle.sonoff.tech/guide/dongle-pmg24/hardware-specification-dongle-pmg24/"
+        },
+        {
+          "title": "Dongle Plus MG24 product page",
+          "url": "https://sonoff.tech/en-us/products/sonoff-zigbee-thread-usb-dongle-dongle-plus-mg24"
+        },
+        {
+          "title": "Dongle-PMG24 quick guide V1.1",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/Quick_Guide_Dongle-PMG24_V1.1.pdf?v=1756698675"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.dongle-plus-mg24.dongle-pmg24",
+          "name": "Dongle-PMG24",
+          "order_code": "Dongle-PMG24",
+          "size": {
+            "width": 75,
+            "height": 155,
+            "depth": 10.5,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB"
+            }
+          ],
+          "supply": "5 V DC (USB), 500 mA",
+          "chip": "EFR32MG24",
+          "radio": "Zigbee / Thread, 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "sonoff-dongle-plus-mg24",
+            "params": {}
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Üretici anteni 151,5 mm, gövdeyi anten yuvasıyla ve fişsiz 62,5 x 18 x 10,5 mm verir; toplam ölçü yaklaşıktır. Sıcaklık için üreticinin tablosunda -10 ile 40 °C, ölçü resminde -10 ile 60 °C yazar.",
+            "en": "Type \"ember\" in Zigbee2MQTT. The maker gives 151.5 mm for the antenna and 62.5 x 18 x 10.5 mm for the body with antenna socket, without plug; the total is approximate. For the temperature, the table of the maker says -10 to 40 °C and its dimension picture -10 to 60 °C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sonoff.dongle-max",
+      "name": "Dongle Max",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Ethernet, Wi-Fi veya USB ile bağlanan Zigbee koordinatörü; Ethernet kablosundan beslenebilir (PoE). OTCenter yalnız ağda yanıt verip vermediğine bakar. Emniyet işlevleri için kullanılmaz.",
+        "en": "Zigbee coordinator connected by Ethernet, Wi-Fi or USB; it can be powered over the Ethernet cable (PoE). OTCenter only checks whether it answers on the network. Not made for safety functions."
+      },
+      "tools": [
+        "Zigbee2MQTT",
+        "WEB Console"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "HTTP",
+          "port": 80,
+          "note": {
+            "tr": "Web sayfası, \"Dongle-M.local\" adresinde. İlk açılışta parola belirlenir.",
+            "en": "Web page at \"Dongle-M.local\". A password is set when it is first opened."
+          }
+        },
+        {
+          "name": "Zigbee (TCP)",
+          "port": 6638,
+          "note": {
+            "tr": "Radyoya giden yol. Yalnız Zigbee2MQTT bağlanır; OTCenter bu portu yoklamaz.",
+            "en": "The way to the radio. Only Zigbee2MQTT connects to it; OTCenter leaves this port alone."
+          }
+        },
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "driver": "ping",
+      "other_drivers": [
+        {
+          "driver": "tcp",
+          "when": {
+            "tr": "Web sayfasının açık olup olmadığına bakmak için. Port 80 denetlenir, sayfa okunmaz.",
+            "en": "To see whether the web page is up. Port 80 is checked, the page is not read."
+          }
+        }
+      ],
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter bu cihazın web sayfasını okumaz. Radyonun türü, sürümü ve adresi, onu kullanan Zigbee2MQTT kurulumundan gelir; o kurulum da OTCenter'a eklenir.",
+            "en": "OTCenter does not read the web page of this device. Type, version and address of the radio come from the Zigbee2MQTT installation that uses it; add that installation to OTCenter as well."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Yalnızca cihazın ağda yanıt verdiğini gösterir. Zigbee ağının durumu Zigbee2MQTT kurulumundan gelir. USB ile bağlıysa yanıt alınmaz.",
+            "en": "Only shows that the device answers on the network. The state of the Zigbee network comes from the Zigbee2MQTT installation. There is no answer if it is connected by USB."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Giriş ve çıkışı yoktur. Değerleri, ağdaki Zigbee cihazları verir.",
+            "en": "It has no inputs or outputs. The values come from the Zigbee devices in the network."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değişiklik, Zigbee2MQTT kurulumunda izlenir.",
+            "en": "Changes are watched at the Zigbee2MQTT installation."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Programı yoktur. Ağın bilgisi Zigbee2MQTT yedeğindedir; bu türde yedek, çubuğun kendi bilgisini de içerir. Zigbee2MQTT belgesine göre, yedek eksiksizse bozulan çubuğun yerine aynı türden yenisi takılır ve cihazlar yeniden eşleştirilmez.",
+            "en": "It has no program. The data of the network is in the backup of Zigbee2MQTT, which for this type includes that of the stick itself. According to the Zigbee2MQTT documentation, a complete backup lets a stick of the same type replace a broken one without pairing the devices again."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter cihaza bir şey yazmaz. Yazılımı kendi web sayfasından yenilenir.",
+            "en": "OTCenter writes nothing to the device. Its firmware is updated on its own web page."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "unverified",
+          "note": {
+            "tr": "Belleğinin tamamını okuma yolu araştırılmadı.",
+            "en": "Reading its whole memory has not been researched."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Ekranı yoktur; web sayfası tarayıcıda açılır.",
+            "en": "It has no screen; its web page opens in a browser."
+          }
+        }
+      ],
+      "project_files": [],
+      "sources": [
+        {
+          "title": "Dongle-M hardware specification",
+          "url": "https://dongle.sonoff.tech/guide/dongle-m/hardware-specification-dongle-m/"
+        },
+        {
+          "title": "Dongle-M web console",
+          "url": "https://dongle.sonoff.tech/guide/dongle-m/web_console_first_time_setup/"
+        },
+        {
+          "title": "Dongle-M with Zigbee2MQTT",
+          "url": "https://dongle.sonoff.tech/guide/dongle-m/donglem_connecting_to_zigbee2mqtt/"
+        },
+        {
+          "title": "Dongle-M quick guide V1.2",
+          "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/Quick_Guide_Dongle-M_V1.2.pdf?v=1757915142"
+        },
+        {
+          "title": "CNX Software: Dongle Max review",
+          "url": "https://www.cnx-software.com/2026/01/27/sonoff-dongle-max-dongle-m-review-a-zigbee-thread-poe-usb-and-wifi-adapter-tested-with-home-assistant/"
+        },
+        {
+          "title": "Zigbee2MQTT adapters: EmberZNet",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "sonoff.dongle-max.dongle-m",
+          "name": "Dongle-M",
+          "order_code": "Dongle-M",
+          "size": {
+            "width": 238.5,
+            "height": 174,
+            "depth": 22,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "RJ45"
+            },
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": "USB-C"
+            }
+          ],
+          "supply": "5 V DC 1 A (USB-C), 48 V DC 0.25 A (PoE)",
+          "chip": "ESP32-D0WDR2-V3, EFR32MG24",
+          "radio": "Zigbee, Wi-Fi 2.4 GHz",
+          "pins": [],
+          "drawing": {
+            "template": "sonoff-dongle-max",
+            "params": {}
+          },
+          "note": {
+            "tr": "Zigbee2MQTT'de türü \"ember\". Gövdesi 169 x 32,5 x 22 mm; antenlerle toplam ölçü yaklaşıktır. RJ45 ve USB-C arka uzun kenardadır, çizimde görünmez. Lamba mavi yanıyorsa ağ bağlantısı hazırdır; turuncu yanıyorsa kurulmamıştır veya USB modundadır. -10 ile 60 °C arası. Üretici, kararlı bir ağ için Wi-Fi yerine Ethernet kablosunu önerir.",
+            "en": "Type \"ember\" in Zigbee2MQTT. The body is 169 x 32.5 x 22 mm; the total with the antennas is approximate. RJ45 and USB-C are on the long rear edge and not visible in the drawing. A blue lamp means the network connection is ready, an orange one that the device is not set up or is in USB mode. -10 to 60 °C. For a stable network the maker recommends the Ethernet cable rather than Wi-Fi."
           }
         }
       ]

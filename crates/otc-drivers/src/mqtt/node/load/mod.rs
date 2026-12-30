@@ -93,8 +93,7 @@ pub struct Ready {
     /// Id of the load, for the restart.
     load: String,
     old: Running,
-    new: String,
-    until: u64,
+    order: Order,
 }
 
 /// The board was told to restart.
@@ -102,13 +101,19 @@ pub struct Ready {
 pub struct Restarted {
     loader: Loader,
     old: Running,
-    new: String,
+    order: Order,
     since: Instant,
     link: Option<Link>,
     /// The last status since the restart was ordered.
     last: Option<Status>,
     /// The board has said goodbye since then.
     gone: bool,
+    /// Id of the order, for its answer.
+    id: String,
+    /// The board has accepted the order, so nobody can use it a second time.
+    accepted: bool,
+    /// The board had no time for the order until the end of our patience.
+    ignored: bool,
     trouble: Option<Trouble>,
 }
 
@@ -197,8 +202,7 @@ impl Loader {
             loader: self.clone(),
             load,
             old: offer.board.clone(),
-            new: job.elf.clone(),
-            until: job.until,
+            order: offer.order.clone(),
         })
     }
 
@@ -250,38 +254,68 @@ impl Loader {
 impl Ready {
     /// Orders the restart into the new program. After an error nothing has changed; in every
     /// doubtful case the board counts as restarted, and [`Restarted::finish`] finds out.
+    ///
+    /// Once the order is on its way, others in the network may know it as well. A board that is
+    /// busy could still follow it later, so it is asked again. And a refusal is only believed
+    /// when the board does not leave after it: anybody may have written it.
     pub async fn restart(self, permit: &MaintenancePermit) -> Result<Restarted, Stopped> {
         let Loader {
             rights, patience, ..
         } = &self.loader;
         let id = new_id();
-        let command = Command::Restart(&self.load).packet(&rights.board, &id);
-        let command = rights.allow(permit, command)?;
+        let order = || {
+            let command = Command::Restart(&self.order, &self.load).packet(&rights.board, &id);
+            rights.allow(permit, command)
+        };
+        let command = order()?;
         let mut link = self.loader.connect().await?;
         self.loader.look(&mut link).await?.check(&self.old)?;
-        if now() >= self.until {
+        if now() >= self.order.job().until {
             return Err(Stopped::TooLate);
         }
         link.send(command).await?;
         let since = Instant::now();
         let mut restarted = Restarted {
-            old: self.old,
-            new: self.new,
+            old: self.old.clone(),
+            order: self.order.clone(),
             since,
             link: Some(link),
             last: None,
             gone: false,
+            id: id.clone(),
+            accepted: false,
+            ignored: false,
             trouble: None,
             loader: self.loader.clone(),
         };
-        while !restarted.gone {
-            match restarted.next(since + patience.answer).await {
-                Some(News::Reply(r)) if r.id == id => match Refusal::in_reply(&r) {
-                    Some(why) => return Err(Stopped::Refused(why)),
-                    None => break,
-                },
+        let end = since + patience.answer;
+        let mut due = end;
+        let mut refused: Option<Refusal> = None;
+        while !restarted.gone && !restarted.accepted {
+            match restarted.next(due).await {
+                Some(News::Reply(r)) if r.id == id => {
+                    let Some(why) = Refusal::in_reply(&r) else {
+                        continue;
+                    };
+                    if refused.is_none() {
+                        due = end.min(Instant::now() + patience.answer / 5);
+                    }
+                    // Whatever else is said: a busy board still has the program.
+                    refused = refused.filter(|r| !r.is_final()).or(Some(why));
+                }
                 Some(_) => {}
-                None => break,
+                None if restarted.link.is_none() => break,
+                None => match refused {
+                    Some(why) if why.is_final() => return Err(Stopped::Refused(why)),
+                    Some(_) if Instant::now() < end && now() < self.order.job().until => {
+                        (refused, due) = (None, end);
+                        restarted.send(order()?).await;
+                    }
+                    _ => {
+                        restarted.ignored = refused.is_some();
+                        break;
+                    }
+                },
             }
         }
         Ok(restarted)
@@ -293,9 +327,15 @@ impl Restarted {
     async fn next(&mut self, until: Instant) -> Option<News> {
         match self.link.as_mut()?.next(until).await {
             Ok(news) => {
-                if let Some(News::Status(Some(s))) = &news {
-                    self.gone |= !s.online;
-                    self.last = Some(s.clone());
+                match &news {
+                    Some(News::Status(Some(s))) => {
+                        self.gone |= !s.online;
+                        self.last = Some(s.clone());
+                    }
+                    Some(News::Reply(r)) if r.id == self.id => {
+                        self.accepted |= r.state == "accepted";
+                    }
+                    _ => {}
                 }
                 news
             }
@@ -325,7 +365,7 @@ impl Restarted {
             if let Some(verdict) = self.verdict() {
                 return verdict;
             }
-            if Instant::now() >= end {
+            if Instant::now() >= end || self.ignored {
                 return Err(self.last_word());
             }
             if self.link.is_none() {
@@ -336,7 +376,7 @@ impl Restarted {
             if self.wants_confirmation() {
                 let again = sent.map(|at| at + patience.repeat);
                 if again.is_none_or(|at| Instant::now() >= at) {
-                    let command = Command::Confirm(&self.new).packet(&rights.board, &id);
+                    let command = Command::Confirm(&self.order).packet(&rights.board, &id);
                     let command = rights.allow(permit, command).map_err(Failed::Driver)?;
                     progress.step(1, 2, "confirming");
                     self.send(command).await;
@@ -347,6 +387,8 @@ impl Restarted {
             if let Some(News::Reply(r)) = self.next(due).await
                 && r.id == id
                 && let Some(why) = Refusal::in_reply(&r)
+                // Too many wrong words from somebody else: this one gets its turn later.
+                && why != Refusal::Busy
             {
                 return Err(Failed::NotConfirmed(why));
             }
@@ -380,8 +422,9 @@ impl Restarted {
     }
 
     fn wants_confirmation(&self) -> bool {
-        self.present()
-            .is_some_and(|now| now.elf == self.new && !now.confirmed && can_return(&now.chip))
+        self.present().is_some_and(|now| {
+            now.elf == self.order.job().elf && !now.confirmed && can_return(&now.chip)
+        })
     }
 
     /// What can be said for sure already now.
@@ -389,13 +432,28 @@ impl Restarted {
         let now = self.present()?;
         if !now.is_same_board(&self.old) {
             Some(Err(Failed::OtherBoard))
-        } else if now.elf == self.new {
+        } else if now.elf == self.order.job().elf {
             now.confirmed.then_some(Ok(()))
         } else if now.elf != self.old.elf {
             Some(Err(Failed::OtherProgram))
         } else {
             // Before its goodbye this is still the time before the restart.
-            self.gone.then_some(Err(Failed::OldProgram))
+            self.gone.then(|| Err(self.old_program()))
+        }
+    }
+
+    /// A board that never took the order still has the new program, also when it has lost its
+    /// connection meanwhile. The order is good until the time of the job is over.
+    fn can_still_start(&self) -> bool {
+        !self.accepted && now() < self.order.job().until
+    }
+
+    fn old_program(&self) -> Failed {
+        match self.can_still_start() {
+            false => Failed::OldProgram,
+            true => Failed::NotTaken {
+                minutes: self.order.job().until.saturating_sub(now()).div_ceil(60),
+            },
         }
     }
 
@@ -403,9 +461,11 @@ impl Restarted {
     fn last_word(&self) -> Failed {
         match (&self.trouble, self.present()) {
             (Some(trouble), _) => Failed::Broker(trouble.clone()),
-            (None, Some(now)) if now.elf == self.new => Failed::Unconfirmed,
+            (None, Some(now)) if now.elf == self.order.job().elf => Failed::Unconfirmed,
             // It still answers or answers again, and what it runs is the old program.
-            (None, Some(_)) => Failed::OldProgram,
+            (None, Some(_)) => self.old_program(),
+            // Not a word since the order: the board has neither taken it nor said goodbye.
+            (None, None) if self.last.is_none() && self.can_still_start() => self.old_program(),
             (None, None) => Failed::Silent,
         }
     }

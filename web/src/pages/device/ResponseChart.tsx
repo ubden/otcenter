@@ -132,8 +132,9 @@ function Chart({ samples, now }: { samples: Sample[]; now: number }) {
 function Summary({ samples, clock }: { samples: Sample[]; clock: (at: number) => string }) {
   const { t } = useI18n()
   const answered = samples.filter((s) => s.latency_ms != null)
-  const failed = samples.length - answered.length
-  if (!answered.length) return <p>{t('chart_all_silent', { n: failed })}</p>
+  // When somebody else answers for a device, its state can be unknown although nothing failed.
+  const failed = samples.filter((s) => s.latency_ms == null && s.condition !== 'unknown').length
+  if (!answered.length) return failed ? <p>{t('chart_all_silent', { n: failed })}</p> : null
   const slowest = answered.reduce((a, b) => (b.latency_ms! > a.latency_ms! ? b : a))
   return (
     <p className="max-w-prose text-ink-2">
@@ -143,7 +144,7 @@ function Summary({ samples, clock }: { samples: Sample[]; clock: (at: number) =>
         t: clock(slowest.at),
       })}{' '}
       {failed > 0 && (
-        <span className="font-medium text-ink">{t('chart_failed', { n: failed, all: samples.length })}</span>
+        <span className="font-medium text-ink">{t('chart_failed', { n: failed, all: answered.length + failed })}</span>
       )}
     </p>
   )

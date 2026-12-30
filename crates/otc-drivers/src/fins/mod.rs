@@ -218,7 +218,8 @@ impl Driver for FinsDriver {
         {
             metrics = cycle_metrics(family, times);
         }
-        Ok(HealthReport::assess(mode, findings, metrics))
+        let open = health::unjudged(family, &status)?;
+        Ok(HealthReport::assess(mode, findings, metrics).unjudged(open))
     }
 
     async fn fingerprint(&self, ep: &Endpoint) -> DriverResult<Fingerprint> {

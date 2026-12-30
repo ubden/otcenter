@@ -1,66 +1,75 @@
 //! Reads the files of the table. Only what the device lists is asked for, and a file
 //! counts only when the device confirmed its end and its size is right.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use otc_core::{Artifact, ArtifactClass, Capture, DriverError, DriverResult, Progress, Text};
 use tokio::time::sleep;
 
 use super::{
     client::FtpClient,
+    data::Received,
     identity::identity,
     listing::{Entry, Kind},
     place::{class_of, join},
     profile::{APPLICATION, BOOT_CHECK, Brand, Profile, SOURCE, VERSION, fits},
     reply::Reply,
 };
-use crate::boards::some_of;
+use crate::boards::{some_of, text::clean};
 
 const MOST_FOLDERS: usize = 200;
+/// Lines of all lists together. A device that lists without end must not fill the memory.
+const MOST_LINES: usize = 100_000;
 /// The store of versions takes little more.
 const LONGEST_PATH: usize = 380;
 
 #[derive(Debug, PartialEq, Eq)]
-struct Found {
-    folder: String,
-    entry: Entry,
-    class: ArtifactClass,
+pub(super) struct Found {
+    pub folder: String,
+    pub entry: Entry,
+    pub class: ArtifactClass,
     steady: bool,
 }
 
 impl Found {
-    fn path(&self) -> String {
+    pub fn path(&self) -> String {
         join(&self.folder, &self.entry.name)
     }
 }
 
 /// `A:/snapshot/1.bmp` becomes `A/snapshot/1.bmp`.
-fn stored(path: &str) -> String {
+pub(super) fn stored(path: &str) -> String {
     path.replace(':', "").trim_start_matches('/').to_owned()
 }
 
 /// What stays out of the backup, by reason.
 #[derive(Default)]
-struct Gaps {
-    refused: BTreeSet<String>,
-    other: BTreeSet<String>,
-    unread: BTreeSet<String>,
-    unsure: BTreeSet<String>,
-    changing: BTreeSet<String>,
-    beyond: BTreeSet<String>,
+pub(super) struct Gaps {
+    pub refused: BTreeMap<String, Reply>,
+    pub other: BTreeSet<String>,
+    pub unread: BTreeSet<String>,
+    pub unsure: BTreeSet<String>,
+    pub changing: BTreeSet<String>,
+    pub beyond: BTreeSet<String>,
+    /// These two only happen to a [`super::Haul`]; a backup fails as a whole instead.
+    pub slow: BTreeSet<String>,
+    pub late: BTreeSet<String>,
 }
 
 impl Gaps {
     /// The code for "not there" and "no right" is the same, so the words of the device
     /// stay with it.
-    fn refuse(&mut self, path: &str, reply: &Reply) {
-        self.refused.insert(format!("{path} ({})", reply.shown()));
+    pub fn refusals(&self) -> BTreeSet<String> {
+        let refused = self.refused.iter();
+        refused
+            .map(|(path, reply)| format!("{path} ({})", reply.shown()))
+            .collect()
     }
 
     fn texts(&self) -> Vec<Text> {
         [
             (
-                &self.refused,
+                &self.refusals(),
                 "Cihazda yok ya da hesabın izni yetmiyor",
                 "Not on the device, or the account has no right to it",
             ),
@@ -93,24 +102,32 @@ impl Gaps {
         .into_iter()
         .filter(|(names, ..)| !names.is_empty())
         .map(|(names, tr, en)| {
-            let names: Vec<_> = names.iter().map(String::as_str).collect();
-            let names = some_of(&names);
+            let names = first_of(names);
             Text::new(format!("{tr}: {names}"), format!("{en}: {names}"))
         })
         .collect()
     }
 }
 
+fn first_of(names: &BTreeSet<String>) -> String {
+    let names: Vec<_> = names.iter().map(|name| clean(name, 250)).collect();
+    some_of(&names.iter().map(String::as_str).collect::<Vec<_>>())
+}
+
 /// Lists the folders of the table, or only those that belong to the program.
-async fn survey(c: &mut FtpClient, only_steady: bool, gaps: &mut Gaps) -> DriverResult<Vec<Found>> {
+pub(super) async fn survey(
+    c: &mut FtpClient,
+    only_steady: bool,
+    gaps: &mut Gaps,
+) -> DriverResult<Vec<Found>> {
     let mut found = Vec::new();
     let mut open: Vec<(usize, String)> = (c.settings.places.iter().enumerate().rev())
         .filter(|(_, place)| place.folder.steady || !only_steady)
         .map(|(at, place)| (at, place.path.clone()))
         .collect();
-    let mut visited = 0;
+    let (mut visited, mut lines) = (0, 0);
     while let Some((at, folder)) = open.pop() {
-        if visited == MOST_FOLDERS {
+        if visited == MOST_FOLDERS || lines >= MOST_LINES {
             gaps.beyond.insert(folder);
             continue;
         }
@@ -122,22 +139,33 @@ async fn survey(c: &mut FtpClient, only_steady: bool, gaps: &mut Gaps) -> Driver
         let listing = match listing {
             Ok(listing) => listing,
             Err(reply) => {
-                gaps.refuse(&folder, &reply);
+                gaps.refused.insert(folder, reply);
                 continue;
             }
         };
+        lines += listing.entries.len() + listing.unread.len();
         gaps.unread.extend(listing.unread);
-        let places = &c.settings.places;
-        for entry in listing.entries {
+        let steady = c.settings.places[at].folder.steady;
+        for mut entry in listing.entries {
             let path = join(&folder, &entry.name);
+            let places = &c.settings.places;
             match (entry.kind, class_of(places, &folder, &entry.name)) {
+                _ if path.len() > LONGEST_PATH => {
+                    gaps.other.insert(path);
+                }
                 (Kind::Folder, _) if places[at].depth_of(&path).is_some() => open.push((at, path)),
-                (Kind::File, Some(class)) if path.len() <= LONGEST_PATH => found.push(Found {
-                    folder: folder.clone(),
-                    entry,
-                    class,
-                    steady: places[at].folder.steady,
-                }),
+                (Kind::File, Some(class)) => {
+                    // Without its size, nobody would see that a file still grows.
+                    if steady {
+                        entry.size = c.size_of(&entry).await?;
+                    }
+                    found.push(Found {
+                        folder: folder.clone(),
+                        entry,
+                        class,
+                        steady,
+                    });
+                }
                 _ => {
                     gaps.other.insert(path);
                 }
@@ -145,50 +173,67 @@ async fn survey(c: &mut FtpClient, only_steady: bool, gaps: &mut Gaps) -> Driver
         }
     }
     found.sort_by_key(Found::path);
+    // The store of versions refuses a name that comes twice.
+    found.dedup_by_key(|file| file.path());
     Ok(found)
 }
 
-/// `None` when the file has to stay out, with the reason in `gaps`.
-async fn fetch(
+/// `None` when the file has to stay out, with the reason in `gaps`. A file that `grows` may
+/// be longer than the list says, because somebody writes on at its end.
+pub(super) async fn fetch(
     c: &mut FtpClient,
     file: &Found,
     room: u64,
+    grows: bool,
     gaps: &mut Gaps,
 ) -> DriverResult<Option<Vec<u8>>> {
     let path = file.path();
     if let Err(reply) = c.enter(&file.folder).await? {
-        gaps.refuse(&path, &reply);
+        gaps.refused.insert(path, reply);
         return Ok(None);
     }
-    let Some(size) = c.size_of(&file.entry).await? else {
-        gaps.unsure.insert(path);
-        return Ok(None);
+    let size = match c.size_of(&file.entry).await? {
+        Some(size) => size,
+        None if file.steady => {
+            return Err(DriverError::Unsupported(format!(
+                "the device does not tell the size of {path}"
+            )));
+        }
+        None => {
+            gaps.unsure.insert(path);
+            return Ok(None);
+        }
     };
     if size > room {
         gaps.beyond.insert(path);
         return Ok(None);
     }
-    match c.fetch(&file.entry.name, room).await? {
-        // Codes from 400 to 499 mean "not now", which is no protection.
-        Err(reply) if file.steady && reply.code < 500 => {
-            return Err(DriverError::Precondition(format!(
-                "{path} cannot be read right now ({})",
-                reply.shown()
-            )));
+    let bytes = match c.try_fetch(&file.entry.name, room).await? {
+        Err(reply) if file.steady && reply.is_temporary() => return Err(reply.not_now(&path)),
+        Err(reply) => {
+            gaps.refused.insert(path, reply);
+            return Ok(None);
         }
-        Err(reply) => gaps.refuse(&path, &reply),
-        Ok(bytes) if bytes.len() as u64 == size => return Ok(Some(bytes)),
-        Ok(bytes) if file.steady => {
-            return Err(DriverError::Precondition(format!(
-                "{path} has {size} bytes in the list, but {} arrived; it was changed meanwhile",
-                bytes.len()
-            )));
+        Ok(Received::Slow) => {
+            gaps.slow.insert(path);
+            return Ok(None);
         }
-        Ok(_) => {
+        Ok(Received::Late) => {
+            gaps.late.insert(path);
+            return Ok(None);
+        }
+        Ok(Received::Whole(bytes)) => bytes,
+    };
+    match bytes.len() as u64 {
+        len if len == size || grows && len > size => Ok(Some(bytes)),
+        len if file.steady => Err(DriverError::Precondition(format!(
+            "{path} has {size} bytes in the list, but {len} arrived; it was changed meanwhile"
+        ))),
+        _ => {
             gaps.changing.insert(path);
+            Ok(None)
         }
     }
-    Ok(None)
 }
 
 pub async fn read(c: &mut FtpClient, progress: &Progress) -> DriverResult<Capture> {
@@ -201,6 +246,13 @@ pub async fn read(c: &mut FtpClient, progress: &Progress) -> DriverResult<Captur
         return Err(nothing(profile, &gaps));
     }
     let program = found.extract_if(.., |f| f.steady).collect::<Vec<_>>();
+    let is_empty = |f: &&Found| is_essential(&f.entry.name) && f.entry.size == Some(0);
+    if let Some(file) = program.iter().find(is_empty) {
+        return Err(DriverError::Precondition(format!(
+            "{} is empty",
+            file.path()
+        )));
+    }
     if !profile.settle.is_zero() {
         progress.step(0, program.len() as u32, &program[0].entry.name);
         sleep(profile.settle).await;
@@ -220,7 +272,7 @@ pub async fn read(c: &mut FtpClient, progress: &Progress) -> DriverResult<Captur
     let mut artifacts = Vec::new();
     for (done, file) in taken.iter().enumerate() {
         progress.step(done as u32, total, &file.entry.name);
-        if let Some(bytes) = fetch(c, file, room, &mut gaps).await? {
+        if let Some(bytes) = fetch(c, file, room, false, &mut gaps).await? {
             room -= bytes.len() as u64;
             artifacts.push(Artifact::new(stored(&file.path()), file.class, bytes));
         }
@@ -290,20 +342,23 @@ pub async fn read(c: &mut FtpClient, progress: &Progress) -> DriverResult<Captur
 }
 
 fn nothing(profile: &Profile, gaps: &Gaps) -> DriverError {
-    let refused: Vec<_> = gaps.refused.iter().map(String::as_str).collect();
-    let refused = some_of(&refused);
+    let refused = first_of(&gaps.refusals());
+    // An Omron has only one folder here, and a Modicon only one that counts.
+    let is_main = |path: &str| profile.brand == Brand::Omron || path.starts_with(APPLICATION);
+    let main = || gaps.refused.iter().filter(|(path, _)| is_main(path));
+    if let Some((path, reply)) = main().find(|(_, reply)| reply.is_temporary()) {
+        return reply.not_now(path);
+    }
     match profile.brand {
-        Brand::Schneider if gaps.refused.iter().any(|r| r.starts_with(APPLICATION)) => {
-            DriverError::Protected(format!(
-                "the application cannot be read with this account: {refused}. The account needs \
-                 the right VIEW for FTP; it is also possible that this firmware keeps its files \
-                 elsewhere"
-            ))
-        }
+        Brand::Schneider if main().next().is_some() => DriverError::Protected(format!(
+            "the application cannot be read with this account: {refused}. The account needs \
+             the right VIEW for FTP; it is also possible that this firmware keeps its files \
+             elsewhere"
+        )),
         Brand::Schneider => {
             DriverError::Unsupported(format!("there is no application in {APPLICATION}"))
         }
-        Brand::Omron if gaps.refused.iter().any(|r| r.contains("Backup.dat")) => {
+        Brand::Omron if main().any(|(path, _)| path.contains("Backup.dat")) => {
             DriverError::Protected(format!("the backup cannot be read: {refused}"))
         }
         Brand::Omron => DriverError::Precondition(format!(

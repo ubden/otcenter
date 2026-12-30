@@ -7,6 +7,7 @@ import type { CardImage, Device, Job } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, ErrorNote, Heading, Loading } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
+import { isFailsafe } from '../../library/facts'
 import { fileSize } from '../history/words'
 import { AddImage } from './AddImage'
 import { CardArt } from './CardArt'
@@ -41,6 +42,7 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
   const subject: Subject = { device, entry, kind, usual }
   const { last } = factsOf(images)
   // The reader of this computer works for one card at a time; files can be added meanwhile.
+  const closed = !!entry && isFailsafe(entry)
   const free = !elsewhere && (!running || running.kind === 'card_upload')
   const close = () => {
     setOpen(undefined)
@@ -71,7 +73,7 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
             ) : (
               trouble && (
                 <Failed job={trouble}>
-                  {engineer && free && again && (
+                  {engineer && free && again && !closed && (
                     <Button small onClick={() => setOpen(again)}>
                       {t('card_write_again')}
                     </Button>
@@ -118,11 +120,16 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
         {images.length > 0 && (
           <section>
             <Heading>{t('card_images')}</Heading>
-            <ImageList images={images} onWrite={free ? setOpen : undefined} />
+            <ImageList images={images} onWrite={free && !closed ? setOpen : undefined} />
           </section>
         )}
       </div>
       <aside className="flex min-w-0 flex-col gap-10">
+        {closed && (
+          <Aside title={t('card_failsafe')}>
+            <p className="max-w-prose text-[13px] text-ink-2">{t('card_failsafe_p')}</p>
+          </Aside>
+        )}
         {(usual === 'simatic' || images.some((i) => i.content === 'simatic')) && (
           <Aside title={t('card_simatic')}>
             <Bound />

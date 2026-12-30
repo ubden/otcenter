@@ -61,7 +61,14 @@ export const ACTIONS: Record<string, Action> = {
             ? 'au_version_note'
             : 'au_version_note_remove',
   },
+  'data.settings': {
+    topic: 'devices',
+    sentence: (_, d) => (d.on ? 'au_data_on' : 'au_data_off'),
+  },
+  'data.fetch': { topic: 'devices', sentence: 'au_data_fetch' },
+  'data.download': { topic: 'devices', sentence: 'au_data_download' },
   'program.settle': { topic: 'programs', sentence: 'au_program_settle' },
+  'load.settings': { topic: 'programs', sentence: 'au_load_settings' },
   'load.start': { topic: 'programs', sentence: 'au_load_start' },
   'load.restart': { topic: 'programs', sentence: 'au_load_restart' },
   'load.done': { topic: 'programs', sentence: 'au_load_done' },
@@ -89,9 +96,20 @@ export const ACTIONS: Record<string, Action> = {
   },
   'screen.policy': { topic: 'settings', sentence: 'au_screen_policy' },
   'backup.policy': { topic: 'settings', sentence: 'au_backup_policy' },
+  'copy_target.create': { topic: 'settings', sentence: 'au_copy_target_create' },
+  'copy_target.update': { topic: 'settings', sentence: 'au_copy_target_update' },
+  'copy_target.delete': { topic: 'settings', sentence: 'au_copy_target_delete' },
+  'copy.start': { topic: 'programs', sentence: 'au_copy_start' },
+  'copy.check': { topic: 'programs', sentence: 'au_copy_check' },
+  'copy.stop': { topic: 'programs', sentence: 'au_copy_stop' },
+  restore: { topic: 'settings', sentence: 'au_restore' },
   'network.access': { topic: 'settings', sentence: 'au_network' },
   'bridge.create': { topic: 'settings', sentence: 'au_bridge_create' },
   'bridge.delete': { topic: 'settings', sentence: 'au_bridge_delete' },
+  'update.check': { topic: 'settings', sentence: 'au_update_check' },
+  'update.install': { topic: 'settings', sentence: 'au_update_install' },
+  'update.stop': { topic: 'settings', sentence: 'au_update_stop' },
+  'update.settings': { topic: 'settings', sentence: 'au_update_settings' },
 }
 
 export const topicOf = (a: AuditEntry): Topic => ACTIONS[a.action]?.topic ?? 'other'

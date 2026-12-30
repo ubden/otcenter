@@ -10,9 +10,10 @@ import {
   Pencil,
   Upload,
 } from 'lucide-react'
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { memo, type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ApiError, api } from '../../../api/client'
+import { useCopied } from '../../../api/copies'
 import { useActiveLoad, useLook, useRunning, useTakesPrograms } from '../../../api/load'
 import { type Entry, useBackups, useCan, useChange } from '../../../api/queries'
 import type { Device, DeviceStatus, Version } from '../../../api/types'
@@ -21,6 +22,7 @@ import { Button, cx, ErrorNote, Field, IconButton, Input, Modal, working } from 
 import { DeviceArt } from '../../../ui/device'
 import { pageOf } from '../../../ui/near'
 import { STAGE_ACTION, StageSurface } from '../../../ui/stage'
+import { SecondSign } from '../../copies/SecondSign'
 import { LoadDialog } from '../load/LoadDialog'
 import { workOf } from '../load/state'
 import { BAR } from './steps'
@@ -48,6 +50,7 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
   const active = useActiveLoad(v.device_id)
   const look = useLook(v.device_id, v.id, { on: takes && engineer && !active && !onBoard, watch: true }).data
   const mine = active && workOf(active).version === v.id
+  const second = useCopied(v.device_id)?.(v.id)
   const [loading, setLoading] = useState(false)
   const [noting, setNoting] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -146,6 +149,8 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
                 </h1>
                 <p className="mt-1 text-ink-2">
                   {t(`why_${v.reason}`)} · {when(v.at)} · {author(v)}
+                  {second && ' · '}
+                  <SecondSign at={second} />
                 </p>
                 {facts.length > 0 && <p className="mt-0.5 font-mono text-[12.5px] text-ink-3">{facts.join('  ')}</p>}
                 {(v.note || engineer) && (
@@ -235,7 +240,7 @@ export function Pair({
   onSwap: () => void
 }) {
   const { t } = useI18n()
-  const all = [...others, v].sort((a, b) => b.number - a.number)
+  const all = useMemo(() => [...others, v].sort((a, b) => b.number - a.number), [others, v])
   return (
     <span className="flex min-w-0 items-center gap-1">
       <Side
@@ -261,15 +266,15 @@ export function Pair({
   )
 }
 
-function Options({ list }: { list: Version[] }) {
+/** A device can have thousands of them, and the page around is drawn again with every step through the text. */
+const Options = memo(function Options({ list }: { list: Version[] }) {
   const { t, when } = useI18n()
   return list.map((x) => (
     <option key={x.id} value={x.id}>
-      v{x.number} · {when(x.at)}
-      {x.approved_by ? ` · ${t('approved')}` : ''}
+      {`v${x.number} · ${when(x.at)}${x.approved_by ? ` · ${t('approved')}` : ''}`}
     </option>
   ))
-}
+})
 
 function Side({
   sign,

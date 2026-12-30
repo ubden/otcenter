@@ -129,7 +129,7 @@ impl App {
     pub async fn archive(&self) -> ApiResult<Archive> {
         let dir: Option<String> = self.db.run(|c| otc_store::setting(c, "storage")).await?;
         let dir = dir.ok_or_else(|| ApiError::conflict("not_set_up"))?;
-        Ok(self.archives.get(&dir))
+        Ok(self.archive_in(&dir))
     }
 
     async fn record(&self, entry: Entry, files: Vec<Original>) -> ApiResult<Option<Version>> {
@@ -151,7 +151,7 @@ impl App {
             // Unchanged files keep their text, which matters for folders with thousands of files.
             let mut texts: HashMap<String, Vec<(String, String)>> = HashMap::new();
             if let Some(last) = &last {
-                let repo = archive.repo(&device)?;
+                let repo = archive.repo_of(last)?;
                 let same: HashMap<_, _> = files.iter().map(|f| (&f.path, &f.sha256)).collect();
                 for t in repo.texts(&last.commit_id)? {
                     let is_same = old

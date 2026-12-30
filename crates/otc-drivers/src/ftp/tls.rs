@@ -1,6 +1,7 @@
 //! Encryption for the control and the data connections (explicit FTPS, RFC 4217).
 
 use std::{
+    io,
     net::IpAddr,
     sync::{Arc, Mutex, PoisonError},
     time::Duration,
@@ -16,13 +17,21 @@ use rustls::{
     pki_types::{CertificateDer, ServerName, UnixTime},
 };
 use tokio::{
-    io::{AsyncRead, AsyncWrite},
+    io::{AsyncRead, AsyncReadExt, AsyncWrite},
     time::timeout,
 };
 
 pub trait Stream: AsyncRead + AsyncWrite + Send + Unpin {}
 impl<T: AsyncRead + AsyncWrite + Send + Unpin> Stream for T {}
 pub type Wire = Box<dyn Stream>;
+
+/// 0 at the end of the connection. Many servers end the encryption without a farewell.
+pub async fn read(wire: &mut Wire, into: &mut Vec<u8>) -> io::Result<usize> {
+    match wire.read_buf(into).await {
+        Err(e) if e.kind() == io::ErrorKind::UnexpectedEof => Ok(0),
+        read => read,
+    }
+}
 
 pub struct Tls {
     connector: TlsConnector,

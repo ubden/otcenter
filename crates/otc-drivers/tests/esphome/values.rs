@@ -26,6 +26,7 @@ async fn a_healthy_board_has_no_findings_and_only_real_values() {
     let (_sim, ep) = boiler().await;
     let report = EsphomeDriver.health(&ep).await.unwrap();
     assert_eq!(codes(&report), [""; 0]);
+    assert_eq!(report.unjudged, [""; 0]);
     let metrics: Vec<_> = report
         .metrics
         .iter()
@@ -44,12 +45,38 @@ async fn a_board_without_a_key_is_a_finding() {
     assert_eq!(report.diagnostics[0].severity, Severity::Warning);
 }
 
+const PROBLEM: &str = "esphome.problem.binary_sensor.seviye_ar_zas_";
+const SENSOR_FAILED: &str = "esphome.sensor_failed.sensor.kazan_s_cakl___";
+
+/// A board sends its values one by one after a start; an alarm must not end with the first
+/// ones.
+#[tokio::test]
+async fn what_has_no_value_yet_is_not_over() {
+    let (sim, ep) = boiler().await;
+    sim.device.with(|b| {
+        b.set("Seviye arızası", Value::Never);
+        b.set(TEMPERATURE, Value::Missing);
+        b.set("Wi-Fi Signal", Value::Never);
+        b.set("Reset Reason", Value::Missing);
+    });
+    let report = EsphomeDriver.health(&ep).await.unwrap();
+    assert_eq!(codes(&report), ["esphome.no_value"]);
+    for code in [PROBLEM, SENSOR_FAILED, "esphome.wifi"] {
+        assert!(report.leaves_open(code), "{code}");
+    }
+    // It has run for longer than an hour, so that one is over.
+    assert!(!report.leaves_open("esphome.reset"));
+    sim.device.with(|b| b.set("Uptime", Value::Missing));
+    let report = EsphomeDriver.health(&ep).await.unwrap();
+    assert!(report.leaves_open("esphome.reset"));
+}
+
 #[tokio::test]
 async fn faults_come_and_go() {
     let (sim, ep) = boiler().await;
     sim.device.with(Board::fail);
     let report = EsphomeDriver.health(&ep).await.unwrap();
-    assert_eq!(codes(&report), ["esphome.problem", "esphome.sensor_failed"]);
+    assert_eq!(codes(&report), [PROBLEM, SENSOR_FAILED]);
     assert!(report.diagnostics[0].text.tr.contains("Seviye arızası"));
     assert!(report.diagnostics[1].text.en.contains(TEMPERATURE));
 
@@ -125,10 +152,7 @@ async fn a_point_without_a_value_is_silent_and_never_zero() {
         assert_eq!(report.points[i].value, None, "{:?}", report.points[i]);
     }
     let report = EsphomeDriver.health(&ep).await.unwrap();
-    assert_eq!(
-        codes(&report),
-        ["esphome.sensor_failed", "esphome.no_value"]
-    );
+    assert_eq!(codes(&report), [SENSOR_FAILED, "esphome.no_value"]);
     assert!(report.diagnostics[1].text.en.contains("Kapı, Pompa"));
 }
 

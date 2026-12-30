@@ -273,7 +273,8 @@ impl Driver for RaspberryDriver {
             Ok(report) => Ok(report),
             // The computer answers; what is missing is a decision of a person.
             Err(trouble) => match trouble.finding() {
-                Some(f) => Ok(HealthReport::assess(RunMode::Unknown, vec![f], vec![])),
+                Some(f) => Ok(HealthReport::assess(RunMode::Unknown, vec![f], vec![])
+                    .unjudged(["linux.", "pi."].map(String::from))),
                 None => Err(trouble.into()),
             },
         }

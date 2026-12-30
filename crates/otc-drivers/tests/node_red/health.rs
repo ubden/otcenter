@@ -12,6 +12,7 @@ async fn a_well_set_up_runtime_is_well() {
     let (_sim, ep) = line().await;
     let report = NodeRedDriver.health(&ep).await.unwrap();
     assert_eq!(codes(&report), [""; 0]);
+    assert_eq!(report.unjudged, [""; 0]);
     assert_eq!(
         (report.condition, report.mode),
         (Condition::Ok, RunMode::Unknown)
@@ -78,6 +79,18 @@ async fn a_fault_at_the_door_is_shown_even_if_the_sign_in_fails() {
         .unwrap();
     assert_eq!(codes(&report), ["nodered.write", "nodered.unchecked"]);
     assert_eq!(report.condition, Condition::Fault);
+    // What lies behind the door is not over because nobody got in.
+    for code in [
+        "nodered.unsupported",
+        "nodered.not_loaded",
+        "nodered.stopped",
+        "nodered.safe",
+        "nodered.missing_types.ui_gauge",
+        "nodered.memory",
+    ] {
+        assert!(report.leaves_open(code), "{code}");
+    }
+    assert!(!report.leaves_open("nodered.open") && !report.leaves_open("nodered.plain"));
 }
 
 #[tokio::test]
@@ -85,9 +98,16 @@ async fn missing_node_types_are_a_fault_although_the_state_says_start() {
     let (sim, ep) = line().await;
     let gone = sim.device.with(|r| r.uninstall("node-red-dashboard"));
     let report = NodeRedDriver.health(&ep).await.unwrap();
-    assert_eq!(codes(&report), ["nodered.missing_types"]);
-    let text = &find(&report, "nodered.missing_types").text;
-    assert!(text.en.contains("ui_gauge, ui_group, ui_tab"), "{text:?}");
+    assert_eq!(
+        codes(&report),
+        [
+            "nodered.missing_types.ui_gauge",
+            "nodered.missing_types.ui_group",
+            "nodered.missing_types.ui_tab"
+        ]
+    );
+    let text = &find(&report, "nodered.missing_types.ui_group").text;
+    assert!(text.en.contains(": ui_group."), "{text:?}");
     sim.device.with(|r| r.install(gone));
     let report = NodeRedDriver.health(&ep).await.unwrap();
     assert_eq!(report.condition, Condition::Ok);
@@ -101,7 +121,7 @@ async fn missing_node_types_are_a_fault_although_the_state_says_start() {
         sim.device
             .with(|r| r.sets.last_mut().unwrap().err = Some(error));
         let report = NodeRedDriver.health(&ep).await.unwrap();
-        let text = &find(&report, "nodered.missing_types").text;
+        let text = &find(&report, "nodered.missing_types.ui_gauge").text;
         assert!(text.tr.contains(": ui_gauge."), "{text:?}");
     }
     // Or it is switched off.
@@ -110,7 +130,7 @@ async fn missing_node_types_are_a_fault_although_the_state_says_start() {
         (set.err, set.enabled) = (None, false);
     });
     let report = NodeRedDriver.health(&ep).await.unwrap();
-    assert_eq!(codes(&report), ["nodered.missing_types"]);
+    assert_eq!(codes(&report), ["nodered.missing_types.ui_gauge"]);
 }
 
 #[tokio::test]
@@ -120,6 +140,9 @@ async fn a_program_that_could_not_be_loaded_is_a_fault() {
     let report = NodeRedDriver.health(&ep).await.unwrap();
     assert_eq!(codes(&report), ["nodered.not_loaded"]);
     assert_eq!(report.condition, Condition::Fault);
+    assert!(report.leaves_open("nodered.stopped"));
+    assert!(report.leaves_open("nodered.missing_types.ui_gauge"));
+    assert!(!report.leaves_open("nodered.memory"));
     // There is nothing to compare or to save, and the person learns why.
     let revision = NodeRedDriver.fingerprint(&ep).await.map(drop);
     let backup = NodeRedDriver.capture(&ep, &Progress::silent()).await;
@@ -149,9 +172,12 @@ async fn an_old_runtime_is_still_checked() {
         ]
     );
     assert_eq!(report.condition, Condition::Warning);
+    for code in ["nodered.stopped", "nodered.safe", "nodered.memory"] {
+        assert!(report.leaves_open(code), "{code}");
+    }
     sim.device.with(|r| r.uninstall("node-red-dashboard"));
     let report = NodeRedDriver.health(&ep).await.unwrap();
-    find(&report, "nodered.missing_types");
+    find(&report, "nodered.missing_types.ui_gauge");
 }
 
 /// An open editor stays the most important thing to say, also when the rest takes too long.
@@ -202,6 +228,7 @@ async fn without_diagnostics_there_are_no_numbers() {
     sim.device.with(|r| r.diagnostics = false);
     let report = NodeRedDriver.health(&ep).await.unwrap();
     assert_eq!(codes(&report), ["nodered.diagnostics"]);
+    assert_eq!(report.unjudged, ["nodered.memory"]);
     assert!(report.metrics.is_empty());
     assert_eq!(report.condition, Condition::Ok);
     let identity = NodeRedDriver.identify(&ep).await.unwrap();

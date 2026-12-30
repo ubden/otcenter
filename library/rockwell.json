@@ -471,9 +471,116 @@
         {
           "title": "libplctag",
           "url": "https://github.com/libplctag/libplctag"
+        },
+        {
+          "title": "SLC 5/01 and 5/02 installation instructions (copy)",
+          "url": "https://manuzoid.com.de/manuals/GqpoA-Allen-Bradley%20SLC%205%2001"
         }
       ],
       "models": [
+        {
+          "id": "rockwell.slc-500.l511",
+          "name": "SLC 5/01 (1K)",
+          "order_code": "1747-L511",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "DH-485"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE"
+              ],
+              "channel1": "dh485"
+            }
+          },
+          "note": {
+            "tr": "1K komut belleği. DH-485 ağında yalnızca yanıt verir. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "1K instruction memory. On DH-485 it only answers. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+          }
+        },
+        {
+          "id": "rockwell.slc-500.l514",
+          "name": "SLC 5/01 (4K)",
+          "order_code": "1747-L514",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "DH-485"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE"
+              ],
+              "channel1": "dh485"
+            }
+          },
+          "note": {
+            "tr": "4K komut belleği. DH-485 ağında yalnızca yanıt verir. Ön yüzü L511 ile aynıdır. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "4K instruction memory. On DH-485 it only answers. Its front equals that of the L511. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+          }
+        },
+        {
+          "id": "rockwell.slc-500.l524",
+          "name": "SLC 5/02",
+          "order_code": "1747-L524",
+          "size": {
+            "width": 35,
+            "height": 145,
+            "depth": 142,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "DH-485"
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-slc-500",
+            "params": {
+              "leds": [
+                "RUN",
+                "FLT",
+                "BATT",
+                "FORCE",
+                "COMM"
+              ],
+              "channel1": "dh485"
+            }
+          },
+          "note": {
+            "tr": "4K komut belleği. 5/01 tipinden farkı COMM göstergesidir. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "4K instruction memory. It differs from the 5/01 by the COMM indicator. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+          }
+        },
         {
           "id": "rockwell.slc-500.l532",
           "name": "SLC 5/03",
@@ -741,9 +848,151 @@
         {
           "title": "libplctag",
           "url": "https://github.com/libplctag/libplctag"
+        },
+        {
+          "title": "MicroLogix Selection Guide 1761-SG001D, 05/2009 (copy)",
+          "url": "https://static.chipdip.ru/lib/834/DOC025834009.pdf"
+        },
+        {
+          "title": "MicroLogix 1000 installation instructions, 1761-IN001C, 03/2008 (copy)",
+          "url": "https://docs.rs-online.com/589a/0900766b80dfb3a2.pdf"
+        },
+        {
+          "title": "MicroLogix 1000 installation instructions with wiring diagrams, older edition (copy)",
+          "url": "https://farnell.com/datasheets/67991.pdf"
+        },
+        {
+          "title": "MicroLogix 1100 installation instructions, 1763-IN001C, 06/2015 (copy)",
+          "url": "https://media.distributordatasolutions.com/AB-Symmetrix-product/2021q1/documents/a9b44db2aafaad912042152d65755de8ba0491ff.pdf"
+        },
+        {
+          "title": "MicroLogix 1200 installation instructions, 1762-IN006D, 03/2004 (copy)",
+          "url": "https://armstronginternational.com/wp-content/uploads/IOM_MicroLogix1200ProgrammableControllers_EN.pdf"
+        },
+        {
+          "title": "MicroLogix 1400 installation instructions, 1766-IN001E, 04/2017 (copy)",
+          "url": "https://documents.mrosupply.com/product_documents/57/16/5716201/SPEC_47790653_SpecificationSheet_o9W3ORd.pdf"
+        },
+        {
+          "title": "MicroLogix 1500 installation instructions, 1764-5.1 (copy)",
+          "url": "https://docs.rs-online.com/73bc/0900766b8002c606.pdf"
         }
       ],
       "models": [
+        {
+          "id": "rockwell.micrologix.1000-l10bwa",
+          "name": "MicroLogix 1000 L10BWA",
+          "order_code": "1761-L10BWA",
+          "size": {
+            "width": 120,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 10,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l10bwb",
+          "name": "MicroLogix 1000 L10BWB",
+          "order_code": "1761-L10BWB",
+          "size": {
+            "width": 120,
+            "height": 80,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 10,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l16awa",
+          "name": "MicroLogix 1000 L16AWA",
+          "order_code": "1761-L16AWA",
+          "size": {
+            "width": 133,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 16,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
         {
           "id": "rockwell.micrologix.1000-l16bwa",
           "name": "MicroLogix 1000 (16 I/O)",
@@ -783,14 +1032,14 @@
           }
         },
         {
-          "id": "rockwell.micrologix.1000-l32bwa",
-          "name": "MicroLogix 1000 (32 I/O)",
-          "order_code": "1761-L32BWA",
+          "id": "rockwell.micrologix.1000-l16bwb",
+          "name": "MicroLogix 1000 L16BWB",
+          "order_code": "1761-L16BWB",
           "size": {
-            "width": 200,
+            "width": 120,
             "height": 80,
-            "depth": 73,
-            "confirmed": false
+            "depth": 40,
+            "confirmed": true
           },
           "ports": [
             {
@@ -799,6 +1048,169 @@
               "label": ""
             }
           ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 16,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l16bbb",
+          "name": "MicroLogix 1000 L16BBB",
+          "order_code": "1761-L16BBB",
+          "size": {
+            "width": 120,
+            "height": 80,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 16,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 4 tanesi transistör, 2 tanesi röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs; 4 of the outputs are transistor, 2 are relay. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l20awa-5a",
+          "name": "MicroLogix 1000 L20AWA-5A",
+          "order_code": "1761-L20AWA-5A",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 20,
+              "analog": [
+                4,
+                1
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "120 V AC inputs, relay outputs. It also has 4 analog inputs and 1 analog output. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l20bwa-5a",
+          "name": "MicroLogix 1000 L20BWA-5A",
+          "order_code": "1761-L20BWA-5A",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 20,
+              "analog": [
+                4,
+                1
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs, relay outputs. It also has 4 analog inputs and 1 analog output. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l32awa",
+          "name": "MicroLogix 1000 L32AWA",
+          "order_code": "1761-L32AWA",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
           "drawing": {
             "template": "rockwell-micrologix",
             "params": {
@@ -813,8 +1225,170 @@
             }
           },
           "note": {
-            "tr": "Genişlik doğrulanmadı: bir arama özeti 120 mm yazar, 32 noktalı gövde için 200 mm tahmin edildi. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The width is not confirmed: one search summary says 120 mm, 200 mm is our estimate for the 32-point body. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l32bwa",
+          "name": "MicroLogix 1000 (32 I/O)",
+          "order_code": "1761-L32BWA",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 73,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 32,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l32bwb",
+          "name": "MicroLogix 1000 L32BWB",
+          "order_code": "1761-L32BWB",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 32,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1000-l32bbb",
+          "name": "MicroLogix 1000 L32BBB",
+          "order_code": "1761-L32BBB",
+          "size": {
+            "width": 200,
+            "height": 80,
+            "depth": 40,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1000",
+              "points": 32,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 10 tanesi transistör, 2 tanesi röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs; 10 of the outputs are transistor, 2 are relay. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1100-l16awa",
+          "name": "MicroLogix 1100 L16AWA",
+          "order_code": "1763-L16AWA",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1100",
+              "points": 16,
+              "lcd": true,
+              "analog": [
+                2,
+                0
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Ayrıca 2 analog giriş vardır. Kanal 0 RS-232 ve RS-485 olarak kullanılabilir.",
+            "en": "120 V AC inputs, relay outputs. It also has 2 analog inputs. Channel 0 works as RS-232 or RS-485."
           }
         },
         {
@@ -853,6 +1427,10 @@
                 "RUN",
                 "FAULT",
                 "FORCE"
+              ],
+              "analog": [
+                2,
+                0
               ]
             }
           },
@@ -862,14 +1440,110 @@
           }
         },
         {
-          "id": "rockwell.micrologix.1200-l24bwa",
-          "name": "MicroLogix 1200 (24 I/O)",
-          "order_code": "1762-L24BWA",
+          "id": "rockwell.micrologix.1100-l16bbb",
+          "name": "MicroLogix 1100 L16BBB",
+          "order_code": "1763-L16BBB",
           "size": {
             "width": 110,
             "height": 90,
             "depth": 87,
-            "confirmed": false
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1100",
+              "points": 16,
+              "lcd": true,
+              "analog": [
+                2,
+                0
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 2 tanesi röle, 4 tanesi transistördür. Ayrıca 2 analog giriş vardır. Kanal 0 RS-232 ve RS-485 olarak kullanılabilir.",
+            "en": "24 V DC inputs; 2 of the outputs are relay, 4 are transistor. It also has 2 analog inputs. Channel 0 works as RS-232 or RS-485."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1100-l16dwd",
+          "name": "MicroLogix 1100 L16DWD",
+          "order_code": "1763-L16DWD",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            }
+          ],
+          "digital_inputs": 10,
+          "digital_outputs": 6,
+          "supply": "12-24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1100",
+              "points": 16,
+              "lcd": true,
+              "analog": [
+                2,
+                0
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 12 veya 24 V DC, çıkışlar röledir. Ayrıca 2 analog giriş vardır. Kanal 0 RS-232 ve RS-485 olarak kullanılabilir.",
+            "en": "12 or 24 V DC inputs, relay outputs. It also has 2 analog inputs. Channel 0 works as RS-232 or RS-485."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l24awa",
+          "name": "MicroLogix 1200 L24AWA",
+          "order_code": "1762-L24AWA",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
           },
           "ports": [
             {
@@ -895,19 +1569,19 @@
             }
           },
           "note": {
-            "tr": "Üçüncü taraf bir özet 110 ile 160 mm arası genişlik verir; bu tipe 110 mm atanması tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "A third-party summary gives widths from 110 to 160 mm; assigning 110 mm to this type is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
           }
         },
         {
-          "id": "rockwell.micrologix.1200-l40bwa",
-          "name": "MicroLogix 1200 (40 I/O)",
-          "order_code": "1762-L40BWA",
+          "id": "rockwell.micrologix.1200-l24bwa",
+          "name": "MicroLogix 1200 (24 I/O)",
+          "order_code": "1762-L24BWA",
           "size": {
-            "width": 160,
+            "width": 110,
             "height": 90,
             "depth": 87,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -916,6 +1590,128 @@
               "label": "CH 0"
             }
           ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l24bwar",
+          "name": "MicroLogix 1200 L24BWAR",
+          "order_code": "1762-L24BWAR",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PROG/HMI"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; ön yüzdeki yeri tahmindir.",
+            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; its place on the front is an estimate."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l24bxb",
+          "name": "MicroLogix 1200 L24BXB",
+          "order_code": "1762-L24BXB",
+          "size": {
+            "width": 110,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 5 tanesi röle, 5 tanesi transistördür.",
+            "en": "24 V DC inputs; 5 of the outputs are relay, 5 are transistor."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l40awa",
+          "name": "MicroLogix 1200 L40AWA",
+          "order_code": "1762-L40AWA",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "120/240 V AC",
           "drawing": {
             "template": "rockwell-micrologix",
             "params": {
@@ -930,8 +1726,176 @@
             }
           },
           "note": {
-            "tr": "Üçüncü taraf bir özet 110 ile 160 mm arası genişlik verir; bu tipe 160 mm atanması tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "A third-party summary gives widths from 110 to 160 mm; assigning 160 mm to this type is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l40bwa",
+          "name": "MicroLogix 1200 (40 I/O)",
+          "order_code": "1762-L40BWA",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 40,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l40bwar",
+          "name": "MicroLogix 1200 L40BWAR",
+          "order_code": "1762-L40BWAR",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "PROG/HMI"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 40,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; ön yüzdeki yeri tahmindir.",
+            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; its place on the front is an estimate."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1200-l40bxb",
+          "name": "MicroLogix 1200 L40BXB",
+          "order_code": "1762-L40BXB",
+          "size": {
+            "width": 160,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1200",
+              "points": 40,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 8 tanesi röle, 8 tanesi transistördür.",
+            "en": "24 V DC inputs; 8 of the outputs are relay, 8 are transistor."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1400-l32awa",
+          "name": "MicroLogix 1400 L32AWA",
+          "order_code": "1766-L32AWA",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
           }
         },
         {
@@ -984,6 +1948,254 @@
           }
         },
         {
+          "id": "rockwell.micrologix.1400-l32bxb",
+          "name": "MicroLogix 1400 L32BXB",
+          "order_code": "1766-L32BXB",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 6 tanesi röle, 6 tanesi transistördür.",
+            "en": "24 V DC inputs; 6 of the outputs are relay, 6 are transistor."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1400-l32awaa",
+          "name": "MicroLogix 1400 L32AWAA",
+          "order_code": "1766-L32AWAA",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "analog": [
+                4,
+                2
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Ayrıca 4 analog giriş ve 2 analog çıkış vardır.",
+            "en": "120 V AC inputs, relay outputs. It also has 4 analog inputs and 2 analog outputs."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1400-l32bwaa",
+          "name": "MicroLogix 1400 L32BWAA",
+          "order_code": "1766-L32BWAA",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "analog": [
+                4,
+                2
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Ayrıca 4 analog giriş ve 2 analog çıkış vardır.",
+            "en": "24 V DC inputs, relay outputs. It also has 4 analog inputs and 2 analog outputs."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1400-l32bxba",
+          "name": "MicroLogix 1400 L32BXBA",
+          "order_code": "1766-L32BXBA",
+          "size": {
+            "width": 180,
+            "height": 90,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "CH 1"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 2"
+            }
+          ],
+          "digital_inputs": 20,
+          "digital_outputs": 12,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1400",
+              "points": 32,
+              "lcd": true,
+              "analog": [
+                4,
+                2
+              ],
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 6 tanesi röle, 6 tanesi transistördür. Ayrıca 4 analog giriş ve 2 analog çıkış vardır.",
+            "en": "24 V DC inputs; 6 of the outputs are relay, 6 are transistor. It also has 4 analog inputs and 2 analog outputs."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1500-24awa",
+          "name": "MicroLogix 1500 24AWA",
+          "order_code": "1764-24AWA",
+          "size": {
+            "width": 168,
+            "height": 138,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1500",
+              "points": 24,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "BAT.LO",
+                "COMM 0"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
           "id": "rockwell.micrologix.1500-24bwa",
           "name": "MicroLogix 1500",
           "order_code": "1764-24BWA",
@@ -1000,6 +2212,9 @@
               "label": "CH 0"
             }
           ],
+          "digital_inputs": 12,
+          "digital_outputs": 12,
+          "supply": "120/240 V AC",
           "drawing": {
             "template": "rockwell-micrologix",
             "params": {
@@ -1018,6 +2233,46 @@
           "note": {
             "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
             "en": "The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micrologix.1500-28bxb",
+          "name": "MicroLogix 1500 28BXB",
+          "order_code": "1764-28BXB",
+          "size": {
+            "width": 168,
+            "height": 138,
+            "depth": 87,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "CH 0"
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 12,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micrologix",
+            "params": {
+              "series": "1500",
+              "points": 28,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "BAT.LO",
+                "COMM 0"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC; çıkışların 6 tanesi röle, 6 tanesi transistördür. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "24 V DC inputs; 6 of the outputs are relay, 6 are transistor. The port list or type is general product knowledge, not confirmed from a source here."
           }
         }
       ]
@@ -1163,6 +2418,22 @@
         {
           "title": "libplctag",
           "url": "https://github.com/libplctag/libplctag"
+        },
+        {
+          "title": "Micro820 User Manual 2080-UM005G, 12/2023 (copy)",
+          "url": "https://www.otomasyonavm.com/p-pdf/p-allen-2/plc/micro800/2080-um005g.pdf"
+        },
+        {
+          "title": "Micro800 Selection Guide 2080-SG001J, 09/2025 (copy)",
+          "url": "https://www.klinkmann.com/hubfs/e-Catalogue/Rockwell%20Automation/Rockwell%202080-sg001_EN.pdf"
+        },
+        {
+          "title": "NHP product page 2080L20E20QWB",
+          "url": "https://www.nhp.com.au/product/2080L20E20QWB"
+        },
+        {
+          "title": "Micro830/850/870 User Manual 2080-UM002P, 12/2023 (copy)",
+          "url": "https://www.elmark.com.pl/amfile/file/download/file/140760/product/91017"
         }
       ],
       "models": [
@@ -1188,6 +2459,265 @@
           "note": {
             "tr": "Ölçü 2080-LC10 tipleri için okundu. Tümleşik ağ portu yoktur; bu genel ürün bilgisidir.",
             "en": "The size was read for the 2080-LC10 types. It has no built-in network port; this is general product knowledge."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc10-12awa",
+          "name": "Micro810 LC10-12AWA",
+          "order_code": "2080-LC10-12AWA",
+          "size": {
+            "width": 75,
+            "height": 91,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "120-240 V AC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 12,
+              "plugins": 0,
+              "lcd": true,
+              "leds": []
+            }
+          },
+          "note": {
+            "tr": "Girişler 120/240 V AC, çıkışlar röledir. Program USB adaptörüyle yüklenir. Ekran takılıp çıkarılabilir.",
+            "en": "120/240 V AC inputs, relay outputs. Programs are loaded with a USB adapter. The display can be plugged and removed."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc10-12qwb",
+          "name": "Micro810 LC10-12QWB",
+          "order_code": "2080-LC10-12QWB",
+          "size": {
+            "width": 75,
+            "height": 91,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 12,
+              "plugins": 0,
+              "lcd": true,
+              "leds": []
+            }
+          },
+          "note": {
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Program USB adaptörüyle yüklenir. Ekran takılıp çıkarılabilir.",
+            "en": "24 V DC inputs, relay outputs. Programs are loaded with a USB adapter. The display can be plugged and removed."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc10-12dwd",
+          "name": "Micro810 LC10-12DWD",
+          "order_code": "2080-LC10-12DWD",
+          "size": {
+            "width": 75,
+            "height": 91,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "12 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 12,
+              "plugins": 0,
+              "lcd": true,
+              "leds": []
+            }
+          },
+          "note": {
+            "tr": "Girişler 12 V DC, çıkışlar röledir. Program USB adaptörüyle yüklenir. Ekran takılıp çıkarılabilir.",
+            "en": "12 V DC inputs, relay outputs. Programs are loaded with a USB adapter. The display can be plugged and removed."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc10-12qbb",
+          "name": "Micro810 LC10-12QBB",
+          "order_code": "2080-LC10-12QBB",
+          "size": {
+            "width": 75,
+            "height": 91,
+            "depth": 59,
+            "confirmed": true
+          },
+          "ports": [],
+          "digital_inputs": 8,
+          "digital_outputs": 4,
+          "supply": "12-24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 12,
+              "plugins": 0,
+              "lcd": true,
+              "leds": []
+            }
+          },
+          "note": {
+            "tr": "Çıkışları transistördür. Program USB adaptörüyle yüklenir. Ekran takılıp çıkarılabilir.",
+            "en": "Its outputs are transistor type. Programs are loaded with a USB adapter. The display can be plugged and removed."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc20-20awb",
+          "name": "Micro820 LC20-20AWB",
+          "order_code": "2080-LC20-20AWB",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "8 girişi 120 V AC, 4 girişi 24 V DC, çıkışları röledir. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır.",
+            "en": "8 inputs for 120 V AC, 4 for 24 V DC, relay outputs. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc20-20qwb",
+          "name": "Micro820 LC20-20QWB",
+          "order_code": "2080-LC20-20QWB",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Çıkışları röledir. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır.",
+            "en": "Its outputs are relay type. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc20-20qwbr",
+          "name": "Micro820 LC20-20QWBR",
+          "order_code": "2080-LC20-20QWBR",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Çıkışları röledir, klemensleri sökülür. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır.",
+            "en": "Its outputs are relay type, its terminals are removable. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output."
           }
         },
         {
@@ -1218,6 +2748,8 @@
             }
           ],
           "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
           "drawing": {
             "template": "rockwell-micro800",
             "params": {
@@ -1233,8 +2765,160 @@
             }
           },
           "note": {
-            "tr": "Yeni tip 2080-L20E-20QBB olarak satılır. Çıkış sayısı kaynaklarda farklıdır, bu yüzden boş bırakıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The newer type is sold as 2080-L20E-20QBB. Sources disagree on the number of outputs, so it is left empty. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Çıkışları transistördür. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır. Sonunda R olan tiplerin klemensleri sökülür.",
+            "en": "Its outputs are transistor type. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output. The types ending in R have removable terminals."
+          }
+        },
+        {
+          "id": "rockwell.micro800.l20e-20qwb",
+          "name": "Micro820 L20E-20QWB",
+          "order_code": "2080-L20E-20QWB",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "LC20 tipinin yeni sürümüdür, USB-C programlama portu vardır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı; USB portunun yeri tahmindir. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır.",
+            "en": "Newer version of the LC20 with a USB-C programming port. A distributor page gives the size; it was not read in a vendor document. The place of the USB port is an estimate. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output."
+          }
+        },
+        {
+          "id": "rockwell.micro800.l20e-20qbb",
+          "name": "Micro820 L20E-20QBB",
+          "order_code": "2080-L20E-20QBB",
+          "size": {
+            "width": 104,
+            "height": 90,
+            "depth": 75,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 12,
+          "digital_outputs": 7,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 20,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "LC20 tipinin yeni sürümüdür, USB-C programlama portu vardır. Ölçüsü okunmadı, LC20 değeri yazıldı; USB portunun yeri tahmindir. Dört 24 V giriş 0-10 V analog giriş olarak da kullanılır, 1 analog çıkış vardır.",
+            "en": "Newer version of the LC20 with a USB-C programming port. Its size was not read and is that of the LC20; the place of the USB port is an estimate. Four of the 24 V inputs also work as 0-10 V analog inputs; there is 1 analog output."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc30-10qwb",
+          "name": "Micro830 (10 I/O)",
+          "order_code": "2080-LC30-10QWB",
+          "size": {
+            "width": 100,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 10,
+              "plugins": 2,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1277,8 +2961,52 @@
             }
           },
           "note": {
-            "tr": "10 noktalı 2080-LC30-10QWB aynı ölçüdedir. Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The 10-point 2080-LC30-10QWB has the same size. The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc30-24qwb",
+          "name": "Micro830 (24 I/O)",
+          "order_code": "2080-LC30-24QWB",
+          "size": {
+            "width": 150,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 24,
+              "plugins": 3,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1303,6 +3031,9 @@
               "label": ""
             }
           ],
+          "digital_inputs": 28,
+          "digital_outputs": 20,
+          "supply": "24 V DC",
           "drawing": {
             "template": "rockwell-micro800",
             "params": {
@@ -1323,14 +3054,14 @@
           }
         },
         {
-          "id": "rockwell.micro800.l50e-24qwb",
-          "name": "Micro850 (24 I/O)",
-          "order_code": "2080-L50E-24QWB",
+          "id": "rockwell.micro800.lc50-24qwb",
+          "name": "Micro850 LC50-24QWB",
+          "order_code": "2080-LC50-24QWB",
           "size": {
-            "width": 145,
+            "width": 158,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1369,16 +3100,16 @@
             }
           },
           "note": {
-            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır. 145 x 90 x 80 mm önceki 2080-LC50 24 noktalı tip için okundu; L50E için aynı olduğu varsayılır.",
-            "en": "The serial port works as RS-232 or RS-485 and is not isolated. 145 x 90 x 80 mm was read for the earlier 24-point 2080-LC50; assumed to be the same for the L50E."
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated."
           }
         },
         {
-          "id": "rockwell.micro800.lc50-48qwb",
-          "name": "Micro850 (48 I/O)",
-          "order_code": "2080-LC50-48QWB",
+          "id": "rockwell.micro800.l50e-24qwb",
+          "name": "Micro850 (24 I/O)",
+          "order_code": "2080-L50E-24QWB",
           "size": {
-            "width": 230,
+            "width": 158,
             "height": 90,
             "depth": 80,
             "confirmed": true
@@ -1400,6 +3131,60 @@
               "label": ""
             }
           ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 24,
+              "plugins": 3,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc50-48qwb",
+          "name": "Micro850 (48 I/O)",
+          "order_code": "2080-LC50-48QWB",
+          "size": {
+            "width": 238,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 28,
+          "digital_outputs": 20,
+          "supply": "24 V DC",
           "drawing": {
             "template": "rockwell-micro800",
             "params": {
@@ -1422,14 +3207,14 @@
           }
         },
         {
-          "id": "rockwell.micro800.lc70-24qwb",
-          "name": "Micro870",
-          "order_code": "2080-LC70-24QWB",
+          "id": "rockwell.micro800.l50e-48qwb",
+          "name": "Micro850 L50E-48QWB",
+          "order_code": "2080-L50E-48QWB",
           "size": {
-            "width": 145,
+            "width": 238,
             "height": 90,
             "depth": 80,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -1448,6 +3233,60 @@
               "label": ""
             }
           ],
+          "digital_inputs": 28,
+          "digital_outputs": 20,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 48,
+              "plugins": 5,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "LC50 tipinin yeni sürümüdür. Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "Newer version of the LC50. The serial port works as RS-232 or RS-485 and is not isolated."
+          }
+        },
+        {
+          "id": "rockwell.micro800.lc70-24qwb",
+          "name": "Micro870",
+          "order_code": "2080-LC70-24QWB",
+          "size": {
+            "width": 158,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
           "drawing": {
             "template": "rockwell-micro800",
             "params": {
@@ -1465,8 +3304,59 @@
             }
           },
           "note": {
-            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The serial port works as RS-232 or RS-485 and is not isolated. The size is an estimate, not read in a document."
+            "tr": "Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "The serial port works as RS-232 or RS-485 and is not isolated."
+          }
+        },
+        {
+          "id": "rockwell.micro800.l70e-24qwb",
+          "name": "Micro870 L70E-24QWB",
+          "order_code": "2080-L70E-24QWB",
+          "size": {
+            "width": 158,
+            "height": 90,
+            "depth": 80,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "rockwell-micro800",
+            "params": {
+              "points": 24,
+              "plugins": 3,
+              "leds": [
+                "POWER",
+                "RUN",
+                "FAULT",
+                "FORCE",
+                "COMM",
+                "MS",
+                "NS"
+              ]
+            }
+          },
+          "note": {
+            "tr": "LC70 tipinin yeni sürümüdür. Seri port RS-232 ve RS-485 olarak kullanılır, yalıtımsızdır.",
+            "en": "Newer version of the LC70. The serial port works as RS-232 or RS-485 and is not isolated."
           }
         }
       ]
@@ -1614,6 +3504,22 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "NHP product page 1769L18ERBB1B",
+          "url": "https://www.nhp.com.au/product/1769L18ERBB1B"
+        },
+        {
+          "title": "NHP product page 1769L27ERMQBFC1B",
+          "url": "https://www.nhp.com.au/product/1769L27ERMQBFC1B"
+        },
+        {
+          "title": "NHP product page 1769L30ER",
+          "url": "https://www.nhp.com.au/product/1769L30ER"
+        },
+        {
+          "title": "NHP product page 1769L33ER",
+          "url": "https://www.nhp.com.au/product/1769L33ER"
         }
       ],
       "models": [
@@ -1668,6 +3574,61 @@
           "note": {
             "tr": "Tümleşik giriş ve çıkış vardır; sayısı kaynaktan okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
             "en": "It has built-in I/O; the count was not read in a source. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l18er-bb1b",
+          "name": "CompactLogix 5370 L1 (512 KB)",
+          "order_code": "1769-L18ER-BB1B",
+          "size": {
+            "width": 100,
+            "height": 144,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l1",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 512 KB. Ön yüzü L16ER ile aynıdır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "512 KB memory. Its front equals that of the L16ER. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1779,6 +3740,114 @@
           }
         },
         {
+          "id": "rockwell.compactlogix-5370.l27erm-qbfc1b",
+          "name": "CompactLogix 5370 L2 (analog, 1 MB)",
+          "order_code": "1769-L27ERM-QBFC1B",
+          "size": {
+            "width": 140,
+            "height": 118,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "digital_inputs": 16,
+          "digital_outputs": 16,
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l2-analog",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 1 MB. 4 analog giriş, 2 analog çıkış ve 4 hızlı sayıcı vardır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "1 MB memory. It has 4 analog inputs, 2 analog outputs and 4 high-speed counters. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l30er",
+          "name": "CompactLogix 5370 L3 (1 MB)",
+          "order_code": "1769-L30ER",
+          "size": {
+            "width": 55,
+            "height": 132,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l3",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 1 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "1 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
           "id": "rockwell.compactlogix-5370.l30erm",
           "name": "CompactLogix 5370 L3",
           "order_code": "1769-L30ERM",
@@ -1827,8 +3896,61 @@
             }
           },
           "note": {
-            "tr": "Tümleşik giriş ve çıkış yoktur. L30ER ve L33ER aynı 55 mm modül genişliğindedir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "No built-in I/O. L30ER and L33ER have the same 55 mm module width. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Tümleşik giriş ve çıkış yoktur. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "No built-in I/O. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5370.l33er",
+          "name": "CompactLogix 5370 L3 (2 MB)",
+          "order_code": "1769-L33ER",
+          "size": {
+            "width": 55,
+            "height": 132,
+            "depth": 105,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "PORT 2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5370",
+            "params": {
+              "layout": "l3",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "I/O",
+                "OK",
+                "NS",
+                "LINK 1",
+                "LINK 2",
+                "SD"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 2 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "2 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -2024,6 +4146,14 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "NHP product page 5069L310ER",
+          "url": "https://www.nhp.com.au/product/5069L310ER"
+        },
+        {
+          "title": "NHP product page 5069L320ER",
+          "url": "https://www.nhp.com.au/product/5069L320ER"
         }
       ],
       "models": [
@@ -2078,6 +4208,112 @@
           "note": {
             "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
             "en": "The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5380.l310er",
+          "name": "CompactLogix 5380 L310ER",
+          "order_code": "5069-L310ER",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5380",
+            "params": {
+              "text": "L310ER",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 1 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "1 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.compactlogix-5380.l320er",
+          "name": "CompactLogix 5380 L320ER",
+          "order_code": "5069-L320ER",
+          "size": {
+            "width": 98.1,
+            "height": 143.97,
+            "depth": 136.81,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "A2"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "drawing": {
+            "template": "rockwell-compactlogix-5380",
+            "params": {
+              "text": "L320ER",
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK",
+                "NET A1",
+                "LINK A1",
+                "NET A2",
+                "LINK A2"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -2599,6 +4835,18 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "NHP product page 1756L71",
+          "url": "https://www.nhp.com.au/product/1756L71"
+        },
+        {
+          "title": "NHP product page 1756L81E",
+          "url": "https://www.nhp.com.au/product/1756L81E"
+        },
+        {
+          "title": "NHP product page 1756L85E",
+          "url": "https://www.nhp.com.au/product/1756L85E"
         }
       ],
       "models": [
@@ -2644,6 +4892,88 @@
           }
         },
         {
+          "id": "rockwell.controllogix.l71",
+          "name": "ControlLogix 5570 L71",
+          "order_code": "1756-L71",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5571",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 2 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "2 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l72",
+          "name": "ControlLogix 5570 L72",
+          "order_code": "1756-L72",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5572",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 4 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "4 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
           "id": "rockwell.controllogix.l73",
           "name": "ControlLogix 5570",
           "order_code": "1756-L73",
@@ -2682,6 +5012,192 @@
           "note": {
             "tr": "Bellek 8 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
             "en": "8 MB memory. The controller has no Ethernet; a separate 1756 module is needed. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l74",
+          "name": "ControlLogix 5570 L74",
+          "order_code": "1756-L74",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5574",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 16 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "16 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l75",
+          "name": "ControlLogix 5570 L75",
+          "order_code": "1756-L75",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5575",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 32 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "32 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l81e",
+          "name": "ControlLogix 5580 L81E",
+          "order_code": "1756-L81E",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5581E",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 3 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "3 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l82e",
+          "name": "ControlLogix 5580 L82E",
+          "order_code": "1756-L82E",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5582E",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 5 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "5 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -2732,8 +5248,112 @@
             }
           },
           "note": {
-            "tr": "Bellek 10 MB. 20 MB bellekli 1756-L84E aynı ailedendir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
-            "en": "10 MB memory. The 1756-L84E with 20 MB is from the same series. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
+            "tr": "Bellek 10 MB. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "10 MB memory. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l84e",
+          "name": "ControlLogix 5580 L84E",
+          "order_code": "1756-L84E",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5584E",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 20 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "20 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+          }
+        },
+        {
+          "id": "rockwell.controllogix.l85e",
+          "name": "ControlLogix 5580 L85E",
+          "order_code": "1756-L85E",
+          "size": {
+            "width": 34.55,
+            "height": 145.2,
+            "depth": 140,
+            "confirmed": false
+          },
+          "ports": [
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": ""
+            }
+          ],
+          "supply": "5.1 V DC",
+          "drawing": {
+            "template": "rockwell-controllogix",
+            "params": {
+              "text": "Logix5585E",
+              "display": true,
+              "leds": [
+                "RUN",
+                "FORCE",
+                "SD",
+                "OK"
+              ],
+              "net_leds": [
+                [
+                  "NET",
+                  "LINK"
+                ]
+              ]
+            }
+          },
+          "note": {
+            "tr": "Bellek 40 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+            "en": "40 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {

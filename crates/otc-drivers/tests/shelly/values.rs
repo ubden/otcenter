@@ -35,6 +35,7 @@ async fn a_healthy_device_has_no_findings_and_only_real_values() {
     for ((_sim, ep), free) in [(fan().await, 138.0), (lamp().await, 37.5)] {
         let report = ShellyDriver.health(&ep).await.unwrap();
         assert_eq!(codes(&report), [""; 0]);
+        assert_eq!(report.unjudged, [""; 0]);
         let metrics: Vec<_> = report
             .metrics
             .iter()
@@ -54,14 +55,21 @@ async fn a_healthy_device_has_no_findings_and_only_real_values() {
 
 #[tokio::test]
 async fn faults_come_and_go() {
-    for (sim, ep) in [fan().await, lamp().await] {
+    for ((sim, ep), hot, load) in [
+        (
+            fan().await,
+            "shelly.overtemp.switch:0",
+            "shelly.overpower.switch:0",
+        ),
+        (lamp().await, "shelly.overtemp", "shelly.overpower.relay:0"),
+    ] {
         sim.device.with(Device::overheat);
         let report = ShellyDriver.health(&ep).await.unwrap();
-        assert_eq!(codes(&report), ["shelly.overtemp"]);
+        assert_eq!(codes(&report), [hot]);
         assert_eq!(report.diagnostics[0].severity, Severity::Fault);
         sim.device.with(|d| d.errors = vec!["overpower".into()]);
         let report = ShellyDriver.health(&ep).await.unwrap();
-        assert_eq!(codes(&report), ["shelly.overpower"]);
+        assert_eq!(codes(&report), [load]);
         sim.device.with(Device::recover);
         let report = ShellyDriver.health(&ep).await.unwrap();
         assert_eq!(codes(&report), [""; 0]);

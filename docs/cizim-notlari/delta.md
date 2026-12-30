@@ -197,10 +197,10 @@ DVP LED kuralı: POWER ve RUN yeşil, ERROR kırmızı, COM ve USB turuncu veya 
 
 ## delta-ah500
 
-- Resim ve ölçü bulunamadı; bütün bölüm **[T]**.
-- Ölçü: 40 x 110 x 103.
-- Gövde koyu gri, dar dikey modül, raf üzerine takılır. Üstte model adı, altında LED'ler: `RUN`, `ERROR`, `BUS FAULT`, `SYSTEM`; ağ tipinde `COM` ve Ethernet LED'leri. Bu yazılar doğrulanmadı.
-- Ön kapak y 35–95; içinde RUN/STOP anahtarı, SD yuvası, mini USB, altta port.
+- Kaynak: 2012 tarihli AH500 donanım kılavuzu, 3.2 (dağıtıcı kopyası). AHCPU500, 510, 520 ve 530 için geçerlidir. AHCPU5x1 aynı çizilir; portları 2020 kataloğundan okundu, yüzü okunmadı [T].
+- Ölçü: 40 x 110 x 103 [B]. AHCPU560 ve AH10EMC için ölçü ve yüz [T].
+- Ön yüzde [B]: model adı; `RUN`, `ERROR`, `BUS FAULT`, `SYSTEM` ve port lambaları (`COM1`, `COM2` veya `COM`); dört DIP anahtarı; `RST` ve `CLR` düğmeleri; RUN/STOP anahtarı; SD yuvası; mini USB. Yerleri ve renkleri [T].
+- Seri portlar 9 uçlu D-sub'dır [B].
 - `network: ethernet` altta bir RJ45; `serial` D-sub COM; `redundant` RJ45 ve eşleme için ek LED'ler; `ethercat` iki RJ45.
 
 ## delta-ax3

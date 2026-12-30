@@ -21,6 +21,8 @@ export interface Draft {
 
 /** The model that a claim names, if the library knows exactly one that this driver reads. */
 export function modelOf(c: Claim, driver: string | null | undefined, entries: Entry[]): Entry | undefined {
+  // An installation names the kind of its radio, but it is always the same program.
+  if (driver === 'zigbee2mqtt') return entries.find((e) => e.family.driver === driver)
   const said = plain(c.model)
   if (said.length < 3) return undefined
   const found = entries.filter(

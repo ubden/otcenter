@@ -8,7 +8,7 @@ import { DeviceArt } from '../../ui/device'
 import { useWidth } from '../../ui/scroll'
 import { DISPLAY } from '../../ui/stage'
 import { AbilityMark } from './AbilityMark'
-import { FACTS, portsOf, useAbilities, useFacts, usePortName } from './facts'
+import { FACTS, isFailsafe, portsOf, useAbilities, useFacts, usePortName } from './facts'
 
 export const MOST = 4
 const HEIGHT = 300
@@ -147,7 +147,7 @@ export function Differences({ list }: { list: Entry[] }) {
   const first = list[0]!
 
   const lines: Line[] = [
-    ['kind', 'kind_of_device', (e: Entry) => t(`k_${e.family.class}`)] as const,
+    ['kind', 'kind_of_device', (e: Entry) => t(isFailsafe(e) ? 'k_safety_plc' : `k_${e.family.class}`)] as const,
     ['life', 'lifecycle', (e: Entry) => t(`l_${e.family.lifecycle}`)] as const,
   ].map(([key, label, value]) => {
     const values = list.map(value)

@@ -6,4 +6,4 @@ import type { Job } from "./Job";
 /**
  * Pushed to every open browser window.
  */
-export type Live = { "type": "status", "data": DeviceStatus } | { "type": "event", "data": Event } | { "type": "job", "data": Job } | { "type": "history", "data": string } | { "type": "card_images", "data": string } | { "type": "screen", "data": string } | { "type": "inventory" } | { "type": "resync" };
+export type Live = { "type": "status", "data": DeviceStatus } | { "type": "event", "data": Event } | { "type": "job", "data": Job } | { "type": "history", "data": string } | { "type": "card_images", "data": string } | { "type": "screen", "data": string } | { "type": "data", "data": string } | { "type": "copies" } | { "type": "update" } | { "type": "inventory" } | { "type": "resync" };

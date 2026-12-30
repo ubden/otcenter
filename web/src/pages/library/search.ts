@@ -23,6 +23,23 @@ export const NO_FILTER: Filter = { q: '', vendor: '', kind: '', size: '' }
 /** Letters and digits only: an order code is written with other spaces and dashes on every label. */
 export const plain = (s: string | null | undefined) => fold(s ?? '').replace(/[^a-z0-9]/g, '')
 
+/** What a model is found by. Folding the letters of the whole library takes longer than looking through it. */
+const kept = new WeakMap<Entry, { text: string; code: string }>()
+function wordsOf(e: Entry) {
+  let own = kept.get(e)
+  if (!own) {
+    const { vendor, family, model } = e
+    own = {
+      text: fold(
+        [vendor.name, ...vendor.former_names, family.name, model.name, model.order_code].filter(Boolean).join(' '),
+      ),
+      code: `${plain(model.order_code)} ${plain(model.name)}`,
+    }
+    kept.set(e, own)
+  }
+  return own
+}
+
 const INCHES = /(\d{1,2}(?:[.,]\d)?)\s*(?:["″”]|inch|inc)(?=\s|$)/
 
 /** Tests a model against what was typed: words, parts of an order code, or a size such as 7". */
@@ -30,18 +47,18 @@ export function asked(q: string): (e: Entry) => boolean {
   let rest = fold(q).trim()
   const inches = rest.match(INCHES)
   if (inches) rest = rest.replace(INCHES, ' ').trim()
-  const words = rest.split(/\s+/).filter(Boolean)
+  const words = rest
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => [w, plain(w)] as const)
   const whole = plain(rest)
   const wanted = inches && Number(inches[1]!.replace(',', '.'))
-  return ({ vendor, family, model }) => {
-    const shown = model.screen?.inches ?? 0
+  return (e) => {
+    const shown = e.model.screen?.inches ?? 0
     if (wanted && (Number.isInteger(wanted) ? Math.floor(shown) : shown) !== wanted) return false
     if (!words.length) return true
-    const text = fold(
-      [vendor.name, ...vendor.former_names, family.name, model.name, model.order_code].filter(Boolean).join(' '),
-    )
-    const code = `${plain(model.order_code)} ${plain(model.name)}`
-    if (words.every((w) => text.includes(w) || (plain(w).length > 2 && code.includes(plain(w))))) return true
+    const { text, code } = wordsOf(e)
+    if (words.every(([w, bare]) => text.includes(w) || (bare.length > 2 && code.includes(bare)))) return true
     return whole.length > 3 && code.includes(whole)
   }
 }

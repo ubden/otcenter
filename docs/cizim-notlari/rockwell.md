@@ -8,7 +8,8 @@ Veri dosyası: `library/rockwell.json`. Şablon adı aile kimliğidir, noktalar 
 - **[D]** Distribütör sayfası veya belge kopyası sunan site.
 - **[T]** Tahmin veya genel ürün bilgisi. Bu çalışmada kaynaktan okunmadı.
 - Üretici siteleri ve kopya sitelerin çoğu doğrudan okumayı reddetti (HTTP 403). [B] ve [D] bilgileri çoğunlukla arama sonucunda verilen özet ve alıntılardan geldi; birkaç NHP sayfası doğrudan açıldı.
-- **Hiçbir bilgi fotoğraftan alınmadı.** Bütün renk kodları, yüzdeler, yerleşimler ve kapak biçimleri, yanında işaret olmasa da **[T]** sayılır. Çizimden önce gerçek ürün görselleriyle karşılaştırın.
+- MicroLogix ve Micro800 yerleşimi ve gövde rengi daha sonra üretici seçim kılavuzlarındaki ürün resimlerine bakılarak düzeltildi; ilgili bölümlerde [B] ile yazılıdır. Resimler kopyalanmadı.
+- **Diğer ailelerde hiçbir bilgi resimden alınmadı.** Orada bütün renk kodları, yüzdeler, yerleşimler ve kapak biçimleri, yanında işaret olmasa da **[T]** sayılır. Çizimden önce gerçek ürün görselleriyle karşılaştırın.
 
 Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y aşağı. Ölçüler genişlik x yükseklik x derinlik, mm. Logo çizilmez.
 
@@ -16,8 +17,9 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 
 | Yer | Renk |
 |---|---|
-| Koyu gövde (1756, 5069, Micro800) | `#3B3E42` |
-| Orta gri gövde (1769, MicroLogix, SLC 500) | `#55595D` |
+| Koyu gövde (1756, 5069) | `#3B3E42` |
+| Orta gri gövde (1769, SLC 500) | `#55595D` |
+| Açık gri gövde (MicroLogix, Micro800) | `#D3D7D8`, yüz `#E3E6E6`, yazı `#3B4348` |
 | PLC-5 yüzü | `#2B2D30`, mavi şerit `#2F4E7E` |
 | Güvenlik kontrolörü kırmızısı | `#C2202B` |
 | Kapak ve klemens | `#2A2C2F` |
@@ -50,30 +52,33 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 - Anahtar: L531–L553 için anahtarlı kip seçici belgede geçer [B]. x 50, y 30, konumlar soldan sağa `RUN`, `REM`, `PROG` [T].
 - `channel1`: `dh485` ise RJ45 benzeri 8 uçlu yuva; `dh_plus` ise 8 uçlu yuvarlak konnektör ve 3 uçlu klemens; `ethernet` ise RJ45. Yer y 42–62 [T].
 - Kanal 0: D-sub 9 erkek, dikey, y 68–88 [T].
+- 5/01 (L511, L514) ve 5/02 (L524): kip anahtarı yoktur; göstergeler `RUN`, `CPU FAULT`, `FORCED I/O`, `BATTERY LOW`, 5/02 tipinde ayrıca `COMM` [B]. Çizimde kısa adlar kullanılır. Yalnızca DH-485 bağlantısı vardır. Pil kapağının ve portun yeri [T].
 - Yazı: üstte `SLC 5/05 CPU`, 3 mm harf [T].
 
 ## rockwell-micrologix
 
-`series` parametresi gövdeyi seçer. `points` toplam giriş ve çıkış sayısıdır.
+Kaynak: MicroLogix Selection Guide 1761-SG001, 05/2009 baskısı ve daha yeni bir baskısı. `series` gövdeyi seçer, `points` toplam giriş ve çıkış sayısıdır, `analog` analog giriş ve çıkış sayısını verir.
 
-- **1000**: L16BWA 120 x 80 x 73 [B]. L32BWA 200 mm genişlik [T]; arama özeti 32 noktalı tip için de 120 mm dedi. Gövde [T]: orta gri kutu, üst ve altta %22 yüksekliğinde vidalı klemens şeridi, üst sırada girişler, alt sırada besleme ve çıkışlar. Göstergeler x 72–95, y 32–68; giriş LED'leri x 15–65, y 32–42, çıkış LED'leri y 58–68 [T]. Yuvarlak 8 uçlu port solda, x 8, y 50 [T].
-- **1100**: 110 x 90 x 87 [D]. LCD vardır, 4 satır 12 karakter [D]. LCD x 32–68, y 28–52; altında dört ok tuşu, `ESC` ve `OK` [T]. Kanal 0 solda yuvarlak 8 uçlu, kanal 1 RJ45 onun altında; kanalların görevi [D], yeri [T].
-- **1200**: 24 noktalı 110, 40 noktalı 160 mm genişlik, yükseklik 90, derinlik 87. Aile aralığı [D], tiplere dağıtımı [T]. Üst ve altta menteşeli klemens kapağı. Sol altta port kapağı, ortada bellek modülü kapağı, iki küçük ayar potansiyometresi [T].
-- **1400**: 180 x 90 x 87 [B]. Arka aydınlatmalı LCD vardır [B]; x 36–64, y 26–54, sağında tuşlar [T]. Portlar solda: kanal 0 yuvarlak 8 uçlu, kanal 1 RJ45, kanal 2 D-sub 9 [T].
-- **1500**: 168 x 138 x 87 [B]. İki parçalı gövde [T]: solda x 0–35 sökülebilir işlemci modülü, sağda giriş ve çıkış tabanı. Üstte ve altta geniş klemens kapakları. İşlemcide kip anahtarı, iki ayar düğmesi ve küçük veri erişim ekranı yuvası [T].
-- Gösterge renkleri, bütün seriler [T]: `POWER` yeşil, `RUN` yeşil, `FAULT` kırmızı, `FORCE` sarı, `BAT.LO` kırmızı, `COMM 0` yeşil; giriş ve çıkış LED'leri sarı.
-- Giriş ve çıkış dağılımı: L16BWA 10/6, 1762-L24BWA 14/10, 1766-L32BWA 20/12 [B]. 1761-L32BWA 20/12, 1762-L40BWA 24/16 ve 1764-24BWA 12/12 çizim için kullanılabilir [T]; veri dosyasına yazılmadı.
+- Ölçü [B]: 1000 80 mm yüksek; 10 ve 16 nokta 120, yalnızca L16AWA 133, 20 nokta analog ve 32 nokta 200 mm geniş; derinlik AC beslemede 73, DC beslemede 40. 1100 110 x 90 x 87. 1200 24 nokta 110, 40 nokta 160 x 90 x 87. 1400 180 x 90 x 87. 1500 168 x 138 x 87.
+- Bütün seriler açık gridir [B, resim]. Yüzdeler ve tonlar [T].
+- **1000** [B, resim]: solda port kapağı, sağında giriş sırası, `POWER`, `RUN`, `FAULT`, `FORCE` ve çıkış sırası; iki eğik çizgi, sağda ad. Klemens girişleri üst ve alt banttadır.
+- **1100** [B, resim]: solda etiket ve LED'ler, ortada ekran, altında `ESC`, dört yönlü tuş ve `OK`; sol altta RJ45, sağda düz kapak. Kanal 0 yuvasının yeri [T]. Giriş ve çıkış durumu ekranda gösterilir [B].
+- **1200** [B, resim]: üstte ve altta saydam klemens kapağı, ortada numaralı LED sıraları, sağ üstte durum LED'leri, sağda modül kapağı. Resimde altı durum LED'i görülür; adları okunamadığı için dördü çizilir. Sonunda R olan tipin ikinci portu vardır [B]; yeri [T].
+- **1400** [B, resim]: solda dik D-sub 9, LED etiketi, ekran, dört yönlü tuş, sağında `ESC` ve `OK`; klemensler saydam kapak altında. Kanal 0 ve RJ45 yeri [T].
+- **1500**: solda büyük kapak, sağda LED bölümü, altta siyah klemens şeridi [B, resim]. Kapağın arkasındaki kip anahtarı, ayar düğmeleri ve kanal 0 açık gösterilir; yerleri [T].
+- Giriş ve çıkış sayıları bütün tipler için kılavuzdan okundu [B]. Klemens adlarının sırası, kurulum kılavuzlarındaki klemens çizimlerinden tek tek okundu: 1761-IN001, 1763-IN001C, 1762-IN006D, 1766-IN001E, 1764-5.1 [B]. L20AWA-5A ve L20BWA-5A tiplerinde yalnızca sağ uçtaki analog bölüm okundu; soldaki klemensler adsız çizilir.
 
 ## rockwell-micro800
 
-- Ölçüler: Micro810 75 x 91 x 59 [B, kopya]. Micro820 104 x 90 x 75 [D]. Micro830 16 nokta 100 x 90 x 80, 48 nokta 230 x 90 x 80 [B]. Micro850 24 nokta 145 x 90 x 80, 48 nokta 230 x 90 x 80 [B, 2013 belgesi]. Micro870 145 mm [T].
-- Gövde [T]: koyu gri kutu, köşe yarıçapı 2 mm. Üstte ve altta %20 yüksekliğinde klemens bandı. Üst bantta girişler, alt bantta besleme ve çıkışlar. 24 ve 48 noktalı tiplerde klemensler sökülebilirdir [B].
-- Eklenti yuvaları (`plugins`): ortada y 25–75 arasında yan yana kare kapaklar, her biri yaklaşık 32 x 40 mm, ince dikey birleşim çizgisiyle ayrılır [T]. Micro830 en çok beş eklenti alır [B]; tiplere göre 2, 3 ve 5 dağılımı [T].
-- Göstergeler [T]: eklentilerin sol yanında dar sütun, x 4–12, y 28–72. Sıra: giriş LED'leri üstte, sonra `leds` listesi, altta çıkış LED'leri. POWER ve RUN yeşil, FAULT kırmızı, FORCE sarı, COMM yeşil, `MS` ve `NS` yeşil veya kırmızı.
-- Portlar [T yer]: USB tip B ve 8 uçlu yuvarlak seri port solda alt alta; Ethernetli tiplerde RJ45 sol altta. Micro850 ve 870 üzerinde USB 2.0, birleşik RS-232/RS-485 ve RJ45 olduğu [B].
-- Micro820 [T]: seri port 6 uçlu klemenstir, sağ üstte; RJ45 sol altta; microSD yuvası ortada küçük kapak altında. İki eklenti yuvası vardır.
-- Micro810 [T] (`lcd: true`): eklenti yerine ortada takılabilir küçük LCD modülü veya düz kapak; üstte girişler, altta dört röle çıkışı.
-- Yazı: `Micro850` gibi ad eklentilerin üstünde, 2,5 mm harf [T].
+Kaynak: Micro800 Selection Guide 2080-SG001J, 09/2025 ve Micro820 User Manual 2080-UM005G.
+
+- Ölçü: Micro810 75 x 91 x 59 [B, kopya]. Micro820 LC20 104 x 90 x 75 [B], L20E aynı ölçü [D]. Micro830 16 nokta 100 x 90 x 80, 48 nokta 230 x 90 x 80 [B]; 10 nokta 100 ve 24 nokta 150 mm [B]. Micro850 ve Micro870 24 nokta 158 x 90 x 80, Micro850 48 nokta 238 x 90 x 80; L50E ve L70E aynıdır [B, 2080-UM002P s. 39-40]. Eski belge kopyaları 145 mm, bazı distribütör sayfaları 230 mm yazar; kılavuz değeri kullanıldı.
+- Klemens sırası: Micro820 için 2080-UM005G, Micro830, 850 ve 870 için 2080-UM002P klemens çizimlerinden [B]. Micro810 ve L20E için klemens çizimi bulunamadı; klemensler adsızdır ve sayıları tahmindir [T].
+- Gövde açık gridir [B, resim]. Sökülebilir klemensler yeşildir [B, resim]; sabit klemenslerin gri tonu [T].
+- Micro810 [B, resim]: ortada çerçeveli ekran modülü, sağında `ESC`, dört yön tuşu ve `OK`; sol üstte güç LED'i.
+- Micro850 ve Micro870 [B, resim]: solda port sütunu, yukarıdan aşağı RJ45, yuvarlak seri port, USB B, kip anahtarı. Yanında LED alanı: giriş numaraları, `MS`, `NS`, `POWER`, `RUN`, `FAULT`, `FORCE`, `COMM`, çıkış numaraları. Sağında eklenti yuvaları: 24 noktada 3, 48 noktada 5 [B].
+- Micro830 aynı düzende çizilir, RJ45 yoktur [T].
+- Micro820: seri port 6 uçlu klemenstir [B]; iki eklenti yuvası, microSD ve RJ45 vardır [B]. Kılavuz şekli eğik olduğu için yerler [T]. L20E tipinde USB-C vardır [B]; yeri [T].
 
 ## rockwell-compactlogix-5370
 
@@ -175,4 +180,4 @@ Koordinatlar gövdenin sol üst köşesinden yüzde olarak verilir: x sağa, y a
 ## Eksikler
 
 - FactoryTalk View SE bir bilgisayar yazılımıdır; ön yüzü olmadığı için kütüphaneye alınmadı.
-- SLC 500 sabit tipleri, SLC 5/01 ve 5/02, 1768 CompactLogix, 5510 geniş ekran ve tuşlu tipler bu turda yazılmadı.
+- SLC 500 sabit tipleri, 1768 CompactLogix, 5510 geniş ekran ve tuşlu tipler bu turda yazılmadı.

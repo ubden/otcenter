@@ -2,29 +2,41 @@
 
 use std::{
     future::ready,
+    mem,
     net::{IpAddr, Ipv4Addr},
     time::Duration,
 };
 
 use otc_core::{DriverError, DriverResult, Endpoint};
 use tokio::{
-    io::{AsyncReadExt, AsyncWriteExt},
+    io::AsyncWriteExt,
     task::yield_now,
-    time::{Instant, timeout},
+    time::{Instant, sleep, timeout},
 };
 
 use super::{
-    data::Data,
+    data::{Bounds, Data, Received},
     listing::{Entry, Listing},
     permit::{Login, Shield, Stage, check},
     profile::{Brand, Profile},
     reply::Reply,
     settings::{PORT, Settings, account},
-    tls::{Tls, Wire},
+    tls::{Tls, Wire, read},
 };
 use crate::net;
 
-const LARGEST_LIST: u64 = 1 << 20;
+/// Some fifty thousand files, as on a full card of a panel.
+const LARGEST_LIST: u64 = 4 << 20;
+/// How long a device may take to notice that nobody listens to its transfer any more.
+const NOTICE: Duration = Duration::from_secs(10);
+
+/// When a file is given up although something still arrives.
+#[derive(Clone, Copy)]
+pub(super) struct Patience {
+    pub until: Instant,
+    /// How long it may come far too slowly.
+    pub slow: Duration,
+}
 
 pub struct FtpClient {
     /// `None` after a failure: nobody knows what would still arrive on that connection.
@@ -33,7 +45,10 @@ pub struct FtpClient {
     device: IpAddr,
     own: Ipv4Addr,
     timeout: Duration,
+    since: Instant,
     until: Instant,
+    /// `None`: only the end of the session counts, and it is a failure.
+    patience: Option<Patience>,
     pub settings: Settings,
     tls: Option<Tls>,
     stage: Stage,
@@ -59,7 +74,9 @@ impl FtpClient {
             own,
             wire: Some(Box::new(stream)),
             timeout: ep.timeout,
+            since: Instant::now(),
             until: Instant::now() + settings.profile.longest,
+            patience: None,
             tls: settings.tls.clone().map(Tls::new).transpose()?,
             stage: Stage {
                 shield: match settings.tls {
@@ -115,6 +132,15 @@ impl FtpClient {
         }
     }
 
+    /// Ends the session and its files earlier than usual.
+    pub(super) fn hurry(&mut self, until: Instant, patience: Patience) {
+        (self.until, self.patience) = (until, Some(patience));
+    }
+
+    pub(super) fn is_open(&self) -> bool {
+        self.wire.is_some()
+    }
+
     async fn protect(&mut self) -> DriverResult<()> {
         let Some(tls) = self.tls.take() else {
             return Ok(());
@@ -130,6 +156,8 @@ impl FtpClient {
         let wire = self.wire.take().ok_or_else(closed)?;
         self.wire = Some(tls.wrap(wire, self.device, self.timeout).await?);
         self.tls = Some(tls);
+        // Not before: the consent of the device alone encrypts nothing.
+        self.stage.shield = Shield::Encrypted;
         for line in ["PBSZ 0", "PROT P"] {
             let reply = self.command(line).await?;
             if reply.code != 200 {
@@ -174,7 +202,7 @@ impl FtpClient {
     async fn prepare(&mut self) -> DriverResult<()> {
         if self.stage.reads_only.is_some() {
             let reply = self.command("gtrd").await?;
-            if !reply.is_done() {
+            if reply.code != 200 {
                 return Err(DriverError::Precondition(format!(
                     "the panel did not leave its writing mode ({}), so nothing was read",
                     reply.shown()
@@ -197,7 +225,7 @@ impl FtpClient {
         if Instant::now() > self.until && line != "QUIT" {
             return Err(DriverError::Io(format!(
                 "stopped after {} minutes",
-                self.settings.profile.longest.as_secs() / 60
+                self.since.elapsed().as_secs().div_ceil(60)
             )));
         }
         self.nothing_waits().await?;
@@ -217,6 +245,11 @@ impl FtpClient {
             return Err(e);
         }
         let reply = self.reply().await?;
+        // A GOT2000 that gives up on a session says goodbye with a code that looks like success.
+        if reply.code == 221 && line != "QUIT" {
+            self.wire = None;
+            return Err(ended(&reply));
+        }
         self.note(line, &reply);
         Ok(reply)
     }
@@ -226,7 +259,6 @@ impl FtpClient {
         let stage = &mut self.stage;
         match line.split_once(' ').unwrap_or((line, "")) {
             _ if !reply.is_done() => {}
-            ("AUTH", _) => stage.shield = Shield::Encrypted,
             ("PBSZ", _) => stage.shield = Shield::Announced,
             ("PROT", _) => stage.shield = Shield::Settled,
             ("USER" | "PASS", _) => stage.login = Login::Done,
@@ -261,7 +293,7 @@ impl FtpClient {
                     self.received.drain(..len);
                     return Ok(reply);
                 }
-                if wire.read_buf(&mut self.received).await? == 0 {
+                if read(wire, &mut self.received).await? == 0 {
                     return Err(match self.received.is_empty() {
                         true => closed(),
                         false => DriverError::protocol("reply was cut short"),
@@ -280,7 +312,7 @@ impl FtpClient {
         yield_now().await;
         let read = tokio::select! {
             biased;
-            read = wire.read_buf(&mut self.received) => Some(read),
+            len = read(wire, &mut self.received) => Some(len),
             () = ready(()) => None,
         };
         let waiting = match read {
@@ -315,7 +347,7 @@ impl FtpClient {
 
     /// The folder that was entered.
     pub async fn list(&mut self) -> DriverResult<Answer<Listing>> {
-        let listing = match self.transfer("LIST", LARGEST_LIST).await? {
+        let listing = match self.whole("LIST", LARGEST_LIST).await? {
             Ok(bytes) => Listing::parse(&bytes),
             Err(reply) => return Ok(Err(reply)),
         };
@@ -324,7 +356,7 @@ impl FtpClient {
         }
         // A list in a form of its own; names alone are better than nothing.
         let folder = self.stage.folder.clone().unwrap_or_default();
-        Ok(match self.transfer("NLST", LARGEST_LIST).await? {
+        Ok(match self.whole("NLST", LARGEST_LIST).await? {
             Ok(bytes) => Ok(Listing::of_names(&bytes, &folder)),
             Err(_) => Ok(listing),
         })
@@ -343,28 +375,77 @@ impl FtpClient {
     }
 
     pub async fn fetch(&mut self, name: &str, most: u64) -> DriverResult<Answer<Vec<u8>>> {
+        self.whole(&format!("RETR {name}"), most).await
+    }
+
+    /// The same, but a file that is given up is no failure. The session may be over after it:
+    /// see [`FtpClient::is_open`].
+    pub(super) async fn try_fetch(
+        &mut self,
+        name: &str,
+        most: u64,
+    ) -> DriverResult<Answer<Received>> {
         self.transfer(&format!("RETR {name}"), most).await
     }
 
-    async fn transfer(&mut self, line: &str, most: u64) -> DriverResult<Answer<Vec<u8>>> {
+    async fn whole(&mut self, line: &str, most: u64) -> DriverResult<Answer<Vec<u8>>> {
+        match self.transfer(line, most).await? {
+            Ok(Received::Whole(bytes)) => Ok(Ok(bytes)),
+            Ok(Received::Slow | Received::Late) => Err(DriverError::Timeout),
+            Err(reply) => Ok(Err(reply)),
+        }
+    }
+
+    async fn transfer(&mut self, line: &str, most: u64) -> DriverResult<Answer<Received>> {
         let data = self.data().await?;
         let start = self.command(line).await?;
         if start.code / 100 != 1 {
             return Ok(Err(refusal(start)?));
         }
-        let (tls, limit) = (self.tls.as_ref(), self.timeout);
-        let bytes = data.receive(self.device, tls, most, limit, self.until);
-        let bytes = match bytes.await {
-            Ok(bytes) => bytes,
+        let is_list = !line.starts_with("RETR ");
+        let bounds = Bounds {
+            most,
+            pause: self.timeout,
+            until: match self.patience {
+                Some(patience) if !is_list => patience.until.min(self.until),
+                _ => self.until,
+            },
+            patience: self.patience.map(|p| p.slow),
+        };
+        let received = data.receive(self.device, self.tls.as_ref(), bounds);
+        let received = match received.await {
+            Ok(Received::Whole(bytes)) => bytes,
+            Ok(given_up) if is_list || self.patience.is_none() => {
+                self.wire = None;
+                return Err(match given_up {
+                    Received::Slow => DriverError::Io(format!(
+                        "the list of {} comes far too slowly",
+                        self.stage.folder.as_deref().unwrap_or_default()
+                    )),
+                    _ => DriverError::Timeout,
+                });
+            }
+            Ok(given_up) => {
+                self.settle().await;
+                return Ok(Ok(given_up));
+            }
             Err(e) => {
                 self.wire = None;
-                return Err(e);
+                return Err(match (e, &self.stage.folder) {
+                    (DriverError::Precondition(_), Some(folder)) if is_list => {
+                        DriverError::Precondition(format!(
+                            "the list of {folder} is longer than {} MB; there are too many files in it",
+                            most >> 20
+                        ))
+                    }
+                    (e, _) => e,
+                });
             }
         };
         // Only this second reply says that nothing is missing.
         let end = self.reply().await?;
         match end.code {
-            226 | 250 => Ok(Ok(bytes)),
+            226 | 250 => Ok(Ok(Received::Whole(received))),
             _ => {
                 self.wire = None;
                 Err(DriverError::Io(format!(
@@ -372,6 +453,20 @@ impl FtpClient {
                     end.shown()
                 )))
             }
+        }
+    }
+
+    /// After a transfer was given up. The connection for files is closed, which the device
+    /// notices when it sends the next part, and it says so. `ABOR` would be one more command
+    /// that every device has to understand. Without that answer the session is over.
+    async fn settle(&mut self) {
+        let usual = mem::replace(&mut self.timeout, NOTICE);
+        let _ = self.reply().await;
+        self.timeout = usual;
+        if self.is_open() {
+            // Two answers in a row would confuse everything that follows.
+            sleep(Duration::from_millis(200)).await;
+            let _ = self.nothing_waits().await;
         }
     }
 
@@ -440,5 +535,5 @@ fn ended(reply: &Reply) -> DriverError {
 }
 
 fn closed() -> DriverError {
-    DriverError::protocol("the device closed the connection")
+    DriverError::Io("the device closed the connection".into())
 }

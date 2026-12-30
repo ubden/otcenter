@@ -20,6 +20,7 @@ use tokio::time::Instant;
 use super::{
     client::FtpClient,
     listing::{Entry, Kind},
+    place::is_plain,
     profile::{APPLICATION, BOOT, BOOT_CHECK, Brand, CRASH, Profile, SYSTEM_LOG, VERSION, fits},
     settings::key,
 };
@@ -27,11 +28,15 @@ use crate::ping::ping;
 
 /// An Omron that shut somebody out wants to be left alone for ten minutes.
 const SPACING: Duration = Duration::from_secs(10 * 60);
+/// For a file server that fails although the device is there.
+const RETRY: Duration = Duration::from_secs(60);
+const MOST_CRASHES: usize = 10;
 /// Larger than any checksum or version file.
 const SMALL: u64 = 64 << 10;
 
 struct Visit {
     at: Instant,
+    holds: Duration,
     /// Without it, a lost device is only noticed at the next visit.
     answers_ping: bool,
     result: DriverResult<HealthReport>,
@@ -50,28 +55,35 @@ pub fn forget(ep: &Endpoint) {
 pub async fn health(ep: &Endpoint, profiles: &'static [Profile]) -> DriverResult<HealthReport> {
     let key = key(ep);
     let last = (visits().get(&key))
-        .filter(|v| v.at.elapsed() < SPACING)
+        .filter(|v| v.at.elapsed() < v.holds)
         .map(|v| (v.answers_ping, v.result.clone()));
     if let Some((answers_ping, result)) = last
         && (!answers_ping || ping(ep).await.is_ok())
     {
         return result;
     }
-    let crashes = match visit(ep, profiles).await {
-        Err(e) if e.is_transient() => {
-            visits().remove(&key);
-            return Err(e);
-        }
-        visited => visited,
-    };
+    let crashes = visit(ep, profiles).await;
     let answers_ping = ping(ep).await.is_ok();
     let result = crashes.map(|crashes| report(crashes, answers_ping));
     let mut visits = visits();
-    visits.retain(|_, v| v.at.elapsed() < SPACING);
+    visits.retain(|_, v| v.at.elapsed() < 2 * SPACING);
+    let fails = |r: &DriverResult<_>| matches!(r, Err(e) if e.is_transient());
+    let holds = match visits.remove(&key) {
+        _ if !fails(&result) => SPACING,
+        // The device is gone, and its return shall not be missed.
+        _ if !answers_ping => return result,
+        Some(before) if fails(&before.result) => match profiles[0].brand {
+            Brand::Omron => SPACING,
+            _ => RETRY,
+        },
+        // Once may be bad luck.
+        _ => Duration::ZERO,
+    };
     visits.insert(
         key,
         Visit {
             at: Instant::now(),
+            holds,
             answers_ping,
             result: result.clone(),
         },
@@ -97,7 +109,8 @@ async fn crashes(c: &mut FtpClient) -> DriverResult<Vec<Entry>> {
         return Ok(vec![]);
     }
     let mut files = c.list().await?.map(|l| l.entries).unwrap_or_default();
-    files.retain(|f| f.kind == Kind::File && fits(CRASH, &f.name));
+    files.retain(|f| f.kind == Kind::File && fits(CRASH, &f.name) && is_plain(&f.name));
+    files.truncate(MOST_CRASHES);
     Ok(files)
 }
 
@@ -151,7 +164,8 @@ pub async fn version(c: &mut FtpClient) -> DriverResult<Option<Vec<u8>>> {
         return Ok(None);
     }
     let files = c.list().await?.map(|l| l.entries).unwrap_or_default();
-    match files.iter().find(|f| fits(wanted, &f.name)) {
+    let is_wanted = |f: &&Entry| fits(wanted, &f.name) && f.size.is_none_or(|s| s <= SMALL);
+    match files.iter().find(is_wanted) {
         Some(file) => Ok(c.fetch(&file.name, SMALL).await?.ok()),
         None => Ok(None),
     }
@@ -169,6 +183,7 @@ pub async fn fingerprint(c: &mut FtpClient) -> DriverResult<Fingerprint> {
     };
     let entries = match (listing, c.settings.profile.brand) {
         (Ok(listing), _) => listing.entries,
+        (Err(reply), _) if reply.is_temporary() => return Err(reply.not_now(&folder)),
         (Err(reply), Brand::Schneider) => {
             return Err(DriverError::Protected(format!(
                 "the account cannot see {folder} ({})",
@@ -190,11 +205,21 @@ pub async fn fingerprint(c: &mut FtpClient) -> DriverResult<Fingerprint> {
             ));
         };
         let mut stamp = format!("{size} bytes, {}", entry.date);
-        if fits(BOOT_CHECK, &entry.name)
-            && size <= SMALL
-            && let Ok(bytes) = c.fetch(&entry.name, SMALL).await?
-        {
-            stamp += &format!(", {}", sha256_hex(&bytes));
+        // Without the checksum the fingerprint would move although nothing was changed.
+        if fits(BOOT_CHECK, &entry.name) && size <= SMALL {
+            match c.fetch(&entry.name, SMALL).await? {
+                Ok(bytes) if bytes.len() as u64 == size => {
+                    stamp += &format!(", {}", sha256_hex(&bytes));
+                }
+                Ok(_) => {
+                    return Err(DriverError::Precondition(format!(
+                        "{} is being changed right now",
+                        entry.name
+                    )));
+                }
+                Err(reply) if reply.is_temporary() => return Err(reply.not_now(&entry.name)),
+                Err(_) => {}
+            }
         }
         parts.insert(entry.name, stamp);
     }

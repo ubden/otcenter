@@ -1,5 +1,6 @@
 //! Talks to `otcenter-card`, the only program that touches cards. It runs with a few fixed
 //! options, numbers, a token and paths that this server made; see [`Tool::arguments`].
+//! Without administrator rights the service `OTCenterCard` starts it for us, see `helper`.
 
 use std::{
     ffi::OsString,
@@ -13,8 +14,8 @@ use std::{
 use otc_store::CardContent;
 use serde::{Deserialize, Serialize};
 use tokio::{
-    io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
-    process::{ChildStdout, Command},
+    io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader},
+    process::Command,
     sync::Notify,
     time::{sleep, timeout},
 };
@@ -36,6 +37,8 @@ pub struct CardAccess {
     pub tool: Option<PathBuf>,
     /// Leaves the disks of this computer alone, for tests.
     pub trial_only: bool,
+    /// Works through this pipe as if it belonged to the service for cards, for tests.
+    pub pipe: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -43,7 +46,8 @@ pub struct CardAccess {
 #[ts(export)]
 pub enum CardState {
     Ready,
-    /// The server does not run with administrator rights. Trial cards work all the same.
+    /// The server does not run with administrator rights, and the service for cards is not
+    /// installed. Trial cards work all the same.
     Rights,
     /// Not possible on this operating system yet.
     Platform,
@@ -178,6 +182,10 @@ enum Answer {
         code: String,
         message: String,
     },
+    /// Only from the service: how the program ended.
+    End {
+        ok: bool,
+    },
 }
 
 /// Recognises a card that somebody has looked at.
@@ -264,6 +272,7 @@ impl Failure {
             "platform" => "card_platform",
             "io" => "card_io",
             "file" => Self::FILE,
+            "helper_folder" => "card_helper_folder",
             _ => Self::TOOL,
         };
         Self { code, text }
@@ -280,7 +289,10 @@ impl From<Failure> for ApiError {
 #[derive(Debug, Clone)]
 pub struct Tool {
     program: PathBuf,
+    /// Not the program beside this one, so the service is not asked either.
+    is_chosen: bool,
     trial_only: bool,
+    pipe: Option<String>,
     data: PathBuf,
     storage: PathBuf,
 }
@@ -296,7 +308,9 @@ impl Tool {
         Self {
             // It is started in another folder.
             program: std::path::absolute(&program).unwrap_or(program),
+            is_chosen: access.tool.is_some(),
             trial_only: access.trial_only,
+            pipe: access.pipe.clone(),
             data: data.into(),
             storage: storage.into(),
         }
@@ -470,6 +484,58 @@ impl Tool {
         stop: &Notify,
         on: impl FnMut(Step),
     ) -> Result<Answer, Failure> {
+        #[cfg(windows)]
+        if let Some(ask) = super::helper::request(task)
+            && (self.pipe.is_some()
+                || !self.is_chosen && !self.trial_only && super::helper::is_needed().await)
+        {
+            return self.run_by_service(task, ask, stop, on).await;
+        }
+        self.run_program(task, stop, on).await
+    }
+
+    #[cfg(windows)]
+    async fn run_by_service(
+        &self,
+        task: &Task,
+        ask: otc_card::Ask,
+        stop: &Notify,
+        on: impl FnMut(Step),
+    ) -> Result<Answer, Failure> {
+        let request = otc_card::Request {
+            data: self.data.clone(),
+            backups: self.storage.clone(),
+            ask,
+        };
+        let connected = super::helper::ask(self.pipe.as_deref(), &request).await;
+        let pipe = connected.map_err(|e| Failure::new(Failure::TOOL, e.to_string()))?;
+        let (output, input) = tokio::io::split(pipe);
+        // The service ends the program by force itself, and a moment later says so.
+        let patience = PATIENCE + Duration::from_secs(5);
+        let Some((heard, end)) = until_end(task, input, output, stop, patience, on).await else {
+            return Err(Failure::new(Failure::STOPPED, "ended by force"));
+        };
+        if end.is_none() && matches!(task, Task::Read { .. } | Task::Write { .. }) {
+            // The service is gone. The program ends by itself, or goes on with the card.
+            while self.is_still_working() {
+                sleep(Duration::from_millis(500)).await;
+            }
+        }
+        match end {
+            Some(ok) => outcome(heard, ok, || "ended without an answer".into()),
+            None => Err(Failure::new(
+                Failure::TOOL,
+                "the connection to the service for cards was lost",
+            )),
+        }
+    }
+
+    async fn run_program(
+        &self,
+        task: &Task,
+        stop: &Notify,
+        on: impl FnMut(Step),
+    ) -> Result<Answer, Failure> {
         if !self.program.is_file() {
             let path = self.program.display().to_string();
             return Err(Failure::new(Failure::MISSING, path));
@@ -493,36 +559,54 @@ impl Tool {
             ));
         by_itself(&mut command);
         let mut child = command.spawn().map_err(failed)?;
-        let (Some(mut input), Some(output)) = (child.stdin.take(), child.stdout.take()) else {
+        let (Some(input), Some(output)) = (child.stdin.take(), child.stdout.take()) else {
             return Err(Failure::new(Failure::TOOL, "no connection to the program"));
         };
-        let stopping = async {
-            stop.notified().await;
-            let _ = input.write_all(b"stop\n").await;
-            let _ = input.flush().await;
-            // Ending it by force while it writes would leave half a card.
-            if matches!(task, Task::Write { .. }) {
-                pending::<()>().await;
-            }
-            sleep(PATIENCE).await;
-        };
-        let heard = tokio::select! {
-            heard = listen(output, on) => heard,
-            () = stopping => {
-                let _ = child.kill().await;
-                return Err(Failure::new(Failure::STOPPED, "ended by force"));
-            }
+        let Some((heard, _)) = until_end(task, input, output, stop, PATIENCE, on).await else {
+            let _ = child.kill().await;
+            return Err(Failure::new(Failure::STOPPED, "ended by force"));
         };
         let status = child.wait().await.map_err(failed)?;
-        match heard {
-            Ok(Some(Answer::Error { code, message })) => Err(Failure::told(&code, message)),
-            Ok(Some(answer)) if status.success() => Ok(answer),
-            Ok(_) => Err(Failure::new(
-                Failure::TOOL,
-                format!("ended without an answer, {status}"),
-            )),
-            Err(text) => Err(Failure::new(Failure::TOOL, text)),
+        outcome(heard, status.success(), || {
+            format!("ended without an answer, {status}")
+        })
+    }
+}
+
+/// The last answer, or what was wrong with one.
+type Heard = Result<Option<Answer>, String>;
+
+/// Listens to the end and passes a stop on. `None` when the program did not stop in time.
+async fn until_end(
+    task: &Task,
+    mut input: impl AsyncWrite + Unpin,
+    output: impl AsyncRead + Unpin,
+    stop: &Notify,
+    patience: Duration,
+    on: impl FnMut(Step),
+) -> Option<(Heard, Option<bool>)> {
+    let stopping = async {
+        stop.notified().await;
+        let _ = input.write_all(b"stop\n").await;
+        let _ = input.flush().await;
+        // Ending it by force while it writes would leave half a card.
+        if matches!(task, Task::Write { .. }) {
+            pending::<()>().await;
         }
+        sleep(patience).await;
+    };
+    tokio::select! {
+        heard = listen(output, on) => Some(heard),
+        () = stopping => None,
+    }
+}
+
+fn outcome(heard: Heard, ok: bool, silence: impl FnOnce() -> String) -> Result<Answer, Failure> {
+    match heard {
+        Ok(Some(Answer::Error { code, message })) => Err(Failure::told(&code, message)),
+        Ok(Some(answer)) if ok => Ok(answer),
+        Ok(_) => Err(Failure::new(Failure::TOOL, silence())),
+        Err(text) => Err(Failure::new(Failure::TOOL, text)),
     }
 }
 
@@ -540,20 +624,21 @@ fn by_itself(command: &mut Command) {
 }
 
 /// Reads to the end, also after something that makes no sense: the program may be writing a
-/// card and must not be held up.
-async fn listen(output: ChildStdout, mut on: impl FnMut(Step)) -> Result<Option<Answer>, String> {
+/// card and must not be held up. Also returns how the service says that it ended.
+async fn listen(output: impl AsyncRead + Unpin, mut on: impl FnMut(Step)) -> (Heard, Option<bool>) {
     let mut output = BufReader::new(output);
     let mut last = Ok(None);
     loop {
         let mut line = Vec::new();
         let read = (&mut output).take(LINE).read_until(b'\n', &mut line).await;
         match read {
-            Ok(0) => return last,
+            Ok(0) => return (last, None),
             Ok(_) => {}
-            Err(e) => return Err(e.to_string()),
+            Err(e) => return (Err(e.to_string()), None),
         }
         match serde_json::from_slice(&line) {
             Ok(Answer::Progress { step }) => on(step),
+            Ok(Answer::End { ok }) => return (last, Some(ok)),
             Ok(answer) if last.is_ok() => last = Ok(Some(answer)),
             Err(e) if last.is_ok() => last = Err(format!("an answer makes no sense: {e}")),
             _ => {}
@@ -573,6 +658,7 @@ mod tests {
         let access = CardAccess {
             tool: Some("tool".into()),
             trial_only,
+            pipe: None,
         };
         Tool::new(&access, Path::new("/data"), Path::new("/backups"))
     }

@@ -11,7 +11,7 @@ use serde_json::json;
 use ts_rs::TS;
 
 use crate::{
-    Blobs, StoreError, StoreResult,
+    Blobs, Rescue, StoreError, StoreResult,
     git::{NewCommit, Repo, Tracked},
     new_id, now_ms,
     status::{enum_from, enum_text},
@@ -177,6 +177,7 @@ pub struct Archive {
     dir: PathBuf,
     /// Versions are numbered per device, so only one is recorded at a time.
     recording: Arc<Mutex<()>>,
+    rescue: Option<Arc<dyn Rescue>>,
 }
 
 impl Archive {
@@ -185,7 +186,26 @@ impl Archive {
             blobs: Blobs::new(storage.join("objects")),
             dir: storage.join("history"),
             recording: Arc::default(),
+            rescue: None,
         }
+    }
+
+    /// With a second copy to ask when something is missing or damaged.
+    pub fn with_rescue(self, rescue: Arc<dyn Rescue>) -> Self {
+        Self {
+            blobs: self.blobs.with_rescue(rescue.clone()),
+            rescue: Some(rescue),
+            ..self
+        }
+    }
+
+    /// The repository with the history of this version.
+    pub fn repo_of(&self, v: &Version) -> StoreResult<Repo> {
+        let repo = self.repo(&v.device_id)?;
+        if let Some(rescue) = self.rescue.as_ref().filter(|_| !repo.has(&v.commit_id)) {
+            rescue.history(&v.device_id, &repo);
+        }
+        Ok(repo)
     }
 
     pub fn repo(&self, device_id: &str) -> StoreResult<Repo> {
@@ -315,7 +335,11 @@ impl Archive {
         };
         let message = format!("{subject}\n\n{note}Reason: {}\n", enum_text(&v.reason)?);
         let branch = enum_text(&v.stream)?;
-        self.repo(&v.device_id)?.commit(&NewCommit {
+        let repo = match last {
+            Some(last) => self.repo_of(last)?,
+            None => self.repo(&v.device_id)?,
+        };
+        repo.commit(&NewCommit {
             branch: &branch,
             parent: last.map(|l| l.commit_id.as_str()),
             manifest: &manifest,

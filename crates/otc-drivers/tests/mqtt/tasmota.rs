@@ -188,6 +188,7 @@ async fn health_follows_the_fault_switch() {
     let ep = endpoint(&broker, "pompa");
     let well = TasmotaDriver.health(&ep).await.unwrap();
     assert_eq!(well.condition, Condition::Ok, "{well:?}");
+    assert_eq!(well.unjudged, [""; 0]);
     let metric = |id: &str| well.metrics.iter().find(|m| m.id == id).unwrap().value;
     assert_eq!(metric("wifi_signal"), -58.0);
     assert_eq!(metric("heap_free"), 25.0);
@@ -246,6 +247,13 @@ async fn silence_and_nonsense_are_no_values() {
     assert_eq!(report.condition, Condition::Warning);
     assert_eq!(codes(&report), ["tasmota.no_answer"]);
     assert!(report.metrics.is_empty());
+    // It speaks but does not tell everything, so what was wrong before is not over.
+    let topic = "tele/pompa/STATE";
+    broker.publish(topic, br#"{"UptimeSec":90000,"Heap":25}"#, false);
+    let heard = async || TasmotaDriver.health(&ep).await.unwrap();
+    let report = answer(heard, |h| h.contact == Contact::Device).await;
+    assert_eq!(codes(&report), ["tasmota.no_answer"]);
+    assert_eq!(report.unjudged, ["tasmota.wifi"]);
     let pins = TasmotaDriver.read_io(&ep, &[]).await;
     assert!(
         matches!(pins, Err(DriverError::Precondition(_))),

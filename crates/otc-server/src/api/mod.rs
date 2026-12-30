@@ -1,17 +1,21 @@
 //! JSON API under `/api/v1`.
 
+mod about;
 mod account;
 pub(crate) mod areas;
 mod backups;
 mod bridges;
 mod brokers;
 mod cards;
+mod copies;
 mod devices;
 mod events;
 mod history;
 mod load;
+mod panel_data;
 mod screens;
 mod setup;
+mod update;
 
 use std::collections::BTreeMap;
 
@@ -32,6 +36,8 @@ use crate::{
     error::ApiResult,
     live, web,
 };
+
+pub(crate) use setup::prepare_storage;
 
 /// Floor plans are photos or exports of drawings; everything else is small.
 const PLAN_LIMIT: usize = 20 * 1024 * 1024;
@@ -89,10 +95,12 @@ pub fn router(app: App) -> Router {
         .route("/devices/{id}/settle", post(backups::settle))
         .route("/devices/{id}/watches", post(backups::add_watch))
         .route("/devices/{id}/load", get(load::look).post(load::start))
+        .route("/devices/{id}/load/settings", get(load::settings))
         .route("/devices/{id}/load/restart", post(load::restart))
         .route("/devices/{id}/load/stop", post(load::stop))
         .route("/devices/{id}/running", get(load::running))
         .route("/load/trust", get(load::trust))
+        .route("/load/library", get(load::library))
         .route(
             "/devices/{id}/screen",
             get(screens::one).put(screens::set).delete(screens::reset),
@@ -127,6 +135,25 @@ pub fn router(app: App) -> Router {
         )
         .route("/jobs", get(backups::job_list))
         .route("/jobs/{id}/stop", post(cards::stop))
+        .route("/copies", get(copies::list).post(copies::create))
+        .route("/copies/test", post(copies::test))
+        .route("/copies/{id}", put(copies::update).delete(copies::remove))
+        .route("/copies/{id}/start", post(copies::start))
+        .route("/copies/{id}/check", post(copies::check))
+        .route("/devices/{id}/copies", get(copies::of_device))
+        .route("/restore", get(copies::restore_state).post(copies::restore))
+        .route("/restore/look", post(copies::look))
+        .route("/restore/stop", post(copies::stop_restore))
+        .route(
+            "/devices/{id}/data",
+            get(panel_data::one).put(panel_data::set),
+        )
+        .route("/devices/{id}/data/test", post(panel_data::test))
+        .route("/devices/{id}/data/fetch", post(panel_data::fetch))
+        .route("/devices/{id}/data/files", get(panel_data::files))
+        .route("/data-files/{id}", get(panel_data::file))
+        .route("/data-contents/{id}/text", get(panel_data::text))
+        .route("/data-contents/{id}/file", get(panel_data::download))
         .route("/watches", get(backups::watch_list))
         .route("/watches/{id}", delete(backups::remove_watch))
         .route("/network", get(bridges::network).put(bridges::set_network))
@@ -142,12 +169,20 @@ pub fn router(app: App) -> Router {
         )
         .route("/placements", get(devices::placements).post(devices::place))
         .route("/status", get(devices::statuses))
+        .route("/ways", get(devices::lost_ways))
         .route("/events", get(events::list))
-        .route("/events/{id}/ack", post(events::acknowledge))
+        .route("/events/ack", post(events::acknowledge))
         .route("/audit", get(events::audit_list))
         .route("/audit/verify", get(events::audit_verify))
         .route("/demo", get(demo_list).post(demo_install))
         .route("/demo/{host}", post(demo_act))
+        .route("/about", get(about::look))
+        .route("/about/licences/{which}", get(about::licence))
+        .route("/update", get(update::look))
+        .route("/update/settings", put(update::set))
+        .route("/update/check", post(update::check))
+        .route("/update/install", post(update::install))
+        .route("/update/stop", post(update::stop))
         .route("/live", get(live::upgrade))
         .layer(DefaultBodyLimit::max(1024 * 1024));
     Router::new()
@@ -208,6 +243,10 @@ async fn demo_act(
     Json(action): Json<DemoAction>,
 ) -> ApiResult<StatusCode> {
     demo::act(&app, &host, action)?;
+    if action == DemoAction::EditRecipe {
+        let host = host.clone();
+        app.db.run(move |c| otc_store::want_data(c, &host)).await?;
+    }
     if action == DemoAction::EditProgram {
         // The demonstration should not have to wait for the usual pause between two looks.
         app.db

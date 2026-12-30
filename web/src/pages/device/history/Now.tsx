@@ -9,7 +9,8 @@ import { useI18n } from '../../../i18n'
 import { Button, DriverSays, ErrorNote } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
 import { approvedOf, newestOf, type Places, shortName, touchedBy } from './life'
-import { backupOf, useBackupNow, type Way } from './way'
+import { useBackupNow } from './useBackupNow'
+import { backupOf, type Way } from './way'
 
 /** Which program the device holds, when that was seen, and whether it is the one that should be there. */
 export function Now({
@@ -128,7 +129,7 @@ export function Replaced({
           </p>
           <p className="mt-0.5 max-w-prose text-ink-2">
             {newest ? t('replaced_stored', { n: newest }) : t('replaced_none')}{' '}
-            {t(way === 'stopped' ? 'replaced_stopped' : 'replaced_files')}
+            {t(way === 'stopped' ? 'replaced_stopped' : way === 'held' ? 'replaced_held' : 'replaced_files')}
           </p>
         </div>
       </div>

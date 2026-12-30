@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use otc_core::{Condition, RunMode, Severity};
+use otc_core::{Condition, Diagnostic, RunMode, Severity, Text};
 use otc_store::*;
 use serde_json::json;
 
@@ -297,6 +297,15 @@ fn status_and_events_survive_a_round_trip() {
             checked_at: 1000,
             last_seen: Some(1000),
             since: 900,
+            told: Told {
+                warnings: vec![Standing {
+                    code: "battery".into(),
+                    text: Text::new("pil", "battery"),
+                    since: 700,
+                }],
+                mode: RunMode::Stop,
+                ..Told::default()
+            },
         };
         save_status(c, &s)?;
         let back = status(c, &d.id)?.unwrap();
@@ -304,6 +313,33 @@ fn status_and_events_survive_a_round_trip() {
             (back.condition, back.mode, back.since),
             (Condition::Warning, RunMode::Stop, 900)
         );
+        assert_eq!(back.told, s.told);
+        // Stored by an older version.
+        let warning = Diagnostic {
+            severity: Severity::Warning,
+            code: "leak".into(),
+            text: Text::new("su", "water"),
+        };
+        c.execute(
+            "UPDATE device_status SET told = NULL, diagnostics = ?1",
+            [serde_json::to_string(&[warning])?],
+        )?;
+        let old = status(c, &d.id)?.unwrap().told;
+        assert_eq!((old.faults.len(), old.warnings[0].since), (0, 900));
+        assert_eq!(old.mode, RunMode::Stop);
+        // A form that nobody knows hides neither this device nor the others.
+        c.execute(
+            r#"UPDATE device_status SET told = '{"fault": 123, "warnings": ["leak"]}'"#,
+            [],
+        )?;
+        assert_eq!(statuses(c)?[0].told, old);
+        forget_findings(c, &d.id)?;
+        let blank = status(c, &d.id)?.unwrap();
+        assert_eq!(
+            (blank.condition, blank.told),
+            (Condition::Unknown, Told::default())
+        );
+        assert_eq!((blank.last_seen, blank.diagnostics.len()), (Some(1000), 0));
         assert_eq!(samples(c, &d.id, 0)?.len(), 1);
         assert_eq!(prune_samples(c, 2000)?, 1);
 
@@ -314,8 +350,8 @@ fn status_and_events_survive_a_round_trip() {
             Severity::Warning,
             json!({}),
         )?;
-        acknowledge_event(c, e.id, "admin")?;
-        assert!(acknowledge_event(c, e.id, "admin").is_err());
+        assert_eq!(acknowledge_events(c, &[e.id, 999], "admin")?, 1);
+        assert_eq!(acknowledge_events(c, &[e.id], "somebody")?, 0);
         assert_eq!(
             events(c, Some(&d.id), None, 10)?[0]
                 .acknowledged_by
@@ -401,4 +437,54 @@ async fn reopening_a_database_keeps_its_data() {
         let db = Db::open(&dir.path().join(file)).unwrap();
         assert_eq!(db.run(|c| areas(c)).await.unwrap()[0].name, "Kalıcı");
     }
+}
+
+/// Hundreds of other events have come since, and nobody has looked.
+#[test]
+fn what_waits_for_a_person_is_found_however_old_it_is() {
+    let db = Db::in_memory().unwrap();
+    db.run_blocking(|c| {
+        let area = create_area(c, None, "Kazan")?;
+        let d = create_device(c, &input(&area, "Kazan"))?;
+        let mine = Some(d.id.as_str());
+        let tell = |device, kind: &str, severity| -> StoreResult<i64> {
+            Ok(add_event(c, device, kind, severity, json!({}))?.id)
+        };
+        let fault = tell(mine, "device.fault", Severity::Fault)?;
+        let seen = tell(mine, "device.warning", Severity::Warning)?;
+        let way = tell(None, "way.lost", Severity::Fault)?;
+        for _ in 0..20 {
+            tell(None, "way.back", Severity::Info)?;
+        }
+        let new = tell(mine, "device.warning", Severity::Warning)?;
+        acknowledge_events(c, &[seen], "admin")?;
+
+        let ids = |list: &[Event]| list.iter().map(|e| e.id).collect::<Vec<_>>();
+        let first = event_page(c, None, None, 10)?;
+        assert_eq!((first.events.len(), first.events[0].id), (10, new));
+        assert_eq!((ids(&first.waiting), first.cut), (vec![way, fault], false));
+        assert_eq!(ids(&event_page(c, mine, None, 1)?.waiting), [fault]);
+        // Nothing twice when all of it is on the page.
+        assert!(event_page(c, None, None, 100)?.waiting.is_empty());
+
+        let mut all = ids(&first.events);
+        while let Some(last) = all.last().copied() {
+            let next = event_page(c, None, Some(last), 10)?;
+            assert!(next.waiting.is_empty() && !next.cut);
+            if next.events.is_empty() {
+                break;
+            }
+            all.extend(ids(&next.events));
+        }
+        assert_eq!(all, (1..=new).rev().collect::<Vec<_>>());
+
+        for _ in 0..MOST_WAITING {
+            add_event(c, None, "way.lost", Severity::Fault, json!({}))?;
+        }
+        let first = event_page(c, None, None, 1)?;
+        assert_eq!((first.waiting.len(), first.cut), (MOST_WAITING, true));
+        assert_eq!(first.waiting[0].id, first.events[0].id - 1);
+        Ok(())
+    })
+    .unwrap();
 }

@@ -13,8 +13,10 @@
 mod depot;
 mod end;
 mod key;
+mod library;
 mod look;
 mod program;
+mod settings;
 mod steps;
 mod words;
 
@@ -47,8 +49,10 @@ use words::LoadEnd;
 pub use depot::{Parcel, ROUTE as FILE_ROUTE};
 pub use end::recover;
 pub use key::{JobKey, LoadTrust, trust};
+pub use library::library;
 pub use look::{LoadLook, look, look_again, running, seen};
 pub use program::FORMAT as PROGRAM;
+pub use settings::{SETTINGS_FILE, settings};
 
 /// How long the steps of a load may take.
 #[derive(Debug, Clone, Copy)]
@@ -241,6 +245,7 @@ fn approve(app: &App, case: Case, input: &LoadInput, job: &Job) -> ApiResult<App
         safety_acknowledged: input.safety,
         current_state_saved: case.saved,
         identity_matches: recorded.eq_ignore_ascii_case(&board.mac),
+        no_safety_program: !app.library.is_failsafe(&case.device.model_id),
     })?;
     Ok(Approved {
         loader: Loader::new(&case.endpoint, &permit)?.with_patience(app.loads.pace.patience),

@@ -1,0 +1,173 @@
+{
+  "vendor": {
+    "id": "zigbee2mqtt",
+    "name": "Zigbee2MQTT",
+    "country": {
+      "tr": "Açık kaynak",
+      "en": "Open source"
+    }
+  },
+  "families": [
+    {
+      "id": "zigbee2mqtt.bridge",
+      "name": "Zigbee2MQTT",
+      "class": "gateway",
+      "lifecycle": "active",
+      "summary": {
+        "tr": "Zigbee cihazlarını bir USB çubuğu veya ağ geçidi üzerinden MQTT'ye bağlayan program. Raspberry Pi, bilgisayar veya sunucuda çalışır. Zigbee cihazları tüketici ürünleridir: emniyet işlevleri için kullanılmaz, pilli sensörler de yalnız arada bir haber verir.",
+        "en": "Connects Zigbee devices to MQTT through a USB stick or a gateway. It runs on a Raspberry Pi, a computer or a server. Zigbee devices are consumer products: they are not made for safety functions, and battery sensors report only now and then."
+      },
+      "tools": [
+        "Zigbee2MQTT"
+      ],
+      "languages": [],
+      "protocols": [
+        {
+          "name": "MQTT",
+          "port": 1883,
+          "note": {
+            "tr": "OTCenter, Zigbee2MQTT'nin bağlandığı MQTT sunucusuna bağlanır. Ana konu, değiştirilmediyse \"zigbee2mqtt\" olur.",
+            "en": "OTCenter connects to the MQTT broker that Zigbee2MQTT uses. Unless changed, the base topic is \"zigbee2mqtt\"."
+          }
+        },
+        {
+          "name": "HTTP",
+          "port": 8080,
+          "note": {
+            "tr": "Web arayüzü; açılması gerekir ve kendiliğinden parola istemez. OTCenter buraya bağlanmaz.",
+            "en": "Web interface; it has to be switched on and asks for no password by default. OTCenter does not connect to it."
+          }
+        },
+        {
+          "name": "Zigbee"
+        }
+      ],
+      "driver": "zigbee2mqtt",
+      "capabilities": [
+        {
+          "function": "identify",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Zigbee2MQTT sürümü ile çubuğun türü, yazılımı ve adresi okunur.",
+            "en": "Reads the version of Zigbee2MQTT and the type, firmware and address of the stick."
+          }
+        },
+        {
+          "function": "health",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Zigbee2MQTT'nin çalışıp çalışmadığı, ağın yeni cihazlara açık kalması, yarım kalan cihaz tanımaları ve bekleyen yeniden başlatma görülür. Ulaşılamayan cihazlar ancak Zigbee2MQTT'de \"availability\" ayarı açıksa bildirilir.",
+            "en": "Shows whether Zigbee2MQTT runs, a network left open for new devices, devices that were not fully identified and a pending restart. Unreachable devices are only reported if the \"availability\" setting of Zigbee2MQTT is on."
+          }
+        },
+        {
+          "function": "io",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Değerler, her Zigbee cihazının kendi kaydında gösterilir.",
+            "en": "Values are shown at the entry of each Zigbee device."
+          }
+        },
+        {
+          "function": "fingerprint",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "Sürüm, ayarlar veya cihaz listesi değişince haber verilir. Değişen parola ya da anahtar görünmez.",
+            "en": "Reports a change of the version, the settings or the list of devices. A changed password or key does not show."
+          }
+        },
+        {
+          "function": "program_read",
+          "access": "automatic",
+          "evidence": "documented",
+          "note": {
+            "tr": "\"data\" klasörünün yedeği MQTT ile alınır; önce bu cihazın ayarlarında \"Yedek almaya izin ver\" açılmalıdır. Zigbee2MQTT'yi durdurmak gerekmez. Ağ anahtarı ve parolalar yedekte açık yazılıdır; yedek alınırken ana konuyu okuyabilen herkes bunları görür. Çubuğun kendi bilgisi yalnız \"zstack\" ve \"ember\" türlerinde yedeğe girer; eksikse sonuçta yazar.",
+            "en": "The backup of the \"data\" folder is fetched over MQTT; \"Allow backups\" has to be turned on in the settings of this device first. Zigbee2MQTT need not be stopped. The backup holds the network key and passwords in plain text; whoever can read the base topic sees them while it is made. The data of the stick itself is included only for the types \"zstack\" and \"ember\"; the result says so if it is missing."
+          }
+        },
+        {
+          "function": "program_write",
+          "access": "assisted",
+          "evidence": "documented",
+          "note": {
+            "tr": "OTCenter yalnız yedeği verir. Aynı türden yeni çubuk: 1) Eski çubuk hâlâ okunuyorsa son bir yedek alın. 2) Zigbee2MQTT'yi güncelleyip durdurun. 3) Yeni çubuğa uygun yazılımı yükleyin, eski çubuğun IEEE adresini kopyalayın; bazı çubuklarda bu yalnız bir kez yapılabilir. 4) Yedeği boş bir \"data\" klasörüne açın; \"configuration.yaml\", \"database.db\" ve \"coordinator_backup.json\" birlikte olmalı. 5) \"serial\" altındaki \"port\" değerini düzeltin. 6) Zigbee2MQTT'yi başlatın. 7) Cihazlar susuyorsa birkaç yönlendiricinin elektriğini kısa süre kesin. Eski çubuğu bir daha takmayın. Dosyaları koymadan başlatmayın: yeni bir ağ kurulur. Başka türden çubukta bütün cihazlar yeniden eşleştirilir.",
+            "en": "OTCenter only hands out the backup. New stick of the same type: 1) Take one last backup if the old stick can still be read. 2) Update Zigbee2MQTT and stop it. 3) Load suitable firmware onto the new stick and copy the IEEE address of the old one to it; some sticks allow this only once. 4) Unpack the backup into an empty \"data\" folder; \"configuration.yaml\", \"database.db\" and \"coordinator_backup.json\" must be there together. 5) Correct \"port\" under \"serial\". 6) Start Zigbee2MQTT. 7) If devices stay silent, briefly cut the power of some routers. Never plug in the old stick again. Do not start before the files are in place: a new network would be created. With another type of stick, all devices have to be paired again."
+          }
+        },
+        {
+          "function": "image",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Bir programdır; imajı, üzerinde çalıştığı bilgisayardan alınır.",
+            "en": "A program; its image is taken from the computer it runs on."
+          }
+        },
+        {
+          "function": "screen",
+          "access": "none",
+          "evidence": "documented",
+          "note": {
+            "tr": "Uzaktan görüntüsü yoktur; web arayüzü tarayıcıda açılır.",
+            "en": "There is no remote picture; the web interface opens in a browser."
+          }
+        }
+      ],
+      "project_files": [
+        "zip",
+        "yaml"
+      ],
+      "sources": [
+        {
+          "title": "Zigbee2MQTT getting started",
+          "url": "https://www.zigbee2mqtt.io/guide/getting-started/"
+        },
+        {
+          "title": "Zigbee2MQTT MQTT topics and messages",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html"
+        },
+        {
+          "title": "Zigbee2MQTT health",
+          "url": "https://www.zigbee2mqtt.io/guide/usage/health.html"
+        },
+        {
+          "title": "Zigbee2MQTT frontend settings",
+          "url": "https://www.zigbee2mqtt.io/guide/configuration/frontend.html"
+        },
+        {
+          "title": "Zigbee2MQTT supported adapters",
+          "url": "https://www.zigbee2mqtt.io/guide/adapters/"
+        },
+        {
+          "title": "Zigbee2MQTT FAQ: moving to another adapter",
+          "url": "https://www.zigbee2mqtt.io/guide/faq/"
+        }
+      ],
+      "models": [
+        {
+          "id": "zigbee2mqtt.bridge.runtime",
+          "name": "Zigbee2MQTT",
+          "size": {
+            "width": 150,
+            "height": 92,
+            "confirmed": false
+          },
+          "ports": [],
+          "pins": [],
+          "drawing": {
+            "template": "zigbee2mqtt-bridge",
+            "params": {}
+          },
+          "note": {
+            "tr": "Bir programdır. Çizim, cihaz listesini ve örnek bir ağın haritasını sadeleştirip yan yana gösterir; web arayüzünde bunlar ayrı sayfalardadır. Ölçüsü temsilidir.",
+            "en": "A program. The drawing shows a simplified device list next to the map of an example network; in the web interface they are separate pages. Its size stands for nothing."
+          }
+        }
+      ]
+    }
+  ]
+}

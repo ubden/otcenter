@@ -2,12 +2,13 @@
 
 use std::io;
 
+use jiff::{ToSpan, ZonedDateTime};
 use otc_core::RunMode;
 use otc_sim::{
     Behavior, Sim, Wire,
     fatek::FatekPlc,
     fins::FinsPlc,
-    ftp::{FtpDevice, FtpSim},
+    ftp::{FtpDevice, FtpSim, SimFile},
     modbus_maps::{MapDevice, MapFamily},
     shelly::{self, Shelly},
     slmp::MelsecCpu,
@@ -15,7 +16,7 @@ use otc_sim::{
     xgt::XgtPlc,
 };
 
-use super::{DemoAction, FILES_ACCOUNT, Spec, bind, first};
+use super::{DATA_ACCOUNT, DemoAction, FILES_ACCOUNT, Spec, bind, first, wireless};
 use DemoAction::*;
 
 /// A running device, and what the demo panel can do to it.
@@ -36,7 +37,7 @@ const FULL: &[DemoAction] = &[Run, Stop, Fault, Clear, EditProgram, Disconnect, 
 const UNNOTICED: &[DemoAction] = &[Run, Stop, Fault, Clear, Disconnect, Connect];
 const QUIET: &[DemoAction] = &[EditProgram, Disconnect, Connect];
 /// For a device without RUN and STOP.
-const GADGET: &[DemoAction] = &[Fault, Clear, EditProgram, Disconnect, Connect];
+pub const GADGET: &[DemoAction] = &[Fault, Clear, EditProgram, Disconnect, Connect];
 
 /// What differs between the simulators.
 trait Machine: Wire {
@@ -87,6 +88,7 @@ pub async fn launch(spec: &Spec) -> io::Result<Option<(Box<dyn Station>, u16)>> 
         "delta-dvp" => start!(labeller),
         "weintek" => start!(MapDevice::weintek),
         "shelly" => start!(cabinet_fan),
+        wireless::INSTALLATION => Some(wireless::launch(spec).await?),
         _ => None,
     })
 }
@@ -137,6 +139,131 @@ impl Station for WithFiles {
 
     fn program_port(&self) -> Option<u16> {
         Some(self.files.addr.port())
+    }
+}
+
+/// A panel with recipes for a syrup mixer. It writes a line into the log of the day every ten
+/// seconds and keeps the logs of three days.
+pub struct DataPanel(FtpSim);
+
+const RECIPE: &str = "/RECIPE/surup.csv";
+const LOGS: &str = "/HISTORY/";
+
+pub async fn data_panel(spec: &Spec) -> io::Result<(DataPanel, u16)> {
+    let sim = first(spec.host, 21, async |addr| {
+        let device = FtpDevice::dop100();
+        {
+            let mut state = device.state();
+            (state.user, state.password) = (DATA_ACCOUNT.0.into(), DATA_ACCOUNT.1.into());
+            state.files.clear();
+        }
+        FtpSim::start(addr, device).await
+    })
+    .await?;
+    let port = sim.addr.port();
+    let panel = DataPanel(sim);
+    let now = ZonedDateTime::now();
+    panel.write(
+        RECIPE,
+        &now,
+        "No;Ürün;Şeker (kg);Su (L);Sıcaklık (°C);Süre (dk)\r\n\
+         1;Limon;120;400;65;20\r\n2;Portakal;135;390;68;22\r\n3;Vişne;150;380;70;25\r\n",
+    );
+    panel.write(
+        "/RECIPE/yikama.csv",
+        &now,
+        "Adım;Süre (dk)\r\nSu;5\r\nKostik;12\r\nDurulama;8\r\n",
+    );
+    for days in [2, 1] {
+        let day = &now - days.days();
+        let path = format!("{LOGS}{}.csv", day.strftime("%Y%m%d"));
+        panel.write(
+            &path,
+            &day,
+            &(0..60).map(|n| measured(&day, n)).collect::<String>(),
+        );
+    }
+    Ok((panel, port))
+}
+
+/// Time, temperature in the vessel and level.
+fn measured(at: &ZonedDateTime, step: u32) -> String {
+    let place = step % 40;
+    let (tenths, level) = (640 + place.min(40 - place) * 2, 20 + place * 2);
+    format!(
+        "{};{},{};{level}\r\n",
+        at.strftime("%H:%M:%S"),
+        tenths / 10,
+        tenths % 10
+    )
+}
+
+impl DataPanel {
+    fn write(&self, path: &str, at: &ZonedDateTime, text: &str) {
+        let date = [at.month(), at.day(), at.hour(), at.minute()].map(|n| n as u8);
+        let file = SimFile {
+            bytes: text.into(),
+            date,
+            announced: None,
+        };
+        self.0.device.state().files.insert(path.into(), file);
+    }
+
+    fn read(&self, path: &str) -> String {
+        let state = self.0.device.state();
+        let bytes = state.files.get(path).map(|f| f.bytes.clone());
+        String::from_utf8(bytes.unwrap_or_default()).unwrap_or_default()
+    }
+}
+
+impl Station for DataPanel {
+    fn behave(&self, behavior: Behavior) {
+        self.0.set_behavior(behavior);
+    }
+
+    // The state comes from a ping, which this computer answers by itself.
+    fn actions(&self) -> &'static [DemoAction] {
+        &[EditRecipe]
+    }
+
+    /// Two degrees more for the lemon syrup, and back to the start in the end.
+    fn act(&self, _: DemoAction) {
+        let old = self.read(RECIPE);
+        let line = old
+            .lines()
+            .find(|l| l.starts_with("1;"))
+            .unwrap_or_default();
+        let degrees = line
+            .split(';')
+            .nth(4)
+            .and_then(|n| n.parse().ok())
+            .unwrap_or(65);
+        let next = if degrees >= 75 { 65 } else { degrees + 2 };
+        let new = old.replace(line, &format!("1;Limon;120;400;{next};20"));
+        self.write(RECIPE, &ZonedDateTime::now(), &new);
+    }
+
+    fn turn(&self, step: u32) {
+        if step % 20 != 0 {
+            return;
+        }
+        let now = ZonedDateTime::now();
+        let path = format!("{LOGS}{}.csv", now.strftime("%Y%m%d"));
+        self.write(
+            &path,
+            &now,
+            &(self.read(&path) + &measured(&now, step / 20)),
+        );
+        let mut state = self.0.device.state();
+        let logs: Vec<_> = state
+            .files
+            .keys()
+            .filter(|p| p.starts_with(LOGS))
+            .cloned()
+            .collect();
+        for old in logs.iter().rev().skip(3) {
+            state.files.remove(old);
+        }
     }
 }
 

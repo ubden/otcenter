@@ -73,6 +73,12 @@ impl Library {
         Some((&vendor.vendor, family, &family.models[m]))
     }
 
+    /// Whether a device of this model runs a safety program, which nobody may overwrite.
+    pub fn is_failsafe(&self, model_id: &str) -> bool {
+        self.find(model_id)
+            .is_some_and(|(_, family, model)| family.is_failsafe(model))
+    }
+
     pub fn len(&self) -> usize {
         self.index.len()
     }
@@ -94,7 +100,6 @@ fn use_available_driver(family: &mut Family) {
         return;
     }
     let port = match wanted {
-        "ftp" => 21,
         "vnc" => 5900,
         _ => family.protocols.iter().find_map(|p| p.port).unwrap_or(80),
     };
@@ -122,6 +127,25 @@ mod tests {
                     assert!(m.size.width > 0.0 && m.size.height > 0.0, "{}", m.id);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn controllers_with_a_safety_program_are_known() {
+        let lib = Library::load().unwrap();
+        for id in [
+            "siemens.s7-1500.cpu-1516f-3",
+            "siemens.s7-1200.cpu-1214fc",
+            "siemens.s7-400.cpu-414-5h",
+            "schneider.m580.bmep584040s",
+            "mitsubishi.iq-r.r16sfcpu-set",
+            "rockwell.guardlogix.5580",
+            "abb.ac500-s.sm560-s",
+        ] {
+            assert!(lib.find(id).is_some() && lib.is_failsafe(id), "{id}");
+        }
+        for id in ["siemens.s7-1500.cpu-1516-3", "generic.plc.compact", "gone"] {
+            assert!(!lib.is_failsafe(id), "{id}");
         }
     }
 

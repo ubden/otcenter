@@ -179,30 +179,67 @@ const M_STATUS: [Bit; 16] = [
     (28, Fault, SYSTEM_CHECKSUM),
     (29, Fault, SYSTEM_CHECKSUM),
 ];
+const STOPPED: &str = "M1912";
+const OUTPUTS_OFF: &str = "M1913";
+
 /// Passwords of the main program, of a subroutine and for the upload.
 pub const READ_PASSWORDS: u32 = 0b111 << 18;
 
+fn bit_code(source: &str, bit: u32) -> String {
+    format!("{source} bit {bit}")
+}
+
+fn stop_code(cause: u16) -> String {
+    format!("R4049 = {cause}")
+}
+
 /// One entry per cause, although a controller tells the same cause in up to three places.
 #[derive(Default)]
-pub struct Findings(pub Vec<Diagnostic>);
+pub struct Findings {
+    pub found: Vec<Diagnostic>,
+    /// Codes that nobody could judge, and those that another place already tells.
+    pub open: Vec<String>,
+}
 
 impl Findings {
     fn add(&mut self, severity: Severity, code: String, (tr, en): Words) {
-        if self.0.iter().all(|d| d.text.en != en) {
-            self.0.push(Diagnostic {
+        if self.found.iter().all(|d| d.text.en != en) {
+            self.found.push(Diagnostic {
                 severity,
                 code,
                 text: Text::new(tr, en),
             });
+        } else {
+            self.open.push(code);
         }
     }
 
     fn bits(&mut self, source: &str, value: u32, table: &[Bit]) {
         for (bit, severity, words) in table {
             if value >> bit & 1 == 1 {
-                self.add(*severity, format!("{source} bit {bit}"), *words);
+                self.add(*severity, bit_code(source, *bit), *words);
             }
         }
+    }
+
+    fn unread_bits(&mut self, source: &str, table: &[Bit]) {
+        let codes = table.iter().map(|(bit, ..)| bit_code(source, *bit));
+        self.open.extend(codes);
+    }
+
+    pub fn no_fbs_registers(&mut self) {
+        self.unread_bits("R4139", &FBS_STATUS);
+        let causes = (1..).zip(&STOP_CAUSES);
+        self.open.extend(causes.map(|(cause, _)| stop_code(cause)));
+    }
+
+    pub fn no_stop_relays(&mut self) {
+        self.open.extend([STOPPED, OUTPUTS_OFF].map(String::from));
+    }
+
+    pub fn no_m_registers(&mut self) {
+        self.unread_bits("R35360", &M_ERRORS);
+        self.unread_bits("CPU_STATUS", &M_STATUS);
     }
 
     pub fn fbs_status(&mut self, status: u8) {
@@ -215,7 +252,7 @@ impl Findings {
 
     pub fn fbs_registers(&mut self, r: &FbsRegisters, running: bool) {
         self.bits("R4139", r.status.into(), &FBS_STATUS);
-        let code = format!("R4049 = {}", r.stop_cause);
+        let code = stop_code(r.stop_cause);
         match r.stop_cause {
             0 => {}
             FORCED_RUN => self.add(
@@ -242,18 +279,18 @@ impl Findings {
     /// Whether an emergency stop holds the program. The PLC does not enter STOP mode
     /// then, so its RUN bit is no proof that the program runs.
     pub fn halted(&self) -> bool {
-        self.0.iter().any(|d| d.text.en == EMERGENCY.1)
+        self.found.iter().any(|d| d.text.en == EMERGENCY.1)
     }
 
     /// Command 40 may not show M1912, the emergency stop.
     pub fn stop_relays(&mut self, [stopped, outputs_off]: [bool; 2]) {
         if stopped {
-            self.add(Fault, "M1912".into(), EMERGENCY);
+            self.add(Fault, STOPPED.into(), EMERGENCY);
         }
         if outputs_off {
             self.add(
                 Warning,
-                "M1913".into(),
+                OUTPUTS_OFF.into(),
                 ("Dış çıkışlar kapatılmış", "External outputs are disabled"),
             );
         }

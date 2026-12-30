@@ -1,8 +1,7 @@
 //! What a stored file says about itself, and whether it suits a board.
 
-use otc_core::sha256_hex;
 use otc_drivers::mqtt::load::Running;
-use otc_formats::esp;
+use otc_formats::esp::{self, EspProgram};
 use otc_store::{Version, VersionFile};
 use serde::Serialize;
 use ts_rs::TS;
@@ -55,20 +54,15 @@ pub fn choose(files: Vec<VersionFile>) -> ApiResult<VersionFile> {
 /// Reads a program whose bytes were just compared with their hash.
 pub fn examine(bytes: &[u8], of: &Version, file: VersionFile) -> ApiResult<LoadProgram> {
     let found = esp::program(bytes).map_err(|e| doubt("load_damaged", e))?;
-    let (project, version, elf) = if found.chip == ESP8266 {
-        // Only the CRC tells a whole program from a start program or a file that was cut, and
-        // this chip has no way back from either.
-        if !found.hash_checked {
-            return Err(doubt("load_unnamed", &file.path));
+    let elf = elf_of(&found, bytes).ok_or_else(|| doubt("load_unnamed", &file.path))?;
+    let (project, version) = match found.description {
+        Some(d) => (d.project, d.version),
+        // A file for the ESP8266 carries no names.
+        None => {
+            let name = file.path.rsplit('/').next().unwrap_or_default();
+            let name = name.strip_suffix(".bin").unwrap_or(name);
+            (name.into(), format!("v{}", of.number))
         }
-        // Such a file carries no names, and the board reports the hash of the whole file.
-        let name = file.path.rsplit('/').next().unwrap_or_default();
-        let name = name.strip_suffix(".bin").unwrap_or(name);
-        (name.into(), format!("v{}", of.number), file.sha256.clone())
-    } else {
-        let named = found.description.filter(|d| !d.elf_sha256.is_empty());
-        let d = named.ok_or_else(|| doubt("load_unnamed", &file.path))?;
-        (d.project, d.version, d.elf_sha256)
     };
     Ok(LoadProgram {
         file: file.path,
@@ -85,12 +79,19 @@ pub fn examine(bytes: &[u8], of: &Version, file: VersionFile) -> ApiResult<LoadP
 
 /// What a board reports while it runs this file.
 pub fn mark(bytes: &[u8]) -> Option<String> {
-    let found = esp::program(bytes).ok()?;
+    elf_of(&esp::program(bytes).ok()?, bytes)
+}
+
+/// `None` when nobody could tell afterwards whether the board runs this program.
+fn elf_of(found: &EspProgram, bytes: &[u8]) -> Option<String> {
     if found.chip == ESP8266 {
-        return Some(sha256_hex(bytes));
+        // The board reports the hash of what lies in its memory, up to the length that stands
+        // in the file. Only the CRC tells a whole program from a start program alone.
+        let whole = found.hash_checked && found.size == bytes.len();
+        return whole.then(|| found.sha256.clone());
     }
-    let elf = found.description?.elf_sha256;
-    (!elf.is_empty()).then_some(elf)
+    let elf = &found.description.as_ref()?.elf_sha256;
+    (!elf.is_empty()).then(|| elf.clone())
 }
 
 fn named(revision: u16) -> String {
@@ -120,6 +121,7 @@ pub fn compare(p: &LoadProgram, board: &Running) -> Vec<ApiError> {
 
 #[cfg(test)]
 mod tests {
+    use otc_core::sha256_hex;
     use otc_sim::mqtt::{NodeProgram, program_file};
 
     use super::*;
@@ -228,9 +230,12 @@ mod tests {
         };
         let bytes = program_file("esp32", (0, 0), &program, 4000);
         assert_eq!(read(&bytes).unwrap_err().code, "load_unnamed");
-        // The start program of an ESP8266, without the program proper.
+        // The start program of an ESP8266 alone, and a file with a signature behind it.
         let small = built("esp8266", (0, 0));
-        assert_eq!(read(&small[..0x1000]).unwrap_err().code, "load_unnamed");
+        for file in [&small[..0x1000], &[&small[..], &[7; 260]].concat()] {
+            assert_eq!(read(file).unwrap_err().code, "load_unnamed");
+            assert_eq!(mark(file), None);
+        }
     }
 
     #[test]

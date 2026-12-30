@@ -2,7 +2,7 @@
 //! write to the broker can announce anything.
 
 use std::{
-    collections::{BTreeMap, BTreeSet, HashMap},
+    collections::{BTreeMap, BTreeSet, HashMap, VecDeque},
     time::Duration,
 };
 
@@ -16,11 +16,12 @@ use ts_rs::TS;
 use super::{
     hub::{Hub, MAX_PAYLOAD, send},
     node,
-    permit::{ANNOUNCEMENTS, Packet, is_node_name},
-    settings::Settings,
+    permit::{ANNOUNCEMENTS, List, Packet, is_node_name},
+    settings::{Purpose, Settings},
     tasmota::FULL_TOPIC,
     text::clean,
     trouble::{Fault, Trouble, Why},
+    zigbee::claims::{Claims, address_in, places},
 };
 
 const LONGEST: Duration = Duration::from_secs(30);
@@ -36,8 +37,12 @@ pub enum Kind {
     ShellyGen1,
     /// Second generation and later.
     ShellyGen2,
-    /// Announced for Home Assistant, for example by ESPHome or Zigbee2MQTT.
+    /// Announced for Home Assistant, for example by ESPHome.
     HomeAssistant,
+    /// An installation of Zigbee2MQTT.
+    Zigbee2mqtt,
+    /// A device behind one.
+    ZigbeeDevice,
 }
 
 /// One device, as it describes itself.
@@ -67,13 +72,13 @@ pub struct Found {
     pub closed: Vec<String>,
 }
 
-/// Listens for `listen`, at most 30 seconds, and sends nothing but the subscription.
+/// Listens for `listen`, at most 30 seconds, and sends nothing but subscriptions.
 /// Call it when a person asks for it: it signs in even if the account was refused before.
 pub async fn search(ep: &Endpoint, listen: Duration) -> DriverResult<Found> {
-    let settings = Settings::of(ep)?;
+    let settings = Settings::of(ep)?.used_for(Purpose::Search);
     let trouble = |why| {
         DriverError::from(Fault::Broker(Trouble {
-            broker: settings.address(),
+            broker: settings.name(),
             why,
         }))
     };
@@ -84,12 +89,13 @@ pub async fn search(ep: &Endpoint, listen: Duration) -> DriverResult<Found> {
         Err(_) => return Err(trouble(Why::Silent)),
     }
     let (client, events) = settings.client().map_err(|e| trouble(Why::of_tls(&e)))?;
-    let filters: Vec<String> = ANNOUNCEMENTS.map(String::from).to_vec();
     let mut ear = Ear {
+        client,
         events,
         claims: HashMap::new(),
+        zigbee: Claims::default(),
         found: Found::default(),
-        filters: filters.clone(),
+        asked: VecDeque::new(),
         ready: false,
     };
     let lost = |ending: Option<Why>| ending.map_or(DriverError::Auth, trouble);
@@ -99,17 +105,20 @@ pub async fn search(ep: &Endpoint, listen: Duration) -> DriverResult<Found> {
         Ok(Err(e)) => return Err(lost(e)),
         Ok(Ok(())) => Hub::forget_refusal(&settings),
     }
-    send(&client, Packet::Subscribe(filters)).await?;
+    let filters = ANNOUNCEMENTS.map(String::from).to_vec();
+    ear.ask(List::Boards, filters).await?;
+    ear.ask(List::Zigbee, places(ep)).await?;
     let until = Instant::now() + listen.min(LONGEST);
     // A broker that breaks off in the middle spoils the search, so it is reported.
     if let Ok(e) = timeout_at(until, ear.listen()).await {
         return Err(lost(e));
     }
-    goodbye(&client, &mut ear.events).await;
+    goodbye(&ear.client, &mut ear.events).await;
     ear.result()
         .ok_or_else(|| trouble(Why::Silent))
         .and_then(|found| {
-            if found.closed.len() == ANNOUNCEMENTS.len() {
+            let is_closed = |filter| found.closed.iter().any(|f| f == filter);
+            if found.claims.is_empty() && ANNOUNCEMENTS.into_iter().all(is_closed) {
                 return Err(DriverError::Protected(
                     "the MQTT broker does not let this account listen to announcements".into(),
                 ));
@@ -126,11 +135,14 @@ async fn goodbye(client: &AsyncClient, events: &mut EventLoop) {
 }
 
 struct Ear {
+    client: AsyncClient,
     events: EventLoop,
     claims: HashMap<(Kind, String), Claim>,
+    zigbee: Claims,
     found: Found,
-    filters: Vec<String>,
-    /// The broker has confirmed the subscription.
+    /// Subscriptions the broker has not confirmed yet, in the order they were sent.
+    asked: VecDeque<Vec<String>>,
+    /// The broker has confirmed one.
     ready: bool,
 }
 
@@ -145,13 +157,26 @@ impl Ear {
         }
     }
 
+    async fn ask(&mut self, list: List<'_>, filters: Vec<String>) -> DriverResult<()> {
+        send(&self.client, list, Packet::Subscribe(filters.clone())).await?;
+        self.asked.push_back(filters);
+        Ok(())
+    }
+
     /// Returns only when the connection is lost.
     async fn listen(&mut self) -> Option<Why> {
         loop {
             match self.events.poll().await {
                 Ok(Event::Incoming(Incoming::Publish(p))) => {
-                    if let Ok(topic) = std::str::from_utf8(&p.topic)
-                        && p.payload.len() <= MAX_PAYLOAD
+                    let Ok(topic) = std::str::from_utf8(&p.topic) else {
+                        continue;
+                    };
+                    let next = self.zigbee.hear(topic, &p.payload);
+                    // A lost connection shows itself at the next turn.
+                    if !next.is_empty() {
+                        let _ = self.ask(List::Zigbee, next).await;
+                    }
+                    if p.payload.len() <= MAX_PAYLOAD
                         && let Some(claim) = recognise(topic, &p.payload)
                     {
                         self.note(claim);
@@ -159,12 +184,12 @@ impl Ear {
                 }
                 Ok(Event::Incoming(Incoming::SubAck(ack))) => {
                     self.ready = true;
-                    let refused = self
-                        .filters
-                        .iter()
+                    let filters = self.asked.pop_front().unwrap_or_default();
+                    let refused = filters
+                        .into_iter()
                         .zip(&ack.return_codes)
                         .filter(|(_, code)| !matches!(code, SubscribeReasonCode::Success(_)));
-                    self.found.closed = refused.map(|(f, _)| f.clone()).collect();
+                    self.found.closed.extend(refused.map(|(filter, _)| filter));
                 }
                 Ok(_) => {}
                 Err(e) => return Why::of(&e),
@@ -197,6 +222,16 @@ impl Ear {
     }
 
     fn result(mut self) -> Option<Found> {
+        let zigbee = std::mem::take(&mut self.zigbee);
+        self.found.truncated |= zigbee.cut;
+        let (claims, addresses) = zigbee.all();
+        // Zigbee2MQTT can announce its devices to Home Assistant as well.
+        self.claims.retain(|(kind, id), _| {
+            *kind != Kind::HomeAssistant || address_in(id).is_none_or(|a| !addresses.contains(&a))
+        });
+        for claim in claims {
+            self.note(claim);
+        }
         self.found.claims = self.claims.into_values().collect();
         self.found
             .claims
@@ -206,7 +241,7 @@ impl Ear {
 }
 
 impl Claim {
-    fn new(kind: Kind, id: &str) -> Self {
+    pub(super) fn new(kind: Kind, id: &str) -> Self {
         Self {
             kind,
             id: clean(id, 80),

@@ -13,16 +13,27 @@ export interface Gathered {
 
 const INVENTORY = ['areas', 'devices', 'placements', 'status', 'demo', 'backups', 'watches', 'bridges']
 
+/** Every list that live messages change. */
+export const FOLLOWED = [
+  ...INVENTORY,
+  ...['jobs', 'events', 'ways', 'versions', 'version', 'running', 'load', 'card-images', 'screen'],
+  ...['data', 'data-files', 'data-file', 'copies', 'copied'],
+]
+
 const outdated = (m: Live): string[][] => {
   switch (m.type) {
     case 'event':
-      return [['events']]
+      return [['events'], ...(m.data.kind.startsWith('way.') ? [['ways']] : [])]
     case 'history':
       return [['versions', m.data], ['version'], ['backups'], ['watches'], ['running', m.data], ['load', m.data]]
     case 'card_images':
       return [['card-images', m.data]]
     case 'screen':
       return [['screen', m.data]]
+    case 'data':
+      return [['data', m.data], ['data-files', m.data], ['data-file']]
+    case 'copies':
+      return [['copies'], ['copied']]
     case 'inventory':
       return INVENTORY.map((key) => [key])
     default:

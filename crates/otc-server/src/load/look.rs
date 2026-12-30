@@ -23,7 +23,7 @@ use crate::{
 };
 
 /// Only boards with our own library take programs this way.
-const DRIVER: &str = "otc-node";
+pub const DRIVER: &str = "otc-node";
 
 /// What the board says about itself.
 #[derive(Debug, Clone, Serialize, TS)]
@@ -108,6 +108,9 @@ pub async fn examine(app: &App, device_id: &str, version_id: &str) -> ApiResult<
     }
     if device.driver.as_deref() != Some(DRIVER) {
         return Err(ApiError::conflict("load_unsupported"));
+    }
+    if app.library.is_failsafe(&device.model_id) {
+        return Err(ApiError::conflict("load_failsafe"));
     }
     let (_, endpoint) = app.endpoint(&device).await?;
 
@@ -218,6 +221,11 @@ fn same_board(recorded: Option<&str>, board: &Running) -> ApiResult<()> {
 }
 
 async fn server_address(app: &App, broker: &str) -> ApiResult<String> {
+    if app.demo.has(broker) {
+        let at = network::inside(app).await;
+        let at = at.ok_or_else(|| ApiError::conflict("load_network_down"))?;
+        return Ok(format!("https://{at}"));
+    }
     let state = app.network.state.borrow().clone();
     if !state.access.enabled {
         return Err(ApiError::conflict("load_network_off"));
@@ -232,8 +240,6 @@ async fn server_address(app: &App, broker: &str) -> ApiResult<String> {
     }
     let ip = match state.access.address {
         Some(ip) => Some(ip),
-        // A virtual board runs on this computer.
-        None if app.demo.has(broker) => Some(std::net::Ipv4Addr::LOCALHOST),
         None => network::own_address_towards(broker).await,
     };
     let ip = ip.ok_or_else(|| ApiError::conflict("load_no_address"))?;

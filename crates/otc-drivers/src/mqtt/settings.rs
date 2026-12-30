@@ -6,7 +6,7 @@ use std::{
     sync::Arc,
 };
 
-use otc_core::{DriverError, DriverResult, Endpoint, OptionSpec, Text, sha256_hex};
+use otc_core::{DriverError, DriverResult, Endpoint, OptionSpec, Route, Text, sha256_hex};
 use rumqttc::{AsyncClient, EventLoop, MqttOptions, TlsConfiguration, TlsError, Transport};
 use rustls::{
     CertificateError, ClientConfig, DigitallySignedStruct, SignatureScheme,
@@ -18,12 +18,33 @@ use rustls::{
 pub const PORT: u16 = 1883;
 const TLS_PORT: u16 = 8883;
 const KEEP_ALIVE_S: u16 = 30;
-/// One message above this ends the connection, so it is far above what any board sends.
-const MAX_PACKET: usize = 1 << 20;
 /// Room for one packet with the subscriptions of many devices.
 const MAX_REQUEST: usize = 64 * 1024;
 const BEGIN: &str = "-----BEGIN CERTIFICATE-----";
 const END: &str = "-----END CERTIFICATE-----";
+
+/// What a connection is for. Each purpose has a connection of its own: a message above the
+/// limit ends it, and the long lists of Zigbee2MQTT must not cut off the boards.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Purpose {
+    Boards,
+    /// Zigbee2MQTT and the devices behind it.
+    Zigbee,
+    /// One backup of Zigbee2MQTT, which comes as a single message.
+    ZigbeeBackup,
+    Search,
+}
+
+impl Purpose {
+    /// In bytes, far above what is expected.
+    fn max_packet(self) -> usize {
+        match self {
+            Self::Boards => 1 << 20,
+            Self::Zigbee | Self::Search => 16 << 20,
+            Self::ZigbeeBackup => 32 << 20,
+        }
+    }
+}
 
 #[derive(Clone, PartialEq, Eq, Hash)]
 enum Tls {
@@ -35,6 +56,16 @@ enum Tls {
     Pinned(String),
 }
 
+/// How the connection to a broker is secured, as far as somebody else has to know it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Encryption {
+    Off,
+    /// SHA-256 of the one certificate that a person has accepted, lower case.
+    Pinned(String),
+    /// Some authority vouches for the broker; its certificate itself is not known here.
+    Authority,
+}
+
 /// Two devices share a connection when all of this is equal. The password is part of it:
 /// a device with a wrong one must not ride on the connection of another. No `Debug`, for
 /// the same reason.
@@ -44,6 +75,7 @@ pub struct Settings {
     port: u16,
     account: Option<(String, String)>,
     tls: Tls,
+    purpose: Purpose,
 }
 
 impl Settings {
@@ -78,11 +110,68 @@ impl Settings {
                 .unwrap_or(if tls == Tls::Off { PORT } else { TLS_PORT }),
             account,
             tls,
+            purpose: Purpose::Boards,
         })
+    }
+
+    pub fn used_for(mut self, purpose: Purpose) -> Self {
+        self.purpose = purpose;
+        self
+    }
+
+    pub fn purpose(&self) -> Purpose {
+        self.purpose
+    }
+
+    /// Whether both sign in at the same broker with the same name and password.
+    pub fn same_account(&self, other: &Self) -> bool {
+        self.clone().used_for(other.purpose) == *other
+    }
+
+    pub fn is_encrypted(&self) -> bool {
+        self.tls != Tls::Off
+    }
+
+    pub fn encryption(&self) -> Encryption {
+        match &self.tls {
+            Tls::Off => Encryption::Off,
+            Tls::System | Tls::Authority(_) => Encryption::Authority,
+            Tls::Pinned(sha256) => Encryption::Pinned(sha256.clone()),
+        }
+    }
+
+    /// The step of the encryption, named by what decides whether it succeeds: a wrong
+    /// fingerprint at one device says nothing about the others.
+    pub fn tls_step(&self) -> String {
+        match &self.tls {
+            Tls::Off | Tls::System => "TLS".into(),
+            Tls::Authority(pem) => format!("TLS {}", &sha256_hex(pem.as_bytes())[..8]),
+            Tls::Pinned(sha256) => format!("TLS {}", &sha256[..8]),
+        }
+    }
+
+    pub fn account_step(&self) -> String {
+        match &self.account {
+            Some((user, _)) => format!("MQTT {user}"),
+            None => "MQTT".into(),
+        }
+    }
+
+    pub fn place(&self) -> (&str, u16) {
+        (&self.host, self.port)
     }
 
     pub fn address(&self) -> String {
         format!("{}:{}", self.host, self.port)
+    }
+
+    /// The way to the broker as people read it. A plain and an encrypted connection to one
+    /// address are two ways: a wrong switch at one device says nothing about the others.
+    pub fn name(&self) -> String {
+        match self.tls {
+            Tls::Off => self.address(),
+            _ => format!("{} (TLS)", self.address()),
+        }
     }
 
     /// The client library reports an unknown name like any other failure.
@@ -98,7 +187,7 @@ impl Settings {
         let mut options = MqttOptions::new(id, (self.host.clone(), self.port));
         options
             .set_keep_alive(KEEP_ALIVE_S)
-            .set_max_packet_size(MAX_PACKET, MAX_REQUEST)
+            .set_max_packet_size(self.purpose.max_packet(), MAX_REQUEST)
             .set_request_channel_capacity(64);
         if let Some((user, password)) = &self.account {
             options.set_credentials(user.clone(), password.clone().into_bytes());
@@ -117,6 +206,19 @@ impl Settings {
             options.set_transport(Transport::tls_with_config(tls));
         }
         Ok(AsyncClient::builder(options).build())
+    }
+}
+
+/// The way to a device at a broker. Settings that cannot be read lead nowhere.
+pub fn route(ep: &Endpoint) -> Route {
+    let Ok(mut settings) = Settings::of(ep) else {
+        return Route::default();
+    };
+    settings.host = settings.host.to_lowercase();
+    Route {
+        address: settings.name(),
+        steps: vec![settings.tls_step(), settings.account_step()],
+        behind: None,
     }
 }
 
@@ -225,12 +327,12 @@ impl ServerCertVerifier for Pinned {
     }
 }
 
-/// The options every MQTT driver asks for, behind its own.
 /// Address and port of the broker, with the port that applies if none was given.
 pub fn broker_of(ep: &Endpoint) -> DriverResult<String> {
     Ok(Settings::of(ep)?.address())
 }
 
+/// The options every MQTT driver asks for, behind its own.
 pub fn option_specs(own: impl IntoIterator<Item = OptionSpec>) -> Vec<OptionSpec> {
     let spec = |key: &str, label: (&str, &str), default: &str, help: (&str, &str)| OptionSpec {
         key: key.into(),
@@ -304,6 +406,11 @@ mod tests {
             panic!("not pinned");
         };
         assert_eq!(hex, "ab".repeat(32));
+        let known = with(&[("tls", "on"), ("tls_sha256", &pin)]).unwrap();
+        assert_eq!(known.encryption(), Encryption::Pinned(hex));
+        let vouched = with(&[("tls", "on")]).unwrap().encryption();
+        assert_eq!(vouched, Encryption::Authority);
+        assert_eq!(with(&[]).unwrap().encryption(), Encryption::Off);
         for wrong in [
             vec![("tls_sha256", pin.as_str())],
             vec![("tls", "on"), ("tls_sha256", "abcd")],
@@ -338,5 +445,8 @@ mod tests {
         };
         assert!(with("a") == with("a"));
         assert!(with("a") != with("b"));
+        let zigbee = with("a").used_for(Purpose::Zigbee);
+        assert!(zigbee != with("a") && zigbee.same_account(&with("a")));
+        assert!(!zigbee.same_account(&with("b")));
     }
 }

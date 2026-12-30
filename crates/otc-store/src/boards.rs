@@ -50,11 +50,12 @@ pub fn running_program(c: &Connection, device_id: &str) -> StoreResult<Option<Ru
     Ok(row.optional()?)
 }
 
-/// After a load of our own the device holds another program on purpose. The next look takes
-/// note of it, and an earlier change that was still open is answered.
+/// After a load of our own the device holds another program on purpose. The next look is due at
+/// once and takes note of it, and an earlier change that was still open is answered.
 pub fn expect_new_program(c: &Connection, device_id: &str) -> StoreResult<()> {
     c.execute(
-        "UPDATE device_backup SET fingerprint = NULL, changed_at = NULL WHERE device_id = ?1",
+        "UPDATE device_backup SET fingerprint = NULL, changed_at = NULL, checked_at = NULL
+         WHERE device_id = ?1",
         [device_id],
     )?;
     Ok(())
@@ -86,5 +87,7 @@ pub fn next_load_number(c: &Connection, device_id: &str) -> StoreResult<u64> {
         )
         .optional()?;
     let number = number.ok_or(StoreError::NotFound("board"))?;
-    u64::try_from(number).map_err(|_| StoreError::Invalid("load_number"))
+    // Larger numbers do not survive every JSON reader, and no board takes them.
+    let number = u64::try_from(number).ok().filter(|n| *n < 1 << 53);
+    number.ok_or(StoreError::Invalid("load_number"))
 }

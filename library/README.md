@@ -39,6 +39,9 @@ the number in a vendor document or on a distributor's product page, and name tha
 `[{ "start": "I0.0", "count": 14 }, { "start": "Q0.0", "count": 10 }]`. OTCenter reads exactly these when
 somebody opens the live view. Leave it out when the project of the user decides the addresses.
 
+`"failsafe": true` marks a controller that runs a safety program beside the normal one (F-CPU, SIL3 types). OTCenter
+never writes to such a model, nor to a family of the class `safety_plc`; its note says who loads it.
+
 `chip`, `memory` and `radio` describe a board (`microcontroller`, `single_board`). `pins` lists its headers:
 one row per connector, every contact with its printed `name` and its `kind` (`signal`, `power`, `ground`,
 `control`, `unused`). `address` is the name in a live report, such as `GPIO17`. `caution` marks contacts that
@@ -78,12 +81,13 @@ the model and must not be repeated.
 | `tasmota` | Tasmota over its web page, HTTP 80 | |
 | `esphome` | ESPHome over its native interface, TCP 6053 | |
 | `shelly` | Shelly of all generations, HTTP 80 | |
+| `zigbee2mqtt` | A Zigbee2MQTT installation over its MQTT broker, TCP 1883 | `base_topic`, `backup` (`on` lets OTCenter ask for backups) |
+| `zigbee-device` | One Zigbee device behind Zigbee2MQTT, over the same broker, TCP 1883 | `base_topic`, `device` |
 | `raspberry` | Raspberry Pi and other Linux computers over SSH, TCP 22 | `host_key`, `folders` |
 | `node-red` | Node-RED Admin API, HTTP 1880 | `root`, `tls`, `tls_sha256` |
 | `schneider-ftp` | Stored application of M241, M251 and M262 over FTPS, TCP 21 | |
 | `omron-ftp` | Backup that already lies on the SD card of an NJ or NX, over FTP, TCP 21 | |
 | `hmi-ftp` | Alarm, history and recipe files of GOT2000, Weintek and DOP-100 over FTP; not the project | |
-| `ftp` | Other devices with a file server; only checks whether TCP 21 is open | |
 | `ping` | Only checks whether the device answers on the network; the usual choice for panels | |
 | `tcp` | Only checks whether a TCP port is open | |
 

@@ -28,6 +28,7 @@ pub fn no_cards() -> CardAccess {
     CardAccess {
         tool: Some("no-such-program".into()),
         trial_only: true,
+        pipe: None,
     }
 }
 
@@ -47,6 +48,11 @@ impl Server {
             loads,
         };
         let app = App::open_with(config, cards).await.unwrap();
+        Self::serve(app, dir).await
+    }
+
+    /// For tests that need the app itself as well.
+    pub async fn serve(app: App, dir: Arc<tempfile::TempDir>) -> Self {
         app.start().await;
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();
@@ -183,13 +189,24 @@ impl Server {
 
     /// Polls until `test` accepts the reply, for state that the monitor changes on its own.
     pub async fn wait(&self, path: &str, test: impl Fn(&Value) -> bool) -> Value {
-        for _ in 0..80 {
-            let r = self.get(path).await;
-            if test(&r.body) {
-                return r.body;
+        let mut last = Value::Null;
+        // Long enough for a computer that builds something else at the same time.
+        for _ in 0..240 {
+            last = self.get(path).await.body;
+            if test(&last) {
+                return last;
             }
             tokio::time::sleep(Duration::from_millis(250)).await;
         }
-        panic!("{path} never reached the expected state");
+        let short = |v: &Value| v.to_string().chars().take(2000).collect::<String>();
+        let mut jobs = self.get("/jobs").await.body;
+        if let Some(jobs) = jobs.as_array_mut() {
+            jobs.retain(|j| j["state"] != "done");
+        }
+        panic!(
+            "{path} never reached the expected state: {}\nunfinished or failed jobs: {}",
+            short(&last),
+            short(&jobs)
+        );
     }
 }

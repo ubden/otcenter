@@ -22,6 +22,12 @@ pub enum JobKind {
     CardUpload,
     /// Loads a stored program into a board.
     Load,
+    /// Brings a second copy up to date.
+    Copy,
+    /// Reads older files of a second copy again.
+    CopyCheck,
+    /// Fetches recipes and logs of a panel. Not a backup.
+    Data,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -45,17 +51,19 @@ pub struct Job {
     /// Empty when OTCenter started it by itself.
     pub actor: String,
     pub state: JobState,
-    /// Megabytes for a memory card, bytes while a board fetches its program.
+    /// Megabytes for a memory card and a second copy, bytes while a board fetches its program.
     pub done: u32,
     pub total: u32,
     /// What is being worked on, such as a block name. For a memory card one of `check_image`,
     /// `save_current`, `read`, `write` and `verify`; for a load one of `fetching`, `ready`,
-    /// `restarting` and `confirming`.
+    /// `restarting` and `confirming`; for a second copy one of `connect`, `look`, `programs`,
+    /// `history`, `database`, `images`, `screens` and `check`. For the files of a panel its name.
     pub step: String,
     pub error_kind: Option<ErrorKind>,
     pub error_text: Option<String>,
     /// For a backup: `version` (id) and `number`, or `unchanged: true`. For a memory card:
-    /// `CardWork`. For a load: `LoadWork`.
+    /// `CardWork`. For a load: `LoadWork`. For a second copy: `CopyWork`. For the files of a
+    /// panel: `DataWork`.
     pub result: serde_json::Value,
     pub created_at: i64,
     pub finished_at: Option<i64>,
@@ -113,8 +121,8 @@ fn row(r: &Row) -> rusqlite::Result<Job> {
 const COLUMNS: &str = "id, kind, device_id, reason, actor, state, done, total, step, error_kind, error_text, result, \
                        created_at, finished_at";
 
-/// The newest backups and the newest other work. A copy that takes hours, or a card that was
-/// left half written, must not disappear behind the nightly backups of a large plant.
+/// The newest backups, files of panels, second copies and other work. A copy that takes hours, or a card that
+/// was left half written, must not disappear behind the nightly backups of a large plant.
 pub fn jobs(c: &Connection, limit: u32) -> StoreResult<Vec<Job>> {
     let newest = |test: &str| {
         format!(
@@ -122,20 +130,23 @@ pub fn jobs(c: &Connection, limit: u32) -> StoreResult<Vec<Job>> {
         )
     };
     let mut q = c.prepare_cached(&format!(
-        "SELECT {COLUMNS} FROM job WHERE id IN ({} UNION ALL {}) ORDER BY created_at DESC, id DESC",
+        "SELECT {COLUMNS} FROM job WHERE id IN ({} UNION ALL {} UNION ALL {} UNION ALL {}) ORDER BY created_at DESC, id DESC",
         newest("kind = 'backup'"),
-        newest("kind <> 'backup'"),
+        newest("kind IN ('copy', 'copy_check')"),
+        newest("kind = 'data'"),
+        newest("kind NOT IN ('backup', 'copy', 'copy_check', 'data')"),
     ))?;
     Ok(q.query_map([limit], row)?.collect::<Result<_, _>>()?)
 }
 
+/// `error_text` of work that ended with the server.
+pub const INTERRUPTED: &str = "interrupted";
+
 /// Work of these kinds that ended with the server and not by itself.
 pub fn interrupted_jobs(c: &Connection, kinds: &[JobKind]) -> StoreResult<Vec<Job>> {
-    let mut q = c.prepare(&format!(
-        "SELECT {COLUMNS} FROM job WHERE error_text = 'interrupted'"
-    ))?;
+    let mut q = c.prepare(&format!("SELECT {COLUMNS} FROM job WHERE error_text = ?1"))?;
     let mut jobs = q
-        .query_map([], row)?
+        .query_map([INTERRUPTED], row)?
         .collect::<Result<Vec<_>, rusqlite::Error>>()?;
     jobs.retain(|j| kinds.contains(&j.kind));
     Ok(jobs)
@@ -144,9 +155,9 @@ pub fn interrupted_jobs(c: &Connection, kinds: &[JobKind]) -> StoreResult<Vec<Jo
 /// Closes jobs that a stopped server left open, and forgets very old ones.
 pub fn close_interrupted_jobs(c: &Connection) -> StoreResult<()> {
     c.execute(
-        "UPDATE job SET state = 'failed', error_text = 'interrupted', finished_at = ?1
+        "UPDATE job SET state = 'failed', error_text = ?2, finished_at = ?1
          WHERE state IN ('queued', 'running')",
-        [now_ms()],
+        params![now_ms(), INTERRUPTED],
     )?;
     c.execute(
         "DELETE FROM job WHERE id IN (SELECT id FROM job ORDER BY created_at DESC LIMIT -1 OFFSET ?1)",

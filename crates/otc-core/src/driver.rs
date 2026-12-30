@@ -5,8 +5,8 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::{
-    Capability, Capture, DriverError, DriverResult, Fingerprint, HealthReport, Identity, IoRange,
-    IoReport, Text,
+    Capability, Capture, DriverError, DriverResult, Fingerprint, Function, HealthReport, Identity,
+    IoRange, IoReport, Text,
 };
 
 /// Where and how to reach one device.
@@ -86,6 +86,8 @@ pub struct OptionSpec {
     pub ask: Ask,
     /// Key and value of the option that must be set before this one has a meaning.
     pub only_with: Option<(String, String)>,
+    /// The driver refuses this function until a person has set the option to `on`.
+    pub permits: Option<Function>,
 }
 
 impl OptionSpec {
@@ -102,6 +104,11 @@ impl OptionSpec {
 
     pub fn only_with(mut self, key: &str, value: &str) -> Self {
         self.only_with = Some((key.into(), value.into()));
+        self
+    }
+
+    pub fn permits(mut self, function: Function) -> Self {
+        self.permits = Some(function);
         self
     }
 }
@@ -153,6 +160,16 @@ pub struct DriverInfo {
     pub capabilities: Vec<Capability>,
 }
 
+impl DriverInfo {
+    /// Whether nobody has allowed this function yet, although the driver waits for that.
+    pub fn is_held_back(&self, function: Function, options: &BTreeMap<String, String>) -> bool {
+        self.options.iter().any(|o| {
+            let value = options.get(&o.key).unwrap_or(&o.default);
+            o.permits == Some(function) && value.trim() != "on"
+        })
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "snake_case")]
 #[ts(export)]
@@ -184,6 +201,17 @@ impl Progress {
     }
 }
 
+/// What has to work before a device is heard, from the outside to the inside. Other devices may
+/// depend on the same, so its failure is one alarm and not one for each of them.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Route {
+    pub address: String,
+    /// What has to succeed at the address, such as signing in with a shared account.
+    pub steps: Vec<String>,
+    /// What passes the answers on behind the address.
+    pub behind: Option<String>,
+}
+
 /// Read-only access to one device family. An implementation must refuse, with
 /// [`DriverError::Blocked`], to put any command on the wire that is not on its allow-list.
 #[async_trait]
@@ -193,6 +221,15 @@ pub trait Driver: Send + Sync {
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity>;
 
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport>;
+
+    /// Must name what `HealthReport::lost` names, and ask nobody.
+    fn route(&self, ep: &Endpoint) -> Route {
+        let port = ep.port.unwrap_or(self.info().default_port);
+        Route {
+            address: format!("{}:{port}", ep.host.trim().to_lowercase()),
+            ..Route::default()
+        }
+    }
 
     /// A person wants another attempt. Drivers that stop after one refused sign-in, so
     /// that they do not lock the account, forget the refusal here.
@@ -239,6 +276,7 @@ impl MaintenancePermit {
             safety_acknowledged,
             current_state_saved,
             identity_matches,
+            no_safety_program,
         } = gates;
         let missing = [
             (typed_name_matches, "device name not confirmed"),
@@ -248,6 +286,7 @@ impl MaintenancePermit {
                 identity_matches,
                 "target identity does not match the backup",
             ),
+            (no_safety_program, "the target runs a safety program"),
         ]
         .into_iter()
         .filter(|(ok, _)| !ok)
@@ -277,6 +316,8 @@ pub struct PermitGates {
     pub safety_acknowledged: bool,
     pub current_state_saved: bool,
     pub identity_matches: bool,
+    /// By the library, the target is no fail-safe controller.
+    pub no_safety_program: bool,
 }
 
 /// Writes a verified backup to a device. Separate from [`Driver`] on purpose.
@@ -308,7 +349,33 @@ mod tests {
             safety_acknowledged: true,
             current_state_saved: true,
             identity_matches: true,
+            no_safety_program: true,
         }
+    }
+
+    #[test]
+    fn a_function_is_held_back_until_its_switch_is_on() {
+        let switch = OptionSpec {
+            key: "backup".into(),
+            default: "off".into(),
+            ..OptionSpec::default()
+        };
+        let info = DriverInfo {
+            id: "x".into(),
+            name: "X".into(),
+            transport: Transport::Tcp,
+            default_port: 0,
+            options: vec![switch.switch().permits(Function::ProgramRead)],
+            needs_credentials: false,
+            capabilities: vec![],
+        };
+        let held = |value: &str| {
+            let options = [("backup".to_owned(), value.to_owned())].into();
+            info.is_held_back(Function::ProgramRead, &options)
+        };
+        assert!(info.is_held_back(Function::ProgramRead, &BTreeMap::new()));
+        assert!(held("off") && held("") && held("yes") && !held("on"));
+        assert!(!info.is_held_back(Function::Health, &BTreeMap::new()));
     }
 
     #[test]
@@ -329,6 +396,10 @@ mod tests {
             },
             PermitGates {
                 identity_matches: false,
+                ..gates()
+            },
+            PermitGates {
+                no_safety_program: false,
                 ..gates()
             },
         ] {

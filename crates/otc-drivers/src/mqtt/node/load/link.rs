@@ -56,7 +56,7 @@ impl Link {
         let until = Instant::now() + patience;
         let trouble = |why| {
             Fault::Broker(Trouble {
-                broker: settings.address(),
+                broker: settings.name(),
                 why,
             })
         };
@@ -72,7 +72,7 @@ impl Link {
         let (out, news) = mpsc::channel(WAITING);
         let mut link = Self {
             client,
-            broker: settings.address(),
+            broker: settings.name(),
             news,
             reader: tokio::spawn(read(events, head, out)),
         };

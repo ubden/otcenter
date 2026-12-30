@@ -2,11 +2,13 @@ import type { MiniMapNodeProps, Node, NodeProps } from '@xyflow/react'
 import { memo } from 'react'
 import type { Entry } from '../../api/queries'
 import type { Device, DeviceStatus, Model } from '../../api/types'
-import { MARGIN } from '../../drawings'
+import { isDrawn, lampsFrom, MARGIN } from '../../drawings'
 import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
 import { alarming, DeviceArt, Mark, STATE_COLOR, shown } from '../../ui/device'
+import { useFigure } from '../device/values/figure'
 import type { Rect } from './plan'
+import { useTurn } from './turns'
 
 export type DeviceNode = Node<{ device: Device; status?: DeviceStatus; entry?: Entry }, 'device'>
 type ImageNode = Node<{ src: string }, 'plan'>
@@ -30,13 +32,13 @@ const DeviceOnPlan = memo(({ data: { device, status, entry } }: NodeProps<Device
   const { t } = useI18n()
   const c = shown(device, status)
   const alarm = alarming(c)
-  const answered = !alarm && c !== 'none' && c !== 'unknown' && status?.latency_ms != null
+  const figure = useFigure()(device, status, entry)
+  const answered = !alarm && c !== 'none' && c !== 'unknown'
+  const drawn = useTurn(() => !entry || isDrawn(entry.model, lampsFrom(status)))
   return (
     <div className="plan-device" data-alarm={alarm}>
       {alarm && <span aria-hidden="true" className={cx('plan-beacon', STATE_COLOR[c])} />}
-      <span className="device-frame">
-        <DeviceArt model={entry?.model} status={status ?? null} />
-      </span>
+      <span className="device-frame">{drawn && <DeviceArt model={entry?.model} status={status ?? null} />}</span>
       <span aria-hidden="true" className="plan-speck" />
       {(alarm || c === 'unknown') && (
         <span className="plan-mark">
@@ -46,9 +48,7 @@ const DeviceOnPlan = memo(({ data: { device, status, entry } }: NodeProps<Device
       <span className="plan-name">
         <span className="block truncate">{device.name}</span>
         {alarm && <span className={cx('block font-semibold', STATE_COLOR[c])}>{t(`c_${c}`)}</span>}
-        {answered && (
-          <span className="plan-near text-ink-3 tabular-nums">{Math.max(1, status.latency_ms ?? 1)} ms</span>
-        )}
+        {answered && figure && <span className="plan-near text-ink-3 tabular-nums">{figure}</span>}
       </span>
     </div>
   )

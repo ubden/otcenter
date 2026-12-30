@@ -91,6 +91,8 @@ pub struct S7State {
     pub outputs: Vec<u8>,
     /// S7-1200 and S7-1500 refuse to read variables until PUT/GET is allowed.
     pub put_get: bool,
+    /// Whether it answers the list of its LEDs.
+    pub tells_leds: bool,
 }
 
 pub struct S7Cpu {
@@ -133,6 +135,7 @@ impl S7Cpu {
                 inputs: vec![0; 128],
                 outputs: vec![0; 128],
                 put_get: true,
+                tells_leds: true,
             }),
             seen: Mutex::default(),
         }
@@ -210,7 +213,7 @@ impl S7Cpu {
                 r.resize(20, 0);
                 vec![r]
             }
-            0x0019 => {
+            0x0019 if s.tells_leds => {
                 let running = matches!(s.mode, RunMode::Run | RunMode::Monitor);
                 [
                     (1u16, s.fault),

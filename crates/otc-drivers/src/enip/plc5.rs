@@ -63,7 +63,7 @@ impl Diagnosis {
                 ));
             }
             if d.u8_at(17)? != 0 {
-                findings.push(finding(Fault, "06/03 18", "RAM bozuk", "RAM is bad"));
+                findings.push(finding(Fault, BAD_RAM, "RAM bozuk", "RAM is bad"));
             }
             let part = |i: usize| d.le16(23 + i * 2);
             Some(format!(
@@ -139,8 +139,17 @@ pub fn has_checksum(s: &[u16]) -> bool {
     s.get(1).is_some_and(|w| w >> 13 & 1 == 1)
 }
 
+const BAD_RAM: &str = "06/03 18";
+pub const UNNAMED_FAULT: &str = "06/03 1/3";
+
 pub fn unnamed_fault() -> Diagnostic {
-    finding(Fault, "06/03 1/3", "Ana hata var", "Major fault")
+    finding(Fault, UNNAMED_FAULT, "Ana hata var", "Major fault")
+}
+
+/// Faults and warnings that only the longer answer and the status file tell.
+pub fn unread() -> impl Iterator<Item = String> {
+    let major = (0..MAJOR.len()).map(|bit| format!("S:11/{bit}"));
+    major.chain([BAD_RAM, "S:1/0", "S:1/8", "S:10/0"].map(String::from))
 }
 
 /// Decodes S:0 to S:14.

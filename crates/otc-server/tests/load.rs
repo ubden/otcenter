@@ -2,6 +2,8 @@
 //! goes out before every gate is passed, and nothing counts as done that the board has not
 //! confirmed.
 
+#[path = "load/address.rs"]
+mod address;
 mod common;
 #[path = "load/demo.rs"]
 mod demo;
@@ -9,6 +11,10 @@ mod demo;
 mod interrupted;
 #[path = "load/plant.rs"]
 mod plant;
+#[path = "load/records.rs"]
+mod records;
+#[path = "load/settings.rs"]
+mod settings;
 
 use std::time::Duration;
 
@@ -179,16 +185,6 @@ async fn nothing_is_sent_while_a_gate_is_closed() {
     assert_eq!(p.load().await["result"]["end"], "done");
 }
 
-/// Everything that lies in the data folder of the server.
-fn on_disk(dir: &std::path::Path) -> Vec<Vec<u8>> {
-    let entries = std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path());
-    let read = |path: std::path::PathBuf| match path.is_dir() {
-        true => on_disk(&path),
-        false => vec![std::fs::read(&path).unwrap()],
-    };
-    entries.flat_map(read).collect()
-}
-
 /// The board reports a change of its state by itself, a moment later.
 async fn closed_after_news(p: &Plant, code: &str) {
     for _ in 0..40 {
@@ -232,6 +228,23 @@ async fn a_device_without_our_library_or_a_foreign_version_is_refused() {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_controller_with_a_safety_program_is_never_loaded() {
+    let p = Plant::new(NodeState::filling(), quick()).await;
+    let path = format!("/devices/{}", p.id);
+    let mut device = p.server.get(&path).await.body;
+    device["model_id"] = json!("siemens.s7-1500.cpu-1516f-3");
+    let changed = p.server.send("PUT", &path, device).await;
+    assert_eq!(changed.status, 200, "{}", changed.body);
+    let input = json!({ "version": p.new, "device_name": NAME, "safety": true });
+    let load = p.server.send("POST", &format!("{path}/load"), input).await;
+    assert_eq!(
+        (load.status, &load.body["code"]),
+        (409, &json!("load_failsafe"))
+    );
+    assert!(p.topics().is_empty());
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn only_engineers_load_and_only_the_one_who_started_restarts() {
     let p = Plant::new(NodeState::filling(), quick()).await;
     let admin = p.server.cookie.clone();
@@ -257,6 +270,8 @@ async fn only_engineers_load_and_only_the_one_who_started_restarts() {
         ("POST", format!("{base}/load/restart"), word.clone()),
         ("POST", format!("{base}/load/stop"), word.clone()),
         ("GET", "/load/trust".into(), Value::Null),
+        ("GET", format!("{base}/load/settings"), Value::Null),
+        ("GET", "/load/library".into(), Value::Null),
     ];
     for (role, status) in [("", 401), ("viewer", 403), ("operator", 403)] {
         guest.cookie.clear();
@@ -288,71 +303,6 @@ async fn only_engineers_load_and_only_the_one_who_started_restarts() {
     assert_eq!(p.running().await, 1);
 }
 
-// The recommended provider needs a C tool chain to build; this one does not.
-#[allow(deprecated)]
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn the_address_of_a_file_works_once_in_time_and_encrypted() {
-    let _ = rustls::crypto::ring::default_provider().install_default();
-    let client = reqwest::Client::builder().tls_danger_accept_invalid_certs(true);
-    let client = client.no_proxy().build().unwrap();
-    let get = async |url: &str| {
-        let answer = client.get(url).send().await.unwrap();
-        let status = answer.status().as_u16();
-        (status, answer.bytes().await.unwrap())
-    };
-    let mut pace = quick();
-    pace.address = Duration::from_secs(3);
-    let mut p = Plant::new(NodeState::filling(), pace).await;
-    // It takes the job and fetches nothing, so that the address is left to the test.
-    p.board.set(|s| s.loading = LoadTrouble::Stalls);
-    async fn offered(p: &Plant) -> (String, String) {
-        let job = p.begin().await;
-        p.job(&job, |j| j["done"].as_u64() > Some(0)).await;
-        (job, p.address())
-    }
-
-    let (job, url) = offered(&p).await;
-    assert!(url.starts_with(&format!("https://127.0.0.1:{}/", p.port)));
-    let early = p.say("restart", &job).await;
-    assert_eq!(early.body["code"], "load_not_ready", "{}", early.body);
-    let plain = url.replace("https", "http");
-    let plain = plain.replace(&p.port.to_string(), &p.server.addr.port().to_string());
-    assert_eq!(get(&plain).await.0, 404, "the open port hands out nothing");
-    let (status, file) = get(&url).await;
-    assert_eq!((status, &file[..]), (200, &program("esp32s3", NEW)[..]));
-    assert_eq!(get(&url).await.0, 404, "twice");
-
-    // Nobody can read the address anywhere, or the key that has signed it.
-    let token = url.rsplit('/').next().unwrap();
-    for path in ["/jobs", "/audit", "/events", "/network", "/load/trust"] {
-        let text = p.server.get(path).await.body.to_string();
-        assert!(!text.contains(token), "{path}");
-        assert!(!text.contains("PRIVATE KEY"), "{path}");
-    }
-    let data = on_disk(p.server.dir.path());
-    let holds = |text: &str| {
-        let is_there = |f: &Vec<u8>| f.windows(text.len()).any(|w| w == text.as_bytes());
-        data.iter().any(is_there)
-    };
-    assert!(holds(NAME) && !holds(token) && !holds("PRIVATE KEY"));
-    p.say("stop", &job).await;
-    p.ended(&job).await;
-    p.replug().await;
-
-    let (job, url) = offered(&p).await;
-    p.say("stop", &job).await;
-    p.ended(&job).await;
-    assert_eq!(get(&url).await.0, 404, "the load is over");
-    p.replug().await;
-
-    let (job, url) = offered(&p).await;
-    sleep(Duration::from_secs(3)).await;
-    assert_eq!(get(&url).await.0, 404, "late");
-    let ended = p.ended(&job).await;
-    assert_eq!(ended["result"]["code"], "load_stalled", "{ended}");
-    assert_eq!(p.topics(), ["cmd/load"; 3]);
-}
-
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn without_a_second_word_nothing_is_restarted() {
     let mut pace = quick();
@@ -380,7 +330,10 @@ async fn a_return_to_the_old_program_is_a_failure() {
         assert!(!ended["result"]["text"][lang].as_str().unwrap().is_empty());
     }
     assert_eq!(p.running().await, 1);
-    assert_eq!(p.events().await, ["load.returned"]);
+    // Monitoring reads from the board itself that it went back, sooner or later.
+    let mut events = p.events().await;
+    events.retain(|e| e != "device.warning");
+    assert_eq!(events, ["load.returned"]);
     assert_eq!(
         p.audit().await,
         ["load.start", "load.restart", "load.failed"]
@@ -408,6 +361,62 @@ async fn a_board_that_stays_away_leaves_the_end_open() {
         (&Value::Null, &Value::Null)
     );
     assert!(p.events().await.contains(&"load.unknown".into()));
+}
+
+/// The order to restart is in the network now, and the board could follow it later.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_board_that_does_not_take_the_order_is_not_called_unchanged() {
+    let p = Plant::new(NodeState::filling(), quick()).await;
+    let job = p.begin().await;
+    p.ready(&job).await;
+    p.board.set(|s| s.loading = LoadTrouble::Swamped);
+    assert_eq!(p.say("restart", &job).await.status, 204);
+    let ended = p.ended(&job).await;
+    let result = &ended["result"];
+    assert_eq!(result["code"], "load_not_taken", "{ended}");
+    assert_eq!(result["end"], "unknown");
+    assert_eq!(result["restarted"], true);
+    assert!(result["text"]["tr"].as_str().unwrap().contains("dakika"));
+    let events = p.events().await;
+    assert!(events.contains(&"load.unknown".into()), "{events:?}");
+    let topics = p.topics();
+    assert!(topics.len() > 2 && topics[1..].iter().all(|t| t == "cmd/restart"));
+    assert_eq!(p.board.state.lock().unwrap().elf, OLD.repeat(32));
+
+    // The next load takes the place of the program that waits.
+    p.board.set(|s| s.loading = LoadTrouble::None);
+    assert_eq!(p.load().await["result"]["end"], "done");
+}
+
+/// The key of the vault has signed all three commands, each for this board and this job.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_board_with_another_key_is_neither_restarted_nor_confirmed() {
+    let stranger = |s: &mut NodeState| s.trust.as_mut().unwrap().key[40] ^= 1;
+    let p = Plant::new(NodeState::filling(), quick()).await;
+    let job = p.begin().await;
+    p.ready(&job).await;
+    p.board.set(stranger);
+    assert_eq!(p.say("restart", &job).await.status, 204);
+    let ended = p.ended(&job).await;
+    assert_eq!(ended["result"]["code"], "load_refused_signature", "{ended}");
+    assert_eq!(ended["result"]["end"], "unchanged");
+    assert_eq!(p.topics(), COMMANDS[..2]);
+    assert_eq!(p.running().await, 1);
+
+    let p = Plant::new(NodeState::filling(), quick()).await;
+    let job = p.begin().await;
+    p.ready(&job).await;
+    // The word is sent as soon as the new program shows itself.
+    p.board.set(|s| s.loading = LoadTrouble::Flooded);
+    assert_eq!(p.say("restart", &job).await.status, 204);
+    p.job(&job, |j| j["step"] == "confirming").await;
+    p.board.set(|s| {
+        s.loading = LoadTrouble::None;
+        s.taken += 1;
+    });
+    let ended = p.ended(&job).await;
+    assert_eq!(ended["result"]["code"], "load_not_confirmed", "{ended}");
+    assert_eq!(ended["result"]["end"], "unknown");
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

@@ -17,13 +17,20 @@ async fn logix_mode_comes_from_state_and_key() {
         (0x3260, RunMode::Monitor, Warning, vec!["Status/9"]),
         (0x3450, RunMode::Unknown, Fault, vec!["Status/10"]),
         (0x3850, RunMode::Unknown, Fault, vec!["Status/11"]),
-        (0x3050, RunMode::Unknown, Fault, vec!["Status=3050"]),
+        (0x3050, RunMode::Unknown, Fault, vec!["Status/4-7=5"]),
+        // A minor fault more, and still the same trouble.
+        (
+            0x3150,
+            RunMode::Unknown,
+            Fault,
+            vec!["Status/8", "Status/4-7=5"],
+        ),
         // RUN and a major fault exclude each other.
         (0x1460, RunMode::Unknown, Fault, vec!["Status/10"]),
         (0x3860, RunMode::Unknown, Fault, vec!["Status/11"]),
         (0x3470, RunMode::Program, Fault, vec!["Status/10"]),
-        (0x3040, RunMode::Unknown, Fault, vec!["Status=3040"]),
-        (0x0010, RunMode::Unknown, Warning, vec!["Status=0010"]),
+        (0x3040, RunMode::Unknown, Fault, vec!["Status/4-7=4"]),
+        (0x0010, RunMode::Unknown, Warning, vec!["Status/4-7=1"]),
         // Running with the key in PROG contradicts itself, 3 is reserved.
         (0x2060, RunMode::Unknown, Unknown, vec![]),
         (0x0060, RunMode::Unknown, Unknown, vec![]),
@@ -35,6 +42,9 @@ async fn logix_mode_comes_from_state_and_key() {
         let h = EnipDriver.health(&ep).await.unwrap();
         assert_eq!((h.mode, h.condition), (mode, condition), "{status:04X}");
         assert_eq!(codes(&h), expected, "{status:04X}");
+        // Faulted, although the bit of the major fault takes its place.
+        let hidden = matches!(status, 0x3450 | 0x3850);
+        assert_eq!(h.leaves_open("Status/4-7=5"), hidden, "{status:04X}");
     }
 }
 
@@ -64,11 +74,19 @@ async fn micro800_mode_comes_from_attribute_8() {
         sim.device.set_status(status);
         let h = EnipDriver.health(&ep).await.unwrap();
         assert_eq!((h.mode, h.condition), (mode, condition), "{state}");
+        assert_eq!(h.unjudged, [""; 0]);
     }
     // Firmware without the attribute: the mode stays open.
     sim.device.state.lock().unwrap().refusals = vec![(0x0E, bytes("8e001400"))];
     let h = EnipDriver.health(&ep).await.unwrap();
     assert_eq!((h.mode, h.condition), (RunMode::Unknown, Condition::Fault));
+    assert_eq!(h.unjudged, ["State=4", "State=5"]);
+
+    // The status word names the fault that attribute 8 has told before.
+    sim.device.state.lock().unwrap().port.state = 4;
+    let h = EnipDriver.health(&ep).await.unwrap();
+    assert_eq!(codes(&h), ["Status/10"]);
+    assert_eq!(h.unjudged, ["State=4"]);
 }
 
 #[tokio::test]
@@ -125,6 +143,13 @@ async fn slc_faults_battery_forces_and_edits() {
     let h = EnipDriver.health(&ep).await.unwrap();
     assert_eq!(h.condition, Condition::Ok, "hints only: {h:?}");
     assert_eq!(codes(&h), ["S:1/6", "06/03 1/6", "06/03 1/7", "06/03 24=5"]);
+    assert!(!h.leaves_open("06/03 24/0"));
+    // An answer that ends before the byte with the file directory.
+    sim.device.legacy(|p| p.short = Some(23));
+    let h = EnipDriver.health(&ep).await.unwrap();
+    assert_eq!(codes(&h), ["S:1/6", "06/03 1/6", "06/03 1/7"]);
+    assert_eq!(h.unjudged, ["06/03 24/0"]);
+    sim.device.legacy(|p| p.short = None);
 
     // A processor the manual does not describe: its extra bytes are not interpreted.
     sim.device.legacy(|p| p.code = 0x99);
@@ -167,6 +192,7 @@ async fn plc5_modes_faults_and_scan_times() {
     let h = EnipDriver.health(&ep).await.unwrap();
     let expected = ["S:11/0", "S:11/8", "S:1/8", "S:10/0", "06/03 17"];
     assert_eq!(codes(&h), expected);
+    assert_eq!(h.unjudged, ["06/03 1/3"], "S:11 names the same fault");
     assert_eq!(
         h.diagnostics[1].text.en,
         "Watchdog time exceeded (code, file:rung 16, 2:7)"
@@ -179,6 +205,9 @@ async fn plc5_modes_faults_and_scan_times() {
     assert_eq!((h.mode, h.condition), (RunMode::Run, Condition::Ok));
     assert!(h.metrics.is_empty());
     assert_eq!(sim.requests() - before, 4);
+    for code in ["S:11/0", "S:11/15", "S:10/0", "S:1/0", "S:1/8", "06/03 18"] {
+        assert!(h.leaves_open(code), "{code}");
+    }
 }
 
 #[tokio::test]

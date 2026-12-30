@@ -8,6 +8,9 @@ edition = "2024"
 license = "AGPL-3.0-or-later"
 rust-version = "1.91"
 publish = false
+# Where the releases are, such as https://github.com/owner/name. The server looks there for a
+# new version. Empty: it never looks, and the page says so.
+repository = "https://github.com/ubden/otcenter"
 
 [workspace.dependencies]
 otc-core = { path = "crates/otc-core" }
@@ -16,6 +19,9 @@ otc-store = { path = "crates/otc-store" }
 otc-formats = { path = "crates/otc-formats" }
 otc-sim = { path = "crates/otc-sim" }
 otc-vnc = { path = "crates/otc-vnc" }
+otc-card = { path = "crates/otc-card" }
+otc-service = { path = "crates/otc-service" }
+otc-update = { path = "crates/otc-update" }
 
 argon2 = "0.6"
 async-trait = "0.1"
@@ -43,11 +49,12 @@ rumqttc-v4-next = { version = "0.35", default-features = false, features = ["use
 russh = { version = "0.67.1", default-features = false, features = ["ring", "cipher-aes-gcm"] }
 rust-embed = { version = "8", features = ["include-exclude"] }
 quick-xml = "0.43"
-rusqlite = { version = "0.44", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["backup", "bundled"] }
 uuid = { version = "1", features = ["v7"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 snow = { version = "0.10.3", default-features = false, features = ["use-chacha20poly1305", "use-sha2", "use-curve25519", "use-getrandom"] }
+sha1 = "0.11"
 sha2 = "0.11"
 similar = "3.3"
 zip = { version = "9.10", default-features = false, features = ["deflate"] }

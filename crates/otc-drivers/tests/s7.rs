@@ -30,10 +30,17 @@ async fn reports_mode_and_faults() {
     assert_eq!((h.condition, h.mode), (Condition::Warning, RunMode::Stop));
 
     sim.device.state.lock().unwrap().bus_fault = true;
-    assert_eq!(
-        S7Driver.health(&ep).await.unwrap().condition,
-        Condition::Fault
-    );
+    let h = S7Driver.health(&ep).await.unwrap();
+    assert_eq!(h.condition, Condition::Fault);
+    assert_eq!(h.diagnostics[0].code, "LED 0x000b");
+    assert!(!h.leaves_open("LED 0x0001"));
+
+    // The CPU answers, but not this list: the bus fault is not over.
+    sim.device.state.lock().unwrap().tells_leds = false;
+    let h = S7Driver.health(&ep).await.unwrap();
+    assert_eq!((h.contact, h.mode), (Contact::Device, RunMode::Stop));
+    assert!(h.diagnostics.is_empty());
+    assert!(h.leaves_open("LED 0x000b") && h.leaves_open("LED 0x0001"));
 }
 
 #[tokio::test]

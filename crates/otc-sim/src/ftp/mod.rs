@@ -2,8 +2,8 @@
 //! DOP-100. Codes follow RFC 959, 3659 and 4217, words the manuals where they print them;
 //! see `docs/protokol/dosya-aktarimi.md`.
 //!
-//! The server carries out what it is told, writing included: a driver must be harmless by
-//! itself and not because the device refuses.
+//! The server refuses no command that changes something. It says yes and writes the command
+//! down: a driver must be harmless by itself and not because the device refuses.
 
 mod session;
 
@@ -12,6 +12,7 @@ use std::{
     io,
     net::SocketAddr,
     sync::{Arc, Mutex, MutexGuard, PoisonError},
+    time::Duration,
 };
 
 use rustls::{
@@ -58,6 +59,10 @@ pub enum Trouble {
     Short,
     /// Another program has the file open.
     Busy,
+    /// The same for every folder.
+    BusyFolder,
+    /// Somebody in between adds a reply in the clear before the encryption starts.
+    Injected,
     /// The data connection cannot be made.
     NoData,
     /// The passive answer names another device.
@@ -77,6 +82,27 @@ pub struct SimFile {
     pub announced: Option<u64>,
 }
 
+/// How something arrives that comes slowly.
+#[derive(Debug, Clone, Copy)]
+pub struct Drip {
+    /// Bytes that come without a pause.
+    pub at_once: usize,
+    /// Bytes of each part after them.
+    pub part: usize,
+    /// After each part.
+    pub pause: Duration,
+}
+
+impl Drip {
+    pub const fn of(part: usize, pause: Duration) -> Self {
+        Self {
+            at_once: 0,
+            part,
+            pause,
+        }
+    }
+}
+
 pub struct State {
     pub model: Model,
     pub greeting: String,
@@ -88,6 +114,18 @@ pub struct State {
     pub closed: BTreeSet<String>,
     /// Files that somebody is writing: longer after each list.
     pub growing: BTreeSet<String>,
+    /// Files that are removed as soon as their folder was listed.
+    pub vanishing: BTreeSet<String>,
+    /// Files on a bad place of the card: the connection breaks off in the middle of them.
+    pub damaged: BTreeSet<String>,
+    /// Folders that cannot be opened any more once a file was read there.
+    pub shutting: BTreeSet<String>,
+    /// Files, and folders with their lists, that arrive in small parts.
+    pub dripping: BTreeMap<String, Drip>,
+    /// The session ends without a word when the client closes the connection for a file.
+    pub takes_offence: bool,
+    /// How long the device thinks before it sends a file.
+    pub delay: Duration,
     /// Lines put into the list of a folder as they are.
     pub extra_lines: Vec<(String, String)>,
     pub list_form: ListForm,
@@ -105,6 +143,8 @@ pub struct State {
     pub sign_ins: u32,
     pub sessions: u32,
     pub open: usize,
+    /// The most connections at the same time so far.
+    pub most_open: usize,
 }
 
 pub struct FtpDevice {
@@ -137,6 +177,12 @@ impl FtpDevice {
                 folders: folders.iter().map(|f| (*f).into()).collect(),
                 closed: BTreeSet::new(),
                 growing: BTreeSet::new(),
+                vanishing: BTreeSet::new(),
+                damaged: BTreeSet::new(),
+                shutting: BTreeSet::new(),
+                dripping: BTreeMap::new(),
+                takes_offence: false,
+                delay: Duration::ZERO,
                 extra_lines: vec![],
                 list_form: ListForm::Unix,
                 knows_size: true,
@@ -149,6 +195,7 @@ impl FtpDevice {
                 sign_ins: 0,
                 sessions: 0,
                 open: 0,
+                most_open: 0,
             }),
             acceptor: None,
         }
@@ -368,14 +415,20 @@ impl State {
         lines.iter().map(|line| format!("{line}\r\n")).collect()
     }
 
-    /// Somebody writes on while others look.
-    fn grow(&mut self, folder: &str) {
-        for path in &self.growing {
-            if path.rsplit_once('/').is_some_and(|(f, _)| f == folder)
-                && let Some(file) = self.files.get_mut(path)
-            {
+    /// Somebody writes on, or cleans up, while others look.
+    fn move_on(&mut self, folder: &str) {
+        let folder = folder.trim_end_matches('/');
+        let is_here = |path: &&String| {
+            path.rsplit_once('/')
+                .is_some_and(|(above, _)| above == folder)
+        };
+        for path in self.growing.iter().filter(is_here) {
+            if let Some(file) = self.files.get_mut(path) {
                 file.bytes.push(0x55);
             }
+        }
+        for path in self.vanishing.iter().filter(is_here) {
+            self.files.remove(path);
         }
     }
 }

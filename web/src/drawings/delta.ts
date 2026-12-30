@@ -1198,7 +1198,7 @@ const ah500: Template = ({ w, h, model, lamps, param }) => {
     ? ['RUN', 'ERROR', 'BUS FAULT', 'ETHERNET', 'ECAT']
     : network === 'redundant'
       ? ['RUN', 'ERROR', 'BUS FAULT', 'SYSTEM', 'MASTER', 'SYNC', 'LINK']
-      : ['RUN', 'ERROR', 'BUS FAULT', 'SYSTEM', ...(network === 'serial' ? ['COM1', 'COM2'] : ['COM', 'LINK'])]
+      : ['RUN', 'ERROR', 'BUS FAULT', 'SYSTEM', ...(network === 'serial' ? ['COM1', 'COM2'] : ['COM'])]
   const half = Math.ceil(leds.length / 2)
   const sd = portCount(model, 'sd', 'micro_sd') > 0
   const py = 52
@@ -1228,6 +1228,16 @@ const ah500: Template = ({ w, h, model, lamps, param }) => {
             disc(18 + i * 11, 43, 1.9, { fill: '#C9CED1', stroke: '#000000', sw: 0.25 }) +
             label(18 + i * 11, 47.6, i ? 'RST' : 'CLR', { size: 1.7, color: INK, anchor: 'middle' }),
         )) +
+    // Four DIP switches between the card slot and the serial port.
+    (network === 'serial' || network === 'ethernet'
+      ? box(9.6, py + 17, 8.4, 9, { fill: '#8E2B26', r: 0.4, stroke: '#000000', sw: 0.2 }) +
+        each(
+          4,
+          (i) =>
+            box(10.6 + i * 1.8, py + 18.4, 1.1, 4, { fill: '#F2F2F2', r: 0.1 }) +
+            label(11.15 + i * 1.8, py + 24.9, String(i + 1), { size: 1.5, color: '#FFFFFF', anchor: 'middle' }),
+        )
+      : '') +
     (sd
       ? cardSlot(4.4, py + 3, { w: network === 'redundant' ? 14 : 26, h: 3.4, vertical: true }) +
         label(9, py + 5.4, 'SD', { size: 1.8, color: INK })

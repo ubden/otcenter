@@ -1,9 +1,10 @@
-//! A peer that keeps the framing and fills it with anything.
+//! Random contents: from a peer that is no PLC, and from the right device.
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use super::*;
 
+/// Keeps the framing and fills it with anything.
 struct Noise(AtomicU64);
 
 impl Noise {
@@ -31,8 +32,10 @@ impl Wire for Noise {
 
     fn reply(&self, _: &mut (), frame: &[u8]) -> Vec<Vec<u8>> {
         let function = frame[7];
-        let count =
-            usize::from(frame[10 % frame.len()]) * 256 + usize::from(frame[frame.len() - 1]);
+        let [.., high, low] = *frame else {
+            return vec![];
+        };
+        let count = usize::from(u16::from_be_bytes([high, low]));
         let size = match function {
             3 => 2 * count,
             _ => count.div_ceil(8),
@@ -65,7 +68,9 @@ impl Wire for Noise {
 #[tokio::test]
 async fn noise_is_never_taken_for_a_state_and_never_ends_in_a_panic() {
     let (_sim, ep) = tcp(Noise(AtomicU64::new(0x2026_1229))).await;
-    for round in 0..150 {
+    // Few rounds: a closed connection keeps its port for minutes, and all programs of the
+    // computer share them.
+    for round in 0..10 {
         for profile in ALL {
             let d = MapDriver(profile);
             if let Ok(h) = d.health(&ep).await {
@@ -75,6 +80,47 @@ async fn noise_is_never_taken_for_a_state_and_never_ends_in_a_panic() {
             let _ = d.identify(&ep).await;
             let _ = d.fingerprint(&ep).await;
             let _ = d.read_io(&ep, &[IoRange::new("Y0", 256)]).await;
+        }
+    }
+}
+
+/// Registers that prove the device.
+const CHECKED: [u16; 5] = [60_000, 0x13EA, 3968, 4055, 4167];
+
+#[tokio::test]
+async fn run_is_shown_exactly_when_the_right_device_says_so() {
+    let noise = Noise(AtomicU64::new(0x2026_1229));
+    for (device, id) in PLANT {
+        let (sim, ep) = tcp(device()).await;
+        let d = driver(id);
+        for round in 0..10 {
+            for b in d.0.blocks {
+                for address in b.first..b.first + b.count {
+                    let n = noise.next();
+                    let any = (n >> 24) as u16;
+                    if b.function == 1 {
+                        sim.device.set_coil(address, any & 1 == 1);
+                    } else if !CHECKED.contains(&address) {
+                        let value = [0, 1, 2, 3, 0xFFFF, any][n as usize % 6];
+                        sim.device.set(address, &[value]);
+                    }
+                }
+            }
+            let runs = {
+                let memory = sim.device.memory();
+                match id {
+                    "schneider-m2x1" => memory.registers[&60_012] == 2,
+                    "schneider-m221" => memory.registers[&60_012] == 3,
+                    "delta-dvp" => memory.coils[&0x0BE8],
+                    // RUN, and no emergency stop.
+                    "fatek-fbs" => memory.registers[&4139] & 0x81 == 1,
+                    _ => false,
+                }
+            };
+            let h = d.health(&ep).await.unwrap();
+            assert_eq!(h.mode == RunMode::Run, runs, "{id} {round}");
+            let _ = d.identify(&ep).await;
+            let _ = d.fingerprint(&ep).await;
         }
     }
 }
