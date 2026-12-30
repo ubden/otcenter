@@ -145,3 +145,5 @@ Parolayı iki kez sorar. Gizli yarı bu dosyaya parolayla korunmuş olarak yazı
 
    Dosyaların beşi de aynı derlemeden olmalı. Kurulum dosyası sonradan değiştirilirse imza tutmaz ve program sürümü kabul etmez. Kurulu programlar "Latest" olarak işaretli sürümü görür; taslak ve "pre-release" görünmez.
 8. Kurulu bir OTCenter'da **Ayarlar > Hakkında** altında **Şimdi denetle** deyip yeni sürümü ve notları görün.
+
+Sürümü winget ve Microsoft Store'da da sunmak için: [magaza.md](magaza.md).

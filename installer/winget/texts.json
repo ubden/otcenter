@@ -1,0 +1,30 @@
+{
+  "en-US": {
+    "ShortDescription": "Watches the PLCs, panels, industrial computers and IoT boards of a plant and keeps the versions of their programs",
+    "Description": [
+      "OTCenter runs on a computer of your own and shows the PLCs, operator panels, industrial computers and IoT boards of a plant in one place.",
+      "It watches their state and records faults and warnings. It takes the program from devices that allow it and keeps every version. It shows live inputs and outputs and the screens of panels over VNC, copies memory cards to an image, and keeps a second copy of the backups on another disk or a NAS. An engineer can load a stored program onto an ESP board over the network; to other devices it writes no programs.",
+      "Your data stays on your own computers. There is no cloud and no account to open with us. Once a day OTCenter asks GitHub whether there is a newer version; this can be switched off in the settings.",
+      "OTCenter is in development. It was tried only with its own simulators and not confirmed on any real device. Do not use it on machines in production. The setup was tried only on Windows Server 2022.",
+      "The setup needs administrator rights and installs two Windows services: the server, and a helper that works with memory cards and updates."
+    ],
+    "InstallationNotes": "Open OTCenter from the start menu, or http://127.0.0.1:8470 in a browser on the same computer. The first administrator account is made there. To look around without any device, choose \"Demo plant\" in the last step.",
+    "Tags": ["automation", "backup", "factory", "hmi", "industrial", "iot", "modbus", "monitoring", "mqtt", "ot", "plc", "self-hosted", "version-control", "vnc"],
+    "Documentations": [{ "DocumentLabel": "Installation (Turkish)", "DocumentUrl": "https://github.com/ubden/otcenter/blob/main/docs/kurulum.md" }],
+    "PrivacyUrl": "https://github.com/ubden/otcenter/blob/main/docs/privacy.md"
+  },
+  "tr-TR": {
+    "ShortDescription": "Fabrikadaki PLC, panel, endüstriyel bilgisayar ve IoT kartlarını izler, programlarının sürümlerini saklar",
+    "Description": [
+      "OTCenter kendi bilgisayarınızda çalışır ve fabrikadaki PLC'leri, operatör panellerini, endüstriyel bilgisayarları ve IoT kartlarını tek yerde gösterir.",
+      "Durumlarını izler, arızaları ve uyarıları kaydeder. Destekleyen cihazlardan programı alır ve her sürümünü saklar. Canlı giriş ve çıkışları ve panel ekranlarını (VNC) gösterir, hafıza kartlarının imajını alır, yedeklerin ikinci bir diske veya NAS'a kopyasını tutar. Bir mühendis, saklanan bir programı ağdan ESP kartına yükleyebilir; başka cihazlara program yazmaz.",
+      "Verileriniz kendi bilgisayarlarınızda kalır. Bulut yoktur, bizde hesap açmanız gerekmez. OTCenter günde bir kez GitHub'a yeni sürüm olup olmadığını sorar; bu, ayarlardan kapatılabilir.",
+      "OTCenter geliştirme aşamasındadır. Yalnızca kendi simülatörleriyle denendi, gerçek bir cihazda doğrulanmadı. Üretimdeki makinelerde kullanmayın. Kurulum dosyası yalnızca Windows Server 2022'de denendi.",
+      "Kurulum yönetici yetkisi ister ve iki Windows hizmeti kurar: sunucu ile hafıza kartları ve güncellemeler için çalışan yardımcı."
+    ],
+    "InstallationNotes": "OTCenter'ı Başlat menüsünden ya da aynı bilgisayardaki bir tarayıcıda http://127.0.0.1:8470 adresinden açın. İlk yönetici hesabı orada oluşturulur. Cihaz bağlamadan gezmek için son adımda \"Demo fabrika\" seçeneğini kullanın.",
+    "Tags": ["endüstriyel", "fabrika", "hmi", "iot", "izleme", "modbus", "mqtt", "ot", "otomasyon", "plc", "sürüm-geçmişi", "vnc", "yedekleme"],
+    "Documentations": [{ "DocumentLabel": "Kurulum", "DocumentUrl": "https://github.com/ubden/otcenter/blob/main/docs/kurulum.md" }],
+    "PrivacyUrl": "https://github.com/ubden/otcenter/blob/main/docs/gizlilik.md"
+  }
+}

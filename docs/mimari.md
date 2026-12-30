@@ -27,8 +27,11 @@ mühendislik bilgisayarı                                   ├─ otc-formats  
 | `crates/otc-desktop` | Windows programı (`otcenter-desktop.exe`): arayüzü kendi penceresinde açar, gerekirse sunucuyu başlatır |
 | `crates/otc-server` | HTTP API, oturumlar, izleme döngüsü, demo |
 | `installer` | Windows kurulum dosyası (Inno Setup 7) ve kurulumsuz ZIP. İkisini `build.ps1` yapar |
+| `installer/winget`, `installer/store` | winget bildirimini kurulum dosyasından yapan betik ve Microsoft Store metinleri, görselleri. Adımlar: `magaza.md` |
 | `library` | Model tanımları (JSON). Kural: [library/README.md](../library/README.md) |
 | `web` | Arayüz. Çizimler `web/src/drawings` altında |
+| `web/src/site`, `web/src/demo` | GitHub Pages: tanıtım sayfası, gezilebilir cihaz kütüphanesi ve sunucusuz çalışan demo. Program bunları içermez; `web/vite.pages.config.ts` ayrı derler |
+| `web/scripts/media` | README görsellerini üretir: kapak, marka kartları, karşılaştırma, ekran görüntüleri ve GIF'ler |
 
 ## Kararlar
 
