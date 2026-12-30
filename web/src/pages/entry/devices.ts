@@ -155,6 +155,7 @@ export const DEVICES = {
     ...NONE,
     id: 'generic.gateway.din',
     name: 'Ray tipi ağ geçidi',
+    name_en: 'DIN rail gateway',
     size: { width: 30, height: 115, depth: 85, confirmed: true },
     ports: [
       { kind: 'ethernet', count: 1, label: 'LAN' },

@@ -362,7 +362,6 @@ export const tr = {
   asset_tag: 'Demirbaş no',
   note: 'Not',
   brand: 'Marka',
-  brand_other: 'Diğer',
   devices_none: 'Aramaya uyan cihaz yok',
   export_csv: 'CSV indir',
   check_now: 'Şimdi denetle',

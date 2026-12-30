@@ -128,7 +128,8 @@ export function lampSignals(model: Model): Signal[][] {
 }
 
 const cache = new Map<string, string>()
-const keyOf = (model: Model, lamps: Lamps) => `${model.id}|${Object.values(lamps).map(Number).join('')}`
+// Some fronts show the name, and that can depend on the language.
+const keyOf = (model: Model, lamps: Lamps) => `${model.id}|${model.name}|${Object.values(lamps).map(Number).join('')}`
 
 /** Whether the drawing is there already, so that it costs nothing to show it. */
 export const isDrawn = (model: Model, lamps: Lamps) => cache.has(keyOf(model, lamps))

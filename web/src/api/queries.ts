@@ -1,10 +1,11 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
 import { useI18n } from '../i18n'
+import type { Lang } from '../prefs'
 import { ApiError, api } from './client'
 import { indexed } from './indexed'
 import { keptJobs, keptStates } from './kept'
-import type { Entry } from './names'
+import { type Entry, inLanguage } from './names'
 import type {
   Account,
   AppState,
@@ -174,33 +175,30 @@ export const useVersionText = (id: string, q: { file: string; path: string; olde
     staleTime: Infinity,
   })
 
-function sorted(data: LibraryData | undefined, other: string) {
-  // The stand-ins carry a word in place of a brand, in one language.
-  const vendors = (data?.vendors ?? []).map((v) =>
-    v.vendor.id === 'generic' ? { ...v, vendor: { ...v.vendor, name: other } } : v,
-  )
+function sorted(data: LibraryData | undefined, lang: Lang) {
+  const vendors = (data?.vendors ?? []).map((v) => inLanguage(v, lang))
   const entries: Entry[] = vendors.flatMap((v) =>
     v.families.flatMap((family) => family.models.map((model) => ({ vendor: v.vendor, family, model }))),
   )
   return { vendors, entries, byId: new Map(entries.map((e) => [e.model.id, e])) }
 }
 
-let last: { data: LibraryData | undefined; other: string; index: ReturnType<typeof sorted> } | undefined
+let last: { data: LibraryData | undefined; lang: Lang; index: ReturnType<typeof sorted> } | undefined
 /** Every device on a page asks for the library, so it is sorted once for all of them. */
-function sortedOnce(data: LibraryData | undefined, other: string) {
-  if (!last || last.data !== data || last.other !== other) last = { data, other, index: sorted(data, other) }
+function sortedOnce(data: LibraryData | undefined, lang: Lang) {
+  if (!last || last.data !== data || last.lang !== lang) last = { data, lang, index: sorted(data, lang) }
   return last.index
 }
 
 /** The library with an index by model id. */
 export function useLibrary() {
-  const { t } = useI18n()
+  const { lang } = useI18n()
   const { data, error } = useQuery({
     queryKey: ['library'],
     queryFn: load<LibraryData>('/library'),
     staleTime: Infinity,
   })
-  const index = sortedOnce(data, t('brand_other'))
+  const index = sortedOnce(data, lang)
   return useMemo(() => ({ ready: !!data, error, ...index }), [data, error, index])
 }
 

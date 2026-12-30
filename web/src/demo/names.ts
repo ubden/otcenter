@@ -63,8 +63,6 @@ const ENGLISH: Record<string, string> = {
   'Damla tutucu': 'Drip tray',
   'Yeşil lamba': 'Green lamp',
   'Pano içi': 'Inside the cabinet',
-  // The library has the name of this stand-in in one language only.
-  'Ray tipi ağ geçidi': 'DIN rail gateway',
 }
 
 const TURKISH = Object.fromEntries(Object.entries(ENGLISH).map(([tr, en]) => [en, tr]))

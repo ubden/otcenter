@@ -75,6 +75,7 @@ export function Option({
         />
       ) : (
         <Input
+          {...(spec.key === 'port' && { type: 'number', min: 1, max: 65535 })}
           value={options[spec.key] ?? ''}
           placeholder={spec.default}
           spellCheck={false}

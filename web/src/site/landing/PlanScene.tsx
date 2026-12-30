@@ -1,11 +1,13 @@
 import { ArrowRight, Search, X } from 'lucide-react'
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 import floor from '../../../../crates/otc-server/assets/demo-plan.svg'
+import { named } from '../../api/names'
 import type { VendorFile } from '../../api/types'
 import { MARGIN } from '../../drawings'
 import type { asked as Asked } from '../../pages/library/search'
+import type { Lang } from '../../prefs'
 import { cx, LIBRARY, SMALL } from '../ui'
-import { useWords } from '../words'
+import { useLang, useWords } from '../words'
 import { Art, type Piece, piece, Section, useRoom } from './parts'
 
 const SHELF = [
@@ -41,11 +43,19 @@ interface Placed {
   y: number
 }
 
+/** What stands on the plan keeps both names, for the visitor may change the language. */
+const spoken = (x: Piece, lang: Lang): Piece => ({
+  ...x,
+  maker: (lang === 'en' && x.maker_en) || x.maker,
+  model: named(x.model, lang),
+})
+
 const inside = (v: number) => Math.max(0.02, Math.min(0.98, v))
 
 /** A small plan to play with: whatever is taken from the shelf stands on it as its own drawing. */
 export function PlanScene() {
   const w = useWords().plan
+  const lang = useLang()
   const floorBox = useRef<HTMLDivElement>(null)
   const room = useRoom(floorBox)
   const scale = room / (room < 600 ? 1150 : 1750)
@@ -132,7 +142,8 @@ export function PlanScene() {
     e.preventDefault()
   }
 
-  const last = placed.find((p) => p.key === chosen)
+  const shown = placed.map((p) => ({ ...p, what: spoken(p.what, lang) }))
+  const last = shown.find((p) => p.key === chosen)
   return (
     <Section title={w.title} lead={w.lead}>
       <div className="mt-12 grid gap-x-10 gap-y-8 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_400px]">
@@ -152,7 +163,7 @@ export function PlanScene() {
               className="plan-image pointer-events-none absolute inset-0 size-full object-cover object-left p-[1.4%]"
             />
             {room > 0 &&
-              placed.map((p) => (
+              shown.map((p) => (
                 <button
                   key={p.key}
                   type="button"
@@ -200,7 +211,7 @@ export function PlanScene() {
       </div>
       {ghost && (
         <span className="plan-ghost -translate-1/2" style={{ left: ghost.x, top: ghost.y }}>
-          <Art model={ghost.what.model} scale={scale} />
+          <Art model={spoken(ghost.what, lang).model} scale={scale} />
         </span>
       )}
     </Section>
@@ -225,6 +236,7 @@ function Shelf({
   onPut: (what: Piece) => void
 }) {
   const w = useWords().plan
+  const lang = useLang()
   const box = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLInputElement>(null)
   const room = useRoom(box)
@@ -242,8 +254,10 @@ function Shelf({
       ? ready.vendors.flatMap((v) =>
           v.families.flatMap((f) =>
             f.models
-              .filter((model) => ready.asked(q)({ vendor: v.vendor, family: f, model }))
-              .map((model): Piece => ({ maker: v.vendor.name, family: f.name, model })),
+              .filter((model) =>
+                ready.asked(q)({ vendor: named(v.vendor, lang), family: named(f, lang), model: named(model, lang) }),
+              )
+              .map((model): Piece => ({ maker: v.vendor.name, maker_en: v.vendor.name_en, family: f.name, model })),
           ),
         )
       : undefined
@@ -318,7 +332,7 @@ function Shelf({
                   <li key={x.model.id}>
                     <button
                       type="button"
-                      aria-label={w.put(x.model.name)}
+                      aria-label={w.put(named(x.model, lang).name)}
                       onPointerDown={onTake(x)}
                       onClick={() => onPut(x)}
                       className="shelf-item flex cursor-grab flex-col items-center rounded-lg"
@@ -326,11 +340,11 @@ function Shelf({
                     >
                       <span className="flex flex-1 items-end">
                         <span className="shelf-device" style={{ marginBottom: -(MARGIN - 1) * scale }}>
-                          <Art model={x.model} scale={scale} />
+                          <Art model={named(x.model, lang)} scale={scale} />
                         </span>
                       </span>
                       <span className="grid h-11.5 place-items-center px-1.5 text-center text-[12.5px] leading-tight font-medium text-ink-2">
-                        <span className="line-clamp-2">{x.model.name}</span>
+                        <span className="line-clamp-2">{named(x.model, lang).name}</span>
                       </span>
                     </button>
                   </li>

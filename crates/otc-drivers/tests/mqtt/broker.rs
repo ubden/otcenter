@@ -42,6 +42,8 @@ async fn a_lost_broker_is_one_finding_and_no_offline_device() {
     let node = NodeDriver.health(&a).await.unwrap();
     let board = TasmotaDriver.health(&b).await.unwrap();
     is_broker_trouble(&node, "mqtt.broker");
+    let told = &node.diagnostics[0].text.en;
+    assert!(told.contains("closed the connection"), "{told}");
     assert_eq!(node, board, "the same words for every device behind it");
     let pins = NodeDriver.read_io(&a, &[]).await;
     assert!(

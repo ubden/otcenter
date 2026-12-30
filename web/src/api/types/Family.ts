@@ -9,7 +9,11 @@ import type { ScreenAccess } from "./ScreenAccess";
 import type { Source } from "./Source";
 import type { Text } from "./Text";
 
-export type Family = { id: string, name: string, class: DeviceClass, lifecycle: Lifecycle, summary: Text, 
+export type Family = { id: string, name: string, 
+/**
+ * Only where `name` holds Turkish words and not just a type.
+ */
+name_en?: string, class: DeviceClass, lifecycle: Lifecycle, summary: Text, 
 /**
  * Engineering software, newest first.
  */

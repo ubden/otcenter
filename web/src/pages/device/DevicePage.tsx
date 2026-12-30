@@ -23,6 +23,7 @@ import { DeviceArt, Mark, type Shown, shown } from '../../ui/device'
 import { Failed } from '../../ui/Failed'
 import { StageLoading, StageSurface } from '../../ui/stage'
 import { Timeline } from '../../ui/Timeline'
+import { asksPort, type Options, withPort } from '../devices/connection'
 import { ModelDetails } from '../Library'
 import { CardsTab, useHasCards } from './cards/CardsTab'
 import { DeviceForm } from './DeviceForm'
@@ -328,15 +329,14 @@ function ConnectionTab({
   const driver = drivers.find((d) => d.id === device.driver)
   const second = device.program && drivers.find((d) => d.id === device.program?.driver)
   const every = driver?.transport === 'mqtt' ? Math.min(device.poll_seconds, LONGEST_AT_A_BROKER) : device.poll_seconds
-  const port = driver?.default_port ? (device.port ?? driver.default_port) : undefined
+  const options = driver && asksPort(driver) ? withPort(device) : (device.options as Options)
+  const usual = driver?.default_port ? String(device.port ?? driver.default_port) : undefined
+  const port = usual ?? options.port
   const rows: [string, string | undefined][] = [
     [t('protocol'), driver?.name ?? t('no_monitoring')],
     [t('host'), device.host],
-    [t('port'), port ? String(port) : undefined],
-    ...((driver?.options ?? []).map((o) => [
-      text(o.label),
-      (device.options as Record<string, string>)[o.key] ?? o.default,
-    ]) as [string, string][]),
+    [t('port'), usual],
+    ...((driver?.options ?? []).map((o) => [text(o.label), options[o.key] ?? o.default]) as [string, string][]),
     [t('device_user'), device.username],
     [t('device_password'), device.has_password ? '••••••••' : undefined],
     [t('poll'), driver && `${every} ${t('seconds')}`],

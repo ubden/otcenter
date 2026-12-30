@@ -47,6 +47,10 @@ pub struct VendorFile {
 pub struct Vendor {
     pub id: String,
     pub name: String,
+    /// Only for the stand-ins, which have a word in place of a brand.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub name_en: Option<String>,
     pub country: Text,
     #[serde(default)]
     pub former_names: Vec<String>,
@@ -57,6 +61,10 @@ pub struct Vendor {
 pub struct Family {
     pub id: String,
     pub name: String,
+    /// Only where `name` holds Turkish words and not just a type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub name_en: Option<String>,
     pub class: DeviceClass,
     pub lifecycle: Lifecycle,
     pub summary: Text,
@@ -171,6 +179,10 @@ pub struct Model {
     /// Unique across the whole library, such as `siemens.s7-1500.cpu-1516-3`.
     pub id: String,
     pub name: String,
+    /// Only where `name` holds Turkish words and not just a type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub name_en: Option<String>,
     #[serde(default)]
     pub order_code: Option<String>,
     pub size: Size,

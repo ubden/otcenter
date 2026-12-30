@@ -11,7 +11,11 @@ export type Model = {
 /**
  * Unique across the whole library, such as `siemens.s7-1500.cpu-1516-3`.
  */
-id: string, name: string, order_code: string | null, size: Size, screen: ScreenSize | null, ports: Array<Port>, digital_inputs: number | null, digital_outputs: number | null, supply: string | null, 
+id: string, name: string, 
+/**
+ * Only where `name` holds Turkish words and not just a type.
+ */
+name_en?: string, order_code: string | null, size: Size, screen: ScreenSize | null, ports: Array<Port>, digital_inputs: number | null, digital_outputs: number | null, supply: string | null, 
 /**
  * Processor or controller of a board, such as `ESP32-S3`.
  */

@@ -28,13 +28,13 @@ const oneOf = {
 }
 const keys = {
   file: ['vendor', 'families'],
-  vendor: ['id', 'name', 'country', 'former_names'],
-  family: ['id', 'name', 'class', 'lifecycle', 'summary', 'tools', 'languages', 'protocols', 'driver', 'driver_options',
+  vendor: ['id', 'name', 'name_en', 'country', 'former_names'],
+  family: ['id', 'name', 'name_en', 'class', 'lifecycle', 'summary', 'tools', 'languages', 'protocols', 'driver', 'driver_options',
     'other_drivers', 'capabilities', 'project_files', 'screen', 'sources', 'models'],
   other_driver: ['driver', 'driver_options', 'when'],
   screen: ['method', 'port', 'max_clients', 'evidence', 'setup', 'password', 'licence', 'note'],
   setup: ['place', 'title', 'steps', 'evidence', 'source'],
-  model: ['id', 'name', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'chip',
+  model: ['id', 'name', 'name_en', 'order_code', 'size', 'screen', 'ports', 'digital_inputs', 'digital_outputs', 'supply', 'chip',
     'memory', 'radio', 'pins', 'io', 'failsafe', 'drawing', 'note'],
   io: ['start', 'count'],
   pin: ['number', 'name', 'kind', 'address', 'functions', 'caution', 'x', 'y'],
@@ -70,11 +70,19 @@ for (const file of files) {
     if (parent && seen.has(v)) at(where, `duplicate id, also in ${seen.get(v)}`)
     if (parent) seen.set(v, file)
   }
+  /** Most names are types and the same everywhere. One with Turkish letters or words needs an English one too. */
+  const naming = ({ name, name_en }, where) => {
+    if (!name) at(where, 'name is missing')
+    const turkish = (s) => /[çğıöşüÇĞİÖŞÜ]|\b(nesil|kompakt|ekran|tek|kutu|genel)\b/i.test(s ?? '')
+    if ((turkish(name) || data.vendor.id === 'generic') && !name_en) at(where, `"${name}" needs "name_en"`)
+    if (name_en != null && (!name_en || name_en === name || turkish(name_en))) at(where, `bad name_en "${name_en}"`)
+  }
   const num = (v, min, max, where) => (typeof v === 'number' && v >= min && v <= max) || at(where, `${v} is out of range`)
 
   known(data, keys.file, 'file')
   known(data.vendor, keys.vendor, 'vendor')
   id(data.vendor.id, null, 'vendor')
+  naming(data.vendor, 'vendor')
   text(data.vendor.country, 'vendor.country', true)
   // Stand-ins for devices that are not in the library claim nothing and need no source.
   const generic = data.vendor.id === 'generic'
@@ -83,6 +91,7 @@ for (const file of files) {
     const w = f.id
     known(f, keys.family, w)
     id(f.id, data.vendor.id, w)
+    naming(f, w)
     pick(f.class, 'class', w)
     pick(f.lifecycle, 'lifecycle', w)
     text(f.summary, `${w}.summary`, true)
@@ -133,6 +142,7 @@ for (const file of files) {
       models++
       known(m, keys.model, m.id)
       id(m.id, f.id, m.id)
+      naming(m, m.id)
       num(m.size?.width, 10, 900, `${m.id}.size.width`)
       num(m.size?.height, 10, 700, `${m.id}.size.height`)
       if (typeof m.size?.confirmed !== 'boolean') at(m.id, 'size.confirmed is missing')

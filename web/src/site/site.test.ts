@@ -3,8 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeAll, expect, test, vi } from 'vitest'
 import home from '../../pages/index.html?raw'
 import shelves from '../../pages/kutuphane/index.html?raw'
+import { inLanguage } from '../api/names'
 import type { Entry } from '../api/queries'
-import type { DeviceClass, VendorFile } from '../api/types'
+import type { DeviceClass, Model, VendorFile } from '../api/types'
 import { drawParts, frontLamps, lampSignals, SHOWCASE } from '../drawings'
 import { DARK } from '../drawings/kit'
 import { NO_FILTER, sift } from '../pages/library/search'
@@ -49,6 +50,27 @@ test('the library has as many families and models as its own check counts', asyn
 
 test('one maker alone is the same as in the whole library', async () => {
   for (const v of library) expect(await loadMaker(v.vendor.id), v.vendor.id).toEqual(v)
+})
+
+test('an English reader gets no Turkish name, and the same device in the drawing', () => {
+  let other = 0
+  for (const v of library) {
+    const english = inLanguage(v, 'en')
+    for (const [i, family] of english.families.entries()) {
+      for (const { name } of [english.vendor, family, ...family.models])
+        expect(name).not.toMatch(/[çğıöşüÇĞİÖŞÜ]|\bnesil\b/)
+      for (const [k, model] of family.models.entries()) {
+        const turkish = v.families[i]!.models[k]!
+        if (model.name === turkish.name) continue
+        other++
+        // Only what is written on the front may differ.
+        const bare = (m: Model) => drawParts(m, SHOWCASE).replace(/<text[^>]*>.*?<\/text>/gs, '')
+        expect(bare(model), model.id).toBe(bare(turkish))
+      }
+    }
+    expect(inLanguage(v, 'tr')).toEqual(v)
+  }
+  expect(other).toBeGreaterThan(25)
 })
 
 const MAKE = 'run `node src/site/data/make.mjs` in web'

@@ -21,6 +21,22 @@ export function settingsOf({ driver, driver_options }: Pick<Family, 'driver' | '
   return { driver, options, port: port ? Number(port) : null }
 }
 
+/** Whether a driver has no usual port, so that it asks for one among its options. */
+export const asksPort = (d: DriverInfo) => d.options.some((o) => o.key === 'port')
+
+/**
+ * The options of such a driver. The port is kept where every other port is, which also goes before an option that
+ * was stored earlier.
+ */
+export const withPort = ({ port, options }: Pick<Settings, 'port' | 'options'>): Options =>
+  port === null ? (options as Options) : { ...options, port: String(port) }
+
+/** The way back from `withPort`. */
+export const portOutOf = ({ port, ...options }: Options): Pick<Settings, 'port' | 'options'> => ({
+  options,
+  port: port ? Number(port) : null,
+})
+
 /**
  * Other ways to reach a device than the chosen one. `when` is missing for the usual way, which
  * is only news for somebody whose choice the library does not know.

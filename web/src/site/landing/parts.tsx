@@ -6,6 +6,8 @@ import { cx, EDGE, LEAD, TITLE } from '../ui'
 
 export interface Piece {
   maker: string
+  /** Only for the stand-ins, which have a word in place of a brand. */
+  maker_en?: string
   family: string
   model: Model
 }

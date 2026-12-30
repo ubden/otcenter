@@ -3,7 +3,7 @@ import type { Device, DeviceInput, DriverInfo } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Field, Input } from '../../ui/base'
 import { PasswordInput } from '../../ui/PasswordInput'
-import type { Options } from './connection'
+import { asksPort, type Options, portOutOf, withPort } from './connection'
 import { OptionFields } from './Option'
 
 export type Reach = Pick<DeviceInput, 'driver' | 'host' | 'port' | 'options' | 'username'>
@@ -35,8 +35,8 @@ export function AddressFields({
   const options = f.options as Options
   // Many boards share one broker, so there the address alone says nothing.
   const broker = driver.transport === 'mqtt'
-  const portOf = (d: Pick<DeviceInput, 'driver' | 'port'>) =>
-    d.port ?? drivers.find((x) => x.id === d.driver)?.default_port
+  const portOf = (d: Pick<DeviceInput, 'driver' | 'port' | 'options'>) =>
+    d.port ?? (Number((d.options as Options).port) || drivers.find((x) => x.id === d.driver)?.default_port)
   const twin = useDevices().data?.find(
     (d) =>
       f.host.trim() &&
@@ -77,9 +77,9 @@ export function AddressFields({
       </div>
       <OptionFields
         driver={driver}
-        options={options}
+        options={asksPort(driver) ? withPort(f) : options}
         which={ofWay(driver)}
-        onChange={(o) => onChange({ options: o })}
+        onChange={(o) => onChange(asksPort(driver) ? portOutOf(o) : { options: o })}
       />
       {driver.needs_credentials && (
         <div className="grid items-start gap-4 sm:grid-cols-2">

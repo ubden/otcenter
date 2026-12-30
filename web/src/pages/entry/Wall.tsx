@@ -1,6 +1,8 @@
 import { type CSSProperties, useLayoutEffect, useRef, useState } from 'react'
+import { named } from '../../api/names'
 import type { Model } from '../../api/types'
 import { deviceImage, type Lamps, MARGIN, SHOWCASE } from '../../drawings'
+import { usePrefs } from '../../prefs'
 import { cx } from '../../ui/base'
 import { arrange, GAP, type Rail } from './arrange'
 
@@ -68,7 +70,11 @@ export function Wall({ rails, awake = true, more }: { rails: Rail[]; awake?: boo
   )
 }
 
-function Device({ model, scale, awake }: { model: Model; scale: number; awake: boolean }) {
+function Device({ model: any, scale, awake }: { model: Model; scale: number; awake: boolean }) {
+  const model = named(
+    any,
+    usePrefs((s) => s.lang),
+  )
   const size = {
     width: (model.size.width + 2 * MARGIN) * scale,
     height: (model.size.height + 2 * MARGIN) * scale,

@@ -1,10 +1,21 @@
-import type { Family, Model, Vendor } from './types'
+import type { Lang } from '../prefs'
+import type { Family, Model, Vendor, VendorFile } from './types'
 
 export interface Entry {
   vendor: Vendor
   family: Family
   model: Model
 }
+
+/** With its name in this language. Most names are types and read the same in both. */
+export const named = <T extends { name: string; name_en?: string }>(x: T, lang: Lang): T =>
+  lang === 'en' && x.name_en ? { ...x, name: x.name_en } : x
+
+/** A maker and all its devices with their names in this language. */
+export const inLanguage = (v: VendorFile, lang: Lang): VendorFile => ({
+  vendor: named(v.vendor, lang),
+  families: v.families.map((f) => ({ ...named(f, lang), models: f.models.map((m) => named(m, lang)) })),
+})
 
 /** Brand and model, except for the stand-ins, which have no brand. */
 export const fullName = (e: Entry) => (e.vendor.id === 'generic' ? e.model.name : joined(e.vendor.name, e.model.name))

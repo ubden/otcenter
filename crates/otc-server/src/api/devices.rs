@@ -101,9 +101,19 @@ fn is_same_port(driver: &dyn Driver, a: &Device, b: &Device) -> bool {
     (is_usual(a) && is_usual(b)) || [a, b].iter().any(|d| means(d, a.port, b.port))
 }
 
+/// The device with its port where every port belongs. Drivers without a usual one ask for it among
+/// their options, and earlier forms left it there.
+fn with_own_port(d: &Device) -> Device {
+    let mut d = d.clone();
+    let asked = d.options.remove("port").and_then(|p| p.trim().parse().ok());
+    d.port = d.port.or(asked);
+    d
+}
+
 /// Whether the settings still mean the same device. Switches and certificates only say how it
 /// is reached.
 fn is_same_source(a: &Device, b: &Device) -> bool {
+    let (a, b) = (&with_own_port(a), &with_own_port(b));
     let host = |d: &Device| d.host.trim().to_lowercase();
     if a.driver != b.driver || host(a) != host(b) {
         return false;
@@ -523,6 +533,26 @@ mod tests {
             ..old.clone()
         };
         assert!(!is_same_source(&old, &moved));
+    }
+
+    #[test]
+    fn a_port_among_the_options_is_the_port() {
+        let plc = |port: Option<u16>, options: serde_json::Value| -> Device {
+            serde_json::from_value(json!({
+                "id": "d", "area_id": "a", "model_id": "m", "name": "x", "asset_tag": "",
+                "note": "", "driver": "slmp", "host": "q", "port": port, "options": options,
+                "username": "", "has_password": false, "poll_seconds": 60, "program": null,
+                "created_at": 0, "updated_at": 0
+            }))
+            .unwrap()
+        };
+        let old = plc(None, json!({ "port": " 5007" }));
+        assert!(is_same_source(&old, &plc(Some(5007), json!({}))));
+        assert!(!is_same_source(&old, &plc(Some(5008), json!({}))));
+        assert!(!is_same_source(&old, &plc(None, json!({ "port": "5008" }))));
+        // The driver takes the port of the device before the one among the options.
+        let both = plc(Some(5007), json!({ "port": "4096" }));
+        assert!(is_same_source(&old, &both));
     }
 
     /// Correcting the form must not end an alarm without a word.

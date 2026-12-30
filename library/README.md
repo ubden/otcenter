@@ -25,6 +25,9 @@ Include every current CPU or panel size of the family whose width, ports or scre
 If a family has dozens of part numbers with the same front (only the output type differs),
 add one model and name the variants in `note`. Typical: 3 to 10 models per family.
 
+`name` is the type as the vendor writes it. Where it holds Turkish words, such as `7 inç panel`, `name_en` gives
+the English name; `check.mjs` asks for it. The same goes for the name of a family.
+
 `size` is the front view in millimetres (`width`, `height`, `depth`). For a rack system it is
 the CPU module alone, without rack and power supply. Set `confirmed: true` only when you read
 the number in a vendor document or on a distributor's product page, and name that source.

@@ -5,6 +5,7 @@ import {
   applies,
   lenderOf,
   otherWays,
+  portOutOf,
   programLeft,
   programWay,
   readsProgram,
@@ -13,6 +14,7 @@ import {
   unconfirmedKey,
   unknownCertificate,
   withOption,
+  withPort,
 } from './connection'
 
 const text = { tr: '', en: '' }
@@ -43,6 +45,21 @@ describe('options that depend on another one', () => {
     const before = { device: 'dolum-1', tls: 'on', tls_sha256: 'ab', io: 'I0.0:4' }
     expect(withOption(broker, before, 'tls', 'off')).toEqual({ device: 'dolum-1', tls: 'off', io: 'I0.0:4' })
     expect(withOption(broker, before, 'device', 'dolum-2')).toEqual({ ...before, device: 'dolum-2' })
+  })
+})
+
+describe('a port that a driver asks for among its options', () => {
+  it('shows the stored port, which the server uses first', () => {
+    expect(withPort({ port: 5007, options: {} })).toEqual({ port: '5007' })
+    expect(withPort({ port: 5007, options: { port: '4096', unit: '1' } })).toEqual({ port: '5007', unit: '1' })
+    expect(withPort({ port: null, options: { port: '4096' } })).toEqual({ port: '4096' })
+    expect(withPort({ port: null, options: {} })).toEqual({})
+  })
+
+  it('takes the place of the old one when another is typed', () => {
+    const typed = { ...withPort({ port: 5007, options: { unit: '1' } }), port: '5008' }
+    expect(portOutOf(typed)).toEqual({ port: 5008, options: { unit: '1' } })
+    expect(portOutOf({ port: '' })).toEqual({ port: null, options: {} })
   })
 })
 

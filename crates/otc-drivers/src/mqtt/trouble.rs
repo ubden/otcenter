@@ -38,20 +38,27 @@ impl Why {
             | ConnectionError::MqttState(StateError::AwaitPingResp) => Self::Silent,
             ConnectionError::MqttState(StateError::Deserialization(e)) => match e {
                 mqttbytes::Error::PayloadSizeLimitExceeded(size) => Self::Oversized(*size),
+                // A connection that breaks while it is read comes as one that cannot be read.
+                mqttbytes::Error::Io(e) => Self::of_io(e),
                 _ => Self::NotMqtt,
             },
             ConnectionError::MqttState(StateError::Io(e)) | ConnectionError::Io(e) => {
-                match e.kind() {
-                    std::io::ErrorKind::ConnectionRefused => Self::PortClosed,
-                    std::io::ErrorKind::TimedOut
-                    | std::io::ErrorKind::HostUnreachable
-                    | std::io::ErrorKind::NetworkUnreachable => Self::Silent,
-                    _ => Self::Dropped,
-                }
+                Self::of_io(e)
             }
             ConnectionError::Tls(e) => Self::of_tls(e),
             _ => Self::Dropped,
         })
+    }
+
+    fn of_io(error: &std::io::Error) -> Self {
+        use std::io::ErrorKind;
+        match error.kind() {
+            ErrorKind::ConnectionRefused => Self::PortClosed,
+            ErrorKind::TimedOut | ErrorKind::HostUnreachable | ErrorKind::NetworkUnreachable => {
+                Self::Silent
+            }
+            _ => Self::Dropped,
+        }
     }
 
     pub fn of_tls(error: &TlsError) -> Self {
@@ -84,8 +91,8 @@ impl Why {
                 "cannot be found. Check the name and the DNS setting",
             ),
             Self::Dropped => (
-                "bağlantıyı kapattı. Sunucunun kayıtlarına bakın",
-                "closed the connection. Look at the log of the broker",
+                "bağlantıyı kapattı. Sunucunun kayıtlarına bakın; hiç bağlanılamadıysa adresi, portu ve TLS ayarını da denetleyin",
+                "closed the connection. Look at the log of the broker; if it never worked, check the address, the port and the TLS option too",
             ),
             Self::NotMqtt => (
                 "MQTT 3.1.1 konuşmuyor. Adresi, portu ve TLS ayarını denetleyin",
@@ -224,6 +231,18 @@ mod tests {
                 "{why:?}"
             );
         }
+    }
+
+    /// Windows resets a connection that was closed with something still unread, and the library
+    /// reports that as a message it cannot read.
+    #[test]
+    fn a_connection_that_breaks_is_no_foreign_language() {
+        use std::io::{Error, ErrorKind};
+        let of = |e| Why::of(&ConnectionError::MqttState(StateError::Deserialization(e)));
+        let broken = |kind: ErrorKind| of(mqttbytes::Error::Io(Error::from(kind)));
+        assert_eq!(broken(ErrorKind::ConnectionReset), Some(Why::Dropped));
+        assert_eq!(broken(ErrorKind::TimedOut), Some(Why::Silent));
+        assert_eq!(of(mqttbytes::Error::MalformedPacket), Some(Why::NotMqtt));
     }
 
     /// The broker itself is fine when somebody has only set the switch wrong.

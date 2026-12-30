@@ -358,7 +358,6 @@ export const en: Record<Key, string> = {
   asset_tag: 'Asset number',
   note: 'Note',
   brand: 'Brand',
-  brand_other: 'Other',
   devices_none: 'No device matches the search',
   export_csv: 'Download CSV',
   check_now: 'Check now',

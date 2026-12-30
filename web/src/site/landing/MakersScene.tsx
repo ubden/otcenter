@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { inLanguage } from '../../api/names'
 import type { Model, VendorFile } from '../../api/types'
 import { MARGIN } from '../../drawings'
 import { usePrefs } from '../../prefs'
@@ -7,7 +8,7 @@ import { libraryLink } from '../address'
 import makers from '../data/makers.json'
 import { loadMaker } from '../library'
 import { MAKER_LOGOS } from '../logos'
-import { useWords } from '../words'
+import { useLang, useWords } from '../words'
 import { paint } from './paint'
 import { Art, Section, useRoom, useSeen } from './parts'
 import { type Outline, ownColour, scaleFor, skyline } from './skyline'
@@ -147,9 +148,11 @@ function Skyline({ maker, room }: { maker: Maker; room: number }) {
   // Once near, always near: nobody wants to see the devices leave again.
   const [met, setMet] = useState(false)
   if (near && !met) setMet(true)
-  const [file, setFile] = useState<VendorFile>()
+  const [whole, setWhole] = useState<VendorFile>()
+  const lang = useLang()
+  const file = useMemo(() => whole && inLanguage(whole, lang), [whole, lang])
   useEffect(() => {
-    if (met) loadMaker(maker.id).then(setFile, () => undefined)
+    if (met) loadMaker(maker.id).then(setWhole, () => undefined)
   }, [met, maker.id])
   usePrefs((s) => s.theme)
   const dark = document.documentElement.dataset.theme === 'dark'
