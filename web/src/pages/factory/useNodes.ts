@@ -1,5 +1,6 @@
 import type { NodeChangeset } from '@xyflow/react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { plans } from '../../api/plans'
 import { useCan, useDevices, useLibrary, useStatuses } from '../../api/queries'
 import type { Area, Placement } from '../../api/types'
 import { useI18n } from '../../i18n'
@@ -61,7 +62,7 @@ export function usePlanNodes({
         draggable: false,
         selectable: false,
         focusable: false,
-        data: { src: `/api/v1/plans/${area.plan_image}` },
+        data: { src: plans.url(area.plan_image) },
       })
     }
     for (const device of members) {

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The demo has nobody to talk to: the browser refuses every request that leaves this address. -->
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'" />
+    <meta name="color-scheme" content="light dark" />
+    <title>OTCenter demosu: sanal bir fabrikada programın kendisi</title>
+    <meta name="description" content="OTCenter’ın gerçek arayüzü, bütünüyle tarayıcınızda çalışır. Arkasında gerçek cihaz yoktur, sanal bir fabrika vardır. Kurulum ve hesap gerekmez." />
+    <link rel="canonical" href="https://ubden.github.io/otcenter/demo/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OTCenter" />
+    <meta property="og:url" content="https://ubden.github.io/otcenter/demo/" />
+    <meta property="og:title" content="OTCenter demosu: sanal bir fabrikada programın kendisi" />
+    <meta property="og:description" content="OTCenter’ın gerçek arayüzü, bütünüyle tarayıcınızda çalışır. Arkasında gerçek cihaz yoktur, sanal bir fabrika vardır. Kurulum ve hesap gerekmez." />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:image" content="https://ubden.github.io/otcenter/paylasim.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="OTCenter: raydaki PLC, panel ve IoT cihazlarının çizimleri" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OTCenter demosu: sanal bir fabrikada programın kendisi" />
+    <meta name="twitter:description" content="OTCenter’ın gerçek arayüzü, bütünüyle tarayıcınızda çalışır. Arkasında gerçek cihaz yoktur, sanal bir fabrika vardır. Kurulum ve hesap gerekmez." />
+    <meta name="twitter:image" content="https://ubden.github.io/otcenter/paylasim.png" />
+    <script>
+      // The language and the light that src/prefs.ts will choose, before anything is painted.
+      ;(() => {
+        let known = {}
+        try {
+          known = JSON.parse(localStorage.getItem('otcenter')).state
+        } catch {}
+        const page = document.documentElement
+        page.lang = known.lang || (navigator.language.startsWith('tr') ? 'tr' : 'en')
+        const dark = known.theme === 'dark' || (known.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        page.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <style>
+      noscript {
+        display: block;
+        max-width: 68ch;
+        padding: 48px 24px;
+        margin: auto;
+        font: 17px/1.55 system-ui, sans-serif;
+      }
+      noscript p {
+        margin: 0 0 1em;
+      }
+      noscript a {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>OTCenter demosu</h1>
+      <p>
+        Demo, OTCenter’ın kendi arayüzüdür ve bütünüyle tarayıcınızda çalışır, bu yüzden JavaScript olmadan açılmaz.
+        <a href="/otcenter/">Proje sayfası</a>
+      </p>
+      <p lang="en">
+        The demo is the interface of OTCenter itself and runs entirely in your browser, so it does not open without
+        JavaScript. <a href="/otcenter/">Project page</a>
+      </p>
+    </noscript>
+    <script type="module" src="./demo.ts"></script>
+  </body>
+</html>

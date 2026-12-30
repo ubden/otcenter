@@ -43,7 +43,14 @@ function Sign({ built }: { built: string | null | undefined }) {
       <div className="relative z-2 flex flex-wrap items-center gap-x-9 gap-y-6 px-6 py-9 sm:px-10 sm:py-12">
         <span aria-hidden="true" className="relative grid shrink-0 place-items-center">
           <span className="din-rail absolute -right-4 -left-10 h-4" />
-          <img src="/icon.svg" alt="" width={104} height={104} draggable={false} className="look-device relative" />
+          <img
+            src={`${import.meta.env.BASE_URL}icon.svg`}
+            alt=""
+            width={104}
+            height={104}
+            draggable={false}
+            className="look-device relative"
+          />
         </span>
         <div className="min-w-0">
           <p className={DISPLAY}>OTCenter</p>

@@ -29,7 +29,7 @@ import { Toasts } from './Toasts'
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cx('inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight', className)}>
-      <img src="/icon.svg" alt="" width={24} height={24} />
+      <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" width={24} height={24} />
       OTCenter
     </span>
   )
