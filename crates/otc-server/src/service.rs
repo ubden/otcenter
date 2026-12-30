@@ -402,12 +402,16 @@ where
 {
     let (mut way_back, mut goes_on) = (None, false);
     let change = || {
-        // Before the new settings: the data folder counts as known from then on, so it has to
-        // be closed to others.
-        let settled = service.stop().and_then(|was_up| {
+        let stop = || {
+            let was_up = service.stop()?;
             was_running.set(was_running.get() || was_up);
-            settle()
-        });
+            Ok(())
+        };
+        // Before the new settings: the data folder counts as known from then on, so it has to
+        // be closed to others. That can take a while, and an earlier server with another folder
+        // may be back by then.
+        let settled = stop().and_then(|()| settle());
+        let settled = settled.and_then(|settled| stop().map(|()| settled));
         // What is stopped from here on is the new one.
         goes_on = was_running.get();
         let (alone, back) = settled?;
@@ -937,7 +941,7 @@ mod tests {
         assert!(trial.runs.get());
         assert_eq!(
             *trial.steps.borrow(),
-            ["stop", "settle", "install", "start"]
+            ["stop", "settle", "stop", "install", "start"]
         );
     }
 
@@ -988,7 +992,7 @@ mod tests {
                 Ok(((), no_way))
             };
             exchange(&trial, &new, Some(&new), &Cell::new(was_running), settle).unwrap_err();
-            let mut steps = vec!["stop", "install", "start"];
+            let mut steps = vec!["stop", "stop", "install", "start"];
             // Nobody touches a server that is still starting.
             steps.extend((was_running && !is_slow).then_some("start"));
             assert_eq!(*trial.steps.borrow(), steps);
@@ -1012,7 +1016,7 @@ mod tests {
         };
         let e = exchange(&trial, &new, Some(&earlier), &Cell::new(true), settle).unwrap_err();
         assert_eq!(e.text, "Olmadı\nIt failed", "nothing else is promised");
-        assert_eq!(*trial.steps.borrow(), ["stop", "install", "start"]);
+        assert_eq!(*trial.steps.borrow(), ["stop", "stop", "install", "start"]);
         assert_eq!(trial.installed.borrow().as_ref(), Some(&new));
     }
 
@@ -1021,10 +1025,12 @@ mod tests {
     fn a_server_that_comes_back_in_the_middle_goes_on_as_well() {
         let (new, earlier) = (new_plan(), earlier_plan());
         // Before the new one is registered it is the earlier one, and after that the new one.
-        for (bad, was_running, goes_on) in [
-            ("settle", false, true),
-            ("start", false, false),
-            ("start", true, true),
+        for (bad, was_running, comes_back, goes_on) in [
+            ("settle", false, false, true),
+            ("start", false, false, false),
+            ("start", true, false, true),
+            ("install", false, true, true),
+            ("start", false, true, true),
         ] {
             let trial = Trial {
                 bad,
@@ -1040,6 +1046,8 @@ mod tests {
                     stopped.set(true);
                 }
                 trial.go("settle", true)?;
+                // With another data folder nothing keeps it from its work.
+                trial.runs.set(comes_back);
                 let back = || {
                     stopped.set(true);
                     no_way()
@@ -1062,10 +1070,15 @@ mod tests {
             }
         }
         for (bad, steps) in [
-            ("", &["stop", "settle", "install", "free", "start"][..]),
+            (
+                "",
+                &["stop", "settle", "stop", "install", "free", "start"][..],
+            ),
             (
                 "install",
-                &["stop", "settle", "install", "free", "install", "start"],
+                &[
+                    "stop", "settle", "stop", "install", "free", "install", "start",
+                ],
             ),
         ] {
             let trial = Trial {
@@ -1118,7 +1131,9 @@ mod tests {
         let goes_back = |trial: &Trial| {
             assert_eq!(trial.installed.borrow().as_ref(), Some(&earlier));
             assert!(trial.runs.get());
-            let steps = ["stop", "install", "start", "put back", "install", "start"];
+            let steps = [
+                "stop", "stop", "install", "start", "put back", "install", "start",
+            ];
             assert_eq!(*trial.steps.borrow(), steps);
         };
         let (text, trial) = run(&|| {
@@ -1139,7 +1154,7 @@ mod tests {
         let (text, trial) = run(&|| Err(Failed::new(1, "yok", "it is gone")));
         assert!(text.contains("before the update: it is gone. The earlier program could not"));
         assert_eq!(trial.installed.borrow().as_ref(), Some(&new));
-        let steps = ["stop", "install", "start", "put back"];
+        let steps = ["stop", "stop", "install", "start", "put back"];
         assert_eq!(*trial.steps.borrow(), steps);
     }
 

@@ -2,7 +2,7 @@
 
 Windows 10 veya Windows Server 2016 ve sonrası, 64 bit.
 
-> Hizmetler ve pencere, bu kılavuzdaki komutlarla bir Windows Server 2022 bilgisayarında denendi: kurma, çökme sonrası yeniden başlama, başarısız kurulumdan geri dönme, eski sürümün verileriyle güncelleme, kaldırma. Kurulum dosyası da aynı bilgisayarda denendi: kurma, güncelleme, eski sürümü reddetme, kaldırma, kalan verilerin üzerine yeniden kurma. Windows 10 ve 11'de deneme yapılmadı. Üretimdeki bir bilgisayara kurmadan önce başka bir bilgisayarda deneyin.
+> Hizmetler ve pencere, bu kılavuzdaki komutlarla bir Windows Server 2022 bilgisayarında denendi: kurma, çökme sonrası yeniden başlama, başarısız kurulumdan geri dönme, eski sürümün verileriyle güncelleme, kaldırma. Kurulum dosyası da aynı bilgisayarda denendi: kurma, güncelleme, yarıda kesilen güncellemeden dönme, eski sürümü reddetme, kaldırma, kalan verilerin üzerine yeniden kurma. Windows 10 ve 11'de deneme yapılmadı. Üretimdeki bir bilgisayara kurmadan önce başka bir bilgisayarda deneyin.
 
 ## Kurma
 
@@ -19,13 +19,13 @@ Dosya imzalı değilse Windows tanımadığını söyler. Dosyanın inerken bozu
 | Yedekler | Başka yer seçmediyseniz `C:\ProgramData\OTCenter\backups` |
 | Hizmetler | `OTCenter`, hafıza kartları için `OTCenterCard` |
 
-OTCenter hizmeti Windows ile birlikte, kimse oturum açmasa da başlar. Pencereyi kapatmak onu durdurmaz. Veri klasörünü yalnızca hizmet ve yöneticiler açabilir. `OTCenterCard` yalnızca kart gerekince çalışır; durmuş görünmesi normaldir.
+OTCenter hizmeti Windows ile birlikte, kimse oturum açmasa da başlar. Pencereyi kapatmak onu durdurmaz. Veri klasörünü yalnızca hizmet ve yöneticiler açabilir. `OTCenterCard` yalnızca bir kart ya da güncelleme için gerekince çalışır; durmuş görünmesi normaldir.
 
 OTCenter kendi penceresi için Microsoft Edge WebView2 Runtime kullanır. O yoksa normal tarayıcınızda açılır: <http://127.0.0.1:8470>.
 
 ## İlk açılış
 
-Sırayla yönetici hesabı, fabrika adı, yedek klasörü ve ilk cihazlar sorulur. "Demo fabrika" ile gerçek cihaz olmadan deneyebilirsiniz.
+Sırayla fabrika adı, yönetici hesabı, yedek klasörü, yedeklerin ikinci kopyası (atlanabilir) ve nasıl başlamak istediğiniz sorulur. "Demo fabrika" ile gerçek cihaz olmadan deneyebilirsiniz.
 
 Sonunda bir **kurtarma kodu** gösterilir. Yazdırıp başka bir yerde saklayın; bu bilgisayar bozulursa kayıtlı cihaz parolaları yalnızca bu kodla açılır. Kod bir daha gösterilmez, ama Ayarlar sayfasından yenisi yapılabilir.
 
@@ -66,7 +66,7 @@ Güvenlik duvarı kuralı yalnızca "özel" ağlarda ve etki alanında geçerlid
 
 ### Önceki sürüme dönme
 
-**Yeni sürüm başlamazsa** kurulum kendiliğinden geri döner: önceki programlar ve veritabanının güncellemeden önceki hâli yerine konur, OTCenter önceki sürümle çalışmayı sürdürür. Kurulum bunu söyler; güncelleme programın içinden istendiyse Olaylar sayfasında da yazar. Nedeni `C:\ProgramData\OTCenter\logs` altındaki son günlükte, kurulumun kendi günlüğü `C:\Program Files\OTCenter\update\setup.log` dosyasındadır.
+**Yeni sürüm başlamazsa** kurulum kendiliğinden geri döner: önceki programlar ve veritabanının güncellemeden önceki hâli yerine konur, OTCenter önceki sürümle çalışmayı sürdürür. Kurulum bunu söyler; güncelleme programın içinden istendiyse Olaylar sayfasında da yazar. Nedeni `C:\ProgramData\OTCenter\logs` altındaki son günlüktedir. Kurulumun kendi günlüğü, güncelleme programın içinden istendiyse `C:\Program Files\OTCenter\update\setup.log` dosyasıdır; elle yapıldıysa `%TEMP%` klasöründe `Setup Log` ile başlar.
 
 **Güncelleme yarıda kesilirse** (elektrik gitti ya da kurulum zorla kapatıldı) OTCenter önceki sürümle çalışır; yalnızca yeni sürüm artık kaydedilmişse ve açılıyorsa o kalır ve güncelleme tamamlanmıştır. Hangisinin çalıştığı Ayarlar > Hakkında sayfasında yazar. Önceki programlar bu sırada `C:\Program Files\OTCenter\previous` klasöründen çalışıyor olabilir. O klasöre dokunmayın. Kesinti yeni sürümün ilk açılışına denk geldiyse ve o sürüm açılamıyorsa önceki sürümün dönmesi en az 5 dakika sürer; veritabanı büyükse daha uzun. Güncellemeyi uygun bir zamanda yeniden yapın, programlar yerine konur.
 
@@ -96,7 +96,7 @@ Güvenlik duvarı kuralı yalnızca "özel" ağlarda ve etki alanında geçerlid
 
 ## Kaldırma
 
-Windows'un **Uygulamalar** listesinden OTCenter'ı kaldırın. Hizmetler ve güvenlik duvarı kuralı silinir, sonra veriler sorulur:
+Windows'un **Uygulamalar** listesinden OTCenter'ı kaldırın. Önce verilerin ne olacağı sorulur, sonra hizmetler ve güvenlik duvarı kuralı silinir:
 
 - **Veriler kalsın:** önerilen seçenek. Sonraki kurulum bu verileri bulur ve sürer.
 - **Verileri sil:** `C:\ProgramData\OTCenter` içindeki her şey, yedekler de dahil, kalıcı olarak silinir. Başka klasördeki yedekler ve ikinci kopyalar durur.
@@ -154,7 +154,7 @@ Yeni parolayı yazıp Enter'a basın. Yazdıklarınız ekranda görünür. Hizme
 
 | Belirti | Bakılacak yer |
 |---|---|
-| Pencere "hizmet durmuş" diyor | Penceredeki düğmeyle başlatın. Neden durduğu `C:\ProgramData\OTCenter\logs` altındaki son dosyada yazar |
+| Pencere "OTCenter hizmeti çalışmıyor" ya da "OTCenter hizmeti bir hatayla durdu" diyor | Penceredeki düğmeyle başlatın. Neden durduğu `C:\ProgramData\OTCenter\logs` altındaki son dosyada yazar |
 | Kurulum "hizmet çalışmıyor" diyor | Kutudaki neden. 8470 portunu başka bir program kullanıyorsa onu kapatın ya da OTCenter'a başka bir port verin: yönetici komut isteminde `cd "C:\Program Files\OTCenter"`, sonra `otcenter service install --listen 127.0.0.1:9000`. Simgeler yeni adresi kendileri bulur; tarayıcıda <http://127.0.0.1:9000> yazın |
 | `otcenter service install` hata veriyor | Daha önce çalışan sunucu yeniden başlatılır, farklı ayarlarla kurulmuşsa onlarla; iletinin sonunda bu yazar. Komut başka klasördeki yeni bir programı kurarken veritabanının biçimi değiştiyse önceki hâli yerine konur, değişmiş olanın adı da iletide yazar. Önceki hâli yerine konamazsa yeni program kurulu kalır, çünkü eskisi bu veritabanını açamaz. Bunlardan biri yapılamadıysa o da yazar, nedeni günlüktedir |
 | "Başlamayı sürdürüyor" yazıyor | Sunucu on dakikadır başlıyor ama durmadı. Kapatmayın, günlüğe bakın ve `otcenter service status` ile izleyin |

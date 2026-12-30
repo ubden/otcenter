@@ -609,11 +609,8 @@ pub fn remove(name: &str) -> Result<bool, Failed> {
         }
         _ => {}
     }
-    // Windows may have started it in between, and would let it run on without a service. It is
-    // removed all the same.
-    if let Err(e) = end(&service, name) {
-        eprintln!("{e}");
-    }
+    // Windows may have started it in between, and would let it run on without a service.
+    end(&service, name)?;
     Ok(true)
 }
 

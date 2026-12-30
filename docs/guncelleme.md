@@ -7,7 +7,7 @@ OTCenter yeni sürümü GitHub'daki sürümler sayfasından öğrenir, indirir v
 - **Ağa çıkan tek istek sürüm sorusudur.** Adres `https://api.github.com/repos/<sahip>/<depo>/releases/latest`. İstekte fabrika, cihaz, kullanıcı veya kurulum kimliği yoktur; yalnızca programın adı ve sürümü gider. Denetim ayarlardan kapatılabilir.
 - **Yalnızca bizim imzaladığımız kurulur.** GitHub hesabı ele geçirilse bile imzasız dosya çalışmaz. İmza anahtarı depoda ve GitHub'da durmaz.
 - **Geriye gidilmez.** İmzalı bildirimdeki sürüm kurulu olandan yeni değilse kurulmaz.
-- **Fabrika izlenmeden kalmaz.** Yeni sunucu başlamazsa önceki programlar ve önceki veritabanı geri gelir, bu olaylarda yazar.
+- **Fabrika izlenmeden kalmaz.** Yeni sunucu başlamazsa önceki programlar ve önceki veritabanı geri gelir; güncelleme programın içinden istendiyse bu olaylarda da yazar.
 - **Kendiliğinden kurma başta kapalıdır.** Denetim başta açıktır.
 - **Ağı kapalı fabrika da olağandır.** GitHub'a ulaşılamaması arıza değildir; sayfada son başarılı denetimin zamanı yazar.
 
@@ -69,7 +69,7 @@ Yarıda kalırsa:
 
 Dosyalar değişirken kesildiyse sunucu `previous` içinden çalışmayı sürdürür. Kesilen bir sürüm kendiliğinden bir daha denenmez. Güncellemeyi yeniden istemek ya da kurulum dosyasını çalıştırmak programları yerine koyar; iyi kopya o sırada korunur.
 
-Geri dönülmeyen durumlar: veritabanı yeni biçime geçmiş ve önceki hâli geri konamamışsa yeni program kurulu kalır, çünkü eskisi o veritabanını açamaz. Yeni sunucu düzgün başlayıp sonradan bozulursa geri dönüş kendiliğinden olmaz; önceki programlar `previous` içinde durur. Sunucu yalnızca adresini başka bir program kullandığı için açılmıyorsa da dönülmez, çünkü önceki sürüm de açılamazdı; bekçi 20 dakika boyunca yeniden dener. Yeni program açılırken takılıp ne çalışır ne kapanırsa bekçi 3 saat sonra vazgeçer ve yeni program kayıtlı kalır.
+Geri dönülmeyen durumlar: veritabanı yeni biçime geçmiş ve önceki hâli geri konamamışsa yeni program kurulu kalır, çünkü eskisi o veritabanını açamaz. Yeni sunucu düzgün başlayıp sonradan bozulursa geri dönüş kendiliğinden olmaz; önceki programlar `previous` içinde durur. Bekçi, sunucu yalnızca adresini başka bir program kullandığı için açılmıyorsa da geri dönmez, çünkü önceki sürüm de açılamazdı; 20 dakika boyunca yeniden dener. Kurulumun kendisi bu durumda da önceki sürümü geri koyar; o da açılamazsa **10** koduyla biter. Yeni program açılırken takılıp ne çalışır ne kapanırsa bekçi 3 saat sonra vazgeçer ve yeni program kayıtlı kalır.
 
 Elektrik kesintisinden sonra kendiliğinden dönüş kart yardımcısına (OTCenterCard) dayanır; o kurulu değilse kurulum dosyasını yeniden çalıştırmak gerekir. Veri klasörü o sırada yerinde değilse (örneğin diski takılı değilse) programlar değiştirilmez; bekçi 20 dakika boyunca, sonra da bilgisayarın her açılışında yeniden dener. Bu komutları bilmeyen çok eski bir kurulum hiç güncellenmez: kurulum dosyası önce onun kaldırılmasını ister, veriler kalır.
 
