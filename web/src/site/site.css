@@ -1,0 +1,616 @@
+/*
+ * The project's page. It uses the colours and the stage of the program; here is only what
+ * the program has no need for.
+ */
+html {
+  scroll-padding-top: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+/* The page itself scrolls, unlike the program. */
+.site {
+  min-height: 100%;
+  overflow-x: clip;
+  font-size: 15px;
+}
+.site-skip {
+  position: absolute;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+.site-skip:focus {
+  translate: 0 0;
+}
+
+/* The mounting plate of a cabinet: rows of punched holes, brighter where the light falls. */
+.site-plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 42%, oklch(0 0 0 / 0.42) 1.7px, transparent 2.1px),
+    radial-gradient(circle at 50% 58%, oklch(1 0 0 / 0.1) 1.7px, transparent 2.1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(transparent, black 30%, black 86%, transparent);
+}
+/* Rails and ducts run on beyond the edge of the text, as in a real cabinet. */
+.site-bleed {
+  right: -100vw;
+  left: -100vw;
+}
+.din-rail.site-bleed {
+  box-shadow: 0 7px 9px -3px oklch(0 0 0 / 0.5);
+}
+/* A wire duct: slots for the cables above, the lid with the names below. */
+.site-duct {
+  background:
+    linear-gradient(oklch(1 0 0 / 0.1), transparent 1px) 0 11px / 100% 100% no-repeat,
+    linear-gradient(oklch(0.385 0.02 234), oklch(0.335 0.02 235)) 0 11px / 100% 100% no-repeat,
+    repeating-linear-gradient(90deg, oklch(0.4 0.02 234) 0 9px, transparent 9px 14px) 0 0 / 100% 12px no-repeat;
+  filter: drop-shadow(0 9px 9px oklch(0 0 0 / 0.4));
+}
+.site-tag {
+  transition: background-color 160ms ease;
+}
+.site-tag:hover {
+  background: oklch(1 0 0 / 0.12);
+}
+.site-tag-loose {
+  background: oklch(0.335 0.02 235);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.1),
+    0 6px 10px -4px oklch(0 0 0 / 0.5);
+}
+.site-tag-loose:hover {
+  background: oklch(0.42 0.02 235);
+}
+.site-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% + 150px);
+  height: calc(100% + 130px);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, currentColor 42%, transparent), transparent);
+}
+
+.site-cable {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.site-cable path,
+.site-cable-edge,
+.site-cable-coat,
+.site-cable-shine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.site-cable-grip {
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+}
+.site-cable-edge {
+  stroke: oklch(0.13 0.015 238 / 0.85);
+  stroke-width: 7.4;
+}
+.site-cable-coat {
+  stroke: oklch(0.62 0.022 232);
+  stroke-width: 5.4;
+}
+.site-cable-shine {
+  stroke: oklch(1 0 0 / 0.28);
+  stroke-width: 1.1;
+}
+.site-cable:hover .site-cable-coat {
+  stroke: oklch(0.82 0.02 228);
+}
+.site-cable path,
+.site-cable .site-plug {
+  transition:
+    d 520ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    stroke 160ms ease,
+    transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-plug path {
+  fill: revert-layer;
+}
+/* An answer on its way: seen through the slots of the duct. */
+.site-pulse {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: oklch(0.95 0.03 165);
+  box-shadow: 0 0 10px 3px oklch(0.85 0.09 165 / 0.7);
+  pointer-events: none;
+  offset-rotate: 0deg;
+  offset-anchor: center;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-pulse {
+    animation: site-pulse 1700ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+  }
+  .site-line {
+    animation: toast-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .panel-flow {
+    animation: panel-flow 700ms linear infinite;
+  }
+}
+@keyframes site-pulse {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes panel-flow {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+.panel-key {
+  cursor: pointer;
+}
+.panel-key:active {
+  filter: brightness(0.82);
+}
+
+/* The plan to play with */
+.site-placed {
+  translate: -50% -50%;
+  cursor: grab;
+  filter: drop-shadow(0 5px 5px oklch(0 0 0 / 0.28));
+}
+.site-placed:active {
+  cursor: grabbing;
+  filter: drop-shadow(0 14px 12px oklch(0 0 0 / 0.32));
+}
+.site-placed-name {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--panel) 82%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* On a phone the names would cover each other; the chosen one is named below the plan anyway. */
+@media (width < 40rem) {
+  .site-placed-name {
+    display: none;
+  }
+}
+
+/* The way of a program: engineer, PLC, OTCenter */
+.site-lift {
+  filter: drop-shadow(0 16px 16px oklch(0 0 0 / 0.28));
+}
+.site-lane {
+  width: 2px;
+  height: 28px;
+  background: var(--line-strong);
+}
+/* Two wires leave the PLC for the surfaces beside it. */
+.site-arm {
+  position: absolute;
+  top: 18%;
+  bottom: 24%;
+  right: -40px;
+  left: 78px;
+  z-index: -1;
+  border: solid var(--line-strong);
+  border-width: 3px 0 3px 3px;
+  border-radius: 14px 0 0 14px;
+}
+.site-version {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 18px;
+}
+.site-version > svg {
+  z-index: 1;
+  margin-top: 3px;
+}
+.site-version:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.hatched-quiet {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 9px,
+    color-mix(in oklab, var(--line) 55%, transparent) 9px 10px
+  );
+}
+.site-switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  flex-shrink: 0;
+  appearance: none;
+  border-radius: 999px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.site-switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--panel);
+  transition: translate 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-switch:checked {
+  background: var(--ink);
+}
+.site-switch:checked::before {
+  translate: 16px 0;
+}
+
+/* Touches on a panel that is only watched stop here. */
+.site-held {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  translate: -50% -50%;
+  border: 3px solid oklch(0.2 0.02 235);
+  border-radius: 50%;
+  background:
+    linear-gradient(45deg, transparent 46%, oklch(0.2 0.02 235) 46% 54%, transparent 54%), oklch(1 0 0 / 0.72);
+  pointer-events: none;
+}
+.site-control::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  pointer-events: none;
+  transition: border-color 220ms ease;
+}
+.site-control[data-control="true"]::after {
+  border-color: var(--warn);
+}
+.ladder [data-tag] {
+  cursor: inherit;
+}
+
+/* The bench of the small devices, their lines and the broker */
+.site-bench {
+  position: relative;
+  border-bottom: 2px solid var(--line-strong);
+}
+.site-stands {
+  margin-bottom: -5px;
+  filter: drop-shadow(0 7px 6px oklch(0 0 0 / 0.24));
+  transition: translate 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+button:hover > .site-bench > .site-stands {
+  translate: 0 -5px;
+}
+.site-lines {
+  display: grid;
+  grid-template-columns: 0.87fr 0.87fr 0.87fr 0.95fr 1.25fr 2fr;
+}
+.site-way {
+  position: relative;
+  display: grid;
+  width: 100%;
+  flex: 0 0 132px;
+  margin-top: 6px;
+  place-items: center;
+  --way: linear-gradient(var(--line-strong), var(--line-strong));
+  background: var(--way) center / 2px 100% no-repeat;
+}
+.site-way[data-short="true"] {
+  flex-basis: 68px;
+  margin-bottom: 64px;
+}
+.site-way-name {
+  z-index: 1;
+  padding: 3px 9px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.site-way > i {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+/* Three lines meet at the broker and go on as one. */
+.site-broker {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% * 0.435 / 6.81);
+  width: calc(100% * 1.74 / 6.81);
+  display: grid;
+  height: 64px;
+  align-items: end;
+  justify-items: center;
+  border-top: 2px solid var(--line-strong);
+}
+.site-broker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--line-strong), var(--line-strong)) center / 2px 100% no-repeat;
+}
+.site-broker > span {
+  position: relative;
+  padding: 3px 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-way > i {
+    animation: site-way 620ms cubic-bezier(0.5, 0, 0.6, 1);
+  }
+}
+@keyframes site-way {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+/* The desk with the computer and its second copy */
+.site-desk {
+  border-bottom: 3px solid var(--line-strong);
+}
+.site-broken {
+  rotate: -2.4deg;
+  transform-origin: 38% 100%;
+  filter: saturate(0.4);
+}
+.site-desk > div {
+  transition: rotate 320ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.site-returns {
+  opacity: 0;
+  scale: 0.6;
+  transform-origin: 50% 100%;
+}
+.site-returns.is-there {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 180ms ease,
+    scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-copyway {
+  position: relative;
+  height: 6px;
+  flex: 1;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+.site-copyway[data-way] {
+  background:
+    linear-gradient(90deg, transparent 0 62%, var(--accent) 62% 100%) 0 0 / 34px 100%,
+    var(--line-strong);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-copyway[data-way] {
+    animation: site-copyway 700ms linear infinite;
+  }
+  .site-copyway[data-way="in"] {
+    animation-direction: reverse;
+  }
+}
+@keyframes site-copyway {
+  to {
+    background-position-x: 34px, 0;
+  }
+}
+
+/* The window of the demo */
+.site-window {
+  overflow: hidden;
+  border-radius: 14px;
+  background: oklch(0.33 0.02 235);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.14),
+    0 0 0 1px oklch(0 0 0 / 0.5),
+    0 40px 60px -20px oklch(0 0 0 / 0.6);
+}
+
+/* The makers: outlines of their devices, in the own colour of the maker when one looks at it */
+.site-maker {
+  --own: var(--ink);
+}
+.site-mark {
+  color: var(--ink-2);
+  transition: color 160ms ease;
+}
+/* A mark that is the name itself stands in for the name. */
+.site-word {
+  color: var(--ink);
+}
+.site-city {
+  cursor: pointer;
+}
+.site-ground {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+.site-maker:hover .site-mark,
+.site-maker:focus-within .site-mark {
+  color: var(--own);
+}
+.site-pick {
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* The comparison */
+.site-answers {
+  --under: var(--panel);
+}
+.site-matrix {
+  --name: clamp(128px, 24vw, 300px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.site-matrix table {
+  min-width: 800px;
+  table-layout: fixed;
+}
+.site-matrix th,
+.site-matrix td {
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  text-align: center;
+}
+.site-matrix thead th {
+  padding: 14px 6px 12px;
+  border-bottom-color: var(--line-strong);
+  vertical-align: top;
+}
+.site-matrix tr > :first-child {
+  position: sticky;
+  z-index: 2;
+  left: 0;
+  width: var(--name);
+  padding: 7px 14px 7px 0;
+  line-height: 1.25;
+  background: var(--panel);
+  text-align: left;
+  font-weight: 500;
+}
+.site-matrix td button {
+  display: grid;
+  width: 100%;
+  height: 46px;
+  place-items: center;
+  color: var(--ink-2);
+}
+.site-matrix td button[data-here="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  border-radius: 8px;
+}
+.site-matrix .is-at > * {
+  background: color-mix(in oklab, var(--ink) 5%, var(--panel));
+}
+.site-matrix .is-ours {
+  --under: var(--ink);
+  background: var(--ink);
+  color: var(--panel);
+}
+.site-matrix thead .is-ours {
+  border-radius: 14px 14px 0 0;
+}
+.site-matrix thead .is-ours span {
+  color: var(--panel);
+}
+.site-matrix tbody .is-ours {
+  border-bottom-color: color-mix(in oklab, var(--panel) 16%, var(--ink));
+}
+.site-matrix tbody .is-ours button {
+  color: var(--panel);
+}
+.site-matrix tbody .is-at .is-ours {
+  background: color-mix(in oklab, var(--panel) 14%, var(--ink));
+}
+.site-matrix tbody tr:last-child .is-ours {
+  border-radius: 0 0 14px 14px;
+}
+.site-reason {
+  --under: oklch(0.2 0.018 236);
+  z-index: 3;
+  bottom: 12px;
+  display: flex;
+  min-height: 76px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--under);
+  color: var(--ink);
+  box-shadow: 0 14px 28px -12px oklch(0 0 0 / 0.45);
+}
+[data-theme="dark"] .site-reason {
+  --under: oklch(0.32 0.02 235);
+}
+.site-reason[data-open="true"] {
+  position: sticky;
+}
+
+/* One socket for every ability; filled when it was tried that far */
+.site-sockets {
+  display: flex;
+  gap: 1.5px;
+}
+.site-sockets i {
+  height: 22px;
+  flex: 1;
+  border-radius: 1.5px;
+  background: color-mix(in oklab, var(--ink) 9%, var(--sheet));
+}
+.site-sockets i[data-on="true"] {
+  background: var(--ink-2);
+}
+@media (width >= 40rem) {
+  .site-sockets {
+    gap: 2px;
+  }
+}

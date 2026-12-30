@@ -4,6 +4,9 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@xyflow/react/dist/base.css";
 
+/* Also found when the build starts in another folder, as it does for the pages of the project. */
+@source ".";
+
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*

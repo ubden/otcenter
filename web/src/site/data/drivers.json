@@ -1,0 +1,1160 @@
+[
+  {
+    "id": "s7",
+    "name": "Siemens S7 (ISO-on-TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "",
+          "en": ""
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Proses görüntüsü okunur. S7-1200 ve S7-1500'de CPU ayarlarından PUT/GET erişimine izin verilmelidir.",
+          "en": "Reads the process image. On S7-1200 and S7-1500 the CPU settings must permit PUT/GET access."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Derlenmiş bloklar okunur. CPU sembol ve yorum saklamadığı için bunlar yedekte olmaz.",
+          "en": "Reads compiled blocks. The CPU stores no symbols or comments, so the backup has none."
+        }
+      }
+    ]
+  },
+  {
+    "id": "siemens-web",
+    "name": "Siemens Web API",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Tip V4.0'dan, seri numarası ve yazılım sürümü V4.1'den itibaren okunur. Eski sürümler ve ilk nesil S7-1200 kimlik bilgisi vermez.",
+          "en": "Type from V4.0 on, serial number and firmware from V4.1 on. Older versions and the first S7-1200 generation give no identification."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "CPU'da web sunucusu açık olmalı ve hesabın read_diagnostics yetkisi bulunmalı. S7-1500'de V2.9'dan itibaren; alarmlar V3.1'den itibaren. S7-1200'ün ilk neslinde yalnızca erişilebilirlik görülür.",
+          "en": "Needs the web server switched on in the CPU and an account with the right read_diagnostics. S7-1500 from V2.9 on, alarms from V3.1 on. The first S7-1200 generation only shows that it is reachable."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Program bloklarının ve metin listelerinin TIA Portal'daki sağlaması, V4.2'den itibaren. F-CPU'da güvenlik programının imzası da okunur. Donanım yapılandırmasındaki değişiklik görünmez.",
+          "en": "Checksums of blocks and text lists as in TIA Portal, from V4.2 on, and on F-CPUs the signature of the safety program. Changes of the hardware configuration are not seen."
+        }
+      },
+      {
+        "function": "image",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": true,
+        "note": {
+          "tr": "CPU'nun tam yedeği; düzenlenebilir proje değildir. backup_plc yetkisi ister. CPU'yu STOP'a siz alırsınız; yedek sürerken RUN'a geçemez. S7-1500 V3.0, S7-1200 G2 V4.1 ve sonrası; R/H sistemleri desteklenmez.",
+          "en": "Complete backup of the CPU, not an editable project. Needs the right backup_plc. You put the CPU into STOP yourself; it cannot go to RUN during the backup. S7-1500 from V3.0, S7-1200 G2 from V4.1; no R/H systems."
+        }
+      }
+    ]
+  },
+  {
+    "id": "slmp",
+    "name": "Mitsubishi MELSEC (SLMP 3E)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Q ve L serisinin CPU üzerindeki portu model adını vermez. Seri numarası okunamaz.",
+          "en": "The built-in port of Q and L CPUs does not tell the model. The serial number cannot be read."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Kaydedilen hata, PLC'de silinene kadar görünür. iQ-R ve L serisinde RUN/STOP bilgisinin yeri üretici belgesinden doğrulanmadı.",
+          "en": "A recorded error stays until it is cleared in the PLC. For iQ-R and L no manufacturer document has confirmed where RUN/STOP is stored."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Dosyaların adı, boyu ve tarihi karşılaştırılır; ipucudur, kanıt değildir. iQ-R ile Ethernet modülüne bağlı Q ve L içindir. FX5 ve CPU üzerindeki Q/L portu dosya listesi vermez.",
+          "en": "Compares name, size and date of the files: a hint, not proof. For iQ-R, and for Q and L behind an Ethernet module. FX5 and the built-in port of Q and L give no file list."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Programın gördüğü değer okunur: girişler X, çıkışlar Y. Q, L ve iQ-R'de sayım onaltılıktır (XF'den sonra X10), FX5'te sekizlidir (X7'den sonra X10).",
+          "en": "Reads the values the program sees: inputs are X, outputs are Y. Q, L and iQ-R count in hexadecimal (X10 follows XF), FX5 counts in octal (X10 follows X7)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fins",
+    "name": "Omron FINS",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Seri numarası FINS ile okunamaz.",
+          "en": "FINS does not give a serial number."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "NJ ve NX yalnızca hata olup olmadığını bildirir, nedenini bildirmez.",
+          "en": "NJ and NX only report that there is an error, not which one."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "CPU'daki son değişiklik tarihine bakılır. Tarihler CS1-H, CJ1-H, CJ1M ve CS1D için belgeli; CP1L, CP1H, CJ2 ve CJ3M'de doğrulanmadı. Diğer modellerde okunmaz.",
+          "en": "Looks at the date of the last change in the CPU. The dates are documented for CS1-H, CJ1-H, CJ1M and CS1D, and not confirmed for CP1L, CP1H, CJ2 and CJ3M. Not read on other models."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "CS, CJ, CP1L ve CP1H için. Zorlanmış noktalar da görünür. CS ve CJ'de adresin giriş mi çıkış mı olduğu okunamaz. Analog değerler gösterilmez.",
+          "en": "For CS, CJ, CP1L and CP1H. Forced points are shown. On CS and CJ the address does not tell inputs from outputs. Analog values are not shown."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "CS, CJ, CP1L ve CP1H için. Program CPU'daki haliyle okunur; CX-Programmer projesi değildir, semboller ve açıklamalar yoktur. Okuma koruması varsa yedek alınmaz.",
+          "en": "For CS, CJ, CP1L and CP1H. Reads the program as stored in the CPU; it is not a CX-Programmer project and has no symbols or comments. No backup is made if read protection is set."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fatek",
+    "name": "FATEK FBs, B1, M",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Model adı yalnızca FBs için verilir, B1 ve M serisinin model kodu olduğu gibi gösterilir. Seri numarası okunamaz.",
+          "en": "Only an FBs gets a model name; the model code of B1 and M is shown as it is. The serial number cannot be read."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "FBs ve B1'e Ethernet kartı veya modülü takılı ve sunucu kipinde olmalıdır. B1'in FBs ile aynı bilgileri verdiği belgelerden doğrulanmadı. M serisinde dış çıkışların kapatılmış olduğu (M9121) görünmez.",
+          "en": "FBs and B1 need an Ethernet board or module in server mode. No document confirms that a B1 gives the same information as an FBs. On the M series, disabled external outputs (M9121) do not show."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Girişler X, çıkışlar Y'dir; sayım onluktur (X9'dan sonra X10). Genişleme modülünün üstündeki numara yalnızca sırayı gösterir, gerçek adres önceki birimlerin noktalarından sonra başlar.",
+          "en": "Inputs are X, outputs are Y, counted in decimal (X10 follows X9). The numbers printed on an expansion module only give the order; its real addresses start after the points of the units before it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "xgt",
+    "name": "LS ELECTRIC XGT (FEnet)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Model yalnızca XGK-CPUH ve XGK-CPUS için kesindir; öbürlerinde CPU kodu gösterilir. Seri numarası okunamaz.",
+          "en": "The model is certain only for XGK-CPUH and XGK-CPUS; for others the CPU code is shown. The serial number cannot be read."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "XBC ve XBM pil durumunu bildirmez. PLC kendini seçilen aileden farklı tanıtıyorsa yalnızca çalışma durumu gösterilir.",
+          "en": "XBC and XBM do not report their battery. If the PLC calls itself something else than the chosen family, only the operating mode is shown."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sistem geçmişi sayacına bakılır. Sayaç program değişmeden de artabilir; ipucudur, kanıt değildir. XGI ve XGR'de sayacın yeri belgeli değildir; PLC'nin verdiği bilgiler birbirini tutmazsa kullanılmaz.",
+          "en": "Looks at the counter of the system history. It can move without a change of the program: a hint, not proof. On XGI and XGR the place of the counter is not documented; it is not used if the data of the PLC is inconsistent."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "XGK ve XGB'de P0000F gibi (sözcük onluk, bit onaltılık), XGI, XGR ve XEC'te %IX0.0.0 gibi (taban, yuva, nokta) yazılır. P adresinin giriş mi çıkış mı olduğu okunamaz. Zorlanmış çıkışta programın değeri görünür, klemensteki değer farklı olabilir. %IX ve %QX için kullanılan istek belgelerde açıkça yazmaz, çıkarımdır.",
+          "en": "Written like P0000F on XGK and XGB (word decimal, bit hexadecimal) and like %IX0.0.0 on XGI, XGR and XEC (base, slot, point). A P address does not tell inputs from outputs. For a forced output the value of the program is shown; the terminal can differ. The request used for %IX and %QX is not spelled out in the manuals; it is deduced."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cip",
+    "name": "Rockwell EtherNet/IP (CIP, PCCC)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Başka markaların EtherNet/IP cihazları da tanınır.",
+          "en": "EtherNet/IP devices of other makers are recognised as well."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Logix ana hatanın kodunu vermez. Micro800'de RUN/PROGRAM bilgisi yalnızca bir Micro850'de görülmüştür. SLC 5/05 ve MicroLogix'in bağlantısız sorulara yanıt verdiği henüz gerçek cihazda görülmedi; 1400 dışındaki MicroLogix'lerin durum bitleri de üretici belgesinden doğrulanmadı. Panellerde ve başka cihazlarda yalnızca hata bildirilir.",
+          "en": "Logix does not give the code of a major fault. On Micro800, RUN/PROGRAM has only been seen on one Micro850. That SLC 5/05 and MicroLogix answer questions without a connection has not been seen on a real device yet; for MicroLogix other than the 1400 the status bits are not confirmed by a manufacturer document either. For panels and other devices only faults are reported."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Logix'te etiket ve veri tipi değişiklikleri görülür; yalnızca mantıktaki değişiklik için AuditValue etiketi gerekir. SLC 500 ve MicroLogix'te kesin sonuç için programda RPC komutu gerekir, yoksa program kimliği izlenir. PLC-5'te program sağlama toplamı okunur; gerçek cihazda doğrulanana dek ipucu sayılır. Micro800'de ve panellerde yoktur.",
+          "en": "On Logix, changes of tags and data types are seen; a change of the logic alone needs the AuditValue tag. On SLC 500 and MicroLogix a certain result needs the instruction RPC in the program, otherwise the program ID is watched. On PLC-5 the program checksum is read; it counts as a hint until confirmed on a real device. Not available on Micro800 and panels."
+        }
+      }
+    ]
+  },
+  {
+    "id": "umas",
+    "name": "Schneider Modicon (UMAS)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "documented",
+        "requires_stop": false,
+        "note": {
+          "tr": "M340'ta model, sürüm, proje adı ve hafıza kartı okunur. M580 ve Premium'un yanıtı doğrulanmadığı için çözülmez, olduğu gibi saklanır. Seri numarası okunamaz.",
+          "en": "Reads model, version, project name and memory card of an M340. The answer of an M580 or Premium is kept as it is and not interpreted, because its layout is not confirmed. The serial number cannot be read."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "documented",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca PLC'nin yanıt verip vermediği görülür. RUN/STOP bilgisinin yeri doğrulanmadı; hata listesi ve pil durumu okunamaz.",
+          "en": "Only shows whether the PLC answers. The place of RUN/STOP is not confirmed; errors and battery cannot be read."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca M340. İki durum bloğu ile projenin adı, sürümü ve tarihleri karşılaştırılır. Değişmemeleri programın aynı kaldığını kanıtlamaz.",
+          "en": "M340 only. Compares two status blocks and the name, version and dates of the project. If they stay the same, that does not prove that the program did."
+        }
+      }
+    ]
+  },
+  {
+    "id": "schneider-ftp",
+    "name": "Schneider M241, M251, M262 (FTPS)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca karşılama metni ve M241/M251'in Version.ini dosyası okunur; model ve seri numarası FTP ile alınamaz. Kontrolcüde ilk kullanıcı oluşturulmadan giriş yapılamaz. Yalnızca FTP için VIEW hakkı olan ayrı bir hesap yeterlidir.",
+          "en": "Reads only the greeting and the file Version.ini of M241 and M251; FTP gives neither model nor serial number. Nobody can sign in before the first user is created in the controller. An account of its own with only the right VIEW for FTP is enough."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca dosya sunucusunun yanıt verdiğini ve çökme kaydı olup olmadığını gösterir. RUN/STOP ve arızalar için Modbus sürücüsünü kullanın.",
+          "en": "Only shows that the file server answers and whether there are crash records. Use the Modbus driver for RUN/STOP and faults."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "/usr/App içindeki dosyaların adı, boyu, tarihi ve Application.crc içeriği karşılaştırılır. Açılış uygulamasına kaydedilmeyen çevrimiçi değişiklik görünmez.",
+          "en": "Compares name, size and date of the files in /usr/App and the content of Application.crc. An online change that was not saved to the boot application is not seen."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Derlenmiş açılış uygulaması, ayarlar, reçeteler ve günlükler. Kaynak proje yalnızca cihaza konmuşsa alınır. Bağlantı, kontrolcünün dört FTP yerinden birini kullanır; hepsi doluysa boşta duran bir oturumu kapatabilir. M262 dosya yolları yeni yazılımlarda doğrulanmadı.",
+          "en": "The compiled boot application, settings, recipes and logs. The source project is only read if somebody stored it in the device. A connection takes one of four FTP places; if all are taken, the controller may close an idle session. The file paths are not confirmed for new M262 firmware."
+        }
+      }
+    ]
+  },
+  {
+    "id": "omron-ftp",
+    "name": "Omron NJ, NX (FTP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "CPU modeli sunucunun karşılama metninden okunur. Seri numarası ve sürüm alınamaz.",
+          "en": "The CPU model comes from the greeting of the server. Serial number and version are not given."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. FTP sunucusu PLC ayarlarında açık olmalıdır. Sunucu şifreleme bilmez; ad ve parola ağda okunabilir.",
+          "en": "Only shows that the file server answers. The FTP server has to be switched on in the PLC settings. It knows no encryption, so name and password can be read on the network."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "SD karttaki yedek dosyalarının boyu ve tarihi. Yeni yedek alındığını gösterir, program değişikliğini göstermez.",
+          "en": "Size and date of the backup files on the SD card. Shows that a new backup was made, not that the program changed."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca SD kartta hazır duran yedeği alır; yedeği kendisi başlatmaz. Yedek düzenlenebilir proje değildir ve eski olabilir. Dosyanın tamamlandığından emin olmak için bir dakika beklenir.",
+          "en": "Only takes the backup that already lies on the SD card and never starts one. It is not an editable project and may be old. The driver waits a minute to be sure that the file is complete."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hmi-ftp",
+    "name": "GOT2000, Weintek, DOP-100 (FTP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca GOT2000 kendini tanıtır, o da tam modelini söylemez. Diğerlerinde karşılama metni gösterilir.",
+          "en": "Only a GOT2000 names itself, and not its exact model. For the others the greeting is shown."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca dosya sunucusunun yanıt verdiğini gösterir. Bağlantı kısa süre bir FTP yerini kullanır; bazı GOT modellerinde tek yer vardır. Şifreleme yoktur; ad ve parola ağda okunabilir.",
+          "en": "Only shows that the file server answers. A connection briefly takes one FTP place; some GOT models have only one. There is no encryption, so name and password can be read on the network."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "none",
+        "evidence": "documented",
+        "requires_stop": false,
+        "note": {
+          "tr": "Panel projesi FTP ile alınamaz. Sürücü yalnızca alarm, geçmiş, reçete ve resim dosyalarını okur.",
+          "en": "FTP does not give the project of the panel. The driver only reads alarm, history, recipe and picture files."
+        }
+      }
+    ]
+  },
+  {
+    "id": "modbus",
+    "name": "Modbus TCP",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Cihaz 43/14 fonksiyonunu destekliyorsa",
+          "en": "If the device supports function 43/14"
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca erişilebilirlik. Modbus'ta ortak bir RUN/STOP bilgisi yoktur.",
+          "en": "Reachability only. Modbus has no common RUN/STOP status."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Hangi adresin hangi klemense karşılık geldiği cihazın kılavuzunda yazar.",
+          "en": "The manual of the device says which address belongs to which terminal."
+        }
+      }
+    ]
+  },
+  {
+    "id": "schneider-m2x1",
+    "name": "Schneider M241, M251, M262 (Modbus TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Seri numarası ve cihaz adı yalnızca bayt sırası sürüm bilgisiyle doğrulanabiliyorsa gösterilir.",
+          "en": "Serial number and device name are only shown if the version proves the order of the bytes."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Cihazın güvenlik ayarlarında Modbus sunucusu açık olmalıdır. Cihaz en çok 8 bağlantı kabul eder; doluysa yeni bağlantı bir SCADA bağlantısını düşürebilir.",
+          "en": "The Modbus server must be enabled in the security settings of the device. It accepts 8 connections; when all are taken, a new one may end that of a SCADA system."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Uygulama imzası izlenir. Aynı programın yeniden derlenmesi de imzayı değiştirebilir.",
+          "en": "Watches the application signature. Compiling the same program again may change it too."
+        }
+      }
+    ]
+  },
+  {
+    "id": "schneider-m221",
+    "name": "Schneider M221 (Modbus TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Cihaz 43/14 fonksiyonunu yanıtlarsa. Kılavuz bu fonksiyonu yalnızca seri hat için sayar.",
+          "en": "If the device answers function 43/14, which the manual lists for the serial line only."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Projede Modbus sunucusu açılmalıdır, fabrika ayarında kapalıdır. Hatanın ayrıntısı okunamaz. Cihaz en çok 8 bağlantı kabul eder; dokuzuncusu en eskisini kapatır.",
+          "en": "The Modbus server must be enabled in the project; it is off by default. Details of an error cannot be read. The device accepts 8 connections; a ninth ends the oldest."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Üreticinin sağlama değeri izlenir; program ya da ayar değişince değişir.",
+          "en": "Watches the checksum of the vendor, which changes with the program or its settings."
+        }
+      }
+    ]
+  },
+  {
+    "id": "delta-dvp",
+    "name": "Delta DVP (Modbus TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Cihaz modelini ve seri numarasını bildirmez. EH3 ve SV2 desteklenmez.",
+          "en": "The device does not tell its model or serial number. EH3 and SV2 are not supported."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ethernet'i olmayan modellerde EN01 modülü ya da RS-485 ağ geçidi gerekir.",
+          "en": "Models without Ethernet need an EN01 module or an RS-485 gateway."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Program belleğinin toplamı izlenir; yalnızca komutların yeri değişmişse fark edilmeyebilir.",
+          "en": "Watches the sum of the program memory; it may miss instructions that only changed places."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Girişler X, çıkışlar Y'dir; sayım sekizliktir (X7'den sonra X10).",
+          "en": "Inputs are X, outputs are Y, counted in octal (X10 follows X7)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "weintek",
+    "name": "Weintek HMI (Modbus TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Projede Ethernet arayüzlü bir MODBUS Server olmalı, TCP/IP Gateway kapalı olmalıdır.",
+          "en": "The project needs a MODBUS Server on Ethernet, with the TCP/IP gateway turned off."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "İşlemci yükü ve boş bellek okunur. Port yazılmazsa önce 8000, bağlantı kurulamazsa 502 denenir.",
+          "en": "Reads processor load and free memory. Without a port, 8000 is tried, and 502 if that gives no connection."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Proje boyutu ile derleme günü izlenir; aynı gün aynı boyutta derlenen proje fark edilmez.",
+          "en": "Watches size and compile date of the project; the same size on the same day goes unnoticed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fatek-fbs",
+    "name": "FATEK FBs (Modbus TCP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ethernet kartının protokolü Modbus/TCP olmalıdır. Kart FATEK protokolündeyse öbür FATEK sürücüsünü seçin.",
+          "en": "The Ethernet board must be set to Modbus/TCP. If it uses the FATEK protocol, choose the other FATEK driver."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Kullanıcı Modbus adres haritasını değiştirmişse yalnızca erişilebilirlik gösterilir.",
+          "en": "If the user has changed the Modbus address map, only reachability is shown."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Girişler X, çıkışlar Y'dir; sayım onluktur (X9'dan sonra X10).",
+          "en": "Inputs are X, outputs are Y, counted in decimal (X10 follows X9)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "otc-node",
+    "name": "ESP + OTCenter (MQTT)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yonga, MAC adresi, proje ve program sürümü",
+          "en": "Chip, MAC address, project and program version"
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yeniden başlama nedeni, bellek, Wi-Fi sinyali ve programın durumu; kart dakikada bir bildirir",
+          "en": "Reason of the last start, memory, Wi-Fi signal and state of the program; the board reports once a minute"
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Çalışan programın SHA-256 değeri; her yeni derlemede değişir",
+          "en": "SHA-256 of the running program; it changes with every new build"
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Kartın kendi bildirdiği pinler; bakan biri oldukça her saniye yenilenir",
+          "en": "The pins as the board reports them, renewed every second while somebody looks"
+        }
+      },
+      {
+        "function": "program_write",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "OTCenter kütüphanesiyle derlenen program geçmişten ağ üzerinden yüklenir. ESP32 yeni programı onaylayamazsa eskisine döner, ESP8266 dönemez. Kart önceden kabloyla hazırlanmalıdır.",
+          "en": "A program built with the OTCenter library is loaded from the history over the network. An ESP32 goes back to the old one if it cannot confirm the new one, an ESP8266 cannot. The board has to be prepared by cable before."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tasmota-mqtt",
+    "name": "Tasmota (MQTT)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ad, yonga, MAC adresi ve Tasmota sürümü",
+          "en": "Name, chip, MAC address and version of Tasmota"
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yeniden başlama nedeni, çökme kaydı, bellek ve Wi-Fi sinyali",
+          "en": "Reason of the last start, crash record, memory and Wi-Fi signal"
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Pinlerin işlevi ve seviyesi. Adında _i olan işlevlerde 0 açık demektir.",
+          "en": "Function and level of the pins. Where the function ends in _i, 0 means on."
+        }
+      }
+    ]
+  },
+  {
+    "id": "zigbee2mqtt",
+    "name": "Zigbee2MQTT",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sürüm, Zigbee çubuğunun türü, yazılımı ve adresi",
+          "en": "Version, and kind, firmware and address of the Zigbee stick"
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Çalışıp çalışmadığı, eşleştirmeye açık kalması, yarım kalan tanımalar ve bekleyen yeniden başlatma. Ulaşılamayan cihazlar yalnızca Zigbee2MQTT'de erişilebilirlik (availability) açıksa görünür.",
+          "en": "Whether it runs, a network left open for pairing, unfinished interviews and a pending restart. Unreachable devices only show if availability is turned on in Zigbee2MQTT."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sürüm, ayarlar ve cihaz listesi. Değişen parola ya da anahtar görünmez.",
+          "en": "Version, settings and device list. A changed password or key does not show."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "data klasörünün ZIP yedeği; önce ayarlardan açılır. Zigbee2MQTT'nin durdurulması gerekmez. Yedekte ağ anahtarı ve parolalar vardır. Çubuğun ağı yalnızca bazı çubuklarda yedeklenir; eksikse sonuçta yazar.",
+          "en": "ZIP copy of the data folder; has to be turned on in the settings first. Zigbee2MQTT need not be stopped. The copy holds the network key and passwords. Only some sticks can save their network; the result says so if it is missing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "zigbee-device",
+    "name": "Zigbee (Zigbee2MQTT)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Üretici, model, IEEE adresi ve Zigbee2MQTT'deki ad",
+          "en": "Maker, model, IEEE address and the name in Zigbee2MQTT"
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Son duyulma, pil, bağlantı kalitesi ve ölçülen değerler. Cihaza ulaşılıp ulaşılamadığı yalnızca Zigbee2MQTT'de erişilebilirlik (availability) açıksa söylenir.",
+          "en": "Last sign of life, battery, link quality and measured values. Whether the device can be reached is only told if availability is turned on in Zigbee2MQTT."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Zigbee2MQTT'nin bildirdiği son durum: sensörler giriş, anahtarlar çıkış olarak. contact için 1 kapalı demektir. Yalnızca izlemek içindir, güvenlik için kullanmayın.",
+          "en": "The last state that Zigbee2MQTT reported: sensors as inputs, switches as outputs. For contact, 1 means closed. For watching only, never for safety."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tasmota",
+    "name": "Tasmota (HTTP)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ad, yonga, MAC adresi ve sürüm. Parola, kartın web parolasıdır; ağdan şifresiz geçer ve 9.3 sürümünden itibaren kullanılabilir. 15.5 veya daha yeni sürümle kurulan kartlar yalnızca SetOption128 1 komutu verilmişse yanıt verir.",
+          "en": "Name, chip, MAC address and version. The password is the web password of the board; it crosses the network unencrypted and can be used from version 9.3 on. Boards set up with version 15.5 or newer answer only after the command SetOption128 1."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Eksik web parolası, yeniden başlama nedeni, çökme kaydı, bellek ve Wi-Fi sinyali",
+          "en": "Missing web password, reason of the last start, crash record, memory and Wi-Fi signal"
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Pinlerin işlevi ve seviyesi, 13.3 sürümünden itibaren. Adında _i olan işlevlerde 0 açık demektir.",
+          "en": "Function and level of the pins, from version 13.3 on. Where the function ends in _i, 0 means on."
+        }
+      }
+    ]
+  },
+  {
+    "id": "esphome",
+    "name": "ESPHome",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ad, yonga, MAC adresi ve sürüm. Parola alanına ESPHome ayarındaki şifreleme anahtarı (api: encryption: key:) yazılır, kullanıcı adı boş kalır.",
+          "en": "Name, chip, MAC address and version. The password is the encryption key from the ESPHome configuration (api: encryption: key:); the user name stays empty."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Şifresiz bağlantı ve okunamayan sensörler. Wi-Fi sinyali, çalışma süresi ve yeniden başlama nedeni yalnızca programda tanımlıysa görünür.",
+          "en": "Missing encryption and sensors that fail. Wi-Fi signal, uptime and the reason of the last start only show if the program contains them."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "ESPHome sürümü ve derleme zamanı. Aynı program yeniden derlenince de değişir.",
+          "en": "Version of ESPHome and time of the build. Building the same program again changes it too."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sensörlerin, anahtarların ve lambaların durumu. ESPHome GPIO numarası vermez, bu yüzden adres olarak kendi adları görünür.",
+          "en": "State of sensors, switches and lights. ESPHome gives no GPIO numbers, so they appear under their own names."
+        }
+      }
+    ]
+  },
+  {
+    "id": "shelly",
+    "name": "Shelly",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Model, MAC adresi ve sürüm, parola gerekmeden. Kullanıcı adı boşsa admin kullanılır. Birinci nesil cihazlarda (Gen1) parola ağdan şifresiz geçer.",
+          "en": "Model, MAC address and version, without a password. An empty user name means admin. With devices of the first generation (Gen1) the password crosses the network unencrypted."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Eksik parola, MQTT üzerinden yönetime açık olma, aşırı ısınma ve yük, bağlantı ve sürüm",
+          "en": "Missing password, control over MQTT, overheating and overload, connection and version"
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sürüm, ayarlar, betikler ve zamanlamaların özeti",
+          "en": "Digest of version, settings, scripts and schedules"
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Ayarlar, betikler ve zamanlamalar, parolalar olmadan. Gen1 cihazlarda yalnızca ayarlar.",
+          "en": "Settings, scripts and schedules, without passwords. Only the settings of Gen1 devices."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Çıkışlar, girişler ve ölçülen değerler. Shelly GPIO numarası vermez, bu yüzden adres olarak kendi numaraları görünür (switch:0).",
+          "en": "Outputs, inputs and measured values. Shelly gives no GPIO numbers, so its own numbers appear as addresses (switch:0)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "raspberry",
+    "name": "Raspberry Pi / Linux (SSH)",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "SSH ile okunur. SSH, Raspberry Pi OS'ta kapalı gelir; önce cihazda açılmalıdır.",
+          "en": "Read over SSH. SSH is off in Raspberry Pi OS and has to be switched on first."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Besleme ve yavaşlatma durumu yalnızca Raspberry Pi'de ve \"video\" grubundaki hesapla okunur. Hafıza kartının aşınması okunamaz.",
+          "en": "Supply and throttling only on a Raspberry Pi and with an account in the group \"video\". The wear of a storage card cannot be read."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Dosyaların adı, boyutu ve zamanından hesaplanır; içerik değişmeden de değişebilir.",
+          "en": "Made from names, sizes and times of the files; it can move without a changed content."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Açılış klasörü, /etc, seçilen klasörler ve paket listesi; kart imajı değildir. Parola içeren dosyalar adından ve içeriğinden tanınır, alınmaz ve listelenir. Alışılmadık biçimde yazılmış bir parola gözden kaçabilir.",
+          "en": "Boot folder, /etc, chosen folders and package list, no image of the card. Files with passwords are recognised by name and content, left out and listed. A password written in an unusual way can be missed."
+        }
+      },
+      {
+        "function": "io",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Raspberry Pi'de \"pinctrl\" ile, hesap \"gpio\" grubunda olmalı. Seviyeler sorulduğu andaki değerdir; kısa darbeler görünmez.",
+          "en": "On a Raspberry Pi with \"pinctrl\", the account has to be in the group \"gpio\". Levels are those of the moment; short pulses are not seen."
+        }
+      }
+    ]
+  },
+  {
+    "id": "node-red",
+    "name": "Node-RED",
+    "capabilities": [
+      {
+        "function": "identify",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Sürüm, etkin proje ve işletim sistemi. Seri numarası yoktur.",
+          "en": "Version, active project and operating system. There is no serial number."
+        }
+      },
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Herkese açık düzenleyici parola olmadan da bulunur. Diğer denetimler için yalnızca okuma izni olan ayrı bir hesap kullanın.",
+          "en": "An editor that is open to everybody is found without a password. For the other checks use a separate account that may only read."
+        }
+      },
+      {
+        "function": "fingerprint",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Akışların sürüm değeri. Değişen bir parola bunu değiştirmez.",
+          "en": "Revision of the flows. A changed password does not change it."
+        }
+      },
+      {
+        "function": "program_read",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Akışlar ve modül listesi. Parolalar, settings.js ve saklanan değerler yoktur.",
+          "en": "Flows and list of modules. Without passwords, settings.js and saved values."
+        }
+      }
+    ]
+  },
+  {
+    "id": "ping",
+    "name": "Ping",
+    "capabilities": [
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca cihazın ağda yanıt verdiğini gösterir",
+          "en": "Only shows that the device answers on the network"
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcp",
+    "name": "TCP port",
+    "capabilities": [
+      {
+        "function": "health",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Yalnızca portun açık olduğunu gösterir",
+          "en": "Only shows that the port is open"
+        }
+      }
+    ]
+  }
+]

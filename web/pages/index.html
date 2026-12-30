@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#1b2a33" />
+    <title>OTCenter: PLC, panel ve IoT cihazlarını yedekleyen açık kaynak merkez</title>
+    <meta name="description" content="PLC, HMI ve IoT cihazlarınızı tek yerden görün, yedekleyin, yönetin. Kendi bilgisayarınızda çalışır, buluta ihtiyaç duymaz. 1351 modelin her biri için çizim var. Henüz geliştiriliyor." />
+    <link rel="canonical" href="https://ubden.github.io/otcenter/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OTCenter" />
+    <meta property="og:url" content="https://ubden.github.io/otcenter/" />
+    <meta property="og:title" content="OTCenter: PLC, panel ve IoT cihazlarını yedekleyen açık kaynak merkez" />
+    <meta property="og:description" content="PLC, HMI ve IoT cihazlarınızı tek yerden görün, yedekleyin, yönetin. Kendi bilgisayarınızda çalışır, buluta ihtiyaç duymaz. 1351 modelin her biri için çizim var. Henüz geliştiriliyor." />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:image" content="https://ubden.github.io/otcenter/paylasim.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="OTCenter: raydaki PLC, panel ve IoT cihazlarının çizimleri" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OTCenter: PLC, panel ve IoT cihazlarını yedekleyen açık kaynak merkez" />
+    <meta name="twitter:description" content="PLC, HMI ve IoT cihazlarınızı tek yerden görün, yedekleyin, yönetin. Kendi bilgisayarınızda çalışır, buluta ihtiyaç duymaz. 1351 modelin her biri için çizim var. Henüz geliştiriliyor." />
+    <meta name="twitter:image" content="https://ubden.github.io/otcenter/paylasim.png" />
+    <script>
+      // The language and the light that src/prefs.ts will choose, before anything is painted.
+      ;(() => {
+        let known = {}
+        try {
+          known = JSON.parse(localStorage.getItem('otcenter')).state
+        } catch {}
+        const page = document.documentElement
+        page.lang = known.lang || (navigator.language.startsWith('tr') ? 'tr' : 'en')
+        const dark = known.theme === 'dark' || (known.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        page.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <style>
+      /* The words of the first screen are there before the page is drawn, and leave when it is. */
+      #root:empty,
+      #root:not(:empty) + #first,
+      html[lang='tr'] #first [lang='en'],
+      html[lang='en'] #first [lang='tr'] {
+        display: none;
+      }
+      noscript {
+        display: block;
+        max-width: 68ch;
+        padding: 48px 24px;
+        margin: auto;
+        font: 17px/1.55 system-ui, sans-serif;
+      }
+      noscript p {
+        margin: 0 0 1em;
+      }
+      noscript a {
+        text-decoration: underline;
+      }
+    </style>
+    <noscript>
+      <style>
+        #first {
+          min-height: 0 !important;
+          padding-bottom: 48px;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="first" data-theme="dark" class="stage relative min-h-dvh overflow-hidden">
+      <div class="mx-auto w-full max-w-[1480px] px-5 sm:px-8 xl:px-12">
+        <div class="flex h-16 items-center gap-2.5 sm:h-20">
+          <img src="/icon.svg" width="30" height="30" alt="" />
+          <span class="text-[19px] font-semibold tracking-[-0.02em] [font-stretch:108%]">OTCenter</span>
+        </div>
+        <div lang="tr" class="pt-4 sm:pt-3 lg:mr-[360px]">
+          <h1 class="text-[clamp(34px,4.5vw,66px)] leading-[1.02] font-[640] tracking-[-0.034em] [font-stretch:114%] text-balance">PLC, panel ve IoT cihazlarınızı tek yerden görün, yedekleyin, yönetin.</h1>
+          <p class="mt-5 max-w-[80ch] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-ink-2 text-pretty">OTCenter kendi bilgisayarınıza kurulur, buluta ihtiyaç duymaz ve kaynağı açıktır.</p>
+        </div>
+        <div lang="en" class="pt-4 sm:pt-3 lg:mr-[360px]">
+          <h1 class="text-[clamp(34px,4.5vw,66px)] leading-[1.02] font-[640] tracking-[-0.034em] [font-stretch:114%] text-balance">See, back up and manage your PLCs, panels and IoT devices in one place.</h1>
+          <p class="mt-5 max-w-[80ch] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-ink-2 text-pretty">OTCenter runs on your own computer, needs no cloud, and its source is open.</p>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <p>
+        Bu sayfa JavaScript ile çizilir. OTCenter, PLC, HMI ve IoT cihazlarını tek yerden izleyen ve programlarını git
+        geçmişiyle yedekleyen açık kaynak bir sunucudur. Henüz geliştiriliyor: bugüne kadar yalnızca kendi
+        simülatörlerimizle denendi. Aynı bilgiler <a href="https://github.com/ubden/otcenter">GitHub sayfasında</a> da
+        var.
+      </p>
+      <p lang="en">
+        This page is drawn with JavaScript. OTCenter is an open source server that watches PLCs, HMIs and IoT devices in
+        one place and backs up their programs with a git history. It is in development and was tried only with our own
+        simulators. The same information is
+        <a href="https://github.com/ubden/otcenter/blob/main/README.en.md">on GitHub</a>.
+      </p>
+    </noscript>
+    <script type="module" src="./site.ts"></script>
+  </body>
+</html>

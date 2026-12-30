@@ -1,0 +1,1500 @@
+{
+  "siemens.s7-1200.cpu-1214c": {
+    "maker": "Siemens",
+    "family": "SIMATIC S7-1200",
+    "model": {
+      "ports": [{ "kind": "ethernet", "count": 1, "label": "X1 P1" }, { "kind": "sd", "count": 1, "label": "MC" }],
+      "screen": null,
+      "id": "siemens.s7-1200.cpu-1214c",
+      "name": "CPU 1214C",
+      "order_code": "6ES7214-1AG40-0XB0",
+      "size": { "width": 110, "height": 100, "depth": 75, "confirmed": true },
+      "digital_inputs": 14,
+      "digital_outputs": 10,
+      "supply": "24 V DC",
+      "drawing": { "params": { "analogOut": false }, "template": "siemens-s7-1200" },
+      "note": {
+        "tr": "AC/DC/RLY ve DC/DC/RLY tipleri aynı ön yüzdedir.",
+        "en": "AC/DC/RLY and DC/DC/RLY types have the same front."
+      }
+    }
+  },
+  "siemens.s7-1500.cpu-1516-3": {
+    "maker": "Siemens",
+    "family": "SIMATIC S7-1500",
+    "model": {
+      "ports": [
+        { "kind": "ethernet", "count": 2, "label": "X1 P1R / P2R" },
+        { "kind": "ethernet", "count": 1, "label": "X2 P1" },
+        { "kind": "profibus", "count": 1, "label": "X3" },
+        { "kind": "sd", "count": 1, "label": "SMC" }
+      ],
+      "screen": null,
+      "id": "siemens.s7-1500.cpu-1516-3",
+      "name": "CPU 1516-3 PN/DP",
+      "order_code": "6ES7516-3AP03-0AB0",
+      "size": { "width": 70, "height": 147, "depth": 129, "confirmed": true },
+      "supply": "24 V DC",
+      "drawing": {
+        "params": { "leds": ["RUN/STOP", "ERROR", "MAINT"], "display": "large" },
+        "template": "siemens-s7-1500"
+      }
+    }
+  },
+  "siemens.comfort.tp900": {
+    "maker": "Siemens",
+    "family": "Comfort Panels",
+    "model": {
+      "ports": [
+        { "kind": "profibus", "count": 1, "label": "X2" },
+        { "kind": "usb_a", "count": 2, "label": "X61/X62" },
+        { "kind": "ethernet", "count": 2, "label": "X1" },
+        { "kind": "audio", "count": 1, "label": "X90" },
+        { "kind": "usb_mini", "count": 1, "label": "X60" },
+        { "kind": "sd", "count": 2, "label": "" }
+      ],
+      "screen": { "inches": 9, "px_width": 800, "px_height": 480 },
+      "id": "siemens.comfort.tp900",
+      "name": "TP900 Comfort",
+      "order_code": "6AV2124-0JC01-0AX0",
+      "size": { "width": 274, "height": 190, "depth": 63, "confirmed": true },
+      "supply": "24 V DC",
+      "drawing": {
+        "params": { "touch": true, "f_left": 0, "f_right": 0, "f_bottom": 0, "keypad": "none" },
+        "template": "siemens-comfort"
+      }
+    }
+  },
+  "mitsubishi.iq-f.fx5u-32m": {
+    "maker": "Mitsubishi Electric",
+    "family": "MELSEC iQ-F (FX5S, FX5UJ, FX5U, FX5UC)",
+    "model": {
+      "ports": [
+        { "kind": "ethernet", "count": 1, "label": "" },
+        { "kind": "rs485", "count": 1, "label": "" },
+        { "kind": "sd", "count": 1, "label": "" }
+      ],
+      "screen": null,
+      "id": "mitsubishi.iq-f.fx5u-32m",
+      "name": "FX5U-32M",
+      "order_code": "FX5U-32MR/ES",
+      "size": { "width": 150, "height": 90, "depth": 83, "confirmed": true },
+      "digital_inputs": 16,
+      "digital_outputs": 16,
+      "supply": "100-240 V AC",
+      "io": [{ "start": "X0", "count": 16 }, { "start": "Y0", "count": 16 }],
+      "drawing": { "params": { "line": "fx5u" }, "template": "mitsubishi-iq-f" },
+      "note": {
+        "tr": "MR röle, MT transistör çıkışlıdır. DS ve DSS türleri 24 V DC ile beslenir.",
+        "en": "MR has relay, MT transistor outputs. DS and DSS types take 24 V DC."
+      }
+    }
+  },
+  "rockwell.compactlogix-5380.l320er": {
+    "maker": "Rockwell Automation (Allen-Bradley)",
+    "family": "CompactLogix 5380",
+    "model": {
+      "ports": [
+        { "kind": "usb_b", "count": 1, "label": "" },
+        { "kind": "ethernet", "count": 1, "label": "A1" },
+        { "kind": "ethernet", "count": 1, "label": "A2" },
+        { "kind": "sd", "count": 1, "label": "" }
+      ],
+      "screen": null,
+      "id": "rockwell.compactlogix-5380.l320er",
+      "name": "CompactLogix 5380 L320ER",
+      "order_code": "5069-L320ER",
+      "size": { "width": 98.1, "height": 143.97, "depth": 136.81, "confirmed": true },
+      "drawing": {
+        "params": { "text": "L320ER", "leds": ["RUN", "FORCE", "SD", "OK", "NET A1", "LINK A1", "NET A2", "LINK A2"] },
+        "template": "rockwell-compactlogix-5380"
+      },
+      "note": {
+        "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
+        "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+      }
+    }
+  },
+  "schneider.m241.tm241ce24t": {
+    "maker": "Schneider Electric",
+    "family": "Modicon M241",
+    "model": {
+      "ports": [
+        { "kind": "usb_mini", "count": 1, "label": "" },
+        { "kind": "rs485", "count": 1, "label": "SL1" },
+        { "kind": "rs485", "count": 1, "label": "SL2" },
+        { "kind": "ethernet", "count": 1, "label": "ETH" },
+        { "kind": "sd", "count": 1, "label": "SD" }
+      ],
+      "screen": null,
+      "id": "schneider.m241.tm241ce24t",
+      "name": "TM241CE24T",
+      "order_code": "TM241CE24T",
+      "size": { "width": 150, "height": 90, "depth": 95, "confirmed": false },
+      "digital_inputs": 14,
+      "digital_outputs": 10,
+      "supply": "24 V DC",
+      "drawing": { "params": { "io": 24, "cartridges": 1 }, "template": "schneider-m241" },
+      "note": {
+        "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
+        "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+      }
+    }
+  },
+  "weintek.ie.mt8071ie": {
+    "maker": "Weintek",
+    "family": "iE",
+    "model": {
+      "ports": [
+        { "kind": "ethernet", "count": 1, "label": "Ethernet" },
+        { "kind": "usb_a", "count": 1, "label": "USB Host" },
+        { "kind": "rs232", "count": 1, "label": "COM1" },
+        { "kind": "rs485", "count": 2, "label": "COM2/COM3" }
+      ],
+      "screen": { "inches": 7, "px_width": 800, "px_height": 480 },
+      "id": "weintek.ie.mt8071ie",
+      "name": "MT8071iE",
+      "size": { "width": 200.3, "height": 146.3, "depth": 34, "confirmed": true },
+      "supply": "24 VDC",
+      "drawing": { "params": {}, "template": "weintek-ie" },
+      "note": { "tr": "Panel kesimi 192 x 138 mm.", "en": "Panel cutout 192 x 138 mm." }
+    }
+  },
+  "espressif.esp32.devkitc-v4": {
+    "maker": "Espressif",
+    "family": "ESP32",
+    "model": {
+      "ports": [
+        { "kind": "usb_micro", "count": 1, "label": "USB-UART" },
+        { "kind": "expansion", "count": 2, "label": "GPIO" }
+      ],
+      "screen": null,
+      "id": "espressif.esp32.devkitc-v4",
+      "name": "ESP32-DevKitC V4",
+      "order_code": "ESP32-DevKitC-32E",
+      "size": { "width": 27.94, "height": 54.3, "confirmed": false },
+      "chip": "ESP32",
+      "memory": "4 MB flash",
+      "radio": "Wi-Fi 4, Bluetooth 4.2",
+      "supply": "5 V (USB)",
+      "pins": [
+        {
+          "id": "J2",
+          "pins": [
+            { "number": 1, "name": "3V3", "kind": "power", "x": 1.28, "y": 7.32 },
+            { "number": 2, "name": "EN", "kind": "control", "x": 1.28, "y": 9.86 },
+            {
+              "number": 3,
+              "name": "VP",
+              "kind": "signal",
+              "address": "GPIO36",
+              "functions": ["ADC1_CH0", "SENSOR_VP"],
+              "caution": "input_only",
+              "x": 1.28,
+              "y": 12.4
+            },
+            {
+              "number": 4,
+              "name": "VN",
+              "kind": "signal",
+              "address": "GPIO39",
+              "functions": ["ADC1_CH3", "SENSOR_VN"],
+              "caution": "input_only",
+              "x": 1.28,
+              "y": 14.94
+            },
+            {
+              "number": 5,
+              "name": "IO34",
+              "kind": "signal",
+              "address": "GPIO34",
+              "functions": ["ADC1_CH6", "VDET_1"],
+              "caution": "input_only",
+              "x": 1.28,
+              "y": 17.48
+            },
+            {
+              "number": 6,
+              "name": "IO35",
+              "kind": "signal",
+              "address": "GPIO35",
+              "functions": ["ADC1_CH7", "VDET_2"],
+              "caution": "input_only",
+              "x": 1.28,
+              "y": 20.02
+            },
+            {
+              "number": 7,
+              "name": "IO32",
+              "kind": "signal",
+              "address": "GPIO32",
+              "functions": ["ADC1_CH4", "TOUCH9", "XTAL_32K_P"],
+              "x": 1.28,
+              "y": 22.56
+            },
+            {
+              "number": 8,
+              "name": "IO33",
+              "kind": "signal",
+              "address": "GPIO33",
+              "functions": ["ADC1_CH5", "TOUCH8", "XTAL_32K_N"],
+              "x": 1.28,
+              "y": 25.1
+            },
+            {
+              "number": 9,
+              "name": "IO25",
+              "kind": "signal",
+              "address": "GPIO25",
+              "functions": ["ADC2_CH8", "DAC_1", "EMAC_RXD0"],
+              "x": 1.28,
+              "y": 27.64
+            },
+            {
+              "number": 10,
+              "name": "IO26",
+              "kind": "signal",
+              "address": "GPIO26",
+              "functions": ["ADC2_CH9", "DAC_2", "EMAC_RXD1"],
+              "x": 1.28,
+              "y": 30.18
+            },
+            {
+              "number": 11,
+              "name": "IO27",
+              "kind": "signal",
+              "address": "GPIO27",
+              "functions": ["ADC2_CH7", "TOUCH7", "EMAC_RX_DV"],
+              "x": 1.28,
+              "y": 32.72
+            },
+            {
+              "number": 12,
+              "name": "IO14",
+              "kind": "signal",
+              "address": "GPIO14",
+              "functions": ["ADC2_CH6", "TOUCH6", "MTMS", "HSPICLK", "HS2_CLK", "EMAC_TXD2"],
+              "x": 1.28,
+              "y": 35.26
+            },
+            {
+              "number": 13,
+              "name": "IO12",
+              "kind": "signal",
+              "address": "GPIO12",
+              "functions": ["ADC2_CH5", "TOUCH5", "MTDI", "HSPIQ", "HS2_DATA2", "EMAC_TXD3"],
+              "caution": "boot",
+              "x": 1.28,
+              "y": 37.8
+            },
+            { "number": 14, "name": "GND", "kind": "ground", "x": 1.28, "y": 40.34 },
+            {
+              "number": 15,
+              "name": "IO13",
+              "kind": "signal",
+              "address": "GPIO13",
+              "functions": ["ADC2_CH4", "TOUCH4", "MTCK", "HSPID", "HS2_DATA3", "EMAC_RX_ER"],
+              "x": 1.28,
+              "y": 42.88
+            },
+            {
+              "number": 16,
+              "name": "D2",
+              "kind": "signal",
+              "address": "GPIO9",
+              "functions": ["SD_DATA2", "SPIHD", "U1RXD"],
+              "caution": "reserved",
+              "x": 1.28,
+              "y": 45.42
+            },
+            {
+              "number": 17,
+              "name": "D3",
+              "kind": "signal",
+              "address": "GPIO10",
+              "functions": ["SD_DATA3", "SPIWP", "U1TXD"],
+              "caution": "reserved",
+              "x": 1.28,
+              "y": 47.96
+            },
+            {
+              "number": 18,
+              "name": "CMD",
+              "kind": "signal",
+              "address": "GPIO11",
+              "functions": ["SD_CMD", "SPICS0"],
+              "caution": "reserved",
+              "x": 1.28,
+              "y": 50.5
+            },
+            { "number": 19, "name": "5V", "kind": "power", "x": 1.28, "y": 53.04 }
+          ]
+        },
+        {
+          "id": "J3",
+          "pins": [
+            { "number": 1, "name": "GND", "kind": "ground", "x": 26.67, "y": 7.32 },
+            {
+              "number": 2,
+              "name": "IO23",
+              "kind": "signal",
+              "address": "GPIO23",
+              "functions": ["VSPID", "HS1_STROBE"],
+              "x": 26.67,
+              "y": 9.86
+            },
+            {
+              "number": 3,
+              "name": "IO22",
+              "kind": "signal",
+              "address": "GPIO22",
+              "functions": ["VSPIWP", "U0RTS", "EMAC_TXD1"],
+              "x": 26.67,
+              "y": 12.4
+            },
+            {
+              "number": 4,
+              "name": "TX",
+              "kind": "signal",
+              "address": "GPIO1",
+              "functions": ["U0TXD", "CLK_OUT3", "EMAC_RXD2"],
+              "x": 26.67,
+              "y": 14.94
+            },
+            {
+              "number": 5,
+              "name": "RX",
+              "kind": "signal",
+              "address": "GPIO3",
+              "functions": ["U0RXD", "CLK_OUT2"],
+              "x": 26.67,
+              "y": 17.48
+            },
+            {
+              "number": 6,
+              "name": "IO21",
+              "kind": "signal",
+              "address": "GPIO21",
+              "functions": ["VSPIHD", "EMAC_TX_EN"],
+              "x": 26.67,
+              "y": 20.02
+            },
+            { "number": 7, "name": "GND", "kind": "ground", "x": 26.67, "y": 22.56 },
+            {
+              "number": 8,
+              "name": "IO19",
+              "kind": "signal",
+              "address": "GPIO19",
+              "functions": ["VSPIQ", "U0CTS", "EMAC_TXD0"],
+              "x": 26.67,
+              "y": 25.1
+            },
+            {
+              "number": 9,
+              "name": "IO18",
+              "kind": "signal",
+              "address": "GPIO18",
+              "functions": ["VSPICLK", "HS1_DATA7"],
+              "x": 26.67,
+              "y": 27.64
+            },
+            {
+              "number": 10,
+              "name": "IO5",
+              "kind": "signal",
+              "address": "GPIO5",
+              "functions": ["VSPICS0", "HS1_DATA6", "EMAC_RX_CLK"],
+              "caution": "boot",
+              "x": 26.67,
+              "y": 30.18
+            },
+            {
+              "number": 11,
+              "name": "IO17",
+              "kind": "signal",
+              "address": "GPIO17",
+              "functions": ["U2TXD", "HS1_DATA5", "EMAC_CLK_OUT_180"],
+              "x": 26.67,
+              "y": 32.72
+            },
+            {
+              "number": 12,
+              "name": "IO16",
+              "kind": "signal",
+              "address": "GPIO16",
+              "functions": ["U2RXD", "HS1_DATA4", "EMAC_CLK_OUT"],
+              "x": 26.67,
+              "y": 35.26
+            },
+            {
+              "number": 13,
+              "name": "IO4",
+              "kind": "signal",
+              "address": "GPIO4",
+              "functions": ["ADC2_CH0", "TOUCH0", "HSPIHD", "HS2_DATA1", "EMAC_TX_ER"],
+              "x": 26.67,
+              "y": 37.8
+            },
+            {
+              "number": 14,
+              "name": "IO0",
+              "kind": "signal",
+              "address": "GPIO0",
+              "functions": ["ADC2_CH1", "TOUCH1", "CLK_OUT1", "EMAC_TX_CLK"],
+              "caution": "boot",
+              "x": 26.67,
+              "y": 40.34
+            },
+            {
+              "number": 15,
+              "name": "IO2",
+              "kind": "signal",
+              "address": "GPIO2",
+              "functions": ["ADC2_CH2", "TOUCH2", "HSPIWP", "HS2_DATA0"],
+              "caution": "boot",
+              "x": 26.67,
+              "y": 42.88
+            },
+            {
+              "number": 16,
+              "name": "IO15",
+              "kind": "signal",
+              "address": "GPIO15",
+              "functions": ["ADC2_CH3", "TOUCH3", "MTDO", "HSPICS0", "HS2_CMD", "EMAC_RXD3"],
+              "caution": "boot",
+              "x": 26.67,
+              "y": 45.42
+            },
+            {
+              "number": 17,
+              "name": "D1",
+              "kind": "signal",
+              "address": "GPIO8",
+              "functions": ["SD_DATA1", "SPID"],
+              "caution": "reserved",
+              "x": 26.67,
+              "y": 47.96
+            },
+            {
+              "number": 18,
+              "name": "D0",
+              "kind": "signal",
+              "address": "GPIO7",
+              "functions": ["SD_DATA0", "SPIQ"],
+              "caution": "reserved",
+              "x": 26.67,
+              "y": 50.5
+            },
+            {
+              "number": 19,
+              "name": "CLK",
+              "kind": "signal",
+              "address": "GPIO6",
+              "functions": ["SD_CLK", "SPICLK"],
+              "caution": "reserved",
+              "x": 26.67,
+              "y": 53.04
+            }
+          ]
+        }
+      ],
+      "drawing": {
+        "params": {
+          "board": { "x": 0, "y": 6.04, "w": 27.94, "h": 48.26, "r": 1, "color": "#16191B" },
+          "parts": [
+            { "k": "module", "x": 5, "y": 0, "w": 18.06, "h": 25.56, "t": "ESP32-WROOM-32E", "side": "top" },
+            { "k": "chip", "t": "USB-UART", "x": 11.42, "y": 39.48, "w": 5.21, "h": 5.21 },
+            {
+              "k": "usb_micro",
+              "x": 9.9,
+              "y": 48.36,
+              "w": 8.15,
+              "h": 6.95,
+              "side": "bottom",
+              "t": "USB (USB-UART bridge)"
+            },
+            { "k": "button", "x": 4.53, "y": 48.47, "w": 3, "h": 4, "t": "EN" },
+            { "k": "button", "x": 20.53, "y": 48.47, "w": 3, "h": 4, "t": "Boot" },
+            { "k": "led", "x": 5.4, "y": 39.64, "w": 1.6, "h": 3.1, "t": "5V power", "c": "red", "on": "power" },
+            { "k": "frame", "x": 4.5, "y": 25.84, "w": 19, "h": 5.2 },
+            { "k": "pads", "x": 4.8, "y": 26.14, "w": 2, "h": 4.7, "n": 4 },
+            { "k": "pads", "x": 21.2, "y": 26.14, "w": 2, "h": 4.7, "n": 4 },
+            { "k": "regulator", "x": 9.7, "y": 31.74, "w": 8.8, "h": 6.7, "side": "right", "t": "3V3" },
+            { "k": "frame", "x": 9.4, "y": 31.39, "w": 6.2, "h": 7.4 },
+            { "k": "regulator", "x": 20.1, "y": 33.09, "w": 3, "h": 3.3, "side": "top" },
+            { "k": "frame", "x": 19.8, "y": 32.84, "w": 3.6, "h": 3.8 },
+            { "k": "regulator", "x": 20.1, "y": 41.09, "w": 3, "h": 3.3, "side": "bottom" },
+            { "k": "frame", "x": 19.8, "y": 40.84, "w": 3.6, "h": 3.8 },
+            { "k": "small", "x": 5.4, "y": 32.04, "w": 1.1, "h": 2.6, "c": "#A88A63" },
+            { "k": "small", "x": 7.6, "y": 32.04, "w": 1.1, "h": 2.6, "c": "#A88A63" },
+            { "k": "small", "x": 7.6, "y": 35.54, "w": 1.1, "h": 2.6, "c": "#A88A63" },
+            { "k": "small", "x": 5.3, "y": 35.44, "w": 1.8, "h": 2.7, "c": "#A88A63", "n": 3, "side": "left" },
+            { "k": "small", "x": 5.7, "y": 43.34, "w": 0.8, "h": 1.6, "side": "top" },
+            { "k": "small", "x": 8.2, "y": 39.34, "w": 1.6, "h": 1.7000000000000002, "n": 2, "side": "left" },
+            { "k": "small", "x": 8.2, "y": 41.24, "w": 1.6, "h": 1.7000000000000002, "n": 2, "side": "left" },
+            { "k": "small", "x": 8.2, "y": 43.24, "w": 1.6, "h": 1.6, "n": 2, "side": "top" },
+            { "k": "small", "x": 17.7, "y": 39.34, "w": 1.6, "h": 1.6, "n": 2, "side": "top" },
+            { "k": "small", "x": 17.7, "y": 43.74, "w": 1.6, "h": 1.6, "n": 2, "side": "top" },
+            { "k": "small", "x": 8, "y": 45.44, "w": 2.3, "h": 1.1, "c": "#1F2326" },
+            { "k": "small", "x": 11.9, "y": 45.64, "w": 4, "h": 1.7, "n": 3, "side": "top" },
+            { "k": "small", "x": 8, "y": 47.24, "w": 0.8, "h": 1.6, "c": "#A88A63", "side": "top" },
+            { "k": "small", "x": 19, "y": 47.24, "w": 0.8, "h": 1.6, "side": "top" },
+            { "k": "pads", "x": 5.1, "y": 47.24, "w": 1.8, "h": 1.3, "n": 1, "c": "#C9CFD3" },
+            { "k": "pads", "x": 5.1, "y": 52.44, "w": 1.8, "h": 1.3, "n": 1, "c": "#C9CFD3" },
+            { "k": "pads", "x": 21.1, "y": 47.24, "w": 1.8, "h": 1.3, "n": 1, "c": "#C9CFD3" },
+            { "k": "pads", "x": 21.1, "y": 52.44, "w": 1.8, "h": 1.3, "n": 1, "c": "#C9CFD3" }
+          ],
+          "holes": [],
+          "rows": { "J2": "soldered", "J3": "soldered" },
+          "print": [[5.27, 46.64, "EN", 1.3], [20.44, 46.64, "Boot", 1.3]]
+        },
+        "template": "espressif-esp32"
+      },
+      "note": {
+        "tr": "Kartta yalnız GPIO numaraları yazılıdır. D0-D3, CLK ve CMD pinleri flash belleğe bağlıdır, kullanılmaz. Ölçü dışarı taşan parçaları da içerir; kart 27,94 × 48,26 mm.",
+        "en": "The board prints bare GPIO numbers. The pins D0 to D3, CLK and CMD belong to the flash memory and must not be used. The size includes parts that stand out; the board is 27.94 × 48.26 mm."
+      }
+    }
+  },
+  "raspberry-pi.pi-5.pi-5": {
+    "maker": "Raspberry Pi",
+    "family": "Pi 5",
+    "model": {
+      "ports": [
+        { "kind": "ethernet", "count": 1, "label": "10/100/1000" },
+        { "kind": "usb_a", "count": 2, "label": "USB 3.0" },
+        { "kind": "usb_a", "count": 2, "label": "USB 2.0" },
+        { "kind": "usb_c", "count": 1, "label": "POWER IN" },
+        { "kind": "hdmi", "count": 2, "label": "micro HDMI" },
+        { "kind": "micro_sd", "count": 1 },
+        { "kind": "expansion", "count": 1, "label": "GPIO" },
+        { "kind": "expansion", "count": 2, "label": "CAM/DISP" },
+        { "kind": "expansion", "count": 1, "label": "PCIe" },
+        { "kind": "expansion", "count": 1, "label": "UART" }
+      ],
+      "screen": null,
+      "id": "raspberry-pi.pi-5.pi-5",
+      "name": "Pi 5",
+      "size": { "width": 87.98, "height": 56, "confirmed": false },
+      "chip": "BCM2712",
+      "memory": "1 / 2 / 4 / 8 / 16 GB RAM",
+      "radio": "Wi-Fi 5, Bluetooth 5.0 LE",
+      "supply": "5 V (USB-C)",
+      "pins": [
+        {
+          "id": "GPIO",
+          "pins": [
+            { "number": 1, "name": "3V3", "kind": "power", "x": 8.37, "y": 4.77 },
+            { "number": 2, "name": "5V", "kind": "power", "x": 8.37, "y": 2.23 },
+            {
+              "number": 3,
+              "name": "GPIO2",
+              "kind": "signal",
+              "address": "GPIO2",
+              "functions": [
+                "a0 SPI0_CSn3",
+                "a1 DPI_VSYNC",
+                "a2 UART1_CTS",
+                "a3 I2C1_SDA",
+                "a4 UART0_IR_RX",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI2_SIO0"
+              ],
+              "x": 10.91,
+              "y": 4.77
+            },
+            { "number": 4, "name": "5V", "kind": "power", "x": 10.91, "y": 2.23 },
+            {
+              "number": 5,
+              "name": "GPIO3",
+              "kind": "signal",
+              "address": "GPIO3",
+              "functions": [
+                "a0 SPI0_CSn2",
+                "a1 DPI_HSYNC",
+                "a2 UART1_RTS",
+                "a3 I2C1_SCL",
+                "a4 UART0_IR_TX",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI2_SCLK"
+              ],
+              "x": 13.45,
+              "y": 4.77
+            },
+            { "number": 6, "name": "GND", "kind": "ground", "x": 13.45, "y": 2.23 },
+            {
+              "number": 7,
+              "name": "GPIO4",
+              "kind": "signal",
+              "address": "GPIO4",
+              "functions": [
+                "a0 GPCLK0",
+                "a1 DPI_D0",
+                "a2 UART2_TX",
+                "a3 I2C2_SDA",
+                "a4 UART0_RI",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI3_CSn0"
+              ],
+              "x": 15.99,
+              "y": 4.77
+            },
+            {
+              "number": 8,
+              "name": "GPIO14",
+              "kind": "signal",
+              "address": "GPIO14",
+              "functions": [
+                "a0 PWM0_2",
+                "a1 DPI_D10",
+                "a2 UART4_CTS",
+                "a3 I2C3_SDA",
+                "a4 UART0_TX",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI5_SIO0"
+              ],
+              "x": 15.99,
+              "y": 2.23
+            },
+            { "number": 9, "name": "GND", "kind": "ground", "x": 18.53, "y": 4.77 },
+            {
+              "number": 10,
+              "name": "GPIO15",
+              "kind": "signal",
+              "address": "GPIO15",
+              "functions": [
+                "a0 PWM0_3",
+                "a1 DPI_D11",
+                "a2 UART4_RTS",
+                "a3 I2C3_SCL",
+                "a4 UART0_RX",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI5_SCLK"
+              ],
+              "x": 18.53,
+              "y": 2.23
+            },
+            {
+              "number": 11,
+              "name": "GPIO17",
+              "kind": "signal",
+              "address": "GPIO17",
+              "functions": [
+                "a0 SPI1_CSn1",
+                "a1 DPI_D13",
+                "a2 MIPI1_DSI_TE",
+                "a4 UART0_RTS",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 21.07,
+              "y": 4.77
+            },
+            {
+              "number": 12,
+              "name": "GPIO18",
+              "kind": "signal",
+              "address": "GPIO18",
+              "functions": [
+                "a0 SPI1_CSn0",
+                "a1 DPI_D14",
+                "a2 I2S0_SCLK",
+                "a3 PWM0_2",
+                "a4 I2S1_SCLK",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 GPCLK1"
+              ],
+              "x": 21.07,
+              "y": 2.23
+            },
+            {
+              "number": 13,
+              "name": "GPIO27",
+              "kind": "signal",
+              "address": "GPIO27",
+              "functions": [
+                "a0 SDIO0_DAT3",
+                "a1 DPI_D23",
+                "a2 I2S0_SDO3",
+                "a3 AUDIO_IN_DAT1",
+                "a4 I2S1_SDO3",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI1_CSn1"
+              ],
+              "x": 23.61,
+              "y": 4.77
+            },
+            { "number": 14, "name": "GND", "kind": "ground", "x": 23.61, "y": 2.23 },
+            {
+              "number": 15,
+              "name": "GPIO22",
+              "kind": "signal",
+              "address": "GPIO22",
+              "functions": [
+                "a0 SDIO0_CLK",
+                "a1 DPI_D18",
+                "a2 I2S0_SDI1",
+                "a3 I2C3_SDA",
+                "a4 I2S1_SDI1",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 26.15,
+              "y": 4.77
+            },
+            {
+              "number": 16,
+              "name": "GPIO23",
+              "kind": "signal",
+              "address": "GPIO23",
+              "functions": [
+                "a0 SDIO0_CMD",
+                "a1 DPI_D19",
+                "a2 I2S0_SDO1",
+                "a3 I2C3_SCL",
+                "a4 I2S1_SDO1",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 26.15,
+              "y": 2.23
+            },
+            { "number": 17, "name": "3V3", "kind": "power", "x": 28.69, "y": 4.77 },
+            {
+              "number": 18,
+              "name": "GPIO24",
+              "kind": "signal",
+              "address": "GPIO24",
+              "functions": [
+                "a0 SDIO0_DAT0",
+                "a1 DPI_D20",
+                "a2 I2S0_SDI2",
+                "a4 I2S1_SDI2",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI2_CSn1"
+              ],
+              "x": 28.69,
+              "y": 2.23
+            },
+            {
+              "number": 19,
+              "name": "GPIO10",
+              "kind": "signal",
+              "address": "GPIO10",
+              "functions": [
+                "a0 SPI0_SIO0",
+                "a1 DPI_D6",
+                "a2 UART3_CTS",
+                "a3 I2C1_SDA",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI4_SIO1"
+              ],
+              "x": 31.23,
+              "y": 4.77
+            },
+            { "number": 20, "name": "GND", "kind": "ground", "x": 31.23, "y": 2.23 },
+            {
+              "number": 21,
+              "name": "GPIO9",
+              "kind": "signal",
+              "address": "GPIO9",
+              "functions": [
+                "a0 SPI0_SIO1",
+                "a1 DPI_D5",
+                "a2 UART3_RX",
+                "a3 I2C0_SCL",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI4_SIO0"
+              ],
+              "x": 33.77,
+              "y": 4.77
+            },
+            {
+              "number": 22,
+              "name": "GPIO25",
+              "kind": "signal",
+              "address": "GPIO25",
+              "functions": [
+                "a0 SDIO0_DAT1",
+                "a1 DPI_D21",
+                "a2 I2S0_SDO2",
+                "a3 AUDIO_IN_CLK",
+                "a4 I2S1_SDO2",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI3_CSn1"
+              ],
+              "x": 33.77,
+              "y": 2.23
+            },
+            {
+              "number": 23,
+              "name": "GPIO11",
+              "kind": "signal",
+              "address": "GPIO11",
+              "functions": [
+                "a0 SPI0_SCLK",
+                "a1 DPI_D7",
+                "a2 UART3_RTS",
+                "a3 I2C1_SCL",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI4_SCLK"
+              ],
+              "x": 36.31,
+              "y": 4.77
+            },
+            {
+              "number": 24,
+              "name": "GPIO8",
+              "kind": "signal",
+              "address": "GPIO8",
+              "functions": [
+                "a0 SPI0_CSn0",
+                "a1 DPI_D4",
+                "a2 UART3_TX",
+                "a3 I2C0_SDA",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI4_CSn0"
+              ],
+              "x": 36.31,
+              "y": 2.23
+            },
+            { "number": 25, "name": "GND", "kind": "ground", "x": 38.85, "y": 4.77 },
+            {
+              "number": 26,
+              "name": "GPIO7",
+              "kind": "signal",
+              "address": "GPIO7",
+              "functions": [
+                "a0 SPI0_CSn1",
+                "a1 DPI_D3",
+                "a2 UART2_RTS",
+                "a3 I2C3_SCL",
+                "a4 UART0_DSR",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI3_SCLK"
+              ],
+              "x": 38.85,
+              "y": 2.23
+            },
+            {
+              "number": 27,
+              "name": "GPIO0",
+              "kind": "signal",
+              "address": "GPIO0",
+              "functions": [
+                "a0 SPI0_SIO3",
+                "a1 DPI_PCLK",
+                "a2 UART1_TX",
+                "a3 I2C0_SDA",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI2_CSn0"
+              ],
+              "caution": "reserved",
+              "x": 41.39,
+              "y": 4.77
+            },
+            {
+              "number": 28,
+              "name": "GPIO1",
+              "kind": "signal",
+              "address": "GPIO1",
+              "functions": [
+                "a0 SPI0_SIO2",
+                "a1 DPI_DE",
+                "a2 UART1_RX",
+                "a3 I2C0_SCL",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI2_SIO1"
+              ],
+              "caution": "reserved",
+              "x": 41.39,
+              "y": 2.23
+            },
+            {
+              "number": 29,
+              "name": "GPIO5",
+              "kind": "signal",
+              "address": "GPIO5",
+              "functions": [
+                "a0 GPCLK1",
+                "a1 DPI_D1",
+                "a2 UART2_RX",
+                "a3 I2C2_SCL",
+                "a4 UART0_DTR",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI3_SIO1"
+              ],
+              "x": 43.93,
+              "y": 4.77
+            },
+            { "number": 30, "name": "GND", "kind": "ground", "x": 43.93, "y": 2.23 },
+            {
+              "number": 31,
+              "name": "GPIO6",
+              "kind": "signal",
+              "address": "GPIO6",
+              "functions": [
+                "a0 GPCLK2",
+                "a1 DPI_D2",
+                "a2 UART2_CTS",
+                "a3 I2C3_SDA",
+                "a4 UART0_DCD",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI3_SIO0"
+              ],
+              "x": 46.47,
+              "y": 4.77
+            },
+            {
+              "number": 32,
+              "name": "GPIO12",
+              "kind": "signal",
+              "address": "GPIO12",
+              "functions": [
+                "a0 PWM0_0",
+                "a1 DPI_D8",
+                "a2 UART4_TX",
+                "a3 I2C2_SDA",
+                "a4 AUDIO_OUT_L",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI5_CSn0"
+              ],
+              "x": 46.47,
+              "y": 2.23
+            },
+            {
+              "number": 33,
+              "name": "GPIO13",
+              "kind": "signal",
+              "address": "GPIO13",
+              "functions": [
+                "a0 PWM0_1",
+                "a1 DPI_D9",
+                "a2 UART4_RX",
+                "a3 I2C2_SCL",
+                "a4 AUDIO_OUT_R",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI5_SIO1"
+              ],
+              "x": 49.01,
+              "y": 4.77
+            },
+            { "number": 34, "name": "GND", "kind": "ground", "x": 49.01, "y": 2.23 },
+            {
+              "number": 35,
+              "name": "GPIO19",
+              "kind": "signal",
+              "address": "GPIO19",
+              "functions": [
+                "a0 SPI1_SIO1",
+                "a1 DPI_D15",
+                "a2 I2S0_WS",
+                "a3 PWM0_3",
+                "a4 I2S1_WS",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 51.55,
+              "y": 4.77
+            },
+            {
+              "number": 36,
+              "name": "GPIO16",
+              "kind": "signal",
+              "address": "GPIO16",
+              "functions": [
+                "a0 SPI1_CSn2",
+                "a1 DPI_D12",
+                "a2 MIPI0_DSI_TE",
+                "a4 UART0_CTS",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 51.55,
+              "y": 2.23
+            },
+            {
+              "number": 37,
+              "name": "GPIO26",
+              "kind": "signal",
+              "address": "GPIO26",
+              "functions": [
+                "a0 SDIO0_DAT2",
+                "a1 DPI_D22",
+                "a2 I2S0_SDI3",
+                "a3 AUDIO_IN_DAT0",
+                "a4 I2S1_SDI3",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO",
+                "a8 SPI5_CSn1"
+              ],
+              "x": 54.09,
+              "y": 4.77
+            },
+            {
+              "number": 38,
+              "name": "GPIO20",
+              "kind": "signal",
+              "address": "GPIO20",
+              "functions": [
+                "a0 SPI1_SIO0",
+                "a1 DPI_D16",
+                "a2 I2S0_SDI0",
+                "a3 GPCLK0",
+                "a4 I2S1_SDI0",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 54.09,
+              "y": 2.23
+            },
+            { "number": 39, "name": "GND", "kind": "ground", "x": 56.63, "y": 4.77 },
+            {
+              "number": 40,
+              "name": "GPIO21",
+              "kind": "signal",
+              "address": "GPIO21",
+              "functions": [
+                "a0 SPI1_SCLK",
+                "a1 DPI_D17",
+                "a2 I2S0_SDO0",
+                "a3 GPCLK1",
+                "a4 I2S1_SDO0",
+                "a5 SYS_RIO",
+                "a6 PROC_RIO",
+                "a7 PIO"
+              ],
+              "x": 56.63,
+              "y": 2.23
+            }
+          ]
+        },
+        {
+          "id": "UART (debug)",
+          "pins": [
+            { "number": 1, "name": "UART RX", "kind": "signal" },
+            { "number": 2, "name": "GND", "kind": "ground" },
+            { "number": 3, "name": "UART TX", "kind": "signal" }
+          ]
+        },
+        {
+          "id": "FAN",
+          "pins": [
+            { "number": 1, "name": "+5V", "kind": "power" },
+            { "number": 2, "name": "PWM", "kind": "signal" },
+            { "number": 3, "name": "GND", "kind": "ground" },
+            { "number": 4, "name": "TACH", "kind": "signal" }
+          ]
+        }
+      ],
+      "drawing": {
+        "params": {
+          "board": { "x": 0, "y": 0, "w": 85, "h": 56, "r": 3, "color": "#0B6B3F" },
+          "parts": [
+            { "k": "ethernet", "x": 66.74, "y": 37.82, "w": 21.24, "h": 15.98, "side": "right", "t": "RJ45" },
+            { "k": "usb_c", "x": 6.81, "y": 50.03, "w": 8.75, "h": 7.3, "side": "bottom", "t": "POWER IN 5 V 5 A" },
+            { "k": "hdmi", "x": 22.19, "y": 49.15, "w": 7.2, "h": 8.54, "side": "bottom", "t": "HDMI0" },
+            { "k": "hdmi", "x": 35.59, "y": 49.15, "w": 7.2, "h": 8.54, "side": "bottom", "t": "HDMI1" },
+            { "k": "usb_a", "x": 70.94, "y": 1.73, "w": 16.93, "h": 14.57, "side": "right", "t": "USB 2.0" },
+            {
+              "k": "usb_a",
+              "x": 70.94,
+              "y": 19.65,
+              "w": 16.93,
+              "h": 14.61,
+              "side": "right",
+              "t": "USB 3.0",
+              "c": "#1F6FC4"
+            },
+            { "k": "shield", "x": 6.86, "y": 6.64, "w": 10.73, "h": 13.15 },
+            { "k": "frame", "x": 38.6, "y": 7.38, "w": 2.57, "h": 2.35 },
+            { "k": "chip", "x": 25.6, "y": 11.49, "w": 14.69, "h": 10.29, "t": "RAM", "n": 0 },
+            { "k": "frame", "x": 25.3, "y": 10.76, "w": 15.43, "h": 11.83 },
+            { "k": "frame", "x": 41.91, "y": 11.34, "w": 15.5, "h": 1.91 },
+            { "k": "frame", "x": 44.62, "y": 14.43, "w": 4.56, "h": 6.54 },
+            { "k": "small", "x": 45.4, "y": 14.94, "w": 1.1, "h": 1.1, "c": "#1E2225", "side": "left" },
+            { "k": "small", "x": 45.4, "y": 16.46, "w": 1.1, "h": 1.1, "c": "#1E2225", "side": "left" },
+            { "k": "small", "x": 45.4, "y": 17.99, "w": 1.1, "h": 1.1, "c": "#1E2225", "side": "left" },
+            { "k": "small", "x": 45.4, "y": 19.51, "w": 1.1, "h": 1.1, "c": "#1E2225", "side": "left" },
+            { "k": "chip", "x": 54.62, "y": 6.79, "w": 2.35, "h": 2.94 },
+            { "k": "plug", "x": 64.9, "y": 0.25, "w": 3.89, "h": 7.13, "side": "top", "n": 4 },
+            { "k": "block", "x": 65.27, "y": 7.96, "w": 4.33, "h": 7.57 },
+            { "k": "chip", "x": 52.19, "y": 14.65, "w": 12.34, "h": 12.34, "t": "RP1", "n": 0 },
+            { "k": "cap", "x": 24.42, "y": 24.49, "w": 17.27, "h": 17.12, "t": "BCM2712", "n": 2 },
+            { "k": "chip", "x": 61.08, "y": 29.42, "w": 5.88, "h": 5.88, "turn": 45 },
+            { "k": "crystal", "x": 60.2, "y": 36.54, "w": 1.98, "h": 2.94 },
+            { "k": "chip", "x": 63.36, "y": 39.34, "w": 2.35, "h": 1.18 },
+            {
+              "k": "ribbon_upright",
+              "x": 0.98,
+              "y": 18.47,
+              "w": 3.89,
+              "h": 13.59,
+              "side": "left",
+              "n": 16,
+              "c": "#E9E3D0",
+              "c2": "#8A6B55"
+            },
+            {
+              "k": "button",
+              "x": 0.1,
+              "y": 34.78,
+              "w": 2.72,
+              "h": 4.41,
+              "side": "left",
+              "t": "Power",
+              "c": "#EFEBDD",
+              "c2": "#1E2225"
+            },
+            { "k": "inductor", "x": 5.39, "y": 32.58, "w": 2.2, "h": 2.5, "c": "#6F7478" },
+            { "k": "inductor", "x": 7.96, "y": 32.58, "w": 2.13, "h": 2.5, "c": "#6F7478" },
+            { "k": "inductor", "x": 12.22, "y": 32.58, "w": 2.06, "h": 2.5, "c": "#6F7478" },
+            { "k": "inductor", "x": 14.58, "y": 32.58, "w": 2.13, "h": 2.5, "c": "#6F7478" },
+            { "k": "small", "x": 10.53, "y": 32.8, "w": 0.88, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 4.73, "y": 35.73, "w": 1.62, "h": 1.62, "c": "#A8927A" },
+            { "k": "small", "x": 7.3, "y": 35.73, "w": 1.25, "h": 1.62, "c": "#A8927A" },
+            { "k": "small", "x": 9.14, "y": 35.73, "w": 1.25, "h": 1.62, "c": "#A8927A" },
+            { "k": "small", "x": 10.98, "y": 35.73, "w": 1.25, "h": 1.62, "c": "#A8927A" },
+            { "k": "small", "x": 12.74, "y": 35.73, "w": 1.25, "h": 1.62, "c": "#A8927A" },
+            { "k": "small", "x": 15.75, "y": 35.73, "w": 1.62, "h": 1.62, "c": "#A8927A" },
+            { "k": "chip", "x": 8.26, "y": 37.72, "w": 5.8, "h": 5.8 },
+            { "k": "block", "x": 4.29, "y": 37.94, "w": 1.91, "h": 1.32 },
+            { "k": "block", "x": 4.29, "y": 41.17, "w": 1.91, "h": 1.32 },
+            { "k": "block", "x": 15.82, "y": 37.87, "w": 1.98, "h": 1.4 },
+            { "k": "block", "x": 15.82, "y": 41.17, "w": 1.98, "h": 1.32 },
+            { "k": "block", "x": 7.6, "y": 45.43, "w": 1.18, "h": 1.91 },
+            { "k": "block", "x": 10.76, "y": 45.43, "w": 1.25, "h": 1.91 },
+            { "k": "block", "x": 13.55, "y": 45.43, "w": 1.25, "h": 1.91 },
+            { "k": "small", "x": 6.64, "y": 45.43, "w": 0.73, "h": 1.91, "c": "#A8927A" },
+            { "k": "small", "x": 9.21, "y": 45.43, "w": 0.81, "h": 1.91, "c": "#A8927A" },
+            { "k": "small", "x": 12.22, "y": 45.43, "w": 0.73, "h": 1.91, "c": "#A8927A" },
+            { "k": "block", "x": 15.38, "y": 45.07, "w": 1.91, "h": 2.06 },
+            { "k": "led", "x": 0.84, "y": 40.88, "w": 0.96, "h": 3.67, "t": "STAT", "c": "green", "on": "power" },
+            { "k": "plug", "x": 16.56, "y": 49.18, "w": 4.19, "h": 2.94, "side": "bottom", "n": 2 },
+            { "k": "holes", "x": 16.69, "y": 52.88, "w": 5.08, "h": 2.54 },
+            { "k": "frame", "x": 16.49, "y": 52.85, "w": 5.14, "h": 2.87 },
+            { "k": "plug", "x": 29.64, "y": 49.47, "w": 5.29, "h": 3.53, "side": "bottom", "n": 3 },
+            { "k": "holes", "x": 43.65, "y": 50.33, "w": 2.54, "h": 5.08 },
+            { "k": "frame", "x": 43.6, "y": 50.21, "w": 2.79, "h": 5.51 },
+            {
+              "k": "ribbon_upright",
+              "x": 47.12,
+              "y": 38.53,
+              "w": 3.82,
+              "h": 16.82,
+              "side": "left",
+              "n": 22,
+              "c": "#E9E3D0",
+              "c2": "#8A6B55"
+            },
+            {
+              "k": "ribbon_upright",
+              "x": 53.44,
+              "y": 38.53,
+              "w": 3.97,
+              "h": 16.82,
+              "side": "left",
+              "n": 22,
+              "c": "#E9E3D0",
+              "c2": "#8A6B55"
+            },
+            { "k": "header", "x": 58.95, "y": 43.3, "w": 4.85, "h": 5.66, "n": 4 },
+            { "k": "chip", "x": 41.83, "y": 42.86, "w": 1.84, "h": 3.38 },
+            { "k": "regulator", "x": 42.49, "y": 40.29, "w": 1.18, "h": 1.18 },
+            { "k": "small", "x": 13.55, "y": 20.31, "w": 2.06, "h": 1.03, "c": "#A8927A" },
+            { "k": "small", "x": 43.41, "y": 23.64, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 45.47, "y": 23.64, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 47.53, "y": 23.64, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 49.58, "y": 23.64, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 43.41, "y": 26.43, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 45.47, "y": 26.43, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 47.53, "y": 26.43, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 49.58, "y": 26.43, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 43.41, "y": 29.22, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 45.47, "y": 29.22, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 47.53, "y": 29.22, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 49.58, "y": 29.22, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 43.41, "y": 32.01, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 45.47, "y": 32.01, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 47.53, "y": 32.01, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 49.58, "y": 32.01, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 43.41, "y": 34.8, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 45.47, "y": 34.8, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 47.53, "y": 34.8, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 49.58, "y": 34.8, "w": 1.4, "h": 2.01, "c": "#A8927A" },
+            { "k": "small", "x": 52.83, "y": 27.84, "w": 0.85, "h": 0.95, "c": "#A8927A" },
+            { "k": "small", "x": 54.08, "y": 27.84, "w": 0.85, "h": 0.95, "c": "#A8927A" },
+            { "k": "small", "x": 55.33, "y": 27.84, "w": 0.85, "h": 0.95, "c": "#A8927A" },
+            { "k": "small", "x": 56.58, "y": 27.84, "w": 0.85, "h": 0.95, "c": "#A8927A" },
+            { "k": "small", "x": 57.83, "y": 27.84, "w": 0.85, "h": 0.95, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 25.1, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 25.1, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 27.86, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 27.86, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 30.61, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 30.61, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 33.37, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 33.37, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 36.12, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 36.12, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.22, "y": 38.88, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 21.61, "y": 38.88, "w": 1.62, "h": 1.98, "c": "#A8927A" },
+            { "k": "small", "x": 19.01, "y": 12.57, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 21.02, "y": 12.57, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 23.03, "y": 12.57, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 19.01, "y": 15.02, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 21.02, "y": 15.02, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 23.03, "y": 15.02, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 19.01, "y": 17.47, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 21.02, "y": 17.47, "w": 1.37, "h": 1.76, "c": "#A8927A" },
+            { "k": "small", "x": 23.03, "y": 17.47, "w": 1.37, "h": 1.76, "c": "#A8927A" }
+          ],
+          "holes": [
+            [3.5, 3.5, 2.7],
+            [61.5, 3.5, 2.7],
+            [3.5, 52.5, 2.7],
+            [61.5, 52.5, 2.7],
+            [3.47, 46.52, 3],
+            [61.47, 9.51, 3]
+          ],
+          "rows": { "GPIO": "header" },
+          "names": false,
+          "ring": "#D6B24A",
+          "ring_width": 1.4,
+          "print": [
+            [24.71, 9.29, "Raspberry Pi", 1.9],
+            [39.34, 9.29, "5", 2.11],
+            [42.79, 12.74, "HAT+ GPIO INTERFACE", 1.04],
+            [44.07, 20.45, "MEMORY", 1.1, -90],
+            [47.2, 15.9, "8G", 1],
+            [47.2, 17.44, "4G", 1],
+            [47.2, 18.98, "2G", 1],
+            [47.2, 20.53, "1G", 1],
+            [68.94, 3.56, "FAN", 0.82],
+            [6.57, 29.12, "PCIe", 1.04, -90],
+            [4.41, 38.53, "PSW", 0.95, -90],
+            [3.01, 43.38, "STAT", 0.93, -90],
+            [19.38, 48.96, "BAT", 0.9, -90],
+            [23.54, 47.78, "HDMI0", 1.19],
+            [37.2, 47.78, "HDMI1", 1.19],
+            [30.15, 55.06, "UART", 1.3],
+            [43.96, 49.84, "VIO", 0.92],
+            [46.7, 48.96, "CAM/DISP 1", 0.87, -90],
+            [53.02, 48.96, "CAM/DISP 0", 0.87, -90],
+            [60.13, 42.86, "PoE", 1.27],
+            [26.92, 45.29, "HDMI", 2.2]
+          ]
+        },
+        "template": "raspberry-pi-pi-5"
+      },
+      "note": {
+        "tr": "GPIO pinleri RP1 yongasındadır: yazılımda \"pinctrl-rp1\" seçilir. Seri konsol, GPIO14 ve GPIO15 yerine 3 pinli UART soketindedir.",
+        "en": "The GPIO pins belong to the RP1 chip: choose \"pinctrl-rp1\" in software. The serial console is on the 3-pin UART socket and not on GPIO14 and GPIO15."
+      }
+    }
+  },
+  "shelly.pro.4pm": {
+    "maker": "Shelly",
+    "family": "Pro",
+    "model": {
+      "ports": [{ "kind": "ethernet", "count": 1, "label": "LAN" }],
+      "screen": null,
+      "id": "shelly.pro.4pm",
+      "name": "Shelly Pro 4PM",
+      "order_code": "SPSW-204PE16EU",
+      "size": { "width": 53, "height": 96, "depth": 59, "confirmed": true },
+      "digital_inputs": 4,
+      "digital_outputs": 4,
+      "supply": "110-240 V AC",
+      "chip": "ESP32-D0WDQ6",
+      "memory": "8 MB flash",
+      "radio": "Wi-Fi 4, Bluetooth 4.2",
+      "pins": [
+        {
+          "id": "top",
+          "pins": [
+            { "number": 1, "name": "O4", "kind": "signal", "address": "switch:3" },
+            { "number": 2, "name": "O3", "kind": "signal", "address": "switch:2" },
+            { "number": 3, "name": "L", "kind": "power" },
+            { "number": 4, "name": "O2", "kind": "signal", "address": "switch:1" },
+            { "number": 5, "name": "O1", "kind": "signal", "address": "switch:0" }
+          ]
+        },
+        {
+          "id": "bottom",
+          "pins": [
+            { "number": 1, "name": "N", "kind": "power" },
+            { "number": 2, "name": "S4", "kind": "signal", "address": "input:3" },
+            { "number": 3, "name": "S3", "kind": "signal", "address": "input:2" },
+            { "number": 4, "name": "S2", "kind": "signal", "address": "input:1" },
+            { "number": 5, "name": "S1", "kind": "signal", "address": "input:0" }
+          ]
+        }
+      ],
+      "drawing": { "params": {}, "template": "shelly-pro" },
+      "note": {
+        "tr": "Üçüncü sürüm (V3). Yalnızca AC (en çok 240 V). Kanal başına 16 A, toplam 40 A. Güç ölçer; ekranı ve üç tuşu vardır.",
+        "en": "Third version (V3). AC only (240 V at most). 16 A per channel, 40 A in total. Measures power; it has a display and three buttons."
+      }
+    }
+  },
+  "zigbee2mqtt.bridge.runtime": {
+    "maker": "Zigbee2MQTT",
+    "family": "Zigbee2MQTT",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "zigbee2mqtt.bridge.runtime",
+      "name": "Zigbee2MQTT",
+      "size": { "width": 150, "height": 92, "confirmed": false },
+      "pins": [],
+      "drawing": { "params": {}, "template": "zigbee2mqtt-bridge" },
+      "note": {
+        "tr": "Bir programdır. Çizim, cihaz listesini ve örnek bir ağın haritasını sadeleştirip yan yana gösterir; web arayüzünde bunlar ayrı sayfalardadır. Ölçüsü temsilidir.",
+        "en": "A program. The drawing shows a simplified device list next to the map of an example network; in the web interface they are separate pages. Its size stands for nothing."
+      }
+    }
+  },
+  "openjs.node-red.runtime": {
+    "maker": "Node-RED",
+    "family": "Node-RED",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "openjs.node-red.runtime",
+      "name": "Node-RED",
+      "size": { "width": 150, "height": 92, "confirmed": false },
+      "drawing": { "params": {}, "template": "openjs-node-red" },
+      "note": {
+        "tr": "Bir programdır; çizim, örnek bir akışı gösterir ve ölçüsü temsilidir.",
+        "en": "A program: the drawing shows an example flow and its size stands for nothing."
+      },
+      "pins": []
+    }
+  },
+  "aqara.sensor.wsdcgq11lm": {
+    "maker": "Aqara",
+    "family": "Aqara Sensor",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "aqara.sensor.wsdcgq11lm",
+      "name": "Temperature and Humidity Sensor",
+      "order_code": "WSDCGQ11LM",
+      "size": { "width": 36, "height": 36, "depth": 9, "confirmed": true },
+      "supply": "1 x CR2032",
+      "radio": "Zigbee 2.4 GHz",
+      "drawing": { "params": {}, "template": "aqara-sensor" },
+      "note": {
+        "tr": "Sıcaklık, nem ve hava basıncı ölçer: -20 ile 50 °C, yoğuşmasız %0-100 bağıl nem, 30-110 kPa. Düğme üst kenardadır, resimde görünmez.",
+        "en": "Measures temperature, humidity and air pressure: -20 to 50 °C, 0-100 % relative humidity without condensation, 30-110 kPa. The button is on the upper edge and not in the picture."
+      }
+    }
+  },
+  "aqara.sensor.mccgq11lm": {
+    "maker": "Aqara",
+    "family": "Aqara Sensor",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "aqara.sensor.mccgq11lm",
+      "name": "Door and Window Sensor",
+      "order_code": "MCCGQ11LM",
+      "size": { "width": 36.5, "height": 41, "depth": 11, "confirmed": false },
+      "supply": "1 x CR1632",
+      "radio": "Zigbee 2.4 GHz",
+      "drawing": { "params": {}, "template": "aqara-sensor" },
+      "note": {
+        "tr": "Ana parça 41 x 22 x 11 mm'dir. Mıknatısın ölçüsü üreticinin resminden kestirilmiştir. En çok 22 mm aralıkla takılır. -10 ile 45 °C.",
+        "en": "The main part measures 41 x 22 x 11 mm. The size of the magnet is estimated from the maker's picture. Mount them at most 22 mm apart. -10 to 45 °C."
+      }
+    }
+  },
+  "sonoff.zigbee-sensor.snzb-05p": {
+    "maker": "SONOFF",
+    "family": "SNZB",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "sonoff.zigbee-sensor.snzb-05p",
+      "name": "SNZB-05P",
+      "order_code": "SNZB-05P",
+      "size": { "width": 48, "height": 48, "depth": 21.6, "confirmed": true },
+      "supply": "1 x CR2477",
+      "chip": "EFR32MG22",
+      "radio": "Zigbee 2.4 GHz",
+      "drawing": { "params": {}, "template": "sonoff-zigbee-sensor" },
+      "note": {
+        "tr": "Su kaçağı sensörü, IP67, -10 ile 60 °C. Resim, yere bakan yüzü gösterir: su, iki altın renkli uca değince algılanır. Uzatma kablosu ayrıca satılır.",
+        "en": "Water leak sensor, IP67, -10 to 60 °C. The picture shows the side that faces the floor: water is detected when it touches the two gold pins. An extension cable is optional."
+      }
+    }
+  },
+  "nous.zigbee-plug.a1z": {
+    "maker": "NOUS",
+    "family": "Zigbee Smart Socket",
+    "model": {
+      "ports": [],
+      "screen": null,
+      "id": "nous.zigbee-plug.a1z",
+      "name": "A1Z",
+      "order_code": "A1Z",
+      "size": { "width": 46, "height": 46, "depth": 72, "confirmed": true },
+      "digital_outputs": 1,
+      "supply": "110-230 V AC",
+      "radio": "Zigbee 2.4 GHz",
+      "drawing": { "params": {}, "template": "nous-zigbee-plug" },
+      "note": {
+        "tr": "Üretici sayfasında en yüksek yük 10 A yazar, prizin üstünde ise 3680 W. 0 ile 40 °C, IP20. Düğme yandadır, resimde görünmez.",
+        "en": "The maker's page gives a maximum load of 10 A, the print on the socket says 3680 W. 0 to 40 °C, IP20. The button is on the side and not in the picture."
+      }
+    }
+  }
+}

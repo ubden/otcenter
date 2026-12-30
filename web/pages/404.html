@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#1b2a33" />
+    <meta name="robots" content="noindex" />
+    <title>Böyle bir sayfa yok | OTCenter</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <!-- GitHub Pages shows this for every address that does not exist, however deep, so every link is a whole path. -->
+    <style>
+      body {
+        display: grid;
+        min-height: 100vh;
+        box-sizing: border-box;
+        align-content: center;
+        gap: 40px;
+        padding: 40px clamp(20px, 8vw, 120px);
+        margin: 0;
+        background: radial-gradient(120% 90% at 20% 0%, #2c414d, #18242b 55%, #0f181d);
+        color: #eef2f4;
+        font: 17px/1.5 system-ui, sans-serif;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+      [lang='en'] h1 {
+        font-size: clamp(22px, 3vw, 30px);
+      }
+      p {
+        max-width: 60ch;
+        margin: 0 0 18px;
+        color: #b9c4ca;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      a:focus-visible {
+        border-radius: 4px;
+        outline: 2px solid #7fa6ff;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/icon.svg" width="44" height="44" alt="OTCenter" />
+    <main>
+      <h1>Böyle bir sayfa yok</h1>
+      <p>Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p>
+      <nav aria-label="Sayfalar">
+        <a href="/otcenter/">Ana sayfa</a>
+        <a href="/otcenter/kutuphane/">Cihaz kütüphanesi</a>
+        <a href="/otcenter/demo/">Demo</a>
+        <a href="https://github.com/ubden/otcenter">GitHub</a>
+      </nav>
+    </main>
+    <section lang="en">
+      <h1>There is no such page</h1>
+      <p>The address may be misspelled, or the page has moved.</p>
+      <nav aria-label="Pages">
+        <a href="/otcenter/">Home page</a>
+        <a href="/otcenter/kutuphane/">Device library</a>
+        <a href="/otcenter/demo/">Demo</a>
+        <a href="https://github.com/ubden/otcenter">GitHub</a>
+      </nav>
+    </section>
+  </body>
+</html>
