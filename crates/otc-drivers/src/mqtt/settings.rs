@@ -16,7 +16,7 @@ use rustls::{
 };
 
 pub const PORT: u16 = 1883;
-const TLS_PORT: u16 = 8883;
+pub const TLS_PORT: u16 = 8883;
 const KEEP_ALIVE_S: u16 = 30;
 /// Room for one packet with the subscriptions of many devices.
 const MAX_REQUEST: usize = 64 * 1024;

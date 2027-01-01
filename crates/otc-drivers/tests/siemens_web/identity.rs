@@ -25,8 +25,12 @@ async fn reads_the_name_plate() {
         let line = start(cpu(family, 42)).await;
         let id = SiemensWebDriver.identify(&line.ep).await.unwrap();
         assert_eq!(id.vendor.as_deref(), Some("Siemens"));
-        assert_eq!(id.model.as_deref(), Some("CPU 1516-3 PN/DP"));
-        assert_eq!(id.order_code.as_deref(), Some("6ES7 516-3AP03-0AB0"));
+        let (model, order) = match family {
+            Family::G2 => ("CPU 1212C DC/DC/DC", "6ES7 212-1AG50-0XB0"),
+            _ => ("CPU 1516-3 PN/DP", "6ES7 516-3AP03-0AB0"),
+        };
+        assert_eq!(id.model.as_deref(), Some(model));
+        assert_eq!(id.order_code.as_deref(), Some(order));
         assert_eq!(id.serial.as_deref(), Some("S C-X4U123456789"));
         assert_eq!(id.firmware.as_deref(), Some("V4.2.0"));
         assert_eq!(id.hardware.as_deref(), Some("3"));

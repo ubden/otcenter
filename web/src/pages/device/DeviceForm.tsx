@@ -1,3 +1,4 @@
+import { KeyRound } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router'
@@ -5,7 +6,7 @@ import { api } from '../../api/client'
 import { type Entry, useAreas, useChange, useDevices, useDrivers, useLibrary, useStatus } from '../../api/queries'
 import type { ConnectionResult, Device, DeviceInput } from '../../api/types'
 import { useI18n } from '../../i18n'
-import { Button, ErrorNote, Field, Input, Modal, Select } from '../../ui/base'
+import { Button, ErrorNote, Field, Input, Modal, Segmented, Select } from '../../ui/base'
 import { STAGE_ACTION } from '../../ui/stage'
 import { useToasts } from '../../ui/Toasts'
 import { ConnectionFields } from '../devices/ConnectionFields'
@@ -18,6 +19,8 @@ import {
   unknownCertificate,
 } from '../devices/connection'
 import { FormStage, statusOf, TestResult } from '../devices/FormStage'
+import { Finder } from '../devices/finder/Finder'
+import { type Hit, hintsOf, hitFor, nameOf, settingsOfHit } from '../devices/finder/found'
 import { DeviceCertificate, HostKey } from '../devices/HostKey'
 import { areaOptions } from '../factory/areas'
 import { LibraryBrowser } from '../library/Browser'
@@ -35,6 +38,9 @@ interface Props {
   onClose: () => void
 }
 
+/** These ask for a password or a key and for no name of a user. */
+const NO_USER = ['esphome', 'shelly']
+
 const connectionOf = (d: DeviceInput) => JSON.stringify([d.driver, d.host, d.port, d.options, d.username])
 
 export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
@@ -46,6 +52,12 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   const status = useStatus(device?.id)
   const [picking, setPicking] = useState(!device && !entry)
   const [moving, flow] = useFlow<string>()
+  const [pickBy, setPickBy] = useState<'library' | 'network'>('library')
+  /** Found in the network before anybody knows which model it is. */
+  const [nameless, setNameless] = useState<Hit>()
+  /** The device that was found asks who is there. */
+  const [isLocked, setLocked] = useState(false)
+  const form = useRef<HTMLFormElement>(null)
   const [password, setPassword] = useState('')
   const [programPassword, setProgramPassword] = useState('')
   const [f, setF] = useState<DeviceInput>(() =>
@@ -71,7 +83,8 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   const devices = useDevices().data ?? []
   const drivers = useDrivers().data ?? []
   // Without a typed password the stored one of this device is meant.
-  const keeper = device?.has_password ? device : lenderOf(f, devices, drivers)
+  const keeperOf = (c: DeviceInput) => (device?.has_password ? device : lenderOf(c, devices, drivers))
+  const keeper = keeperOf(f)
 
   const test = useChange((c: DeviceInput) =>
     api<ConnectionResult>('POST', '/devices/test', {
@@ -81,13 +94,38 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
       options: c.options,
       username: c.username,
       password,
-      device_id: keeper?.id ?? null,
+      device_id: keeperOf(c)?.id ?? null,
     }),
   )
   /** What was tested is no longer what stands in the form. */
   const connect = (c: Partial<DeviceInput>) => {
     test.reset()
+    setLocked(false)
     change(c)
+  }
+  /** Goes on with a device from the network: tries it at once, or asks for what it asks for. */
+  const reach = (hit: Hit, c: Partial<DeviceInput>) => {
+    const next = { ...f, ...c }
+    const asks = !!hit.way?.asks_password && !password && !keeperOf(next)
+    flushSync(() => {
+      connect(c)
+      setLocked(asks)
+      setPicking(false)
+    })
+    if (!asks) return test.mutate(next)
+    const first = NO_USER.includes(next.driver ?? '') || next.username ? 'password' : 'user'
+    form.current?.querySelector<HTMLInputElement>(`[data-login=${first}]`)?.focus()
+  }
+  const choose = (e: Entry, hit?: Hit) => {
+    const usual = settingsOf(e.family)
+    const c = { model_id: e.model.id, program: null, ...usual }
+    if (hit) {
+      const its = hitFor(hit, e)
+      return reach(its, { ...c, ...settingsOfHit(its, usual), name: f.name || nameOf(hit) })
+    }
+    // The same model again keeps the settings that were typed in.
+    if (e.model.id !== f.model_id) connect(c)
+    setPicking(false)
   }
   // When only the password or the place fails, the device already exists and the next try must not make a second one.
   const made = useRef(device?.id)
@@ -124,19 +162,49 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
   if (picking) {
     return (
       <Modal wide title={t('form_pick')} onClose={() => (f.model_id ? setPicking(false) : onClose())}>
-        <LibraryBrowser
-          height="72dvh"
-          moving={moving}
-          onPick={(e) =>
-            flow(e.model.id, () =>
-              flushSync(() => {
-                // The same model again keeps the settings that were typed in.
-                if (e.model.id !== f.model_id) connect({ model_id: e.model.id, program: null, ...settingsOf(e.family) })
-                setPicking(false)
-              }),
-            )
-          }
-        />
+        <div className="flex h-[78dvh] min-h-0 flex-col gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Segmented
+              label={t('form_pick')}
+              value={pickBy}
+              onChange={(by) => {
+                setPickBy(by)
+                setNameless(undefined)
+              }}
+              options={[
+                { value: 'library', label: t('pick_library') },
+                { value: 'network', label: t('pick_network') },
+              ]}
+            />
+            {nameless && (
+              <p role="status" className="text-[13px] text-ink-2">
+                {t('seek_kept', { ip: nameless.found.address })}
+              </p>
+            )}
+          </div>
+          {pickBy === 'network' ? (
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <Finder
+                isWhole
+                wanted={{}}
+                onPick={(hit) => {
+                  if (hit.entry) return choose(hit.entry, hit)
+                  setNameless(hit)
+                  setPickBy('library')
+                }}
+              />
+            </div>
+          ) : (
+            <div className="min-h-0 flex-1">
+              <LibraryBrowser
+                height="100%"
+                moving={moving}
+                first={nameless && hintsOf(nameless)}
+                onPick={(e) => flow(e.model.id, () => flushSync(() => choose(e, nameless)))}
+              />
+            </div>
+          )}
+        </div>
       </Modal>
     )
   }
@@ -200,7 +268,13 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
               )}
             </div>
           )}
-          {!tested && !test.error && !known && f.driver && (
+          {isLocked && (
+            <p role="status" className="flex items-start gap-2.5 border-t border-ink/12 pt-4 text-[13px]">
+              <KeyRound size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+              {t('seek_type_password')}
+            </p>
+          )}
+          {!tested && !test.error && !known && !isLocked && f.driver && (
             <p className="text-center text-[13px] text-ink-3 max-md:hidden">{t('form_untested')}</p>
           )}
         </FormStage>
@@ -214,7 +288,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
         </>
       }
     >
-      <form id="device-form" onSubmit={submit} className="flex flex-col gap-4">
+      <form ref={form} id="device-form" onSubmit={submit} className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={t('name')} hint={t('form_name_hint')}>
             <Input value={f.name} onChange={(e) => change({ name: e.target.value })} required autoFocus />
@@ -247,7 +321,7 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
         <h3 className="mt-2 border-t border-line pt-5 font-semibold">{t('connection')}</h3>
         <ConnectionFields
           f={f}
-          family={picked?.family}
+          entry={picked}
           device={device}
           keeper={keeper}
           password={password}
@@ -257,11 +331,13 @@ export function DeviceForm({ device, entry, areaId, at, onClose }: Props) {
           onChange={(c) => (['poll_seconds', 'program'].includes(Object.keys(c).join()) ? change(c) : connect(c))}
           onPassword={(p) => {
             test.reset()
+            setLocked(false)
             setPassword(p)
           }}
           onProgramPassword={setProgramPassword}
           onTest={() => test.mutate(f)}
           onBoard={(settings, claim) => connect({ ...settings, name: f.name || claim.name || claim.id })}
+          onFound={(hit) => reach(hit, { ...settingsOfHit(hit, f), name: f.name || nameOf(hit) })}
         />
         <ErrorNote error={save.error} />
       </form>

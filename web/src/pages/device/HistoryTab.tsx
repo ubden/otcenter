@@ -17,6 +17,8 @@ import { LoadDialog } from './load/LoadDialog'
 import { LoadNow } from './load/LoadNow'
 import { Trust } from './load/Trust'
 import { Watches } from './Watches'
+import { useWriteBackDialog } from './writeback/WriteBackDialog'
+import { WriteBackNow } from './writeback/WriteBackNow'
 
 /** The parts of the newest version of a stream, the columns of the maps of all its versions. */
 function usePlaces(versions: Version[] | undefined, stream: Stream) {
@@ -38,6 +40,7 @@ export function HistoryTab({ device }: { device: Device }) {
   const takes = useTakesPrograms(device)
   const [loading, setLoading] = useState<{ version: Version; job?: Job }>()
   const load = useCallback((version: Version, job?: Job) => setLoading({ version, job }), [])
+  const back = useWriteBackDialog(device)
   const over = useDrop(engineer, (fresh) => setFiles((old) => merged(old ?? [], fresh)))
   if (!versions || !way) {
     const failed = error ?? driversError
@@ -58,6 +61,7 @@ export function HistoryTab({ device }: { device: Device }) {
                 </Button>
               )}
             </div>
+            {!takes && <WriteBackNow device={device} onOpen={back.open} />}
             {takes && <LoadNow device={device} versions={versions} onImport={add} onOpen={load} />}
             <Story
               key={device.id}
@@ -78,6 +82,7 @@ export function HistoryTab({ device }: { device: Device }) {
         {takes && engineer && <Trust device={device} />}
       </aside>
       {loading && <LoadDialog device={device} {...loading} onClose={() => setLoading(undefined)} />}
+      {back.dialog}
       {over && !files && <DropHere device={device} />}
       {files && (
         <ImportFiles device={device} files={files} over={over} onFiles={setFiles} onClose={() => setFiles(undefined)} />

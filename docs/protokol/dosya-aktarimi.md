@@ -294,7 +294,9 @@ Dolu sunucu: `530 FTP server busy, Goodbye.` [Ü W506]
 | `gtrd` | **yalnız GOT2000** | oturumu okuma kipine alır |
 | `QUIT` | her çıkışta | oturumu kapatır |
 
-**Asla:** `STOR`, `STOU`, `APPE` (yazma) · `DELE`, `RMD`, `XRMD`, `RMDA` (silme) · `RNFR`, `RNTO`, `MKD`, `XMKD` · `SITE` ve alt komutları · `ALLO`, `REST`, `SMNT`, `REIN`, `ACCT` · `MDTM`, `MFMT`, `MFCT`, `MFF` (zaman ve öznitelik yazma) · `STRU`, `MODE` (gerek yok) · `CCC` (şifrelemeyi kapatır) · `gtwr`, `gtds` ve öteki GOT özel komutları · bu listede olmayan her metin. Denetim komut sözcüğüne göre, büyük/küçük harf ayırmadan ve satır **gönderilmeden önce** yapılır; tek yazmada tek satır olur.
+**Yalnız onaylı geri yüklemede, M241/M251/M262'de:** `STOR` ve `DELE`. Bakım izninden türeyen bir `Goal` olmadan ikisi de gönderilmez; izinle bile yalnız 5.3'teki sekiz dosya adına, o klasöre girilmişken ve ikili kipte açılır. `Application.app` ile `Application.crc` hiçbir zaman silinmez, yalnız değiştirilir.
+
+**Asla:** `STOU`, `APPE` (yazma) · `RMD`, `XRMD`, `RMDA` (silme) · `RNFR`, `RNTO`, `MKD`, `XMKD` · `SITE` ve alt komutları · `ALLO`, `REST`, `SMNT`, `REIN`, `ACCT` · `MDTM`, `MFMT`, `MFCT`, `MFF` (zaman ve öznitelik yazma) · `STRU`, `MODE` (gerek yok) · `CCC` (şifrelemeyi kapatır) · `gtwr`, `gtds` ve öteki GOT özel komutları · bu listede olmayan her metin. Denetim komut sözcüğüne göre, büyük/küçük harf ayırmadan ve satır **gönderilmeden önce** yapılır; tek yazmada tek satır olur.
 - Sunucu tarafı neden önemsiz sayılamaz: M241'e FTP ile yazılan dosya sonraki açılışta etkin olur [Ü s.53]; Omron `rename` var olan dosyanın üzerine yazar [Ü W506 s.10-13]; GOT'ta yarım yazma eski dosyayı siler [Ü s.10-271] ve bazı dosyaların silinmesi paneli bozabilir [Ü s.10-271].
 - Dosya adları cihazdan geldiği için güvenilmezdir: CR, LF ya da NUL içeren ad gönderilmez; `..` ve mutlak yol sunucudaki izinli dizinin ve yereldeki yedek klasörünün dışına çıkamaz.
 
@@ -309,6 +311,23 @@ Dolu sunucu: `530 FTP server busy, Goodbye.` [Ü W506]
 
 **Asla:** `08` + ilk bayt `01` (terminale dosya yazma) · `52` (parça yazma) · `10` (öznitelik yazma; PYMEU terminale yazmadan önce örnek 1'e gönderir) · `0E` (04FF'de yalnız yazma akışında kullanılan hazır mı sorusu; anlamı bilinmiyor) · `05` ve `07` (sıfırla, durdur) · **sınıf 04FD, bütün hizmetler** (dosya silme, dizin açma, program çalıştırma ve sonlandırma, yeniden başlatma aynı kapıdan geçer) · 04FE'de `51` dışındaki her hizmet.
 Okuma ile yazma arasında **tek veri baytı** vardır; engelleme sınaması hizmet koduyla yetinemez.
+
+### 5.3 Geri yükleme: Schneider M241, M251, M262
+Kaynak: M241 kılavuzu EIO0000003059.07 (12/2023) s.21-26, 50-53, 64-69. Kılavuz, açılış uygulaması dosyalarını FTP ile yüklemeyi bir indirme yolu olarak anlatır; dosyalar bir sonraki açılışa kadar etkisizdir. Kod: `ftp/restore.rs`, `SchneiderWriter`. **Simülatörde denendi, gerçek kontrolcüde denenmedi.**
+
+| Sıra | Dosya | Sürümde yoksa |
+|---|---|---|
+| 1 | `/usr/Cfg/Machine.cfg`, `/usr/Cfg/CodesysLateConf.cfg` | cihazdaki kalır: kontrolcüye ulaşmayı sağlayan tek ayar olabilir |
+| 2 | `/usr/App/settings.conf`, `OpcUASymbolConf.map`, `Application.map`, `Archive.prj` | cihazdaki silinir: başka bir uygulamaya aittir |
+| 3 | `/usr/App/Application.app`, hemen ardından `Application.crc` | ikisi de yoksa ya da biri eksikse hiç başlanmaz |
+
+- Hesapta FTP için `VIEW` ve `ADD_REMOVE` hakları gerekir. Yazma reddedilirse hiçbir şey değişmemiştir.
+- Yazmadan önce bu dosyaların cihazdaki hâli okunur ve bellekte tutulur. Aynı olan dosya yazılmaz.
+- Yazdıktan sonra bütün dosyalar yeniden okunur ve bayt bayt karşılaştırılır. Tutmazsa üç kez yeni oturumla denenir, sonra önceki dosyalar geri konur ve onlar da okunup karşılaştırılır.
+- Önceki dosyalar da geri konamazsa sonuç "cihazda ne olduğu bilinmiyor" olur ve kontrolcünün yeniden başlatılmaması istenir: yarım bir `/usr/App` ancak bir sonraki açılışta ortaya çıkar.
+- Yeniden başlatma kişiye bırakılır. O açılışta kalıcı değişkenler soğuk başlatmadaki gibi gider ve projedeki başlangıç kipi makineyi RUN'a geçirebilir.
+- Güvenlik duvarı kuralları (`FirewallDefault.cmd`), reçeteler, günlükler ve kullanıcılar yazılmaz.
+- **Gerçek cihazda görülmesi gerekenler:** `.app` ile `.crc` uyuşmazsa kontrolcünün ne yaptığı, dosyaların yazılma sırasının önemli olup olmadığı, M262'nin yeni yazılımındaki dosya yolları.
 
 ## 6. Korumalı cihaz
 | Cihaz | Belirti | Sürücü sonucu |

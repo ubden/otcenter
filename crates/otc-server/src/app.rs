@@ -2,7 +2,7 @@ use std::{
     ops::Deref,
     path::{Path, PathBuf},
     sync::{Arc, Mutex, Weak},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use otc_core::{Credentials, Driver, Endpoint, Severity};
@@ -24,6 +24,7 @@ use crate::{
     network::Network,
     pins::Pins,
     screens::Screens,
+    tools::{self, Tools},
     update::{UpdateAccess, Updates},
 };
 
@@ -54,6 +55,9 @@ pub struct Inner {
     pub screens: Screens,
     pub pins: Pins,
     pub updates: Updates,
+    /// Held while a network is searched, because only one search runs at a time.
+    pub searching: Arc<tokio::sync::Mutex<()>>,
+    pub tools: Tools,
 }
 
 /// The way to memory cards, with the program for them that the environment may name.
@@ -136,6 +140,8 @@ impl App {
             screens: Screens::default(),
             pins: Pins::default(),
             updates: Updates::new(updates),
+            searching: Arc::default(),
+            tools: Tools::default(),
         })))
     }
 
@@ -183,6 +189,9 @@ impl App {
         if let Err(e) = crate::load::recover(self).await {
             tracing::error!("cannot close interrupted loads: {} {}", e.code, e.detail);
         }
+        if let Err(e) = crate::writeback::recover(self).await {
+            tracing::error!("cannot close interrupted restores: {} {}", e.code, e.detail);
+        }
         if matches!(
             self.db.run(|c| setting::<bool>(c, "demo")).await,
             Ok(Some(true))
@@ -196,14 +205,30 @@ impl App {
     /// The rest is found again at the next start. The second copy goes on there where it was,
     /// and a load that has not restarted the board has changed nothing.
     pub async fn stop(&self) {
+        // It would be cut off as soon as the last of the others has ended.
+        self.jobs.end();
         self.copies.restores.stop();
         self.copies.pause();
         while self.copies.restores.is_running()
             || self.copies.is_at_work()
             || crate::cards::is_stopping(self)
             || self.jobs.is_restarting()
+            || self.jobs.is_writing_back()
         {
             tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+    }
+
+    /// Returns when no stored program is on its way into a device any more, or when nothing has
+    /// moved for the time of `silence`.
+    pub async fn written(&self, silence: Duration) {
+        let mut last = (self.jobs.writing_back(), Instant::now());
+        while !last.0.is_empty() && last.1.elapsed() < silence {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            let now = self.jobs.writing_back();
+            if now != last.0 {
+                last = (now, Instant::now());
+            }
         }
     }
 
@@ -250,7 +275,8 @@ impl App {
     }
 
     async fn reach(&self, host: &str, way: ProgramWay) -> ApiResult<Connection> {
-        let driver = otc_drivers::by_id(&way.driver).filter(|_| !host.is_empty());
+        let needs_host = way.driver != tools::DRIVER_ID;
+        let driver = tools::driver(&way.driver).filter(|_| !host.is_empty() || !needs_host);
         let driver = driver.ok_or_else(|| ApiError::conflict("not_monitored"))?;
         let mut ep = Endpoint::new(host);
         ep.port = way.port;

@@ -9,12 +9,15 @@ import type {
   PlanSize,
   User,
   Version,
+  WriteBackInput,
 } from '../api/types'
 import type { DevicePassword } from '../api/types/DevicePassword'
 import type { LoadLook } from '../api/types/LoadLook'
 import type { SettleInput } from '../api/types/SettleInput'
 import type { VersionInput } from '../api/types/VersionInput'
 import type { Lang } from '../prefs'
+import { bridgeDriver, equip } from './engineering'
+import { NETWORK, search } from './finder'
 import { liveIo } from './io'
 import { Archive, compared } from './jobs'
 import { heard, said } from './names'
@@ -29,6 +32,7 @@ import { Screens } from './screens'
 import type { Host } from './socket'
 import { textOf } from './texts'
 import { newId, World } from './world'
+import { WriteBacks } from './writeback'
 
 export interface Options {
   lang: () => Lang
@@ -46,6 +50,7 @@ export class Server {
   readonly plant: Plant
   private readonly plan: Plan
   private readonly archive: Archive
+  private readonly writeBacks: WriteBacks
   private readonly panels: Panels
   private readonly screens: Screens
   private readonly find: ReturnType<typeof router>
@@ -60,6 +65,7 @@ export class Server {
     this.plant = new Plant(world)
     this.plan = new Plan(world, this.plant)
     this.archive = new Archive(world, this.plant)
+    this.writeBacks = new WriteBacks(world, this.plant, this.archive)
     this.panels = new Panels(world, this.plant)
     this.screens = new Screens(world, options.lang)
     this.plant.onEdit = (d, unit) => void this.archive.edit(d, unit)
@@ -69,7 +75,7 @@ export class Server {
   }
 
   static async start(options: Options) {
-    return new Server(new World(await base()), options)
+    return new Server(new World(equip(await base())), options)
   }
 
   /** Answers a request with what goes back as JSON. Nothing means that there is nothing to say. */
@@ -81,7 +87,8 @@ export class Server {
     const isFile = body instanceof Blob
     const value = await answer({ at, query, body: (isFile ? body : heard(body, lang)) as never })
     // The answer must not change any more while the page holds it.
-    return value === undefined || value instanceof Blob ? value : said(structuredClone(value), lang)
+    const isReady = value === undefined || value instanceof Blob || value instanceof ReadableStream
+    return isReady ? value : said(structuredClone(value), lang)
   }
 
   /** Who answers at the address of a WebSocket. */
@@ -139,7 +146,7 @@ export class Server {
   }
 
   private reading(): Table {
-    const { world, plant, panels, archive, screens } = this
+    const { world, plant, panels, archive, screens, writeBacks } = this
     const recorded = (path: string) => async () => (await rest())[path]
     const of =
       <T>(pick: (d: Awaited<ReturnType<typeof rest>>['of'][string]) => T, other: T) =>
@@ -159,10 +166,12 @@ export class Server {
       'GET /placements': () => world.placements,
       'GET /status': () => [...world.status.values()],
       'GET /ways': () => world.ways,
+      'GET /drivers': async () => [...(await rest()).drivers, bridgeDriver],
       'GET /backups': () => archive.states(),
       'GET /backups/policy': () => world.base['backups/policy'],
       'GET /jobs': () => world.jobs.slice(0, 100),
       'GET /demo': () => world.base.demo,
+      'GET /discovery/networks': () => [{ range: NETWORK, address: null }],
       'GET /bridges': () => world.base.bridges,
       'GET /watches': () => world.base.watches,
       'GET /copies': () => world.base.copies,
@@ -171,7 +180,7 @@ export class Server {
       'GET /events': ({ query }) => this.events(query),
       'GET /library': () => this.whole ?? (this.options.needsLibrary() ? this.allDevices() : fewDevices()),
       ...Object.fromEntries(
-        ['drivers', 'formats', 'network', 'about', 'load/trust', 'cards', 'restore'].map((path) => [
+        ['formats', 'network', 'about', 'load/trust', 'cards', 'restore'].map((path) => [
           `GET /${path}`,
           recorded(path),
         ]),
@@ -197,6 +206,7 @@ export class Server {
         const [now, before] = [await archive.find(at[0]!), await archive.find(at[1]!)]
         return now.content === before.content ? [] : compared(now.book, now.content, before.content)
       },
+      'GET /versions/:/restore': ({ at }) => writeBacks.look(at[0]!),
       'GET /versions/:/text': async ({ at, query }) => {
         const { book, content } = await archive.find(at[0]!)
         const older = query.get('older')
@@ -245,7 +255,7 @@ export class Server {
   }
 
   private changing(): Table {
-    const { world, plant, plan, panels, archive, screens } = this
+    const { world, plant, plan, panels, archive, screens, writeBacks } = this
     return {
       'POST /auth/login': ({ body }) => this.login(body),
       'POST /auth/logout': () => {
@@ -278,6 +288,7 @@ export class Server {
         const known = world.devices.find((d) => d.id === device_id && d.driver === driver)
         return pause(500).then(() => plant.test(known ?? ({ id: '', driver, host } as Device)))
       },
+      'POST /discovery': ({ body }) => search(world, plant, body, this.options.lang),
       'POST /devices/:/check': ({ at }) => pause(180).then(() => plant.check(at[0]!)),
       'POST /devices/:/backup': ({ at, body }) => {
         const { note } = (body ?? {}) as { note?: string }
@@ -299,6 +310,7 @@ export class Server {
         world.note('program.settle', world.device(at[0]!).name, { version: number })
         world.publish({ type: 'history', data: at[0]! })
       },
+      'POST /versions/:/restore': ({ at, body }) => writeBacks.start(at[0]!, body as WriteBackInput, this.me.username),
       'PATCH /versions/:': async ({ at, body }) => this.mark((await archive.find(at[0]!)).version, body),
       'POST /events/ack': ({ body }) => this.acknowledge(body),
       'POST /demo/:': ({ at, body }) => {

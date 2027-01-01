@@ -9,12 +9,16 @@ const COMMUNICATION: u16 = 0x0C;
 const CONTROLLER: u16 = 0x0E;
 const IDENTITY_ITEM: u16 = 0x0C;
 
-const VENDORS: [(u16, &str); 6] = [
+const VENDORS: [(u16, &str); 10] = [
     (ROCKWELL, "Rockwell Automation"),
     (5, "Reliance Electric"),
     (46, "ABB"),
     (47, "Omron"),
+    (161, "Mitsubishi Electric"),
     (243, "Schneider Electric"),
+    (259, "LS ELECTRIC"),
+    (799, "Delta Electronics"),
+    (1251, "Siemens"),
     (1596, "Weintek"),
 ];
 

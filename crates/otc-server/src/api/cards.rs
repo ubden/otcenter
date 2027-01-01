@@ -9,7 +9,7 @@ use axum::{
 };
 use futures_util::TryStreamExt;
 use jiff::{Timestamp, tz::TimeZone};
-use otc_store::{CardImage, Job, audit, card_image, device, set_card_image_note};
+use otc_store::{CardImage, Job, audit, card_image, device, image_ending, set_card_image_note};
 use serde::Deserialize;
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncSeekExt};
@@ -20,7 +20,7 @@ use super::history::attachment;
 use crate::{
     App,
     auth::{Engineer, Viewer},
-    cards::{self, CardList, CardLook, CardWriteInput, DeviceCardImages},
+    cards::{self, CardList, CardLook, CardWriteInput, ComputerImageInput, DeviceCardImages},
     error::{ApiError, ApiResult},
     live::Live,
 };
@@ -61,6 +61,18 @@ pub async fn copy(
     Json(input): Json<CardCopyInput>,
 ) -> ApiResult<Json<Job>> {
     cards::copy(&app, id, input.disk, &input.note, &me.username)
+        .await
+        .map(Json)
+}
+
+/// Has a program make an image of the computer on which it runs.
+pub async fn of_computer(
+    State(app): State<App>,
+    Engineer(me): Engineer,
+    Path(id): Path<String>,
+    Json(input): Json<ComputerImageInput>,
+) -> ApiResult<Json<Job>> {
+    cards::make_of_computer(&app, id, input, &me.username)
         .await
         .map(Json)
 }
@@ -193,12 +205,13 @@ pub async fn file(
         .to_zoned_datetime(TimeZone::system())
         .strftime("%Y-%m-%d %H%M")
         .to_string();
+    let ending = image_ending(&image.card, image.kind);
     let head = [
         (header::CONTENT_TYPE, "application/octet-stream".into()),
         (header::CONTENT_LENGTH, (size - from).to_string()),
         (
             header::CONTENT_DISPOSITION,
-            attachment(&format!("{name} {day}.img")),
+            attachment(&format!("{name} {day}.{ending}")),
         ),
         (header::ACCEPT_RANGES, "bytes".into()),
         (header::ETAG, tag),

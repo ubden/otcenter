@@ -14,9 +14,11 @@ pub fn room(dir: &Path) -> Option<(u64, u64)> {
     (ok != 0).then_some((free, total))
 }
 
-#[cfg(not(windows))]
-pub fn room(_: &Path) -> Option<(u64, u64)> {
-    None
+#[cfg(unix)]
+pub fn room(dir: &Path) -> Option<(u64, u64)> {
+    let disk = rustix::fs::statvfs(dir).ok()?;
+    // What is left without the part that is kept for the administrator.
+    Some((disk.f_bavail * disk.f_frsize, disk.f_blocks * disk.f_frsize))
 }
 
 /// Whether both folders lie on one physical disk. `None` when nobody can tell, such as for a
@@ -125,7 +127,7 @@ fn disks(dir: &Path) -> Option<Vec<u32>> {
     Some((0..parts).map(|i| answer[1 + 3 * i] as u32).collect())
 }
 
-#[cfg(all(test, windows))]
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -133,6 +135,7 @@ mod tests {
     fn two_folders_of_one_disk_are_recognised() {
         let (a, b) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
         assert_eq!(same_disk(a.path(), b.path()), Some(true));
+        #[cfg(windows)]
         assert!(disks(a.path()).is_some_and(|d| !d.is_empty()));
         let (free, total) = room(a.path()).unwrap();
         assert!(0 < free && free < total);

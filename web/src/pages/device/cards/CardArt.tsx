@@ -25,6 +25,13 @@ const SHAPES = {
     map: { x: 38, y: 62, cols: 16, rows: 10, pitch: 22 },
     print: { x: 40, y: 332, size: 38 },
   },
+  disk: {
+    w: 698,
+    h: 1000,
+    body: 'M22 0H676a22 22 0 0 1 22 22V978a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22V22A22 22 0 0 1 22 0Z',
+    map: { x: 68, y: 130, cols: 15, rows: 17, pitch: 38 },
+    print: { x: 68, y: 872, size: 64 },
+  },
 } satisfies Record<Kind, unknown>
 
 /**
@@ -71,6 +78,14 @@ export function CardArt({
         Array.from({ length: 25 }, (_, i) => (
           <rect key={i} x={46 + i * 13.6} y="12" width="7" height="13" rx="1.5" className="card-hole" />
         ))}
+      {kind === 'disk' && (
+        <>
+          {[40, 658].flatMap((x) =>
+            [40, 960].map((y) => <circle key={`${x} ${y}`} cx={x} cy={y} r="13" className="card-hole" />),
+          )}
+          <path d="M150 1000V976H548V1000" fill="none" className="card-edge" vectorEffect="non-scaling-stroke" />
+        </>
+      )}
       {cells.map((cell, i) => {
         const x = map.x + (i % map.cols) * map.pitch
         const y = map.y + Math.floor(i / map.cols) * map.pitch

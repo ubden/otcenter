@@ -3,4 +3,4 @@
 /**
  * Why a version was made.
  */
-export type Reason = "manual" | "schedule" | "change" | "folder" | "import" | "before_restore";
+export type Reason = "manual" | "schedule" | "change" | "folder" | "import" | "before_restore" | "restore";

@@ -1,4 +1,5 @@
 import type { BackupState, Device, Job, Reason, Version } from '../api/types'
+import { fetched } from './engineering'
 import type { Plant } from './plant'
 import { type Program, program, type Unit, units } from './recorded'
 import { demoOnly, missing, Refusal } from './refusal'
@@ -31,7 +32,7 @@ export class Archive {
     if (!file) return undefined
     let book = this.books.get(device)
     if (!book) {
-      book = program(file).then((p) => ({ ...p, versions: [...p.versions] }))
+      book = program(file).then((p) => ({ ...p, versions: fetched(this.world.base, device, p.versions) }))
       this.books.set(device, book)
       // The next one who asks tries again.
       book.catch(() => this.books.delete(device))
@@ -49,7 +50,7 @@ export class Archive {
     for (const device of Object.keys(this.world.base.programs)) {
       const book = await this.book(device)
       const version = book?.versions.find((v) => v.id === id)
-      if (book && version) return { book, version, content: this.made.get(id) ?? id }
+      if (book && version) return { book, version, content: this.content(version) }
     }
     throw missing('version')
   }
@@ -80,7 +81,7 @@ export class Archive {
   }
 
   /** The visitor may have deleted it meanwhile. */
-  private isThere({ id }: Device) {
+  isThere({ id }: Device) {
     return this.world.devices.some((d) => d.id === id)
   }
 
@@ -101,7 +102,7 @@ export class Archive {
     })
   }
 
-  private active(device: string) {
+  active(device: string) {
     return this.world.jobs.find((j) => j.device_id === device && !j.finished_at)
   }
 
@@ -149,7 +150,7 @@ export class Archive {
     return structuredClone(job)
   }
 
-  private tell(job: Job) {
+  tell(job: Job) {
     this.world.publish({ type: 'job', data: structuredClone(job) })
   }
 
@@ -162,7 +163,7 @@ export class Archive {
     Object.assign(job, { state: 'running' })
     this.tell(job)
     const site = this.plant.site(d.id)
-    const files = book.details[this.made.get(runs.id) ?? runs.id]!.files
+    const files = book.details[this.content(runs)]!.files
     if (!site?.isAway && !site?.isProtected)
       for (const [i, f] of files.entries()) {
         if (!this.isThere(d)) return
@@ -172,7 +173,7 @@ export class Archive {
       }
     if (!this.isThere(d)) return
     if (site?.isAway || site?.isProtected) await this.fail(d, job, site.isAway)
-    else this.keep(d, job, book, last, runs, note, files.length)
+    else await this.keep(d, job, note, files.length)
   }
 
   private async fail(d: Device, job: Job, isAway: boolean) {
@@ -192,35 +193,50 @@ export class Archive {
     if (isNews) this.world.event(d.id, 'backup.failed', 'warning', { error: why.error_kind })
   }
 
-  private keep(d: Device, job: Job, book: Program, last: Version, runs: Version, note: string, files: number) {
+  /** The name of the recorded content that a version has. */
+  private content({ id }: Version) {
+    return this.made.get(id) ?? id
+  }
+
+  /** From now on the device holds what this version holds. */
+  load(v: Version) {
+    this.runs.set(v.device_id, v)
+  }
+
+  /** Reads the device. Nothing comes back when it still holds what was stored last. */
+  async store(d: Device, { reason, actor, note }: { reason: Reason; actor: string; note: string }) {
+    const book = (await this.book(d.id))!
+    const last = book.versions.find((v) => v.stream === 'device')!
+    const runs = this.runs.get(d.id) ?? last
     const now = Date.now()
     const state = this.world.backups.get(d.id)!
-    const isSame = (this.made.get(last.id) ?? last.id) === (this.made.get(runs.id) ?? runs.id)
-    let result: Job['result'] = { unchanged: true }
-    if (!isSame) {
-      const id = newId()
-      const changed = compared(book, runs.id, this.made.get(last.id) ?? last.id)
-      const version: Version = {
-        ...runs,
-        id,
-        number: Math.max(...book.versions.map((v) => v.number)) + 1,
-        at: now,
-        reason: job.reason,
-        actor: job.actor,
-        note,
-        approved_by: null,
-        approved_at: null,
-        changes: { files: changed.map(({ path, kind, logic }) => ({ path, kind, logic })), total: changed.length },
-      }
-      this.made.set(id, runs.id)
-      book.versions.unshift(version)
-      Object.assign(state, { device_version: version.number, device_version_at: now })
-      result = { version: id, number: version.number }
-    }
     Object.assign(state, { checked_at: now, verified_at: now, tried_at: now, failures: 0 })
     Object.assign(state, { error_kind: null, error_text: null, changed_at: null })
-    Object.assign(job, { state: 'done', done: files, total: files, step: '', finished_at: now, result })
-    const version = isSame ? undefined : book.versions[0]!
+    const content = this.content(runs)
+    if (this.content(last) === content) return undefined
+    const changed = compared(book, content, this.content(last))
+    const version: Version = {
+      ...runs,
+      id: newId(),
+      number: Math.max(...book.versions.map((v) => v.number)) + 1,
+      at: now,
+      reason,
+      actor,
+      note,
+      approved_by: null,
+      approved_at: null,
+      changes: { files: changed.map(({ path, kind, logic }) => ({ path, kind, logic })), total: changed.length },
+    }
+    this.made.set(version.id, content)
+    book.versions.unshift(version)
+    Object.assign(state, { device_version: version.number, device_version_at: now })
+    return version
+  }
+
+  private async keep(d: Device, job: Job, note: string, files: number) {
+    const version = await this.store(d, { reason: job.reason, actor: job.actor, note })
+    const result = version ? { version: version.id, number: version.number } : { unchanged: true }
+    Object.assign(job, { state: 'done', done: files, total: files, step: '', finished_at: Date.now(), result })
     this.world.publish({ type: 'history', data: d.id })
     if (version) {
       const { id, number, changes } = version
@@ -234,6 +250,15 @@ export class Archive {
 /** Two contents that were compared when the demo was recorded. */
 export function compared(book: Program, newer: string, older: string) {
   const files = book.compared[`${newer}/${older}`]
-  if (!files) throw demoOnly()
-  return files
+  if (files) return files
+  const back = book.compared[`${older}/${newer}`]
+  if (!back) throw demoOnly()
+  const kind = { added: 'removed', removed: 'added', changed: 'changed' } as const
+  return back.map((f) => ({
+    ...f,
+    kind: kind[f.kind],
+    old_size: f.new_size,
+    new_size: f.old_size,
+    texts: f.texts.map((t) => ({ ...t, kind: kind[t.kind] })),
+  }))
 }

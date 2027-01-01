@@ -67,6 +67,9 @@ pub enum CopyTrial {
 /// as it goes to the server and the account it was entered for.
 fn settle(app: &App, id: Option<&str>, input: &mut CopyTargetInput) -> ApiResult<String> {
     input.path = tidy(&input.path);
+    if cfg!(not(windows)) && input.path.starts_with(r"\\") {
+        return Err(ApiError::invalid("share_not_mounted"));
+    }
     let share = share_of(&input.path);
     let is_device = input.path.starts_with(r"\\") && share.is_none();
     if !Path::new(&input.path).is_absolute() || is_device {

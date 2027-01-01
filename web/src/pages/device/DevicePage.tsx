@@ -1,4 +1,4 @@
-import { ArrowLeft, Pencil, Server, Trash2 } from 'lucide-react'
+import { ArrowLeft, Maximize2, Pencil, Server, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api } from '../../api/client'
@@ -14,17 +14,19 @@ import {
   useRetry,
   useStatus,
 } from '../../api/queries'
+import { useTools } from '../../api/tools'
 import type { Device, DeviceStatus, Diagnostic } from '../../api/types'
+import { hasDetails } from '../../drawings'
 import { type Key, useI18n } from '../../i18n'
 import { fold } from '../../text'
-import { Button, Confirm, cx, Empty, Facts, Heading, IconButton, Loading, Tabs } from '../../ui/base'
+import { Button, buttonLook, Confirm, cx, Empty, Facts, Heading, IconButton, Loading, Tabs } from '../../ui/base'
 import { useAging } from '../../ui/clock'
 import { DeviceArt, Mark, type Shown, shown } from '../../ui/device'
 import { Failed } from '../../ui/Failed'
 import { StageLoading, StageSurface } from '../../ui/stage'
 import { Timeline } from '../../ui/Timeline'
 import { asksPort, type Options, withPort } from '../devices/connection'
-import { ModelDetails } from '../Library'
+import { closeLook, ModelDetails } from '../Library'
 import { CardsTab, useHasCards } from './cards/CardsTab'
 import { DeviceForm } from './DeviceForm'
 import { DeviceHero } from './DeviceHero'
@@ -150,6 +152,15 @@ export function DevicePage() {
         {tab === 'connection' && <ConnectionTab device={device} status={status} entry={entry} reporter={reporter} />}
         {tab === 'model' && entry && (
           <div className="max-w-4xl">
+            {hasDetails(entry.model) && (
+              <div className="mb-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-2xl bg-raised px-5 py-4">
+                <p className="max-w-prose text-ink-2">{t('insp_from_device')}</p>
+                <Link {...closeLook(entry.model.id)} className={buttonLook()}>
+                  <Maximize2 size={15} />
+                  {t('insp_open')}
+                </Link>
+              </div>
+            )}
             <ModelDetails entry={entry} />
           </div>
         )}
@@ -328,6 +339,7 @@ function ConnectionTab({
   const drivers = useDrivers().data ?? []
   const driver = drivers.find((d) => d.id === device.driver)
   const second = device.program && drivers.find((d) => d.id === device.program?.driver)
+  const tools = useTools(device)
   const every = driver?.transport === 'mqtt' ? Math.min(device.poll_seconds, LONGEST_AT_A_BROKER) : device.poll_seconds
   const options = driver && asksPort(driver) ? withPort(device) : (device.options as Options)
   const usual = driver?.default_port ? String(device.port ?? driver.default_port) : undefined
@@ -340,7 +352,10 @@ function ConnectionTab({
     [t('device_user'), device.username],
     [t('device_password'), device.has_password ? '••••••••' : undefined],
     [t('poll'), driver && `${every} ${t('seconds')}`],
-    [t('program_way'), second ? `${second.name} :${device.program?.port ?? second.default_port}` : undefined],
+    [
+      t('program_way'),
+      tools ?? (second ? `${second.name} :${device.program?.port ?? second.default_port}` : undefined),
+    ],
     [t('program_user'), device.program?.username],
     [t('note'), device.note],
   ]

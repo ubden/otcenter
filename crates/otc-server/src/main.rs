@@ -1,6 +1,13 @@
 #[cfg(windows)]
-use std::{ffi::OsString, path::Path};
-use std::{net::SocketAddr, path::PathBuf, process::ExitCode, time::Duration};
+use std::ffi::OsString;
+use std::{
+    io::IsTerminal,
+    net::SocketAddr,
+    path::{Path, PathBuf},
+    process::ExitCode,
+    sync::Mutex,
+    time::Duration,
+};
 
 use clap::{Parser, Subcommand};
 use otc_server::{
@@ -120,9 +127,27 @@ fn default_data_dir() -> PathBuf {
     if cfg!(windows) {
         PathBuf::from(std::env::var_os("ProgramData").unwrap_or_else(|| "C:\\ProgramData".into()))
             .join("OTCenter")
+    } else if cfg!(target_os = "macos") {
+        "/Library/Application Support/OTCenter".into()
     } else {
         "/var/lib/otcenter".into()
     }
+}
+
+/// Ends with Ctrl+C, and with the signal that Linux and a Mac send to a service.
+async fn asked_to_stop() {
+    #[cfg(unix)]
+    {
+        use tokio::signal::unix::{SignalKind, signal};
+        if let Ok(mut end) = signal(SignalKind::terminate()) {
+            tokio::select! {
+                _ = tokio::signal::ctrl_c() => {}
+                _ = end.recv() => {}
+            }
+            return;
+        }
+    }
+    let _ = tokio::signal::ctrl_c().await;
 }
 
 fn read_line(prompt: &str) -> std::io::Result<String> {
@@ -293,10 +318,17 @@ fn carry_out(cli: Cli) -> Result<(), Failed> {
         command => command,
     };
     let filter = EnvFilter::try_from_env("OTCENTER_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
-    tracing_subscriber::fmt()
+    let lines = tracing_subscriber::fmt()
         .with_env_filter(filter)
-        .with_target(false)
-        .init();
+        .with_target(false);
+    // Where nobody shortens the output of a service, it gets a file for each day.
+    match std::env::var_os("OTCENTER_LOGS") {
+        Some(folder) => {
+            let files = Mutex::new(otc_server::DailyLog::new(folder.into()));
+            lines.with_ansi(false).with_writer(files).init();
+        }
+        None => lines.with_ansi(std::io::stdout().is_terminal()).init(),
+    }
     let runtime = tokio::runtime::Runtime::new()?;
     let done = runtime.block_on(work(command, dir));
     // Some work cannot be interrupted, and nobody waits for it at the end. Until then nobody
@@ -343,14 +375,34 @@ fn backup_folder(dir: &Path) -> Result<PathBuf, Failed> {
     Ok(chosen.unwrap_or_else(|| dir.join("backups")))
 }
 
+/// What the administrator writes there, the account of the service could not read.
+#[cfg(unix)]
+fn as_its_owner(dir: &Path) -> Result<(), Failed> {
+    use std::os::unix::fs::MetadataExt;
+    let owner = std::fs::metadata(dir).map_or(0, |m| m.uid());
+    if owner == 0 || !rustix::process::geteuid().is_root() {
+        return Ok(());
+    }
+    // Any other folder belongs to a person, and an account for the service need not exist.
+    let account = match dir == default_data_dir() {
+        true if cfg!(target_os = "macos") => "_otcenter".to_owned(),
+        true => "otcenter".to_owned(),
+        false => format!("'#{owner}'"),
+    };
+    Err(Failed::new(
+        Failed::OTHER,
+        format!("Bu komutu verilerin sahibi olan hesapla çalıştırın: sudo -u {account} otcenter …"),
+        format!(
+            "Run this command with the account that owns the data: sudo -u {account} otcenter …"
+        ),
+    ))
+}
+
 async fn work(command: Command, dir: PathBuf) -> Result<Option<DataLock>, Failed> {
+    #[cfg(unix)]
+    as_its_owner(&dir)?;
     Ok(match command {
-        Command::Run { listen } => {
-            let stop = async {
-                let _ = tokio::signal::ctrl_c().await;
-            };
-            Some(serve(dir, listen, |_| {}, stop).await?)
-        }
+        Command::Run { listen } => Some(serve(dir, listen, |_| {}, asked_to_stop()).await?),
         #[cfg(windows)]
         Command::Service(_) => unreachable!("carried out before"),
         // Safe beside a running server: it asks the database for the password every time.

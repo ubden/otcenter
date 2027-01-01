@@ -5,25 +5,27 @@ import type { Device } from '../../../api/types'
 import { useI18n } from '../../../i18n'
 import { Button, ErrorNote, Modal } from '../../../ui/base'
 import { Mark } from '../../../ui/device'
-import { programOf, wayOf } from './way'
+import { holdsInStop, programOf, wayOf } from './way'
+
+/** The driver through which the program comes. */
+export const useProgramDriver = (device: Device) => {
+  const { driver } = programOf(device)
+  return useDrivers().data?.find((d) => d.id === driver)
+}
 
 /** Undefined until the drivers are known. */
 export function useWay(device: Device) {
-  const drivers = useDrivers().data
-  const { driver, options } = programOf(device)
-  return (
-    drivers &&
-    wayOf(
-      drivers.find((d) => d.id === driver),
-      options,
-    )
-  )
+  const isKnown = !!useDrivers().data
+  const driver = useProgramDriver(device)
+  return isKnown ? wayOf(driver, programOf(device).options) : undefined
 }
 
 /** Starts a backup, after a question where the controller has to stand still for it. */
 export function useBackupNow(device: Device) {
   const operator = useCan('operator')
   const way = useWay(device)
+  const holds = holdsInStop(useProgramDriver(device), programOf(device).options)
+  const stands = useStatus(device.id)?.mode === 'stop'
   const job = useBackupJob(device.id)
   const [asking, setAsking] = useState(false)
   const run = useChange(() => api('POST', `/devices/${device.id}/backup`, {}), 'jobs')
@@ -45,7 +47,7 @@ export function useBackupNow(device: Device) {
     job,
     busy: run.isPending || !!job,
     error: asking ? null : run.error,
-    start: () => (way === 'stopped' ? setAsking(true) : run.mutate()),
+    start: () => (way === 'stopped' || (holds && stands) ? setAsking(true) : run.mutate()),
     question,
   }
 }

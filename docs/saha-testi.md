@@ -29,11 +29,18 @@ Deneme iki bölümdür. Birinci bölüm cihaza hiçbir şey yazmaz. İkinci böl
 | 9. Dışarıdan değişiklik | Üretici yazılımıyla küçük bir değişiklik yükleyin | OTCenter değişikliği fark etmeli. Eski programı geri yükleyince bu da görünmeli |
 | 10. Uzun süre | 24 saat izleme | Çevrim süresi, bağlantı sayısı ve cihaz günlüğü başlangıçtakiyle aynı |
 
+**S7-1500 V4.2 ve sonrası, çalışırken yedek.** Üretim dışında deneyin. Bağlantı ayarlarında **Makine çalışırken yedekle** seçeneğini açın, TIA Portal'da çevrim süresini izlerken **Şimdi yedekle** deyin. CPU RUN'da kalmalı; en uzun çevrim süresini yedekten önce ve yedek sırasında yazın. Sonra CPU'yu STOP'a alın ve bir gün bekleyin: takvim bu durumda yedek almamalı.
+
 Cihazın vermediği bir adımı "yok" diye yazın. Boş bırakılan adım denenmemiş sayılır.
+
+### Ağda arama
+
+1. **Cihaz ekle** > **Ağda bul** ile yalnızca deneme cihazının adresini arayın (örnek: `192.168.0.20`), sonra aralığı büyütün. Bulunan marka, model ve sürüm etiketle aynı olmalı; arama sırasında CPU durum değiştirmemeli.
+2. **Üreticinin kendi araması.** OTCenter bazı markalarda modeli ağdan öğrenemez, çünkü üreticinin arama paketini hiçbir kaynak anlatmıyor ([kesif.md](protokol/kesif.md)). Elinizde böyle bir cihaz varsa Wireshark kaydını başlatın, üreticinin programında bir kez "ara" deyin (DIAScreen veya DCISoft, Weintek Utility Manager, GX Works, Ether_Cfg, Panel Builder 600), kaydı durdurun. Kayda programın ve cihazın sürümünü yazın. Bu tek kayıt, o markanın da tek tıkla bulunmasını sağlayabilir.
 
 ## Bölüm 2: programı yükleme
 
-Bugün yalnızca ESP kartları için vardır ve yalnızca birinci bölüm sorunsuz bittiyse yapılır.
+Yalnızca birinci bölüm sorunsuz bittiyse yapılır. Aşağıdaki altı adım ESP kartları içindir; PLC'ler için sonraki başlığa bakın.
 
 1. Kartın pinlerine motor, vana veya ısıtıcı bağlı olmasın.
 2. Tam yedek alınmış ve bilgisayarda açılmış olsun. USB kablosu elinizin altında olsun; ağdan yükleme yarım kalırsa kart ancak onunla kurtulur.
@@ -41,6 +48,24 @@ Bugün yalnızca ESP kartları için vardır ve yalnızca birinci bölüm soruns
 4. Yükleme sürerken bir kez kartın beslemesini kesin. ESP32 eski programla açılmalı. ESP8266 bunu yapamaz, orada bu adımı atlayın.
 5. Bilerek bağlanamayan bir program yükleyin. ESP32 süre dolunca eski programa dönmeli ve OTCenter "Kart eski programına döndü" yazmalı.
 6. İlk programı geri yükleyin ve özetinin aynı olduğunu görün.
+
+### Eski bir sürümü PLC'ye geri yükleme
+
+Bir makineye değil, masadaki yedek bir CPU'ya yapılır. Çıkışlarına bir şey bağlı olmasın.
+
+1. Programı üreticinin yazılımıyla bir kez yedekleyin ve o yedeği açabildiğinizi görün.
+2. OTCenter ile yedek alın. Üreticinin yazılımıyla zararsız bir değişiklik yükleyin (örnek: bir yorum ya da kullanılmayan bir değişken) ve ikinci yedeği alın.
+3. **Cihaza geri yükle** ile ilk sürümü yükleyin. Yükleme sırasında OTCenter ne yazdıysa ve cihazın lambaları ne yaptıysa kayda geçirin.
+4. Bittiğinde sayfa sizden bir şey istiyorsa yapın (M241, M251 ve M262: kapatıp açma). Üreticinin yazılımıyla bağlanıp programın ilk sürüm olduğunu görün.
+5. İkinci bir denemede yazma sürerken ağ kablosunu çekin. OTCenter "bilinmiyor" ya da "değişmedi" demeli, "tamam" dememeli. Cihazın sonra nasıl açıldığını yazın.
+6. Yanlış parola ve başka bir modelin yedeğiyle deneyin; ikisinde de cihaza hiçbir şey yazılmamalı.
+
+Siemens için ayrıca bakılacaklar [siemens-webapi.md](protokol/siemens-webapi.md), Schneider için [dosya-aktarimi.md](protokol/dosya-aktarimi.md) içindedir.
+
+### Çalışan bilgisayarın imajı
+
+1. İmajı alın, sonra yedek bir diske geri açın ve bilgisayarı o diskle başlatın. Yalnızca bu, imajın işe yaradığını gösterir.
+2. İmaj alınırken hattın görüntü ve kayıt programlarının yavaşlayıp yavaşlamadığını yazın.
 
 ## ESP kartları: kitaplığın ilk denemesi
 

@@ -2,6 +2,7 @@
 
 use std::{error::Error, io, time::Duration};
 
+use bytes::Bytes;
 use otc_core::{DriverError, DriverResult, Endpoint};
 use reqwest::{Method, Response, header, redirect::Policy};
 use rustls::ClientConfig;
@@ -10,7 +11,7 @@ use serde_json::Value;
 use tokio::{task::yield_now, time::timeout};
 
 use super::{
-    permit::{Call, Content, Errand, Request, permitted},
+    permit::{Call, Content, Errand, Request, Right, permitted},
     settings::{Refused, Settings},
 };
 
@@ -86,9 +87,9 @@ impl Client {
     ) -> DriverResult<Vec<Outcome>> {
         let (first, count) = (self.next_id, calls.len());
         let request = Request::calls(calls);
-        // Nobody could close the ticket of a backup whose answer came too late.
+        // Nobody could close a ticket whose number came too late.
         let limit = match errand {
-            Errand::Backup => self.patience(),
+            Errand::Backup | Errand::Restore(_) => self.patience(),
             _ => self.timeout,
         };
         let answer = match self.send(errand, &request, token, limit).await {
@@ -124,6 +125,21 @@ impl Client {
         }
     }
 
+    /// Sends the file of a restore and returns the status. The CPU may break this off when it
+    /// starts again. `longest` is for the whole way.
+    pub async fn upload(
+        &mut self,
+        right: &Right,
+        ticket: &str,
+        file: Bytes,
+        longest: Duration,
+    ) -> DriverResult<u16> {
+        let request = Request::upload(ticket, file);
+        let errand = Errand::Upload(right, ticket);
+        let response = self.send(errand, &request, "", longest).await?;
+        Ok(response.status().as_u16())
+    }
+
     /// A few bytes too many here can stop a machine, so nothing leaves unchecked.
     pub async fn send(
         &mut self,
@@ -143,6 +159,11 @@ impl Client {
                     .body(body)
             }
             Content::Ticket(id) => self.http.request(Method::GET, format!("{url}?id={id}")),
+            Content::File(id, _) => self
+                .http
+                .request(Method::POST, format!("{url}?id={id}"))
+                .header(header::CONTENT_TYPE, "application/octet-stream")
+                .body(body),
         };
         if !token.is_empty() {
             http = http.header("X-Auth-Token", token);
@@ -183,7 +204,7 @@ impl Client {
     fn failure(&self, error: &reqwest::Error) -> DriverError {
         if let Some(sha256) = self.refused.take() {
             return DriverError::Precondition(format!(
-                "the certificate of the CPU is not known here or was renewed. Its SHA-256 is \
+                "the certificate of the CPU is not known here or was renewed. {ITS_SHA256}\
                  {sha256}. Compare it with the certificate in TIA Portal before you enter it; \
                  if it differs, somebody may sit in between"
             ));
@@ -205,6 +226,17 @@ impl Client {
             DriverError::protocol("the answer broke off or is no HTTP")
         }
     }
+}
+
+const ITS_SHA256: &str = "Its SHA-256 is ";
+
+/// The certificate that such an error speaks of.
+pub fn presented(e: &DriverError) -> Option<String> {
+    let DriverError::Precondition(text) = e else {
+        return None;
+    };
+    let (_, seen) = text.split_once(ITS_SHA256)?;
+    Some(seen.split('.').next()?.into())
 }
 
 fn http(tls: &ClientConfig, patience: Duration) -> DriverResult<reqwest::Client> {

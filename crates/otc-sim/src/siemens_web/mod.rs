@@ -7,6 +7,7 @@
 
 mod look;
 mod methods;
+mod restore;
 mod rpc;
 
 use std::{
@@ -24,6 +25,7 @@ use crate::{
 };
 
 pub use methods::METHODS;
+pub use restore::{Accident, Project};
 
 /// A session ends after this time without a call that carries its token.
 const SILENCE: Duration = Duration::from_secs(120);
@@ -69,6 +71,8 @@ struct Ticket {
     bytes: usize,
     /// Until it is closed the CPU does not go to RUN.
     made_in_stop: bool,
+    /// The way into the CPU instead of out of it.
+    is_restore: bool,
 }
 
 /// Everything a test may look at or change.
@@ -116,6 +120,22 @@ pub struct State {
     pub lost_bytes: usize,
     pub sign_ins: u32,
     pub failed_sign_ins: u32,
+    /// A restore has erased the load memory: no program, few methods, one user.
+    pub waits_for_project: bool,
+    /// So long nobody answers after a restart.
+    pub restart_takes: Duration,
+    away_until: Duration,
+    /// When the CPU starts again, and with which project.
+    restarting: Option<(Duration, Option<Project>)>,
+    /// The only user that the CPU knows without a project.
+    restored_by: Option<String>,
+    /// Backup files that this CPU has a signature for, and what is in them.
+    pub projects: Vec<Project>,
+    pub accident: Accident,
+    /// Restarts because of a restore: the one that formats, and the one that activates.
+    pub formats: u32,
+    pub activations: u32,
+    pub is_write_protected: bool,
     /// Methods and requests that change something or that nobody needs who only looks.
     pub strange: Vec<String>,
     sessions: Vec<Session>,
@@ -160,6 +180,16 @@ impl State {
             lost_bytes: 0,
             sign_ins: 0,
             failed_sign_ins: 0,
+            waits_for_project: false,
+            restart_takes: Duration::from_millis(200),
+            away_until: Duration::ZERO,
+            restarting: None,
+            restored_by: None,
+            projects: vec![],
+            accident: Accident::None,
+            formats: 0,
+            activations: 0,
+            is_write_protected: false,
             strange: vec![],
             sessions: vec![],
             tickets: vec![],
@@ -300,8 +330,14 @@ impl WebCpu {
         self.called().iter().filter(|m| *m == method).count()
     }
 
-    fn answer(&self, request: &Seen) -> Vec<u8> {
+    /// Nothing while the CPU starts again.
+    fn answer(&self, request: &Seen) -> Option<Vec<u8>> {
         let mut state = self.state();
+        state.pass_time();
+        (!state.is_away()).then(|| Self::reply_of(&mut state, request))
+    }
+
+    fn reply_of(state: &mut State, request: &Seen) -> Vec<u8> {
         // Before V4.1 every request needs a new connection.
         let keeps_alive = state.version >= 41 && state.family != Family::S71200;
         let body = String::from_utf8_lossy(&request.body);
@@ -312,10 +348,11 @@ impl WebCpu {
         }
         let (status, header, body) = match (request.method.as_str(), request.path.as_str()) {
             ("POST", "/api/jsonrpc") if request.header("content-type") == "application/json" => {
-                let body = rpc::answer(&mut state, request);
+                let body = rpc::answer(state, request);
                 (200, String::new(), body.into_bytes())
             }
             ("GET", "/api/ticket") => state.hand_out(request.query.get("id")),
+            ("POST", "/api/ticket") => state.take_in(request),
             (method, path) => {
                 state.strange.push(format!("{method} {path}"));
                 (404, String::new(), vec![])
@@ -327,9 +364,11 @@ impl WebCpu {
 
 impl State {
     fn hand_out(&mut self, id: Option<&String>) -> (u16, String, Vec<u8>) {
+        // The CPU will know its own file again.
+        self.pack();
         let ticket = self.tickets.iter_mut().find(|t| Some(&t.id) == id);
         // Each ticket is good for one download.
-        match ticket.filter(|t| t.state == "created") {
+        match ticket.filter(|t| t.state == "created" && !t.is_restore) {
             Some(ticket) if self.version >= 30 => {
                 ticket.state = self.after_download;
                 ticket.bytes = self.image.len();
@@ -377,7 +416,7 @@ impl Wire for WebCpu {
             return vec![];
         };
         lock(&self.seen).push(request.clone());
-        vec![self.answer(&request)]
+        self.answer(&request).into_iter().collect()
     }
 }
 

@@ -42,18 +42,29 @@ pub struct About {
     /// Where the source and the releases are; `null` while there is no such place.
     pub repository: Option<String>,
     pub installed: Installed,
-    /// Whether the licences of the libraries lie beside this program.
+    /// Whether the licences of the libraries came with this program.
     pub third_party: bool,
 }
 
-/// The folder of this program.
-fn beside() -> Option<PathBuf> {
-    std::env::current_exe().ok()?.parent().map(Into::into)
+/// Where the licences are: beside this program, or where a package for Linux or a Mac puts them.
+fn papers() -> Option<PathBuf> {
+    // On a Mac a link leads to the program.
+    let program = std::env::current_exe().ok()?.canonicalize().ok()?;
+    let mut places = program.ancestors().skip(1);
+    let beside = places.next()?.to_path_buf();
+    let shared = places.take(2).map(|p| p.join("share/doc/otcenter"));
+    let has = |p: &PathBuf| p.join(THIRD_PARTY).is_file();
+    let place = match cfg!(unix) && !has(&beside) {
+        true => shared.into_iter().find(has),
+        false => None,
+    };
+    Some(place.unwrap_or(beside))
 }
 
 pub async fn look(State(app): State<App>, _: Viewer) -> Json<About> {
     let updates = &app.updates;
-    let has = |name: &str| beside().is_some_and(|dir| dir.join(name).is_file());
+    let papers = papers();
+    let has = |name: &str| papers.as_ref().is_some_and(|dir| dir.join(name).is_file());
     Json(About {
         version: updates.access.version.clone(),
         built: option_env!("OTCENTER_BUILT").map(Into::into),
@@ -70,7 +81,7 @@ pub async fn licence(
     _: Viewer,
     extract::Path(which): extract::Path<String>,
 ) -> ApiResult<Response> {
-    licence_in(beside().as_deref(), &which).await
+    licence_in(papers().as_deref(), &which).await
 }
 
 /// Only these three names lead to a file.

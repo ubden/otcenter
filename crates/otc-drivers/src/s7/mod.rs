@@ -6,17 +6,21 @@
 mod image;
 mod wire;
 
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, time::Duration};
 
 use async_trait::async_trait;
 use otc_core::*;
 use serde_json::json;
+use tokio::time::sleep;
 
 pub use wire::{Area, BlockInfo, S7Client};
 
-use crate::net::{Bytes, text};
+use crate::net::{self, Bytes, text};
 
 pub struct S7Driver;
+
+/// Where the CPU sits: S7-300, S7-400, S7-1200 and 1500, some of them also in 0.
+const SLOTS: [&str; 4] = ["2", "3", "1", "0"];
 
 /// User blocks. System blocks (SFC, SFB) belong to the firmware and are skipped.
 const USER_BLOCKS: [(u8, &str); 5] = [
@@ -216,6 +220,32 @@ impl Driver for S7Driver {
         read_identity(&mut S7Client::connect(ep).await?).await
     }
 
+    /// Finds the slot as well, which is the one thing about these CPUs that nobody knows by heart.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        drop(net::connect(ep, wire::PORT).await?);
+        let given = ep.options.get("slot").map(String::as_str);
+        let others = SLOTS.into_iter().filter(|s| Some(*s) != given);
+        let mut why = DriverError::Timeout;
+        for slot in given.into_iter().chain(others) {
+            // The CPU needs a moment to give the last connection back.
+            sleep(Duration::from_millis(100)).await;
+            let identity = match self.identify(&ep.clone().with_option("slot", slot)).await {
+                Ok(identity) => identity,
+                Err(DriverError::Unsupported(_)) => Identity::default(),
+                Err(DriverError::Timeout) => return Err(DriverError::Timeout),
+                Err(e) => {
+                    why = e;
+                    continue;
+                }
+            };
+            return Ok(Greeting {
+                options: [("slot".to_owned(), slot.to_owned())].into(),
+                ..identity.into()
+            });
+        }
+        Err(why)
+    }
+
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport> {
         let mut c = S7Client::connect(ep).await?;
         let state = optional(c.szl(0x0424, 0).await)?.unwrap_or_default();
@@ -323,7 +353,8 @@ impl Driver for S7Driver {
                     "Live data block values.",
                 ),
             ],
-            restorable: true,
+            // Loading blocks into a CPU is not documented by Siemens, so OTCenter does not do it.
+            restorable: false,
         })
     }
 }

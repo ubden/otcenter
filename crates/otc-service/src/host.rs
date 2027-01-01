@@ -3,9 +3,10 @@
 use std::{
     ffi::OsString,
     sync::{
-        OnceLock,
+        Mutex, OnceLock, PoisonError,
         atomic::{AtomicBool, Ordering},
     },
+    thread,
     time::Duration,
 };
 
@@ -25,6 +26,8 @@ use crate::Failed;
 /// Windows should wait for the beginning so long, and for the end.
 const BEGINNING: Duration = Duration::from_secs(60);
 const END: Duration = Duration::from_secs(20);
+/// So often it hears that the service is still ending.
+const PULSE: Duration = Duration::from_secs(5);
 const ERROR_FAILED_SERVICE_CONTROLLER_CONNECT: i32 = 1063;
 
 type Work = Box<dyn Fn(Control) -> u8 + Send + Sync>;
@@ -34,6 +37,8 @@ static WORK: OnceLock<(&'static str, Work)> = OnceLock::new();
 static STATUS: OnceLock<ServiceStatusHandle> = OnceLock::new();
 static STOP: Notify = Notify::const_new();
 static IS_STOPPING: AtomicBool = AtomicBool::new(false);
+/// How often Windows has heard that the service is still ending. `None` when it is over.
+static BEATS: Mutex<Option<u32>> = Mutex::new(Some(0));
 
 /// The connection of the running service with Windows.
 #[derive(Clone, Copy)]
@@ -43,7 +48,7 @@ impl Control {
     /// The beginning is over: whoever has started the service may go on.
     pub fn ready(self) {
         if !IS_STOPPING.load(Ordering::SeqCst) {
-            tell(ServiceState::Running, 0);
+            tell(ServiceState::Running, 0, 0);
         }
     }
 
@@ -85,9 +90,27 @@ fn main(_: Vec<OsString>) {
         return;
     };
     let _ = STATUS.set(status);
-    tell(ServiceState::StartPending, 0);
+    tell(ServiceState::StartPending, 0, 0);
+    thread::spawn(beat);
     let code = work(Control(()));
-    tell(ServiceState::Stopped, code);
+    *BEATS.lock().unwrap_or_else(PoisonError::into_inner) = None;
+    tell(ServiceState::Stopped, code, 0);
+}
+
+/// The end can take minutes while a program is on its way into a controller. Without a word
+/// Windows would take the service for one that hangs.
+fn beat() {
+    loop {
+        thread::sleep(PULSE);
+        let mut beats = BEATS.lock().unwrap_or_else(PoisonError::into_inner);
+        let Some(beats) = beats.as_mut() else {
+            return;
+        };
+        if IS_STOPPING.load(Ordering::SeqCst) {
+            *beats += 1;
+            tell(ServiceState::StopPending, 0, *beats);
+        }
+    }
 }
 
 /// Keeps nothing: `windows-service` frees what belongs to a handler with the first order to
@@ -96,7 +119,7 @@ fn on_control(control: ServiceControl) -> ServiceControlHandlerResult {
     match control {
         ServiceControl::Stop | ServiceControl::Preshutdown => {
             IS_STOPPING.store(true, Ordering::SeqCst);
-            tell(ServiceState::StopPending, 0);
+            tell(ServiceState::StopPending, 0, 0);
             STOP.notify_one();
             ServiceControlHandlerResult::NoError
         }
@@ -105,14 +128,14 @@ fn on_control(control: ServiceControl) -> ServiceControlHandlerResult {
     }
 }
 
-fn tell(state: ServiceState, code: u8) {
+fn tell(state: ServiceState, code: u8, beats: u32) {
     if let Some(status) = STATUS.get() {
         // When Windows does not listen there is nobody else to tell.
-        let _ = status.set_service_status(status_of(state, code));
+        let _ = status.set_service_status(status_of(state, code, beats));
     }
 }
 
-fn status_of(state: ServiceState, code: u8) -> ServiceStatus {
+fn status_of(state: ServiceState, code: u8, beats: u32) -> ServiceStatus {
     ServiceStatus {
         service_type: ServiceType::OWN_PROCESS,
         current_state: state,
@@ -125,7 +148,7 @@ fn status_of(state: ServiceState, code: u8) -> ServiceStatus {
             0 => ServiceExitCode::NO_ERROR,
             code => ServiceExitCode::ServiceSpecific(code.into()),
         },
-        checkpoint: 0,
+        checkpoint: beats,
         wait_hint: match state {
             ServiceState::StartPending => BEGINNING,
             ServiceState::StopPending => END,
@@ -141,7 +164,7 @@ mod tests {
 
     #[test]
     fn only_a_running_service_can_be_stopped() {
-        let running = status_of(ServiceState::Running, 0);
+        let running = status_of(ServiceState::Running, 0, 0);
         assert!(
             running
                 .controls_accepted
@@ -152,16 +175,17 @@ mod tests {
             ServiceState::StopPending,
             ServiceState::Stopped,
         ] {
-            assert!(status_of(state, 0).controls_accepted.is_empty());
+            assert!(status_of(state, 0, 1).controls_accepted.is_empty());
         }
         assert_eq!(
-            status_of(ServiceState::Stopped, 5).exit_code,
+            status_of(ServiceState::Stopped, 5, 0).exit_code,
             ServiceExitCode::ServiceSpecific(5)
         );
         assert_eq!(
-            status_of(ServiceState::StopPending, 0).wait_hint,
+            status_of(ServiceState::StopPending, 0, 0).wait_hint,
             Duration::from_secs(20)
         );
+        assert_eq!(status_of(ServiceState::StopPending, 0, 3).checkpoint, 3);
     }
 
     #[test]

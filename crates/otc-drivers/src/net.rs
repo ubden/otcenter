@@ -32,6 +32,15 @@ pub async fn connect(ep: &Endpoint, default_port: u16) -> DriverResult<TcpStream
     Ok(stream)
 }
 
+/// Runs the job in a task of its own. A caller who goes away must not leave a session, an open
+/// ticket or half a file behind in the device.
+pub async fn to_the_end<T: Send + 'static>(
+    job: impl Future<Output = DriverResult<T>> + Send + 'static,
+) -> DriverResult<T> {
+    let done = tokio::spawn(job).await;
+    done.unwrap_or_else(|e| Err(DriverError::Io(e.to_string())))
+}
+
 /// A TCP connection that exchanges length-delimited frames.
 pub struct TcpLink {
     stream: TcpStream,

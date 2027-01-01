@@ -123,6 +123,8 @@ pub struct Entry {
     pub identity: Option<Identity>,
     pub missing: Vec<Text>,
     pub restorable: bool,
+    /// See [`NewVersion::by_text`].
+    pub by_text: bool,
 }
 
 impl App {
@@ -199,6 +201,7 @@ impl App {
                     restorable: entry.restorable,
                     reader: READER_VERSION,
                     files: new,
+                    by_text: entry.by_text,
                 },
             )
         })
@@ -214,7 +217,8 @@ impl App {
     /// The first version of a line is no news; every later one means that something changed.
     async fn announce(&self, v: &Version) -> ApiResult<()> {
         self.publish(Live::History(v.device_id.clone()));
-        if v.changes.total == 0 || v.reason == Reason::Import {
+        // What was written by OTCenter itself is told by the restore.
+        if v.changes.total == 0 || matches!(v.reason, Reason::Import | Reason::Restore) {
             return Ok(());
         }
         let (kind, severity) = match v.stream {
@@ -262,6 +266,31 @@ impl App {
             identity: Some(capture.identity),
             missing: capture.missing,
             restorable: capture.restorable,
+            by_text: false,
+        };
+        self.record(entry, files).await
+    }
+
+    /// Stores what a maker's program on an engineering computer read from the device.
+    pub async fn record_read(
+        &self,
+        device_id: &str,
+        files: Vec<Original>,
+        reason: Reason,
+        actor: String,
+        note: String,
+        by_text: bool,
+    ) -> ApiResult<Option<Version>> {
+        let entry = Entry {
+            device_id: device_id.into(),
+            stream: Stream::Device,
+            reason,
+            actor,
+            note,
+            identity: None,
+            missing: vec![],
+            restorable: true,
+            by_text,
         };
         self.record(entry, files).await
     }
@@ -329,6 +358,7 @@ impl App {
             identity: None,
             missing: vec![],
             restorable: false,
+            by_text: false,
         };
         self.record(entry, all).await
     }

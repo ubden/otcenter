@@ -34,8 +34,11 @@ fn message(code: i64) -> &'static str {
         101 => "Already authenticated",
         102 => "Password expired",
         400 => "Not found",
+        5 => "System is read-only",
         1000 => "Backup creation in progress",
+        1001 => "Backup restoration in progress",
         1004 => "PLC not in STOP",
+        1005 => "Legitimation failed",
         1006 => "Wrong operating mode",
         1100 => "Invalid hardware identifier",
         -32600 => "Invalid Request",
@@ -90,7 +93,10 @@ fn reply(state: &mut State, token: &mut String, call: &Value) -> Option<String> 
 }
 
 fn run(state: &mut State, token: &mut String, method: &str, params: &Params) -> Outcome {
-    let methods = offered(state.family, state.version, state.safety.is_some());
+    let methods = match state.waits_for_project {
+        true => super::restore::OFFERED.to_vec(),
+        false => offered(state.family, state.version, state.safety.is_some()),
+    };
     if !methods.contains(&method) {
         return Err(-32601);
     }
@@ -116,6 +122,7 @@ fn run(state: &mut State, token: &mut String, method: &str, params: &Params) -> 
     };
     let needed = match method {
         "Plc.CreateBackup" => Some("backup_plc"),
+        "Plc.RestoreBackup" => Some("restore_plc"),
         // A valid token is enough.
         "Api.BrowseTickets" | "Api.CloseTicket" => None,
         _ => Some("read_diagnostics"),
@@ -129,6 +136,7 @@ fn run(state: &mut State, token: &mut String, method: &str, params: &Params) -> 
         "Api.BrowseTickets" => state.browse_tickets(token, params),
         "Api.CloseTicket" => state.close_ticket(token, params),
         "Plc.CreateBackup" => state.create_backup(token, params),
+        "Plc.RestoreBackup" => state.restore_backup(token, user.as_deref(), params),
         "Api.Browse" => {
             only(params, &[])?;
             Ok(methods.iter().map(|m| json!({ "name": m })).collect())
@@ -224,6 +232,7 @@ impl State {
             state: "created",
             bytes: 0,
             made_in_stop: self.mode == "stop",
+            is_restore: false,
         });
         Ok(json!(id))
     }
@@ -238,7 +247,7 @@ impl State {
                 json!({
                     "id": t.id,
                     "date_created": "2026-01-15T08:00:00Z",
-                    "provider": "Plc.CreateBackup",
+                    "provider": if t.is_restore { "Plc.RestoreBackup" } else { "Plc.CreateBackup" },
                     "state": t.state,
                     "data": { "bytes_processed": t.bytes },
                 })

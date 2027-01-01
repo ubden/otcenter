@@ -20,6 +20,11 @@ use crate::{App, Config, LoadPace, UpdateAccess, app::chosen_cards, router};
 
 /// For running work and open connections at the end. Windows waits 20 seconds for a service.
 const PATIENCE: Duration = Duration::from_secs(12);
+/// A program that the server itself writes into a controller is waited for as long as it moves on.
+/// The longest time without a sign is the restart of an S7-1500, five minutes. The service tells
+/// Windows meanwhile that it is still ending; systemd and launchd wait longer than this.
+const SILENCE: Duration = Duration::from_secs(8 * 60);
+const LONGEST_WRITE: Duration = Duration::from_secs(130 * 60);
 
 static SERVICE: AtomicBool = AtomicBool::new(false);
 
@@ -159,6 +164,17 @@ pub async fn serve(
     let alone = DataLock::take(&dir)?;
     // Before the database is opened: a server that nobody can reach must not begin to work.
     let taken = |e: std::io::Error| {
+        if cfg!(unix) && e.kind() == ErrorKind::PermissionDenied {
+            return Failed::new(
+                Failed::ADDRESS,
+                format!(
+                    "{listen} adresi açılamadı; 1024'ten küçük portlar yöneticiye ayrılmıştır, 8470 gibi daha büyük bir port seçin: {e}"
+                ),
+                format!(
+                    "Cannot open {listen}; ports below 1024 are kept for the administrator, choose a higher one such as 8470: {e}"
+                ),
+            );
+        }
         // Windows also keeps ports for itself and then refuses them.
         let is_taken = matches!(e.kind(), ErrorKind::AddrInUse | ErrorKind::PermissionDenied);
         Failed::new(
@@ -205,6 +221,11 @@ pub async fn serve(
     // Somebody may be in the middle of a long download; nobody waits for that.
     let _ = timeout(PATIENCE, async { tokio::join!(app.stop(), &mut served) }).await;
     served.abort();
+    // A controller must not be left with half a program because somebody restarts the server.
+    if app.jobs.is_writing_back() {
+        tracing::warn!("waiting for a program that is being written into a device");
+        let _ = timeout(LONGEST_WRITE, app.written(SILENCE)).await;
+    }
     tracing::info!("OTCenter has stopped");
     Ok(alone)
 }

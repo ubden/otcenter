@@ -1,9 +1,10 @@
-//! Images of memory cards: copying a card, keeping images, writing one back.
+//! Images of memory cards and disks: copying a card, keeping images, writing one back.
 //!
 //! The steps with a card run in the program `otcenter-card`, one at a time on this computer.
 //! An image carries the id of the job that made it, so that a server that was interrupted
 //! knows its own leftovers.
 
+mod computer;
 #[cfg(windows)]
 mod helper;
 mod tool;
@@ -18,9 +19,9 @@ use std::{
 use axum::{body::Bytes, http::StatusCode};
 use futures_util::{Stream, TryStreamExt};
 use otc_store::{
-    CardContent, CardFiles, CardImage, CardImageOrigin, CardRecord, Device, Job, JobKind, JobState,
-    Reason, StoreError, add_card_image, audit, card_image, card_images, device, interrupted_jobs,
-    now_ms, prove_card_image, save_job, setting,
+    CardContent, CardFiles, CardImage, CardImageOrigin, CardRecord, Device, ImageKind, Job,
+    JobKind, JobState, Reason, StoreError, add_card_image, audit, card_image, card_images, device,
+    interrupted_jobs, now_ms, prove_card_image, save_job, setting,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -28,11 +29,13 @@ use sha2::{Digest, Sha256};
 use tokio::{io::AsyncWriteExt, sync::Notify, task::JoinHandle, time::timeout};
 use ts_rs::TS;
 
+pub use computer::{ComputerImageInput, make as make_of_computer, take as take_of_computer};
 pub use tool::CardAccess;
 use tool::{Card, CardState, Failure, Stage, Step, Task, Token, Tool};
 
 use crate::{
     App, Library,
+    copies::room,
     error::{ApiError, ApiResult},
     jobs::queued,
     live::Live,
@@ -51,24 +54,29 @@ pub struct Cards {
     access: CardAccess,
     /// Ends the job in [`SLOT`].
     stop: Mutex<Arc<Notify>>,
+    computers: computer::Computers,
 }
 
 impl Cards {
     pub fn new(access: CardAccess) -> Self {
         Self {
             access,
-            stop: Mutex::default(),
+            ..Self::default()
         }
     }
 }
 
-/// `result` of a job of the kinds `card_read`, `card_write` and `card_upload`.
+/// `result` of a job of the kinds `card_read`, `card_write`, `card_upload` and
+/// `computer_image`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, TS)]
 #[ts(export)]
 #[serde(default)]
 pub struct CardWork {
     /// Name of the card or its reader, or of the uploaded file.
     pub card: String,
+    pub kind: ImageKind,
+    /// The program and the computer that make the image, if not this one.
+    pub program: String,
     /// What was on the card at the beginning.
     pub content: Option<CardContent>,
     pub note: String,
@@ -174,9 +182,15 @@ pub async fn files(app: &App, device_id: &str) -> ApiResult<CardFiles> {
     Ok(CardFiles::new(&storage(app).await?, device_id)?)
 }
 
+/// The program for cards exists only for Windows; the tests bring one of their own.
+fn has_program(app: &App) -> bool {
+    cfg!(windows) || app.cards.access.tool.is_some()
+}
+
 pub async fn list(app: &App) -> ApiResult<CardList> {
     let (state, cards) = match tool(app).await?.list().await {
         Ok(found) => found,
+        Err(f) if f.code == Failure::MISSING && !has_program(app) => (CardState::Platform, vec![]),
         Err(f) if f.code == Failure::MISSING => (CardState::Missing, vec![]),
         Err(f) if f.code == Failure::TOOL => {
             tracing::warn!("the program for cards does not work: {}", f.text);
@@ -229,21 +243,8 @@ fn usual_content(library: &Library, model_id: &str) -> Option<CardContent> {
 }
 
 /// Bytes that can still be written to this folder, where the system tells.
-#[cfg(windows)]
 fn free_room(dir: &Path) -> Option<u64> {
-    use std::{os::windows::ffi::OsStrExt, ptr::null_mut};
-    use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
-
-    let path: Vec<u16> = dir.as_os_str().encode_wide().chain([0]).collect();
-    let mut free = 0;
-    // SAFETY: the path ends with a zero; the values that are not wanted may be null.
-    let ok = unsafe { GetDiskFreeSpaceExW(path.as_ptr(), &mut free, null_mut(), null_mut()) };
-    (ok != 0).then_some(free)
-}
-
-#[cfg(not(windows))]
-fn free_room(_: &Path) -> Option<u64> {
-    None
+    room(dir).map(|(free, _)| free)
 }
 
 /// Says before the work begins that there is no room for another `size` bytes.
@@ -420,6 +421,9 @@ async fn approve(
     if app.library.is_failsafe(&d.model_id) {
         return Err(ApiError::conflict("card_failsafe"));
     }
+    if image.kind != ImageKind::Raw {
+        return Err(ApiError::conflict("card_image_not_bare"));
+    }
     check_words(d, image, usual_content(&app.library, &d.model_id), input)?;
     let token = Token::parse(&input.token)?;
     let Some(record) = files.record(&image.id)? else {
@@ -592,13 +596,15 @@ async fn adopt(app: &App, files: &CardFiles, job: &Job) -> ApiResult<bool> {
         actor: job.actor.clone(),
         origin: match job.kind {
             JobKind::CardWrite => CardImageOrigin::BeforeWrite,
-            JobKind::CardUpload => CardImageOrigin::Upload,
+            JobKind::CardUpload | JobKind::ComputerImage => CardImageOrigin::Upload,
             _ => CardImageOrigin::Card,
         },
         size: record.size,
         sha256: record.sha256,
         unreadable: record.unreadable,
         card: work.card,
+        kind: work.kind,
+        program: work.program,
         content: work.content,
         note: work.note,
         proven_at: None,
@@ -676,8 +682,13 @@ async fn finish(app: &App, key: &str, ended: Result<(), Failure>) {
 
 /// Asks the running job to stop. What it has made of a copy so far is removed.
 pub async fn stop(app: &App, job_id: &str, actor: &str) -> ApiResult<()> {
-    let job = app.jobs.get(SLOT).filter(|j| j.id == job_id);
-    let job = job.ok_or_else(|| ApiError::not_found("job"))?;
+    let is_ours = |j: &Job| j.id == job_id;
+    let job = app.jobs.get(SLOT).filter(is_ours);
+    let of_computer = app.jobs.get(job_id);
+    let of_computer = of_computer.filter(|j| j.kind == JobKind::ComputerImage);
+    let job = job
+        .or(of_computer)
+        .ok_or_else(|| ApiError::not_found("job"))?;
     let work = CardWork::of(&job);
     if work.touched {
         return Err(ApiError::conflict("card_writing"));
@@ -689,7 +700,9 @@ pub async fn stop(app: &App, job_id: &str, actor: &str) -> ApiResult<()> {
             audit(c, &actor, "card.stop", &name, json!({ "card": work.card }))
         })
         .await?;
-    app.cards.stop.lock().unwrap().notify_one();
+    if !app.cards.computers.stop(job_id) {
+        app.cards.stop.lock().unwrap().notify_one();
+    }
     Ok(())
 }
 
@@ -700,7 +713,7 @@ pub fn is_stopping(app: &App) -> bool {
     if job.is_some() {
         app.cards.stop.lock().unwrap().notify_one();
     }
-    job.is_some()
+    app.cards.computers.stop_all() || job.is_some()
 }
 
 /// Receives an image that was made with another program.
@@ -713,18 +726,17 @@ pub async fn upload(
     actor: &str,
 ) -> ApiResult<CardImage> {
     let d = app.db.run(move |c| device(c, &device_id)).await?;
-    // A bare copy of a card consists of whole sectors; a packed file hardly ever does.
-    if size == 0 || !size.is_multiple_of(512) {
+    let name = file_name(name);
+    if !ImageKind::is_possible(&name, size) {
         return Err(ApiError::invalid("invalid_card_image"));
     }
     let files = files(app, &d.id).await?;
     enough_room(free_room(files.dir()), size)?;
-    let name = name.rsplit(['/', '\\']).next().unwrap_or_default().trim();
     let mut job = queued(JobKind::CardUpload, &d.id, Reason::Import, actor);
     job.state = JobState::Running;
     job.total = megabytes(size);
     job.result = json!(CardWork {
-        card: name.chars().take(200).collect(),
+        card: name.clone(),
         note: checked_note(note)?,
         ..CardWork::default()
     });
@@ -739,7 +751,7 @@ pub async fn upload(
             app.jobs.leave(&key);
             return Err(e);
         }
-        let ended = match receive(&app, &files, &key, size, data).await {
+        let ended = match receive(&app, &files, &key, (&name, size), None, data).await {
             Ok(()) => complete(&app, &files, &key).await,
             Err(e) => Err(e),
         };
@@ -755,6 +767,12 @@ pub async fn upload(
     received.await.map_err(ApiError::internal)?
 }
 
+/// A name as another computer calls it, without the folders before it.
+fn file_name(name: &str) -> String {
+    let name = name.rsplit(['/', '\\']).next().unwrap_or_default().trim();
+    name.chars().take(200).collect()
+}
+
 /// The next piece of an upload, `None` at its end.
 async fn piece(
     data: &mut (impl Stream<Item = ApiResult<Bytes>> + Unpin),
@@ -767,13 +785,21 @@ async fn piece(
     }
 }
 
+/// Stores what arrives for this job. `sha256` is what the sender says, if it does.
 async fn receive(
     app: &App,
     files: &CardFiles,
     key: &str,
-    size: u64,
+    (name, size): (&str, u64),
+    sha256: Option<&str>,
     data: impl Stream<Item = ApiResult<Bytes>>,
 ) -> Result<(), Failure> {
+    let name = file_name(name);
+    app.jobs.change(key, |j| {
+        (j.done, j.total) = (0, megabytes(size).max(1));
+        j.step.clear();
+        CardWork::change(j, |w| w.card = name.clone());
+    });
     let io = |e: std::io::Error| Failure::new(Failure::FILE, e.to_string());
     let own = |e: StoreError| Failure::new(Failure::FILE, e.to_string());
     let part = files.part(key).map_err(own)?;
@@ -785,7 +811,10 @@ async fn receive(
         out.write_all(&chunk).await.map_err(io)?;
         done += chunk.len() as u64;
         let megabyte = megabytes(done);
-        let before = app.jobs.get(key).map_or(0, |j| j.done);
+        let job = app.jobs.get(key).filter(|j| j.finished_at.is_none());
+        let Some(before) = job.map(|j| j.done) else {
+            return Err(Failure::new(Failure::STOPPED, ""));
+        };
         // A message for each percent is enough.
         if megabyte > before
             && (megabyte - before) >= megabytes(size) / 100
@@ -798,17 +827,29 @@ async fn receive(
         let text = format!("{done} of {size} bytes");
         return Err(Failure::new("upload_failed", text));
     }
+    let hash: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
+    if sha256.is_some_and(|said| !said.eq_ignore_ascii_case(&hash)) {
+        return Err(Failure::new("upload_failed", "the file arrived damaged"));
+    }
     out.sync_all().await.map_err(io)?;
     drop(out);
-    if let Ok(tool) = tool(app).await {
-        let content = tool.inspect(part).await;
-        app.jobs
-            .change(key, |j| CardWork::change(j, |w| w.content = content));
-    }
+    let (path, called) = (part.clone(), name.clone());
+    let kind = tokio::task::spawn_blocking(move || ImageKind::of_file(&called, &path));
+    let kind = kind.await.map_err(|_| own(StoreError::Task))?.map_err(io)?;
+    let kind = kind.ok_or_else(|| Failure::new("invalid_card_image", ""))?;
+    let is_bare = kind == ImageKind::Raw;
+    let content = match tool(app).await {
+        Ok(tool) if is_bare => tool.inspect(part).await,
+        _ => None,
+    };
+    app.jobs.change(key, |j| {
+        CardWork::change(j, |w| (w.content, w.kind) = (content, kind));
+    });
     let record = CardRecord {
         size,
-        sha256: hash.finalize().iter().map(|b| format!("{b:02x}")).collect(),
+        sha256: hash,
         unreadable: vec![],
+        name: if is_bare { String::new() } else { name },
     };
     files.keep(key, &record).map_err(own)
 }
@@ -826,7 +867,12 @@ pub async fn recover(app: App) {
 }
 
 async fn put_in_order(app: &App) -> ApiResult<()> {
-    let kinds = [JobKind::CardRead, JobKind::CardWrite, JobKind::CardUpload];
+    let kinds = [
+        JobKind::CardRead,
+        JobKind::CardWrite,
+        JobKind::CardUpload,
+        JobKind::ComputerImage,
+    ];
     let jobs = app.db.run(move |c| interrupted_jobs(c, &kinds)).await?;
     if jobs.is_empty() {
         return Ok(());
@@ -868,6 +914,9 @@ async fn tidy(app: &App, mut job: Job) -> ApiResult<()> {
 
 /// Offers a file as the card of a demo device. Without the program for cards there is none.
 pub async fn offer_trial(app: &App, name: &str) {
+    if !has_program(app) {
+        return;
+    }
     let Ok(tool) = tool(app).await else { return };
     let card = tool.trial_folder().join(format!("{name}.card"));
     if card.exists() {

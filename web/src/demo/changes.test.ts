@@ -3,6 +3,7 @@ import type {
   Area,
   AuditEntry,
   BackupState,
+  ComparedFile,
   Device,
   DeviceStatus,
   EventPage,
@@ -11,6 +12,7 @@ import type {
   Placement,
   ScreenCheck,
   Version,
+  WriteBackLook,
 } from '../api/types'
 import { demo } from './testing'
 
@@ -147,6 +149,58 @@ test('a recipe that is changed at the panel is fetched, told and compared', asyn
   const text = `/data-contents/${changes[0]!.content}/text?older=${changes[0]!.older}&full=false`
   const { rows } = await it.ask<{ rows: { kind: string }[] }>('GET', text)
   expect(rows.some((r) => r.kind === 'added')).toBe(true)
+})
+
+/** Restores the older of the two versions and tells how it ended. */
+async function goBack(name: string) {
+  const d = await named(name)
+  const before = await it.ask<Version[]>('GET', `/devices/${d.id}/versions`)
+  const old = before.at(-1)!
+  const path = `/versions/${old.id}/restore`
+  const look = await it.ask<WriteBackLook>('GET', path)
+  const input = { device_name: d.name, safety: true, same_device: true, note: 'Eski ayar daha iyiydi' }
+  const job = await it.ask<Job>('POST', path, input)
+  await until(() => it.told.some((m) => m.type === 'job' && m.data.id === job.id && m.data.finished_at))
+  const end = (await it.ask<Job[]>('GET', '/jobs')).find((j) => j.id === job.id)!
+  const after = await it.ask<Version[]>('GET', `/devices/${d.id}/versions`)
+  return { d, old, before, look, end, after }
+}
+
+test('an older program goes back with the software on the engineering computer', async () => {
+  const { d, old, before, look, end, after } = await goBack('Streç PLC')
+  expect(look).toMatchObject({ way: 'program', program: 'Streç hattı yükleme', doubts: [] })
+  expect(end.result).toMatchObject({ number: old.number, before: before[0]!.number, end: 'done', check: 'same' })
+  expect(after).toHaveLength(before.length + 1)
+  expect(after[0]).toMatchObject({ reason: 'restore', note: 'Eski ayar daha iyiydi', stream: 'device' })
+  // What the newest version added is what went now.
+  const files = (path: string) => it.ask<ComparedFile[]>('GET', path)
+  const there = await files(`/versions/${before[0]!.id}/compare/${old.id}`)
+  const back = await files(`/versions/${after[0]!.id}/compare/${before[0]!.id}`)
+  expect(back.map((f) => f.path)).toEqual(there.map((f) => f.path))
+  expect(back[0]!.new_size).toBe(there[0]!.old_size)
+  const [event] = await lastEvents(d.id)
+  expect(event).toMatchObject({ kind: 'program.restored', severity: 'info', data: { number: old.number } })
+}, 20_000)
+
+test('the present program is saved before the flows are replaced', async () => {
+  const d = await named('Dolum akışları')
+  await it.ask('POST', `/demo/${d.host}`, 'edit_program')
+  const { before, look, end, after } = await goBack('Dolum akışları')
+  expect(look.way).toBe('protocol')
+  expect(look.warnings.length).toBeGreaterThan(0)
+  expect(after.slice(0, 2).map((v) => v.reason)).toEqual(['restore', 'before_restore'])
+  expect(after).toHaveLength(before.length + 2)
+  expect(end.result).toMatchObject({ before: after[1]!.number })
+}, 20_000)
+
+test('nothing is restored without a way, a name and the word that the machine is safe', async () => {
+  const cpu = await named('Dolum PLC')
+  const [newest] = await it.ask<Version[]>('GET', `/devices/${cpu.id}/versions`)
+  const path = `/versions/${newest!.id}/restore`
+  const good = { device_name: cpu.name, safety: true, same_device: true }
+  expect(await it.refused('POST', path, { ...good, device_name: 'x' })).toBe('422 restore_name_mismatch')
+  expect(await it.refused('POST', path, { ...good, safety: false })).toBe('422 restore_safety_needed')
+  expect(await it.refused('POST', path, good)).toBe('409 restore_no_way')
 })
 
 test('a program that was not recorded is refused by the demo and not by the program', async () => {

@@ -21,7 +21,7 @@ use otc_core::*;
 
 pub use change::Change;
 pub use device::{CipIdentity, Family};
-pub use wire::{CipReply, EnipClient};
+pub use wire::{CipReply, EnipClient, PORT, introduced, who_is_there};
 
 pub struct EnipDriver;
 

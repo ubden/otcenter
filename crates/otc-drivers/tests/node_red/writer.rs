@@ -44,10 +44,19 @@ fn rev(sim: &Sim<NodeRed>) -> String {
 }
 
 async fn restore(ep: &Endpoint, capture: &Capture, rev: &str) -> DriverResult<()> {
-    NodeRedWriter::new(rev)
-        .with_settle_time(Duration::ZERO)
-        .restore(ep, capture, &permit(), &Progress::silent())
-        .await
+    restore_and_ask(ep, capture, rev).await.map(|_| ())
+}
+
+/// Also what is left to a person afterwards.
+async fn restore_and_ask(
+    ep: &Endpoint,
+    capture: &Capture,
+    rev: &str,
+) -> DriverResult<Option<String>> {
+    let writer = NodeRedWriter::new(rev).with_settle_time(Duration::ZERO);
+    let (permit, progress) = (permit(), Progress::silent());
+    writer.restore(ep, capture, &permit, &progress).await?;
+    Ok(writer.afterwards().map(|t| t.en))
 }
 
 fn why(result: DriverResult<()>) -> String {
@@ -136,7 +145,7 @@ async fn a_missing_module_is_named_before_anything_is_written() {
 }
 
 #[tokio::test]
-async fn an_accepted_program_that_does_not_start_is_no_success() {
+async fn an_accepted_program_that_does_not_start_is_told_to_a_person() {
     // Flows that somebody has stopped stay stopped; safe mode normally ends.
     for (run, never_starts, words) in [
         (Run::Stop, false, "stopped"),
@@ -147,8 +156,12 @@ async fn an_accepted_program_that_does_not_start_is_no_success() {
             r.run = run;
             r.never_starts = never_starts;
         });
-        let why = why(restore(&ep, &capture, &rev(&sim)).await);
-        assert!(why.contains("does not run") && why.contains(words), "{why}");
+        let left = restore_and_ask(&ep, &capture, &rev(&sim)).await.unwrap();
+        let left = left.unwrap();
+        assert!(
+            left.contains("does not run") && left.contains(words),
+            "{left}"
+        );
         assert_eq!(count(&sim, DEPLOY), 1);
     }
 }
@@ -192,11 +205,10 @@ async fn every_other_answer_says_what_is_known_about_the_program() {
 async fn an_old_runtime_cannot_confirm_that_the_program_runs() {
     let (sim, ep, capture) = changed_line().await;
     sim.device.with(|r| r.version = "2.2.2".into());
-    let why = why(restore(&ep, &capture, &rev(&sim)).await);
-    assert!(
-        why.contains("was written, but only Node-RED 3 and newer"),
-        "{why}"
-    );
+    let old = rev(&sim);
+    let left = restore_and_ask(&ep, &capture, &old).await.unwrap();
+    assert!(left.unwrap().contains("older than 3"));
+    assert_ne!(rev(&sim), old, "it is there all the same");
 }
 
 #[tokio::test]

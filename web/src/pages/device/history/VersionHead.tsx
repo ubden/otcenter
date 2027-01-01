@@ -7,6 +7,7 @@ import {
   ChevronDown,
   Cpu,
   Download,
+  History,
   Pencil,
   Upload,
 } from 'lucide-react'
@@ -17,6 +18,7 @@ import { useCopied } from '../../../api/copies'
 import { useActiveLoad, useLook, useRunning, useTakesPrograms } from '../../../api/load'
 import { type Entry, useBackups, useCan, useChange } from '../../../api/queries'
 import type { Device, DeviceStatus, Version } from '../../../api/types'
+import { useActiveWriteBack, useGoesBack } from '../../../api/writeback'
 import { useI18n } from '../../../i18n'
 import { Button, cx, ErrorNote, Field, IconButton, Input, Modal, working } from '../../../ui/base'
 import { Choice } from '../../../ui/Choice'
@@ -27,6 +29,7 @@ import { STAGE_ACTION, StageSurface } from '../../../ui/stage'
 import { SecondSign } from '../../copies/SecondSign'
 import { LoadDialog } from '../load/LoadDialog'
 import { workOf } from '../load/state'
+import { useWriteBackDialog } from '../writeback/WriteBackDialog'
 import { BAR } from './steps'
 import { useAuthor } from './words'
 
@@ -47,12 +50,15 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
   const engineer = useCan('engineer')
   const author = useAuthor()
   const takes = useTakesPrograms(device)
+  const goesBack = useGoesBack(device)
   const onBoard = useRunning(v.device_id, takes).data?.version === v.id
   const running = useBackups().get(v.device_id)?.device_version === v.number || onBoard
   const active = useActiveLoad(v.device_id)
   const look = useLook(v.device_id, v.id, { on: takes && engineer && !active && !onBoard, watch: true }).data
   const mine = active && workOf(active).version === v.id
   const second = useCopied(v.device_id)?.(v.id)
+  const returning = useActiveWriteBack(v.device_id)
+  const back = useWriteBackDialog(device)
   const [loading, setLoading] = useState(false)
   const [noting, setNoting] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -85,7 +91,7 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
   const facts = [v.identity?.order_code, v.identity?.firmware, v.identity?.serial].filter(Boolean)
   const doubts = active || onBoard ? [] : (look?.doubts ?? [])
   const limits = [
-    ...(v.restorable || takes ? [] : [t('not_restorable')]),
+    ...(v.restorable || takes || goesBack ? [] : [t('not_restorable')]),
     ...doubts.map((d) => error(new ApiError(409, d.code, d.detail))),
     ...v.missing.map((m) => text(m)),
   ]
@@ -108,6 +114,16 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
                   <button type="button" className={STAGE_ACTION} onClick={() => setLoading(true)}>
                     <Upload size={16} />
                     {t(mine ? 'load_open' : 'load_button')}
+                  </button>
+                )}
+                {device && !takes && (
+                  <button
+                    type="button"
+                    className={STAGE_ACTION}
+                    onClick={() => back.open({ version: v, job: returning })}
+                  >
+                    <History size={16} />
+                    {t(returning ? 'load_open' : 'wb_button')}
                   </button>
                 )}
                 <button
@@ -206,6 +222,7 @@ export function VersionHead({ device, entry, status, v, part, children }: HeadPr
         </div>
       </StageSurface>
       {noting && <NoteForm v={v} onClose={() => setNoting(false)} />}
+      {back.dialog}
       {loading && device && (
         <LoadDialog device={device} version={v} job={mine ? active : undefined} onClose={() => setLoading(false)} />
       )}

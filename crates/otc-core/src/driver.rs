@@ -88,6 +88,8 @@ pub struct OptionSpec {
     pub only_with: Option<(String, String)>,
     /// The driver refuses this function until a person has set the option to `on`.
     pub permits: Option<Function>,
+    /// Once a person has set the option to `on`, this function needs no STOP any more.
+    pub in_run: Option<Function>,
 }
 
 impl OptionSpec {
@@ -109,6 +111,11 @@ impl OptionSpec {
 
     pub fn permits(mut self, function: Function) -> Self {
         self.permits = Some(function);
+        self
+    }
+
+    pub fn in_run(mut self, function: Function) -> Self {
+        self.in_run = Some(function);
         self
     }
 }
@@ -160,14 +167,29 @@ pub struct DriverInfo {
     pub capabilities: Vec<Capability>,
 }
 
+/// Set by the server and never by a person: nobody is at the machine while the driver works. It
+/// then leaves out what keeps a controller from starting again.
+pub const UNATTENDED: &str = "unattended";
+
 impl DriverInfo {
     /// Whether nobody has allowed this function yet, although the driver waits for that.
     pub fn is_held_back(&self, function: Function, options: &BTreeMap<String, String>) -> bool {
-        self.options.iter().any(|o| {
-            let value = options.get(&o.key).unwrap_or(&o.default);
-            o.permits == Some(function) && value.trim() != "on"
-        })
+        self.options
+            .iter()
+            .any(|o| o.permits == Some(function) && !is_on(o, options))
     }
+
+    /// Whether a person has allowed this function while the machine runs, although it
+    /// needs STOP otherwise.
+    pub fn is_in_run(&self, function: Function, options: &BTreeMap<String, String>) -> bool {
+        self.options
+            .iter()
+            .any(|o| o.in_run == Some(function) && is_on(o, options))
+    }
+}
+
+fn is_on(o: &OptionSpec, options: &BTreeMap<String, String>) -> bool {
+    options.get(&o.key).unwrap_or(&o.default).trim() == "on"
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -179,6 +201,34 @@ pub enum Transport {
     Icmp,
     /// The address is that of a broker; the device itself is never called.
     Mqtt,
+}
+
+/// What a device says to somebody who has no account.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Greeting {
+    pub identity: Identity,
+    /// Monitoring needs a password.
+    pub asks_password: bool,
+    /// Settings that turned out to be the right ones, such as the slot.
+    pub options: BTreeMap<String, String>,
+}
+
+impl Greeting {
+    pub fn locked() -> Self {
+        Self {
+            asks_password: true,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<Identity> for Greeting {
+    fn from(identity: Identity) -> Self {
+        Self {
+            identity,
+            ..Self::default()
+        }
+    }
 }
 
 /// Reports long-running work to whoever started it.
@@ -221,6 +271,19 @@ pub trait Driver: Send + Sync {
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity>;
 
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport>;
+
+    /// The first question to a device that somebody only looks for. No account is used here, not
+    /// even an empty one, so that a search never counts as a refused sign-in.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        let ep = Endpoint {
+            credentials: None,
+            ..ep.clone()
+        };
+        self.identify(&ep).await.map(Greeting::from).or_else(|e| {
+            let is_locked = matches!(e, DriverError::Auth | DriverError::Protected(_));
+            is_locked.then(Greeting::locked).ok_or(e)
+        })
+    }
 
     /// Must name what `HealthReport::lost` names, and ask nobody.
     fn route(&self, ep: &Endpoint) -> Route {
@@ -320,13 +383,50 @@ pub struct PermitGates {
     pub no_safety_program: bool,
 }
 
+/// How a restore is checked.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Proof {
+    /// The device is read once more, and the file has to be the same.
+    Content,
+    /// The device makes another file each time, but tells checksums of its program. They have to
+    /// be the ones of the day of the backup.
+    Checksum,
+}
+
 /// Writes a verified backup to a device. Separate from [`Driver`] on purpose.
+///
+/// `Precondition`, `Blocked`, `Unsupported`, `Protected`, `Unreachable` and `Auth` say that
+/// nothing was written. From the first change on, every failure is another one.
 #[async_trait]
 pub trait Writer: Send + Sync {
     fn driver_id(&self) -> &'static str;
 
+    /// The file of a backup that is written. The others are for reading only.
+    fn takes(&self) -> &'static str;
+
     /// What the operator must know before agreeing, such as "the program is erased first".
     fn warnings(&self) -> Vec<Text>;
+
+    /// How to find out afterwards whether the device holds what was written.
+    fn proof(&self) -> Proof {
+        Proof::Content
+    }
+
+    /// The files of a backup that have to be the same afterwards, by their path in it.
+    fn proves(&self, path: &str) -> bool {
+        path == self.takes()
+    }
+
+    /// What is left to a person once the device holds the program.
+    fn afterwards(&self) -> Option<Text> {
+        None
+    }
+
+    /// The device holds nothing that could be saved, such as after a restore that was cut off
+    /// when it had erased the device. The next restore goes on from there.
+    async fn is_waiting(&self, _ep: &Endpoint) -> DriverResult<bool> {
+        Ok(false)
+    }
 
     async fn restore(
         &self,
@@ -376,6 +476,33 @@ mod tests {
         assert!(info.is_held_back(Function::ProgramRead, &BTreeMap::new()));
         assert!(held("off") && held("") && held("yes") && !held("on"));
         assert!(!info.is_held_back(Function::Health, &BTreeMap::new()));
+    }
+
+    #[test]
+    fn only_a_person_frees_a_function_from_stop() {
+        let info = DriverInfo {
+            id: "x".into(),
+            name: "X".into(),
+            transport: Transport::Tcp,
+            default_port: 0,
+            options: vec![
+                OptionSpec {
+                    key: "running".into(),
+                    default: "off".into(),
+                    ..OptionSpec::default()
+                }
+                .switch()
+                .in_run(Function::Image),
+            ],
+            needs_credentials: false,
+            capabilities: vec![],
+        };
+        let on = [("running".to_owned(), "on".to_owned())].into();
+        assert!(info.is_in_run(Function::Image, &on));
+        assert!(!info.is_in_run(Function::Image, &BTreeMap::new()));
+        assert!(!info.is_in_run(Function::Restore, &on));
+        // This switch holds nothing back.
+        assert!(!info.is_held_back(Function::Image, &BTreeMap::new()));
     }
 
     #[test]

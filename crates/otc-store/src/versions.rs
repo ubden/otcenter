@@ -4,7 +4,7 @@ use std::{
     sync::{Arc, Mutex},
 };
 
-use otc_core::{ArtifactClass, Identity, Text as Bilingual, sha256_hex};
+use otc_core::{ArtifactClass, Fingerprint, Identity, Text as Bilingual, sha256_hex};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -46,6 +46,8 @@ pub enum Reason {
     Import,
     /// The state before something was written to the device.
     BeforeRestore,
+    /// What the device holds after a stored version was written back.
+    Restore,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -148,6 +150,9 @@ pub struct NewVersion {
     /// Version of the reader that derived the texts.
     pub reader: u32,
     pub files: Vec<NewFile>,
+    /// The software of the maker writes its files anew each time. While the readable ones say
+    /// the same, the program counts as the same.
+    pub by_text: bool,
 }
 
 /// Longest path accepted inside a version.
@@ -257,6 +262,9 @@ impl Archive {
         let comparable = last.as_ref().is_some_and(|v| v.reader == new.reader);
         let files: Vec<VersionFile> = new.files.iter().map(describe).collect();
         let changes = compare(&old, &files, comparable);
+        if new.by_text && comparable && says_the_same(&old, &files) {
+            return Ok(None);
+        }
         let at = now_ms();
         let version = Version {
             id: new_id(),
@@ -385,6 +393,18 @@ fn content_hash(sorted: &[NewFile]) -> String {
         .map(|f| format!("{}\0{}\n", f.path, f.sha256))
         .collect();
     sha256_hex(list.as_bytes())
+}
+
+/// Whether both hold files of the same names, at least one of them can be read, and all that
+/// can be read are equal.
+pub fn says_the_same(a: &[VersionFile], b: &[VersionFile]) -> bool {
+    fn told(list: &[VersionFile]) -> BTreeMap<&str, Option<&str>> {
+        list.iter()
+            .map(|f| (f.path.as_str(), f.text_hash.as_deref()))
+            .collect()
+    }
+    let a = told(a);
+    a.values().any(Option::is_some) && a == told(b)
 }
 
 /// Names every file that differs between two versions.
@@ -532,6 +552,24 @@ pub fn last_version(c: &Connection, device: &str, stream: Stream) -> StoreResult
         row,
     )
     .optional()?)
+}
+
+/// What the device told about its program while this version was the one in it.
+pub fn version_print(c: &Connection, version_id: &str) -> StoreResult<Option<Fingerprint>> {
+    let text: Option<String> = c.query_row(
+        "SELECT fingerprint FROM version WHERE id = ?1",
+        [version_id],
+        |r| r.get(0),
+    )?;
+    Ok(text.and_then(|t| serde_json::from_str(&t).ok()))
+}
+
+pub fn set_version_print(c: &Connection, id: &str, print: &Fingerprint) -> StoreResult<()> {
+    c.execute(
+        "UPDATE version SET fingerprint = ?2 WHERE id = ?1",
+        params![id, serde_json::to_string(print)?],
+    )?;
+    Ok(())
 }
 
 pub fn version_files(c: &Connection, version_id: &str) -> StoreResult<Vec<VersionFile>> {

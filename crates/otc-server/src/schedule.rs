@@ -2,14 +2,15 @@
 //! be read over the network, it at least notices that the device holds another one.
 
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap},
     sync::{Arc, Mutex},
     time::Duration,
 };
 
 use jiff::{ToSpan, ZonedDateTime, civil::Time};
 use otc_core::{
-    Access, Condition, Confidence, Driver, DriverError, DriverInfo, ErrorKind, Function, Severity,
+    Access, Condition, Confidence, Driver, DriverError, DriverInfo, ErrorKind, Function, RunMode,
+    Severity,
 };
 use otc_store::{
     BackupPolicy, BackupState, Device, Reason, backup_state, backup_states, devices, note_check,
@@ -18,7 +19,7 @@ use otc_store::{
 use serde_json::json;
 use tokio::sync::OwnedMutexGuard;
 
-use crate::{App, error::ApiResult, jobs, live::Live};
+use crate::{App, error::ApiResult, jobs, live::Live, tools};
 
 const MINUTE_MS: i64 = 60 * 1000;
 const DAY_MS: i64 = 24 * 60 * MINUTE_MS;
@@ -26,12 +27,26 @@ const DAY_MS: i64 = 24 * 60 * MINUTE_MS;
 const TURN: Duration = Duration::from_secs(10);
 
 /// What a driver does while the machine runs and nobody is there. Reading a program that
-/// needs the controller in STOP is left to a person.
-fn can(driver: &DriverInfo, function: Function) -> bool {
+/// needs the controller in STOP is left to a person, unless one has allowed it in RUN.
+fn can(driver: &DriverInfo, function: Function, options: &BTreeMap<String, String>) -> bool {
     driver.capabilities.iter().any(|c| {
-        c.function == function && c.access == Access::Automatic && c.requires_stop != Some(true)
+        c.function == function
+            && matches!(c.access, Access::Automatic | Access::Bridge)
+            && (c.requires_stop != Some(true) || driver.is_in_run(function, options))
     })
 }
+
+/// A backup keeps this controller in STOP while it is there, so the schedule waits.
+fn waits(driver: &DriverInfo, mode: RunMode, options: &BTreeMap<String, String>) -> bool {
+    let stands = matches!(
+        mode,
+        RunMode::Stop | RunMode::Program | RunMode::Pause | RunMode::Startup
+    );
+    stands && READS.iter().any(|f| driver.is_in_run(*f, options))
+}
+
+/// The complete backup of a CPU contains its program, too.
+const READS: [Function; 2] = [Function::ProgramRead, Function::Image];
 
 /// Devices that have no value to compare, and until when they are left alone. Some
 /// controllers write every sign-in into their diagnostic buffer.
@@ -67,15 +82,15 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
     if !policy.enabled {
         return Ok(());
     }
-    let online: HashSet<_> = answers
+    let online: HashMap<_, _> = answers
         .into_iter()
         .filter(|s| s.condition != Condition::Offline && s.last_seen.is_some())
-        .map(|s| s.device_id)
+        .map(|s| (s.device_id, s.mode))
         .collect();
     let slot = last_daily(&ZonedDateTime::now(), policy.daily_at);
-    let is_asked = |d: &&Device| online.contains(&d.id) && !d.host.is_empty();
+    let is_asked = |d: &&Device| online.contains_key(&d.id) && !d.host.is_empty();
     for d in list.iter().filter(is_asked) {
-        let Some(driver) = d.program_driver().and_then(otc_drivers::by_id) else {
+        let Some(driver) = d.program_driver().and_then(tools::driver) else {
             continue;
         };
         let Some(state) = states.iter().find(|s| s.device_id == d.id) else {
@@ -88,8 +103,15 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
             .checked_at
             .is_none_or(|t| now_ms() - t >= i64::from(policy.check_minutes) * MINUTE_MS);
         let info = driver.info();
-        let held_back = info.is_held_back(Function::ProgramRead, d.program_options());
-        if can(&info, Function::ProgramRead) && !held_back {
+        if info.id == tools::DRIVER_ID && !tools::is_ready(app, d) {
+            continue;
+        }
+        let options = d.program_options();
+        if waits(&info, online[&d.id], options) {
+            continue;
+        }
+        let held_back = info.is_held_back(Function::ProgramRead, options);
+        if READS.iter().any(|f| can(&info, *f, options)) && !held_back {
             if backup_is_due(state, slot, now_ms()) {
                 let started = jobs::start_backup(app, &d.id, Reason::Schedule, "", "").await;
                 if let Err(e) = started {
@@ -100,7 +122,7 @@ async fn round(app: &App, silent: &Silent) -> ApiResult<()> {
                 tokio::spawn(look(app.clone(), driver, d.clone()));
             }
         } else if look_is_due
-            && can(&info, Function::Fingerprint)
+            && can(&info, Function::Fingerprint, options)
             && (state.checked_at.is_none()
                 || silent
                     .lock()
@@ -167,7 +189,12 @@ async fn look(app: App, driver: Arc<dyn Driver>, d: Device) {
             Ok(backup_state(c, &id)?.fingerprint)
         })
         .await;
-    let (Ok(Some(known)), Ok((_, ep))) = (known, app.program_endpoint(&d).await) else {
+    // Where the maker's program does the reading, the device itself says that it changed.
+    let way = match driver.info().id == tools::DRIVER_ID {
+        true => app.endpoint(&d).await,
+        false => app.program_endpoint(&d).await,
+    };
+    let (Ok(Some(known)), Ok((driver, ep))) = (known, way) else {
         return;
     };
     // A failure here is a matter for monitoring, which reports it.

@@ -29,7 +29,7 @@ test('every code that the server records has a sentence', () => {
       else
         for (const code of text
           .slice(Math.max(0, m.index - 400), m.index)
-          .matchAll(/^\s*(?:_ => )?"([a-z_]+\.[a-z_]+)",?$/gm))
+          .matchAll(/^\s*(?:[\w:]+ => )?"([a-z_]+\.[a-z_]+)",?$/gm))
           found.add(code[1]!)
     }
   }

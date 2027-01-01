@@ -546,11 +546,16 @@ async fn passwords_never_leave() {
 
     let one = format!("/copies/{}", nas.id);
     let body = |path: &str| json!({ "name": "NAS", "kind": "folder", "path": path, "username": "yedek", "daily_at": 0, "enabled": false });
-    // It is not sent to a server for which nobody has entered it.
     let r = p.s.send("PUT", &one, body(r"\\other.invalid\yedek")).await;
-    assert_eq!(code(&r), (409, "password_elsewhere"));
-    let r = p.s.send("PUT", &one, body(r"\\nas.invalid\yedek")).await;
-    assert_eq!((r.status, &r.body["has_password"]), (200, &json!(true)));
+    if cfg!(windows) {
+        // It is not sent to a server for which nobody has entered it.
+        assert_eq!(code(&r), (409, "password_elsewhere"));
+        let r = p.s.send("PUT", &one, body(r"\\nas.invalid\yedek")).await;
+        assert_eq!((r.status, &r.body["has_password"]), (200, &json!(true)));
+    } else {
+        // Other systems open a share themselves, and OTCenter gets the folder.
+        assert_eq!(code(&r), (422, "share_not_mounted"));
+    }
     for path in ["/copies", "/audit", "/events", "/jobs"] {
         let r = p.s.get(path).await;
         assert_eq!(r.status, 200);
@@ -850,6 +855,8 @@ async fn a_copy_that_has_suffered_still_brings_back_what_it_has() {
         sha256: "0".repeat(64),
         unreadable: vec![],
         card: "SD".into(),
+        kind: Default::default(),
+        program: String::new(),
         content: None,
         note: String::new(),
         proven_at: None,

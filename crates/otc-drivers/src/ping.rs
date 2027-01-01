@@ -104,14 +104,28 @@ fn echo(ip: IpAddr, wait: Duration) -> DriverResult<()> {
 /// Raw sockets need root on Linux; the `ping` program of the system does not.
 #[cfg(not(windows))]
 fn echo(ip: IpAddr, wait: Duration) -> DriverResult<()> {
-    let seconds = wait.as_secs().max(1).to_string();
+    // There it is another program, and nobody has asked for it yet.
+    if cfg!(target_os = "macos") && ip.is_ipv6() {
+        return Err(DriverError::Unsupported("ping over IPv6".into()));
+    }
+    // Seconds on Linux, thousandths of a second on a Mac.
+    let longest = match cfg!(target_os = "macos") {
+        true => wait.as_millis().max(1).to_string(),
+        false => wait.as_secs().max(1).to_string(),
+    };
     let done = std::process::Command::new("ping")
-        .args(["-n", "-c", "1", "-W", &seconds, &ip.to_string()])
-        .output()?;
-    if done.status.success() {
-        Ok(())
-    } else {
-        Err(DriverError::Timeout)
+        .args(["-n", "-c", "1", "-W", &longest, &ip.to_string()])
+        .output()
+        .map_err(|e| DriverError::Unreachable(format!("the program ping: {e}")))?;
+    // Nothing came back. Every other number means that nothing was sent.
+    let silent = if cfg!(target_os = "macos") { 2 } else { 1 };
+    match done.status.code() {
+        Some(0) => Ok(()),
+        Some(code) if code == silent => Err(DriverError::Timeout),
+        _ => {
+            let why = String::from_utf8_lossy(&done.stderr);
+            Err(DriverError::Unreachable(format!("ping: {}", why.trim())))
+        }
     }
 }
 

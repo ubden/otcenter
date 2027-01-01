@@ -2,7 +2,9 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use otc_core::{DriverError, DriverResult, Endpoint, OptionSpec, Text, sha256_hex};
+use otc_core::{
+    DriverError, DriverResult, Endpoint, Function, OptionSpec, Text, UNATTENDED, sha256_hex,
+};
 use rustls::{
     CertificateError, ClientConfig, DigitallySignedStruct, SignatureScheme,
     client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier},
@@ -12,6 +14,7 @@ use rustls::{
 
 pub const PORT: u16 = 443;
 const PIN: &str = "tls_sha256";
+const IN_RUN: &str = "backup_in_run";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Settings {
@@ -20,6 +23,25 @@ pub struct Settings {
     /// SHA-256 of the certificate in lower case. Without it, this computer has to trust the
     /// authority that signed the certificate.
     pub pin: Option<String>,
+}
+
+/// Under which conditions a backup may be made.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Terms {
+    /// A person has allowed it while the machine runs.
+    pub in_run: bool,
+    /// Nobody waits for it, so nobody could start a CPU that the backup keeps in STOP.
+    pub unattended: bool,
+}
+
+impl Terms {
+    pub fn of(ep: &Endpoint) -> Self {
+        let is_on = |key| ep.options.get(key).is_some_and(|v| v.trim() == "on");
+        Self {
+            in_run: is_on(IN_RUN),
+            unattended: is_on(UNATTENDED),
+        }
+    }
 }
 
 impl Settings {
@@ -47,9 +69,16 @@ impl Settings {
         let unusable = |e: rustls::Error| DriverError::Io(e.to_string());
         let provider = provider();
         let refused = Refused::default();
+        // A small Linux has no list of authorities, and with a fingerprint nobody asks for it.
+        let trust = match &self.pin {
+            Some(pin) => Trust::One(pin.clone()),
+            None => {
+                let known = rustls_platform_verifier::Verifier::new(provider.clone());
+                Trust::Known(known.map_err(unusable)?)
+            }
+        };
         let doorman = Doorman {
-            pin: self.pin.clone(),
-            trusted: rustls_platform_verifier::Verifier::new(provider.clone()).map_err(unusable)?,
+            trust,
             provider: provider.clone(),
             refused: refused.clone(),
         };
@@ -85,7 +114,19 @@ pub fn option_specs() -> Vec<OptionSpec> {
             "SHA-256 of the web server certificate of the CPU. If empty, the first attempt shows a certificate that this computer does not trust and asks you to compare it with the one in TIA Portal.",
         ),
         ..Default::default()
-    }]
+    },
+    OptionSpec {
+        key: IN_RUN.into(),
+        label: Text::new("Makine çalışırken yedekle", "Back up while the machine runs"),
+        default: "off".into(),
+        help: Text::new(
+            "Yalnızca S7-1500, V4.2'den itibaren. Açıkken günlük yedek CPU RUN'dayken alınır; CPU STOP'taysa takvim bekler. Siemens yedeğin çevrim süresine etkisini yazmıyor: ilk yedeği üretim dışında alın ve çevrim süresine bakın.",
+            "Only S7-1500, from V4.2 on. When on, the daily backup is made while the CPU is in RUN; if it is in STOP, the schedule waits. Siemens does not say what the backup does to the cycle time: make the first one outside production and watch the cycle time.",
+        ),
+        ..Default::default()
+    }
+    .switch()
+    .in_run(Function::Image)]
 }
 
 /// The certificate that was turned down last.
@@ -112,9 +153,14 @@ fn provider() -> Arc<CryptoProvider> {
 /// Lets in the one certificate a person entered or, without one, those this computer
 /// trusts. A CPU normally signs its own, so the first contact ends here.
 #[derive(Debug)]
+enum Trust {
+    One(String),
+    Known(rustls_platform_verifier::Verifier),
+}
+
+#[derive(Debug)]
 struct Doorman {
-    pin: Option<String>,
-    trusted: rustls_platform_verifier::Verifier,
+    trust: Trust,
     provider: Arc<CryptoProvider>,
     refused: Refused,
 }
@@ -129,12 +175,10 @@ impl ServerCertVerifier for Doorman {
         now: UnixTime,
     ) -> Result<ServerCertVerified, rustls::Error> {
         let sha256 = sha256_hex(cert);
-        let verdict = match &self.pin {
-            None => self
-                .trusted
-                .verify_server_cert(cert, others, name, ocsp, now),
-            Some(pin) if *pin == sha256 => Ok(ServerCertVerified::assertion()),
-            Some(_) => Err(CertificateError::ApplicationVerificationFailure.into()),
+        let verdict = match &self.trust {
+            Trust::Known(known) => known.verify_server_cert(cert, others, name, ocsp, now),
+            Trust::One(pin) if *pin == sha256 => Ok(ServerCertVerified::assertion()),
+            Trust::One(_) => Err(CertificateError::ApplicationVerificationFailure.into()),
         };
         if verdict.is_err() {
             self.refused.note(sha256);

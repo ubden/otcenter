@@ -7,6 +7,7 @@ use std::{
 
 use otc_core::{DriverError, DriverResult};
 use tokio::{
+    io::AsyncWriteExt,
     net::{TcpListener, TcpStream},
     time::{Instant, timeout},
 };
@@ -15,6 +16,8 @@ use super::tls::{Tls, Wire, read};
 
 /// Bytes in a millisecond, about 1 KB in a second. Even an old panel is a hundred times faster.
 const SLOWEST: u128 = 1;
+
+const PART: usize = 16 << 10;
 
 /// Ready, but without content before the command for a transfer.
 pub enum Data {
@@ -60,6 +63,49 @@ impl Data {
         Ok((Self::Expected(listener), format!("{own},{high},{low}")))
     }
 
+    async fn wire(self, device: IpAddr, tls: Option<&Tls>, limit: Duration) -> DriverResult<Wire> {
+        let stream = match self {
+            Self::Open(stream) => stream,
+            Self::Expected(listener) => timeout(limit, called_by(device, &listener))
+                .await
+                .map_err(|_| DriverError::Io("the device did not call back".into()))??,
+        };
+        let wire: Wire = Box::new(stream);
+        match tls {
+            Some(tls) => tls.wrap(wire, device, limit).await,
+            None => Ok(wire),
+        }
+    }
+
+    /// Hands a whole file over. `limit` is the longest silence between two parts.
+    pub async fn send(
+        self,
+        device: IpAddr,
+        tls: Option<&Tls>,
+        bytes: &[u8],
+        limit: Duration,
+    ) -> DriverResult<()> {
+        let mut wire = self.wire(device, tls, limit).await?;
+        for part in bytes.chunks(PART) {
+            let sent = timeout(limit, wire.write_all(part)).await;
+            sent.map_err(|_| DriverError::Timeout)??;
+        }
+        let ended = timeout(limit, async {
+            wire.flush().await?;
+            wire.shutdown().await
+        });
+        ended.await.map_err(|_| DriverError::Timeout)??;
+        // Words of the encryption that nobody has read would make this computer cut the
+        // connection off, and with it the last part of the file.
+        let mut rest = Vec::new();
+        let _ = timeout(limit, async {
+            while rest.len() < PART && read(&mut wire, &mut rest).await? > 0 {}
+            std::io::Result::Ok(())
+        })
+        .await;
+        Ok(())
+    }
+
     /// Everything up to the end of the connection. Giving up closes it.
     pub async fn receive(
         self,
@@ -68,16 +114,7 @@ impl Data {
         bounds: Bounds,
     ) -> DriverResult<Received> {
         let limit = bounds.pause;
-        let stream = match self {
-            Self::Open(stream) => stream,
-            Self::Expected(listener) => timeout(limit, called_by(device, &listener))
-                .await
-                .map_err(|_| DriverError::Io("the device did not call back".into()))??,
-        };
-        let mut wire: Wire = Box::new(stream);
-        if let Some(tls) = tls {
-            wire = tls.wrap(wire, device, limit).await?;
-        }
+        let mut wire = self.wire(device, tls, limit).await?;
         let mut bytes = Vec::new();
         // Looked at piece by piece: a file can begin fast and then hardly go on.
         let mut piece = (Instant::now(), 0);

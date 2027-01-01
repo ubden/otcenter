@@ -181,9 +181,9 @@ Kaynak program bu yolla okunamaz. Alınan şey, düzenlenemeyen [Ü M23 s.99] ve
 **Çalışan CPU'ya etkisi.** Web API CPU'yu kendiliğinden durdurmaz; uygun kipte değilse hata döner [Ü M26 s.282]. Bilet STOP'ta alındıysa CPU RUN'a geçemez [Ü M26 s.282]; M23'teki adım sırasına göre RUN, bilet **kapatıldıktan sonra** verilir [Ü M23 s.230]. RUN'da alınan yedeğin çevrim süresine etkisi ve kalıcı verinin tutarlılığı belgelerde yok.
 
 **Sıra** [Ü M26 s.282]:
-1. `Plc.ReadOperatingMode` ve `Api.GetPermissions` ile ön denetim. CPU RUN'da ve sürüm V4.2'den eskiyse dur. **Sürücü kipi asla değiştirmez.**
+1. `Plc.ReadOperatingMode` ve `Api.GetPermissions` ile ön denetim. CPU RUN'daysa yalnızca S7-1500 (sipariş numarası 6ES75…) V4.2 ve sonrasında ve bağlantı ayarında `backup_in_run` açıksa sürdür, değilse dur. **Sürücü kipi asla değiştirmez.** Takvim yalnızca RUN'daki CPU'yu yedekler: STOP'ta alınan bilet CPU'yu orada tutar ve başında kimse yoktur.
 2. CPU STOP'taysa operatöre yedek süresince RUN'a geçilemeyeceğini söyle, onay al.
-3. `Plc.CreateBackup` (parametresiz) → bilet dizgesi. Ardından `Plc.ReadOperatingMode` bir kez daha okunur: anahtar 1. adımdan sonra çevrildiyse V4.2+ yedeği RUN'da başlatmış olur. Kip `stop` değilse indirme yapılmaz, bilet kapatılır.
+3. `Plc.CreateBackup` (parametresiz) → bilet dizgesi. Ardından `Plc.ReadOperatingMode` bir kez daha okunur: anahtar 1. adımdan sonra çevrildiyse V4.2+ yedeği RUN'da başlatmış olur. Kip ilk okunanla aynı değilse indirme yapılmaz, bilet kapatılır.
 4. `GET /api/ticket?id=…` → gövdeyi geçici dosyaya akıt, SHA-256 hesapla. 3 sn'lik istek süresi burada kullanılmaz; hareketsizlik süresi kullan.
 5. İndirme sürerken ayrı bağlantıdan yaklaşık 60 sn'de bir belirteçle `Api.BrowseTickets` çağır: hem ilerleme hem oturumu canlı tutma. Makine bu sırada durduğu için bir saatten uzun süren indirme bırakılır [B].
 6. `Api.BrowseTickets` `{"id":…}` → `state` `completed` olmalı; `created`, `active`, `failed` başarı değildir [K; Ü M26 s.166]. Yanıttaki ilk bilet alınmaz, **kendi biletimizin kimliği** aranır (PY aracı ilk bileti alır [K]). `data.bytes_processed` varsa alınan bayt sayısıyla karşılaştır. Dosya eldeyken gelen 1 ya da 3 yanıtı yedeği düşürmez, yeniden sorulur.
@@ -316,10 +316,11 @@ Ayrıca `/api/jsonrpc` ve `/api/ticket` dışında hiçbir yol istenmez. **Eski 
 16. `Alarms.Browse` içindeki `last_modified` hem "son değişiklik" hem "son okumadan beri" diye anlatılmış; yoklama ölçütü olarak tek başına kullanma.
 17. R/H'de yedek: M26 s.282 "RUN-Solo" der, s.104 web sayfası için yalnız "RUN" yazar.
 
-**Henüz yazılmaması gerekenler:** Plc.RestoreBackup ve Ek A'nın tamamı · Modules.UpdateFirmware · R/H'de yedek alma · S7-1200 G2 V4.2'de RUN'da yedek (cihaz görülene kadar STOP şartı aranır) · S7-1500 V4.2'de RUN yedeği, "makineyi etkilemez" sözü verilmeden ve açık onayla · `disabled` kipinde kendiliğinden `Anonymous` oturumu · sürümün yöntem kümesinden tahmin edilip `Identity.firmware` alanına yazılması.
+**Yazıldı, simülatörde denendi:** Plc.RestoreBackup (Ek A), yalnız `Writer` tarafında · S7-1500 V4.2'de RUN yedeği, başta kapalı bir ayarla; ayarın açıklaması çevrim süresine etkinin bilinmediğini söyler.
+**Henüz yazılmaması gerekenler:** Modules.UpdateFirmware · R/H'de yedek alma · S7-1200 G2 V4.2'de RUN'da yedek (cihaz görülene kadar STOP şartı aranır) · `disabled` kipinde kendiliğinden `Anonymous` oturumu · sürümün yöntem kümesinden tahmin edilip `Identity.firmware` alanına yazılması.
 
-## Ek A. Plc.RestoreBackup — yalnız ilerideki yazma modülü
-**İzleme sürücüsünde bulunmaz.** Bu bölüm `Writer` tarafı içindir; onaysız ve bakım izni olmadan çalışmaz.
+## Ek A. Plc.RestoreBackup — yalnız yazma modülü
+**İzleme sürücüsünde bulunmaz.** Kod `siemens_web/restore.rs` dosyasında, `SiemensWebWriter` içindedir; onaysız ve bakım izni olmadan çalışmaz.
 
 Koşullar [Ü M26 s.283-286]: CPU STOP'ta; `restore_plc` yetkisi, F-CPU'da ayrıca `failsafe_admin`; CPU'nun **kendi IPv4 arabirimi** (CM/CP, sanal CP, IPv6 ve R/H sistem IP'si olmaz). `password` parametresi her zaman zorunludur: oturumu açan kullanıcının parolası, parolasız kullanıcıda `""`.
 Ek hata kodları: 5 kart yazmaya karşı korumalı; 1003 bu arabirimden olmaz; 1004 STOP'ta değil; 1005 kimlik doğrulanamadı.
@@ -341,6 +342,9 @@ Ek hata kodları: 5 kart yazmaya karşı korumalı; 1003 bu arabirimden olmaz; 1
 - Mutlak kodlayıcılı eksenlerde geri yüklemeden sonra konum gerçek konumla uyuşmaz; yeniden referanslama gerekir [Ü M23 s.99].
 - Bilet durumu saniyede bir okunur. Yeniden başlarken Login ve BrowseTickets yanıt vermez [Ü M26 s.285]. NET kısıtlı kipi `Api.Browse` içinde `Plc.CreateBackup` olmamasından anlar, yeniden başlama için 3 dk bekler [K].
 - Yedekteki proje başka IP, sertifika ya da kapalı web sunucusu içerebilir; sonrasında cihaza ulaşılamayabilir [Ü S7-1200 "Online backup" sayfası; S7-1500 için çıkarım].
+- **Kodun kararları:** CPU'yu ne STOP'a ne RUN'a alır; F-CPU ve R/H sistemine yazmaz. İkinci yarı üç kez denenir. Yarıda kalan iş, CPU `Plc.RestoreBackup` sunup `Plc.CreateBackup` sunmuyorsa "programsız bekliyor" sayılır; sağlık denetimi bunu arıza olarak gösterir ve yeni geri yükleme kaldığı yerden sürer. İlk yeniden başlamadan sonra başka bir sertifika görülürse parola gönderilmez, iş durur ve sertifikanın SHA-256 değeri kullanıcıya gösterilir.
+- **Doğrulama:** Her yedek dosyası farklı olduğu için dosya yeniden okunmaz (yeniden okumak CPU'yu STOP'ta tutardı). Sürümle birlikte saklanan program sağlamaları (V4.2 ve sonrası) geri yüklemeden sonraki sağlamalarla karşılaştırılır. Daha eski yazılımda sonuç "karşılaştırılamadı" olarak kalır.
+- **Gerçek CPU'da görülmesi gerekenler:** kısıtlı kipte hangi sertifikanın sunulduğu, ikinci yeniden başlamadan sonra CPU'nun hangi kipte kaldığı, büyük projede yeniden başlamanın kaç dakika sürdüğü.
 - PY'nin komut satırı geri yükleme aracı dosyayı yazma kipinde açar ve yedeği siler; `--force` ile CPU'ya STOP gönderir [K]; örnek alınmasın.
 
 ## Kaynaklar

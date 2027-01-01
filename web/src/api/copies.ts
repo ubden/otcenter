@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useMemo, useRef } from 'react'
-import { ApiError, api } from './client'
-import { lines, secondOf } from './copied'
+import { ApiError, api, apiLines } from './client'
+import { secondOf } from './copied'
 import { useJobs } from './queries'
 import type { Copied, CopyTarget, CopyTestInput, CopyTrial } from './types'
 
@@ -31,31 +31,11 @@ export function useCopied(device: string) {
 /** Tries a target, and tells every result as soon as the server knows it. */
 export async function tryTarget(input: CopyTestInput, tell: (t: CopyTrial) => void, signal: AbortSignal) {
   let last: CopyTrial | undefined
-  const take = lines((line) => {
-    last = JSON.parse(line) as CopyTrial
-    tell(last)
-  })
-  let res: Response
-  try {
-    res = await fetch('/api/v1/copies/test', {
-      method: 'POST',
-      headers: { 'X-OTC': '1', 'Content-Type': 'application/json' },
-      body: JSON.stringify(input),
-      signal,
-    })
-  } catch (e) {
-    throw new ApiError(0, 'server_unreachable', String(e))
+  const take = (line: CopyTrial) => {
+    last = line
+    tell(line)
   }
-  if (!res.ok) {
-    const error = await res.json().catch(() => ({}))
-    throw new ApiError(res.status, error.code ?? 'internal', error.detail ?? '')
-  }
-  try {
-    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
-    for (let part = await reader.read(); !part.done; part = await reader.read()) take(part.value)
-  } catch (e) {
-    throw new ApiError(0, 'server_unreachable', String(e))
-  }
+  await apiLines('/copies/test', input, take, signal)
   // An answer that ends early says nothing about the place.
   if (last?.step !== 'done' && last?.step !== 'failed') throw new ApiError(0, 'server_unreachable', '')
 }

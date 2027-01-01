@@ -111,6 +111,15 @@ impl Driver for ShellyDriver {
         link::forget_refusal(ep);
     }
 
+    /// The page that every Shelly shows without a password also tells whether it has one.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        let about = Link::new(ep)?.greet().await?;
+        Ok(Greeting {
+            asks_password: about.has_password,
+            ..identity(&about).into()
+        })
+    }
+
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity> {
         Ok(identity(&Link::new(ep)?.greet().await?))
     }

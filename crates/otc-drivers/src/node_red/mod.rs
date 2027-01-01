@@ -89,6 +89,11 @@ impl Driver for NodeRedDriver {
                     "Akışlar ve modül listesi. Parolalar, settings.js ve saklanan değerler yoktur.",
                     "Flows and list of modules. Without passwords, settings.js and saved values.",
                 ),
+                capability(
+                    Function::Restore,
+                    "Akışların tamamı değiştirilir ve yeniden başlar. Yazabilen bir hesap ister; yazdıktan sonra yeniden okunup karşılaştırılır.",
+                    "All flows are replaced and start again. Needs an account that may write; they are read again afterwards and compared.",
+                ),
             ],
         }
     }

@@ -144,6 +144,9 @@ const SWITCH_NAME: &str = "pompa";
 /// Stands for the memory card of the virtual panel.
 const TRIAL_CARD: &str = "Deneme kartı (Dolum paneli)";
 
+/// Where all of them live.
+pub const NETWORK: &str = "127.77.0.0/26";
+
 const PLANT: [Spec; 26] = [
     Spec {
         host: "127.77.0.11",

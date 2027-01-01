@@ -7,6 +7,7 @@ mod boards;
 pub mod enip;
 pub mod esphome;
 pub mod fatek;
+pub mod find;
 pub mod fins;
 pub mod ftp;
 pub mod modbus;

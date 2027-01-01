@@ -80,6 +80,10 @@ impl Trouble {
 impl From<io::Error> for Trouble {
     fn from(e: io::Error) -> Self {
         use io::ErrorKind as K;
+        // EIO on Linux and on a Mac: the disk cannot read or write this place.
+        if cfg!(unix) && e.raw_os_error() == Some(5) {
+            return Self::new(DISK, e);
+        }
         let code = match e.raw_os_error().filter(|_| cfg!(windows)) {
             Some(86 | 1326 | 1327 | 1328 | 1330 | 1331 | 1385 | 1907 | 1909 | 2202) => LOGIN,
             Some(super::share::OTHER_LOGIN) => OTHER_LOGIN,
@@ -127,6 +131,8 @@ mod tests {
         assert_eq!(code(io::ErrorKind::StorageFull.into()), FULL);
         assert_eq!(code(io::ErrorKind::PermissionDenied.into()), DENIED);
         assert_eq!(code(io::ErrorKind::NotFound.into()), UNREACHABLE);
+        #[cfg(unix)]
+        assert_eq!(code(io::Error::from_raw_os_error(5)), DISK);
         #[cfg(windows)]
         for (number, expected) in [
             (1326, LOGIN),

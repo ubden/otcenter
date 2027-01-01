@@ -204,6 +204,12 @@ impl<'a> Run<'a> {
         let shelf = open_shelf(app, &self.target)?;
         let storage = storage(app)?;
         let same = disk::same_disk(&storage, Path::new(&self.target.path));
+        // Without its NAS or disk, the folder is an empty one on the disk of the system.
+        let was_elsewhere = self.target.files > 0 && self.target.same_disk != Some(true);
+        if cfg!(unix) && was_elsewhere && same == Some(true) {
+            let text = format!("nothing is mounted at {}", self.target.path);
+            return Err(Trouble::new(trouble::UNREACHABLE, text));
+        }
         let room = shelf.room();
         let instance = app.db.run_blocking(|c| {
             note_copy_place(c, &id, same, room)?;
@@ -216,6 +222,17 @@ impl<'a> Run<'a> {
             return Err(about.other_writer());
         }
         if self.target.files > 0 && shelf.size("README.txt")?.is_none() {
+            // The same when the backups have a file system of their own: the empty folder below a
+            // mount point is on that of the system. Whoever means it switches the way off and on.
+            let is_on_system = || disk::same_disk(Path::new("/"), Path::new(&self.target.path));
+            if cfg!(unix)
+                && was_elsewhere
+                && !self.target.takes_over
+                && is_on_system() == Some(true)
+            {
+                let text = format!("nothing is mounted at {}", self.target.path);
+                return Err(Trouble::new(trouble::UNREACHABLE, text));
+            }
             // Another disk under the same letter, or somebody has emptied it.
             app.db.run_blocking(|c| {
                 start_copy_over(c, &id)?;

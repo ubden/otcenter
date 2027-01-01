@@ -1,4 +1,5 @@
-//! S7-1500 and S7-1200 G2 over the Web API of their web server. Everything here only looks;
+//! S7-1500 and S7-1200 G2 over the Web API of their web server. Everything here only looks,
+//! except for the [`SiemensWebWriter`] that puts a backup back;
 //! see `docs/protokol/siemens-webapi.md`. The first S7-1200 (from V4.5) and an S7-1500 V2.8
 //! only show that they are there: their Web API tells neither type nor state.
 
@@ -8,24 +9,30 @@ mod client;
 mod health;
 mod identity;
 mod permit;
+mod restore;
 mod session;
 mod settings;
 
 use async_trait::async_trait;
 use otc_core::{
     Access, Capability, Capture, Driver, DriverError, DriverInfo, DriverResult, Endpoint, Evidence,
-    Fingerprint, Function, HealthReport, Identity, IoRange, IoReport, Progress, Text, Transport,
+    Fingerprint, Function, Greeting, HealthReport, Identity, IoRange, IoReport, Progress, Text,
+    Transport,
 };
 use tokio::sync::oneshot;
 
 pub use permit::{Call, Content, Request};
+pub use restore::SiemensWebWriter;
+
+pub const DRIVER_ID: &str = "siemens-web";
 
 use self::{
-    client::Client,
+    client::{Client, presented},
     permit::Errand,
-    session::{Cpu, to_the_end},
-    settings::Settings,
+    session::Cpu,
+    settings::{Settings, Terms},
 };
+use crate::net::to_the_end;
 
 pub struct SiemensWebDriver;
 
@@ -48,7 +55,7 @@ impl Driver for SiemensWebDriver {
             note: Text::new(tr, en),
         };
         DriverInfo {
-            id: "siemens-web".into(),
+            id: DRIVER_ID.into(),
             name: "Siemens Web API".into(),
             transport: Transport::Tcp,
             default_port: settings::PORT,
@@ -76,14 +83,21 @@ impl Driver for SiemensWebDriver {
                     "Program bloklarının ve metin listelerinin TIA Portal'daki sağlaması, V4.2'den itibaren. F-CPU'da güvenlik programının imzası da okunur. Donanım yapılandırmasındaki değişiklik görünmez.",
                     "Checksums of blocks and text lists as in TIA Portal, from V4.2 on, and on F-CPUs the signature of the safety program. Changes of the hardware configuration are not seen.",
                 ),
-                // Never by a schedule, because the CPU has to be in STOP and cannot go to RUN
-                // while the backup is being made.
+                // By a schedule only once a person has allowed it in RUN, because a CPU in STOP
+                // cannot go to RUN while the backup is being made.
                 cap(
                     Function::Image,
                     Access::Automatic,
                     true,
-                    "CPU'nun tam yedeği; düzenlenebilir proje değildir. backup_plc yetkisi ister. CPU'yu STOP'a siz alırsınız; yedek sürerken RUN'a geçemez. S7-1500 V3.0, S7-1200 G2 V4.1 ve sonrası; R/H sistemleri desteklenmez.",
-                    "Complete backup of the CPU, not an editable project. Needs the right backup_plc. You put the CPU into STOP yourself; it cannot go to RUN during the backup. S7-1500 from V3.0, S7-1200 G2 from V4.1; no R/H systems.",
+                    "CPU'nun tam yedeği; düzenlenebilir proje değildir. backup_plc yetkisi ister. CPU'yu STOP'a siz alırsınız; yedek sürerken RUN'a geçemez. S7-1500 V4.2'den itibaren, bağlantı ayarlarında izin verirseniz çalışırken ve takvimle de alınır. S7-1500 V3.0, S7-1200 G2 V4.1 ve sonrası; R/H sistemleri desteklenmez.",
+                    "Complete backup of the CPU, not an editable project. Needs the right backup_plc. You put the CPU into STOP yourself; it cannot go to RUN during the backup. An S7-1500 from V4.2 on is also backed up while it runs, by the schedule too, if you allow it in the connection settings. S7-1500 from V3.0, S7-1200 G2 from V4.1; no R/H systems.",
+                ),
+                cap(
+                    Function::Restore,
+                    Access::Automatic,
+                    true,
+                    "Tam yedek CPU'ya geri yazılır. restore_plc yetkisi ister ve CPU'yu STOP'a siz alırsınız. Hafıza kartı silinir, CPU iki kez yeniden başlar. V4.2'den itibaren sonuç program sağlamalarıyla doğrulanır. F-CPU ve R/H sistemlerine yazılmaz.",
+                    "Writes the complete backup back into the CPU. Needs the right restore_plc, and you put the CPU into STOP yourself. The memory card is erased and the CPU starts again twice. From V4.2 on, the checksums of the program prove the result. Never on F-CPUs and R/H systems.",
                 ),
             ],
         }
@@ -107,7 +121,14 @@ impl Driver for SiemensWebDriver {
                 Some(cpu) => cpu,
                 None => Cpu::reach(&ep).await?,
             };
-            let report = health::read(&mut cpu).await;
+            let mut report = health::read(&mut cpu).await;
+            // Since the last look it may have become another CPU, one without a program for
+            // example, that offers other methods.
+            if cpu.is_from_before() && report.as_ref().is_err_and(|e| !e.is_transient()) {
+                cpu.leave().await;
+                cpu = Cpu::reach(&ep).await?;
+                report = health::read(&mut cpu).await;
+            }
             match report {
                 Ok(_) => cpu.rest().await,
                 Err(_) => cpu.leave().await,
@@ -115,6 +136,32 @@ impl Driver for SiemensWebDriver {
             report
         })
         .await
+    }
+
+    /// What the Web API offers needs no account, and only a CPU of Siemens offers it. Its
+    /// certificate is not known at this point. That is no risk, because nothing secret is sent,
+    /// and before the first sign-in a person still has to confirm it.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        let mut ep = Endpoint {
+            credentials: None,
+            ..ep.clone()
+        };
+        let cpu = match Cpu::reach(&ep).await {
+            Err(e) => {
+                let seen = presented(&e).ok_or(e)?;
+                ep.options.insert("tls_sha256".into(), seen);
+                Cpu::reach(&ep).await?
+            }
+            known => known?,
+        };
+        cpu.leave().await;
+        Ok(Greeting {
+            identity: Identity {
+                vendor: Some("Siemens".into()),
+                ..Identity::default()
+            },
+            ..Greeting::locked()
+        })
     }
 
     async fn try_again(&self, ep: &Endpoint) {
@@ -158,7 +205,8 @@ impl Driver for SiemensWebDriver {
         let (_caller, mut waits) = oneshot::channel::<()>();
         to_the_end(async move {
             let mut cpu = Cpu::reach(&ep).await?;
-            let capture = backup::read(&mut cpu, &progress, &mut waits).await;
+            let terms = Terms::of(&ep);
+            let capture = backup::read(&mut cpu, terms, &progress, &mut waits).await;
             cpu.leave().await;
             capture
         })

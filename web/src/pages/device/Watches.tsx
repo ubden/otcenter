@@ -2,6 +2,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { api } from '../../api/client'
 import { useBridges, useCan, useChange, useRetry, useWatches } from '../../api/queries'
+import { computerOf, offered } from '../../api/tools'
 import type { Device, Watch } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { Button, Confirm, ErrorNote, Field, Heading, IconButton, Input, Loading, Modal, Select } from '../../ui/base'
@@ -29,7 +30,11 @@ export function Watches({ device }: { device: Device }) {
     if (silent(w)) return t('bridge_silent', { name: bridge?.name ?? '' })
     if (w.state === 'error' && w.detail === 'not_allowed') return t('watch_not_allowed', { name: bridge?.name ?? '' })
     if (w.state === 'new') return t('watch_new')
-    if (w.state === 'waiting') return t(w.detail === 'in_use' ? 'watch_in_use' : 'watch_settling')
+    if (w.state === 'waiting') {
+      if (w.detail === 'export') return t('watch_exporting', { program: w.tool })
+      return t(w.detail === 'in_use' ? 'watch_in_use' : 'watch_settling')
+    }
+    if (w.detail.startsWith('export: ')) return t('watch_export_failed', { program: w.tool, detail: w.detail.slice(8) })
     if (w.state === 'error') return w.detail === 'empty' ? t('watch_empty') : t('watch_error', { detail: w.detail })
     return w.changed_at ? t('watch_changed', { t: ago(w.changed_at) }) : t('watch_ok')
   }
@@ -59,13 +64,19 @@ export function Watches({ device }: { device: Device }) {
           {list.map((w) => (
             <li key={w.id} className="flex items-start gap-3 py-3">
               <Mark
-                c={w.state === 'error' || silent(w) ? 'warning' : w.state === 'ok' ? 'ok' : 'unknown'}
+                c={
+                  w.state === 'error' || w.detail.startsWith('export: ') || silent(w)
+                    ? 'warning'
+                    : w.state === 'ok'
+                      ? 'ok'
+                      : 'unknown'
+                }
                 className="mt-1"
               />
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-[13px] leading-snug break-all">{w.path}</p>
                 <p className="mt-0.5 text-[13px] text-ink-2">
-                  {[bridgeOf(w)?.name, w.pattern].filter(Boolean).map((x) => `${x} · `)}
+                  {[bridgeOf(w)?.name, w.pattern, w.tool].filter(Boolean).map((x) => `${x} · `)}
                   {detail(w)}
                 </p>
               </div>
@@ -103,8 +114,11 @@ function AddWatch({ device, onClose }: { device: Device; onClose: () => void }) 
   const [place, setPlace] = useState(admin ? '' : (bridges[0]?.id ?? ''))
   const [path, setPath] = useState('')
   const [pattern, setPattern] = useState('')
+  const [tool, setTool] = useState('')
+  const bridge = bridges.find((b) => b.id === place)
+  const programs = offered(bridge, 'export')
   const create = useChange(
-    () => api('POST', `/devices/${device.id}/watches`, { bridge_id: place || null, path, pattern }),
+    () => api('POST', `/devices/${device.id}/watches`, { bridge_id: place || null, path, pattern, tool }),
     'watches',
     'backups',
   )
@@ -131,11 +145,17 @@ function AddWatch({ device, onClose }: { device: Device; onClose: () => void }) 
       >
         <p className="text-ink-2">{t('watch_p')}</p>
         <Field label={t('watch_place')} hint={bridges.length ? undefined : t('watch_place_hint')}>
-          <Select value={place} onChange={(e) => setPlace(e.target.value)}>
+          <Select
+            value={place}
+            onChange={(e) => {
+              setPlace(e.target.value)
+              setTool('')
+            }}
+          >
             {admin && <option value="">{t('watch_place_server')}</option>}
             {bridges.map((b) => (
               <option key={b.id} value={b.id}>
-                {b.host && b.host !== b.name ? `${b.name} (${b.host})` : b.name}
+                {computerOf(b)}
               </option>
             ))}
           </Select>
@@ -151,6 +171,19 @@ function AddWatch({ device, onClose }: { device: Device; onClose: () => void }) 
             className="font-mono"
           />
         </Field>
+        {bridge && (
+          <Field
+            label={`${t('watch_tool')} (${t('optional')})`}
+            hint={t(programs.length ? 'watch_tool_p' : 'watch_tool_none', { name: bridge.name })}
+          >
+            <Select value={tool} disabled={!programs.length} onChange={(e) => setTool(e.target.value)}>
+              <option value="">{t('watch_tool_off')}</option>
+              {programs.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </Select>
+          </Field>
+        )}
         <ErrorNote error={create.error} />
       </form>
     </Modal>

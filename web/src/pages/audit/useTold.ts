@@ -69,6 +69,14 @@ export function useTold() {
           return [text(d.file)]
         case 'version.update':
           return [text(d.note)]
+        case 'program.restore':
+          return [text(d.program), text(d.note)]
+        case 'program.restored':
+          return [!!d.from && t('wb_saved', { n: text(d.from) }), word(`wb_${d.check}`, text(d.check))]
+        case 'program.restore_failed':
+          return [text(d.error)]
+        case 'bridge.tools':
+          return [Array.isArray(d.tools) && (d.tools.join(', ') || t('none'))]
         case 'load.start':
           return [text(d.program), text(d.mac)]
         case 'load.failed':
@@ -126,6 +134,8 @@ export function useTold() {
             pair('audit_from_day', d.day),
             Number(d.missing) > 0 && t('return_missing_h', { n: Number(d.missing) }),
           ]
+        case 'network.search':
+          return [pair('protocol', driver(d.driver))]
         case 'network.access':
           return [
             onOff('set_network', d.enabled),

@@ -26,6 +26,7 @@ export const ACTIONS: Record<string, Action> = {
   'recovery_code.create': { topic: 'people', sentence: 'au_recovery_code' },
   setup: { topic: 'settings', sentence: 'au_setup' },
   'demo.install': { topic: 'devices', sentence: 'au_demo' },
+  'network.search': { topic: 'devices', sentence: 'au_network_search' },
   'area.create': { topic: 'devices', sentence: 'au_area_create' },
   'area.rename': { topic: 'devices', sentence: 'au_area_rename' },
   'area.delete': { topic: 'devices', sentence: 'au_area_delete' },
@@ -68,6 +69,17 @@ export const ACTIONS: Record<string, Action> = {
   'data.fetch': { topic: 'devices', sentence: 'au_data_fetch' },
   'data.download': { topic: 'devices', sentence: 'au_data_download' },
   'program.settle': { topic: 'programs', sentence: 'au_program_settle' },
+  'program.restore': { topic: 'programs', sentence: 'au_program_restore' },
+  'program.restored': {
+    topic: 'programs',
+    sentence: (_, d) =>
+      d.check === 'same'
+        ? 'au_program_restored'
+        : d.check === 'different'
+          ? 'au_program_restored_other'
+          : 'au_program_restored_open',
+  },
+  'program.restore_failed': { topic: 'programs', sentence: 'au_program_restore_failed' },
   'load.settings': { topic: 'programs', sentence: 'au_load_settings' },
   'load.start': { topic: 'programs', sentence: 'au_load_start' },
   'load.restart': { topic: 'programs', sentence: 'au_load_restart' },
@@ -80,6 +92,7 @@ export const ACTIONS: Record<string, Action> = {
   'card.write_failed': { topic: 'programs', sentence: 'au_card_write_failed' },
   'card.stop': { topic: 'programs', sentence: 'au_card_stop' },
   'card_image.upload': { topic: 'programs', sentence: 'au_card_image_upload' },
+  'card_image.computer': { topic: 'programs', sentence: 'au_card_image_computer' },
   'card_image.download': { topic: 'programs', sentence: 'au_card_image_download' },
   'card_image.note': {
     topic: 'programs',
@@ -105,6 +118,7 @@ export const ACTIONS: Record<string, Action> = {
   restore: { topic: 'settings', sentence: 'au_restore' },
   'network.access': { topic: 'settings', sentence: 'au_network' },
   'bridge.create': { topic: 'settings', sentence: 'au_bridge_create' },
+  'bridge.tools': { topic: 'settings', sentence: 'au_bridge_tools' },
   'bridge.delete': { topic: 'settings', sentence: 'au_bridge_delete' },
   'update.check': { topic: 'settings', sentence: 'au_update_check' },
   'update.install': { topic: 'settings', sentence: 'au_update_install' },

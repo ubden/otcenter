@@ -2,9 +2,9 @@
 //!
 //! Whoever may deploy a program can run any command on that computer. So this needs a
 //! [`MaintenancePermit`], always names the revision it replaces, has no "force", and
-//! believes the runtime only after reading everything back. No workflow uses it yet.
+//! believes the runtime only after reading everything back.
 
-use std::{fmt::Display, time::Duration};
+use std::{fmt::Display, sync::Mutex, time::Duration};
 
 use async_trait::async_trait;
 use otc_core::{
@@ -27,6 +27,8 @@ const STEPS: u32 = 4;
 pub struct NodeRedWriter {
     saved_rev: String,
     settle: Duration,
+    /// What is left to a person after the program was written.
+    left: Mutex<Option<Text>>,
 }
 
 impl NodeRedWriter {
@@ -37,6 +39,7 @@ impl NodeRedWriter {
         Self {
             saved_rev: saved_rev.into(),
             settle: SETTLE,
+            left: Mutex::default(),
         }
     }
 
@@ -56,7 +59,8 @@ impl NodeRedWriter {
             return stop("a project of Node-RED is active; use its own history instead");
         }
         progress.step(1, STEPS, "/nodes");
-        let missing = missing_types(&flows, &access.node_sets().await?);
+        let nodes = access.node_sets().await;
+        let missing = missing_types(&flows, &nodes.map_err(DriverError::untouched)?);
         if !missing.is_empty() {
             let modules = saved_modules(capture);
             let name = |kind| match &modules {
@@ -69,7 +73,9 @@ impl NodeRedWriter {
                 some_of(&missing).en
             ));
         }
-        if self.saved_rev.is_empty() || access.loaded_program().await?.rev != self.saved_rev {
+        let now = access.loaded_program().await;
+        let now = now.map_err(DriverError::untouched)?;
+        if self.saved_rev.is_empty() || now.rev != self.saved_rev {
             return stop(
                 "nothing was written, the program on the runtime is not the one that was backed \
                  up; back it up again",
@@ -106,33 +112,68 @@ impl NodeRedWriter {
 
         progress.step(3, STEPS, "/flows/state");
         tokio::time::sleep(self.settle).await;
-        self.read_back(access, &new.rev).await.map_err(|e| {
+        let left = self.read_back(access, &new.rev).await.map_err(|e| {
             DriverError::Protocol(format!("the program was written, but {}", reason(e)))
-        })
+        })?;
+        *self.left.lock().unwrap() = left;
+        Ok(())
     }
 
-    /// Status 200 only means that the program was stored.
-    async fn read_back(&self, access: &Access<'_>, rev: &str) -> DriverResult<()> {
+    /// Status 200 only means that the program was stored. An error says that another program is
+    /// there or that nobody can tell; what keeps the right one from running is for a person.
+    async fn read_back(&self, access: &Access<'_>, rev: &str) -> DriverResult<Option<Text>> {
         let now = access.loaded_program().await?;
         if now.rev != rev {
             return stop("another one is there now; somebody else has deployed as well");
         }
-        let missing = missing_types(&now.flows, &access.node_sets().await?);
+        // From here on the right program is known to be there.
+        let left = self.what_keeps_it(access, &now.flows).await;
+        Ok(left.unwrap_or_else(|_| {
+            Some(Text::new(
+                "Program cihazda. Çalışıp çalışmadığı sorulamadı, düzenleyicisinde bakın.",
+                "The program is in the device. Whether it runs could not be asked; look at its editor.",
+            ))
+        }))
+    }
+
+    /// Why the program does not run although it is there.
+    async fn what_keeps_it(
+        &self,
+        access: &Access<'_>,
+        flows: &[Node],
+    ) -> DriverResult<Option<Text>> {
+        let missing = missing_types(flows, &access.node_sets().await?);
         if !missing.is_empty() {
-            let names = some_of(&missing).en;
-            return stop(format!(
-                "it does not run, these node types are missing: {names}"
-            ));
+            let names = some_of(&missing);
+            return Ok(Some(Text::new(
+                format!(
+                    "Program cihazda ama çalışmıyor; şu düğüm türleri eksik: {}",
+                    names.tr
+                ),
+                format!(
+                    "The program is in the device but does not run; these node types are missing: {}",
+                    names.en
+                ),
+            )));
         }
         let state = access.get("/flows/state").await?;
         if state.is_unknown() {
-            return stop("only Node-RED 3 and newer tell whether it runs; look at the editor");
+            return Ok(Some(Text::new(
+                "Bu Node-RED 3'ten eski ve programın çalışıp çalışmadığını söylemiyor. Düzenleyicisinde bakın.",
+                "This Node-RED is older than 3 and does not tell whether the program runs. Look at its editor.",
+            )));
         }
-        match state.expect::<FlowState>("/flows/state")?.state {
-            Run::Start => Ok(()),
-            Run::Stop => stop("it does not run, the flows are stopped"),
-            Run::Safe => stop("it does not run, the runtime is in safe mode"),
-        }
+        Ok(match state.expect::<FlowState>("/flows/state")?.state {
+            Run::Start => None,
+            Run::Stop => Some(Text::new(
+                "Program cihazda ama çalışmıyor, akışlar durdurulmuş. Makine güvenliyken düzenleyiciden başlatın.",
+                "The program is in the device but does not run, the flows are stopped. Start them in the editor while the machine is safe.",
+            )),
+            Run::Safe => Some(Text::new(
+                "Program cihazda ama çalışmıyor, Node-RED güvenli kipte. Makine güvenliyken düzenleyiciden yeniden dağıtın.",
+                "The program is in the device but does not run, Node-RED is in safe mode. Deploy it again in the editor while the machine is safe.",
+            )),
+        })
     }
 }
 
@@ -140,6 +181,10 @@ impl NodeRedWriter {
 impl Writer for NodeRedWriter {
     fn driver_id(&self) -> &'static str {
         DRIVER_ID
+    }
+
+    fn takes(&self) -> &'static str {
+        program::FLOWS
     }
 
     fn warnings(&self) -> Vec<Text> {
@@ -163,6 +208,10 @@ impl Writer for NodeRedWriter {
         ]
     }
 
+    fn afterwards(&self) -> Option<Text> {
+        self.left.lock().unwrap().clone()
+    }
+
     async fn restore(
         &self,
         ep: &Endpoint,
@@ -173,8 +222,9 @@ impl Writer for NodeRedWriter {
         let flows = saved_flows(capture)?;
         let rights = Rights::Restore(permit);
         progress.step(0, STEPS, "Node-RED");
-        let link = Link::open(ep).await?;
-        let access = link.enter(ep, rights).await?;
+        let link = Link::open(ep).await.map_err(DriverError::untouched)?;
+        let access = link.enter(ep, rights).await;
+        let access = access.map_err(DriverError::untouched)?;
         let result = self.replace(&access, flows, capture, rights, progress);
         let result = result.await;
         // Nobody else knows this token, so a failure here changes nothing for the restore.

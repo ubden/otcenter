@@ -64,6 +64,17 @@ impl Family {
         }
     }
 
+    /// The choice that a code stands for. A0 is open: an XGK sends it, and so do some XGB.
+    pub fn told_by(cpu_code: u8) -> Option<&'static str> {
+        Some(match cpu_code {
+            0xA4 => "xgi",
+            0xA8 => "xgr",
+            0xB0 => "xgb",
+            0xB4 => "xec",
+            _ => return None,
+        })
+    }
+
     /// The status request is documented for these only.
     pub fn has_status(self) -> bool {
         matches!(self, Self::Xgk | Self::Xgi | Self::Xgr)

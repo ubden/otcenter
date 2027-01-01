@@ -10,8 +10,7 @@ import { useToasts } from '../../../ui/Toasts'
 import { useDrop } from '../history/ImportFiles'
 import { fileSize } from '../history/words'
 import { Working } from './Working'
-
-const PACKED = /\.(zip|gz|xz|7z|rar|zst|bz2)$/i
+import { isBare, isPossible } from './work'
 
 /** Keeps an image that was made with another program. */
 export function AddImage({ device, onClose }: { device: Device; onClose: () => void }) {
@@ -48,9 +47,7 @@ export function AddImage({ device, onClose }: { device: Device; onClose: () => v
     setFile(f)
   }
 
-  const wrong =
-    file &&
-    (PACKED.test(file.name) ? 'card_add_packed' : file.size % 512 || !file.size ? 'err_invalid_card_image' : undefined)
+  const isWrong = !!file && !isPossible(file)
   return (
     <Modal
       title={t('card_add')}
@@ -71,7 +68,7 @@ export function AddImage({ device, onClose }: { device: Device; onClose: () => v
           )}
           <Button
             variant="primary"
-            disabled={!file || !!wrong}
+            disabled={!file || isWrong}
             busy={send.isPending}
             onClick={() => file && send.mutate(file, { onSuccess: onClose })}
           >
@@ -118,10 +115,12 @@ export function AddImage({ device, onClose }: { device: Device; onClose: () => v
                 e.target.value = ''
               }}
             />
-            {wrong && (
+            {isWrong ? (
               <p role="alert" className="text-[13px] text-fault">
-                {t(wrong)}
+                {t('err_invalid_card_image')}
               </p>
+            ) : (
+              file && !isBare(file.name) && <p className="text-[13px] text-ink-2">{t('card_add_kept')}</p>
             )}
             <Field label={`${t('note')} (${t('optional')})`} hint={t('card_note_hint')}>
               <Input value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />

@@ -224,15 +224,16 @@ async fn a_file_that_begins_fast_and_then_drips_is_given_up_too() {
 #[tokio::test]
 async fn a_slow_panel_that_goes_on_is_waited_for() {
     let (sim, ep) = panel("dop100").await;
-    drip(
-        &sim,
-        "/ALARM/00.csv",
-        Drip::of(200, Duration::from_millis(40)),
-    );
-    let mut haul = Haul::open(&ep, quick(60_000, 300)).await.unwrap();
+    let path = "/ALARM/00.csv";
+    drip(&sim, path, Drip::of(200, Duration::from_millis(40)));
+    // Takes longer than the patience, which also lets a busy computer stand still for a moment.
+    sim.device.edit_file(path, &[b'7'; 12_000]);
+    let mut haul = Haul::open(&ep, quick(60_000, 1500)).await.unwrap();
     let i = at(&haul, "ALARM/00.csv");
+    let began = Instant::now();
     let bytes = haul.fetch(i, LIMIT, true).await.unwrap().unwrap();
-    assert_eq!(bytes.len(), 6000);
+    assert_eq!(bytes.len(), 12_000);
+    assert!(began.elapsed() > Duration::from_millis(1500));
     haul.close().await;
 }
 

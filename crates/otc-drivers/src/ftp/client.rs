@@ -17,7 +17,7 @@ use tokio::{
 use super::{
     data::{Bounds, Data, Received},
     listing::{Entry, Listing},
-    permit::{Login, Shield, Stage, check},
+    permit::{Goal, Login, Shield, Stage, check},
     profile::{Brand, Profile},
     reply::Reply,
     settings::{PORT, Settings, account},
@@ -88,6 +88,7 @@ impl FtpClient {
                 binary: false,
                 folder: None,
                 own_port: None,
+                goal: None,
             },
             settings,
             is_active: false,
@@ -386,6 +387,47 @@ impl FtpClient {
         most: u64,
     ) -> DriverResult<Answer<Received>> {
         self.transfer(&format!("RETR {name}"), most).await
+    }
+
+    /// From now on the files of this restore can be replaced.
+    pub(super) fn may_write(&mut self, goal: Goal) {
+        self.stage.goal = Some(goal);
+    }
+
+    /// Replaces a file of the folder that was entered. A refusal leaves it as it was; after an
+    /// error it may hold anything, and the session is over.
+    pub(super) async fn store(&mut self, name: &str, bytes: &[u8]) -> DriverResult<Answer<()>> {
+        let data = self.data().await?;
+        let start = self.command(&format!("STOR {name}")).await?;
+        if start.code / 100 != 1 {
+            return Ok(Err(refusal(start)?));
+        }
+        let sending = data.send(self.device, self.tls.as_ref(), bytes, self.timeout);
+        let sent = sending.await;
+        // The device writes to its memory before it answers. If it broke off, it says why.
+        let usual = self.timeout;
+        self.timeout = usual * 4;
+        let end = self.reply().await;
+        self.timeout = usual;
+        let failed = match (sent, end) {
+            (Ok(()), Ok(end)) if matches!(end.code, 226 | 250) => return Ok(Ok(())),
+            (_, Ok(end)) if !end.is_done() => {
+                DriverError::Io(format!("the device broke off at {name} ({})", end.shown()))
+            }
+            (Err(e), _) | (_, Err(e)) => e,
+            (_, Ok(end)) => end.unexpected(),
+        };
+        self.wire = None;
+        Err(failed)
+    }
+
+    /// Removes a file of the folder that was entered.
+    pub(super) async fn remove(&mut self, name: &str) -> DriverResult<Answer<()>> {
+        let reply = self.command(&format!("DELE {name}")).await?;
+        Ok(match reply.is_done() {
+            true => Ok(()),
+            false => Err(refusal(reply)?),
+        })
     }
 
     async fn whole(&mut self, line: &str, most: u64) -> DriverResult<Answer<Vec<u8>>> {

@@ -43,6 +43,8 @@ const image = (over: Partial<CardImage>): CardImage => ({
   sha256: '',
   unreadable: [],
   card: '',
+  kind: 'raw',
+  program: '',
   content: null,
   note: '',
   proven_at: null,

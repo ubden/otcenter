@@ -42,7 +42,7 @@ async fn a_modicon_gives_its_application_and_never_its_keys() {
         ]
     );
     same_bytes(&backup, &sim);
-    assert!(!backup.restorable);
+    assert!(backup.restorable);
     let class = |name: &str| {
         let found = backup.artifacts.iter().find(|a| a.path.ends_with(name));
         found.unwrap().class

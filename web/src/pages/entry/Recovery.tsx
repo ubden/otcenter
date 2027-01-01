@@ -1,5 +1,6 @@
 import { Printer } from 'lucide-react'
 import { useEffect, useRef } from 'react'
+import { useIsUnix } from '../../api/queries'
 import { useI18n } from '../../i18n'
 import { Button, CopyButton } from '../../ui/base'
 import { Mark } from '../../ui/device'
@@ -17,6 +18,7 @@ export function Recovery({
   onDone: () => void
 }) {
   const { t, error } = useI18n()
+  const unix = useIsUnix()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     // The button that led here is gone. A screen reader goes on with what must not be missed.
@@ -55,7 +57,7 @@ export function Recovery({
         </div>
         <div>
           <dt>{t('recovery_how_h')}</dt>
-          <dd>{t('recovery_how_p')}</dd>
+          <dd>{t(unix ? 'recovery_how_unix' : 'recovery_how_p')}</dd>
         </div>
         <div>
           <dt>{t('recovery_lost_h')}</dt>
@@ -82,6 +84,7 @@ function Code({ code, className }: { code: string; className: string }) {
 /** What comes out of the printer: only the code and what somebody needs who finds the paper in years. */
 export function RecoveryPaper({ code, plant }: { code: string; plant: string }) {
   const { t, when } = useI18n()
+  const unix = useIsUnix()
   return (
     <div className="hidden bg-white p-10 text-black print:block">
       <p className="text-2xl font-semibold">{t('recovery_paper', { plant })}</p>
@@ -92,7 +95,7 @@ export function RecoveryPaper({ code, plant }: { code: string; plant: string }) 
       <p className="font-semibold">{t('recovery_when_h')}</p>
       <p className="max-w-prose">{t('recovery_when_p')}</p>
       <p className="mt-4 font-semibold">{t('recovery_how_h')}</p>
-      <p className="max-w-prose">{t('recovery_how_p')}</p>
+      <p className="max-w-prose">{t(unix ? 'recovery_how_unix' : 'recovery_how_p')}</p>
     </div>
   )
 }

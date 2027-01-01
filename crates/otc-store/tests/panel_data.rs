@@ -551,6 +551,7 @@ fn bytes_go_only_when_nobody_needs_them() {
                 identity: None,
                 missing: vec![],
                 restorable: false,
+                by_text: false,
                 reader: 1,
                 files: vec![NewFile {
                     path: "p.csv".into(),

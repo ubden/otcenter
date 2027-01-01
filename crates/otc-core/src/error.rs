@@ -65,6 +65,18 @@ impl DriverError {
         Self::Protocol(msg.into())
     }
 
+    /// The same trouble, for a [`crate::Writer`] that has not written anything yet. The kinds
+    /// that say so by themselves stay as they are; of every other one a person would have to
+    /// think that the device holds half a program.
+    pub fn untouched(self) -> Self {
+        match self {
+            Self::Timeout | Self::Protocol(_) | Self::Io(_) => {
+                Self::Precondition(format!("nothing was written: {self}"))
+            }
+            e => e,
+        }
+    }
+
     /// Only transient network conditions are worth another attempt.
     pub fn is_transient(&self) -> bool {
         matches!(self, Self::Timeout | Self::Unreachable(_) | Self::Io(_))

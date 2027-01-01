@@ -11,7 +11,7 @@ use tokio::{
     net::{TcpListener, TcpStream},
 };
 
-use super::{Drip, FtpDevice, Model, SimFile, State, Trouble};
+use super::{Accident, Drip, FtpDevice, Model, SimFile, State, Trouble, file};
 use crate::Behavior;
 
 trait Stream: AsyncRead + AsyncWrite + Send + Unpin {}
@@ -37,6 +37,7 @@ struct Session {
     own: IpAddr,
     name: Option<String>,
     is_in: bool,
+    may_write: bool,
     encrypted: bool,
     announced: bool,
     private: bool,
@@ -67,6 +68,9 @@ pub async fn serve(stream: TcpStream, device: Arc<FtpDevice>, mood: Behavior) {
         }
         Behavior::Normal | Behavior::Truncated => {}
     }
+    if device.state().is_dead {
+        return;
+    }
     let Ok(own) = stream.local_addr() else {
         return;
     };
@@ -91,6 +95,7 @@ pub async fn serve(stream: TcpStream, device: Arc<FtpDevice>, mood: Behavior) {
     let mut session = Session {
         name: None,
         is_in: false,
+        may_write: false,
         encrypted: false,
         announced: false,
         private: false,
@@ -154,7 +159,8 @@ impl Session {
                     "PASS" => "PASS ***".into(),
                     _ => line.clone(),
                 });
-                if HARMFUL.contains(&verb.as_str()) {
+                let is_known = self.may_write && ["STOR", "DELE"].contains(&verb.as_str());
+                if HARMFUL.contains(&verb.as_str()) && !is_known {
                     state.harm.push(line.clone());
                 }
                 if !self.encrypted
@@ -183,6 +189,11 @@ impl Session {
                     (Some(_), _) => say(&mut wire, "503 Already encrypted.").await?,
                     (None, _) => say(&mut wire, "502 Command not implemented.").await?,
                 },
+                "STOR" if self.may_write => {
+                    if !self.take(&mut wire, argument).await? {
+                        return Ok(());
+                    }
+                }
                 "LIST" | "NLST" | "RETR" if self.is_in => {
                     if !self.transfer(&mut wire, &verb, argument).await? {
                         return Ok(());
@@ -227,7 +238,10 @@ impl Session {
                 let mut state = self.device.state();
                 state.sign_ins += 1;
                 let name = self.name.take();
-                self.is_in = name.as_ref() == Some(&state.user) && word == state.password;
+                let account = (name.unwrap_or_default(), word.to_owned());
+                self.may_write = state.writer.as_ref() == Some(&account);
+                self.is_in =
+                    self.may_write || account == (state.user.clone(), state.password.clone());
                 match (self.is_in, model) {
                     (true, Model::Nj501) => format!("230 User {} logged in.", state.user),
                     (true, _) => "230 User logged in.".into(),
@@ -301,11 +315,78 @@ impl Session {
                     None => format!("550 {name}:No such file or directory."),
                 }
             }
+            ("DELE", name) if self.may_write => {
+                let path = self.full(name);
+                let mut state = self.device.state();
+                match state.files.remove(&path) {
+                    Some(_) => {
+                        state.written.push(format!("-{path}"));
+                        "250 File deleted.".into()
+                    }
+                    None => format!("550 {name}:No such file or directory."),
+                }
+            }
+            ("STOR" | "DELE", name) if self.device.state().writer.is_some() => {
+                format!("550 {name}: Permission denied.")
+            }
             ("NOOP", _) => "200 OK.".into(),
             _ if HARMFUL.contains(&verb) => "250 Done.".into(),
             _ => "500 Unknown command.".into(),
         };
         Ok(reply)
+    }
+
+    /// Stores a file. `false` ends the session.
+    async fn take(&mut self, wire: &mut Wire, name: &str) -> io::Result<bool> {
+        let data = std::mem::replace(&mut self.data, Data::None);
+        if self.device.acceptor.is_some() && !self.private {
+            let text = "521 Data connection cannot be opened with this PROT setting.";
+            say(wire, text).await?;
+            return Ok(true);
+        }
+        let path = self.full(name);
+        let folder = path.rsplit_once('/').map_or("", |(folder, _)| folder);
+        if !self.device.state().is_folder(folder) || !self.binary {
+            say(wire, &format!("553 {name}: Could not create file.")).await?;
+            return Ok(true);
+        }
+        say(wire, "150 Ok to send data.").await?;
+        let stream = match data {
+            Data::None => {
+                say(wire, "425 Can't open data connection.").await?;
+                return Ok(true);
+            }
+            Data::Passive(listener) => listener.accept().await?.0,
+            Data::Active(address) => TcpStream::connect(address).await?,
+        };
+        let mut data: Wire = match &self.device.acceptor {
+            Some(acceptor) => Box::new(acceptor.accept(stream).await?),
+            None => Box::new(stream),
+        };
+        let mut bytes = Vec::new();
+        // Only a farewell of the encryption tells a whole file from one that was cut off.
+        let is_whole = data.read_to_end(&mut bytes).await.is_ok();
+        let accident = {
+            let mut state = self.device.state();
+            let accident = state.accidents.pop_front().unwrap_or(Accident::None);
+            if accident != Accident::None || !is_whole {
+                bytes.truncate(bytes.len() / 2);
+            }
+            state.is_dead |= accident == Accident::Dead;
+            state
+                .files
+                .insert(path.clone(), file(bytes, [12, 30, 11, 0]));
+            state.written.push(path);
+            accident
+        };
+        drop(data);
+        match accident {
+            Accident::Cut | Accident::Dead => return Ok(false),
+            Accident::Full => say(wire, "552 Exceeded storage allocation.").await?,
+            _ if !is_whole => say(wire, "426 Connection closed; transfer aborted.").await?,
+            _ => say(wire, "226 Transfer complete.").await?,
+        }
+        Ok(true)
     }
 
     /// `false` ends the session.

@@ -11,17 +11,17 @@ use std::{
 };
 
 use otc_core::{
-    Access, Capability, Capture, DriverError, DriverResult, ErrorKind, Fingerprint, Function,
-    Progress, Severity,
+    Access, Capability, Capture, Driver, DriverError, DriverResult, Endpoint, ErrorKind,
+    Fingerprint, Function, Progress, Severity, UNATTENDED,
 };
 use otc_store::{
-    Job, JobKind, JobState, Reason, device, jobs, new_id, note_failure, note_success, now_ms,
-    save_job,
+    Device, Job, JobKind, JobState, Reason, Stream, Version, device, jobs, last_version, new_id,
+    note_failure, note_success, now_ms, save_job, set_version_print,
 };
 use serde_json::json;
 use tokio::sync::Semaphore;
 
-use crate::{ApiError, App, error::ApiResult, live::Live};
+use crate::{ApiError, App, error::ApiResult, live::Live, tools};
 
 const PARALLEL: usize = 4;
 /// How often a program that changes while it is being read is read again.
@@ -34,6 +34,8 @@ pub struct Jobs {
     slots: Arc<Semaphore>,
     /// An update is about to stop this server, so nothing new may begin.
     closed: AtomicBool,
+    /// The server is about to end and only waits for work that must not break off.
+    ending: AtomicBool,
 }
 
 impl Default for Jobs {
@@ -42,6 +44,7 @@ impl Default for Jobs {
             active: Mutex::default(),
             slots: Arc::new(Semaphore::new(PARALLEL)),
             closed: AtomicBool::default(),
+            ending: AtomicBool::default(),
         }
     }
 }
@@ -52,6 +55,7 @@ pub enum Refused {
     /// There is an unfinished one with the same key.
     Busy(Box<Job>),
     Updating,
+    Ending,
 }
 
 impl Refused {
@@ -60,6 +64,7 @@ impl Refused {
         match self {
             Self::Busy(job) => Ok(*job),
             Self::Updating => Err(updating()),
+            Self::Ending => Err(ending()),
         }
     }
 
@@ -68,6 +73,7 @@ impl Refused {
         match self {
             Self::Busy(_) => ApiError::conflict(busy),
             Self::Updating => updating(),
+            Self::Ending => ending(),
         }
     }
 }
@@ -76,9 +82,14 @@ fn updating() -> ApiError {
     ApiError::conflict(Jobs::UPDATING)
 }
 
+fn ending() -> ApiError {
+    ApiError::conflict(Jobs::ENDING)
+}
+
 impl Jobs {
     /// The code for everything that an update keeps from beginning.
     pub const UPDATING: &str = "update_installing";
+    const ENDING: &str = "server_stopping";
 
     /// From here on no new job begins. Whatever has begun before can be seen.
     pub fn close(&self) {
@@ -90,20 +101,39 @@ impl Jobs {
         self.closed.store(false, Ordering::SeqCst);
     }
 
+    /// The same for a server that ends. There is no way back.
+    pub fn end(&self) {
+        let _active = self.active.lock().unwrap();
+        self.ending.store(true, Ordering::SeqCst);
+    }
+
     pub fn is_closed(&self) -> bool {
-        self.closed.load(Ordering::SeqCst)
+        self.closed.load(Ordering::SeqCst) || self.ending.load(Ordering::SeqCst)
+    }
+
+    pub fn why_closed(&self) -> &'static str {
+        match self.ending.load(Ordering::SeqCst) {
+            true => Self::ENDING,
+            false => Self::UPDATING,
+        }
     }
 
     pub fn is_active(&self, key: &str) -> bool {
         self.active.lock().unwrap().contains_key(key)
     }
 
+    pub fn any(&self, test: impl Fn(&Job) -> bool) -> bool {
+        self.active.lock().unwrap().values().any(test)
+    }
+
     /// Whether work with a card or an image of this device is going on.
     pub fn has_card_work(&self, device_id: &str) -> bool {
         let active = self.active.lock().unwrap();
         active.values().any(|j| {
-            !matches!(j.kind, JobKind::Backup | JobKind::Load | JobKind::Data)
-                && j.device_id.as_deref() == Some(device_id)
+            !matches!(
+                j.kind,
+                JobKind::Backup | JobKind::Load | JobKind::Data | JobKind::Restore
+            ) && j.device_id.as_deref() == Some(device_id)
         })
     }
 
@@ -124,6 +154,30 @@ impl Jobs {
             .any(|j| j.kind == JobKind::Load && j.step == "restarting")
     }
 
+    /// Whether the server itself is writing a stored program into a device. If it ended now, it
+    /// would leave half of it there. A maker's program on another computer goes on alone.
+    pub fn is_writing_back(&self) -> bool {
+        !self.writing_back().is_empty()
+    }
+
+    /// How far these are.
+    pub fn writing_back(&self) -> Vec<(String, u32, String)> {
+        let active = self.active.lock().unwrap();
+        let mut list: Vec<_> = active
+            .values()
+            .filter(|j| {
+                let has = |key: &str, value: serde_json::Value| j.result.get(key) == Some(&value);
+                j.kind == JobKind::Restore
+                    && has("writing", true.into())
+                    && has("way", "protocol".into())
+                    && has("phase", "writing".into())
+            })
+            .map(|j| (j.id.clone(), j.done, j.step.clone()))
+            .collect();
+        list.sort();
+        list
+    }
+
     pub fn change(&self, key: &str, f: impl FnOnce(&mut Job)) -> Option<Job> {
         let mut active = self.active.lock().unwrap();
         let job = active.get_mut(key)?;
@@ -135,6 +189,7 @@ impl Jobs {
     pub fn enter(&self, key: &str, job: Job) -> Result<(), Refused> {
         match self.active.lock().unwrap().entry(key.into()) {
             Entry::Occupied(there) => Err(Refused::Busy(Box::new(there.get().clone()))),
+            Entry::Vacant(_) if self.ending.load(Ordering::SeqCst) => Err(Refused::Ending),
             Entry::Vacant(_) if self.is_closed() => Err(Refused::Updating),
             Entry::Vacant(place) => {
                 place.insert(job);
@@ -195,7 +250,7 @@ pub async fn start_backup(
     let (driver, _) = app.program_endpoint(&d).await?;
     let gives = |c: &Capability| {
         matches!(c.function, Function::ProgramRead | Function::Image)
-            && c.access == Access::Automatic
+            && matches!(c.access, Access::Automatic | Access::Bridge)
     };
     let info = driver.info();
     if !info.capabilities.iter().any(gives) {
@@ -233,7 +288,7 @@ pub async fn start_backup(
     begun.await.map_err(ApiError::internal)?
 }
 
-enum Failure {
+pub enum Failure {
     Device(DriverError),
     Own(String),
 }
@@ -273,13 +328,43 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
     let _guard = lock.lock().await;
     let id = device_id.to_string();
     let d = app.db.run(move |c| device(c, &id)).await?;
-    let (driver, ep) = app.program_endpoint(&d).await?;
+    let (driver, mut ep) = app.program_endpoint(&d).await?;
     let started = app.jobs.change(device_id, |j| j.state = JobState::Running);
     let Some(job) = started else {
         return Err(Failure::Own("the job is gone".into()));
     };
+    if job.reason != Reason::Manual {
+        ep.options.insert(UNATTENDED.into(), "on".into());
+    }
     app.publish(Live::Job(job.clone()));
+    let read = read(app, &d, (&*driver, &ep), job.reason, &job.actor, note).await?;
+    let id = device_id.to_string();
+    app.db
+        .run(move |c| note_success(c, &id, read.print.as_ref()))
+        .await?;
+    Ok(match read.version {
+        Some(v) => json!({ "version": v.id, "number": v.number }),
+        None => json!({ "unchanged": true }),
+    })
+}
 
+pub struct Read {
+    /// `None` when the program is the one that is stored already.
+    pub version: Option<Version>,
+    pub print: Option<Fingerprint>,
+}
+
+/// Reads the program of a device and stores it. Whoever calls this holds the lock of the
+/// device.
+pub async fn read(
+    app: &App,
+    d: &Device,
+    (driver, ep): (&dyn Driver, &Endpoint),
+    reason: Reason,
+    actor: &str,
+    note: String,
+) -> Result<Read, Failure> {
+    let actor = actor.to_owned();
     // Where a person has to allow the reading, the device is asked once. It makes the copy itself
     // in one piece, so a change around it does no harm: the next look notices it.
     let info = driver.info();
@@ -287,11 +372,28 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
         .options
         .iter()
         .any(|o| o.permits == Some(Function::ProgramRead));
-    let mut before = fingerprint(&*driver, &ep).await?;
+    if info.id == tools::DRIVER_ID {
+        let (files, said) = tools::read(app, d, ep, &reporter(app, &d.id)).await?;
+        // Some devices tell over the network that their program is another one, although
+        // nobody can read it there. That decides when it is read the next time.
+        let print = match app.endpoint(d).await {
+            Ok((own, ep)) => fingerprint(&*own, &ep).await.ok().flatten(),
+            Err(_) => None,
+        };
+        // What the program had to leave out is known now and never again.
+        let note = [note, said].into_iter().filter(|t| !t.is_empty());
+        let note = note.collect::<Vec<_>>().join(" · ");
+        let by_text = tools::is_by_text(ep);
+        let version = app
+            .record_read(&d.id, files, reason, actor, note, by_text)
+            .await?;
+        return Ok(Read { version, print });
+    }
+    let mut before = fingerprint(driver, ep).await?;
     let mut attempt = 1;
     let capture: Capture = loop {
-        let capture = driver.capture(&ep, &reporter(app, device_id)).await?;
-        let after = fingerprint(&*driver, &ep).await?;
+        let capture = driver.capture(ep, &reporter(app, &d.id)).await?;
+        let after = fingerprint(driver, ep).await?;
         if after == before || once {
             break capture;
         }
@@ -306,15 +408,20 @@ async fn backup(app: &App, device_id: &str, note: String) -> Result<serde_json::
         attempt += 1;
     };
     let version = app
-        .record_capture(device_id, capture, job.reason, job.actor, note)
+        .record_capture(&d.id, capture, reason, actor, note)
         .await?;
-    let id = device_id.to_string();
-    app.db
-        .run(move |c| note_success(c, &id, before.as_ref()))
-        .await?;
-    Ok(match version {
-        Some(v) => json!({ "version": v.id, "number": v.number }),
-        None => json!({ "unchanged": true }),
+    if let Some(print) = before.clone() {
+        let id = d.id.clone();
+        app.db
+            .run(move |c| match last_version(c, &id, Stream::Device)? {
+                Some(v) => set_version_print(c, &v.id, &print),
+                None => Ok(()),
+            })
+            .await?;
+    }
+    Ok(Read {
+        version,
+        print: before,
     })
 }
 

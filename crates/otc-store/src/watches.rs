@@ -1,3 +1,4 @@
+use otc_core::bridge::{Purpose, ToolOffer};
 use rusqlite::{Connection, OptionalExtension, Row, params};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -33,6 +34,9 @@ pub struct Watch {
     pub path: String,
     /// Such as `*.L5X;*.ACD`; empty takes every file.
     pub pattern: String,
+    /// The program on the computer of the bridge that turns the files into open formats.
+    /// Empty for none.
+    pub tool: String,
     /// First folder of its files inside a version.
     pub prefix: String,
     pub state: WatchState,
@@ -49,10 +53,12 @@ pub struct WatchInput {
     pub path: String,
     #[serde(default)]
     pub pattern: String,
+    #[serde(default)]
+    pub tool: String,
 }
 
-const COLUMNS: &str =
-    "id, device_id, bridge_id, path, pattern, prefix, state, detail, checked_at, changed_at";
+const COLUMNS: &str = "id, device_id, bridge_id, path, pattern, prefix, state, detail, \
+                       checked_at, changed_at, tool";
 
 fn row(r: &Row) -> rusqlite::Result<Watch> {
     Ok(Watch {
@@ -66,6 +72,7 @@ fn row(r: &Row) -> rusqlite::Result<Watch> {
         detail: r.get(7)?,
         checked_at: r.get(8)?,
         changed_at: r.get(9)?,
+        tool: r.get(10)?,
     })
 }
 
@@ -109,8 +116,17 @@ pub fn create_watch(c: &Connection, device_id: &str, w: &WatchInput) -> StoreRes
     if path.is_empty() || path.len() > 1000 {
         return Err(StoreError::Invalid("path"));
     }
-    if let Some(b) = &w.bridge_id {
-        bridge(c, b)?;
+    let bridge = match &w.bridge_id {
+        Some(b) => Some(bridge(c, b)?),
+        None => None,
+    };
+    let is_offered = |b: Bridge| {
+        b.tools
+            .iter()
+            .any(|t| t.name == w.tool.trim() && t.purpose == Purpose::Export)
+    };
+    if !w.tool.trim().is_empty() && !bridge.is_some_and(is_offered) {
+        return Err(StoreError::Invalid("tool"));
     }
     let base = prefix_of(path);
     let taken: Vec<String> = watches(c)?
@@ -131,8 +147,8 @@ pub fn create_watch(c: &Connection, device_id: &str, w: &WatchInput) -> StoreRes
     check_path(&prefix)?;
     let id = new_id();
     c.execute(
-        "INSERT INTO watch (id, device_id, bridge_id, path, pattern, prefix, created_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+        "INSERT INTO watch (id, device_id, bridge_id, path, pattern, prefix, created_at, tool)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
         params![
             id,
             device_id,
@@ -140,7 +156,8 @@ pub fn create_watch(c: &Connection, device_id: &str, w: &WatchInput) -> StoreRes
             path,
             w.pattern.trim(),
             prefix,
-            now_ms()
+            now_ms(),
+            w.tool.trim()
         ],
     )?;
     watch(c, &id)
@@ -179,9 +196,11 @@ pub struct Bridge {
     /// Name of the computer it runs on.
     pub host: String,
     pub version: String,
+    /// Programs that its owner lets OTCenter start.
+    pub tools: Vec<ToolOffer>,
 }
 
-const BRIDGE: &str = "SELECT id, name, created_at, last_seen, host, version FROM bridge";
+const BRIDGE: &str = "SELECT id, name, created_at, last_seen, host, version, tools FROM bridge";
 
 fn bridge_row(r: &Row) -> rusqlite::Result<Bridge> {
     Ok(Bridge {
@@ -191,6 +210,7 @@ fn bridge_row(r: &Row) -> rusqlite::Result<Bridge> {
         last_seen: r.get(3)?,
         host: r.get(4)?,
         version: r.get(5)?,
+        tools: serde_json::from_str(&r.get::<_, String>(6)?).unwrap_or_default(),
     })
 }
 
@@ -220,6 +240,15 @@ pub fn delete_bridge(c: &Connection, id: &str) -> StoreResult<()> {
         0 => Err(StoreError::NotFound("bridge")),
         _ => Ok(()),
     }
+}
+
+pub fn set_bridge_tools(c: &Connection, id: &str, tools: &[ToolOffer]) -> StoreResult<()> {
+    let tools = serde_json::to_string(tools).map_err(|_| StoreError::Invalid("tool"))?;
+    c.execute(
+        "UPDATE bridge SET tools = ?2 WHERE id = ?1",
+        params![id, tools],
+    )?;
+    Ok(())
 }
 
 /// The bridge this key belongs to; also notes that it was seen.

@@ -5,7 +5,7 @@ import { useI18n } from '../../../i18n'
 import { cx, ErrorNote } from '../../../ui/base'
 import { DeviceArt } from '../../../ui/device'
 import { CardArt } from './CardArt'
-import type { CellInput, Kind } from './work'
+import { type CellInput, isComputer, type Kind } from './work'
 
 /** The device and the kind of its card, which every step has to know. */
 export interface Subject {
@@ -55,6 +55,7 @@ const HEIGHT: Record<Kind, string> = {
   sd: 'h-20 md:h-68',
   micro_sd: 'h-18 md:h-54',
   cf: 'h-16 md:h-52',
+  disk: 'h-20 md:h-60',
 }
 
 /** The stage beside a dialog: the card in question, and at first the device it is in. */
@@ -115,7 +116,9 @@ export function TakeOut({ subject }: { subject: Subject }) {
       ? 'simatic'
       : usual === 'raspberry' || entry?.family.class === 'single_board'
         ? 'raspberry'
-        : 'general'
+        : isComputer(entry)
+          ? 'computer'
+          : 'general'
   return (
     <>
       <Todo steps={[t(`card_out_${way}_1`), t(`card_out_${way}_2`), t(`card_out_${way}_3`)]} />

@@ -5,17 +5,20 @@ use std::time::Duration;
 use axum::{
     Json,
     body::Body,
-    extract::{FromRequestParts, Path, State},
+    extract::{FromRequestParts, Path, Query, State},
     http::{StatusCode, header, request::Parts},
 };
 use futures_util::TryStreamExt;
 use otc_core::{
-    bridge::{COMPUTER_HEADER, Delivery, Pairing, Report, Task, VERSION_HEADER, Work},
+    bridge::{
+        COMPUTER_HEADER, Delivery, Pairing, Report, RunEnd, RunStep, Task, ToolOffer,
+        VERSION_HEADER, Work,
+    },
     folder::MAX_FILES,
 };
 use otc_store::{
     Bridge, Reason, Watch, WatchState, audit, bridge, bridge_by_key, bridges, create_bridge,
-    delete_bridge, set_setting, watch, watches,
+    delete_bridge, set_bridge_tools, set_setting, watch, watches,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -26,10 +29,9 @@ use crate::{
     App,
     auth::{Admin, Viewer},
     error::{ApiError, ApiResult},
-    history::Original,
     live::Live,
     network::{self, NetworkAccess, NetworkState},
-    watcher,
+    tools, watcher,
 };
 
 pub async fn network(State(app): State<App>, _: Admin) -> Json<NetworkState> {
@@ -159,9 +161,26 @@ async fn own(app: &App, caller: &Bridge, id: String) -> ApiResult<Watch> {
     Ok(w)
 }
 
-pub async fn work(State(app): State<App>, Caller(me): Caller) -> ApiResult<Json<Work>> {
+#[derive(Default, Deserialize)]
+#[serde(default)]
+pub struct Asked {
+    /// Only to see whether the server knows this computer. A run goes to the one that carries
+    /// it out.
+    look: bool,
+}
+
+pub async fn work(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Query(asked): Query<Asked>,
+) -> ApiResult<Json<Work>> {
     let list = app.db.run(|c| watches(c)).await?;
+    let run = match asked.look {
+        true => None,
+        false => app.tools.next(&me.id),
+    };
     Ok(Json(Work {
+        run,
         quiet_seconds: watcher::QUIET.as_secs(),
         watches: list
             .into_iter()
@@ -170,6 +189,7 @@ pub async fn work(State(app): State<App>, Caller(me): Caller) -> ApiResult<Json<
                 id: w.id,
                 path: w.path,
                 pattern: w.pattern,
+                tool: w.tool,
             })
             .collect(),
     }))
@@ -193,14 +213,132 @@ pub async fn state(
     Ok(StatusCode::NO_CONTENT)
 }
 
+/// The programs that the owner of the computer lets OTCenter start.
+pub async fn offer(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Json(tools): Json<Vec<ToolOffer>>,
+) -> ApiResult<StatusCode> {
+    let is_named = |t: &ToolOffer| !t.name.trim().is_empty() && t.name.chars().count() <= 60;
+    if tools.len() > 100 || !tools.iter().all(is_named) {
+        return Err(ApiError::invalid("invalid_tool"));
+    }
+    if tools != me.tools {
+        app.db
+            .run(move |c| {
+                let list = json!(tools.iter().map(|t| &t.name).collect::<Vec<_>>());
+                set_bridge_tools(c, &me.id, &tools)?;
+                audit(
+                    c,
+                    &me.name,
+                    "bridge.tools",
+                    &me.name,
+                    json!({ "tools": list }),
+                )
+            })
+            .await?;
+        app.publish(Live::Inventory);
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+fn gone() -> ApiError {
+    ApiError::not_found("run")
+}
+
+/// A program still runs there.
+pub async fn step(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Path(id): Path<String>,
+    Json(step): Json<RunStep>,
+) -> ApiResult<StatusCode> {
+    let text = step.text.chars().take(300).collect();
+    match app.tools.step(&me.id, &id, text) {
+        true => Ok(StatusCode::NO_CONTENT),
+        false => Err(gone()),
+    }
+}
+
+/// A file that the bridge is to load into a device right now.
+pub async fn run_file(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Path((id, sha256)): Path<(String, String)>,
+) -> ApiResult<Body> {
+    if !app.tools.may_fetch(&me.id, &id, &sha256) {
+        return Err(gone());
+    }
+    let path = app.archive().await?.blobs.path(&sha256)?;
+    let file = tokio::fs::File::open(path).await;
+    let file = file.map_err(|_| ApiError::not_found("file"))?;
+    Ok(Body::from_stream(tokio_util::io::ReaderStream::new(file)))
+}
+
+#[derive(Deserialize)]
+pub struct ImageFile {
+    name: String,
+    size: u64,
+    sha256: String,
+}
+
+/// The image that a run has made. The body is the file itself.
+pub async fn run_image(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Path(id): Path<String>,
+    Query(about): Query<ImageFile>,
+    body: Body,
+) -> ApiResult<StatusCode> {
+    if !app.tools.makes_image(&me.id, &id) {
+        return Err(gone());
+    }
+    let broken =
+        |e: axum::Error| ApiError::new(StatusCode::BAD_REQUEST, "upload_failed", e.to_string());
+    let data = body.into_data_stream().map_err(broken);
+    let about = (&*about.name, about.size, &*about.sha256);
+    crate::cards::take_of_computer(&app, &id, about, data).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+pub async fn end(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Path(id): Path<String>,
+    Json(end): Json<RunEnd>,
+) -> ApiResult<StatusCode> {
+    if end.files.len() > MAX_FILES {
+        return Err(ApiError::invalid("invalid_file"));
+    }
+    // A bridge that is late asks again and again; whoever waited has given up long ago.
+    app.tools.end(&me.id, &id, end);
+    Ok(StatusCode::NO_CONTENT)
+}
+
+pub async fn missing_of_run(
+    State(app): State<App>,
+    Caller(me): Caller,
+    Path(id): Path<String>,
+    hashes: Json<Vec<String>>,
+) -> ApiResult<Json<Vec<String>>> {
+    if !app.tools.step(&me.id, &id, String::new()) {
+        return Err(gone());
+    }
+    absent(&app, hashes).await
+}
+
 /// Which of these files the server does not have yet.
 pub async fn missing(
     State(app): State<App>,
     Caller(me): Caller,
     Path(id): Path<String>,
-    Json(hashes): Json<Vec<String>>,
+    hashes: Json<Vec<String>>,
 ) -> ApiResult<Json<Vec<String>>> {
     own(&app, &me, id).await?;
+    absent(&app, hashes).await
+}
+
+async fn absent(app: &App, Json(hashes): Json<Vec<String>>) -> ApiResult<Json<Vec<String>>> {
     if hashes.len() > MAX_FILES {
         return Err(ApiError::invalid("invalid_file"));
     }
@@ -239,29 +377,7 @@ pub async fn version(
     if d.files.is_empty() || d.files.len() > MAX_FILES {
         return Err(ApiError::invalid("invalid_file"));
     }
-    let blobs = app.archive().await?.blobs;
-    let prefix = w.prefix.clone();
-    let files = tokio::task::spawn_blocking(move || {
-        d.files
-            .into_iter()
-            .map(|f| {
-                let path = format!("{prefix}/{}", f.path);
-                otc_store::check_path(&path)?;
-                // The size decides what is read later, so it is taken from the stored file.
-                let size = std::fs::metadata(blobs.path(&f.sha256)?)
-                    .map_err(|_| otc_store::StoreError::Conflict("file_missing"))?
-                    .len();
-                Ok(Original {
-                    path,
-                    class: None,
-                    sha256: f.sha256,
-                    size,
-                })
-            })
-            .collect::<otc_store::StoreResult<Vec<_>>>()
-    })
-    .await
-    .map_err(|_| otc_store::StoreError::Task)??;
+    let files = tools::originals(&app, Some(w.prefix.clone()), d.files).await?;
     let actor: String = d.actor.chars().take(100).collect();
     let made = app
         .record_project(

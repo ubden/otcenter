@@ -53,8 +53,12 @@ const HELP: Record<string, Key> = {
 }
 
 /** What helps against an error, where its own sentence does not say all of it. */
-export const helpOf = (t: CopyTarget, code = t.error_code): Key | undefined =>
-  code === 'copy_unreachable' ? `copy_help_${kindOf(t)}` : HELP[code ?? '']
+export const helpOf = (t: CopyTarget, code = t.error_code): Key | undefined => {
+  // Linux and Mac mount every place themselves, and OTCenter runs with an account of its own.
+  const unix = t.path.startsWith('/')
+  if (code === 'copy_unreachable') return unix ? 'copy_help_mounted' : `copy_help_${kindOf(t)}`
+  return code === 'copy_denied' && unix ? 'copy_help_denied_unix' : HELP[code ?? '']
+}
 
 /** Less than a tenth is free, or not even as much as the copy takes. */
 export const isTight = ({ free, total, bytes }: CopyTarget) =>

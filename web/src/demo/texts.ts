@@ -27,6 +27,28 @@ function whole(short: TextView, text: string): TextView {
   return lines(rows)
 }
 
+/** A recorded difference, seen from the other side. */
+export function turned(view: TextView): TextView {
+  const kind = { added: 'removed', removed: 'added', changed: 'changed', same: 'same', gap: 'gap' } as const
+  const swap = <R extends TextView['rows'][number]>(rows: R[]): R[] => {
+    const all = rows.map((r) => ({ ...r, kind: kind[r.kind], old: r.new, new: r.old }))
+    // What went stands above what came.
+    const out: R[] = []
+    for (let i = 0; i < all.length; ) {
+      const block = all.slice(i).findIndex((r) => r.kind !== 'added' && r.kind !== 'removed')
+      const end = block < 0 ? all.length : i + block
+      if (end === i) out.push(all[i++] as R)
+      else {
+        const part = all.slice(i, end) as R[]
+        out.push(...part.filter((r) => r.kind === 'removed'), ...part.filter((r) => r.kind === 'added'))
+        i = end
+      }
+    }
+    return out
+  }
+  return view.type === 'lines' ? { ...view, rows: swap(view.rows) } : { ...view, rows: swap(view.rows) }
+}
+
 export interface Wish {
   file: string
   path: string
@@ -46,9 +68,13 @@ export function textOf(
     return t && book.parts[t.part]
   }
   const text = part(content)
-  const change = older && book.texts[`${content}/${older}/${file}/${path}`]
-  if (change !== undefined && change !== '') {
-    const view = book.parts[change] as TextView
+  const seen = (newer: string, old: string) => {
+    const at = book.texts[`${newer}/${old}/${file}/${path}`]
+    return at === undefined ? undefined : (book.parts[at] as TextView)
+  }
+  const back = older ? seen(older, content) : undefined
+  const view = older ? (seen(content, older) ?? (back && turned(back))) : undefined
+  if (view) {
     return full && typeof text === 'string' ? whole(view, text) : view
   }
   if (text === undefined) throw missing('text')

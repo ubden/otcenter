@@ -84,7 +84,12 @@ export function AddressFields({
       {driver.needs_credentials && (
         <div className="grid items-start gap-4 sm:grid-cols-2">
           <Field label={t(broker ? 'broker_user' : 'device_user')} hint={broker ? t('broker_user_hint') : undefined}>
-            <Input value={f.username} onChange={(e) => onChange({ username: e.target.value })} autoComplete="off" />
+            <Input
+              value={f.username}
+              onChange={(e) => onChange({ username: e.target.value })}
+              autoComplete="off"
+              data-login="user"
+            />
           </Field>
           <Field
             label={t(broker ? 'broker_password' : 'device_password')}
@@ -96,7 +101,12 @@ export function AddressFields({
                   : t('password_lent', { name: keeper.name })
             }
           >
-            <PasswordInput value={password} onChange={(e) => onPassword(e.target.value)} autoComplete="new-password" />
+            <PasswordInput
+              value={password}
+              onChange={(e) => onPassword(e.target.value)}
+              autoComplete="new-password"
+              data-login="password"
+            />
           </Field>
         </div>
       )}

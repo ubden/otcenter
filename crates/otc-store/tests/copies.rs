@@ -76,6 +76,7 @@ impl Plant {
             identity: None,
             missing: vec![],
             restorable: false,
+            by_text: false,
             reader: 1,
             files: vec![file],
         };

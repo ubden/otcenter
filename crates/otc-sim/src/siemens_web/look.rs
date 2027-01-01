@@ -35,7 +35,10 @@ impl State {
             _ => only(params, &[])?,
         }
         let count = params.get("count").and_then(Value::as_u64).unwrap_or(50) as usize;
-        let order_number = "6ES7 516-3AP03-0AB0";
+        let (product_name, order_number) = match self.family {
+            Family::G2 => ("CPU 1212C DC/DC/DC", "6ES7 212-1AG50-0XB0"),
+            _ => ("CPU 1516-3 PN/DP", "6ES7 516-3AP03-0AB0"),
+        };
         Ok(match method {
             "Api.GetAuthenticationMode" => {
                 let mode = if self.is_open { "disabled" } else { "local" };
@@ -44,7 +47,7 @@ impl State {
             "Plc.ReadOperatingMode" => json!(self.mode),
             "Plc.ReadModeSelectorState" => json!({ "mode_selector": self.selector }),
             "Plc.ReadCpuType" => {
-                json!({ "product_name": "CPU 1516-3 PN/DP", "order_number": order_number })
+                json!({ "product_name": product_name, "order_number": order_number })
             }
             "Plc.ReadStationName" => json!({ "station_name": "S71500/ET200MP station_1" }),
             "Plc.ReadModuleName" => json!({ "module_name": "PLC_1" }),

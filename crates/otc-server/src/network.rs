@@ -8,6 +8,7 @@ use std::{
 
 use axum::Extension;
 use axum_server::{Handle, tls_rustls::RustlsConfig};
+use otc_drivers::find;
 use otc_store::{StoreError, set_setting, setting};
 use rcgen::{CertificateParams, DnType, KeyPair, date_time_ymd};
 use serde::{Deserialize, Serialize};
@@ -105,6 +106,19 @@ fn own_addresses() -> Vec<Ipv4Addr> {
         .collect();
     list.sort();
     list
+}
+
+/// The networks that a search for devices can reach without a router.
+pub fn own_networks() -> Vec<find::Network> {
+    let all = if_addrs::get_if_addrs().unwrap_or_default().into_iter();
+    all.filter_map(|i| match i.addr {
+        if_addrs::IfAddr::V4(a) if !a.ip.is_loopback() => Some(find::Network {
+            address: a.ip,
+            prefix: a.prefixlen,
+        }),
+        _ => None,
+    })
+    .collect()
 }
 
 /// Our own address on the way to `host`. Nothing when `host` is this computer and it has

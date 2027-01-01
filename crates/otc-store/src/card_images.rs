@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use crate::{
-    StoreError, StoreResult, now_ms,
+    ImageKind, StoreError, StoreResult, now_ms,
     status::{enum_from, enum_text},
 };
 
@@ -53,6 +53,10 @@ pub struct CardImage {
     pub unreadable: Vec<(u64, u64)>,
     /// Name of the card or its reader, or of the uploaded file.
     pub card: String,
+    /// Only a bare copy can be written to a card.
+    pub kind: ImageKind,
+    /// The program and the computer that made it for OTCenter, empty for every other image.
+    pub program: String,
     /// `null` when nothing known was found on it.
     pub content: Option<CardContent>,
     pub note: String,
@@ -61,7 +65,8 @@ pub struct CardImage {
     pub proven_by: Option<String>,
 }
 
-const COLUMNS: &str = "id, device_id, at, actor, origin, size, sha256, unreadable, card, content, note, proven_at, proven_by";
+const COLUMNS: &str = "id, device_id, at, actor, origin, size, sha256, unreadable, card, content, note, proven_at, \
+                       proven_by, kind, program";
 
 fn row(r: &Row) -> rusqlite::Result<CardImage> {
     Ok(CardImage {
@@ -78,6 +83,8 @@ fn row(r: &Row) -> rusqlite::Result<CardImage> {
         note: r.get(10)?,
         proven_at: r.get(11)?,
         proven_by: r.get(12)?,
+        kind: enum_from(r.get(13)?)?,
+        program: r.get(14)?,
     })
 }
 
@@ -92,8 +99,9 @@ fn clean_note(note: &str) -> StoreResult<&str> {
 /// finished more than once.
 pub fn add_card_image(c: &Connection, i: &CardImage) -> StoreResult<()> {
     c.execute(
-        "INSERT INTO card_image (id, device_id, at, actor, origin, size, sha256, unreadable, card, content, note)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11) ON CONFLICT (id) DO NOTHING",
+        "INSERT INTO card_image (id, device_id, at, actor, origin, size, sha256, unreadable, card, content, note,
+                                 kind, program)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13) ON CONFLICT (id) DO NOTHING",
         params![
             i.id,
             i.device_id,
@@ -106,6 +114,8 @@ pub fn add_card_image(c: &Connection, i: &CardImage) -> StoreResult<()> {
             i.card,
             i.content.as_ref().map(enum_text).transpose()?,
             clean_note(&i.note)?,
+            enum_text(&i.kind)?,
+            i.program,
         ],
     )?;
     Ok(())
@@ -157,6 +167,10 @@ pub struct CardRecord {
     pub sha256: String,
     #[serde(default)]
     pub unreadable: Vec<(u64, u64)>,
+    /// Every image is stored as `.img`. This is the name it came with, when it is something
+    /// else than a bare copy.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub name: String,
 }
 
 /// The folder with the images of one device. An image carries another name until it is
@@ -266,6 +280,7 @@ mod tests {
             size: 3,
             sha256: "x".into(),
             unreadable: vec![],
+            name: String::new(),
         }
     }
 

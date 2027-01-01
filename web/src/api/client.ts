@@ -1,3 +1,5 @@
+import { lines } from './copied'
+
 /** An answer the server refused; `code` is translated, `detail` is technical. */
 export class ApiError extends Error {
   constructor(
@@ -32,6 +34,18 @@ async function send(method: string, path: string, body?: unknown, signal?: Abort
 export async function api<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const res = await send(method, path, body, signal)
   return res.status === 204 ? (undefined as T) : res.json()
+}
+
+/** For an answer that comes line by line, while the server is still at work. */
+export async function apiLines<T>(path: string, body: unknown, tell: (line: T) => void, signal: AbortSignal) {
+  const res = await send('POST', path, body, signal)
+  const take = lines((line) => tell(JSON.parse(line)))
+  try {
+    const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader()
+    for (let part = await reader.read(); !part.done; part = await reader.read()) take(part.value)
+  } catch (e) {
+    throw new ApiError(0, 'server_unreachable', String(e))
+  }
 }
 
 /** For an answer that is a file and not JSON. */

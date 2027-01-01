@@ -24,6 +24,9 @@ export function Failed({ job, untitled, children }: { job: Job; untitled?: boole
           {why && has(why) && `${t(why)} `}
           {t(text)}
         </p>
+        {workOf(job).code === 'image_program_failed' && job.error_text && (
+          <p className="mt-2 max-w-prose font-mono text-[13px] break-words">{job.error_text}</p>
+        )}
         {Children.toArray(children).length > 0 && <div className="mt-3 flex flex-wrap gap-2">{children}</div>}
       </div>
     </div>
@@ -40,6 +43,7 @@ export function useVerdict() {
       return t('card_image_proven', {
         t: new Date(i.proven_at).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }),
       })
+    if (i.program) return t('image_checked')
     return t(i.origin === 'upload' ? 'card_image_as_sent' : 'card_image_whole')
   }
 }

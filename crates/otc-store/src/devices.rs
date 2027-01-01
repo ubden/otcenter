@@ -210,6 +210,7 @@ pub fn create_device(c: &Connection, d: &DeviceInput) -> StoreResult<Device> {
 pub fn update_device(c: &Connection, id: &str, d: &DeviceInput) -> StoreResult<Device> {
     d.validate()?;
     crate::area(c, &d.area_id)?;
+    let before = device(c, id)?.program;
     let changed = c.execute(
         "UPDATE device SET area_id = ?2, model_id = ?3, name = ?4, asset_tag = ?5, note = ?6, driver = ?7, host = ?8,
                 port = ?9, options = ?10, username = ?11, poll_seconds = ?12, updated_at = ?13, program = ?14
@@ -234,7 +235,12 @@ pub fn update_device(c: &Connection, id: &str, d: &DeviceInput) -> StoreResult<D
     if changed == 0 {
         return Err(StoreError::NotFound("device"));
     }
-    if d.program.is_none() {
+    // The password of a program goes to the computer that it was entered for, to no other.
+    let helper = |p: &Option<ProgramWay>| {
+        let bridge = |p: &ProgramWay| p.options.get("bridge").cloned();
+        p.as_ref().and_then(bridge)
+    };
+    if d.program.is_none() || helper(&before) != helper(&d.program) {
         set_device_secret(c, id, Way::Program, None)?;
     }
     // After a move the device leaves the drawings of areas it no longer belongs to.

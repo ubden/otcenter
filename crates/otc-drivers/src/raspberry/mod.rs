@@ -27,8 +27,8 @@ use std::{
 use async_trait::async_trait;
 use otc_core::{
     Access, Artifact, ArtifactClass, Capability, Capture, Driver, DriverError, DriverInfo,
-    DriverResult, Endpoint, Evidence, Fingerprint, Function, HealthReport, Identity, IoRange,
-    IoReport, IoSource, OptionSpec, Progress, RunMode, Text, Transport,
+    DriverResult, Endpoint, Evidence, Fingerprint, Function, Greeting, HealthReport, Identity,
+    IoRange, IoReport, IoSource, OptionSpec, Progress, RunMode, Text, Transport,
 };
 use serde_json::json;
 use tokio::time::Instant;
@@ -37,6 +37,8 @@ pub use permit::Command;
 pub use pool::forget_refusal;
 use settings::Settings;
 use ssh::Session;
+
+use crate::net::TcpLink;
 
 pub const PORT: u16 = 22;
 /// Longest time for finding or reading the files of one backup.
@@ -262,6 +264,31 @@ impl Driver for RaspberryDriver {
             needs_credentials: true,
             capabilities: capabilities(),
         }
+    }
+
+    /// Only the line with which every SSH server begins. It tells the program and mostly the
+    /// operating system.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        let mut link = TcpLink::open(ep, PORT).await?;
+        let line = link
+            .receive(|seen| match seen.iter().position(|b| *b == b'\n') {
+                Some(end) => Some(end + 1),
+                // Longer than the 255 characters of RFC 4253 is no SSH server.
+                None => (seen.len() > 255 || !b"SSH-".starts_with(&seen[..seen.len().min(4)]))
+                    .then_some(0),
+            })
+            .await?;
+        let name = crate::net::text(&line).unwrap_or_default();
+        if !name.starts_with("SSH-") {
+            return Err(DriverError::protocol("no SSH server"));
+        }
+        Ok(Greeting {
+            identity: Identity {
+                extra: [("greeting".into(), name)].into(),
+                ..Identity::default()
+            },
+            ..Greeting::locked()
+        })
     }
 
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity> {

@@ -1,18 +1,22 @@
 use std::{
     fs,
+    io::Write,
     path::{Path, PathBuf},
 };
 
 use otc_core::bridge::Pairing;
 use serde::{Deserialize, Serialize};
 
-use crate::Result;
+use crate::{Result, tool::Tool};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Config {
     pub server: Pairing,
     /// Folders this computer agreed to share, with everything below them.
     pub allowed: Vec<PathBuf>,
+    /// Programs this computer agreed to start.
+    #[serde(default)]
+    pub tools: Vec<Tool>,
 }
 
 impl Config {
@@ -37,12 +41,15 @@ impl Config {
             fs::create_dir_all(dir)?;
         }
         let temp = path.with_extension("new");
-        fs::write(&temp, serde_json::to_vec_pretty(self)?)?;
+        // One that was left over may be readable by others.
+        let _ = fs::remove_file(&temp);
+        let mut options = fs::OpenOptions::new();
+        options.write(true).create_new(true);
         #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&temp, fs::Permissions::from_mode(0o600))?;
-        }
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        let mut file = options.open(&temp)?;
+        file.write_all(&serde_json::to_vec_pretty(self)?)?;
+        drop(file);
         fs::rename(&temp, path)?;
         Ok(())
     }
@@ -53,6 +60,14 @@ impl Config {
             self.allowed.push(real.clone());
         }
         Ok(real)
+    }
+
+    /// Adds a program, or replaces the one with the same name.
+    pub fn set_up(&mut self, tool: Tool) -> Result<()> {
+        tool.check()?;
+        self.tools.retain(|t| t.name != tool.name);
+        self.tools.push(tool);
+        Ok(())
     }
 
     /// Resolves links and `..` first, so that no detour leads out of the allowed folders.
@@ -79,6 +94,7 @@ mod tests {
                 key: String::new(),
             },
             allowed: vec![],
+            tools: vec![],
         };
         c.allow(&dir.path().join("projects")).unwrap();
         let permits = |p: &str| c.permits(&dir.path().join(p)).unwrap();

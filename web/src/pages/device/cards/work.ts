@@ -3,7 +3,11 @@ import type { CardContent, CardImage, CardWork, Job } from '../../../api/types'
 import type { Key } from '../../../i18n'
 
 export const KINDS = ['sd', 'micro_sd', 'cf'] as const
-export type Kind = (typeof KINDS)[number]
+/** A disk is no card, but its images are kept in the same way. */
+export type Kind = (typeof KINDS)[number] | 'disk'
+
+/** An industrial computer: its disk stays inside, and a program on it can copy it while it works. */
+export const isComputer = (entry: Entry | undefined) => entry?.family.class === 'ipc'
 
 /** The kind of card that this model takes, if it takes one. */
 export function slotOf(entry: Entry | undefined): Kind | undefined {
@@ -13,6 +17,8 @@ export function slotOf(entry: Entry | undefined): Kind | undefined {
 
 const NOTHING: CardWork = {
   card: '',
+  kind: 'raw',
+  program: '',
   content: null,
   note: '',
   image: null,
@@ -27,14 +33,17 @@ export const workOf = (job: Job): CardWork => ({ ...NOTHING, ...(job.result as P
 /** Such work needs the reader, and there is one for the whole plant. */
 const holdsCard = (j: Job) => j.kind === 'card_read' || j.kind === 'card_write'
 
+/** Such work leaves the reader alone: a file comes from somewhere else. */
+export const isDelivery = (j: Job) => j.kind === 'card_upload' || j.kind === 'computer_image'
+
 const interrupted = (j: Job) => j.error_text === 'interrupted'
 
 /** What is going on with the cards of a device, and what went wrong and still matters. */
 export function cardWork(jobs: Job[] = [], device: string) {
-  const open = jobs.filter((j) => (holdsCard(j) || j.kind === 'card_upload') && !j.finished_at)
+  const open = jobs.filter((j) => (holdsCard(j) || isDelivery(j)) && !j.finished_at)
   const mine = open.filter((j) => j.device_id === device)
   const ended = jobs
-    .filter((j) => holdsCard(j) && j.device_id === device && j.finished_at)
+    .filter((j) => (holdsCard(j) || j.kind === 'computer_image') && j.device_id === device && j.finished_at)
     .sort((a, b) => (b.finished_at ?? 0) - (a.finished_at ?? 0))
   // A card that was left half written stays a problem until one was written completely.
   const spoiled = ended.find((j) => j.kind === 'card_write' && (j.state === 'done' || workOf(j).touched))
@@ -43,7 +52,7 @@ export function cardWork(jobs: Job[] = [], device: string) {
     last?.state === 'failed' &&
     workOf(last).code !== 'card_stopped' &&
     // The copy was complete when the server ended, and the image is in the list.
-    !(last.kind === 'card_read' && workOf(last).image)
+    !(last.kind !== 'card_write' && workOf(last).image)
   return {
     running: mine.find(holdsCard) ?? mine[0],
     elsewhere: open.find((j) => holdsCard(j) && j.device_id !== device),
@@ -77,6 +86,8 @@ export function failureOf(job: Job): Failure {
   const stopped = code === 'card_stopped'
   const why = interrupted(job) ? 'card_interrupted' : code && !stopped ? `err_${code}` : undefined
   if (job.kind === 'card_upload') return { title: 'card_upload_failed', why, text: 'card_upload_undone' }
+  if (job.kind === 'computer_image')
+    return { title: stopped ? 'image_stopped' : 'image_failed', why, text: 'image_undone' }
   if (job.kind === 'card_read')
     return { title: stopped ? 'card_copy_stopped' : 'card_copy_failed', why, text: 'card_copy_undone' }
   if (!touched) return { title: stopped ? 'card_write_stopped' : 'card_write_failed', why, text: 'card_untouched' }
@@ -125,6 +136,14 @@ export function printedSize(bytes: number) {
   const size = 2 ** Math.round(Math.log2(bytes / unit))
   return Math.abs(bytes / unit / size - 1) < 0.12 ? `${size} ${name}` : undefined
 }
+
+/** What the server takes as an image before it has seen the file: see `ImageKind::is_possible`. */
+const KNOWN =
+  /\.(gz|xz|zst|bz2|zip|7z|rar|wim|vhdx?|vmdk|qcow2|tar|tgz|ffu|tibx?|mrimg|mrbak|gho|adi|pbd|v2i|spf|sna)$/i
+export const isPossible = ({ name, size }: { name: string; size: number }) =>
+  size > 0 && (size % 512 === 0 || KNOWN.test(name))
+/** Only a bare copy goes back to a card from here. */
+export const isBare = (name: string) => !KNOWN.test(name)
 
 export type Cell = 'off' | 'half' | 'on' | 'bad'
 

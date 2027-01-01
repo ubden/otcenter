@@ -4,10 +4,18 @@
 //! `RETR` can reach the keys of the device, and a password must not go out before the
 //! connection is encrypted. So verb, argument and the state of the session have to fit.
 //! See section 5.1 of the protocol note.
+//!
+//! `STOR` and `DELE` have a gate of their own. They need a [`Goal`], which only the guided
+//! restore can make, and even then they reach nothing but the files of the application.
 
-use otc_core::{DriverError, DriverResult};
+use std::{collections::BTreeSet, sync::Arc};
 
-use super::place::{Place, class_of};
+use otc_core::{DriverError, DriverResult, MaintenancePermit};
+
+use super::{
+    place::{Place, class_of, join},
+    profile::{BOOT, BOOT_CHECK, WRITABLE},
+};
 use crate::boards::text::clean;
 
 const LONGEST_LINE: usize = 512;
@@ -31,6 +39,20 @@ pub enum Login {
     Done,
 }
 
+/// The files that this one restore replaces.
+#[derive(Debug, Clone)]
+pub struct Goal(Arc<BTreeSet<String>>);
+
+impl Goal {
+    pub fn of(_: &MaintenancePermit, paths: impl IntoIterator<Item = String>) -> Self {
+        Self(Arc::new(paths.into_iter().collect()))
+    }
+
+    fn has(&self, folder: &str, name: &str) -> bool {
+        WRITABLE.contains(&(folder, name)) && self.0.contains(&join(folder, name))
+    }
+}
+
 /// What the device has agreed to in this session.
 #[derive(Debug)]
 pub struct Stage {
@@ -42,6 +64,8 @@ pub struct Stage {
     pub folder: Option<String>,
     /// The one argument `PORT` may have: where this computer listens.
     pub own_port: Option<String>,
+    /// `None` in every session that monitors or makes a backup.
+    pub goal: Option<Goal>,
 }
 
 pub fn check(frame: &[u8], stage: &Stage, places: &[Place]) -> DriverResult<()> {
@@ -54,7 +78,7 @@ pub fn check(frame: &[u8], stage: &Stage, places: &[Place]) -> DriverResult<()> 
         Some(Err(verb)) => (verb, None),
         None => return Err(DriverError::Blocked("FTP line of a wrong form".into())),
     };
-    if only_reads(verb, argument, stage, places) {
+    if only_reads(verb, argument, stage, places) || restores(verb, argument, stage) {
         return Ok(());
     }
     // Never the argument, which can be a password.
@@ -90,12 +114,88 @@ fn only_reads(verb: &str, argument: Option<&str>, stage: &Stage, places: &[Place
     }
 }
 
+fn restores(verb: &str, argument: Option<&str>, stage: &Stage) -> bool {
+    let (Some(goal), Some(folder), Some(name)) = (&stage.goal, &stage.folder, argument) else {
+        return false;
+    };
+    let may_change = stage.login == Login::Done
+        && stage.binary
+        && stage.reads_only.is_none()
+        && goal.has(folder, name);
+    match verb {
+        "STOR" => may_change,
+        // The application itself is only ever replaced.
+        "DELE" => may_change && ![BOOT, BOOT_CHECK].contains(&name),
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::{
-        super::{place::places, profile::GOT2000},
+        super::{
+            place::places,
+            profile::{APPLICATION, GOT2000, SCHNEIDER},
+        },
         *,
     };
+
+    #[test]
+    fn a_file_is_replaced_only_by_its_restore() {
+        let gates = otc_core::PermitGates {
+            job_id: "j".into(),
+            device_id: "d".into(),
+            typed_name_matches: true,
+            safety_acknowledged: true,
+            current_state_saved: true,
+            identity_matches: true,
+            no_safety_program: true,
+        };
+        let permit = MaintenancePermit::issue(gates).unwrap();
+        let places = places(&SCHNEIDER, "").unwrap();
+        let mut stage = Stage {
+            shield: Shield::Settled,
+            login: Login::Done,
+            reads_only: None,
+            binary: true,
+            folder: Some(APPLICATION.into()),
+            own_port: None,
+            goal: None,
+        };
+        let is_open = |line: &str, stage: &Stage| {
+            check(format!("{line}\r\n").as_bytes(), stage, &places).is_ok()
+        };
+        assert!(!is_open("STOR Application.app", &stage), "without a permit");
+        let paths = [
+            "/usr/App/Application.app",
+            "/usr/App/Archive.prj",
+            "/usr/pki/own.key",
+        ];
+        stage.goal = Some(Goal::of(&permit, paths.map(String::from)));
+        assert!(is_open("STOR Application.app", &stage));
+        assert!(is_open("STOR Archive.prj", &stage));
+        assert!(is_open("DELE Archive.prj", &stage));
+        for line in [
+            "DELE Application.app",
+            "STOR Application.crc",
+            "STOR ../pki/own.key",
+            "STOR /usr/App/Application.app",
+            "STOR",
+            "APPE Application.app",
+            "RNFR Archive.prj",
+            "SITE REBOOT",
+        ] {
+            assert!(!is_open(line, &stage), "{line}");
+        }
+        for folder in ["/usr/pki", "/usr/Cfg", "/"] {
+            stage.folder = Some(folder.into());
+            assert!(!is_open("STOR own.key", &stage), "{folder}");
+            assert!(!is_open("STOR Application.app", &stage), "{folder}");
+        }
+        stage.folder = Some(APPLICATION.into());
+        stage.binary = false;
+        assert!(!is_open("STOR Application.app", &stage), "text mode");
+    }
 
     const LINES: [&str; 15] = [
         "AUTH TLS",
@@ -130,6 +230,7 @@ mod tests {
             binary: false,
             folder: None,
             own_port: None,
+            goal: None,
         };
         assert_eq!(open(&stage), ["AUTH TLS"]);
         stage.shield = Shield::Encrypted;

@@ -42,8 +42,14 @@ const ENGLISH: Record<string, string> = {
   'Yedek sunucu': 'Backup server',
   // What a device calls itself
   Kapaklama: 'Capping',
+  'Şişirme PLC': 'Blow moulding PLC',
+  'Depo PLC': 'Warehouse PLC',
   'Deneme kartı (Dolum paneli)': 'Test card (Filling panel)',
   'Alarm 7: Koli itici: servo sürücüsü yanıt vermiyor': 'Alarm 7: Box pusher: servo drive does not answer',
+  // The engineering computer and what may be started there
+  'Streç hattı okuma': 'Read the wrapper line',
+  'Streç hattı yükleme': 'Load the wrapper line',
+  'Projeyi L5X yap': 'Export the project as L5X',
   // Notes
   'Uyarı sınırı 0,1 bar yükseltildi': 'Warning limit raised by 0.1 bar',
   'Devreye alma sonrası': 'After commissioning',

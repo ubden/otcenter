@@ -298,6 +298,8 @@ impl Hub {
             mark: format!("{:08x}", random() as u32),
         });
         hubs.insert(settings, hub.clone());
+        // A runtime that is just ending drops the task at once, and that asks for the list again.
+        drop(hubs);
         if !is_refused {
             task::start(hub.clone());
         }
@@ -728,6 +730,24 @@ mod tests {
             tokio::time::sleep(Duration::from_millis(20)).await;
         }
         false
+    }
+
+    #[test]
+    fn a_runtime_that_is_ending_is_not_held_up() {
+        let ended = tokio::runtime::Runtime::new().unwrap();
+        let handle = ended.handle().clone();
+        drop(ended);
+        let (done, waits) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let _inside = handle.enter();
+            let settings = Settings::of(&Endpoint::new("127.77.9.9")).unwrap();
+            let hub = Hub::with(settings.clone(), quick());
+            let is_listed = locked(&HUBS).contains_key(&settings);
+            let has_ended = matches!(hub.state().link, Link::Ended);
+            done.send((is_listed, has_ended)).unwrap();
+        });
+        let told = waits.recv_timeout(Duration::from_secs(10));
+        assert_eq!(told, Ok((false, true)));
     }
 
     #[tokio::test]

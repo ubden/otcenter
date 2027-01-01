@@ -5,7 +5,9 @@ use std::{
     time::{Duration, Instant},
 };
 
-use otc_core::{ArtifactClass, Capture, Driver, DriverError, DriverResult, Endpoint, Progress};
+use otc_core::{
+    ArtifactClass, Capture, Driver, DriverError, DriverResult, Endpoint, Progress, UNATTENDED,
+};
 use otc_drivers::siemens_web::SiemensWebDriver;
 use otc_sim::siemens_web::Family;
 
@@ -15,6 +17,18 @@ async fn stopped(family: Family, version: u8) -> Line {
     let line = start(cpu(family, version)).await;
     line.change(|s| s.mode = "stop".into());
     line
+}
+
+/// The same connection after a person has allowed a backup in RUN.
+fn allowed(ep: &Endpoint) -> Endpoint {
+    let mut ep = ep.clone();
+    ep.options.insert("backup_in_run".into(), "on".into());
+    ep
+}
+
+fn by_schedule(mut ep: Endpoint) -> Endpoint {
+    ep.options.insert(UNATTENDED.into(), "on".into());
+    ep
 }
 
 async fn capture(ep: &Endpoint) -> DriverResult<Capture> {
@@ -86,6 +100,72 @@ async fn a_running_cpu_is_not_touched() {
             assert_eq!(line.state().mode, mode);
             line.assert_tidy();
         }
+    }
+}
+
+#[tokio::test]
+async fn a_running_cpu_gives_its_backup_once_a_person_has_allowed_it() {
+    for ep in [allowed, |ep: &Endpoint| by_schedule(allowed(ep))] {
+        let line = start(cpu(Family::S71500, 42)).await;
+        let backup = capture(&ep(&line.ep)).await.unwrap();
+        assert!(backup.artifacts[0].bytes == line.state().image);
+        // Says that it was made in RUN.
+        assert_eq!(backup.missing.len(), 4);
+        assert_eq!(line.state().mode, "run");
+        assert_eq!(line.count("Api.CloseTicket"), 1);
+        line.assert_tidy();
+    }
+}
+
+#[tokio::test]
+async fn what_the_manual_does_not_promise_stays_with_stop() {
+    for (family, version, mode) in [
+        (Family::S71500, 30, "run"),
+        (Family::S71500, 41, "run"),
+        // The manual and the news of TIA Portal say different things.
+        (Family::G2, 42, "run"),
+        (Family::S71500, 42, "startup"),
+        (Family::S71500, 42, "hold"),
+        (Family::S71500, 42, "stop_fwupdate"),
+    ] {
+        let line = start(cpu(family, version)).await;
+        line.change(|s| s.mode = mode.into());
+        let error = capture(&allowed(&line.ep)).await.unwrap_err();
+        assert!(matches!(error, DriverError::Precondition(_)), "{error:?}");
+        assert_eq!(
+            line.count("Plc.CreateBackup"),
+            0,
+            "{family:?} {version} {mode}"
+        );
+        line.assert_tidy();
+    }
+}
+
+#[tokio::test]
+async fn the_schedule_never_keeps_a_cpu_in_stop() {
+    let line = stopped(Family::S71500, 42).await;
+    let error = capture(&by_schedule(allowed(&line.ep))).await.unwrap_err();
+    let fits = matches!(&error, DriverError::Precondition(why) if why.contains("in RUN again"));
+    assert!(fits, "{error:?}");
+    assert_eq!(line.count("Plc.CreateBackup"), 0);
+    // A person who has put it there may.
+    capture(&allowed(&line.ep)).await.unwrap();
+    line.assert_tidy();
+
+    // It stopped between the look and the ticket: the ticket is closed at once.
+    let line = start(cpu(Family::S71500, 42)).await;
+    line.change(|s| s.mode_before_backup = Some("stop".into()));
+    for ep in [allowed(&line.ep), by_schedule(allowed(&line.ep))] {
+        line.change(|s| {
+            s.mode = "run".into();
+            s.mode_before_backup = Some("stop".into());
+        });
+        let error = capture(&ep).await.unwrap_err();
+        assert!(matches!(error, DriverError::Precondition(_)), "{error:?}");
+        assert!(!line.seen().iter().any(|s| s.path == "/api/ticket"));
+        assert_eq!(line.state().mode, "stop");
+        assert!(line.state().go_to_run());
+        line.assert_tidy();
     }
 }
 

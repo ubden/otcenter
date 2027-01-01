@@ -13,7 +13,6 @@ mod jobs;
 mod library;
 mod live;
 mod load;
-#[cfg(windows)]
 mod logs;
 mod monitor;
 mod network;
@@ -27,9 +26,11 @@ mod screens;
 mod serve;
 #[cfg(windows)]
 mod service;
+mod tools;
 mod update;
 mod watcher;
 mod web;
+mod writeback;
 
 pub use api::router;
 pub use app::{App, Config};
@@ -38,6 +39,7 @@ pub use copies::{RestoreInput, RestoreLook, RestorePhase, look, restore};
 pub use error::{ApiError, ApiResult};
 pub use library::Library;
 pub use load::LoadPace;
+pub use logs::DailyLog;
 #[cfg(windows)]
 pub use previous::{hold_programs, keep_programs, note_last, put_back_programs, recover};
 pub use serve::{DataLock, serve, unopened};

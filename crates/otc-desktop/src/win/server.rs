@@ -45,8 +45,9 @@ use crate::{
     words::{Refusal, Wish},
 };
 
-/// The server ends within 15 seconds.
-const LIMIT: Duration = Duration::from_secs(20);
+/// The server ends within 15 seconds, unless it is writing a program into a controller. That must
+/// not be cut off, and the server itself knows when waiting is no help. Nobody sees this wait.
+const LIMIT: Duration = Duration::from_secs(140 * 60);
 const SOON: Duration = Duration::from_millis(150);
 const PAUSE: Duration = Duration::from_millis(500);
 /// `SetupMutex` in installer/otcenter.iss. It is there as long as the setup is open.

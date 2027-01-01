@@ -67,6 +67,7 @@ impl Plant {
                 identity: None,
                 missing: vec![],
                 restorable: false,
+                by_text: false,
                 reader: 1,
                 files,
             },
@@ -300,6 +301,7 @@ fn watched_folders_get_distinct_places_in_a_version() {
                 bridge_id: bridge.map(Into::into),
                 path: path.into(),
                 pattern: String::new(),
+                tool: String::new(),
             };
             create_watch(c, &p.device, &input).map(|w| w.prefix)
         };
@@ -479,6 +481,8 @@ fn images_of_cards_belong_to_their_device() {
         sha256: "ab".into(),
         unreadable: vec![(4096, 8192)],
         card: "Generic SD Reader".into(),
+        kind: ImageKind::Raw,
+        program: String::new(),
         content: Some(CardContent::Simatic),
         note: "Bakım öncesi".into(),
         proven_at: None,
@@ -488,7 +492,9 @@ fn images_of_cards_belong_to_their_device() {
         id: new_id(),
         at: 6,
         content: None,
-        origin: CardImageOrigin::BeforeWrite,
+        origin: CardImageOrigin::Upload,
+        kind: ImageKind::Wim,
+        program: "wimlib · PC-3".into(),
         ..image.clone()
     };
     p.db.run_blocking(|c| {

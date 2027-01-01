@@ -27,7 +27,7 @@ use tokio::time::Instant;
 pub use node::{NodeDriver, Station, load, station};
 pub use permit::Packet;
 pub use search::{Claim, Found, Kind, search};
-pub use settings::{Encryption, broker_of};
+pub use settings::{Encryption, TLS_PORT, broker_of};
 pub use tasmota::TasmotaDriver;
 pub use trouble::{Trouble, Why};
 pub use zigbee::{BASE_TOPIC as ZIGBEE_TOPIC, Zigbee2MqttDriver, ZigbeeDeviceDriver};

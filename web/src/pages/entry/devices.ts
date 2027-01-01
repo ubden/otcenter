@@ -33,7 +33,8 @@ export const DEVICES = {
       { kind: 'ethernet', count: 2, label: 'X1' },
       { kind: 'audio', count: 1, label: 'X90' },
       { kind: 'usb_mini', count: 1, label: 'X60' },
-      { kind: 'sd', count: 2, label: '' },
+      { kind: 'sd', count: 1, label: 'X51' },
+      { kind: 'sd', count: 1, label: 'X50' },
     ],
     supply: '24 V DC',
     drawing: {
@@ -96,7 +97,7 @@ export const DEVICES = {
     size: { width: 110, height: 100, depth: 75, confirmed: true },
     ports: [
       { kind: 'ethernet', count: 1, label: 'X1 P1' },
-      { kind: 'sd', count: 1, label: 'MC' },
+      { kind: 'sd', count: 1, label: '' },
     ],
     digital_inputs: 14,
     digital_outputs: 10,

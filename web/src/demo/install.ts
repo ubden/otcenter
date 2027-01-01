@@ -82,6 +82,8 @@ async function answered(server: Server, method: string, url: URL, init?: Request
     const value = await server.answer(method, url.pathname.slice(API.length), url.searchParams, given)
     signal?.throwIfAborted()
     if (value === undefined) return new Response(null, { status: 204 })
+    if (value instanceof ReadableStream)
+      return new Response(value.pipeThrough(new TextEncoderStream(), { signal: signal ?? undefined }))
     return value instanceof Blob ? new Response(value) : said(200, value)
   } catch (e) {
     signal?.throwIfAborted()

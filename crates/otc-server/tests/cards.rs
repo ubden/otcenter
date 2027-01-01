@@ -633,6 +633,18 @@ async fn an_image_made_elsewhere_is_added() {
     assert!(b.download(id, "").await.bytes == data);
     assert_eq!(b.files(), [format!("{id}.img"), format!("{id}.img.json")]);
 
+    let wrong = order(&"ab".repeat(32));
+    // What cannot go to a card is kept as well, for the program that made it.
+    let mut wim = b"MSWIM\0\0\0".to_vec();
+    wim.resize(1001, 7);
+    let r = b.upload("name=Panel%20PC.WIM", &wim).await;
+    assert_eq!(
+        (r.status, &r.body["kind"], &r.body["content"]),
+        (200, &json!("wim"), &Value::Null)
+    );
+    let r = b.write(r.body["id"].as_str().unwrap(), wrong).await;
+    assert_eq!(code(&r), (409, "card_image_not_bare"));
+
     for bad in [0, 511, 1000] {
         let r = b.upload("name=x.img", &vec![0; bad]).await;
         assert_eq!(code(&r), (422, "invalid_card_image"), "{bad} bytes");
@@ -650,7 +662,7 @@ async fn an_image_made_elsewhere_is_added() {
     let ended = |j: &Value| running(j) && j["result"]["code"] == "upload_failed";
     b.s.wait("/jobs", |jobs| jobs.as_array().unwrap().iter().any(ended))
         .await;
-    assert_eq!((b.images().await.len(), b.files().len()), (1, 2));
+    assert_eq!((b.images().await.len(), b.files().len()), (2, 4));
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

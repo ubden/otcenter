@@ -87,6 +87,7 @@ impl Bench {
             identity: None,
             missing: vec![],
             restorable: false,
+            by_text: false,
             reader: 1,
             files: vec![NewFile {
                 path: "main.awl".into(),
@@ -596,7 +597,9 @@ fn a_damaged_recovery_file_stays_here() {
     let keys = || {
         let names = fs::read_dir(there.parent().unwrap()).unwrap();
         let names = names.map(|n| n.unwrap().file_name().into_string().unwrap());
-        names.filter(|n| n.ends_with(".key")).collect::<Vec<_>>()
+        let mut names: Vec<_> = names.filter(|n| n.ends_with(".key")).collect();
+        names.sort();
+        names
     };
     assert_eq!(b.copy(true).0, Ok(()));
     let sealed = fs::read(&key).unwrap();

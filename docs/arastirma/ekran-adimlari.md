@@ -54,7 +54,7 @@ research and its check could not settle. Nothing here was tried on a real panel.
 - OPEN delta.dop-b: the eRemote manual could not be opened (Scribd shows only the first part, deltronics.ru answered with an error). No steps, port or password are known; the model list comes from a search excerpt.
 - OPEN delta.dop-a and delta.tp: no document was found. The statement that TP panels have no network port comes from the library entry only.
 - OPEN licences: no source says that VNC on the local network needs a licence, and no source says that it does not. The texts were left empty or say so.
-- SUGGESTION: some entries in library/*.json may need an update after review: delta.dop-300s, delta.dop-100l, abb.cp600-eco, abb.cp600-pro and weintek.cmt-headless. The library holds only a placeholder model for the DOP-100L; the catalogue names DOP-107L1/L2 and DOP-110L1/L2. I changed no project file.
+- DONE (2027-01-01): the library holds the DOP-107L1 and DOP-110L1 of the DOP-100L with their own drawings. The screen entries of delta.dop-300s, abb.cp600-eco, abb.cp600-pro and weintek.cmt-headless hold the findings above.
 - METHOD: the DIAScreen manual (14 MB) and the EasyBuilder8000 manual (18 MB) exceeded the web tool's limit, so I fetched them from the listed addresses with a small script that read them in memory. Smaller PDF files were saved by the web tool in its own results folder. Text extracts and a few dialog pictures are in the session scratchpad folder verify-wfad and can be deleted.
 
 ## mitsubishi-omron

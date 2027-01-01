@@ -2,7 +2,8 @@
 //! (encrypted), the backup that lies on the card of an Omron NJ or NX, and the data files
 //! of GOT2000, Weintek and DOP-100 panels. One client, one table of folders.
 //!
-//! Nothing is written, no backup is started in the device and no usual password is tried.
+//! No backup is started in the device and no usual password is tried. The driver writes nothing;
+//! only [`SchneiderWriter`] does, and only with the permit of a guided restore.
 //! Sources: `docs/protokol/dosya-aktarimi.md`.
 
 mod backup;
@@ -16,6 +17,7 @@ mod permit;
 mod place;
 mod profile;
 mod reply;
+mod restore;
 mod settings;
 mod tls;
 
@@ -26,11 +28,17 @@ pub use client::FtpClient;
 pub use haul::{Again, DataFile, Haul, Limits, Why};
 pub use profile::{Brand, DOP100, Folder, GOT2000, OMRON, Profile, SCHNEIDER, WEINTEK};
 pub use reply::Reply;
+pub use restore::SchneiderWriter;
 
 use crate::boards::capability;
 
+pub const SCHNEIDER_ID: &str = "schneider-ftp";
+
 /// The families that share a driver; the option `panel` tells them apart.
 pub struct FtpDriver(pub &'static [Profile]);
+
+const PANEL: &str = "panel";
+const GOT: &str = "got2000";
 
 impl FtpDriver {
     pub const SCHNEIDER: Self = Self(&[SCHNEIDER]);
@@ -46,7 +54,7 @@ impl FtpDriver {
 impl Driver for FtpDriver {
     fn info(&self) -> DriverInfo {
         let (id, name) = match self.brand() {
-            Brand::Schneider => ("schneider-ftp", "Schneider M241, M251, M262 (FTPS)"),
+            Brand::Schneider => (SCHNEIDER_ID, "Schneider M241, M251, M262 (FTPS)"),
             Brand::Omron => ("omron-ftp", "Omron NJ, NX (FTP)"),
             _ => ("hmi-ftp", "GOT2000, Weintek, DOP-100 (FTP)"),
         };
@@ -79,6 +87,29 @@ impl Driver for FtpDriver {
             &greeting,
             version.as_deref(),
         ))
+    }
+
+    /// The greeting comes before any sign-in. Some panels say in it what they are.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        let mut ep = Endpoint {
+            credentials: None,
+            ..ep.clone()
+        };
+        let is_open = self.0.len() > 1 && !ep.options.contains_key(PANEL);
+        if is_open {
+            ep.options.insert(PANEL.into(), GOT.into());
+        }
+        let c = FtpClient::connect(&ep, self.0).await?;
+        let identity = identity::identity(c.settings.profile.brand, &c.greeting.text, None);
+        c.leave().await;
+        let mut greeting = Greeting {
+            identity,
+            ..Greeting::locked()
+        };
+        if is_open && greeting.identity.model.is_some() {
+            greeting.options.insert(PANEL.into(), GOT.into());
+        }
+        Ok(greeting)
     }
 
     async fn health(&self, ep: &Endpoint) -> DriverResult<HealthReport> {
@@ -147,6 +178,11 @@ fn capabilities(brand: Brand) -> Vec<Capability> {
                 Function::ProgramRead,
                 "Derlenmiş açılış uygulaması, ayarlar, reçeteler ve günlükler. Kaynak proje yalnızca cihaza konmuşsa alınır. Bağlantı, kontrolcünün dört FTP yerinden birini kullanır; hepsi doluysa boşta duran bir oturumu kapatabilir. M262 dosya yolları yeni yazılımlarda doğrulanmadı.",
                 "The compiled boot application, settings, recipes and logs. The source project is only read if somebody stored it in the device. A connection takes one of four FTP places; if all are taken, the controller may close an idle session. The file paths are not confirmed for new M262 firmware.",
+            ),
+            capability(
+                Function::Restore,
+                "Açılış uygulaması /usr/App klasörüne geri yazılır, yeniden okunup karşılaştırılır. Yarıda kalırsa önceki dosyalar geri konur. Kontrolcüyü siz yeniden başlatınca geçerli olur. FTP için ADD_REMOVE hakkı olan bir hesap ister.",
+                "Writes the boot application back to /usr/App, reads it again and compares it. If it breaks off, the files of before are put back. It takes effect once you start the controller again. Needs an account with the right ADD_REMOVE for FTP.",
             ),
         ],
         Brand::Omron => vec![

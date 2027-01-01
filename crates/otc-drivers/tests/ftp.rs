@@ -10,6 +10,8 @@ mod frames;
 mod haul;
 #[path = "ftp/hostile.rs"]
 mod hostile;
+#[path = "ftp/restore.rs"]
+mod restore;
 #[path = "ftp/strange.rs"]
 mod strange;
 #[path = "ftp/trouble.rs"]

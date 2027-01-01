@@ -1,0 +1,30 @@
+<!--
+  Builds siemens-sat-read.exe or siemens-sat-restore.exe against the SIMATIC Automation Tool SDK.
+    dotnet build siemens-sat.csproj -c Release -p:Tool=siemens-sat-read    -p:SatSdk="C:\SatSdk\Bin" -o C:\OTCenter\tools\sat-read
+    dotnet build siemens-sat.csproj -c Release -p:Tool=siemens-sat-restore -p:SatSdk="C:\SatSdk\Bin" -o C:\OTCenter\tools\sat-restore
+  SatSdk is the folder "Bin" of the unpacked SDK. Its files must lie beside the program (SDK guide V5.0 SP3, pages 15
+  and 37), so they are copied there. Needs the .NET 8 SDK (a later one fetches parts of .NET 8 from the internet). Not run with the maker's software yet.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <AssemblyName>$(Tool)</AssemblyName>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IntermediateOutputPath>obj\$(Tool)\</IntermediateOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Tool).cs" />
+    <Compile Include="siemens-sat-common.cs" />
+    <Reference Include="SIMATICAutomationToolAPI">
+      <HintPath>$(SatSdk)\SIMATICAutomationToolAPI.dll</HintPath>
+    </Reference>
+    <None Condition="'$(SatSdk)' != ''" Include="$(SatSdk)\**\*" Exclude="$(SatSdk)\SIMATICAutomationToolAPI.dll" LinkBase="." CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="NeedsValues" BeforeTargets="PrepareForBuild;ResolveReferences">
+    <Error Condition="'$(Tool)' != 'siemens-sat-read' And '$(Tool)' != 'siemens-sat-restore'" Text="give -p:Tool=siemens-sat-read or -p:Tool=siemens-sat-restore" />
+    <Error Condition="!Exists('$(SatSdk)\SIMATICAutomationToolAPI.dll')" Text="give -p:SatSdk=&lt;the folder Bin of the SDK&gt;" />
+  </Target>
+</Project>

@@ -196,12 +196,15 @@ fn key_of(device_id: &str) -> String {
     format!("load:{device_id}")
 }
 
-/// Fails while a program is loaded into this device. Its record has to stay as it is until
+/// Fails while a program is written into this device. Its record has to stay as it is until
 /// the end of the load is written down. To be asked in the same database work that changes
 /// the record: [`prepare`] looks at it once more after the device is taken.
 pub fn idle(app: &App, device_id: &str) -> StoreResult<()> {
     match app.jobs.is_active(&key_of(device_id)) {
         true => Err(StoreError::Conflict("load_busy")),
+        false if crate::writeback::is_running(app, device_id) => {
+            Err(StoreError::Conflict("restore_busy"))
+        }
         false => Ok(()),
     }
 }

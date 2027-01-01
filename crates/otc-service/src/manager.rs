@@ -38,7 +38,9 @@ use windows_sys::Win32::{
 
 use crate::{Descriptor, Failed, SERVER, access::wide, is_administrator, tell};
 
-/// How long starting and stopping may take. The server ends within 15 seconds.
+/// How long starting and stopping may take without a sign of life. The server ends within 15
+/// seconds, unless a program is on its way into a controller; then it says every five seconds
+/// that it is still at work.
 const LIMIT: Duration = Duration::from_secs(60);
 /// The first start after an update can copy and change a large database.
 const LONG: Duration = Duration::from_secs(600);
@@ -46,8 +48,9 @@ const LONG: Duration = Duration::from_secs(600);
 const NEWS: Duration = Duration::from_secs(30);
 const PAUSE: Duration = Duration::from_millis(100);
 const DAY: Duration = Duration::from_secs(24 * 3600);
-/// Before the computer shuts down Windows waits so long for a service.
-const SHUTDOWN: Duration = Duration::from_secs(20);
+/// Before the computer shuts down Windows waits so long for a service, but no longer than the
+/// service needs. A controller must not be left with half a program.
+const SHUTDOWN: Duration = Duration::from_secs(140 * 60);
 
 /// How a service is registered. Making it changes nothing.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -173,8 +176,19 @@ fn open(name: &str, access: ServiceAccess) -> Result<Service, Error> {
 /// Waits while the service is on its way to another state. `patience` counts for its start.
 fn settled(service: &Service, name: &str, patience: Duration) -> Result<ServiceStatus, Failed> {
     let look = || service.query_status().map_err(|e| failed(name, e));
-    let (status, end) = wait(look, patience, thread::sleep, |waited| {
+    let (status, end) = wait(look, patience, thread::sleep, |state, waited| {
         let waited = waited.as_secs();
+        if state == ServiceState::StopPending {
+            tell(
+                format_args!(
+                    "{name} hizmeti hâlâ kapanıyor ({waited} saniye oldu). Bir cihaza yazılan programın bitmesini bekliyor olabilir."
+                ),
+                format_args!(
+                    "The service {name} is still stopping ({waited} seconds by now). It may be waiting for a program that is being written into a device."
+                ),
+            );
+            return;
+        }
         tell(
             format_args!(
                 "{name} hizmeti hâlâ başlıyor ({waited} saniye oldu). Güncellemeden sonra büyük bir veritabanı zaman alır, bekleniyor."
@@ -217,9 +231,10 @@ fn wait(
     look: impl Fn() -> Result<ServiceStatus, Failed>,
     patience: Duration,
     pause: impl Fn(Duration),
-    tell: impl Fn(Duration),
+    tell: impl Fn(ServiceState, Duration),
 ) -> Result<(ServiceStatus, End), Failed> {
-    let (mut before, mut waited) = (None, Duration::ZERO);
+    // Since the last sign of life, and since the last change of the state.
+    let (mut before, mut waited, mut since) = (None, Duration::ZERO, Duration::ZERO);
     loop {
         let status = look()?;
         let state = status.current_state;
@@ -229,8 +244,13 @@ fn wait(
         ) {
             return Ok((status, End::Settled));
         }
-        if before.replace(state) != Some(state) {
-            waited = Duration::ZERO;
+        match before.replace((state, status.checkpoint)) {
+            Some((then, beats)) if then == state => {
+                if beats != status.checkpoint {
+                    waited = Duration::ZERO;
+                }
+            }
+            _ => (waited, since) = (Duration::ZERO, Duration::ZERO),
         }
         let limit = match state {
             // Windows notices the end of its process, so it is still at work.
@@ -241,9 +261,10 @@ fn wait(
             return Ok((status, End::TooLong));
         }
         pause(PAUSE);
-        waited += PAUSE;
-        if limit > LIMIT && waited.as_millis().is_multiple_of(NEWS.as_millis()) {
-            tell(waited);
+        (waited, since) = (waited + PAUSE, since + PAUSE);
+        let is_long = limit > LIMIT || state == ServiceState::StopPending;
+        if is_long && since.as_millis().is_multiple_of(NEWS.as_millis()) {
+            tell(state, since);
         }
     }
 }
@@ -632,6 +653,17 @@ mod tests {
         then: ServiceState,
         patience: Duration,
     ) -> (ServiceState, End, u32) {
+        after_with(first, seconds, then, patience, false)
+    }
+
+    /// The same for a service that also says every five seconds that it is at work.
+    fn after_with(
+        first: ServiceState,
+        seconds: u64,
+        then: ServiceState,
+        patience: Duration,
+        is_alive: bool,
+    ) -> (ServiceState, End, u32) {
         let (now, news) = (Cell::new(Duration::ZERO), Cell::new(0));
         let look = || {
             let is_over = now.get() >= Duration::from_secs(seconds);
@@ -640,13 +672,16 @@ mod tests {
                 current_state: if is_over { then } else { first },
                 controls_accepted: ServiceControlAccept::empty(),
                 exit_code: ServiceExitCode::NO_ERROR,
-                checkpoint: 0,
+                checkpoint: match is_alive {
+                    true => (now.get().as_secs() / 5) as u32,
+                    false => 0,
+                },
                 wait_hint: Duration::ZERO,
                 process_id: None,
             })
         };
         let pause = |time| now.set(now.get() + time);
-        let (status, end) = wait(look, patience, pause, |_| news.set(news.get() + 1)).unwrap();
+        let (status, end) = wait(look, patience, pause, |_, _| news.set(news.get() + 1)).unwrap();
         (status.current_state, end, news.get())
     }
 
@@ -670,7 +705,12 @@ mod tests {
         // Stopping has its own time, and so has the helper for cards.
         assert_eq!(
             after(StopPending, 90, Stopped, LONG),
-            (StopPending, End::TooLong, 0)
+            (StopPending, End::TooLong, 2)
+        );
+        // A program is on its way into a controller, and the server says so.
+        assert_eq!(
+            after_with(StopPending, 300, Stopped, LONG, true),
+            (Stopped, End::Settled, 10)
         );
         assert_eq!(
             after(StartPending, 90, Running, LIMIT),

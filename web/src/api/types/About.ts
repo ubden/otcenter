@@ -11,6 +11,6 @@ built: string | null,
  */
 repository: string | null, installed: Installed, 
 /**
- * Whether the licences of the libraries lie beside this program.
+ * Whether the licences of the libraries came with this program.
  */
 third_party: boolean, };

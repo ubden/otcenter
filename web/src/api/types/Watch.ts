@@ -14,6 +14,11 @@ bridge_id: string | null, path: string,
  */
 pattern: string, 
 /**
+ * The program on the computer of the bridge that turns the files into open formats.
+ * Empty for none.
+ */
+tool: string, 
+/**
  * First folder of its files inside a version.
  */
 prefix: string, state: WatchState, detail: string, checked_at: number | null, 

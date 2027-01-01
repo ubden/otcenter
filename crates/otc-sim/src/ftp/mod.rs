@@ -3,12 +3,13 @@
 //! see `docs/protokol/dosya-aktarimi.md`.
 //!
 //! The server refuses no command that changes something. It says yes and writes the command
-//! down: a driver must be harmless by itself and not because the device refuses.
+//! down: a driver must be harmless by itself and not because the device refuses. Only a device
+//! with a [`State::writer`] knows rights and takes files.
 
 mod session;
 
 use std::{
-    collections::{BTreeMap, BTreeSet},
+    collections::{BTreeMap, BTreeSet, VecDeque},
     io,
     net::SocketAddr,
     sync::{Arc, Mutex, MutexGuard, PoisonError},
@@ -73,6 +74,20 @@ pub enum Trouble {
     TimedOut,
 }
 
+/// What happens to one file that is being stored.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Accident {
+    None,
+    /// The connections end after half of it.
+    Cut,
+    /// The memory is full after half of it, and the server says so.
+    Full,
+    /// Half of it, and the server claims that all is well.
+    Half,
+    /// The controller is switched off after half of it and does not come back.
+    Dead,
+}
+
 #[derive(Debug, Clone)]
 pub struct SimFile {
     pub bytes: Vec<u8>,
@@ -108,6 +123,15 @@ pub struct State {
     pub greeting: String,
     pub user: String,
     pub password: String,
+    /// A second account, with the right to create and delete files. The first one is refused
+    /// both then.
+    pub writer: Option<(String, String)>,
+    /// One for each file that is stored, in this order.
+    pub accidents: VecDeque<Accident>,
+    /// Names of the files that were stored or, with a minus before it, deleted.
+    pub written: Vec<String>,
+    /// Nobody can sign in any more.
+    pub is_dead: bool,
     pub files: BTreeMap<String, SimFile>,
     pub folders: BTreeSet<String>,
     /// Folders and files that this account cannot open.
@@ -173,6 +197,10 @@ impl FtpDevice {
                 greeting: greeting.into(),
                 user: "otc-oku".into(),
                 password: "Gizli parola 1".into(),
+                writer: None,
+                accidents: VecDeque::new(),
+                written: vec![],
+                is_dead: false,
                 files: files.into_iter().map(|(p, f)| (p.into(), f)).collect(),
                 folders: folders.iter().map(|f| (*f).into()).collect(),
                 closed: BTreeSet::new(),
@@ -225,6 +253,12 @@ impl FtpDevice {
             acceptor: Some(acceptor(certificate, key).map_err(io::Error::other)?),
             ..Self::new(Model::M241, "FTP server ready", files, &["/usr/Fdr"])
         })
+    }
+
+    /// With a second account that may write.
+    pub fn with_writer(self, name: &str, password: &str) -> Self {
+        self.state().writer = Some((name.into(), password.into()));
+        self
     }
 
     pub fn m262() -> Self {

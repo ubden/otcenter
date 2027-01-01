@@ -101,6 +101,8 @@ pub struct S7Cpu {
     pub module_type: String,
     pub station: String,
     pub serial: String,
+    /// Where the CPU sits. `None` answers everywhere, which no real rack does.
+    pub slot: Option<u8>,
     pub state: Mutex<S7State>,
     /// (ROSCTR, function) pairs received, to prove that monitoring never writes.
     pub seen: Mutex<Vec<(u8, u8)>>,
@@ -125,6 +127,7 @@ impl S7Cpu {
             module_type: "CPU 315-2 PN/DP".into(),
             station: station.into(),
             serial: "S C-X4U421302009".into(),
+            slot: None,
             state: Mutex::new(S7State {
                 mode: RunMode::Run,
                 fault: false,
@@ -357,6 +360,11 @@ impl Wire for S7Cpu {
 
     fn reply(&self, session: &mut S7Session, frame: &[u8]) -> Vec<Vec<u8>> {
         if frame.get(5) == Some(&0xE0) {
+            let asked = frame.last().map(|tsap| tsap & 0x1F);
+            if self.slot.is_some() && self.slot != asked {
+                // Disconnect request: nobody sits there.
+                return vec![vec![3, 0, 0, 11, 6, 0x80, 0, 1, 0, 0, 0]];
+            }
             let mut cc = frame.to_vec();
             cc[5] = 0xD0;
             return vec![cc];

@@ -1,8 +1,11 @@
-use std::{path::Path, sync::Arc, time::Duration};
+use std::{fs::File, path::Path, sync::Arc, time::Duration};
 
 use otc_core::{
-    bridge::{COMPUTER_HEADER, Delivery, Pairing, Report, VERSION_HEADER, Work},
-    sha256_hex,
+    bridge::{
+        COMPUTER_HEADER, Delivery, Pairing, Report, RunEnd, RunStep, Stored, ToolOffer,
+        VERSION_HEADER, Work,
+    },
+    sha256_hex, sha256_of,
 };
 use reqwest::{Body, Method, RequestBuilder, Response, header::HeaderMap};
 use rustls::{
@@ -11,6 +14,7 @@ use rustls::{
     crypto::{CryptoProvider, ring, verify_tls12_signature, verify_tls13_signature},
     pki_types::{CertificateDer, ServerName, UnixTime},
 };
+use tokio::io::AsyncWriteExt;
 use tokio_util::io::ReaderStream;
 
 use crate::Result;
@@ -69,8 +73,12 @@ impl ServerCertVerifier for Pinned {
 }
 
 /// Speaks to the paired server.
+#[derive(Clone)]
 pub struct Client {
     http: reqwest::Client,
+    /// For files. The limit of the other one counts from the first byte that is sent, so a
+    /// large file would never arrive.
+    patient: reqwest::Client,
     urls: Vec<String>,
     key: String,
     /// The address that answered last.
@@ -99,16 +107,18 @@ impl Client {
         headers.insert(VERSION_HEADER, env!("CARGO_PKG_VERSION").parse()?);
         let name: String = computer().chars().filter(char::is_ascii).collect();
         headers.insert(COMPUTER_HEADER, name.parse()?);
-        let http = reqwest::Client::builder()
-            .tls_backend_preconfigured(tls)
-            .default_headers(headers)
-            .no_proxy()
-            .redirect(reqwest::redirect::Policy::none())
-            .connect_timeout(Duration::from_secs(5))
-            .read_timeout(Duration::from_secs(120))
-            .build()?;
+        let builder = || {
+            reqwest::Client::builder()
+                .tls_backend_preconfigured(tls.clone())
+                .default_headers(headers.clone())
+                .no_proxy()
+                .redirect(reqwest::redirect::Policy::none())
+                .connect_timeout(Duration::from_secs(5))
+                .tcp_keepalive(Duration::from_secs(30))
+        };
         Ok(Self {
-            http,
+            http: builder().read_timeout(Duration::from_secs(120)).build()?,
+            patient: builder().build()?,
             urls: pairing.urls.clone(),
             key: pairing.key.clone(),
             current: 0,
@@ -116,15 +126,30 @@ impl Client {
     }
 
     fn request(&self, method: Method, path: &str) -> RequestBuilder {
-        let url = format!("{}/api/v1/bridge{path}", self.urls[self.current]);
-        self.http.request(method, url).bearer_auth(&self.key)
+        self.request_by(&self.http, method, path)
     }
 
-    /// Asks for the folders to watch, at every known address if necessary.
+    fn request_by(&self, http: &reqwest::Client, method: Method, path: &str) -> RequestBuilder {
+        let url = format!("{}/api/v1/bridge{path}", self.urls[self.current]);
+        http.request(method, url).bearer_auth(&self.key)
+    }
+
+    /// Asks for the folders to watch and for a program to start.
     pub async fn work(&mut self) -> Result<Work> {
+        self.ask("/work").await
+    }
+
+    /// Whether the server knows this computer. A program that waits stays for the bridge that
+    /// carries it out.
+    pub async fn look(&mut self) -> Result<Work> {
+        self.ask("/work?look=true").await
+    }
+
+    /// Asks at every known address if necessary.
+    async fn ask(&mut self, path: &str) -> Result<Work> {
         let mut last = None;
         for _ in 0..self.urls.len() {
-            match self.request(Method::GET, "/work").send().await {
+            match self.request(Method::GET, path).send().await {
                 Ok(r) => return Ok(accept(r).await?.json().await?),
                 Err(e) => last = Some(e),
             }
@@ -145,9 +170,53 @@ impl Client {
         Ok(())
     }
 
-    /// Which of these files the server does not have yet.
-    pub async fn missing(&self, watch: &str, hashes: &[String]) -> Result<Vec<String>> {
-        let path = format!("/watches/{watch}/missing");
+    /// Tells which programs may be asked for. A server that does not know them never asks.
+    pub async fn offer(&self, tools: &[ToolOffer]) -> Result<()> {
+        let r = self.request(Method::PUT, "/tools").json(tools).send();
+        let r = r.await?;
+        if !matches!(r.status().as_u16(), 404 | 405) {
+            accept(r).await?;
+        }
+        Ok(())
+    }
+
+    /// Returns whether the server still waits for this run.
+    pub async fn step(&self, run: &str, step: &RunStep) -> Result<bool> {
+        let path = format!("/runs/{run}/step");
+        let r = self.request(Method::POST, &path).json(step).send().await?;
+        if r.status().as_u16() == 404 {
+            return Ok(false);
+        }
+        accept(r).await?;
+        Ok(true)
+    }
+
+    /// Fetches a file that belongs to this run and checks that it is the right one.
+    pub async fn fetch(&self, run: &str, sha256: &str, to: &Path) -> Result<()> {
+        let path = format!("/runs/{run}/files/{sha256}");
+        let mut r = accept(self.request(Method::GET, &path).send().await?).await?;
+        let mut file = tokio::fs::File::create(to).await?;
+        while let Some(part) = r.chunk().await? {
+            file.write_all(&part).await?;
+        }
+        file.flush().await?;
+        let file = to.to_path_buf();
+        let is = tokio::task::spawn_blocking(move || sha256_of(File::open(file)?)).await??;
+        match is.eq_ignore_ascii_case(sha256) {
+            true => Ok(()),
+            false => Err("a file arrived damaged".into()),
+        }
+    }
+
+    pub async fn end(&self, run: &str, end: &RunEnd) -> Result<()> {
+        let path = format!("/runs/{run}/end");
+        accept(self.request(Method::POST, &path).json(end).send().await?).await?;
+        Ok(())
+    }
+
+    /// Which of these files the server does not have yet. `of` is `watches/…` or `runs/…`.
+    pub async fn missing(&self, of: &str, hashes: &[String]) -> Result<Vec<String>> {
+        let path = format!("/{of}/missing");
         let r = self
             .request(Method::POST, &path)
             .json(hashes)
@@ -159,8 +228,39 @@ impl Client {
     pub async fn upload(&self, sha256: &str, file: &Path) -> Result<()> {
         let body = Body::wrap_stream(ReaderStream::new(tokio::fs::File::open(file).await?));
         let path = format!("/blobs/{sha256}");
-        accept(self.request(Method::PUT, &path).body(body).send().await?).await?;
+        let r = self.request_by(&self.patient, Method::PUT, &path);
+        accept(r.body(body).send().await?).await?;
         Ok(())
+    }
+
+    /// Sends the image that a run has made. Hours of work must not be lost because the network
+    /// was away for a moment.
+    pub async fn image(&self, run: &str, image: &Stored, file: &Path) -> Result<()> {
+        const ATTEMPTS: u32 = 5;
+        let path = format!("/runs/{run}/image");
+        let name = image.path.rsplit('/').next().unwrap_or_default();
+        let about = [
+            ("name", name),
+            ("sha256", &image.sha256),
+            ("size", &image.size.to_string()),
+        ];
+        let mut attempt = 1;
+        loop {
+            let data = ReaderStream::with_capacity(tokio::fs::File::open(file).await?, 256 << 10);
+            let r = self.request_by(&self.patient, Method::PUT, &path);
+            let sent = r.query(&about).body(Body::wrap_stream(data)).send().await;
+            match sent {
+                Err(e) if attempt < ATTEMPTS => tracing::warn!("{}", describe(&e)),
+                // Something between here and the server, or the server while it starts again.
+                Ok(r) if matches!(r.status().as_u16(), 502..=504) && attempt < ATTEMPTS => {}
+                sent => {
+                    accept(sent.map_err(|e| describe(&e))?).await?;
+                    return Ok(());
+                }
+            }
+            tokio::time::sleep(Duration::from_secs(5) * attempt).await;
+            attempt += 1;
+        }
     }
 
     pub async fn deliver(&self, watch: &str, delivery: &Delivery) -> Result<()> {

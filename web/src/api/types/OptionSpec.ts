@@ -14,4 +14,8 @@ only_with: [string, string] | null,
 /**
  * The driver refuses this function until a person has set the option to `on`.
  */
-permits: Function | null, };
+permits: Function | null, 
+/**
+ * Once a person has set the option to `on`, this function needs no STOP any more.
+ */
+in_run: Function | null, };

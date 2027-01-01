@@ -64,6 +64,34 @@ fn words(data: &[u8]) -> Vec<u16> {
     pairs.iter().map(|w| u16::from_le_bytes(*w)).collect()
 }
 
+/// The question who is there, for everybody in a network at once. The zeros behind it let the
+/// devices spread their answers over two seconds.
+pub fn who_is_there() -> DriverResult<[u8; HEADER]> {
+    let mut frame = [0; HEADER];
+    frame[..2].copy_from_slice(&LIST_IDENTITY.to_le_bytes());
+    let nobody = Scope {
+        family: Family::Other,
+        slot: 0,
+        change: None,
+        session: 0,
+    };
+    permit::frame(&frame, &nobody)?;
+    Ok(frame)
+}
+
+/// What one of them answers.
+pub fn introduced(datagram: &[u8]) -> DriverResult<CipIdentity> {
+    match datagram.split_at_checked(HEADER) {
+        Some((head, data)) if frame_len(head) == Some(datagram.len()) => {
+            if head.le16(0)? != LIST_IDENTITY || head.le32(8)? != 0 {
+                return Err(foreign());
+            }
+            CipIdentity::listed(data)
+        }
+        _ => Err(foreign()),
+    }
+}
+
 pub struct EnipClient {
     /// Comes back only with a correct answer; everything else closes the connection.
     link: Option<TcpLink>,

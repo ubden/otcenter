@@ -28,6 +28,10 @@ pub enum JobKind {
     CopyCheck,
     /// Fetches recipes and logs of a panel. Not a backup.
     Data,
+    /// Writes a stored program back into its device.
+    Restore,
+    /// Has a program on another computer make an image of that computer.
+    ComputerImage,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]

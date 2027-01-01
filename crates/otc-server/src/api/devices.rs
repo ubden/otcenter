@@ -22,6 +22,7 @@ use crate::{
     live::Live,
     load, monitor,
     pins::{self, LiveIo},
+    tools,
 };
 
 pub async fn list(State(app): State<App>, _: Viewer) -> ApiResult<Json<Vec<Device>>> {
@@ -40,17 +41,21 @@ pub async fn statuses(State(app): State<App>, _: Viewer) -> ApiResult<Json<Vec<D
     Ok(Json(app.db.run(|c| otc_store::statuses(c)).await?))
 }
 
-fn validate(app: &App, d: &DeviceInput) -> ApiResult<()> {
+async fn validate(app: &App, d: &DeviceInput) -> ApiResult<()> {
     if app.library.find(&d.model_id).is_none() {
         return Err(ApiError::invalid("invalid_model"));
     }
-    let drivers = [d.driver.as_deref(), d.program.as_ref().map(|p| &*p.driver)];
-    if drivers
-        .into_iter()
-        .flatten()
-        .any(|id| otc_drivers::by_id(id).is_none())
-    {
+    // A maker's program only fetches and loads programs, it cannot tell how a device is.
+    let is_known = match (d.driver.as_deref(), d.program.as_ref().map(|p| &*p.driver)) {
+        (Some(id), _) if otc_drivers::by_id(id).is_none() => false,
+        (_, Some(id)) => tools::driver(id).is_some(),
+        _ => true,
+    };
+    if !is_known {
         return Err(ApiError::invalid("invalid_driver"));
+    }
+    if let Some(p) = d.program.as_ref().filter(|p| p.driver == tools::DRIVER_ID) {
+        tools::validate(app, &p.options).await?;
     }
     if let Some(io) = d.options.get(pins::OPTION).filter(|s| !s.trim().is_empty()) {
         pins::parse(io)?;
@@ -63,7 +68,7 @@ pub async fn create(
     Engineer(me): Engineer,
     Json(input): Json<DeviceInput>,
 ) -> ApiResult<Json<Device>> {
-    validate(&app, &input)?;
+    validate(&app, &input).await?;
     let d = app
         .db
         .run(move |c| {
@@ -143,7 +148,7 @@ pub async fn update(
     Path(id): Path<String>,
     Json(input): Json<DeviceInput>,
 ) -> ApiResult<Json<Device>> {
-    validate(&app, &input)?;
+    validate(&app, &input).await?;
     let before = app.connections(&id).await;
     let live = app.clone();
     let d = app

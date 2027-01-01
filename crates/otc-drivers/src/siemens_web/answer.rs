@@ -66,12 +66,14 @@ pub fn refusal(method: &str, code: i64) -> DriverError {
         DENIED => {
             let right = match method {
                 "Plc.CreateBackup" => BACKUP,
+                "Plc.RestoreBackup" => RESTORE,
                 _ => READ,
             };
             DriverError::Protected(format!("the account does not have the right {right}"))
         }
         3 => precondition("the CPU is busy with another request; try again later"),
         4 => precondition("the CPU has no free session or ticket; try again in a few minutes"),
+        5 => DriverError::Protected("the memory card of the CPU is write-protected".into()),
         6 | 105 => precondition(
             "the CPU cannot check this account now; look at its user management and, if it uses \
              one, at the central server for accounts",
@@ -79,7 +81,17 @@ pub fn refusal(method: &str, code: i64) -> DriverError {
         7 => precondition("the other CPU of the redundant system cannot be reached"),
         1000 => precondition("the CPU is already making a backup"),
         1001 => precondition("a backup is being put back into the CPU"),
+        1003 => DriverError::Unsupported(
+            "a restore over this address; use the IPv4 address of an interface of the CPU itself"
+                .into(),
+        ),
+        1004 if method == "Plc.RestoreBackup" => {
+            precondition("the CPU takes a backup back only in STOP")
+        }
         1004 | 1006 => precondition("the CPU makes a backup only in STOP"),
+        1005 => DriverError::Protected(
+            "the CPU does not accept the password of this account for a restore".into(),
+        ),
         1100..=1103 | -32601 => DriverError::Unsupported(format!("{method} on this CPU")),
         _ => DriverError::protocol(format!("{method} failed with code {code}")),
     }
@@ -87,6 +99,7 @@ pub fn refusal(method: &str, code: i64) -> DriverError {
 
 pub const READ: &str = "read_diagnostics";
 pub const BACKUP: &str = "backup_plc";
+pub const RESTORE: &str = "restore_plc";
 
 /// An entry of `Api.Browse` or `Api.GetPermissions`.
 #[derive(Deserialize)]

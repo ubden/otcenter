@@ -67,6 +67,7 @@ pub const BOOT_CHECK: &str = "Application.crc";
 pub const SOURCE: &str = "Archive.prj";
 pub const VERSION: (&str, &str) = ("/sys/OS", "Version.ini");
 pub const APPLICATION: &str = "/usr/App";
+pub const SETTINGS: &str = "/usr/Cfg";
 pub const SYSTEM_LOG: &str = "/usr/Syslog";
 pub const CRASH: &str = "crash*.txt";
 
@@ -95,7 +96,7 @@ pub const SCHNEIDER: Profile = Profile {
             steady: true,
         },
         Folder {
-            path: "/usr/Cfg",
+            path: SETTINGS,
             files: &[
                 ("Machine.cfg", Configuration),
                 ("CodesysLateConf.cfg", Configuration),
@@ -134,6 +135,20 @@ pub const SCHNEIDER: Profile = Profile {
     most_bytes: 128 << 20,
     longest: Duration::from_secs(15 * 60),
 };
+
+/// The files that a restore may replace, in the order in which they are written. The two that
+/// belong together come last, right after each other. The rules of the firewall are no part of
+/// the application and stay as they are.
+pub const WRITABLE: [(&str, &str); 8] = [
+    (SETTINGS, "Machine.cfg"),
+    (SETTINGS, "CodesysLateConf.cfg"),
+    (APPLICATION, "settings.conf"),
+    (APPLICATION, "OpcUASymbolConf.map"),
+    (APPLICATION, "Application.map"),
+    (APPLICATION, SOURCE),
+    (APPLICATION, BOOT),
+    (APPLICATION, BOOT_CHECK),
+];
 
 /// The memory card. The user can name a folder on it.
 pub const OMRON: Profile = Profile {

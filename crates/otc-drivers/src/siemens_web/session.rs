@@ -5,7 +5,6 @@
 
 use std::{
     collections::{BTreeSet, HashMap},
-    future::Future,
     sync::{LazyLock, Mutex, MutexGuard, PoisonError},
     time::Duration,
 };
@@ -46,15 +45,6 @@ pub struct Cpu {
     pub password_expires: bool,
 }
 
-/// Runs the job in a task of its own. A caller who goes away must not leave a session or
-/// an open ticket behind in the CPU.
-pub async fn to_the_end<T: Send + 'static>(
-    job: impl Future<Output = DriverResult<T>> + Send + 'static,
-) -> DriverResult<T> {
-    let done = tokio::spawn(job).await;
-    done.unwrap_or_else(|e| Err(DriverError::Io(e.to_string())))
-}
-
 impl Cpu {
     /// Asks what the CPU offers, which needs no account.
     pub async fn reach(ep: &Endpoint) -> DriverResult<Self> {
@@ -89,6 +79,11 @@ impl Cpu {
         self.token.is_some()
     }
 
+    /// What it offers was asked before this job.
+    pub fn is_from_before(&self) -> bool {
+        self.has_rested
+    }
+
     /// The hardware identifier of the CPU that was called.
     pub fn hwid(&self) -> u16 {
         match self.side {
@@ -96,6 +91,11 @@ impl Cpu {
             Some(_) => REDUNDANT[0],
             None => CPU,
         }
+    }
+
+    /// The CPU asks for it once more before a restore.
+    pub fn password(&self) -> String {
+        self.credentials().map(|c| c.password).unwrap_or_default()
     }
 
     /// Between two attempts. Half a second with the usual time limit.

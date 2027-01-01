@@ -29,7 +29,7 @@ use tokio::{
 };
 use ts_rs::TS;
 
-use crate::{App, error::ApiResult, jobs::Jobs, live::Live, reach::reach};
+use crate::{App, error::ApiResult, live::Live, reach::reach};
 
 /// Everybody who is on a screen or waits for one.
 #[derive(Default)]
@@ -305,7 +305,7 @@ pub async fn serve(app: App, user: User, token: String, device: Device, mut sock
     // Only now that the seat is taken: an update either sees it or is seen here.
     if request.control && app.jobs.is_closed() {
         drop(place);
-        return deny(socket, Jobs::UPDATING).await;
+        return deny(socket, app.jobs.why_closed()).await;
     }
     if !tell(&mut socket, &ScreenMessage::Connecting).await {
         return;

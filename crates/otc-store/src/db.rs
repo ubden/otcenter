@@ -24,6 +24,7 @@ const MIGRATIONS: &[&str] = &[
     include_str!("schema/008_copies.sql"),
     include_str!("schema/009_panel_data.sql"),
     include_str!("schema/010_told.sql"),
+    include_str!("schema/011_tools.sql"),
 ];
 
 /// The database of an installation. Others, such as the one that a restore has fetched, are

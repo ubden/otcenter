@@ -16,15 +16,24 @@ import { useVerdict } from './Ended'
 /** The images of the cards of a device, newest first. */
 export function ImageList({ images, onWrite }: { images: CardImage[]; onWrite: ((i: CardImage) => void) | undefined }) {
   const [noting, setNoting] = useState<CardImage>()
+  const [asking, setAsking] = useState<CardImage>()
   const copied = useCopied(images[0]?.device_id ?? '')
   return (
     <>
       <ul className="divide-y divide-line border-y border-line">
         {images.map((i) => (
-          <Row key={i.id} image={i} second={copied?.(i.id, true)} onWrite={onWrite} onNote={() => setNoting(i)} />
+          <Row
+            key={i.id}
+            image={i}
+            second={copied?.(i.id, true)}
+            onWrite={onWrite}
+            onNote={() => setNoting(i)}
+            onAsk={() => setAsking(i)}
+          />
         ))}
       </ul>
       {noting && <NoteForm image={noting} onClose={() => setNoting(undefined)} />}
+      {asking && <HowBack image={asking} onClose={() => setAsking(undefined)} />}
     </>
   )
 }
@@ -34,11 +43,13 @@ function Row({
   second,
   onWrite,
   onNote,
+  onAsk,
 }: {
   image: CardImage
   second: Second | null | undefined
   onWrite: ((i: CardImage) => void) | undefined
   onNote: () => void
+  onAsk: () => void
 }) {
   const { t, ago, locale } = useI18n()
   const engineer = useCan('engineer')
@@ -63,7 +74,12 @@ function Row({
           {verdict(i)}
         </p>
         <p className="mt-0.5 text-[13px] break-words text-ink-2">
-          {[fileSize(i.size, locale), t(`card_origin_${i.origin}`), i.card, words.content(i.content)]
+          {[
+            fileSize(i.size, locale),
+            i.program ? t('image_by', { program: i.program }) : t(`card_origin_${i.origin}`),
+            i.card,
+            i.kind === 'raw' ? words.content(i.content) : t(`image_kind_${i.kind}`),
+          ]
             .filter(Boolean)
             .join(' · ')}
         </p>
@@ -77,9 +93,15 @@ function Row({
       </div>
       {engineer && (
         <div className="flex items-start gap-1">
-          <Button small disabled={!onWrite || partial} onClick={() => onWrite?.(i)}>
-            {t('card_write')}
-          </Button>
+          {i.kind === 'raw' ? (
+            <Button small disabled={!onWrite || partial} onClick={() => onWrite?.(i)}>
+              {t('card_write')}
+            </Button>
+          ) : (
+            <Button small onClick={onAsk}>
+              {t('image_how')}
+            </Button>
+          )}
           <IconButton label={t(i.note ? 'card_note_edit' : 'add_note')} onClick={onNote}>
             <SquarePen size={16} />
           </IconButton>
@@ -95,6 +117,20 @@ function Row({
         </div>
       )}
     </li>
+  )
+}
+
+/** An image that only its own program can bring back. */
+function HowBack({ image: { kind, card }, onClose }: { image: CardImage; onClose: () => void }) {
+  const { t } = useI18n()
+  return (
+    <Modal title={t('image_how')} onClose={onClose} footer={<Button onClick={onClose}>{t('close')}</Button>}>
+      <div className="flex flex-col gap-4">
+        <p className="font-medium break-words">{card}</p>
+        <p className="max-w-prose">{t(`image_how_${kind as 'wim'}`)}</p>
+        <p className="max-w-prose text-ink-2">{t('image_how_trial')}</p>
+      </div>
+    </Modal>
   )
 }
 

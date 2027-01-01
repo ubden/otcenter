@@ -1,13 +1,16 @@
 //! The backup file of the whole CPU.
 //!
-//! It is made only in STOP, and nobody but a person puts the CPU there. While the ticket of
-//! the backup is open, the CPU refuses to go back to RUN. So whatever happens, the ticket
-//! is closed. That V4.2 also allows a backup in RUN is not used: nothing says what it does
-//! to the cycle time.
+//! It is made in STOP, and nobody but a person puts the CPU there. While the ticket of the
+//! backup is open, the CPU refuses to go back to RUN. So whatever happens, the ticket is
+//! closed. From V4.2 on an S7-1500 also makes it in RUN. Nothing says what that does to the
+//! cycle time, so a person has to allow it first. The schedule makes a backup only in RUN:
+//! in STOP it would keep the CPU there, and nobody would know why.
 
 use std::pin::pin;
 
-use otc_core::{Artifact, ArtifactClass, Capture, DriverError, DriverResult, Progress, Text};
+use otc_core::{
+    Artifact, ArtifactClass, Capture, DriverError, DriverResult, Identity, Progress, Text,
+};
 use serde_json::{Value, json};
 use tokio::{
     sync::oneshot::{Receiver, error::TryRecvError},
@@ -19,22 +22,22 @@ use super::{
     client::{Client, DENIED},
     health::{CARD, MODE, RIGHTS},
     identity,
-    permit::{Call, Errand, is_ticket},
+    permit::{Call, Errand, LARGEST, is_ticket},
     session::Cpu,
+    settings::Terms,
 };
 
-const CREATE: &str = "Plc.CreateBackup";
+pub const CREATE: &str = "Plc.CreateBackup";
 const BROWSE: &str = "Api.BrowseTickets";
-const CLOSE: &str = "Api.CloseTicket";
-const FILE: &str = "cpu.s7pbkp";
-/// It is held in memory. A card with more is one with recipes and logs.
-const LARGEST: u64 = 512 << 20;
-/// The machine stands still all the time, so a download that only trickles is given up.
-const LONGEST: Duration = Duration::from_secs(3600);
+pub const CLOSE: &str = "Api.CloseTicket";
+pub const FILE: &str = "cpu.s7pbkp";
+/// The machine stands still all the time, so a file that only trickles is given up.
+pub const LONGEST: Duration = Duration::from_secs(3600);
 
 /// `caller` ends when nobody waits for the result any more.
 pub async fn read(
     cpu: &mut Cpu,
+    terms: Terms,
     progress: &Progress,
     caller: &mut Receiver<()>,
 ) -> DriverResult<Capture> {
@@ -54,14 +57,25 @@ pub async fn read(
     let identity = identity::read(cpu).await?;
     // Before there is a ticket, because nothing may fail between it and its closing.
     let mut second = cpu.second_client()?;
-    let expected = check(cpu).await?;
+    let terms = Terms {
+        in_run: terms.in_run && makes_it_in_run(cpu, &identity),
+        ..terms
+    };
+    let (expected, standing) = check(cpu, terms).await?;
     if caller.try_recv() == Err(TryRecvError::Closed) {
         return Err(cancelled());
     }
 
     progress.step(0, 100, FILE);
     let ticket = create(cpu).await?;
-    let image = obtain(cpu, &mut second, &ticket, expected, progress, caller).await;
+    let image = match still(cpu, terms, standing).await {
+        Ok(()) => fetch(cpu, &mut second, &ticket, expected, progress, caller).await,
+        Err(error) => Err(error),
+    };
+    let image = match image {
+        Ok(image) => confirm(cpu, &ticket, image).await,
+        Err(error) => Err(error),
+    };
     let is_closed = close(cpu, &ticket).await;
     let image = match image {
         Err(error) if !is_closed => return Err(may_be_locked(&error)),
@@ -72,14 +86,29 @@ pub async fn read(
         identity,
         artifacts: vec![Artifact::new(FILE, ArtifactClass::DeviceImage, image)],
         included: vec![ArtifactClass::DeviceImage],
-        missing: missing(is_closed),
+        missing: missing(is_closed, standing),
         restorable: true,
     })
 }
 
+/// What the CPU does while its backup is made.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Standing {
+    Stop,
+    Run,
+}
+
+/// The manual names S7-1500 from V4.2 on. For the second generation of S7-1200 it is not
+/// clear, so that one stays with STOP.
+fn makes_it_in_run(cpu: &Cpu, identity: &Identity) -> bool {
+    let order = identity.order_code.as_deref().unwrap_or_default();
+    let order: String = order.chars().filter(|c| !c.is_whitespace()).collect();
+    cpu.has("Modules.UpdateFirmware") && order.starts_with("6ES75")
+}
+
 /// Everything that has to be right before the CPU is asked for a backup. Returns the size
-/// of what is on the card, if the CPU tells it.
-async fn check(cpu: &mut Cpu) -> DriverResult<Option<u64>> {
+/// of what is on the card, if the CPU tells it, and the mode it is in.
+async fn check(cpu: &mut Cpu, terms: Terms) -> DriverResult<(Option<u64>, Standing)> {
     let calls = vec![Call::plain(RIGHTS), Call::plain(CARD), Call::plain(MODE)];
     let mut answers = cpu.ask(calls).await?;
     let rights: Vec<Named> = answers.need(RIGHTS)?;
@@ -94,18 +123,36 @@ async fn check(cpu: &mut Cpu) -> DriverResult<Option<u64>> {
             LARGEST >> 20
         )));
     }
-    require_stop(&mut answers)?;
-    Ok(used)
+    let standing = standing(&mut answers, terms)?;
+    Ok((used, standing))
 }
 
 /// The other kinds of STOP are states in which the CPU is busy with itself.
-fn require_stop(answers: &mut Answers) -> DriverResult<()> {
+fn standing(answers: &mut Answers, terms: Terms) -> DriverResult<Standing> {
+    let not = |why: &str| Err(DriverError::Precondition(why.into()));
     match answers.need::<String>(MODE)?.as_str() {
-        "stop" => Ok(()),
-        _ => Err(DriverError::Precondition(
+        "stop" if terms.unattended => not(
+            "the CPU is in STOP, and a backup would keep it there. The schedule makes one when \
+             the CPU is in RUN again",
+        ),
+        "stop" => Ok(Standing::Stop),
+        "run" if terms.in_run => Ok(Standing::Run),
+        _ => not(
             "the CPU is not in STOP. Put it there only if the machine allows it, then start \
-             the backup again; nothing was changed"
-                .into(),
+             the backup again; nothing was changed. An S7-1500 makes a backup in RUN from \
+             V4.2 on, if the settings of the connection allow it",
+        ),
+    }
+}
+
+/// Somebody may have turned the switch just before the ticket was made. A ticket that was
+/// made in STOP keeps the CPU there.
+async fn still(cpu: &mut Cpu, terms: Terms, before: Standing) -> DriverResult<()> {
+    let mut answers = cpu.ask(vec![Call::plain(MODE)]).await?;
+    match standing(&mut answers, terms)? == before {
+        true => Ok(()),
+        false => Err(DriverError::Precondition(
+            "the mode of the CPU changed when the backup began; nothing was read".into(),
         )),
     }
 }
@@ -131,22 +178,6 @@ fn may_be_locked(error: &DriverError) -> DriverError {
         "{error}. The backup is not closed properly: the CPU may refuse to go to RUN for some \
          minutes"
     ))
-}
-
-/// Everything between the ticket and its closing.
-async fn obtain(
-    cpu: &mut Cpu,
-    second: &mut Client,
-    ticket: &str,
-    expected: Option<u64>,
-    progress: &Progress,
-    caller: &mut Receiver<()>,
-) -> DriverResult<Vec<u8>> {
-    // Somebody may have turned the switch just before the ticket was made. From V4.2 on the
-    // CPU then makes its backup in RUN.
-    require_stop(&mut cpu.ask(vec![Call::plain(MODE)]).await?)?;
-    let image = fetch(cpu, second, ticket, expected, progress, caller).await?;
-    confirm(cpu, ticket, image).await
 }
 
 /// Downloads over one connection and looks at the ticket over the other: without a call
@@ -222,7 +253,11 @@ async fn confirm(cpu: &mut Cpu, ticket: &str, image: Vec<u8>) -> DriverResult<Ve
 }
 
 /// `None` while the CPU is too busy to say.
-async fn look(client: &mut Client, ticket: &str, token: &str) -> DriverResult<Option<TicketInfo>> {
+pub async fn look(
+    client: &mut Client,
+    ticket: &str,
+    token: &str,
+) -> DriverResult<Option<TicketInfo>> {
     let calls = vec![Call::with(BROWSE, vec![("id", json!(ticket))])];
     let outcomes = client.call(Errand::Ticket(ticket), calls, token).await?;
     let mut answers = Answers::new([BROWSE].into_iter().zip(outcomes));
@@ -256,7 +291,7 @@ async fn close(cpu: &mut Cpu, ticket: &str) -> bool {
     false
 }
 
-fn missing(is_closed: bool) -> Vec<Text> {
+fn missing(is_closed: bool, standing: Standing) -> Vec<Text> {
     let mut missing = vec![
         Text::new(
             "TIA Portal projesi. Bu dosya düzenlenemez ve STEP 7 ile değil, yalnızca CPU'nun web sunucusuyla geri yüklenir.",
@@ -271,6 +306,12 @@ fn missing(is_closed: bool) -> Vec<Text> {
             "The diagnostic buffer and the clock.",
         ),
     ];
+    if standing == Standing::Run {
+        missing.push(Text::new(
+            "Yedek CPU çalışırken alındı. O sırada değişen kalıcı değerler birbirini tutmayabilir.",
+            "Made while the CPU was running. Retentive values that changed meanwhile may not fit together.",
+        ));
+    }
     if !is_closed {
         missing.insert(
             0,

@@ -9,7 +9,12 @@ import { fileSize } from '../history/words'
 import { follow, paceOf, type Sample, workOf } from './work'
 
 const MB = 1 << 20
-const HEADS = { card_read: 'card_reading', card_write: 'card_writing', card_upload: 'card_uploading' } as const
+const HEADS = {
+  card_read: 'card_reading',
+  card_write: 'card_writing',
+  card_upload: 'card_uploading',
+  computer_image: 'image_making',
+} as const
 const STAGES = ['check_image', 'save_current', 'write', 'verify'] as const
 
 /**
@@ -50,14 +55,36 @@ export function Working({ job, heading }: { job: Job; heading?: boolean }) {
   const begun = job.state !== 'queued'
   const pace = begun ? paceOf(seen.get(key) ?? [], job.total, Date.now()) : undefined
   const writes = job.kind === 'card_write'
-  const leave = !writes
-    ? 'card_leave_read'
-    : !work.touched
-      ? 'card_leave_unwritten'
-      : job.step === 'verify'
-        ? 'card_leave_verify'
-        : 'card_leave_written'
+  const elsewhere = job.kind === 'computer_image'
+  const leave = elsewhere
+    ? 'image_leave'
+    : !writes
+      ? 'card_leave_read'
+      : !work.touched
+        ? 'card_leave_unwritten'
+        : job.step === 'verify'
+          ? 'card_leave_verify'
+          : 'card_leave_written'
   const name = t(writes && job.step ? `card_step_${job.step as 'write'}` : HEADS[job.kind as 'card_read'])
+  // A program on another computer says how far it is in its own words. The file comes afterwards.
+  if (elsewhere && !job.total)
+    return (
+      <div className="flex min-w-0 flex-col gap-4">
+        {heading && (
+          <h2 className="text-[26px] leading-tight font-[620] tracking-[-0.022em] [font-stretch:112%]">
+            {t('image_making')}
+          </h2>
+        )}
+        <div role="status">
+          <p className="font-medium">{work.program}</p>
+          <p className={cx('mt-1 min-h-6 break-words text-ink-2', job.step && 'font-mono text-[13px]')}>
+            {job.step || t(begun ? 'image_preparing' : 'image_waiting')}
+          </p>
+        </div>
+        <p className="max-w-prose text-ink-2">{t(leave)}</p>
+        {engineer && <Stop job={job} />}
+      </div>
+    )
   return (
     <div className="flex min-w-0 flex-col gap-4">
       {heading && (
@@ -112,7 +139,13 @@ function Stop({ job }: { job: Job }) {
       ) : (
         <>
           <p className="mr-2" role="alert">
-            {t(job.kind === 'card_write' ? 'card_stop_write_q' : 'card_stop_copy_q')}
+            {t(
+              job.kind === 'card_write'
+                ? 'card_stop_write_q'
+                : job.kind === 'computer_image'
+                  ? 'image_stop_q'
+                  : 'card_stop_copy_q',
+            )}
           </p>
           <Button autoFocus onClick={() => setAsking(false)}>
             {t('card_go_on')}

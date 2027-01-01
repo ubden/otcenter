@@ -42,6 +42,8 @@ pub enum Function {
     Fingerprint,
     ProgramRead,
     ProgramWrite,
+    /// A stored backup goes back into the device.
+    Restore,
     Image,
     Screen,
     /// Live state of inputs and outputs.

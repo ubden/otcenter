@@ -3,6 +3,7 @@ import { ApiError } from '../../api/client'
 import type { Capability, Claim, Device, DeviceStatus, DriverInfo, OptionSpec } from '../../api/types'
 import {
   applies,
+  inDevice,
   lenderOf,
   otherWays,
   portOutOf,
@@ -26,10 +27,35 @@ const spec = (key: string, more: Partial<OptionSpec> = {}): OptionSpec => ({
   ask: 'text',
   only_with: null,
   permits: null,
+  in_run: null,
   ...more,
 })
 const pin = spec('tls_sha256', { only_with: ['tls', 'on'] })
 const broker = [spec('device'), spec('tls', { default: 'off', ask: 'switch' }), pin]
+
+describe('what a protocol takes in the device', () => {
+  const said = (en: string) => ({ tr: en, en })
+  const web = { name: 'SIMATIC Web API', port: 443, note: said('Set up the web server.') }
+  const modbus = { name: 'Modbus TCP', port: 502, note: text }
+  const umas = { name: 'UMAS', port: 502, note: said('Function 0x5A.') }
+
+  it('is told for the driver that speaks it', () => {
+    const family = { protocols: [{ name: 'S7', port: 102, note: said('No.') }, web] }
+    expect(inDevice(family, { name: 'Siemens Web API', default_port: 443 }, null)?.note).toBe(web.note)
+    expect(inDevice(family, { name: 'Ping', default_port: 0 }, null)).toBeUndefined()
+  })
+  it('goes by the port of the device where that is another one', () => {
+    const logo = { protocols: [{ ...modbus, port: 510, note: said('In the wizard.') }] }
+    expect(inDevice(logo, { name: 'Modbus TCP', default_port: 502 }, 510)?.note.en).toBe('In the wizard.')
+    expect(inDevice(logo, { name: 'Modbus TCP', default_port: 502 }, null)).toBeUndefined()
+  })
+  it('is not taken from another protocol on the same port', () => {
+    const family = { protocols: [umas, modbus] }
+    expect(inDevice(family, { name: 'Modbus TCP', default_port: 502 }, null)).toBeUndefined()
+    expect(inDevice(family, { name: 'UMAS (M340)', default_port: 502 }, null)?.name).toBe('UMAS')
+    expect(inDevice(family, { name: 'Something else', default_port: 502 }, null)).toBeUndefined()
+  })
+})
 
 describe('options that depend on another one', () => {
   it('appear with it, also when its value is only the default', () => {

@@ -13,6 +13,7 @@ use super::{
     },
     client::DENIED,
     permit::{Call, MOST_ENTRIES},
+    restore,
     session::Cpu,
 };
 use crate::boards::text::{clean, finding, metric};
@@ -55,6 +56,15 @@ const TOO_MUCH: [&str; 5] = [
 ];
 
 pub async fn read(cpu: &mut Cpu) -> DriverResult<HealthReport> {
+    if restore::is_open(cpu) {
+        let found = vec![finding(
+            Severity::Fault,
+            "restore_open",
+            "CPU'da program yok: yarım kalan bir geri yükleme bekliyor. Geri yüklemeyi yeniden başlatın ya da programı TIA Portal'dan yükleyin.",
+            "The CPU has no program: a restore was cut off and waits. Start the restore again, or load the program with TIA Portal.",
+        )];
+        return Ok(HealthReport::assess(RunMode::Unknown, found, vec![]));
+    }
     // S7-1500 V2.8 and the first S7-1200 only show that they are there.
     if !cpu.has(MODE) {
         return Ok(HealthReport {

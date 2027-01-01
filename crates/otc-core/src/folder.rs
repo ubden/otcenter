@@ -75,6 +75,12 @@ pub fn matches(patterns: &str, name: &str) -> bool {
 
 /// Lists the files of a folder, or the one file `root` names. Links are not followed.
 pub fn scan(root: &Path, patterns: &str) -> io::Result<Vec<Found>> {
+    scan_up_to(root, patterns, MAX_TOTAL)
+}
+
+/// Like [`scan`], with another limit for all files together: the image of a disk is larger than
+/// any project.
+pub fn scan_up_to(root: &Path, patterns: &str, most: u64) -> io::Result<Vec<Found>> {
     let meta = fs::metadata(root)?;
     let mut found = vec![];
     if meta.is_file() {
@@ -84,8 +90,11 @@ pub fn scan(root: &Path, patterns: &str) -> io::Result<Vec<Found>> {
     }
     walk(root, "", patterns, 0, &mut found)?;
     found.sort_by(|a, b| a.path.cmp(&b.path));
-    if found.iter().map(|f| f.size).sum::<u64>() > MAX_TOTAL {
-        return Err(io::Error::other("the folder holds more than 20 GB"));
+    if found.iter().map(|f| f.size).sum::<u64>() > most {
+        return Err(io::Error::other(format!(
+            "the folder holds more than {} GB",
+            most >> 30
+        )));
     }
     Ok(found)
 }
@@ -190,10 +199,17 @@ impl Settling {
                     - newest;
                 let rested =
                     before.is_none() && self.taken.is_none() && age >= quiet.as_millis() as i64;
-                self.last = Some((files.to_vec(), now));
+                // Whoever cannot take it at once finds it ready the next time, too.
+                let since = now.checked_sub(quiet).filter(|_| rested).unwrap_or(now);
+                self.last = Some((files.to_vec(), since));
                 if rested { Rest::Ready } else { Rest::Moving }
             }
         }
+    }
+
+    /// Whether these very files are stored already.
+    pub fn is_taken(&self, files: &[Found]) -> bool {
+        self.taken.as_deref() == Some(files)
     }
 
     /// The files in this state are stored.
@@ -235,6 +251,7 @@ mod tests {
         let names: Vec<_> = list.iter().map(|f| f.path.as_str()).collect();
         assert_eq!(names, ["Hat.ap19", "System/PEData/x.plf"]);
         assert_eq!(fs::read(locate(&dir, &list[1])).unwrap(), b"12345");
+        assert!(scan_up_to(&dir, "", 9).is_err() && scan_up_to(&dir, "", 10).is_ok());
         let one = scan(&dir.join("Hat.ap19"), "").unwrap();
         assert_eq!(
             (one.len(), one[0].path.as_str(), one[0].size),
@@ -264,6 +281,7 @@ mod tests {
 
         let mut s = Settling::default();
         assert_eq!(s.observe(&file(1, 0), at(0), quiet), Rest::Ready);
+        assert_eq!(s.observe(&file(1, 0), at(1), quiet), Rest::Ready);
         s.taken(file(1, 0));
         assert_eq!(s.observe(&file(1, 0), at(10), quiet), Rest::Unchanged);
         assert_eq!(s.observe(&file(2, now_ms), at(20), quiet), Rest::Moving);

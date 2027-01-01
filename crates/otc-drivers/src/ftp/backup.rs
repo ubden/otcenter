@@ -12,7 +12,7 @@ use super::{
     identity::identity,
     listing::{Entry, Kind},
     place::{class_of, join},
-    profile::{APPLICATION, BOOT_CHECK, Brand, Profile, SOURCE, VERSION, fits},
+    profile::{APPLICATION, BOOT, BOOT_CHECK, Brand, Profile, SOURCE, VERSION, fits},
     reply::Reply,
 };
 use crate::boards::{some_of, text::clean};
@@ -330,14 +330,16 @@ pub async fn read(c: &mut FtpClient, progress: &Progress) -> DriverResult<Captur
         &c.greeting.text,
         version.map(|a| a.bytes.as_slice()),
     );
+    // The guide of the M241 describes loading these two over FTP. Of the others, nobody has shown
+    // yet that a device can be brought back from the files.
+    let restorable = profile.brand == Brand::Schneider && holds(BOOT) && holds(BOOT_CHECK);
     let included: BTreeSet<_> = artifacts.iter().map(|a| a.class).collect();
     Ok(Capture {
         identity,
         artifacts,
         included: included.into_iter().collect(),
         missing,
-        // Nobody has shown yet that a device can be brought back from these files.
-        restorable: false,
+        restorable,
     })
 }
 

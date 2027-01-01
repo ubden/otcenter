@@ -69,6 +69,11 @@ const loadState = async () => {
   return state
 }
 export const useAppState = () => useQuery({ queryKey: ['state'], queryFn: loadState, staleTime: 0 })
+/** The server runs on Linux or on a Mac, as its folder for backups shows. */
+export const useIsUnix = () => {
+  const state = useAppState().data
+  return !!(state?.storage ?? state?.suggested_storage)?.startsWith('/')
+}
 export const useAreas = () => useQuery({ queryKey: ['areas'], queryFn: load<Area[]>('/areas') })
 export const useDevices = () => useQuery({ queryKey: ['devices'], queryFn: load<Device[]>('/devices') })
 export const usePlacements = () => useQuery({ queryKey: ['placements'], queryFn: load<Placement[]>('/placements') })

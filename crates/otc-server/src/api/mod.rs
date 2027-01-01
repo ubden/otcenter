@@ -9,6 +9,7 @@ mod brokers;
 mod cards;
 mod copies;
 mod devices;
+mod discovery;
 mod events;
 mod history;
 mod load;
@@ -16,6 +17,7 @@ mod panel_data;
 mod screens;
 mod setup;
 mod update;
+mod writeback;
 
 use std::collections::BTreeMap;
 
@@ -27,7 +29,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{delete, get, patch, post, put},
 };
-use otc_core::DriverInfo;
+use otc_core::{Driver, DriverInfo};
 
 use crate::{
     App,
@@ -74,6 +76,8 @@ pub fn router(app: App) -> Router {
         .route("/devices", get(devices::list).post(devices::create))
         .route("/devices/test", post(devices::test))
         .route("/brokers/search", post(brokers::search))
+        .route("/discovery", post(discovery::search))
+        .route("/discovery/networks", get(discovery::networks))
         .route(
             "/devices/{id}",
             get(devices::one)
@@ -120,6 +124,10 @@ pub fn router(app: App) -> Router {
             get(cards::images).post(cards::upload),
         )
         .route("/devices/{id}/card-images/copy", post(cards::copy))
+        .route(
+            "/devices/{id}/card-images/computer",
+            post(cards::of_computer),
+        )
         .route("/card-images/{id}", patch(cards::update))
         .route("/card-images/{id}/file", get(cards::file))
         .route("/card-images/{id}/write", post(cards::write))
@@ -160,6 +168,16 @@ pub fn router(app: App) -> Router {
         .route("/bridges", get(bridges::list).post(bridges::create))
         .route("/bridges/{id}", delete(bridges::remove))
         .route("/bridge/work", get(bridges::work))
+        .route(
+            "/versions/{id}/restore",
+            get(writeback::look).post(writeback::start),
+        )
+        .route("/bridge/tools", put(bridges::offer))
+        .route("/bridge/runs/{id}/step", post(bridges::step))
+        .route("/bridge/runs/{id}/missing", post(bridges::missing_of_run))
+        .route("/bridge/runs/{id}/files/{sha256}", get(bridges::run_file))
+        .route("/bridge/runs/{id}/image", put(bridges::run_image))
+        .route("/bridge/runs/{id}/end", post(bridges::end))
         .route("/bridge/watches/{id}/state", post(bridges::state))
         .route("/bridge/watches/{id}/missing", post(bridges::missing))
         .route("/bridge/watches/{id}/version", post(bridges::version))
@@ -213,7 +231,10 @@ async fn library(State(app): State<App>, _: Viewer, headers: HeaderMap) -> Respo
 }
 
 async fn drivers(_: Viewer) -> Json<Vec<DriverInfo>> {
-    Json(otc_drivers::all().iter().map(|d| d.info()).collect())
+    let own = otc_drivers::all();
+    let all = own.iter().map(|d| d.info());
+    // It only fetches and loads programs, so it is never the first way to a device.
+    Json(all.chain([crate::tools::ToolDriver.info()]).collect())
 }
 
 /// Names of the file formats by their id.

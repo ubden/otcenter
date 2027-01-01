@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { api } from '../../api/client'
-import { useChange } from '../../api/queries'
+import { useChange, useIsUnix } from '../../api/queries'
 import { useI18n } from '../../i18n'
 import { Button, Confirm, CopyButton } from '../../ui/base'
 import { useMarkUnsaved } from './draft'
 
 export function Recovery() {
   const { t } = useI18n()
+  const unix = useIsUnix()
   const [code, setCode] = useState<string>()
   // The code is shown once, so leaving the page before it is written down would lose it.
   useMarkUnsaved('kurtarma', !!code)
@@ -20,7 +21,7 @@ export function Recovery() {
         </div>
         <div>
           <dt>{t('recovery_how_h')}</dt>
-          <dd>{t('recovery_how_p')}</dd>
+          <dd>{t(unix ? 'recovery_how_unix' : 'recovery_how_p')}</dd>
         </div>
       </dl>
     </div>

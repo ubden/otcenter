@@ -14,5 +14,7 @@ mod hostile;
 mod identity;
 #[path = "siemens_web/plant.rs"]
 mod plant;
+#[path = "siemens_web/restore.rs"]
+mod restore;
 #[path = "siemens_web/sign_in.rs"]
 mod sign_in;

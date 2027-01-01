@@ -1,4 +1,4 @@
-import { FileUp, HardDriveDownload } from 'lucide-react'
+import { FileUp, HardDriveDownload, MonitorDown } from 'lucide-react'
 import { type ReactNode, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useCardImages } from '../../../api/cards'
@@ -15,35 +15,37 @@ import { useCardWords } from './ChooseCard'
 import { CopyCard } from './CopyCard'
 import { Failed, useVerdict } from './Ended'
 import { ImageList } from './ImageList'
+import { MakeImage } from './MakeImage'
 import { Bound, type Subject } from './Steps'
 import { Working } from './Working'
 import { WriteCard } from './WriteCard'
-import { cardWork, factsOf, slotOf, workOf } from './work'
+import { cardWork, factsOf, isComputer, isDelivery, slotOf, workOf } from './work'
 
-/** Whether this device has anything to do with memory cards. */
+/** Whether there is a card or a disk of this device to copy. */
 export function useHasCards(device: Device | undefined, entry: Entry | undefined) {
-  const slot = slotOf(entry)
-  const images = useCardImages(device?.id ?? '', !!device && !slot).data?.images.length
-  return !!slot || !!images
+  const has = !!slotOf(entry) || isComputer(entry)
+  const images = useCardImages(device?.id ?? '', !!device && !has).data?.images.length
+  return has || !!images
 }
 
-/** Images of the memory card of a device: what there is, what is being done, and how to do it. */
+/** Images of the memory card or the disk of a device: what there is, what is being done, and how to do it. */
 export function CardsTab({ device, entry }: { device: Device; entry: Entry | undefined }) {
   const { t } = useI18n()
   const engineer = useCan('engineer')
   const { data, error, refetch } = useCardImages(device.id)
   const { running, elsewhere, trouble } = cardWork(useJobs().data, device.id)
-  const [open, setOpen] = useState<'copy' | 'add' | CardImage>()
+  const [open, setOpen] = useState<'copy' | 'add' | 'make' | CardImage>()
   const top = useRef<HTMLElement>(null)
   if (!data) return error ? <ErrorNote error={error} onRetry={() => refetch()} /> : <Loading className="px-0 sm:px-0" />
 
   const { images, usual } = data
-  const kind = slotOf(entry) ?? 'sd'
+  const computer = isComputer(entry)
+  const kind = computer ? 'disk' : (slotOf(entry) ?? 'sd')
   const subject: Subject = { device, entry, kind, usual }
   const { last } = factsOf(images)
   // The reader of this computer works for one card at a time; files can be added meanwhile.
   const closed = !!entry && isFailsafe(entry)
-  const free = !elsewhere && (!running || running.kind === 'card_upload')
+  const free = !elsewhere && (!running || isDelivery(running))
   const close = () => {
     setOpen(undefined)
     // The button that opened the dialog may be gone or disabled by now.
@@ -83,6 +85,11 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
                       {t('card_copy_again')}
                     </Button>
                   )}
+                  {engineer && trouble.kind === 'computer_image' && (
+                    <Button small onClick={() => setOpen('make')}>
+                      {t('image_make_again')}
+                    </Button>
+                  )}
                 </Failed>
               )
             )}
@@ -92,18 +99,26 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
               !running && (
                 <div>
                   <h2 className="text-[26px] leading-tight font-[620] tracking-[-0.022em] [font-stretch:112%]">
-                    {t('card_none')}
+                    {t(computer ? 'image_none' : 'card_none')}
                   </h2>
-                  <p className="mt-1 max-w-prose text-ink-2">{t(engineer ? 'card_none_p' : 'card_none_viewer_p')}</p>
+                  <p className="mt-1 max-w-prose text-ink-2">
+                    {t(!engineer ? 'card_none_viewer_p' : computer ? 'image_none_p' : 'card_none_p')}
+                  </p>
                 </div>
               )
             )}
             {engineer ? (
               !running && (
                 <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" disabled={!free} onClick={() => setOpen('copy')}>
+                  {computer && (
+                    <Button variant="primary" onClick={() => setOpen('make')}>
+                      <MonitorDown size={16} />
+                      {t('image_make')}
+                    </Button>
+                  )}
+                  <Button variant={computer ? undefined : 'primary'} disabled={!free} onClick={() => setOpen('copy')}>
                     <HardDriveDownload size={16} />
-                    {t('card_copy')}
+                    {t(computer ? 'image_copy_disk' : 'card_copy')}
                   </Button>
                   <Button onClick={() => setOpen('add')}>
                     <FileUp size={16} />
@@ -141,6 +156,7 @@ export function CardsTab({ device, entry }: { device: Device; entry: Entry | und
         </Aside>
       </aside>
       {open === 'copy' && <CopyCard subject={subject} onClose={close} onAdd={() => setOpen('add')} />}
+      {open === 'make' && <MakeImage device={device} onClose={close} />}
       {open === 'add' && <AddImage device={device} onClose={close} />}
       {typeof open === 'object' && <WriteCard subject={subject} image={open} onClose={close} />}
     </div>

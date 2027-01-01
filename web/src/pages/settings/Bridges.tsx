@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../../api/client'
 import { useBridges, useChange, useNetwork, useWatches } from '../../api/queries'
-import type { Bridge, NewBridge } from '../../api/types'
+import type { Bridge, NewBridge, Purpose } from '../../api/types'
 import { useI18n } from '../../i18n'
 import { useTypedText } from '../../ui/address'
-import { Button, Confirm, CopyButton, cx, ErrorNote, Field, Input, Modal, SearchInput } from '../../ui/base'
+import { Button, Confirm, CopyButton, cx, ErrorNote, Field, Input, Modal, SearchInput, Segmented } from '../../ui/base'
 import { Mark } from '../../ui/device'
 import { StageSurface } from '../../ui/stage'
 import { Way } from '../copies/Way'
@@ -134,6 +134,7 @@ function AddButton({ first, onAdd }: { first: boolean; onAdd: () => void }) {
 
 function Row({ bridge: b, at, onRemove }: { bridge: Bridge; at: number; onRemove: () => void }) {
   const { t, ago } = useI18n()
+  const [telling, setTelling] = useState(false)
   const folders = useWatches().data?.filter((w) => w.bridge_id === b.id)
   const silent = isSilent(b, at)
   return (
@@ -149,11 +150,85 @@ function Row({ bridge: b, at, onRemove }: { bridge: Bridge; at: number; onRemove
         {!!folders?.length && (
           <p className="mt-0.5 font-mono text-xs break-all text-ink-3">{folders.map((w) => w.path).join(', ')}</p>
         )}
+        {b.tools.length > 0 && (
+          <ul className="mt-1.5 flex flex-wrap gap-1.5" aria-label={t('bridge_tools')}>
+            {b.tools.map((x) => (
+              <li key={x.name} className="rounded-md bg-raised px-2 py-0.5 text-[13px]">
+                {x.name} <span className="text-ink-3">{t(`tool_is_${x.purpose}`)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
+      <Button small variant="quiet" aria-label={`${t('bridge_tool_add')}: ${b.name}`} onClick={() => setTelling(true)}>
+        {t('bridge_tool_add')}
+      </Button>
       <Button small variant="quiet" aria-label={`${t('remove')}: ${b.name}`} onClick={onRemove}>
         {t('remove')}
       </Button>
+      {telling && <AddTool bridge={b} onClose={() => setTelling(false)} />}
     </li>
+  )
+}
+
+const PURPOSES: Purpose[] = ['read', 'write', 'export', 'image']
+/** What an owner may want in the arguments. PowerShell takes braces for its own, so they stand in quotes. */
+const PLACES = {
+  read: ['folder', 'address', 'name', 'extra'],
+  write: ['folder', 'address', 'name', 'extra'],
+  export: ['folder', 'project'],
+  image: ['folder', 'name'],
+} as const satisfies Record<Purpose, unknown>
+
+/** Only the owner of the computer decides what may be started there, so this only says how it is done. */
+function AddTool({ bridge, onClose }: { bridge: Bridge; onClose: () => void }) {
+  const { t } = useI18n()
+  const [purpose, setPurpose] = useState<Purpose>('read')
+  const tools = `C:\\${t('tool_folder')}`
+  const rest =
+    purpose === 'image'
+      ? `--folder "D:\\${t('tool_images')}" -- "${tools}\\wimlib-imagex.exe" capture C:\\ "{folder}\\{name}.wim" --snapshot --check`
+      : `--minutes 30 -- "${tools}\\${purpose}.exe" "{${purpose === 'export' ? 'project' : 'address'}}" "{folder}"`
+  const command = `otcenter-bridge tool add "${t(`tool_name_${purpose}`)}" --for ${purpose} ${rest}`
+  return (
+    <Modal
+      wide
+      title={t('bridge_tool_h', { name: bridge.name })}
+      onClose={onClose}
+      footer={<Button onClick={onClose}>{t('close')}</Button>}
+    >
+      <div className="flex flex-col gap-4">
+        <p className="max-w-prose text-ink-2">{t('bridge_tool_p')}</p>
+        <Segmented
+          label={t('bridge_tool_for')}
+          value={purpose}
+          onChange={setPurpose}
+          options={PURPOSES.map((value) => ({ value, label: t(`tool_for_${value}`) }))}
+        />
+        <div className="flex flex-col items-start gap-3">
+          <h3 className="font-semibold">{t('bridge_code_h')}</h3>
+          <pre className="w-full rounded-xl bg-raised p-4 font-mono text-[12.5px] break-all whitespace-pre-wrap">
+            {command}
+          </pre>
+          <CopyButton text={command} />
+        </div>
+        <dl className="grid gap-x-5 gap-y-1.5 text-[13px] sm:grid-cols-[auto_minmax(0,1fr)]">
+          {PLACES[purpose].map((key) => (
+            <div key={key} className="contents">
+              <dt className="font-mono">{`{${key}}`}</dt>
+              <dd className="text-ink-2">{t(key === 'folder' ? `tool_folder_${purpose}` : `tool_place_${key}`)}</dd>
+            </div>
+          ))}
+          {(purpose === 'read' || purpose === 'write') && (
+            <div className="contents">
+              <dt className="font-mono">OTC_USER, OTC_PASSWORD</dt>
+              <dd className="text-ink-2">{t('tool_place_password')}</dd>
+            </div>
+          )}
+        </dl>
+        <p className="max-w-prose text-[13px] text-ink-2">{t(purpose === 'image' ? 'tool_image_p' : 'tool_codes')}</p>
+      </div>
+    </Modal>
   )
 }
 

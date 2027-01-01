@@ -129,6 +129,11 @@ impl Place for Folder {
             options.share_mode(FILE_SHARE_READ);
         }
         let mut file = patiently(|| options.open(&path))?;
+        // Some shares know no locks; there it stays without.
+        #[cfg(unix)]
+        if let Err(fs::TryLockError::WouldBlock) = file.try_lock() {
+            return Err(io::ErrorKind::ResourceBusy.into());
+        }
         file.set_len(keep)?;
         file.seek(SeekFrom::Start(keep))?;
         Ok(Box::new(file))

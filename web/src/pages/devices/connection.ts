@@ -51,6 +51,21 @@ export function otherWays(
   return ways.filter(({ settings: { driver } }) => driver && driver !== chosen)
 }
 
+/**
+ * What the documents say about the protocol a driver speaks: which part or setting of the device it takes. Two
+ * protocols can share a port; then only the one the driver is named after is meant.
+ */
+export function inDevice(
+  family: Pick<Family, 'protocols'>,
+  driver: Pick<DriverInfo, 'name' | 'default_port'>,
+  port: number | null,
+): { name: string; note: Text } | undefined {
+  const spoken = family.protocols.filter((p) => p.port && p.port === (port ?? driver.default_port))
+  const named = spoken.filter((p) => driver.name.toLowerCase().includes(p.name.toLowerCase()))
+  const [one, ...more] = named.length ? named : spoken
+  return one?.note.en && !more.length ? { name: one.name, note: one.note } : undefined
+}
+
 /** Whether a driver gets the program out of a device without the software of the vendor. */
 export const readsProgram = (d: DriverInfo | undefined) =>
   !!d?.capabilities.some((c) => c.function === 'program_read' && c.access === 'automatic')

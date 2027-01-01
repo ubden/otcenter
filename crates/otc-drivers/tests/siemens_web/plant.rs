@@ -35,14 +35,25 @@ pub enum Trouble {
     Slow(Duration),
     /// The connection breaks after the first part.
     Cut,
+    /// So many uploads get lost on their way to the CPU.
+    LostUploads(u32),
+    /// So many uploads break off in the middle.
+    BrokenUploads(u32),
+    /// The next upload breaks off, but the head of the file was enough for the CPU.
+    HeadOnly,
+    /// With the next upload the network goes away, and it does not come back by itself.
+    GoneWithUpload,
+    Gone,
 }
 
+#[derive(Clone)]
 pub struct Line {
-    pub sim: Sim<WebCpu>,
+    pub sim: Arc<Sim<WebCpu>>,
     pub ep: Endpoint,
     pub sha256: String,
     connections: Arc<AtomicU32>,
     trouble: Arc<Mutex<Trouble>>,
+    acceptor: Arc<Mutex<TlsAcceptor>>,
 }
 
 impl Deref for Line {
@@ -63,6 +74,13 @@ impl Line {
         *self.trouble.lock().unwrap() = trouble;
     }
 
+    /// From now on the web server shows another certificate, whose SHA-256 this gives.
+    pub fn renew_certificate(&self) -> String {
+        let (acceptor, sha256) = certificate();
+        *self.acceptor.lock().unwrap() = acceptor;
+        sha256
+    }
+
     pub fn change(&self, change: impl FnOnce(&mut MutexGuard<State>)) {
         change(&mut self.state());
     }
@@ -81,21 +99,27 @@ pub fn cpu(family: Family, version: u8) -> State {
 
 pub async fn start(state: State) -> Line {
     let sim = Sim::tcp(([127, 0, 0, 1], 0), WebCpu::new(state));
-    let sim = sim.await.unwrap();
+    let sim = Arc::new(sim.await.unwrap());
     let connections = Arc::new(AtomicU32::new(0));
     let trouble = Arc::new(Mutex::new(Trouble::None));
     let (acceptor, sha256) = certificate();
+    let acceptor = Arc::new(Mutex::new(acceptor));
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let port = listener.local_addr().unwrap().port();
-    let (cpu, count, kind) = (sim.addr, connections.clone(), trouble.clone());
+    let (cpu, count, kind) = (sim.clone(), connections.clone(), trouble.clone());
+    let current = acceptor.clone();
     tokio::spawn(async move {
         loop {
             let (outer, _) = listener.accept().await.unwrap();
             count.fetch_add(1, Ordering::Relaxed);
-            let (acceptor, kind) = (acceptor.clone(), kind.clone());
+            let acceptor = current.lock().unwrap().clone();
+            let (cpu, kind) = (cpu.clone(), kind.clone());
+            if is_gone(&kind) {
+                continue;
+            }
             tokio::spawn(async move {
                 if let Ok(outer) = acceptor.accept(outer).await {
-                    carry(outer, TcpStream::connect(cpu).await.unwrap(), &kind).await;
+                    carry(outer, &cpu, &kind).await;
                 }
             });
         }
@@ -109,6 +133,7 @@ pub async fn start(state: State) -> Line {
         sha256,
         connections,
         trouble,
+        acceptor,
     }
 }
 
@@ -127,7 +152,8 @@ fn certificate() -> (TlsAcceptor, String) {
     (TlsAcceptor::from(Arc::new(config)), sha256_hex(cert.der()))
 }
 
-async fn carry(mut outer: TlsStream<TcpStream>, mut cpu: TcpStream, trouble: &Mutex<Trouble>) {
+async fn carry(mut outer: TlsStream<TcpStream>, sim: &Sim<WebCpu>, trouble: &Mutex<Trouble>) {
+    let mut cpu = TcpStream::connect(sim.addr).await.unwrap();
     let (mut up, mut down) = (vec![0; 8192], vec![0; 8192]);
     let has = |bytes: &[u8], word: &str| bytes.windows(word.len()).any(|w| w == word.as_bytes());
     let mut is_backup = false;
@@ -135,6 +161,10 @@ async fn carry(mut outer: TlsStream<TcpStream>, mut cpu: TcpStream, trouble: &Mu
         tokio::select! {
             n = outer.read(&mut up) => match n {
                 Ok(n) if n > 0 => {
+                    let is_upload = has(&up[..n], "POST /api/ticket");
+                    if is_gone(trouble) || is_upload && breaks_off(sim, trouble) {
+                        return;
+                    }
                     let trouble = *trouble.lock().unwrap();
                     if let Trouble::Late(time) = trouble && has(&up[..n], "Plc.CreateBackup") {
                         tokio::time::sleep(time).await;
@@ -163,6 +193,27 @@ async fn carry(mut outer: TlsStream<TcpStream>, mut cpu: TcpStream, trouble: &Mu
             },
         }
     }
+}
+
+fn is_gone(trouble: &Mutex<Trouble>) -> bool {
+    matches!(*trouble.lock().unwrap(), Trouble::Gone)
+}
+
+/// Whether this upload gets lost, and what the CPU has seen of it.
+fn breaks_off(sim: &Sim<WebCpu>, trouble: &Mutex<Trouble>) -> bool {
+    let mut trouble = trouble.lock().unwrap();
+    let (next, part) = match *trouble {
+        Trouble::LostUploads(n @ 1..) => (Trouble::LostUploads(n - 1), None),
+        Trouble::BrokenUploads(n @ 1..) => (Trouble::BrokenUploads(n - 1), Some(false)),
+        Trouble::HeadOnly => (Trouble::None, Some(true)),
+        Trouble::GoneWithUpload => (Trouble::Gone, None),
+        _ => return false,
+    };
+    *trouble = next;
+    if let Some(is_enough) = part {
+        sim.device.state().receive_part(is_enough);
+    }
+    true
 }
 
 pub fn with_account(ep: &Endpoint, user: &str, password: &str) -> Endpoint {

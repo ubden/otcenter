@@ -165,6 +165,27 @@ impl Driver for XgtDriver {
         }
     }
 
+    /// Works without a chosen family too: any answer carries the code of the CPU, and most
+    /// codes belong to one family only.
+    async fn greet(&self, ep: &Endpoint) -> DriverResult<Greeting> {
+        if Family::of(ep).is_ok() {
+            return self.identify(ep).await.map(Into::into);
+        }
+        let ep = ep.clone().with_option("family", "xgb");
+        let Answer { cpu, .. } = XgtClient::connect(&ep).await?.flags(0, 1).await?;
+        let family = Family::told_by(cpu.code);
+        let family = family.map(|f| ("family".to_owned(), f.to_owned()));
+        Ok(Greeting {
+            identity: Identity {
+                vendor: Some("LS ELECTRIC".into()),
+                extra: [("cpu_info".into(), format!("{:02X}", cpu.code))].into(),
+                ..Identity::default()
+            },
+            options: family.into_iter().collect(),
+            ..Greeting::default()
+        })
+    }
+
     async fn identify(&self, ep: &Endpoint) -> DriverResult<Identity> {
         let mut c = XgtClient::connect(ep).await?;
         let family = c.family();

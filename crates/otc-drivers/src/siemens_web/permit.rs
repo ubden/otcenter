@@ -7,7 +7,8 @@
 
 use std::fmt;
 
-use otc_core::{DriverError, DriverResult};
+use bytes::Bytes;
+use otc_core::{DriverError, DriverResult, MaintenancePermit};
 use serde::{Serialize, Serializer};
 use serde_json::{Value, json};
 
@@ -20,6 +21,8 @@ pub const CPU: u16 = 49;
 pub const REDUNDANT: [u16; 2] = [65149, 65349];
 
 pub const MOST_ENTRIES: u64 = 50;
+/// The file of a backup is held in memory. A card with more is one with recipes and logs.
+pub const LARGEST: u64 = 512 << 20;
 const MOST_CALLS: usize = 10;
 /// What a CPU up to V3.0 takes.
 const MOST_BYTES: usize = 64 * 1024;
@@ -41,9 +44,21 @@ pub struct Request {
 pub enum Content {
     Calls(Vec<Call>),
     Ticket(String),
+    /// The file of a backup on its way back, and its ticket.
+    File(String, Bytes),
 }
 
-/// What the driver is doing. Only a backup job may do more than look.
+/// Lets a restore begin, and exists only where its workflow has given the permit.
+#[derive(PartialEq, Eq)]
+pub struct Right(());
+
+impl Right {
+    pub fn of(_: &MaintenancePermit) -> Self {
+        Self(())
+    }
+}
+
+/// What the driver is doing. Only a backup or a restore may do more than look.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Errand<'t> {
     Watch,
@@ -51,6 +66,10 @@ pub enum Errand<'t> {
     Backup,
     /// Follows, fetches and closes the ticket that this job got, and no other one.
     Ticket(&'t str),
+    /// Asks for the ticket of a restore.
+    Restore(&'t Right),
+    /// Sends the file of a restore to the ticket that this job got.
+    Upload(&'t Right, &'t str),
 }
 
 impl Call {
@@ -92,6 +111,14 @@ impl Request {
             content: Content::Ticket(ticket.into()),
         }
     }
+
+    pub fn upload(ticket: &str, file: Bytes) -> Self {
+        Self {
+            verb: "POST",
+            path: TICKET,
+            content: Content::File(ticket.into(), file),
+        }
+    }
 }
 
 /// Leaves out the parameters, which can hold a password.
@@ -108,7 +135,7 @@ impl fmt::Debug for Request {
 
 /// The body of a permitted request, whose calls are numbered from `first` on. There is no
 /// other way to get one. It is empty for a download.
-pub fn permitted(request: &Request, errand: Errand, first: u32) -> DriverResult<Vec<u8>> {
+pub fn permitted(request: &Request, errand: Errand, first: u32) -> DriverResult<Bytes> {
     let blocked = || DriverError::Blocked(format!("{request:?}"));
     let body = match (request.verb, request.path, &request.content) {
         ("POST", RPC, Content::Calls(calls)) if are_permitted(calls, errand) => {
@@ -117,10 +144,17 @@ pub fn permitted(request: &Request, errand: Errand, first: u32) -> DriverResult<
         ("GET", TICKET, Content::Ticket(id)) if errand == Errand::Ticket(id) && is_ticket(id) => {
             vec![]
         }
+        ("POST", TICKET, Content::File(id, file)) => {
+            let is_own = matches!(errand, Errand::Upload(_, own) if own == id);
+            let fits = (1..=LARGEST).contains(&(file.len() as u64));
+            return (is_own && is_ticket(id) && fits)
+                .then(|| file.clone())
+                .ok_or_else(blocked);
+        }
         _ => return Err(blocked()),
     };
     match body.len() <= MOST_BYTES {
-        true => Ok(body),
+        true => Ok(body.into()),
         false => Err(blocked()),
     }
 }
@@ -128,7 +162,8 @@ pub fn permitted(request: &Request, errand: Errand, first: u32) -> DriverResult<
 fn are_permitted(calls: &[Call], errand: Errand) -> bool {
     let most = match errand {
         Errand::Watch => MOST_CALLS,
-        Errand::Backup | Errand::Ticket(_) => 1,
+        Errand::Backup | Errand::Ticket(_) | Errand::Restore(_) => 1,
+        Errand::Upload(..) => 0,
     };
     // Several sign-ins in one request would be a way to guess passwords.
     let sign_ins = calls.iter().filter(|c| c.method == "Api.Login").count();
@@ -184,6 +219,10 @@ fn fits(call: &Call, errand: Errand) -> bool {
                 if is_language(language) && count.as_u64().is_some_and(|n| n <= MOST_ENTRIES)
         ),
         "Plc.CreateBackup" => params.is_empty() && errand == Errand::Backup,
+        "Plc.RestoreBackup" => {
+            matches!(params, [("password", Value::String(_))])
+                && matches!(errand, Errand::Restore(_))
+        }
         "Api.BrowseTickets" | "Api.CloseTicket" => match (params, errand) {
             ([("id", Value::String(id))], Errand::Ticket(own)) => id == own,
             _ => false,
@@ -275,6 +314,53 @@ mod tests {
             ..Request::download(OWN)
         };
         assert!(!goes(&upload, Errand::Ticket(OWN)));
+    }
+
+    #[test]
+    fn a_restore_needs_its_right_for_every_step() {
+        let right = Right(());
+        let password = || vec![("password", json!("p"))];
+        let ask = |params| Request::calls(vec![Call::with("Plc.RestoreBackup", params)]);
+        assert!(goes(&ask(password()), Errand::Restore(&right)));
+        for params in [
+            vec![],
+            vec![("password", json!(1))],
+            [password(), password()].concat(),
+        ] {
+            assert!(!goes(&ask(params), Errand::Restore(&right)));
+        }
+        let twice = Call::with("Plc.RestoreBackup", password());
+        let twice = Request::calls(vec![twice.clone(), twice]);
+        assert!(!goes(&twice, Errand::Restore(&right)));
+
+        let file = |id: &str, bytes: &'static [u8]| Request::upload(id, Bytes::from_static(bytes));
+        assert!(goes(&file(OWN, b"x"), Errand::Upload(&right, OWN)));
+        assert!(!goes(&file(OWN, b""), Errand::Upload(&right, OWN)));
+        assert!(!goes(&file(OWN, b"x"), Errand::Upload(&right, "another")));
+        assert!(!goes(
+            &file("a&id=b", b"x"),
+            Errand::Upload(&right, "a&id=b")
+        ));
+        for errand in [
+            Errand::Watch,
+            Errand::Backup,
+            Errand::Ticket(OWN),
+            Errand::Restore(&right),
+        ] {
+            assert!(!goes(&file(OWN, b"x"), errand));
+        }
+        for errand in [
+            Errand::Watch,
+            Errand::Backup,
+            Errand::Ticket(OWN),
+            Errand::Upload(&right, OWN),
+        ] {
+            assert!(!goes(&ask(password()), errand));
+        }
+        // Not even with the right is there a way to start or stop the machine.
+        let mode = vec![("mode", json!("run"))];
+        let run = Request::calls(vec![Call::with("Plc.RequestChangeOperatingMode", mode)]);
+        assert!(!goes(&run, Errand::Restore(&right)));
     }
 
     #[test]

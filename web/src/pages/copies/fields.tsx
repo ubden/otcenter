@@ -1,5 +1,5 @@
 import { type ReactNode, useId } from 'react'
-import { useAppState } from '../../api/queries'
+import { useAppState, useIsUnix } from '../../api/queries'
 import { useI18n } from '../../i18n'
 import { cx, Field, Input } from '../../ui/base'
 import { PasswordInput } from '../../ui/PasswordInput'
@@ -114,13 +114,20 @@ export function FolderFields({
   const { t } = useI18n()
   const state = useAppState().data
   const storage = state?.storage ?? state?.suggested_storage
-  const linux = storage?.startsWith('/')
+  const unix = useIsUnix()
   const share = isShare(value.path)
-  const letter = !linux && kind !== 'disk' && /^[a-z]:/i.test(value.path.trim())
+  const letter = !unix && kind !== 'disk' && /^[a-z]:/i.test(value.path.trim())
   const high = tall ? 'h-11' : ''
   return (
     <div className="flex flex-col gap-4">
-      <Field label={t('folder')} hint={letter ? t('copy_f_letter') : (hint ?? t(`copy_f_folder_${kind}`))}>
+      <Field
+        label={t('folder')}
+        hint={
+          letter
+            ? t('copy_f_letter')
+            : (hint ?? t(unix && kind !== 'disk' ? 'copy_f_folder_mounted' : `copy_f_folder_${kind}`))
+        }
+      >
         <Input
           value={value.path}
           onChange={(e) => onChange({ path: e.target.value })}
@@ -134,7 +141,7 @@ export function FolderFields({
           autoFocus={autoFocus}
         />
       </Field>
-      {!linux && (kind !== 'disk' || share) && (
+      {!unix && (kind !== 'disk' || share) && (
         <div className="grid items-start gap-4 sm:grid-cols-2">
           <Field label={t('username')} hint={account ?? t('copy_f_account')}>
             <Input
