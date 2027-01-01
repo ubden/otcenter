@@ -6,7 +6,7 @@
 
 ## Description · Açıklama
 
-Sınır: 10000 karakter. Şimdi: 2758.
+Sınır: 10000 karakter. Şimdi: 2853.
 
 ```text
 OTCenter, fabrikadaki PLC'leri, operatör panellerini, endüstriyel bilgisayarları ve IoT kartlarını tek yerde gösterir, durumlarını izler ve programlarının sürümlerini saklar. Kendi bilgisayarınızda, birlikte kurulan bir Windows hizmeti olarak çalışır.
@@ -15,7 +15,7 @@ PROJENİN DURUMU
 OTCenter geliştirme aşamasındadır. Bugüne kadar yalnızca kendi simülatörleriyle denendi, gerçek bir cihazla denenmedi. Üretimdeki makinelerde kullanmayın. İçinde sanal cihazlardan oluşan bir demo fabrika vardır; hiçbir şey bağlamadan gezebilirsiniz.
 
 FABRİKAYI GÖRÜN
-• Cihazlarınızı kat planına ya da bölümlere yerleştirin. Kütüphanede 265 ürün ailesinden 1351 model var, her birinin çizimiyle.
+• Cihazlarınızı kat planına ya da bölümlere yerleştirin. Kütüphanede 266 ürün ailesinden 1353 model var, her birinin çizimiyle.
 • Çizimdeki lambalar cihazın durumunu gösterir. Arızalar, uyarılar ve kopan bağlantılar olay olarak kaydedilir.
 • PLC klemensleri ve kart pinleri canlı yanar. OTCenter yalnızca okur, hiçbir çıkışı değiştirmez.
 
@@ -23,7 +23,7 @@ PROGRAM DEĞİŞİNCE HABERİNİZ OLSUN
 • OTCenter, destekleyen cihazlardan programı alır ve aldığı her sürümü saklar.
 • Biri programı üreticinin yazılımıyla değiştirirse OTCenter bunu fark edebilir ve önceki sürümle farkını gösterir.
 • Birçok cihaz programını ağdan vermez. Onlar için proje dosyalarını siz eklersiniz ya da OTCenter mühendislik bilgisayarındaki klasörü izler.
-• Bir mühendis, saklanan bir programı OTCenter kitaplığını kullanan ESP kartına ağdan yükleyebilir. Bu şimdiye kadar yalnızca sanal bir kartla denendi. OTCenter başka cihazlara program yazmaz.
+• Bir mühendis, saklanan bir programı OTCenter kitaplığını kullanan ESP kartına ağdan yükleyebilir. Bu şimdiye kadar yalnızca sanal bir kartla denendi. Bir mühendis makinenin güvenli olduğunu onaylarsa eski bir sürümü bazı denetleyicilere geri de yükler. Bu yalnızca simülatörde denendi.
 
 PANELLER VE HAFIZA KARTLARI
 • Operatör panelinin ekranını VNC ile izleyin. Kontrolü almak ayrı yetki ister ve kaydedilir.
@@ -62,7 +62,7 @@ Her satır ayrı bir alana.
 
 ```text
 PLC, operatör paneli, endüstriyel bilgisayar ve IoT kartları tek yerde
-Kat planı üzerinde cihazlar, 1351 modelin her biri için bir çizim
+Kat planı üzerinde cihazlar, 1353 modelin her biri için bir çizim
 Cihazların durumu, arıza ve uyarı kayıtları
 Canlı giriş ve çıkışlar; yalnızca okunur, değiştirilmez
 Okumaya izin veren cihazların programları, sürüm sürüm

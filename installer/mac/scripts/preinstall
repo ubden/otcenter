@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops the server before its program is replaced. Nothing to do at the first installation.
+launchctl bootout system/com.ubden.otcenter 2>/dev/null
+exit 0

@@ -4,6 +4,9 @@
 //   node installer/licences.mjs <file>     writes the text that goes with the programs
 //   node installer/licences.mjs            only checks
 //
+// For another system the environment variable CARGO_BUILD_TARGET names it, such as
+// x86_64-unknown-linux-musl. Two targets for one package stand with a comma between them.
+//
 // Ends with 1 when a package has a licence that nobody has agreed to yet.
 
 import { execSync } from 'node:child_process'
@@ -11,8 +14,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = path.join(import.meta.dirname, '..')
-const target = process.env.CARGO_BUILD_TARGET ?? 'x86_64-pc-windows-msvc'
-const programs = ['otc-server', 'otc-card', 'otc-desktop', 'otc-bridge']
+const targets = (process.env.CARGO_BUILD_TARGET ?? 'x86_64-pc-windows-msvc').split(',')
+/** The window and the helper for memory cards are only for Windows. */
+const programsOf = (target) => [
+  'otc-server',
+  'otc-bridge',
+  ...(target.includes('windows') ? ['otc-card', 'otc-desktop'] : []),
+]
 
 // All of them may be part of a program under the AGPL-3.0.
 const agreed = new Set(
@@ -47,7 +55,12 @@ export function isAgreed(expression) {
   const words = expression.replaceAll('/', ' OR ').match(/[()]|[^\s()]+/g) ?? []
   let at = 0
   const one = () => {
-    if (words[at] !== '(') return agreed.has(words[at++])
+    if (words[at] !== '(') {
+      const ok = agreed.has(words[at++])
+      // An exception only adds a permission to the licence before it.
+      if (words[at] === 'WITH') at += 2
+      return ok
+    }
     at++
     const inner = any()
     at++
@@ -76,7 +89,8 @@ export function isAgreed(expression) {
 const run = (command, folder = root) =>
   execSync(command, { cwd: folder, maxBuffer: 1 << 30, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
 
-function rustPackages() {
+function rustPackages(target) {
+  const programs = programsOf(target)
   const about = JSON.parse(run(`cargo metadata --format-version 1 --locked --offline --filter-platform ${target}`))
   const packages = new Map(about.packages.map((p) => [p.id, p]))
   const nodes = new Map(about.resolve.nodes.map((n) => [n.id, n]))
@@ -257,7 +271,8 @@ function write(file, rust, web) {
 
 if (process.argv[1] === import.meta.filename) {
   const byName = (a, b) => a.name.localeCompare(b.name, 'en') || a.version.localeCompare(b.version, 'en')
-  const [rust, web] = [rustPackages().sort(byName), webPackages().sort(byName)]
+  const all = new Map(targets.flatMap(rustPackages).map((p) => [`${p.name} ${p.version}`, p]))
+  const [rust, web] = [[...all.values()].sort(byName), webPackages().sort(byName)]
   const strange = [...rust, ...web].filter((p) => !isAgreed(p.licence))
   for (const p of strange) console.error(`${p.name} ${p.version}: "${p.licence}"`)
   const unknown = rust.filter((p) => p.links && !inside[p.name])

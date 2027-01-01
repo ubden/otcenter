@@ -103,6 +103,8 @@ en.WindowOpen=The window of OTCenter is still open. Close it and try again.
 tr.WindowOpen=OTCenter penceresi hâlâ açık. Kapatıp yeniden deneyin.
 en.CardBusy=OTCenter is still working on a memory card. Wait until it has finished and try again. Do not remove the card and do not end the program.
 tr.CardBusy=OTCenter hâlâ bir hafıza kartıyla çalışıyor. Bitmesini bekleyip yeniden deneyin. Kartı çıkarmayın, programı zorla kapatmayın.
+en.ServerWriting=OTCenter is still writing a program into a device. Wait until it has finished and try again. Do not end the program: the device would be left with half of it.
+tr.ServerWriting=OTCenter hâlâ bir cihaza program yazıyor. Bitmesini bekleyip yeniden deneyin. Programı zorla kapatmayın, cihazda yarım program kalır.
 en.FileBusy=This program is still running. Close it and try again:%n%1
 tr.FileBusy=Bu program hâlâ çalışıyor. Kapatıp yeniden deneyin:%n%1
 en.KeepFailed=The installed version could not be copied, and without a copy there is no way back. Nothing was changed. Is there room on the disk?%n%1
@@ -175,6 +177,10 @@ const
   { Of sc.exe }
   ServiceMissing = 1060;
   ServiceNotRunning = 1062;
+  { It is starting or stopping already. }
+  ServiceNotReady = 1061;
+  { In halves of a second: 16 minutes for a program that the server is writing into a device. }
+  LongestWrite = 1920;
   { Exit codes of a silent setup: the server does not run; the earlier version is back }
   NotRunning = 10;
   EarlierIsBack = 11;
@@ -194,6 +200,8 @@ var
   IsBroken: Boolean;
   { Stopped by this setup, and not started again yet }
   ServerStopped: Boolean;
+  { It did not stop in time, because it is writing a program into a device }
+  ServerWriting: Boolean;
   { Windows starts the copies, and no new server has been tried yet }
   Replacing: Boolean;
   ServerWrong, WentBack, DeleteData: Boolean;
@@ -581,6 +589,10 @@ begin
       Code := Quiet('sc.exe', 'stop ' + Service);
       if (Service = Server) and (Code = 0) then
         ServerStopped := True;
+      { The server gives a sign of life until it has ended. Usually that takes seconds. }
+      ServerWriting := (Service = Server) and (Code = ServiceNotReady) and (I >= 60);
+      if ServerWriting and (I < LongestWrite) then
+        Last := I + 60;
       { It did not run before: Windows has started it only now, after a crash. }
       if (Last < 120) and (Code <> ServiceMissing) and (Code <> ServiceNotRunning) then
         Last := 120;
@@ -704,8 +716,12 @@ begin
     Result := FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter-bridge.exe')])
   else if not StopService(Cards, 'otcenter-card.exe') then
     Result := CustomMessage('CardBusy')
-  else if not StopService(Server, 'otcenter.exe') then
-    Result := FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter.exe')])
+  else if not StopService(Server, 'otcenter.exe') then begin
+    if ServerWriting then
+      Result := CustomMessage('ServerWriting')
+    else
+      Result := FmtMessage(CustomMessage('FileBusy'), [ExpandConstant('{app}\otcenter.exe')]);
+  end
   { Until its end the server can have started the helper for cards once more. }
   else if not StopService(Cards, 'otcenter-card.exe') then
     Result := CustomMessage('CardBusy')

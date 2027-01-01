@@ -1,6 +1,6 @@
 # Kurulum kılavuzu
 
-Windows 10 veya Windows Server 2016 ve sonrası, 64 bit.
+Windows 10 veya Windows Server 2016 ve sonrası, 64 bit. Linux ve Mac için: [kurulum-linux-mac.md](kurulum-linux-mac.md).
 
 > Hizmetler ve pencere, bu kılavuzdaki komutlarla bir Windows Server 2022 bilgisayarında denendi: kurma, çökme sonrası yeniden başlama, başarısız kurulumdan geri dönme, eski sürümün verileriyle güncelleme, kaldırma. Kurulum dosyası da aynı bilgisayarda denendi: kurma, güncelleme, yarıda kesilen güncellemeden dönme, eski sürümü reddetme, kaldırma, kalan verilerin üzerine yeniden kurma. Windows 10 ve 11'de deneme yapılmadı. Üretimdeki bir bilgisayara kurmadan önce başka bir bilgisayarda deneyin.
 
@@ -22,6 +22,10 @@ Dosya imzalı değilse Windows tanımadığını söyler. Dosyanın inerken bozu
 OTCenter hizmeti Windows ile birlikte, kimse oturum açmasa da başlar. Pencereyi kapatmak onu durdurmaz. Veri klasörünü yalnızca hizmet ve yöneticiler açabilir. `OTCenterCard` yalnızca bir kart ya da güncelleme için gerekince çalışır; durmuş görünmesi normaldir.
 
 OTCenter kendi penceresi için Microsoft Edge WebView2 Runtime kullanır. O yoksa normal tarayıcınızda açılır: <http://127.0.0.1:8470>.
+
+## Mühendislik bilgisayarı
+
+Programını yalnızca üreticinin yazılımına veren cihazlar için, o yazılımın kurulu olduğu bilgisayara köprü kurulur: [muhendislik-bilgisayari.md](muhendislik-bilgisayari.md).
 
 ## İlk açılış
 

@@ -65,7 +65,7 @@ Anketi IARC hazırlıyor, sorularını görmedik. İlk soru programın türüdü
 
 ## Notes for certification
 
-Sınır: 2000 karakter. Şimdi: 1965.
+Sınır: 2000 karakter. Şimdi: 2000.
 
 Denetleyen kişinin okuyacağı not. Müşteriler görmez.
 
@@ -84,7 +84,7 @@ SERVICES (POLICY 10.2.4)
 OTCenter installs and uses two NT services of its own. OTCenter: the server. It watches the devices also when nobody is signed in. OTCenterCard: works with memory cards and installs updates that we have signed. It runs only when needed; "stopped" is normal. Both need administrator rights to be installed. No drivers are installed.
 
 DEVICES
-OTCenter only reads from devices, with two exceptions that need a permission: loading a program onto an ESP board, and controlling a panel over VNC.
+OTCenter only reads from devices, with three exceptions that need a permission: loading an ESP board, restoring an earlier program into a controller, and controlling a panel over VNC.
 
 NETWORK
 The server listens on 127.0.0.1:8470 only, until an administrator allows other computers. Once a day it asks api.github.com for a newer version. This can be switched off under Settings > About.
@@ -114,4 +114,4 @@ In development, tried with its own simulators and not with real devices. The des
 | 10.7 Her dilin kendi sayfası olmalı | Tamam: İngilizce ve Türkçe. Demo cihazlarının adları yalnızca Türkçe. |
 | 10.14 Şirketler şirket hesabı açmalı | **Açık.** Yayıncı adı bir şirket adı gibi görünüyorsa da şirket hesabı istenir. |
 | 11.2 Başkasının markası ve içeriği | Mağaza görsellerinde marka yok, metinde üretici adı geçmiyor. Ekran görüntülerinde ürün adları düz yazıyla görünür. |
-| 11.3 İnsana ve mala zarar verme riski olmamalı | **Karar Microsoft'un.** OTCenter cihazları okur. Cihazı değiştirebilen iki iş var: ESP kartına program yüklemek ve panel ekranını yönetmek; ikisi de yetki ister ve kaydedilir. Açıklama, üretimdeki makinelerde kullanılmamasını söylüyor. |
+| 11.3 İnsana ve mala zarar verme riski olmamalı | **Karar Microsoft'un.** OTCenter cihazları okur. Cihazı değiştirebilen üç iş var: ESP kartına program yüklemek, eski bir programı denetleyiciye geri yüklemek ve panel ekranını yönetmek; üçü de yetki ister ve kaydedilir. Geri yükleme yalnızca simülatörde denendi. Açıklama, üretimdeki makinelerde kullanılmamasını söylüyor. |

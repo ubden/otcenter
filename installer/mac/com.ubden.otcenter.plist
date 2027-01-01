@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ubden.otcenter</string>
+  <!-- Waits for the last address of the demo plant, which another job adds at the same time. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>n=0; until /sbin/ifconfig lo0 | /usr/bin/grep -q '127\.77\.0\.62 ' || [ $n -ge 20 ]; do sleep 1; n=$((n+1)); done; exec /usr/local/libexec/otcenter/otcenter run</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OTCENTER_LOGS</key>
+    <string>/Library/Logs/OTCenter</string>
+  </dict>
+  <!-- An account without rights of its own, made by the installation. -->
+  <key>UserName</key>
+  <string>_otcenter</string>
+  <key>GroupName</key>
+  <string>_otcenter</string>
+  <key>WorkingDirectory</key>
+  <string>/Library/Application Support/OTCenter</string>
+  <key>Umask</key>
+  <integer>63</integer>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <!-- Every device, virtual device and page needs a connection of its own; 256 is too few. -->
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>8192</integer>
+  </dict>
+  <key>HardResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>8192</integer>
+  </dict>
+  <!-- Usually it ends within seconds. A program on its way into a controller is not cut off. -->
+  <key>ExitTimeOut</key>
+  <integer>8400</integer>
+  <!-- Only why it could not start; the log itself has a file for each day. -->
+  <key>StandardErrorPath</key>
+  <string>/Library/Logs/OTCenter/start.log</string>
+</dict>
+</plist>

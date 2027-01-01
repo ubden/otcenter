@@ -1,0 +1,29 @@
+[Unit]
+Description=OTCenter, central management of PLCs, panels and industrial computers
+Documentation=https://github.com/ubden/otcenter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=otcenter
+Group=otcenter
+# Changed with "systemctl edit otcenter", and not here: an update replaces this file.
+Environment=OTCENTER_DATA=/var/lib/otcenter
+Environment=OTCENTER_LISTEN=127.0.0.1:8470
+ExecStart=/usr/bin/otcenter run
+Restart=on-failure
+RestartSec=5
+# Usually it ends within seconds. A program on its way into a controller is not cut off.
+TimeoutStopSec=140min
+StateDirectory=otcenter
+StateDirectoryMode=0700
+UMask=0077
+# The only right beyond those of an ordinary user: to ask with "ping" whether a device is there.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -5,7 +5,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [web/**, library/**, docs/gorsel/**, crates/otc-server/assets/**, .github/workflows/pages.yml]
+    paths: [web/**, library/**, technical/**, docs/gorsel/**, crates/otc-server/assets/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:

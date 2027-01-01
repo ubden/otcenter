@@ -1,0 +1,45 @@
+#!/bin/sh
+# After the files are in place: the account, the folders, the start.
+set -e
+user=_otcenter
+data='/Library/Application Support/OTCenter'
+logs=/Library/Logs/OTCenter
+
+if ! dscl . -read "/Users/$user" UniqueID >/dev/null 2>&1; then
+  # A number for system accounts that neither a user nor a group has. Apple takes those from 300
+  # on for its own, and a new macOS has taken numbers away from others before.
+  taken=$({ dscl . -list /Users UniqueID; dscl . -list /Groups PrimaryGroupID; } | awk '{print $NF}')
+  id=450
+  while echo "$taken" | grep -qx "$id"; do id=$((id + 1)); done
+  [ "$id" -lt 500 ]
+  dscl . -create "/Groups/$user" PrimaryGroupID "$id"
+  dscl . -create "/Groups/$user" Password '*'
+  dscl . -create "/Users/$user" UniqueID "$id"
+  dscl . -create "/Users/$user" PrimaryGroupID "$id"
+  dscl . -create "/Users/$user" RealName OTCenter
+  dscl . -create "/Users/$user" UserShell /usr/bin/false
+  dscl . -create "/Users/$user" NFSHomeDirectory "$data"
+  dscl . -create "/Users/$user" Password '*'
+  dscl . -create "/Users/$user" IsHidden 1
+fi
+
+for folder in "$data" "$logs"; do
+  mkdir -p "$folder"
+  # After the account got another number, what lies in there has to follow.
+  if [ "$(stat -f %u "$folder")" != "$(id -u "$user")" ]; then chown -R "$user:$user" "$folder"; fi
+done
+chmod 700 "$data"
+chmod 755 "$logs"
+
+for name in com.ubden.otcenter.addresses com.ubden.otcenter; do
+  launchctl bootout "system/$name" 2>/dev/null || true
+  launchctl enable "system/$name"
+  # The old server ends its work first. Usually that takes seconds, but a program on its way into a
+  # controller is waited for.
+  tries=0
+  until launchctl bootstrap system "/Library/LaunchDaemons/$name.plist"; do
+    tries=$((tries + 1))
+    [ "$tries" -lt 8400 ]
+    sleep 1
+  done
+done

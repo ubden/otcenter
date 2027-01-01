@@ -1,0 +1,265 @@
+# Builds the programs for Linux and Mac, installs the packages on fresh computers of GitHub and
+# waits until the virtual devices of the demo plant answer. With a tag such as v0.1.0 the
+# packages go into a draft of a release, which only the owner of the repository sees. Without a
+# tag they are thrown away, because everybody with an account can load the files of a run. The
+# setup for Windows is made and signed on the computer that has the key: docs/guncelleme.md
+name: Packages
+
+on:
+  push:
+    branches: [main, packages]
+    tags: ['v*']
+    paths:
+      - crates/**
+      - library/**
+      - technical/**
+      - boards/**
+      - web/**
+      - '!web/src/site/**'
+      - '!web/src/demo/**'
+      - '!web/pages/**'
+      - .cargo/**
+      - Cargo.toml
+      - Cargo.lock
+      - LICENSE
+      - docs/kurulum-linux-mac.md
+      - installer/**
+      - .github/workflows/packages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: never
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag names the version of the programs
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Cargo.toml)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but Cargo.toml says $version"
+            exit 1
+          fi
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile && pnpm build
+        working-directory: web
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web
+          path: web/dist
+          retention-days: 7
+
+  linux:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-24.04 }
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    env:
+      TARGET: ${{ matrix.arch }}-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web
+          path: web/dist
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy musl-tools rpm
+          rustup toolchain install stable --profile minimal --target "$TARGET"
+          rustup default stable
+          cargo fetch --locked --target "$TARGET"
+          echo "CC_${TARGET//-/_}=musl-gcc" >> "$GITHUB_ENV"
+          echo "OTCENTER_BUILT=$(date +%F)" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.arch }}
+      - name: Tests
+        if: matrix.arch == 'x86_64'
+        run: cargo test --locked --no-fail-fast --target "$TARGET" --workspace --exclude otc-desktop --exclude otc-card
+      - name: Programs
+        run: cargo build --release --locked --target "$TARGET" -p otc-server -p otc-bridge
+      - name: Packages
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          bash installer/linux/build.sh "target/$TARGET/release" ${{ matrix.arch }} out
+          # Without anything of this distribution inside.
+          if ldd "target/$TARGET/release/otcenter" 2>&1 | grep '=>'; then exit 1; fi
+      - name: Install the .deb as a service, try it, remove it
+        run: |
+          sudo apt-get install -qy ./out/*.deb
+          node installer/try.mjs || { sudo journalctl -u otcenter --no-pager | tail -100; exit 1; }
+          systemctl show otcenter -p User -p ActiveState
+          sudo systemctl restart otcenter
+          sleep 3
+          curl -fsS http://127.0.0.1:8470/api/v1/state | grep '"setup_needed":false'
+          sudo test "$(sudo stat -c %U:%a /var/lib/otcenter)" = otcenter:700
+          # An update starts the new programs, but not a service that somebody has switched off.
+          before=$(systemctl show otcenter -p MainPID --value)
+          sudo apt-get install -qy --reinstall ./out/*.deb
+          sleep 3
+          systemctl is-active otcenter
+          test "$(systemctl show otcenter -p MainPID --value)" != "$before"
+          sudo systemctl disable --now otcenter
+          sudo apt-get install -qy --reinstall ./out/*.deb
+          if systemctl is-active otcenter || systemctl is-enabled otcenter; then exit 1; fi
+          sudo apt-get remove -qy otcenter
+          if systemctl is-active otcenter; then exit 1; fi
+          sudo test -f /var/lib/otcenter/otcenter.db
+      - name: Try the archive without installing it
+        run: |
+          mkdir plain
+          tar -xzf out/*.tar.gz -C plain
+          (cd plain/OTCenter-* && exec ./start.sh) > plain/log 2>&1 &
+          node installer/try.mjs || { tail -100 plain/log; exit 1; }
+          pkill -x otcenter
+          sleep 3
+      - name: Install the .rpm on another distribution
+        run: |
+          docker run -d --name other --network host -v "$PWD/out:/out:ro" almalinux:9 sh -c '
+            dnf install -qy /out/*.rpm util-linux &&
+            install -d -o otcenter -m 700 /var/lib/otcenter &&
+            exec runuser -u otcenter -- otcenter run'
+          node installer/try.mjs || { docker logs other | tail -100; exit 1; }
+          docker exec other sh -c '
+            dnf remove -qy otcenter && test ! -e /usr/bin/otcenter &&
+            test -f /var/lib/otcenter/otcenter.db'
+          docker rm -f other
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: linux-${{ matrix.arch }}
+          path: out
+          retention-days: 3
+
+  mac:
+    needs: web
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web
+          path: web/dist
+      - name: Tools
+        run: |
+          rustup toolchain install stable --profile minimal \
+            --target aarch64-apple-darwin --target x86_64-apple-darwin
+          rustup default stable
+          cargo fetch --locked --target aarch64-apple-darwin --target x86_64-apple-darwin
+          echo "MACOSX_DEPLOYMENT_TARGET=11.0" >> "$GITHUB_ENV"
+          echo "OTCENTER_BUILT=$(date +%F)" >> "$GITHUB_ENV"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Tests
+        # The simulators need addresses that a Mac does not have by itself; the package brings
+        # them, and the demo plant is tried with it below.
+        run: cargo test --locked --no-fail-fast -p otc-core -p otc-formats -p otc-store -p otc-update -p otc-vnc
+      - name: Programs for both kinds of processor
+        run: |
+          for target in aarch64-apple-darwin x86_64-apple-darwin; do
+            cargo build --release --locked --target "$target" -p otc-server -p otc-bridge
+          done
+          mkdir both
+          for program in otcenter otcenter-bridge; do
+            lipo -create -output "both/$program" target/{aarch64,x86_64}-apple-darwin/release/"$program"
+          done
+      - name: Package
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          bash installer/mac/build.sh both out
+      - name: Install it, try it, remove it
+        run: |
+          mkdir plain
+          tar -xzf out/*.tar.gz -C plain
+          plain/OTCenter-*/otcenter --version
+          before=$(stat -f %Su:%p /usr/local/bin)
+          sudo installer -pkg out/*.pkg -target /
+          node installer/try.mjs || { sudo sh -c 'cat /Library/Logs/OTCenter/*.log'; exit 1; }
+          ps -axo user,comm | grep '/usr/local/libexec/otcenter/otcenter$' | grep '^_otcenter'
+          test "$(stat -f %Su:%p /usr/local/bin)" = "$before"
+          # An update over it.
+          sudo installer -pkg out/*.pkg -target /
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:8470/api/v1/state | grep '"setup_needed":false'
+          sudo /usr/local/libexec/otcenter/uninstall.sh
+          if curl -fsS http://127.0.0.1:8470/; then exit 1; fi
+          sudo test -f '/Library/Application Support/OTCenter/otcenter.db'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          name: mac
+          path: out
+          retention-days: 3
+
+  draft:
+    needs: [linux, mac]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: out
+          pattern: '{linux-*,mac}'
+          merge-multiple: true
+      - name: Draft of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "There is a release or a draft for $TAG already. Delete the draft first."
+            exit 1
+          fi
+          cd out
+          sha256sum -- * > SHA256SUMS-linux-macos.txt
+          gh release create "$TAG" --draft --verify-tag --title "OTCenter ${TAG#v}" --notes '' -- *

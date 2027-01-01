@@ -6,7 +6,7 @@ The product name is **OTCenter**. The pictures are in `gorsel`: `logo-1x1.png` f
 
 ## Description
 
-Limit: 10000 characters. Now: 2890.
+Limit: 10000 characters. Now: 3000.
 
 ```text
 OTCenter shows the PLCs, operator panels, industrial computers and IoT boards of a plant in one place, watches their state and keeps the versions of their programs. It runs on a computer of your own, as a Windows service that comes with it.
@@ -15,7 +15,7 @@ STATE OF THE PROJECT
 OTCenter is in development. So far it was tried only with its own simulators, never with a real device. Do not use it on machines in production. A demo plant with virtual devices comes with it, so you can look around without connecting anything.
 
 SEE THE PLANT
-• Put your devices on a floor plan or in areas. The library has 1351 models of 265 product families, each with a drawing.
+• Put your devices on a floor plan or in areas. The library has 1353 models of 266 product families, each with a drawing.
 • The lamps on a drawing show the state of the device. Faults, warnings and lost connections are kept as events.
 • The terminals of a PLC and the pins of a board light up live. OTCenter only reads them and never changes an output.
 
@@ -23,7 +23,7 @@ KNOW WHEN A PROGRAM HAS CHANGED
 • OTCenter takes the program from devices that allow it and keeps each version it has taken.
 • When somebody changes a program with the software of the maker, OTCenter can notice it and show the difference to the version before.
 • Many devices do not give their program over the network. For these you add the project files, or let OTCenter watch the folder on the engineering computer.
-• An engineer can load a stored program over the network onto an ESP board that uses the library of OTCenter. So far this was tried only with a virtual board. OTCenter writes no programs to other devices.
+• An engineer can load a stored program over the network onto an ESP board that uses the library of OTCenter. So far this was tried only with a virtual board. It can also restore an earlier version into some controllers, once an engineer has confirmed that the machine is safe. That was tried only with simulators.
 
 WORK WITH PANELS AND CARDS
 • Watch the screen of an operator panel over VNC. Taking control needs a permission of its own and is recorded.
@@ -62,7 +62,7 @@ One line for each field.
 
 ```text
 PLCs, operator panels, industrial computers and IoT boards in one place
-Devices on a floor plan, with a drawing for each of 1351 models
+Devices on a floor plan, with a drawing for each of 1353 models
 State of the devices, with faults and warnings as events
 Live inputs and outputs, only read and never changed
 Versions of the programs of devices that allow reading them

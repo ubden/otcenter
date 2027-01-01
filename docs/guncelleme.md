@@ -5,7 +5,7 @@ OTCenter yeni sürümü GitHub'daki sürümler sayfasından öğrenir, indirir v
 ## İlkeler
 
 - **Ağa çıkan tek istek sürüm sorusudur.** Adres `https://api.github.com/repos/<sahip>/<depo>/releases/latest`. İstekte fabrika, cihaz, kullanıcı veya kurulum kimliği yoktur; yalnızca programın adı ve sürümü gider. Denetim ayarlardan kapatılabilir.
-- **Yalnızca bizim imzaladığımız kurulur.** GitHub hesabı ele geçirilse bile imzasız dosya çalışmaz. İmza anahtarı depoda ve GitHub'da durmaz.
+- **Yalnızca bizim imzaladığımız kurulur.** GitHub hesabı ele geçirilse bile imzasız dosya çalışmaz. İmza anahtarı depoda ve GitHub'da durmaz. Bu, Windows'ta programın içinden yapılan güncelleme içindir; Linux ve Mac paketleri imzasızdır ve elle kurulur.
 - **Geriye gidilmez.** İmzalı bildirimdeki sürüm kurulu olandan yeni değilse kurulmaz.
 - **Fabrika izlenmeden kalmaz.** Yeni sunucu başlamazsa önceki programlar ve önceki veritabanı geri gelir; güncelleme programın içinden istendiyse bu olaylarda da yazar.
 - **Kendiliğinden kurma başta kapalıdır.** Denetim başta açıktır.
@@ -86,6 +86,9 @@ Kurulumu başlatan kişinin oturumu kapanırsa bekçi de kapanabilir; sunucu o z
 | `OTCenter-<sürüm>.json` | Bildirim |
 | `OTCenter-<sürüm>.json.sig` | Bildirimin Ed25519 imzası, 64 bayt, base64 |
 | `SHA256SUMS.txt` | Elle denetlemek için |
+| `otcenter_<sürüm>_<amd64, arm64>.deb`, `otcenter-<sürüm>-1.<x86_64, aarch64>.rpm`, `OTCenter-<sürüm>-linux-<x86_64, aarch64>.tar.gz` | Linux |
+| `OTCenter-<sürüm>-macos.pkg` ve `.tar.gz` | Mac |
+| `SHA256SUMS-linux-macos.txt` | Linux ve Mac dosyaları için |
 
 Bildirim en çok 64 KB, UTF-8, tek nesne:
 
@@ -107,7 +110,7 @@ Deponun adresi tek yerdedir: `Cargo.toml` içindeki `[workspace.package] reposit
 
 ## Sürüm çıkarma
 
-Hiçbir betik bir şey yüklemez. Son adımı bir kişi yapar.
+Windows dosyaları anahtarın durduğu bilgisayarda yapılır ve imzalanır. Linux ve Mac dosyalarını GitHub yapar ve yalnızca deponun sahibinin gördüğü bir taslağa koyar (`.github/workflows/packages.yml`). Herkese açan son adımı bir kişi yapar. Etiketli çalışmanın paketleri üç gün Actions sayfasında da durur; GitHub hesabı olan herkes onları oradan indirebilir. Etiket olmadan yapılan denemelerin paketleri saklanmaz.
 
 ### Bir kez: anahtar
 
@@ -136,14 +139,24 @@ Parolayı iki kez sorar. Gizli yarı bu dosyaya parolayla korunmuş olarak yazı
    Anahtar, parola ve sürüm notları en başta denetlenir. Parola komut satırına yazılmaz; sorulur ya da `OTCENTER_KEY_PASSPHRASE` ortam değişkeninden gelir. `-Key` verilmezse kurulum dosyası yine oluşur, ama kurulu programlara güncelleme olarak sunulmaz.
 5. `installer\out` içindeki kurulum dosyasını başka bir bilgisayarda deneyin: ilk kurulum ve bir önceki sürümün üzerine.
 6. `OTCenter-<sürüm>.json` içine bakın: sürüm, tarih ve notlar doğru mu.
-7. Değişiklikleri depoya koyun ve yayımlayın. Bu komut GitHub'a yükler ve herkese açar:
+7. Değişiklikleri depoya koyun ve sürümün etiketini gönderin:
+
+   ```
+   git tag v<sürüm>
+   git push origin main v<sürüm>
+   ```
+
+   GitHub Linux ve Mac paketlerini yapar, boş bilgisayarlara kurup dener ve taslağı açar. **Actions** sayfasında "Packages" yeşil olana kadar bekleyin; bir adım başarısızsa taslak açılmaz.
+   Aynı etiketi yeniden göndermeden önce GitHub'daki eski taslağı silin; ikinci bir taslak oluşmasın diye çalışma orada durur.
+8. Windows dosyalarını taslağa koyun, sonra yayımlayın. İkinci komut herkese açar:
 
    ```
    cd installer\out
-   gh release create v<sürüm> OTCenter-<sürüm>-setup.exe OTCenter-<sürüm>-portable.zip OTCenter-<sürüm>.json OTCenter-<sürüm>.json.sig SHA256SUMS.txt --title "OTCenter <sürüm>" --notes-file ..\..\docs\surumler\<sürüm>.tr.md
+   gh release upload v<sürüm> OTCenter-<sürüm>-setup.exe OTCenter-<sürüm>-portable.zip OTCenter-<sürüm>.json OTCenter-<sürüm>.json.sig SHA256SUMS.txt
+   gh release edit v<sürüm> --draft=false --latest --notes-file ..\..\docs\surumler\<sürüm>.tr.md
    ```
 
-   Dosyaların beşi de aynı derlemeden olmalı. Kurulum dosyası sonradan değiştirilirse imza tutmaz ve program sürümü kabul etmez. Kurulu programlar "Latest" olarak işaretli sürümü görür; taslak ve "pre-release" görünmez.
-8. Kurulu bir OTCenter'da **Ayarlar > Hakkında** altında **Şimdi denetle** deyip yeni sürümü ve notları görün.
+   Yüklenen beş dosya da aynı derlemeden olmalı. Kurulum dosyası sonradan değiştirilirse imza tutmaz ve program sürümü kabul etmez. Kurulu programlar "Latest" olarak işaretli sürümü görür; taslak ve "pre-release" görünmez.
+9. Kurulu bir OTCenter'da **Ayarlar > Hakkında** altında **Şimdi denetle** deyip yeni sürümü ve notları görün.
 
 Sürümü winget ve Microsoft Store'da da sunmak için: [magaza.md](magaza.md).
