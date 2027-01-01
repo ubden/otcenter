@@ -1,4 +1,4 @@
-import { ArrowRight, Search, X } from 'lucide-react'
+import { ArrowRight, Maximize2, Search, X } from 'lucide-react'
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
 import floor from '../../../../crates/otc-server/assets/demo-plan.svg'
 import { named } from '../../api/names'
@@ -6,6 +6,7 @@ import type { VendorFile } from '../../api/types'
 import { MARGIN } from '../../drawings'
 import type { asked as Asked } from '../../pages/library/search'
 import type { Lang } from '../../prefs'
+import { libraryLink } from '../address'
 import { cx, LIBRARY, SMALL } from '../ui'
 import { useLang, useWords } from '../words'
 import { Art, type Piece, piece, Section, useRoom } from './parts'
@@ -353,10 +354,19 @@ function Shelf({
             )
           })}
       </div>
-      <a href={LIBRARY} className="mt-2 inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-        {w.toLibrary}
-        <ArrowRight size={16} />
-      </a>
+      <p className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+        <a href={LIBRARY} className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+          {w.toLibrary}
+          <ArrowRight size={16} />
+        </a>
+        <a
+          href={libraryLink({ model: 'siemens.s7-300.cpu-315-2-pn-dp', incele: 'front' })}
+          className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline"
+        >
+          {w.closer}
+          <Maximize2 size={15} />
+        </a>
+      </p>
     </div>
   )
 }

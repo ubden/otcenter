@@ -36,6 +36,16 @@ async function device(name, part, look) {
   return it
 }
 
+/** A connection of the device that fills the screen. */
+const part = (it, id) => it.page.locator(`.look-canvas [data-conn="${id}"]`).first()
+const search = async (it) => {
+  await it.button(t.add_device).click()
+  await it.wait(900)
+  await it.page.getByRole('radio', { name: t.pick_network }).click()
+  await it.wait(300)
+  await it.button(t.seek_start).click()
+}
+
 const down = async (it, far) => {
   await it.page.mouse.move(760, 420)
   await it.page.mouse.wheel(0, far)
@@ -66,6 +76,18 @@ const STILLS = {
     await it.wait(1000)
     await it.button(t.change_next).click()
     await it.wait(1500)
+    return it
+  },
+  inceleme: async () => {
+    const it = await at('kutuphane?model=siemens.comfort.tp900&incele=bottom')
+    await part(it, 'x2').click()
+    await it.wait(1200)
+    return it
+  },
+  arama: async () => {
+    const it = await at('cihazlar')
+    await search(it)
+    await it.wait(5200)
     return it
   },
   panel: async () => {
@@ -119,6 +141,23 @@ const FILMS = {
       await it.wait(2400)
     })
     return [it, reel]
+  },
+  inceleme: async () => {
+    const it = await at('kutuphane?model=siemens.s7-300.cpu-315-2-pn-dp', LOOK)
+    await it.button(t.insp_open).scrollIntoViewIfNeeded()
+    const socket = (kind) => it.page.locator(`.look-canvas [data-part=${kind}]`).first()
+    const reel = await film(it.page, async () => {
+      await it.wait(700)
+      await it.click(it.button(t.insp_open), 800)
+      await it.wait(1700)
+      await it.click(socket('ethernet'), 800)
+      await it.wait(2300)
+      await it.click(socket('terminals'), 800)
+      await it.wait(2300)
+      await it.click(it.page.getByRole('tab', { name: t.insp_tab_faults }), 700)
+      await it.wait(2400)
+    })
+    return [it, reel, { crop: PART }]
   },
   gecmis: async () => {
     const it = await device('Streç PLC', 'history', LOOK)

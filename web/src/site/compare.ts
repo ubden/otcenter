@@ -242,9 +242,9 @@ export const ROWS: Row[] = [
     name: { tr: 'Cihazdan zamanlanmış yedek', en: 'Scheduled backup from the device' },
     cells: {
       otcenter: cell(
-        'partly',
-        'Bazı cihazlardan doğrudan, diğerlerinde proje klasörü izlenerek.',
-        'Straight from some devices; for others by watching the project folder.',
+        'yes',
+        'S7-300/400, S7-1500 (V4.2’den itibaren, izin verirseniz çalışırken), Omron CS, CJ, CP1L ve CP1H, Schneider M241/M251/M262 ve bazı IoT cihazlarından doğrudan; simülatörde denendi. Öbürleri üreticinin programını ister; o yol gerçek yazılımla denenmedi.',
+        'Straight from S7-300/400, S7-1500 (from V4.2, while running if you allow it), Omron CS, CJ, CP1L and CP1H, Schneider M241/M251/M262 and some IoT devices; tried on simulators. Others need the maker’s program; that way has not been tried with the real software.',
       ),
       otserver: cell(
         'no',
@@ -260,14 +260,14 @@ export const ROWS: Row[] = [
       ),
       assetcentre: cell(
         'yes',
-        'Rockwell ile bazı Siemens, Schneider ve Mitsubishi cihazları; ek lisans gerekir.',
-        'Rockwell and some Siemens, Schneider and Mitsubishi devices; needs an extra licence.',
+        'Rockwell ile bazı Siemens, Schneider ve Mitsubishi cihazları; ek lisans ve üreticinin yazılımı gerekir.',
+        'Rockwell and some Siemens, Schneider and Mitsubishi devices; needs an extra licence and the maker’s software.',
         `${ROCKWELL_NOTES}66127`,
       ),
       copia: cell(
         'yes',
-        'DeviceLink günlük ya da takvimle yedekler; bazı markalarda yalnızca sürüm takibi var.',
-        'DeviceLink backs up on a schedule; some brands have version control only.',
+        'DeviceLink takvimle, üreticinin yazılımını kullanarak yedekler; bazı markalarda yalnızca sürüm takibi var.',
+        'DeviceLink backs up on a schedule, using the maker’s software; some brands have version control only.',
         `${COPIA}/docs/devicelink/jobs/creating-jobs.md`,
       ),
       sda: cell(
@@ -379,9 +379,9 @@ export const ROWS: Row[] = [
     name: { tr: 'İki sürüm arasındaki fark', en: 'Difference between two versions' },
     cells: {
       otcenter: cell(
-        'partly',
-        'L5X, SCL, PLCopen XML gibi açık biçimlerde; kapalı proje dosyalarında yalnızca “değişti” denir.',
-        'For open formats such as L5X, SCL and PLCopen XML; for closed project files only that they changed.',
+        'yes',
+        'L5X, SCL, TIA dışa aktarımı ve PLCopen XML gibi açık biçimlerde satır satır ya da basamak basamak. Kapalı projede, üreticinin programı onu metne çevirmedikçe yalnızca dosyanın değiştiği görülür.',
+        'Line by line or rung by rung for open formats such as L5X, SCL, TIA exports and PLCopen XML. For a closed project you only see that the file changed, unless the maker’s program turns it into text.',
       ),
       otserver: cell(
         'unknown',
@@ -426,9 +426,9 @@ export const ROWS: Row[] = [
     name: { tr: 'Dışarıdan değişikliği fark etme', en: 'Noticing changes made outside' },
     cells: {
       otcenter: cell(
-        'partly',
-        'Programı okunan cihazlarda kesin, öbürlerinin çoğunda ipucu, birkaçında yok; README’deki tabloda yazıyor.',
-        'Certain where the program can be read, mostly a hint elsewhere, missing for a few; see the table in the README.',
+        'yes',
+        'S7-300/400, S7-1500 (V4.2’den itibaren), Omron CS/CJ ve Schneider M221/M241/M251/M262’de program ya da sağlaması karşılaştırılır. Rockwell, Mitsubishi, Delta, LS ve Weintek’te yalnızca ipucu vardır, FATEK ve ABB’de o da yok.',
+        'On S7-300/400, S7-1500 (from V4.2), Omron CS/CJ and Schneider M221/M241/M251/M262 the program or its checksum is compared. Rockwell, Mitsubishi, Delta, LS and Weintek give only a hint; FATEK and ABB not even that.',
       ),
       otserver: cell(
         'partly',
@@ -473,9 +473,9 @@ export const ROWS: Row[] = [
     name: { tr: 'Cihaza geri yükleme', en: 'Writing back to the device' },
     cells: {
       otcenter: cell(
-        'partly',
-        'Kart imajı ve ESP programı yazılır; PLC programını üreticinin yazılımıyla siz yüklersiniz.',
-        'Writes card images and ESP programs; you load PLC programs with the maker’s software.',
+        'yes',
+        'S7-1500 ve S7-1200 G2’ye (CPU STOP’tayken), Schneider M241/M251/M262’ye ve Node-RED’e doğrudan; yalnızca simülatörde denendi. Öbürleri üreticinin programını ister; o yol gerçek yazılımla denenmedi.',
+        'Straight into S7-1500 and S7-1200 G2 (CPU in STOP), Schneider M241/M251/M262 and Node-RED; tried on simulators only. Others need the maker’s program; that way has not been tried with the real software.',
       ),
       otserver: cell(
         'no',
@@ -497,8 +497,8 @@ export const ROWS: Row[] = [
       ),
       copia: cell(
         'partly',
-        'Yedek indirilir, cihaza kullanıcı yükler.',
-        'The backup can be downloaded; the user loads it into the device.',
+        'Sürümü verir, cihaza kendisi yazmaz; yüklemeyi kullanıcı yapar.',
+        'Hands out the version but does not write it; the user loads it into the device.',
         'https://help.copia.io/knowledge/can-devicelink-deploy-code-to-devices',
       ),
       sda: cell(
@@ -520,9 +520,9 @@ export const ROWS: Row[] = [
     name: { tr: 'Disk veya hafıza kartı imajı', en: 'Images of disks or memory cards' },
     cells: {
       otcenter: cell(
-        'partly',
-        'Hafıza kartları için; gerçek kartla denenmedi.',
-        'For memory cards; not tried with a real card.',
+        'yes',
+        'Hafıza kartı ve sökülmüş disk doğrudan (yalnızca Windows’ta); çalışan bilgisayar, kurduğunuz bir imaj programıyla alınır ve onunla geri yüklenir. Elle başlatılır, gerçek kartla denenmedi.',
+        'Memory cards and removed disks directly (on Windows only); a running computer with an imaging program you set up, which also restores it. Started by hand; not tried with a real card.',
       ),
       otserver: cell(
         'unknown',
@@ -532,8 +532,8 @@ export const ROWS: Row[] = [
       ),
       octoplant: cell(
         'yes',
-        'Disk imajı alır ve geri yükler; hafıza kartları geçmiyor.',
-        'Takes and restores drive images; memory cards are not mentioned.',
+        'Disk imajı alır ve geri yükler, bunun için başka üreticilerin araçlarını kullanır; hafıza kartları geçmiyor.',
+        'Takes and restores drive images with tools of other makers; memory cards are not mentioned.',
         'https://amdt.com/resources/drive-recovery-in-a-silicon-wafer-manufacturing-facility/',
       ),
       assetcentre: cell(
@@ -662,8 +662,8 @@ export const ROWS: Row[] = [
     cells: {
       otcenter: cell(
         'yes',
-        '1351 model; 994’ünün ölçüsü belgeden, kalanlar yaklaşık.',
-        '1351 models; the size of 994 is from a document, the others are approximate.',
+        '1353 model; 1167’sinin ölçüsü belgeden, kalanlar yaklaşık.',
+        '1353 models; the size of 1167 is from a document, the others are approximate.',
       ),
       otserver: cell(
         'unknown',

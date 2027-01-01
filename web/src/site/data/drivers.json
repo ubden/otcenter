@@ -98,6 +98,16 @@
           "tr": "CPU'nun tam yedeği; düzenlenebilir proje değildir. backup_plc yetkisi ister. CPU'yu STOP'a siz alırsınız; yedek sürerken RUN'a geçemez. S7-1500 V3.0, S7-1200 G2 V4.1 ve sonrası; R/H sistemleri desteklenmez.",
           "en": "Complete backup of the CPU, not an editable project. Needs the right backup_plc. You put the CPU into STOP yourself; it cannot go to RUN during the backup. S7-1500 from V3.0, S7-1200 G2 from V4.1; no R/H systems."
         }
+      },
+      {
+        "function": "restore",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": true,
+        "note": {
+          "tr": "Tam yedek CPU'ya geri yazılır. restore_plc yetkisi ister ve CPU'yu STOP'a siz alırsınız. Hafıza kartı silinir, CPU iki kez yeniden başlar. V4.2'den itibaren sonuç program sağlamalarıyla doğrulanır. F-CPU ve R/H sistemlerine yazılmaz.",
+          "en": "Writes the complete backup back into the CPU. Needs the right restore_plc, and you put the CPU into STOP yourself. The memory card is erased and the CPU starts again twice. From V4.2 on, the checksums of the program prove the result. Never on F-CPUs and R/H systems."
+        }
       }
     ]
   },
@@ -399,6 +409,16 @@
         "note": {
           "tr": "Derlenmiş açılış uygulaması, ayarlar, reçeteler ve günlükler. Kaynak proje yalnızca cihaza konmuşsa alınır. Bağlantı, kontrolcünün dört FTP yerinden birini kullanır; hepsi doluysa boşta duran bir oturumu kapatabilir. M262 dosya yolları yeni yazılımlarda doğrulanmadı.",
           "en": "The compiled boot application, settings, recipes and logs. The source project is only read if somebody stored it in the device. A connection takes one of four FTP places; if all are taken, the controller may close an idle session. The file paths are not confirmed for new M262 firmware."
+        }
+      },
+      {
+        "function": "restore",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Açılış uygulaması /usr/App klasörüne geri yazılır, yeniden okunup karşılaştırılır. Yarıda kalırsa önceki dosyalar geri konur. Kontrolcüyü siz yeniden başlatınca geçerli olur. FTP için ADD_REMOVE hakkı olan bir hesap ister.",
+          "en": "Writes the boot application back to /usr/App, reads it again and compares it. If it breaks off, the files of before are put back. It takes effect once you start the controller again. Needs an account with the right ADD_REMOVE for FTP."
         }
       }
     ]
@@ -1121,6 +1141,16 @@
         "note": {
           "tr": "Akışlar ve modül listesi. Parolalar, settings.js ve saklanan değerler yoktur.",
           "en": "Flows and list of modules. Without passwords, settings.js and saved values."
+        }
+      },
+      {
+        "function": "restore",
+        "access": "automatic",
+        "evidence": "simulated",
+        "requires_stop": false,
+        "note": {
+          "tr": "Akışların tamamı değiştirilir ve yeniden başlar. Yazabilen bir hesap ister; yazdıktan sonra yeniden okunup karşılaştırılır.",
+          "en": "All flows are replaced and start again. Needs an account that may write; they are read again afterwards and compared."
         }
       }
     ]

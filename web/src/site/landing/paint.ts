@@ -50,7 +50,7 @@ function copyOf(canvas: HTMLCanvasElement) {
 
 /**
  * Paints the outlines of a maker's devices, and each device over its own outline as soon as
- * the library file is there. On a canvas, because a page with 1351 drawings would be heavy.
+ * the library file is there. On a canvas, because a page with 1353 drawings would be heavy.
  */
 export function paint(canvas: HTMLCanvasElement, city: City, file: VendorFile | undefined) {
   const sharp = Math.min(2, Math.max(1, devicePixelRatio))

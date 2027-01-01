@@ -1,4 +1,5 @@
 // node scripts/media/readme.mjs [--check] : fills the brand cards and the comparison into README.md and README.en.md.
+import { spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, vendors } from './lib.mjs'
@@ -48,6 +49,11 @@ function compared(lang, t) {
   return `<details>\n<summary><b>${t.table}</b></summary>\n\n${lines.join('\n')}\n\n${t.legend}\n\n</details>`
 }
 
+/** How much the full-screen view knows, as the checker counts it, also while it still finds mistakes. */
+const [, documented, connections] = spawnSync(process.execPath, [join(ROOT, 'technical/check.mjs')], { encoding: 'utf8' })
+  .stdout.match(/(\d+) models, (\d+) connections/)
+  .map(Number)
+
 let wrong = 0
 for (const [lang, file] of [['tr', 'README.md'], ['en', 'README.en.md']]) {
   const at = join(ROOT, file)
@@ -59,6 +65,9 @@ for (const [lang, file] of [['tr', 'README.md'], ['en', 'README.en.md']]) {
     if (i < 0 || j < i) throw new Error(`${file} has no place for ${name}`)
     text = `${text.slice(0, i + from.length)}\n${block}\n${text.slice(j)}`
   }
+  text = text
+    .replace(/\d+ modelin \d+ bağlantısı/, `${documented} modelin ${connections} bağlantısı`)
+    .replace(/\d+ connections of \d+ models/, `${connections} connections of ${documented} models`)
   if (text === old) continue
   if (process.argv.includes('--check')) wrong += console.log(`${file} is not up to date`) ?? 1
   else writeFileSync(at, text)

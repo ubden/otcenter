@@ -83,7 +83,7 @@ export function RunScene() {
       () => undefined,
     )
   return (
-    <section aria-labelledby="calistir" className="bg-panel py-20 sm:py-28">
+    <section aria-labelledby="calistir" className="py-20 sm:py-28">
       <div className={cx(EDGE, 'grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]')}>
         <div>
           <h2 id="calistir" className={TITLE}>

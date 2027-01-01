@@ -6,7 +6,7 @@ export const en: Words = {
   number: n,
   head: {
     title: 'OTCenter: open source backup and monitoring for PLCs, HMIs and IoT devices',
-    libraryTitle: 'OTCenter device library: 1351 PLC, HMI and IoT models',
+    libraryTitle: 'OTCenter device library: 1353 PLC, HMI and IoT models',
     skip: 'Skip to content',
     menu: 'Pages',
     home: 'OTCenter home page',
@@ -94,6 +94,9 @@ export const en: Words = {
       pin: 'Pin',
       hdmi: 'HDMI output',
       button: 'Button',
+      switch: 'Switch',
+      battery: 'Battery',
+      connector: 'Connector',
     },
   },
   panel: {
@@ -113,7 +116,7 @@ export const en: Words = {
   },
   plan: {
     title: 'Choose a model and its drawing appears on the plan',
-    lead: 'There is a drawing for each of the 1351 models in the library, with its size, lamps and terminals. All of them stand at one scale, so what is large on the plan is large in reality.',
+    lead: 'There is a drawing for each of the 1353 models in the library, with its size, lamps and terminals. All of them stand at one scale, so what is large on the plan is large in reality.',
     floor: 'Plan to try',
     shelf: 'Models on the shelf',
     search: 'Order number or name',
@@ -129,6 +132,7 @@ export const en: Words = {
     remove: 'Remove',
     clearSearch: 'Clear the search',
     toLibrary: 'Browse the whole library',
+    closer: 'Look at a PLC port by port',
     size: (w, h) => `${n(w)} × ${n(h)} mm`,
   },
   history: {
@@ -312,16 +316,48 @@ export const en: Words = {
       ],
     ],
   },
+  download: {
+    title: 'Packages for Windows, Linux and Mac',
+    none: 'The first version is not published yet. Its files will be here once it is; until then you can run OTCenter from source, as shown below.',
+    there: (version) =>
+      `Version ${version}. So far it was tried only with our own simulators; do not use it on machines in production.`,
+    failed: 'The list of versions could not be fetched.',
+    releases: 'Open it on GitHub',
+    systems: { windows: 'Windows', linux: 'Linux', mac: 'Mac' },
+    about: {
+      windows:
+        'Windows 10 or Server 2016 and later. Runs as a service and opens in a window of its own. The file is not signed, so Windows says that it does not know it.',
+      linux:
+        'Runs as a service and opens in the browser. Work with memory cards and updating from inside the program are only on Windows.',
+      mac: 'macOS 11 and later, Intel and Apple silicon. Opens in the browser, with the same limits as on Linux. The package is not signed; macOS asks for permission at first.',
+    },
+    files: {
+      setup: ['Setup', 'For most computers'],
+      portable: ['Without installation', 'For a trial, needs no administrator'],
+      deb: ['Debian and Ubuntu', 'Intel and AMD, 64 bit'],
+      debArm: ['Raspberry Pi OS, Debian, Ubuntu', 'ARM, 64 bit'],
+      rpm: ['Fedora and the Red Hat family', 'Intel and AMD, 64 bit'],
+      rpmArm: ['Fedora and the Red Hat family', 'ARM, 64 bit'],
+      tar: ['Without installation', 'Every distribution, Intel and AMD'],
+      tarArm: ['Without installation', 'Every distribution, ARM'],
+      pkg: ['Installer package', 'Intel and Apple silicon'],
+      macTar: ['Without installation', 'For a trial'],
+    },
+    get: (name, whom) => `Download ${name} (${whom})`,
+    guide: { windows: 'Installing on Windows', linux: 'Installing on Linux', mac: 'Installing on a Mac' },
+  },
   run: {
     title: 'Run it from source',
-    lead: 'There is no released setup file yet. With Rust (1.91 or later), Node.js (22.12 or later) and pnpm these lines are enough:',
+    lead: 'With Rust (1.91 or later), Node.js (22.12 or later) and pnpm these lines are enough:',
     copy: 'Copy the commands',
     copied: 'Copied',
     after:
       'Then open 127.0.0.1:8470 in your browser. Choose “Demo plant” in the first setup to try it without real devices.',
     docs: 'Documents',
     links: [
-      ['Installation guide', 'docs/kurulum.md'],
+      ['Installing on Windows', 'docs/kurulum.md'],
+      ['Installing on Linux and Mac', 'docs/kurulum-linux-mac.md'],
+      ['Backups with the maker’s program', 'docs/muhendislik-bilgisayari.md'],
       ['Architecture', 'docs/mimari.md'],
       ['How to extend the library', 'library/README.md'],
       ['First try on a real device', 'docs/saha-testi.md'],

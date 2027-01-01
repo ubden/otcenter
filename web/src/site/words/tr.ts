@@ -1,10 +1,12 @@
+import type { FileKind } from '../downloads'
+
 const n = (v: number) => v.toLocaleString('tr-TR', { useGrouping: 'min2' })
 
 export const tr = {
   number: n,
   head: {
     title: 'OTCenter: PLC, panel ve IoT cihazlarını yedekleyen açık kaynak merkez',
-    libraryTitle: 'OTCenter cihaz kütüphanesi: 1351 PLC, panel ve IoT modeli',
+    libraryTitle: 'OTCenter cihaz kütüphanesi: 1353 PLC, panel ve IoT modeli',
     skip: 'İçeriğe geç',
     menu: 'Sayfalar',
     home: 'OTCenter ana sayfası',
@@ -92,6 +94,9 @@ export const tr = {
       pin: 'Pin',
       hdmi: 'HDMI çıkışı',
       button: 'Düğme',
+      switch: 'Anahtar',
+      battery: 'Pil',
+      connector: 'Soket',
     },
   },
   panel: {
@@ -111,7 +116,7 @@ export const tr = {
   },
   plan: {
     title: 'Modeli seçin, çizimi plana gelsin',
-    lead: 'Kütüphanedeki 1351 modelin hepsinin çizimi var: ölçüleri, ışıkları ve klemensleriyle. Hepsi aynı ölçekte durur, yani planda büyük olan gerçekte de büyüktür.',
+    lead: 'Kütüphanedeki 1353 modelin hepsinin çizimi var: ölçüleri, ışıkları ve klemensleriyle. Hepsi aynı ölçekte durur, yani planda büyük olan gerçekte de büyüktür.',
     floor: 'Deneme planı',
     shelf: 'Raftaki modeller',
     search: 'Sipariş numarası veya ad',
@@ -127,6 +132,7 @@ export const tr = {
     remove: 'Kaldır',
     clearSearch: 'Aramayı temizle',
     toLibrary: 'Bütün kütüphaneyi gez',
+    closer: 'Bir PLC’yi port port inceleyin',
     size: (w: number, h: number) => `${n(w)} × ${n(h)} mm`,
   },
   history: {
@@ -302,16 +308,48 @@ export const tr = {
       ],
     ] as [string, string][],
   },
+  download: {
+    title: 'Windows, Linux ve Mac paketleri',
+    none: 'İlk sürüm henüz yayımlanmadı. Yayımlandığında dosyalar burada olacak; o güne kadar aşağıdaki gibi kaynağından çalıştırabilirsiniz.',
+    there: (version: string) =>
+      `Sürüm ${version}. Bugüne kadar yalnızca kendi simülatörlerimizle denendi; üretimdeki makinelerde kullanmayın.`,
+    failed: 'Sürümlerin listesi alınamadı.',
+    releases: 'GitHub’da açın',
+    systems: { windows: 'Windows', linux: 'Linux', mac: 'Mac' },
+    about: {
+      windows:
+        'Windows 10 veya Server 2016 ve sonrası. Hizmet olarak çalışır, kendi penceresinde açılır. Dosya imzasız olduğu için Windows onu tanımadığını söyler.',
+      linux:
+        'Hizmet olarak çalışır, tarayıcıda açılır. Hafıza kartı işleri ve programın içinden güncelleme yalnızca Windows’ta var.',
+      mac: 'macOS 11 ve sonrası, Intel ve Apple işlemci. Tarayıcıda açılır, sınırları Linux’takiyle aynıdır. Paket imzasızdır; ilk açılışta macOS izin ister.',
+    },
+    files: {
+      setup: ['Kurulum dosyası', 'Çoğu bilgisayar için'],
+      portable: ['Kurmadan çalışan', 'Denemek için, yönetici izni istemez'],
+      deb: ['Debian ve Ubuntu', 'Intel ve AMD, 64 bit'],
+      debArm: ['Raspberry Pi OS, Debian, Ubuntu', 'ARM, 64 bit'],
+      rpm: ['Fedora ve Red Hat ailesi', 'Intel ve AMD, 64 bit'],
+      rpmArm: ['Fedora ve Red Hat ailesi', 'ARM, 64 bit'],
+      tar: ['Kurmadan çalışan', 'Her dağıtım, Intel ve AMD'],
+      tarArm: ['Kurmadan çalışan', 'Her dağıtım, ARM'],
+      pkg: ['Kurulum paketi', 'Intel ve Apple işlemci'],
+      macTar: ['Kurmadan çalışan', 'Denemek için'],
+    } as Record<FileKind, [string, string]>,
+    get: (name: string, whom: string) => `${name} (${whom}) dosyasını indir`,
+    guide: { windows: 'Windows’a kurulum', linux: 'Linux’a kurulum', mac: 'Mac’e kurulum' },
+  },
   run: {
     title: 'Kaynağından çalıştırın',
-    lead: 'Yayımlanmış bir kurulum dosyası henüz yok. Rust (1.91 veya üstü), Node.js (22.12 veya üstü) ve pnpm varsa şu satırlar yeter:',
+    lead: 'Rust (1.91 veya üstü), Node.js (22.12 veya üstü) ve pnpm varsa şu satırlar yeter:',
     copy: 'Komutları kopyala',
     copied: 'Kopyalandı',
     after:
       'Sonra tarayıcıda 127.0.0.1:8470 adresini açın. İlk kurulumda “Demo fabrika” seçilirse gerçek cihaz olmadan denenebilir.',
     docs: 'Belgeler',
     links: [
-      ['Kurulum kılavuzu', 'docs/kurulum.md'],
+      ['Windows’a kurulum', 'docs/kurulum.md'],
+      ['Linux ve Mac’e kurulum', 'docs/kurulum-linux-mac.md'],
+      ['Üreticinin programıyla yedek', 'docs/muhendislik-bilgisayari.md'],
       ['Mimari', 'docs/mimari.md'],
       ['Kütüphane nasıl genişletilir', 'library/README.md'],
       ['Gerçek cihazda ilk deneme', 'docs/saha-testi.md'],

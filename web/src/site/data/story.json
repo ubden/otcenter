@@ -3,7 +3,7 @@
     "maker": "Siemens",
     "family": "SIMATIC S7-1200",
     "model": {
-      "ports": [{ "kind": "ethernet", "count": 1, "label": "X1 P1" }, { "kind": "sd", "count": 1, "label": "MC" }],
+      "ports": [{ "kind": "ethernet", "count": 1, "label": "X1 P1" }, { "kind": "sd", "count": 1, "label": "" }],
       "screen": null,
       "id": "siemens.s7-1200.cpu-1214c",
       "name": "CPU 1214C",
@@ -51,7 +51,8 @@
         { "kind": "ethernet", "count": 2, "label": "X1" },
         { "kind": "audio", "count": 1, "label": "X90" },
         { "kind": "usb_mini", "count": 1, "label": "X60" },
-        { "kind": "sd", "count": 2, "label": "" }
+        { "kind": "sd", "count": 1, "label": "X51" },
+        { "kind": "sd", "count": 1, "label": "X50" }
       ],
       "screen": { "inches": 9, "px_width": 800, "px_height": 480 },
       "id": "siemens.comfort.tp900",
@@ -106,12 +107,12 @@
       "order_code": "5069-L320ER",
       "size": { "width": 98.1, "height": 143.97, "depth": 136.81, "confirmed": true },
       "drawing": {
-        "params": { "text": "L320ER", "leds": ["RUN", "FORCE", "SD", "OK", "NET A1", "LINK A1", "NET A2", "LINK A2"] },
+        "params": { "text": "L320ER", "leds": ["RUN", "OK", "NET A1", "NET A2", "FORCE", "SD", "LINK A1", "LINK A2"] },
         "template": "rockwell-compactlogix-5380"
       },
       "note": {
-        "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-        "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+        "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır.",
+        "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types."
       }
     }
   },
@@ -130,14 +131,14 @@
       "id": "schneider.m241.tm241ce24t",
       "name": "TM241CE24T",
       "order_code": "TM241CE24T",
-      "size": { "width": 150, "height": 90, "depth": 95, "confirmed": false },
+      "size": { "width": 150, "height": 94.5, "depth": 87.5, "confirmed": true },
       "digital_inputs": 14,
       "digital_outputs": 10,
       "supply": "24 V DC",
       "drawing": { "params": { "io": 24, "cartridges": 1 }, "template": "schneider-m241" },
       "note": {
-        "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-        "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+        "tr": "Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+        "en": "The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
       }
     }
   },
@@ -148,8 +149,8 @@
       "ports": [
         { "kind": "ethernet", "count": 1, "label": "Ethernet" },
         { "kind": "usb_a", "count": 1, "label": "USB Host" },
-        { "kind": "rs232", "count": 1, "label": "COM1" },
-        { "kind": "rs485", "count": 2, "label": "COM2/COM3" }
+        { "kind": "rs232", "count": 1, "label": "COM1 (RS-232)" },
+        { "kind": "rs485", "count": 1, "label": "COM2/COM3 (RS-485)" }
       ],
       "screen": { "inches": 7, "px_width": 800, "px_height": 480 },
       "id": "weintek.ie.mt8071ie",

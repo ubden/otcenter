@@ -8,14 +8,14 @@
   <a href="https://ubden.github.io/otcenter/demo/"><b>Open the live demo</b></a> ·
   <a href="https://ubden.github.io/otcenter/">Project page</a> ·
   <a href="https://ubden.github.io/otcenter/kutuphane/">Device library</a> ·
-  <a href="#running-it">Running it</a> ·
+  <a href="#installing">Installing</a> ·
   <a href="README.md">Türkçe</a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licence: AGPL-3.0" src="https://img.shields.io/badge/licence-AGPL--3.0-2456C7"></a>
   <img alt="Status: in development" src="https://img.shields.io/badge/status-in%20development-B06A00">
-  <img alt="1351 models" src="https://img.shields.io/badge/library-1351%20models-1C6B41">
+  <img alt="1353 models" src="https://img.shields.io/badge/library-1353%20models-1C6B41">
   <img alt="Rust and React" src="https://img.shields.io/badge/Rust%20%2B%20React-one%20program-33424B">
   <img alt="Turkish and English" src="https://img.shields.io/badge/language-T%C3%BCrk%C3%A7e%20%7C%20English-33424B">
 </p>
@@ -42,7 +42,17 @@ The [**demo**](https://ubden.github.io/otcenter/demo/) is the real interface of 
 
 ### Choose the model, get its drawing
 
-There is a drawing for each of the 1351 models, with its size, lamps and terminals. Put a device on the floor plan or in its area, and the lamps show the state read from the device.
+There is a drawing for each of the 1353 models, with its size, lamps and terminals. Put a device on the floor plan or in its area, and the lamps show the state read from the device.
+
+</td>
+</tr>
+<tr>
+<td width="58%"><img src="docs/gorsel/inceleme-en.gif" alt="A PLC opens on the full screen; pressing the Ethernet socket and the supply terminal shows their details beside it"></td>
+<td>
+
+### See what every port is for
+
+Open a device on the full screen and press a socket, a terminal or a lamp: what it is for, its voltage, which cable goes there, what to do when the lamp is lit. Beside the front there are the rear, the underside, the top and the sides. The document behind each statement is named beside it; what no document says is not guessed but left out.
 
 </td>
 </tr>
@@ -80,7 +90,7 @@ The terminals of PLCs that support it and the pins of an ESP board or a Raspberr
 </tr>
 </table>
 
-There is more: images of memory cards and writing them back, a second copy of all backups on a NAS, recipes and logs from panels, loading programs onto ESP boards over the network, managing Node-RED and Zigbee2MQTT, an audit log and roles. The state of each is listed [below](#features-and-their-state).
+There is more: restoring an earlier version into the device, images of memory cards and computers, a second copy of all backups on a NAS, recipes and logs from panels, loading programs onto ESP boards over the network, managing Node-RED and Zigbee2MQTT, an audit log and roles. The state of each is listed [below](#features-and-their-state).
 
 ## Screens
 
@@ -97,11 +107,15 @@ There is more: images of memory cards and writing them back, a second copy of al
 <td><img src="docs/gorsel/ekran-kutuphane-en.webp" alt="Device library"><br><sub>Library: a drawing for every model</sub></td>
 <td><img src="docs/gorsel/ekran-panel-en.webp" alt="The screen of a panel"><br><sub>Screen: a panel in the browser, over VNC</sub></td>
 </tr>
+<tr>
+<td><img src="docs/gorsel/ekran-inceleme-en.webp" alt="The underside of a panel and the contacts of the chosen socket"><br><sub>Inspection: the underside of a panel and the contacts of a socket</sub></td>
+<td><img src="docs/gorsel/ekran-arama-en.webp" alt="List of the devices found in the network"><br><sub>Find in the network: devices are listed with make and model</sub></td>
+</tr>
 </table>
 
 ## Brand library
 
-41 makers, 265 product families, 1351 models. The size of 994 models was confirmed from a document, the others are marked as approximate. Click a card to open all drawings of that maker.
+41 makers, 266 product families, 1353 models. The size of 1167 models was confirmed from a document, the others are marked as approximate. Click a card to open all drawings of that maker.
 
 <!-- brands:start -->
 <table>
@@ -118,7 +132,7 @@ There is more: images of memory cards and writing them back, a second copy of al
 <td width="50%"><a href="https://ubden.github.io/otcenter/kutuphane/?marka=abb"><img width="420" src="docs/gorsel/marka-abb.svg" alt="ABB"></a><br><sub><b>ABB</b> · 67 models, 8 families</sub></td>
 </tr>
 <tr>
-<td width="50%"><a href="https://ubden.github.io/otcenter/kutuphane/?marka=delta"><img width="420" src="docs/gorsel/marka-delta.svg" alt="Delta Electronics"></a><br><sub><b>Delta Electronics</b> · 170 models, 33 families</sub></td>
+<td width="50%"><a href="https://ubden.github.io/otcenter/kutuphane/?marka=delta"><img width="420" src="docs/gorsel/marka-delta.svg" alt="Delta Electronics"></a><br><sub><b>Delta Electronics</b> · 172 models, 34 families</sub></td>
 <td width="50%"><a href="https://ubden.github.io/otcenter/kutuphane/?marka=weintek"><img width="420" src="docs/gorsel/marka-weintek.svg" alt="Weintek"></a><br><sub><b>Weintek</b> · 53 models, 10 families</sub></td>
 </tr>
 <tr>
@@ -142,7 +156,7 @@ There is more: images of memory cards and writing them back, a second copy of al
 
 <p align="center"><img src="docs/gorsel/karsilastirma-en.svg" width="100%" alt="Features of OTCenter compared with similar products. The same facts follow as a table."></p>
 
-The answers for OTCenter rest on trials with our own simulators. For the other products we looked at the public pages we could read; ❔ does not mean "no".
+The answers for OTCenter rest on trials with our own simulators, and with stand-ins for the makers' programs and for memory cards. For the other products we looked at the public pages we could read; ❔ does not mean "no".
 
 <!-- compare:start -->
 <details>
@@ -154,13 +168,13 @@ The answers for OTCenter rest on trials with our own simulators. For the other p
 | Free of charge | ✅ | [✅](https://github.com/OTserverOtter/OTserver/blob/main/LICENCE.md) | [❌](https://octoplant.com/pricing/) | [❌](https://literature.rockwellautomation.com/idc/groups/literature/documents/sg/ftalk-sg004_-en-p.pdf) | [❌](https://docs.copia.io/docs/git-based-source-control/administration/organizations-and-billing.md) | [❌](https://www.softwaredefinedautomation.io/pricing/) | [🟡](https://otbase.com/download-now/) |
 | Runs without a cloud | ✅ | [✅](https://www.otserver.org/docs/configuration/docker-deployment/) | [✅](https://amdt.com/resources/backup-for-manufacturing-a-service-for-all-global-bosch-locations/) | [✅](https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=66127) | [🟡](https://docs.copia.io/self-hosted-docs/getting-started/before-you-get-started.md) | [✅](https://www.softwaredefinedautomation.io/service/compliance/) | [✅](https://otbase.com/products/otbase-enterprise/) |
 | Installs from one file | 🟡 | [❌](https://www.otserver.org/docs/configuration/docker-deployment/) | [❔](https://www.joltek.com/technologies/amdt/octoplant/architecture) | [❌](https://literature.rockwellautomation.com/idc/groups/literature/documents/in/ftac-in005_-en-e.pdf) | [🟡](https://docs.copia.io/self-hosted-docs/copia-web-app/self-hosted-bootstrap-pre-requisites) | [🟡](https://docs.eu1.sdaconsole.io/core-concepts-and-features/sda-gateway/step-2-gateway-installation) | [❌](https://otbase.com/products/otbase-enterprise/) |
-| Scheduled backup from the device | 🟡 | [❌](https://www.otserver.org/protocols/s7/) | [✅](https://octoplant.com/solutions/plc-scada-hmi-backup-version-control-recovery/) | [✅](https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=66127) | [✅](https://docs.copia.io/docs/devicelink/jobs/creating-jobs.md) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-actions) | [❔](https://otbase.com/features/ot-configuration-management/) |
+| Scheduled backup from the device | ✅ | [❌](https://www.otserver.org/protocols/s7/) | [✅](https://octoplant.com/solutions/plc-scada-hmi-backup-version-control-recovery/) | [✅](https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=66127) | [✅](https://docs.copia.io/docs/devicelink/jobs/creating-jobs.md) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-actions) | [❔](https://otbase.com/features/ot-configuration-management/) |
 | Version history of programs | ✅ | [🟡](https://github.com/OTserverOtter/OTserver/blob/main/src/collections/AuditLogs.ts) | [✅](https://amdt.com/about-octoplant/) | [✅](https://www.rockwellautomation.com/en-pl/docs/factorytalk-assetcentre/16-00-00/ftacmainen-ditamap/archive/ftac-archive-faq.html) | [✅](https://docs.copia.io/docs/git-based-source-control/basic/making-changes/saving-changes.md) | [✅](https://www.softwaredefinedautomation.io/service/version-control/) | [🟡](https://otbase.com/features/ot-configuration-management/) |
 | History kept in git | ✅ | [❌](https://github.com/OTserverOtter/OTserver/blob/main/src/collections/AuditLogs.ts) | [❌](https://www.joltek.com/technologies/automation-change-management/plc-version-control-software-comparison) | [❌](https://www.joltek.com/blog/factorytalk-assetcentre) | [✅](https://docs.copia.io/docs/support/faqs/git-based-source-control.md) | [🟡](https://www.softwaredefinedautomation.io/faq-integration/) | [❔](https://otbase.com/features/ot-configuration-management/) |
-| Difference between two versions | 🟡 | [❔](https://www.otserver.org/features/) | [✅](https://octoplant.com/octoplant/) | [✅](https://www.joltek.com/blog/factorytalk-assetcentre) | [✅](https://docs.copia.io/docs/overview/supported-vendors-and-device-types) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/projects/project-view-and-compare) | [❔](https://otbase.com/features/ot-configuration-management/) |
-| Noticing changes made outside | 🟡 | [🟡](https://github.com/OTserverOtter/OTserver/blob/main/src/domain/assetNotifications.ts) | [✅](https://amdt.com/about-octoplant/) | [✅](https://www.rockwellautomation.com/en-us/docs/factorytalk-assetcentre/16-00-00/ftacmainen-ditamap/schedules.html) | [✅](https://docs.copia.io/docs/devicelink/administration/notifications.md) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/devices/device-backups) | [✅](https://otbase.com/features/ot-configuration-management/) |
-| Writing back to the device | 🟡 | [❌](https://github.com/OTserverOtter/OTserver-otter) | [✅](https://octoplant.com/solutions/plc-scada-hmi-backup-version-control-recovery/) | [🟡](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/secure-um001_-en-p.pdf) | [🟡](https://help.copia.io/knowledge/can-devicelink-deploy-code-to-devices) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-supported-vendors/) | [❔](https://otbase.com/features/ot-configuration-management/) |
-| Images of disks or memory cards | 🟡 | [❔](https://www.otserver.org/features/) | [✅](https://amdt.com/resources/drive-recovery-in-a-silicon-wafer-manufacturing-facility/) | [❔](https://www.rockwellautomation.com/en-fi/docs/factorytalk-assetcentre/16-00-00/ftacmainen-ditamap/welcome-to-factorytalk-assetcentre/ftac-disaster-recov-capability/remote-comp-disaster-recov.html) | [❔](https://www.acronis.com/en/integrations/copia-automation.md) | [❔](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-actions) | [❔](https://otbase.com/features/ot-configuration-management/) |
+| Difference between two versions | ✅ | [❔](https://www.otserver.org/features/) | [✅](https://octoplant.com/octoplant/) | [✅](https://www.joltek.com/blog/factorytalk-assetcentre) | [✅](https://docs.copia.io/docs/overview/supported-vendors-and-device-types) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/projects/project-view-and-compare) | [❔](https://otbase.com/features/ot-configuration-management/) |
+| Noticing changes made outside | ✅ | [🟡](https://github.com/OTserverOtter/OTserver/blob/main/src/domain/assetNotifications.ts) | [✅](https://amdt.com/about-octoplant/) | [✅](https://www.rockwellautomation.com/en-us/docs/factorytalk-assetcentre/16-00-00/ftacmainen-ditamap/schedules.html) | [✅](https://docs.copia.io/docs/devicelink/administration/notifications.md) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/devices/device-backups) | [✅](https://otbase.com/features/ot-configuration-management/) |
+| Writing back to the device | ✅ | [❌](https://github.com/OTserverOtter/OTserver-otter) | [✅](https://octoplant.com/solutions/plc-scada-hmi-backup-version-control-recovery/) | [🟡](https://literature.rockwellautomation.com/idc/groups/literature/documents/um/secure-um001_-en-p.pdf) | [🟡](https://help.copia.io/knowledge/can-devicelink-deploy-code-to-devices) | [✅](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-supported-vendors/) | [❔](https://otbase.com/features/ot-configuration-management/) |
+| Images of disks or memory cards | ✅ | [❔](https://www.otserver.org/features/) | [✅](https://amdt.com/resources/drive-recovery-in-a-silicon-wafer-manufacturing-facility/) | [❔](https://www.rockwellautomation.com/en-fi/docs/factorytalk-assetcentre/16-00-00/ftacmainen-ditamap/welcome-to-factorytalk-assetcentre/ftac-disaster-recov-capability/remote-comp-disaster-recov.html) | [❔](https://www.acronis.com/en/integrations/copia-automation.md) | [❔](https://docs.eu1.sdaconsole.io/core-concepts-and-features/pipelines/pipeline-actions) | [❔](https://otbase.com/features/ot-configuration-management/) |
 | Panel screen in the browser (VNC) | ✅ | [❔](https://www.otserver.org/features/) | [❔](https://octoplant.com/octoplant/) | [❔](https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=64737) | [❔](https://docs.copia.io/docs/llms.txt) | [❔](https://docs.eu1.sdaconsole.io/platform-overview/architecture/sda-connectivity-service/) | [❔](https://otbase.com/features/ot-asset-inventory/) |
 | Placement on a floor plan | ✅ | [❔](https://www.otserver.org/features/) | [❔](https://octoplant.com/solutions/asset-management/) | [❔](https://www.rockwellautomation.com/en-fi/docs/factorytalk-assetcentre/16-00-00/assetcentrewebhelp-ditamap/welcome-to--ftasc--web-client/assets.html) | [❔](https://docs.copia.io/docs/devicelink/dashboard.md) | [🟡](https://docs.eu1.sdaconsole.io/introduction/release-notes/release-notes-Q2_2026) | [✅](https://otbase.com/) |
 | A drawing for each model | ✅ | [❔](https://www.otserver.org/docs/inventory-structure/device-catalog/) | [❔](https://octoplant.com/solutions/asset-management/) | [❔](https://www.rockwellautomation.com/en-fi/docs/factorytalk-assetcentre/16-00-00/assetcentrewebhelp-ditamap/welcome-to--ftasc--web-client/assets.html) | [❔](https://docs.copia.io/docs/devicelink/projects-and-devices.md) | [❔](https://docs.eu1.sdaconsole.io/core-concepts-and-features/devices/) | [🟡](https://support.langner.com/hc/en-us/articles/360022392971-Device-profiles) |
@@ -183,17 +197,23 @@ The answers for OTCenter rest on trials with our own simulators. For the other p
 | | State |
 |---|---|
 | Device inventory, areas, placement on a floor plan | Works |
-| Library with a drawing for each model | 265 product families, 1351 models |
+| Library with a drawing for each model | 266 product families, 1353 models |
+| Full-screen inspection: sockets, terminals, voltage and current, cables, lamps and fault codes | 10028 connections of 1307 models taken from documents; sides other than the front are schematic |
+| Searching the network for devices: make, model and connecting with a click over the recommended protocol | Tried on simulators; how each make is found (in Turkish): [kesif.md](docs/protokol/kesif.md) |
 | Finding devices on an MQTT broker and adding them together | ESP, ESPHome, Tasmota and Zigbee |
 | Live health checks, event log | With the drivers below |
 | Live inputs and outputs (PLC terminals, pins of ESP boards and Raspberry Pi) | With the drivers below |
-| Program history (git), noticing changes made outside | From the device or by watching the project folder |
+| Program history (git), noticing changes made outside | From the device, with the maker's program, or by watching the project folder |
+| Restoring an earlier version into the device: save first, then write, then compare | Siemens Web API, Schneider M241/M251/M262, Node-RED; only tried on simulators |
+| Starting the maker's program on an engineering computer (read, load, convert a project to text) | Tried with the real bridge and a stand-in for the maker's program; the ready scripts have not been run with the makers' software yet |
 | Loading a program onto an ESP board over the network | Only tried with a virtual board |
-| Taking and writing back images of memory cards | Works, not tried with a real card |
+| Taking and writing back images of memory cards and removed disks | Works, not tried with a real card |
+| Image of a running Windows or Linux computer, made by an imaging program that you set up on it | Tried with the real bridge and a stand-in program; that program's own tools restore the image |
 | Copy of the backups on a second disk or a NAS, getting back one file or the whole installation | Works, not tried with a real NAS |
 | Collecting recipes and log files from panels (Weintek, GOT2000, DOP-100) | Only tried with a virtual panel |
 | Windows service and a window of its own | Works, tried on Windows Server 2022 |
-| Setup file | Works, tried on Windows Server 2022; not signed |
+| Setup file for Windows | Works, tried on Windows Server 2022; not signed |
+| Packages for Linux (.deb, .rpm, .tar.gz) and Mac (.pkg) | [Prepared](docs/kurulum-linux-mac.md) (guide in Turkish); GitHub tries them with the demo plant after every change, on Ubuntu 24.04, macOS 15 and in a container with AlmaLinux 9; not tried on other distributions, and nobody has used them on a computer of their own yet |
 | winget and Microsoft Store | Files are ready, to be sent once the first release is published |
 | Checking GitHub for a new version and installing it by itself if wanted | Tried from end to end with our own test server; there is no published version yet |
 | Copy in the cloud | Planned |
@@ -204,41 +224,45 @@ The answers for OTCenter rest on trials with our own simulators. For the other p
 <details>
 <summary><b>Drivers: what works with which device</b></summary>
 
-| Connection | Health | Live I/O | Fetching the program | Noticing changes |
-|---|---|---|---|---|
-| Siemens S7-300/400 | yes | yes | yes | yes |
-| Siemens S7-1500, S7-1200 G2 (Web API) | yes | – | only while the CPU is in STOP | yes |
-| Mitsubishi MELSEC (SLMP) | yes | yes | – | hint; not on FX5 |
-| Omron (FINS) | yes | yes | CS, CJ, CP1L and CP1H | yes |
-| FATEK | yes | yes | – | – |
-| LS ELECTRIC (FEnet) | yes | yes | – | hint |
-| Rockwell (EtherNet/IP) | yes | – | – | hint |
-| Schneider M340 (UMAS) | reachable | – | – | hint |
-| Schneider M221 (Modbus TCP) | yes | – | – | yes |
-| Schneider M241, M251, M262 (Modbus TCP) | yes | – | – | hint |
-| Delta DVP ES2, EX2, SS2, SA2, SX2, SE (Modbus TCP) | yes | yes | – | hint |
-| Schneider M241, M251, M262 (FTP, FTPS) | reachable | – | compiled program and settings | yes |
-| Omron NJ, NX (FTP) | reachable | – | a backup that is ready on the SD card | new backups |
-| Weintek panel (if the project has a MODBUS server) | yes | – | – | hint |
-| Modbus TCP | reachable | yes | – | – |
-| ESP board (MQTT) | yes | yes | – | yes |
-| ESPHome | yes | yes | – | hint |
-| Tasmota | yes | yes | – | – |
-| Shelly | yes | yes | yes | yes |
-| Zigbee devices (Zigbee2MQTT) | yes | yes | – | – |
-| Zigbee2MQTT installation | yes | – | its backup, if allowed | hint |
-| Raspberry Pi and Linux (SSH) | yes | yes | yes | yes |
-| Node-RED | yes | – | flows | yes |
+| Connection | Health | Live I/O | Fetching the program | Noticing changes | Restoring into the device |
+|---|---|---|---|---|---|
+| Siemens S7-300/400 | yes | yes | yes | yes | – |
+| Siemens S7-1500, S7-1200 G2 (Web API) | yes | – | while the CPU is in STOP; S7-1500 from V4.2 also while it runs, if you allow it | from V4.2 | complete backup, while the CPU is in STOP |
+| Mitsubishi MELSEC (SLMP) | yes | yes | – | hint; not on FX5 | – |
+| Omron (FINS) | yes | yes | CS, CJ, CP1L and CP1H | yes | – |
+| FATEK | yes | yes | – | – | – |
+| LS ELECTRIC (FEnet) | yes | yes | – | hint | – |
+| Rockwell (EtherNet/IP) | yes | – | – | hint | – |
+| Schneider M340 (UMAS) | reachable | – | – | hint | – |
+| Schneider M221 (Modbus TCP) | yes | – | – | yes | – |
+| Schneider M241, M251, M262 (Modbus TCP) | yes | – | – | hint | – |
+| Delta DVP ES2, EX2, SS2, SA2, SX2, SE (Modbus TCP) | yes | yes | – | hint | – |
+| Schneider M241, M251, M262 (FTP, FTPS) | reachable | – | compiled program and settings | yes | program; takes effect when you restart it |
+| Omron NJ, NX (FTP) | reachable | – | a backup that is ready on the SD card | new backups | – |
+| Weintek panel (if the project has a MODBUS server) | yes | – | – | hint | – |
+| Modbus TCP | reachable | yes | – | – | – |
+| ESP board (MQTT) | yes | yes | – | yes | new programs are loaded |
+| ESPHome | yes | yes | – | hint | – |
+| Tasmota | yes | yes | – | – | – |
+| Shelly | yes | yes | yes | yes | – |
+| Zigbee devices (Zigbee2MQTT) | yes | yes | – | – | – |
+| Zigbee2MQTT installation | yes | – | its backup, if allowed | hint | – |
+| Raspberry Pi and Linux (SSH) | yes | yes | yes | yes | – |
+| Node-RED | yes | – | flows | yes | flows |
 
 A "hint" shows that the program may have changed, it does not prove it.
 
-Two connections are used together for devices that tell their state one way and give their program another way. Where a program cannot be fetched over the network, the history is kept by adding the project file or by watching the engineering folder.
+Two connections are used together for devices that tell their state one way and give their program another way. Where the table says "–", the maker's own program on an engineering computer can step in: OTCenter starts it through the bridge, and it reads or loads the device ([engineering computer](docs/muhendislik-bilgisayari.md), in Turkish; [scripts](engineering/README.md)). Without that, the history is kept by adding the project file or by watching the engineering folder.
 
 Every ability carries an evidence label: *unverified*, *documented*, *tried in the simulator* or *verified in the field*. At present nothing is verified in the field.
 
 </details>
 
-## Running it
+## Installing
+
+The first version is not published yet. Once it is, the files for Windows, Linux and Mac will be on the [project page](https://ubden.github.io/otcenter/#indir) and on [GitHub](https://github.com/ubden/otcenter/releases). The steps, in Turkish: [Windows](docs/kurulum.md), [Linux and Mac](docs/kurulum-linux-mac.md).
+
+## Running it from source
 
 You need [Rust](https://rustup.rs) 1.91 or later, [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io).
 
@@ -252,7 +276,7 @@ cargo run --release -p otc-server
 
 Open <http://127.0.0.1:8470> in a browser. The first setup takes five short steps; with "Demo plant" at the end you can try everything with virtual devices.
 
-The data is in `%ProgramData%\OTCenter`. Use `--data <folder>` for another place. If the administrator's password is lost: `otcenter reset-password <user>`, from an administrator prompt when OTCenter is installed as a service. To come back from a second copy, use the link on the first setup page or `otcenter restore`.
+The data is in `%ProgramData%\OTCenter` on Windows, `/var/lib/otcenter` on Linux and `/Library/Application Support/OTCenter` on a Mac. Use `--data <folder>` for another place. If the administrator's password is lost: `otcenter reset-password <user>`, from an administrator prompt when OTCenter is installed as a service. To come back from a second copy, use the link on the first setup page or `otcenter restore`.
 
 ### Watching projects on an engineering computer
 
@@ -263,16 +287,20 @@ otcenter-bridge pair <code> --allow "C:\Projects"
 otcenter-bridge run
 ```
 
+The same bridge can start the maker's program that is installed there: [scripts](engineering/README.md).
+
 ## Safety principles
 
 - Monitoring only sends read commands. It is fixed which commands each driver may send, and no other command reaches the network.
+- OTCenter writes into a device in only two jobs: loading a program onto an ESP board and restoring an earlier version. Both ask for the name of the device and for the word that the machine is safe, and save what is there first.
+- A person can also press the buttons of a panel over VNC. That needs a permission of its own and a reason, one person at a time can do it, and it goes into the audit log.
 - Passwords and read protection are never bypassed; the result is shown as "protected".
 - At first the server can only be opened on the computer it runs on. When an administrator allows network access, the connection is encrypted with TLS.
 - Device passwords are stored encrypted, and the actions of users go into a chained audit log.
 
 ## Documents
 
-They are written in Turkish: [installation](docs/kurulum.md), [updates](docs/guncelleme.md), [architecture](docs/mimari.md), [extending the device library](library/README.md), [first trial on a real device](docs/saha-testi.md), [research notes](docs/arastirma).
+They are written in Turkish: [installation](docs/kurulum.md), [engineering computer](docs/muhendislik-bilgisayari.md), [updates](docs/guncelleme.md), [architecture](docs/mimari.md), [extending the device library](library/README.md), [first trial on a real device](docs/saha-testi.md), [research notes](docs/arastirma).
 
 ## Licence
 

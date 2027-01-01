@@ -5,6 +5,10 @@
 html {
   scroll-padding-top: 24px;
 }
+/* The close look at a device takes the whole page; the foot waits under the shelves. */
+.site-library main:has(.look-room) > :is(p, footer) {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

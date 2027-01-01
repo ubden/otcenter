@@ -6,6 +6,8 @@ interface Asked {
   tur?: string
   ara?: string
   model?: string
+  /** The side that fills the screen. */
+  incele?: string
 }
 
 export function libraryLink(asked: Asked = {}): string {

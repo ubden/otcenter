@@ -1,6 +1,6 @@
 import { MAKER_LOGOS } from '../logos'
 
-/** Pixels for a millimetre: small enough for 1351 devices, large enough to tell a panel from a module. */
+/** Pixels for a millimetre: small enough for 1353 devices, large enough to tell a panel from a module. */
 export const scaleFor = (page: number) => (page < 700 ? 0.085 : 0.135)
 const GAP = 3
 const FAMILY_GAP = 11

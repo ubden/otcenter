@@ -4,6 +4,7 @@ import { BackupScene } from './BackupScene'
 import { HonestScene, RunScene } from './Closing'
 import { CompareScene } from './CompareScene'
 import { DemoScene } from './DemoScene'
+import { DownloadScene } from './DownloadScene'
 import { HistoryScene } from './HistoryScene'
 import { IoScene } from './IoScene'
 import { IotScene } from './IotScene'
@@ -31,6 +32,7 @@ export default function Story() {
         <MakersScene />
         <CompareScene />
         <HonestScene />
+        <DownloadScene />
         <RunScene />
       </main>
       <Foot />
