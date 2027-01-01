@@ -43,6 +43,16 @@ Hareket bir şeyin nereden gelip nereye gittiğini anlatır, süs değildir.
 - Çizimler birbirine göre gerçek oranda durur. Aynı sırada farklı ölçek kullanılacaksa bu yazıyla söylenir.
 - OTCenter'ın bilmediği ışık yanmaz ve "okunamaz" der.
 
+## Cihazı inceleme
+
+`/kutuphane?model=<id>&incele=<yüz>`: menü yerinde kalır, içerik alanının tamamı cihaz olur (`pages/library/inspect`). Kütüphanedeki tam ekran simgesinden ve cihaz sayfasındaki "Tam ekranda incele" düğmesinden açılır; "Geri dön" ve Escape gelinen sayfaya götürür.
+
+- `Canvas` çizimi taşır ve büyütür, nereye dokunulduğunu bulur. Hangi soketin nerede durduğunu `spots.ts` çizimin kendisine sorar; şablonlara ayrıca bir yer listesi yazılmaz.
+- Sağdaki dört sekme `technical/` verisini gösterir: bağlantılar, elektrik, arızalar, cihaz. Belgede olmayan değer gösterilmez, yerine ne eksik olduğu söylenir.
+- Ön yüz cihazın teslim edildiği gibidir. Kapak altında duran (`covered`) veya ayrı satılan parçayla gelen (`optional`) bağlantının yeri kesik çizgiyle görünür; üzerine gelince veya seçilince ortaya çıkar, araç çubuğundaki düğme hepsini birden gösterir. Böylece hiçbir şey komşusunun adını kapatmaz.
+- Ön dışındaki yüzler cihazın ölçüsüyle çizilir, ama şematiktir ve sayfa bunu yazar. Yeri belgede ölçülü olmayan soket için "Çizimdeki yeri yaklaşıktır" denir.
+- Şablon bir düğmeyi, anahtarı, pili veya fişi kendisi çiziyorsa `part('switch', …)` gibi sarılır. Sarılmazsa sayfa aynı yere ikinci bir tane çizer.
+
 ## Parçalar
 
 `ui/base.tsx`: `Button`, `IconButton`, `Field`, `Input`, `TextArea`, `Select`, `SearchInput`, `Chip`, `Switch` (hemen etkili), `Tick` (formla birlikte gönderilen), `Segmented`, `Tabs`, `Heading`, `Facts`, `Panel`, `Modal` (`aside` ile yanında sahne), `Confirm`, `Menu`, `Empty`, `ErrorNote`, `Loading`.

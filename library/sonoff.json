@@ -237,7 +237,8 @@
                 "Input: 100-240V~ 50/60Hz",
                 "Output: 100-240V~ 50/60Hz",
                 "Max. Load: 10A"
-              ]
+              ],
+              "onoff": true
             }
           },
           "note": {
@@ -1551,6 +1552,10 @@
         {
           "title": "Tasmota getting started (safety and flashing)",
           "url": "https://tasmota.github.io/docs/Getting-Started/"
+        },
+        {
+          "title": "TH Elite help page (dry contact NC, NO, COM)",
+          "url": "https://help.sonoff.tech/docs/thr316-20d/"
         }
       ],
       "driver": "tasmota",
@@ -1693,9 +1698,16 @@
             }
           },
           "note": {
-            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. Üst kenarda sensör yuvası (GPIO25) ve 5-30 V, 1 A kuru kontak (GPIO4) vardır. 20 A sürümü (THR320D) aynı kutudadır.",
-            "en": "16 A. The picture shows it without the cover of the terminals at the bottom. The sensor socket (GPIO25) and a dry contact for 5-30 V, 1 A (GPIO4) are at the upper edge. The 20 A version (THR320D) has the same housing."
-          }
+            "tr": "16 A. Resim, alttaki klemens kapağı çıkarılmış hâlini gösterir. Üst kenarda sensör yuvası (GPIO25) ve 5-30 V, 1 A kuru kontak (GPIO4) vardır. Kuru kontağın uçları NC, NO ve COM olarak adlandırılır; fişteki sıraları belgede verilmez. 20 A sürümü (THR320D) aynı kutudadır.",
+            "en": "16 A. The picture shows it without the cover of the terminals at the bottom. The sensor socket (GPIO25) and a dry contact for 5-30 V, 1 A (GPIO4) are at the upper edge. The contacts are called NC, NO and COM; the documents do not give their order in the plug. The 20 A version (THR320D) has the same housing."
+          },
+          "ports": [
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "sensor"
+            }
+          ]
         }
       ]
     },
@@ -2079,6 +2091,11 @@
               "pins": [
                 {
                   "number": 1,
+                  "name": "·",
+                  "kind": "unused"
+                },
+                {
+                  "number": 2,
                   "name": "L2",
                   "kind": "signal",
                   "address": "GPIO19",
@@ -2087,7 +2104,7 @@
                   ]
                 },
                 {
-                  "number": 2,
+                  "number": 3,
                   "name": "L1",
                   "kind": "signal",
                   "address": "GPIO22",
@@ -2096,12 +2113,12 @@
                   ]
                 },
                 {
-                  "number": 3,
+                  "number": 4,
                   "name": "L",
                   "kind": "power"
                 },
                 {
-                  "number": 4,
+                  "number": 5,
                   "name": "N",
                   "kind": "power"
                 }

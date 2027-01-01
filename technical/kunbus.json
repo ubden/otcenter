@@ -1,0 +1,4568 @@
+{
+ "vendor": "kunbus",
+ "sources": {
+  "c5": {
+   "title": "RevPi Connect 5 documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-connect-5"
+  },
+  "c5p": {
+   "title": "RevPi Connect 5 front picture",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-connect-5-aufbau.png"
+  },
+  "c4": {
+   "title": "RevPi Connect 4 documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-connect-4"
+  },
+  "c4p": {
+   "title": "RevPi Connect 4 front picture",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-connect-4-aufbau.png"
+  },
+  "cs": {
+   "title": "RevPi Connect S/SE documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-connect-s"
+  },
+  "csp": {
+   "title": "RevPi Connect S front picture",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-connect-s-aufbau.png"
+  },
+  "co": {
+   "title": "RevPi Core S/SE documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-core-s"
+  },
+  "cop": {
+   "title": "RevPi Core S front picture",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-core-s-aufbau.png"
+  },
+  "fl": {
+   "title": "RevPi Flat S documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-flat-s"
+  },
+  "flp": {
+   "title": "RevPi Flat S picture of all sides",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-flat-s-aufbau.png"
+  },
+  "dio": {
+   "title": "RevPi DIO documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-dio"
+  },
+  "aio": {
+   "title": "RevPi AIO documentation",
+   "url": "https://revolutionpi.com/en/docs/revpi-aio"
+  },
+  "cm": {
+   "title": "RevPi Compact user manual (EN, V01)",
+   "url": "https://revolutionpi.com/fileadmin/downloads/legacy/RevPi-Compact-Manual-EN_V01.pdf"
+  },
+  "cmp": {
+   "title": "RevPi Compact front picture",
+   "url": "https://revolutionpi.com/docu_static/img/revpi-compact-aufbau.png"
+  },
+  "pi4sch": {
+   "title": "Raspberry Pi 4 Model B reduced schematics (RP-008345-DS-1)",
+   "url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008345-DS-1-raspberry-pi-4-reduced-schematics.pdf"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "kunbus.revpi-connect.*",
+    "kunbus.revpi-core.core-s"
+   ],
+   "sources": [
+    {
+     "of": "c5",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "c4",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "cs",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "co",
+     "where": "section \"Technical data\""
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, Raspberry Pi tabanlı açık kaynak endüstriyel bilgisayar. İşletim sistemi Linux; program Python, CODESYS veya Node-RED ile yazılır. Yanına takılan modüllerle giriş çıkış kazanır, değerleri PiCtory programında yapılandırılır. Sahada küçük kumanda, veri toplama ve ağ geçidi olarak kullanılır.",
+    "en": "Open-source industrial PC for the DIN rail, based on a Raspberry Pi module. It runs Linux; programs are written in Python, CODESYS or Node-RED. Modules plugged at its sides add inputs and outputs, which are set up in the PiCtory program. Used for small controls, data logging and as gateway."
+   },
+   "terms": {
+    "24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (10,8–28,8 V)",
+      "en": "24 V DC (10.8–28.8 V)"
+     },
+     "what": {
+      "tr": "Cihazın 24 V besleme girişi.",
+      "en": "24 V supply input of the device."
+     },
+     "tip": {
+      "tr": "28,8 V değerini aşmayın, kutbu takmadan önce ölçün.",
+      "en": "Never more than 28.8 V; check the polarity before you plug it in."
+     }
+    },
+    "0V": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin 0 V ucu.",
+      "en": "0 V of the supply."
+     }
+    },
+    "FE": {
+     "role": "earth",
+     "what": {
+      "tr": "Fonksiyon topraklaması. Pano toprak barasına kısa telle bağlanır, parazitleri azaltır.",
+      "en": "Functional earth. Wire it with a short lead to the earth bar of the cabinet, it lowers interference."
+     },
+     "tip": {
+      "tr": "24 V beslemenin 0 V ucu ile karıştırmayın.",
+      "en": "Do not mistake it for the 0 V of the supply."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "RS-485 hattının 0 V referansı.",
+      "en": "0 V reference of the RS-485 line."
+     }
+    },
+    "P": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı veri hattı; başka üreticide D+ yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Positive RS-485 data line; other makers write D+. The letters A and B do not mean the same line at every maker."
+     },
+     "tip": {
+      "tr": "Haberleşme yoksa ilk iş P ve N uçlarını yer değiştirip deneyin.",
+      "en": "If there is no communication, first try swapping P and N."
+     }
+    },
+    "N": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi veri hattı; başka üreticide D- yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Negative RS-485 data line; other makers write D-. The letters A and B do not mean the same line at every maker."
+     }
+    },
+    "NC*": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    },
+    "·": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Beslemeyi en son bağlayın. Tam USB akımı ve gerilim düşmesine dayanma yalnız 24 V (-15 % ile +20 %) beslemede geçerlidir.",
+     "en": "Connect the supply last. Full USB current and ride-through of short dips hold only with a 24 V supply (-15 % to +20 %)."
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-connect.connect-5"
+   ],
+   "sources": [
+    {
+     "of": "c5",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "c5",
+     "where": "section \"Components\""
+    },
+    {
+     "of": "c5p",
+     "where": "picture"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "power": {
+     "tr": "En çok 22 W (iki USB soketinde 900 mA dahil); USB ve HDMI kullanılmadan çoğunlukla 6 W altında",
+     "en": "22 W at most (with 900 mA at both USB sockets); without USB and HDMI mostly below 6 W"
+    },
+    "battery": {
+     "tr": "CR2032, yalnız saat için, ömrü yaklaşık 10 yıl",
+     "en": "CR2032 for the clock only, lasts about 10 years"
+    },
+    "isolation": {
+     "tr": "RS-485 ve CAN cihazdan yalıtılmıştır",
+     "en": "RS-485 and CAN are isolated from the device"
+    },
+    "temperature": {
+     "tr": "-25 ile +60 °C",
+     "en": "-25 to +60 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "H": {
+     "role": "data",
+     "what": {
+      "tr": "CAN High hattı.",
+      "en": "CAN High line."
+     }
+    },
+    "L": {
+     "role": "data",
+     "what": {
+      "tr": "CAN Low hattı.",
+      "en": "CAN Low line."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Hattın 0 V referansı (RS-485 veya CAN), cihaz beslemesinden yalıtılmıştır.",
+      "en": "0 V reference of the bus (RS-485 or CAN), isolated from the supply."
+     },
+     "tip": {
+      "tr": "Diğer cihazların hat referansına bağlayın, 24 V beslemenin 0 V ucuna değil.",
+      "en": "Join it to the bus reference of the other devices, not to the 0 V of the 24 V supply."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "x1",
+     "label": "X1",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Monitör çıkışı (micro HDMI), cihazın üst yüzündedir. Yalnız ilk kurulumda veya masaüstü kullanımında gerekir.",
+      "en": "Monitor output (micro HDMI) on the top side. Only needed for the first set-up or desktop use."
+     },
+     "level": {
+      "tr": "HDMI 2.0a, en çok 4K",
+      "en": "HDMI 2.0a, up to 4K"
+     },
+     "rows": [
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9",
+       "11",
+       "13",
+       "15",
+       "17",
+       "19"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "HPD",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın takılı olduğunu bildirir.",
+        "en": "Tells the board that a display is plugged in."
+       }
+      },
+      "2": {
+       "signal": "Utility",
+       "role": "control",
+       "what": {
+        "tr": "Ek işlev ucu (Utility).",
+        "en": "Contact for extra functions (utility)."
+       }
+      },
+      "3": {
+       "signal": "TMDS D2+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, artı uç.",
+        "en": "Picture data, pair 2, positive line."
+       }
+      },
+      "4": {
+       "signal": "D2 shield",
+       "role": "shield",
+       "what": {
+        "tr": "2. veri çiftinin ekranı.",
+        "en": "Shield of the data 2 pair."
+       }
+      },
+      "5": {
+       "signal": "TMDS D2-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, eksi uç.",
+        "en": "Picture data, pair 2, negative line."
+       }
+      },
+      "6": {
+       "signal": "TMDS D1+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, artı uç.",
+        "en": "Picture data, pair 1, positive line."
+       }
+      },
+      "7": {
+       "signal": "D1 shield",
+       "role": "shield",
+       "what": {
+        "tr": "1. veri çiftinin ekranı.",
+        "en": "Shield of the data 1 pair."
+       }
+      },
+      "8": {
+       "signal": "TMDS D1-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, eksi uç.",
+        "en": "Picture data, pair 1, negative line."
+       }
+      },
+      "9": {
+       "signal": "TMDS D0+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, artı uç.",
+        "en": "Picture data, pair 0, positive line."
+       }
+      },
+      "10": {
+       "signal": "D0 shield",
+       "role": "shield",
+       "what": {
+        "tr": "0. veri çiftinin ekranı.",
+        "en": "Shield of the data 0 pair."
+       }
+      },
+      "11": {
+       "signal": "TMDS D0-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, eksi uç.",
+        "en": "Picture data, pair 0, negative line."
+       }
+      },
+      "12": {
+       "signal": "TMDS CLK+",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin artı ucu.",
+        "en": "Positive line of the clock pair."
+       }
+      },
+      "13": {
+       "signal": "CLK shield",
+       "role": "shield",
+       "what": {
+        "tr": "Saat çiftinin ekranı.",
+        "en": "Shield of the clock pair."
+       }
+      },
+      "14": {
+       "signal": "TMDS CLK-",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin eksi ucu.",
+        "en": "Negative line of the clock pair."
+       }
+      },
+      "15": {
+       "signal": "CEC",
+       "role": "control",
+       "what": {
+        "tr": "Cihazların birbirine kumanda etmesi için tek telli hat.",
+        "en": "Single wire by which the devices control each other."
+       }
+      },
+      "16": {
+       "signal": "GND",
+       "role": "zero",
+       "what": {
+        "tr": "Kumanda ve tanıtım hatlarının 0 V ucu.",
+        "en": "0 V of the control and identity lines."
+       }
+      },
+      "17": {
+       "signal": "SCL",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın saati (DDC).",
+        "en": "Clock of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "18": {
+       "signal": "SDA",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın verisi (DDC).",
+        "en": "Data of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "19": {
+       "signal": "+5V",
+       "role": "supply_out",
+       "level": {
+        "tr": "+5 V DC, en çok 50 mA",
+        "en": "+5 V DC, 50 mA at most"
+       },
+       "what": {
+        "tr": "Yalnız ekranın tanıtım belleği için küçük besleme.",
+        "en": "Small supply, only for the identity memory of the display."
+       },
+       "tip": {
+        "tr": "Çevirici veya başka aygıt beslemek için kullanmayın.",
+        "en": "Do not feed converters or other devices from it."
+       }
+      }
+     },
+     "sources": [
+      {
+       "of": "pi4sch",
+       "where": "sheet 1: contact order of a micro HDMI socket"
+      }
+     ],
+     "tips": [
+      {
+       "tr": "Micro HDMI–HDMI kablo gerekir. Panoda monitör takılı bırakmak gerekmez; cihaza ağdan tarayıcıyla girilir.",
+       "en": "It takes a micro HDMI to HDMI cable. No monitor has to stay in the cabinet; the device is reached over the network with a browser."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-a",
+     "label": "A",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "1. ağ soketi. Programlama, web arayüzü, Modbus TCP ve MQTT için.",
+      "en": "First network socket. For programming, web interface, Modbus TCP and MQTT."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-b",
+     "label": "B",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "2. ağ soketi. Makine ağını üst ağdan ayırmak için kullanılır.",
+      "en": "Second network socket. Used to keep the machine network apart from the upper network."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 3.2 Gen 1, 5 V DC çıkış, en çok 900 mA",
+      "en": "USB 3.2 Gen 1, 5 V DC output, 900 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 3.2 Gen 1, 5 V DC çıkış, en çok 900 mA",
+      "en": "USB 3.2 Gen 1, 5 V DC output, 900 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "image",
+     "label": "",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "x2",
+     "label": "X2",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "GND",
+       "GND",
+       "N",
+       "P"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sürücü ve sensörler. Bazı türlerde bu fiş ikinci CAN hattıdır, ürün etiketine bakın.",
+      "en": "RS-485 bus: Modbus RTU meters, drives and sensors. On some types this plug is a second CAN bus, check the label."
+     },
+     "level": {
+      "tr": "Yalıtılmış, en çok 921,6 kbit/s",
+      "en": "Isolated, 921.6 kbit/s at most"
+     },
+     "cable": {
+      "tr": "Bükümlü çift, ekranlı RS-485 kablosu: P uçları P (D+), N uçları N (D-) ile birleşir.",
+      "en": "Shielded twisted-pair RS-485 cable: P goes to P (D+), N to N (D-)."
+     },
+     "tips": [
+      {
+       "tr": "İçindeki 120 Ω sonlandırma her açılışta kapalıdır; hat ucundaysanız rs485_config aracıyla açın.",
+       "en": "The inner 120 Ω resistor is off after every start; if the device is at the end of the line switch it on with the rs485_config tool."
+      }
+     ],
+     "sources": [
+      {
+       "of": "c5",
+       "where": "section \"RS485 serial interface\""
+      },
+      {
+       "of": "c5p",
+       "where": "picture"
+      }
+     ],
+     "row": "X2 (RS485)"
+    },
+    {
+     "id": "x3",
+     "label": "X3",
+     "is": "can",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 1
+     },
+     "placed": true,
+     "rows": [
+      [
+       "GND",
+       "L",
+       "H",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "CAN hattı: sürücüler, araç ve makine kontrol birimleri.",
+      "en": "CAN bus: drives, vehicle and machine control units."
+     },
+     "level": {
+      "tr": "Yalıtılmış; CAN 2.0 en çok 1 Mbit/s, CAN FD en çok 5 Mbit/s",
+      "en": "Isolated; CAN 2.0 up to 1 Mbit/s, CAN FD up to 5 Mbit/s"
+     },
+     "cable": {
+      "tr": "Bükümlü çift CAN kablosu: H uçları H, L uçları L ile birleşir.",
+      "en": "Twisted-pair CAN cable: H goes to H, L to L."
+     },
+     "tips": [
+      {
+       "tr": "120 Ω sonlandırma yazılımdan açılır (termination 120). Linux adı can0.",
+       "en": "The 120 Ω termination is switched on in software (termination 120). Its Linux name is can0."
+      }
+     ],
+     "sources": [
+      {
+       "of": "c5",
+       "where": "section \"CAN interface\""
+      },
+      {
+       "of": "c5p",
+       "where": "picture"
+      }
+     ],
+     "row": "X3 (CAN)"
+    },
+    {
+     "id": "pibridge",
+     "label": "PiBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "placed": true,
+     "purpose": {
+      "tr": "Giriş çıkış modülleri için iki köprü soketi (sol ve sağ), her yanda en çok 8, toplam 16 modül.",
+      "en": "Two bridge sockets (left and right) for I/O modules, up to 8 on each side, 16 in all."
+     },
+     "tips": [
+      {
+       "tr": "Modülleri yalnız 24 V kesikken takıp çıkarın. Boş kalan uca kutudan çıkan kör fişi takın.",
+       "en": "Fit and remove modules only with the 24 V off. Put the blind plug from the box on an open end."
+      },
+      {
+       "tr": "Her modülün X4 beslemesi ayrıca bağlanır.",
+       "en": "Each module needs its own supply at X4."
+      },
+      {
+       "tr": "Ağ geçidi modülleri yalnız en sola veya en sağa takılır.",
+       "en": "Gateway modules go only at the far left or far right."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "front",
+     "optional": true,
+     "purpose": {
+      "tr": "Kablosuz türlerde Wi-Fi ve Bluetooth anteni.",
+      "en": "Wi-Fi and Bluetooth antenna on the wireless types."
+     },
+     "level": {
+      "tr": "RP-SMA",
+      "en": "RP-SMA"
+     },
+     "tips": [
+      {
+       "tr": "Metal panoda anteni uzatma kablosuyla dışarı alın.",
+       "en": "In a metal cabinet bring the antenna outside with an extension cable."
+      }
+     ],
+     "at": {
+      "part": "connector",
+      "index": 0
+     },
+     "placed": true
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR kırmızı",
+      "en": "PWR red"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Ek modüllerle haberleşme başlatılamadı, çoğunlukla yapılandırma yanlış.",
+      "en": "Communication with the expansion modules could not start, mostly a wrong configuration."
+     },
+     "remedy": {
+      "tr": "PiCtory içindeki modül sırasını gerçek sırayla karşılaştırın, köprü fişlerini ve modül beslemelerini kontrol edin, sonra sürücüyü yeniden başlatın.",
+      "en": "Compare the module order in PiCtory with the real one, check bridge plugs and module supplies, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Besleme fişinde 24 V ve kutbu ölçün, sigortaya bakın.",
+      "en": "Measure 24 V and polarity at the supply plug, look at the fuse."
+     }
+    },
+    {
+     "sign": "A1, A2, A3, A4, A5",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-connect.connect-4"
+   ],
+   "sources": [
+    {
+     "of": "c4",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "c4",
+     "where": "section \"Components\""
+    },
+    {
+     "of": "c4p",
+     "where": "picture"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "power": {
+     "tr": "En çok 20 W (iki USB soketinde 800 mA dahil); USB ve HDMI kullanılmadan çoğunlukla 4 W altında",
+     "en": "20 W at most (with 800 mA at both USB sockets); without USB and HDMI mostly below 4 W"
+    },
+    "input": {
+     "tr": "1 giriş, 24 V DC, yalıtılmış: 1 için yaklaşık 10 V, 0 için yaklaşık 7 V; 2,4 mA",
+     "en": "1 input, 24 V DC, isolated: on at about 10 V, off at about 7 V; 2.4 mA"
+    },
+    "output": {
+     "tr": "1 yarı iletken röle, normalde açık: en çok 30 V DC, 300 mA",
+     "en": "1 solid-state relay, normally open: 30 V DC, 300 mA at most"
+    },
+    "battery": {
+     "tr": "CR2032, yalnız saat için, ömrü yaklaşık 10 yıl",
+     "en": "CR2032 for the clock only, lasts about 10 years"
+    },
+    "temperature": {
+     "tr": "-25 ile +55 °C",
+     "en": "-25 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "OUT": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 30 V DC, 300 mA; yön önemsiz",
+      "en": "30 V DC, 300 mA at most; either direction"
+     },
+     "what": {
+      "tr": "Yarı iletken rölenin iki ucu; programla kapanır.",
+      "en": "The two ends of the solid-state relay; the program closes it."
+     },
+     "tip": {
+      "tr": "230 V bağlamayın. Kontaktör bobini için ara röle kullanın.",
+      "en": "Never connect 230 V. Use an interposing relay for a contactor coil."
+     }
+    },
+    "IN+": {
+     "role": "input",
+     "level": {
+      "tr": "24 V DC, 2,4 mA",
+      "en": "24 V DC, 2.4 mA"
+     },
+     "what": {
+      "tr": "Dijital girişin artı ucu, örneğin kesintisiz güç kaynağının \"güç var\" kontağı.",
+      "en": "Positive side of the digital input, for example the power-good contact of a UPS."
+     }
+    },
+    "IN-": {
+     "role": "common",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Dijital girişin 0 V ucu; cihaz beslemesinden yalıtılmıştır.",
+      "en": "0 V side of the digital input, isolated from the supply."
+     },
+     "tip": {
+      "tr": "Bağlanmazsa giriş hiç 1 olmaz.",
+      "en": "Left open the input never turns on."
+     }
+    },
+    "NC!": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "x1",
+     "label": "X1",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Monitör çıkışı (micro HDMI), cihazın üst yüzündedir. Yalnız ilk kurulumda veya masaüstü kullanımında gerekir.",
+      "en": "Monitor output (micro HDMI) on the top side. Only needed for the first set-up or desktop use."
+     },
+     "level": {
+      "tr": "HDMI 2.0a, en çok 4K",
+      "en": "HDMI 2.0a, up to 4K"
+     },
+     "rows": [
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9",
+       "11",
+       "13",
+       "15",
+       "17",
+       "19"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "HPD",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın takılı olduğunu bildirir.",
+        "en": "Tells the board that a display is plugged in."
+       }
+      },
+      "2": {
+       "signal": "Utility",
+       "role": "control",
+       "what": {
+        "tr": "Ek işlev ucu (Utility).",
+        "en": "Contact for extra functions (utility)."
+       }
+      },
+      "3": {
+       "signal": "TMDS D2+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, artı uç.",
+        "en": "Picture data, pair 2, positive line."
+       }
+      },
+      "4": {
+       "signal": "D2 shield",
+       "role": "shield",
+       "what": {
+        "tr": "2. veri çiftinin ekranı.",
+        "en": "Shield of the data 2 pair."
+       }
+      },
+      "5": {
+       "signal": "TMDS D2-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, eksi uç.",
+        "en": "Picture data, pair 2, negative line."
+       }
+      },
+      "6": {
+       "signal": "TMDS D1+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, artı uç.",
+        "en": "Picture data, pair 1, positive line."
+       }
+      },
+      "7": {
+       "signal": "D1 shield",
+       "role": "shield",
+       "what": {
+        "tr": "1. veri çiftinin ekranı.",
+        "en": "Shield of the data 1 pair."
+       }
+      },
+      "8": {
+       "signal": "TMDS D1-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, eksi uç.",
+        "en": "Picture data, pair 1, negative line."
+       }
+      },
+      "9": {
+       "signal": "TMDS D0+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, artı uç.",
+        "en": "Picture data, pair 0, positive line."
+       }
+      },
+      "10": {
+       "signal": "D0 shield",
+       "role": "shield",
+       "what": {
+        "tr": "0. veri çiftinin ekranı.",
+        "en": "Shield of the data 0 pair."
+       }
+      },
+      "11": {
+       "signal": "TMDS D0-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, eksi uç.",
+        "en": "Picture data, pair 0, negative line."
+       }
+      },
+      "12": {
+       "signal": "TMDS CLK+",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin artı ucu.",
+        "en": "Positive line of the clock pair."
+       }
+      },
+      "13": {
+       "signal": "CLK shield",
+       "role": "shield",
+       "what": {
+        "tr": "Saat çiftinin ekranı.",
+        "en": "Shield of the clock pair."
+       }
+      },
+      "14": {
+       "signal": "TMDS CLK-",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin eksi ucu.",
+        "en": "Negative line of the clock pair."
+       }
+      },
+      "15": {
+       "signal": "CEC",
+       "role": "control",
+       "what": {
+        "tr": "Cihazların birbirine kumanda etmesi için tek telli hat.",
+        "en": "Single wire by which the devices control each other."
+       }
+      },
+      "16": {
+       "signal": "GND",
+       "role": "zero",
+       "what": {
+        "tr": "Kumanda ve tanıtım hatlarının 0 V ucu.",
+        "en": "0 V of the control and identity lines."
+       }
+      },
+      "17": {
+       "signal": "SCL",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın saati (DDC).",
+        "en": "Clock of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "18": {
+       "signal": "SDA",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın verisi (DDC).",
+        "en": "Data of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "19": {
+       "signal": "+5V",
+       "role": "supply_out",
+       "level": {
+        "tr": "+5 V DC, en çok 50 mA",
+        "en": "+5 V DC, 50 mA at most"
+       },
+       "what": {
+        "tr": "Yalnız ekranın tanıtım belleği için küçük besleme.",
+        "en": "Small supply, only for the identity memory of the display."
+       },
+       "tip": {
+        "tr": "Çevirici veya başka aygıt beslemek için kullanmayın.",
+        "en": "Do not feed converters or other devices from it."
+       }
+      }
+     },
+     "sources": [
+      {
+       "of": "pi4sch",
+       "where": "sheet 1: contact order of a micro HDMI socket"
+      }
+     ],
+     "tips": [
+      {
+       "tr": "Micro HDMI–HDMI kablo gerekir. Panoda monitör takılı bırakmak gerekmez; cihaza ağdan tarayıcıyla girilir.",
+       "en": "It takes a micro HDMI to HDMI cable. No monitor has to stay in the cabinet; the device is reached over the network with a browser."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-a",
+     "label": "A",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "1. ağ soketi. Programlama, web arayüzü, Modbus TCP ve MQTT için.",
+      "en": "First network socket. For programming, web interface, Modbus TCP and MQTT."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-b",
+     "label": "B",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "2. ağ soketi. Makine ağını üst ağdan ayırmak için kullanılır.",
+      "en": "Second network socket. Used to keep the machine network apart from the upper network."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 3.2 Gen 1, 5 V DC çıkış, en çok 800 mA",
+      "en": "USB 3.2 Gen 1, 5 V DC output, 800 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 3.2 Gen 1, 5 V DC çıkış, en çok 800 mA",
+      "en": "USB 3.2 Gen 1, 5 V DC output, 800 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "image",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "x2",
+     "label": "X2",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "GND",
+       "GND",
+       "N",
+       "P"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sürücü ve sensörler.",
+      "en": "RS-485 bus: Modbus RTU meters, drives and sensors."
+     },
+     "level": {
+      "tr": "Yalıtılmış",
+      "en": "Isolated"
+     },
+     "cable": {
+      "tr": "Bükümlü çift, ekranlı RS-485 kablosu: P uçları P (D+), N uçları N (D-) ile birleşir.",
+      "en": "Shielded twisted-pair RS-485 cable: P goes to P (D+), N to N (D-)."
+     },
+     "tips": [
+      {
+       "tr": "İçindeki 120 Ω sonlandırma her açılışta kapalıdır; hat ucundaysanız rs485_config aracıyla açın.",
+       "en": "The inner 120 Ω resistor is off after every start; if the device is at the end of the line switch it on with the rs485_config tool."
+      },
+      {
+       "tr": "Alttaki X2 fişi başkadır: orada röle çıkışı ve dijital giriş vardır.",
+       "en": "The other X2 plug at the bottom is a different one: it has the relay output and the digital input."
+      }
+     ],
+     "sources": [
+      {
+       "of": "c4",
+       "where": "section \"RS485 serial interface\""
+      },
+      {
+       "of": "c4p",
+       "where": "picture"
+      }
+     ],
+     "row": "X2, top (RS485)"
+    },
+    {
+     "id": "pibridge",
+     "label": "PiBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "placed": true,
+     "purpose": {
+      "tr": "Giriş çıkış modülleri için iki köprü soketi (sol ve sağ), her yanda en çok 8, toplam 16 modül.",
+      "en": "Two bridge sockets (left and right) for I/O modules, up to 8 on each side, 16 in all."
+     },
+     "tips": [
+      {
+       "tr": "Modülleri yalnız 24 V kesikken takıp çıkarın. Boş kalan uca kutudan çıkan kör fişi takın.",
+       "en": "Fit and remove modules only with the 24 V off. Put the blind plug from the box on an open end."
+      },
+      {
+       "tr": "Her modülün X4 beslemesi ayrıca bağlanır.",
+       "en": "Each module needs its own supply at X4."
+      },
+      {
+       "tr": "Ağ geçidi modülleri yalnız en sola veya en sağa takılır.",
+       "en": "Gateway modules go only at the far left or far right."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "front",
+     "optional": true,
+     "purpose": {
+      "tr": "Kablosuz türlerde Wi-Fi ve Bluetooth anteni.",
+      "en": "Wi-Fi and Bluetooth antenna on the wireless types."
+     },
+     "level": {
+      "tr": "RP-SMA",
+      "en": "RP-SMA"
+     },
+     "tips": [
+      {
+       "tr": "Metal panoda anteni uzatma kablosuyla dışarı alın.",
+       "en": "In a metal cabinet bring the antenna outside with an extension cable."
+      }
+     ],
+     "at": {
+      "part": "connector",
+      "index": 0
+     },
+     "placed": true
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR kırmızı",
+      "en": "PWR red"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Ek modüllerle haberleşme başlatılamadı, çoğunlukla yapılandırma yanlış.",
+      "en": "Communication with the expansion modules could not start, mostly a wrong configuration."
+     },
+     "remedy": {
+      "tr": "PiCtory içindeki modül sırasını gerçek sırayla karşılaştırın, köprü fişlerini ve modül beslemelerini kontrol edin, sonra sürücüyü yeniden başlatın.",
+      "en": "Compare the module order in PiCtory with the real one, check bridge plugs and module supplies, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Besleme fişinde 24 V ve kutbu ölçün, sigortaya bakın.",
+      "en": "Measure 24 V and polarity at the supply plug, look at the fuse."
+     }
+    },
+    {
+     "sign": "A1, A2, A3, A4, A5",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-connect.connect-s"
+   ],
+   "sources": [
+    {
+     "of": "cs",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "cs",
+     "where": "section \"Components\""
+    },
+    {
+     "of": "csp",
+     "where": "picture"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "power": {
+     "tr": "En çok 20 W (USB için toplam 1 A dahil); USB ve HDMI kullanılmadan çoğunlukla 4 W altında",
+     "en": "20 W at most (with 1 A in all for USB); without USB and HDMI mostly below 4 W"
+    },
+    "input": {
+     "tr": "1 giriş, 24 V DC: 1 için yaklaşık 3,0 V, 0 için yaklaşık 2,3 V",
+     "en": "1 input, 24 V DC: on at about 3.0 V, off at about 2.3 V"
+    },
+    "output": {
+     "tr": "1 röle, normalde kapalı, en çok 30 V DC. Belgede iki akım yazar (300 mA ve 2 A); 300 mA değerini aşmayın",
+     "en": "1 relay, normally closed, 30 V DC at most. The document gives two currents (300 mA and 2 A); stay below 300 mA"
+    },
+    "battery": {
+     "tr": "Pil yok; saat süper kondansatörle en az 24 saat çalışır",
+     "en": "No battery; a super capacitor keeps the clock for at least 24 h"
+    },
+    "temperature": {
+     "tr": "-25 ile +55 °C",
+     "en": "-25 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "WD": {
+     "role": "control",
+     "what": {
+      "tr": "Donanım bekçisi (watchdog). 0V ile köprüliyken kapalıdır, fabrikadan köprülü gelir.",
+      "en": "Hardware watchdog. A bridge to 0V keeps it off; it comes with the bridge fitted."
+     },
+     "tip": {
+      "tr": "Köprüyü ancak program bekçiyi sürekli tetikliyorsa çıkarın, yoksa cihaz yaklaşık 60 s sonra kendini yeniden başlatır.",
+      "en": "Remove the bridge only when the program keeps toggling the watchdog, otherwise the device restarts after about 60 s."
+     }
+    },
+    "IN-": {
+     "role": "common",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Dijital girişin 0 V ucu; cihazda ⊥ işaretiyle basılıdır.",
+      "en": "0 V side of the digital input; the device shows the sign ⊥ there."
+     }
+    },
+    "IN": {
+     "role": "input",
+     "level": {
+      "tr": "24 V DC; yaklaşık 3 V üstü 1 okunur",
+      "en": "24 V DC; reads 1 above about 3 V"
+     },
+     "what": {
+      "tr": "Dijital giriş, örneğin kesintisiz güç kaynağının \"güç var\" kontağı.",
+      "en": "Digital input, for example the power-good contact of a UPS."
+     },
+     "tip": {
+      "tr": "Eşik düşüktür: uzun kabloda parazit 1 okunabilir, ekranlı kablo kullanın.",
+      "en": "The threshold is low: noise on a long cable can read as 1, use shielded cable."
+     }
+    },
+    "OUT": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 30 V DC, 300 mA",
+      "en": "30 V DC, 300 mA at most"
+     },
+     "what": {
+      "tr": "Rölenin iki ucu. Kontak normalde kapalıdır, program açar.",
+      "en": "The two ends of the relay. The contact is normally closed, the program opens it."
+     },
+     "tip": {
+      "tr": "Cihaz açıldıktan sonra kontağın kapalı olduğunu hesaba katın; 230 V bağlamayın.",
+      "en": "Allow for the contact being closed at start; never connect 230 V."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Cihazın iç 0 V ucu.",
+      "en": "Inner 0 V of the device."
+     },
+     "tip": {
+      "tr": "Uzun hatta bağlamayın, parazit içeri girer; ortak referans için FE ucunu kullanın.",
+      "en": "Do not wire it to a long bus, it lets interference in; use FE as common reference."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "x1",
+     "label": "X1",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Monitör çıkışı (micro HDMI), cihazın üst yüzündedir. Yalnız ilk kurulumda veya masaüstü kullanımında gerekir.",
+      "en": "Monitor output (micro HDMI) on the top side. Only needed for the first set-up or desktop use."
+     },
+     "level": {
+      "tr": "HDMI 2.0a, en çok 4K",
+      "en": "HDMI 2.0a, up to 4K"
+     },
+     "rows": [
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9",
+       "11",
+       "13",
+       "15",
+       "17",
+       "19"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "HPD",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın takılı olduğunu bildirir.",
+        "en": "Tells the board that a display is plugged in."
+       }
+      },
+      "2": {
+       "signal": "Utility",
+       "role": "control",
+       "what": {
+        "tr": "Ek işlev ucu (Utility).",
+        "en": "Contact for extra functions (utility)."
+       }
+      },
+      "3": {
+       "signal": "TMDS D2+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, artı uç.",
+        "en": "Picture data, pair 2, positive line."
+       }
+      },
+      "4": {
+       "signal": "D2 shield",
+       "role": "shield",
+       "what": {
+        "tr": "2. veri çiftinin ekranı.",
+        "en": "Shield of the data 2 pair."
+       }
+      },
+      "5": {
+       "signal": "TMDS D2-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, eksi uç.",
+        "en": "Picture data, pair 2, negative line."
+       }
+      },
+      "6": {
+       "signal": "TMDS D1+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, artı uç.",
+        "en": "Picture data, pair 1, positive line."
+       }
+      },
+      "7": {
+       "signal": "D1 shield",
+       "role": "shield",
+       "what": {
+        "tr": "1. veri çiftinin ekranı.",
+        "en": "Shield of the data 1 pair."
+       }
+      },
+      "8": {
+       "signal": "TMDS D1-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, eksi uç.",
+        "en": "Picture data, pair 1, negative line."
+       }
+      },
+      "9": {
+       "signal": "TMDS D0+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, artı uç.",
+        "en": "Picture data, pair 0, positive line."
+       }
+      },
+      "10": {
+       "signal": "D0 shield",
+       "role": "shield",
+       "what": {
+        "tr": "0. veri çiftinin ekranı.",
+        "en": "Shield of the data 0 pair."
+       }
+      },
+      "11": {
+       "signal": "TMDS D0-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, eksi uç.",
+        "en": "Picture data, pair 0, negative line."
+       }
+      },
+      "12": {
+       "signal": "TMDS CLK+",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin artı ucu.",
+        "en": "Positive line of the clock pair."
+       }
+      },
+      "13": {
+       "signal": "CLK shield",
+       "role": "shield",
+       "what": {
+        "tr": "Saat çiftinin ekranı.",
+        "en": "Shield of the clock pair."
+       }
+      },
+      "14": {
+       "signal": "TMDS CLK-",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin eksi ucu.",
+        "en": "Negative line of the clock pair."
+       }
+      },
+      "15": {
+       "signal": "CEC",
+       "role": "control",
+       "what": {
+        "tr": "Cihazların birbirine kumanda etmesi için tek telli hat.",
+        "en": "Single wire by which the devices control each other."
+       }
+      },
+      "16": {
+       "signal": "GND",
+       "role": "zero",
+       "what": {
+        "tr": "Kumanda ve tanıtım hatlarının 0 V ucu.",
+        "en": "0 V of the control and identity lines."
+       }
+      },
+      "17": {
+       "signal": "SCL",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın saati (DDC).",
+        "en": "Clock of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "18": {
+       "signal": "SDA",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın verisi (DDC).",
+        "en": "Data of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "19": {
+       "signal": "+5V",
+       "role": "supply_out",
+       "level": {
+        "tr": "+5 V DC, en çok 50 mA",
+        "en": "+5 V DC, 50 mA at most"
+       },
+       "what": {
+        "tr": "Yalnız ekranın tanıtım belleği için küçük besleme.",
+        "en": "Small supply, only for the identity memory of the display."
+       },
+       "tip": {
+        "tr": "Çevirici veya başka aygıt beslemek için kullanmayın.",
+        "en": "Do not feed converters or other devices from it."
+       }
+      }
+     },
+     "sources": [
+      {
+       "of": "pi4sch",
+       "where": "sheet 1: contact order of a micro HDMI socket"
+      }
+     ],
+     "tips": [
+      {
+       "tr": "Micro HDMI–HDMI kablo gerekir. Panoda monitör takılı bırakmak gerekmez; cihaza ağdan tarayıcıyla girilir.",
+       "en": "It takes a micro HDMI to HDMI cable. No monitor has to stay in the cabinet; the device is reached over the network with a browser."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-a",
+     "label": "A",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "1. ağ soketi. Programlama, web arayüzü, Modbus TCP ve MQTT için.",
+      "en": "First network socket. For programming, web interface, Modbus TCP and MQTT."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-b",
+     "label": "B",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "2. ağ soketi. Makine ağını üst ağdan ayırmak için kullanılır.",
+      "en": "Second network socket. Used to keep the machine network apart from the upper network."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; iki soket birlikte en çok 1 A",
+      "en": "USB 2.0, 5 V DC output; 1 A at most for both together"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; iki soket birlikte en çok 1 A",
+      "en": "USB 2.0, 5 V DC output; 1 A at most for both together"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "image",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "rs485",
+     "label": "RS485",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "turned": true,
+     "placed": true,
+     "rows": [
+      [
+       "FE",
+       "GND",
+       "N",
+       "P"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sürücü ve sensörler.",
+      "en": "RS-485 bus: Modbus RTU meters, drives and sensors."
+     },
+     "level": {
+      "tr": "RS-485; Linux adı /dev/ttyRS485-0",
+      "en": "RS-485; Linux name /dev/ttyRS485-0"
+     },
+     "cable": {
+      "tr": "Bükümlü çift, ekranlı RS-485 kablosu: P uçları P (D+), N uçları N (D-) ile birleşir.",
+      "en": "Shielded twisted-pair RS-485 cable: P goes to P (D+), N to N (D-)."
+     },
+     "tips": [
+      {
+       "tr": "Hat normalde yalnız iki tel ister. Bütün cihazlarda ortak fonksiyon toprağı kullanın; sorun sürerse FE ucunu hattın GND teline bağlayın.",
+       "en": "The bus normally needs only the two wires. Use one functional earth for all devices; if trouble remains join FE to the GND wire of the bus."
+      },
+      {
+       "tr": "Belge iç sonlandırmadan söz etmez: hat ucundaysanız dışarıdan 120 Ω takın.",
+       "en": "The document mentions no inner termination: at the end of the line fit an outer 120 Ω resistor."
+      }
+     ],
+     "sources": [
+      {
+       "of": "cs",
+       "where": "section \"RS485 serial interface\""
+      },
+      {
+       "of": "csp",
+       "where": "picture"
+      }
+     ],
+     "row": "RS485"
+    },
+    {
+     "id": "pibridge",
+     "label": "PiBridge / ConBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "placed": true,
+     "purpose": {
+      "tr": "Solda giriş çıkış modülleri (PiBridge), sağda CAN ve M-Bus gibi ek hat modülleri (ConBridge) takılır.",
+      "en": "On the left I/O modules (PiBridge), on the right bus modules such as CAN and M-Bus (ConBridge)."
+     },
+     "tips": [
+      {
+       "tr": "Modülleri yalnız 24 V kesikken takıp çıkarın. Boş kalan uca kutudan çıkan kör fişi takın.",
+       "en": "Fit and remove modules only with the 24 V off. Put the blind plug from the box on an open end."
+      },
+      {
+       "tr": "Her modülün X4 beslemesi ayrıca bağlanır.",
+       "en": "Each module needs its own supply at X4."
+      },
+      {
+       "tr": "Sağ ve sol soket aynı değildir: giriş çıkış modülünü sağa takmayın.",
+       "en": "Left and right differ: never put an I/O module on the right side."
+      },
+      {
+       "tr": "Ağ geçidi modülü yalnız en sola takılır; Connect SE türü geçit modülü almaz.",
+       "en": "A gateway module goes only at the far left; the Connect SE type takes none."
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR kırmızı",
+      "en": "PWR red"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Ek modüllerle haberleşme başlatılamadı, çoğunlukla yapılandırma yanlış.",
+      "en": "Communication with the expansion modules could not start, mostly a wrong configuration."
+     },
+     "remedy": {
+      "tr": "PiCtory içindeki modül sırasını gerçek sırayla karşılaştırın, köprü fişlerini ve modül beslemelerini kontrol edin, sonra sürücüyü yeniden başlatın.",
+      "en": "Compare the module order in PiCtory with the real one, check bridge plugs and module supplies, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Besleme fişinde 24 V ve kutbu ölçün, sigortaya bakın.",
+      "en": "Measure 24 V and polarity at the supply plug, look at the fuse."
+     }
+    },
+    {
+     "sign": {
+      "tr": "WD bir kez turuncu yanıyor",
+      "en": "WD flashes orange once"
+     },
+     "lamp": "WD",
+     "meaning": {
+      "tr": "Bekçi bir hata gördü, sistem yeniden başlatılıyor.",
+      "en": "The watchdog saw a fault and restarts the system."
+     },
+     "remedy": {
+      "tr": "Program takılmış veya bekçiyi tetiklemiyor. Program kayıtlarına bakın; bekçi kullanılmıyorsa X4 üzerindeki WD köprüsünü kontrol edin.",
+      "en": "The program hangs or does not toggle the watchdog. Read its log; if no watchdog is used check the WD bridge at X4."
+     }
+    },
+    {
+     "sign": {
+      "tr": "REL sönük",
+      "en": "REL dark"
+     },
+     "lamp": "REL",
+     "meaning": {
+      "tr": "Röle kontağı açık. Yeşil yanınca kapalıdır.",
+      "en": "The relay contact is open. Green means closed."
+     }
+    },
+    {
+     "sign": "A1, A2, A3",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-core.core-s"
+   ],
+   "sources": [
+    {
+     "of": "co",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "co",
+     "where": "section \"Components\""
+    },
+    {
+     "of": "cop",
+     "where": "picture"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "power": {
+     "tr": "En çok 10 W (USB için toplam 900 mA dahil); USB ve HDMI kullanılmadan çoğunlukla 4 W altında",
+     "en": "10 W at most (with 900 mA in all for USB); without USB and HDMI mostly below 4 W"
+    },
+    "battery": {
+     "tr": "Pil yok; saat süper kondansatörle en az 24 saat çalışır",
+     "en": "No battery; a super capacitor keeps the clock for at least 24 h"
+    },
+    "temperature": {
+     "tr": "-25 ile +55 °C",
+     "en": "-25 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "connections": [
+    {
+     "id": "x1",
+     "label": "X1",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Monitör çıkışı (micro HDMI), cihazın üst yüzündedir. Yalnız ilk kurulumda veya masaüstü kullanımında gerekir.",
+      "en": "Monitor output (micro HDMI) on the top side. Only needed for the first set-up or desktop use."
+     },
+     "level": {
+      "tr": "HDMI, monitör için",
+      "en": "HDMI for a monitor"
+     },
+     "rows": [
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9",
+       "11",
+       "13",
+       "15",
+       "17",
+       "19"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "HPD",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın takılı olduğunu bildirir.",
+        "en": "Tells the board that a display is plugged in."
+       }
+      },
+      "2": {
+       "signal": "Utility",
+       "role": "control",
+       "what": {
+        "tr": "Ek işlev ucu (Utility).",
+        "en": "Contact for extra functions (utility)."
+       }
+      },
+      "3": {
+       "signal": "TMDS D2+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, artı uç.",
+        "en": "Picture data, pair 2, positive line."
+       }
+      },
+      "4": {
+       "signal": "D2 shield",
+       "role": "shield",
+       "what": {
+        "tr": "2. veri çiftinin ekranı.",
+        "en": "Shield of the data 2 pair."
+       }
+      },
+      "5": {
+       "signal": "TMDS D2-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, eksi uç.",
+        "en": "Picture data, pair 2, negative line."
+       }
+      },
+      "6": {
+       "signal": "TMDS D1+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, artı uç.",
+        "en": "Picture data, pair 1, positive line."
+       }
+      },
+      "7": {
+       "signal": "D1 shield",
+       "role": "shield",
+       "what": {
+        "tr": "1. veri çiftinin ekranı.",
+        "en": "Shield of the data 1 pair."
+       }
+      },
+      "8": {
+       "signal": "TMDS D1-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, eksi uç.",
+        "en": "Picture data, pair 1, negative line."
+       }
+      },
+      "9": {
+       "signal": "TMDS D0+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, artı uç.",
+        "en": "Picture data, pair 0, positive line."
+       }
+      },
+      "10": {
+       "signal": "D0 shield",
+       "role": "shield",
+       "what": {
+        "tr": "0. veri çiftinin ekranı.",
+        "en": "Shield of the data 0 pair."
+       }
+      },
+      "11": {
+       "signal": "TMDS D0-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, eksi uç.",
+        "en": "Picture data, pair 0, negative line."
+       }
+      },
+      "12": {
+       "signal": "TMDS CLK+",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin artı ucu.",
+        "en": "Positive line of the clock pair."
+       }
+      },
+      "13": {
+       "signal": "CLK shield",
+       "role": "shield",
+       "what": {
+        "tr": "Saat çiftinin ekranı.",
+        "en": "Shield of the clock pair."
+       }
+      },
+      "14": {
+       "signal": "TMDS CLK-",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin eksi ucu.",
+        "en": "Negative line of the clock pair."
+       }
+      },
+      "15": {
+       "signal": "CEC",
+       "role": "control",
+       "what": {
+        "tr": "Cihazların birbirine kumanda etmesi için tek telli hat.",
+        "en": "Single wire by which the devices control each other."
+       }
+      },
+      "16": {
+       "signal": "GND",
+       "role": "zero",
+       "what": {
+        "tr": "Kumanda ve tanıtım hatlarının 0 V ucu.",
+        "en": "0 V of the control and identity lines."
+       }
+      },
+      "17": {
+       "signal": "SCL",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın saati (DDC).",
+        "en": "Clock of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "18": {
+       "signal": "SDA",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın verisi (DDC).",
+        "en": "Data of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "19": {
+       "signal": "+5V",
+       "role": "supply_out",
+       "level": {
+        "tr": "+5 V DC, en çok 50 mA",
+        "en": "+5 V DC, 50 mA at most"
+       },
+       "what": {
+        "tr": "Yalnız ekranın tanıtım belleği için küçük besleme.",
+        "en": "Small supply, only for the identity memory of the display."
+       },
+       "tip": {
+        "tr": "Çevirici veya başka aygıt beslemek için kullanmayın.",
+        "en": "Do not feed converters or other devices from it."
+       }
+      }
+     },
+     "sources": [
+      {
+       "of": "pi4sch",
+       "where": "sheet 1: contact order of a micro HDMI socket"
+      }
+     ],
+     "tips": [
+      {
+       "tr": "Micro HDMI–HDMI kablo gerekir. Panoda monitör takılı bırakmak gerekmez; cihaza ağdan tarayıcıyla girilir.",
+       "en": "It takes a micro HDMI to HDMI cable. No monitor has to stay in the cabinet; the device is reached over the network with a browser."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "ethernet",
+     "label": "",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Tek ağ soketi: programlama, web arayüzü, Modbus TCP ve MQTT.",
+      "en": "The only network socket: programming, web interface, Modbus TCP and MQTT."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     }
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; soket başına 500 mA, ikisi birlikte en çok 900 mA",
+      "en": "USB 2.0, 5 V DC output; 500 mA per socket, 900 mA at most for both"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      },
+      {
+       "tr": "Tam akım yalnız 11 V üstü beslemede verilir.",
+       "en": "Full current only with a supply above 11 V."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; soket başına 500 mA, ikisi birlikte en çok 900 mA",
+      "en": "USB 2.0, 5 V DC output; 500 mA per socket, 900 mA at most for both"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      },
+      {
+       "tr": "Tam akım yalnız 11 V üstü beslemede verilir.",
+       "en": "Full current only with a supply above 11 V."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "image",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "pibridge",
+     "label": "PiBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "placed": true,
+     "purpose": {
+      "tr": "Giriş çıkış modülleri için köprü soketleri. Core S iki yanda en çok 8, toplam 16 modül; Core SE yalnız bir yanda 8 modül alır.",
+      "en": "Bridge sockets for I/O modules. Core S takes up to 8 on each side, 16 in all; Core SE takes 8 on one side only."
+     },
+     "tips": [
+      {
+       "tr": "Modülleri yalnız 24 V kesikken takıp çıkarın. Boş kalan uca kutudan çıkan kör fişi takın.",
+       "en": "Fit and remove modules only with the 24 V off. Put the blind plug from the box on an open end."
+      },
+      {
+       "tr": "Her modülün X4 beslemesi ayrıca bağlanır.",
+       "en": "Each module needs its own supply at X4."
+      },
+      {
+       "tr": "Ağ geçidi modülleri yalnız en sola veya en sağa takılır; Core SE türü geçit modülü almaz.",
+       "en": "Gateway modules go only at the far left or far right; the Core SE type takes none."
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR kırmızı",
+      "en": "PWR red"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Ek modüllerle haberleşme başlatılamadı, çoğunlukla yapılandırma yanlış.",
+      "en": "Communication with the expansion modules could not start, mostly a wrong configuration."
+     },
+     "remedy": {
+      "tr": "PiCtory içindeki modül sırasını gerçek sırayla karşılaştırın, köprü fişlerini ve modül beslemelerini kontrol edin, sonra sürücüyü yeniden başlatın.",
+      "en": "Compare the module order in PiCtory with the real one, check bridge plugs and module supplies, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Besleme fişinde 24 V ve kutbu ölçün, sigortaya bakın.",
+      "en": "Measure 24 V and polarity at the supply plug, look at the fuse."
+     }
+    },
+    {
+     "sign": "A1, A2",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "tr": "12 V beslemede kısa gerilim düşmelerine dayanma çok azalır; mümkünse 24 V kullanın.",
+     "en": "On a 12 V supply it hardly rides through short dips; use 24 V where you can."
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-flat.flat-s"
+   ],
+   "sources": [
+    {
+     "of": "fl",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "fl",
+     "where": "section \"Components\""
+    },
+    {
+     "of": "flp",
+     "where": "picture"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, yassı, Raspberry Pi tabanlı açık kaynak endüstriyel bilgisayar. İşletim sistemi Linux; program Python, CODESYS veya Node-RED ile yazılır. Yanına modül takılmaz: bir analog giriş, bir analog çıkış, bir röle ve iki RS-485 hattı üzerindedir. Küçük kumanda, veri toplama ve ağ geçidi olarak kullanılır.",
+    "en": "Flat open-source industrial PC for the DIN rail, based on a Raspberry Pi module. It runs Linux; programs are written in Python, CODESYS or Node-RED. No modules can be added: one analog input, one analog output, one relay and two RS-485 lines are on board. Used for small controls, data logging and as gateway."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC (12,0–28,8 V), ters kutba karşı korumalı",
+     "en": "24 V DC (12.0–28.8 V), protected against reversed polarity"
+    },
+    "power": {
+     "tr": "En çok 11 W (5 W USB dahil), cihaz etiketinde 16 W yazar; en az 20 W kaynak kullanın",
+     "en": "11 W at most (5 W of it for USB), the label says 16 W; use a supply of at least 20 W"
+    },
+    "output": {
+     "tr": "1 röle, normalde açık: en çok 30 V DC veya 24 V AC, 2 A",
+     "en": "1 relay, normally open: 30 V DC or 24 V AC, 2 A at most"
+    },
+    "analog_input": {
+     "tr": "1 giriş: 0–10 V DC veya 0–20 mA (240 Ω)",
+     "en": "1 input: 0–10 V DC or 0–20 mA (240 Ω)"
+    },
+    "analog_output": {
+     "tr": "1 çıkış: 0–10 V DC, en çok 10 mA",
+     "en": "1 output: 0–10 V DC, 10 mA at most"
+    },
+    "isolation": {
+     "tr": "İki RS-485 hattı birbirinden ve cihazdan yalıtılmıştır",
+     "en": "The two RS-485 ports are isolated from each other and from the device"
+    },
+    "battery": {
+     "tr": "Pil yok; saat süper kondansatörle en az 24 saat çalışır",
+     "en": "No battery; a super capacitor keeps the clock for at least 24 h"
+    },
+    "temperature": {
+     "tr": "-20 ile +55 °C",
+     "en": "-20 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (12,0–28,8 V)",
+      "en": "24 V DC (12.0–28.8 V)"
+     },
+     "what": {
+      "tr": "Cihazın 24 V besleme girişi.",
+      "en": "24 V supply input of the device."
+     },
+     "tip": {
+      "tr": "28,8 V değerini aşmayın, kutbu takmadan önce ölçün.",
+      "en": "Never more than 28.8 V; check the polarity before you plug it in."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V ucu: POWER fişinde beslemenin, ANALOG fişinde analog sinyalin, RS485 soketinde hattın 0 V ucudur.",
+      "en": "0 V: of the supply at POWER, of the analog signals at ANALOG, of the bus at RS485."
+     }
+    },
+    "U IN": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–10 V DC",
+      "en": "0–10 V DC"
+     },
+     "what": {
+      "tr": "Gerilim girişi.",
+      "en": "Voltage input."
+     },
+     "tip": {
+      "tr": "Aynı anda I IN ucuna sinyal bağlamayın; çalışma şeklini PiCtory içinde seçin.",
+      "en": "Do not connect a signal to I IN at the same time; choose the mode in PiCtory."
+     }
+    },
+    "I IN": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–20 mA DC, 240 Ω",
+      "en": "0–20 mA DC, 240 Ω"
+     },
+     "what": {
+      "tr": "Akım girişi.",
+      "en": "Current input."
+     },
+     "tip": {
+      "tr": "24 V değerini doğrudan bu uca vermeyin, iç direnç yanabilir. Gerilim ve akım girişi aynı anda bağlanmaz, ölçüm bozulur.",
+      "en": "Never put 24 V straight on this contact, the inner resistor can burn. Voltage and current input must not be wired at the same time, the reading gets wrong."
+     }
+    },
+    "A OUT": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V DC, en çok 10 mA (yük en az 1 kΩ)",
+      "en": "0–10 V DC, 10 mA at most (load 1 kΩ or more)"
+     },
+     "what": {
+      "tr": "Gerilim çıkışı, örneğin sürücü hız referansı.",
+      "en": "Voltage output, for example the speed setpoint of a drive."
+     }
+    },
+    "P": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı veri hattı; başka üreticide D+ yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Positive RS-485 data line; other makers write D+. The letters A and B do not mean the same line at every maker."
+     },
+     "tip": {
+      "tr": "Haberleşme yoksa ilk iş P ve N uçlarını yer değiştirip deneyin.",
+      "en": "If there is no communication, first try swapping P and N."
+     }
+    },
+    "N": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi veri hattı; başka üreticide D- yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Negative RS-485 data line; other makers write D-. The letters A and B do not mean the same line at every maker."
+     }
+    },
+    "NC": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Bütün kabloları bağladıktan sonra en son POWER fişini takın. Tel kesiti 0,35–2,5 mm², çok telli kabloya yüksük takın.",
+     "en": "Plug in POWER last, after all other cables. Wire size 0.35–2.5 mm²; use ferrules on stranded wire."
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan0",
+     "label": "LAN 0",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Üst ağ soketi: programlama, web arayüzü ve veri aktarma. Üst yüzdedir.",
+      "en": "Socket for the upper network: programming, web interface and data. It is on the top side."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": false
+    },
+    {
+     "id": "lan1-1",
+     "label": "LAN 1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Makine ağı: LAN 1 adını taşıyan üç soket başta bir switch gibi çalışır, yazılımdan ayrı ağ kartı da yapılabilir (DSA).",
+      "en": "Machine network: the three sockets named LAN 1 work as a switch at first; software can also make them separate interfaces (DSA)."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": true,
+     "tips": [
+      {
+       "tr": "LAN 0 bu switch içinde değildir, ayrı ağ kartıdır.",
+       "en": "LAN 0 is not part of this switch, it is a separate interface."
+      }
+     ]
+    },
+    {
+     "id": "lan1-2",
+     "label": "LAN 1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "top",
+     "purpose": {
+      "tr": "LAN 1 switch grubunun ikinci soketi.",
+      "en": "Second socket of the LAN 1 switch."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": true,
+     "at": {
+      "x": 76.5,
+      "y": 20.4
+     },
+     "placed": true,
+     "turned": "over"
+    },
+    {
+     "id": "lan1-3",
+     "label": "LAN 1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "top",
+     "purpose": {
+      "tr": "LAN 1 switch grubunun üçüncü soketi.",
+      "en": "Third socket of the LAN 1 switch."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "switched": true,
+     "at": {
+      "x": 90.3,
+      "y": 20.4
+     },
+     "placed": true,
+     "turned": "over"
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; soket başına 500 mA, ikisi birlikte en çok 1 A",
+      "en": "USB 2.0, 5 V DC output; 500 mA per socket, 1 A at most for both"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "top",
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; soket başına 500 mA, ikisi birlikte en çok 1 A",
+      "en": "USB 2.0, 5 V DC output; 500 mA per socket, 1 A at most for both"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "at": {
+      "x": 26.2,
+      "y": 16.7
+     },
+     "placed": true
+    },
+    {
+     "id": "image",
+     "label": "Micro USB",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "rs485-0",
+     "label": "RS485-0",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "GND",
+       "N",
+       "P"
+      ]
+     ],
+     "purpose": {
+      "tr": "1. RS-485 hattı: Modbus RTU cihazları için takılır fiş.",
+      "en": "First RS-485 bus: plug for Modbus RTU devices."
+     },
+     "level": {
+      "tr": "Yalıtılmış, en çok 500 kbit/s; güvenle 230,4 kbit/s değerine kadar",
+      "en": "Isolated, 500 kbit/s at most; safe up to 230.4 kbit/s"
+     },
+     "cable": {
+      "tr": "Bükümlü çift RS-485 kablosu: P uçları P (D+), N uçları N (D-) ile birleşir. 30 m üstünde ekranlı kablo.",
+      "en": "Twisted-pair RS-485 cable: P goes to P (D+), N to N (D-). Shielded above 30 m."
+     },
+     "tips": [
+      {
+       "tr": "Veri için yalnız N ve P gerekir. İçindeki 120 Ω sonlandırma her açılışta kapalıdır, rs485_config aracıyla açılır.",
+       "en": "Only N and P are needed for data. The inner 120 Ω resistor is off after every start and is switched on with rs485_config."
+      }
+     ],
+     "sources": [
+      {
+       "of": "fl",
+       "where": "section \"RS485 serial interfaces\""
+      }
+     ],
+     "row": "RS485-0"
+    },
+    {
+     "id": "rs485-1",
+     "label": "RS485-1",
+     "is": "rs485",
+     "socket": "rj11",
+     "face": "front",
+     "at": {
+      "part": "serial",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmaz.",
+        "en": "Nothing is connected here."
+       }
+      },
+      "2": {
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "RS-485 hattının 0 V referansı.",
+        "en": "0 V reference of the RS-485 line."
+       },
+       "signal": "GND"
+      },
+      "3": {
+       "role": "data",
+       "what": {
+        "tr": "RS-485 eksi veri hattı; başka üreticide D- yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+        "en": "Negative RS-485 data line; other makers write D-. The letters A and B do not mean the same line at every maker."
+       },
+       "signal": "N"
+      },
+      "4": {
+       "role": "data",
+       "what": {
+        "tr": "RS-485 artı veri hattı; başka üreticide D+ yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+        "en": "Positive RS-485 data line; other makers write D+. The letters A and B do not mean the same line at every maker."
+       },
+       "tip": {
+        "tr": "Haberleşme yoksa ilk iş P ve N uçlarını yer değiştirip deneyin.",
+        "en": "If there is no communication, first try swapping P and N."
+       },
+       "signal": "P"
+      },
+      "5": {
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "RS-485 hattının 0 V referansı.",
+        "en": "0 V reference of the RS-485 line."
+       },
+       "signal": "GND"
+      },
+      "6": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmaz.",
+        "en": "Nothing is connected here."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "2. RS-485 hattı, küçük RJ14 soketinde.",
+      "en": "Second RS-485 bus on a small RJ14 socket."
+     },
+     "level": {
+      "tr": "Yalıtılmış, en çok 500 kbit/s, güvenle 230,4 kbit/s değerine kadar; besleme taşımaz",
+      "en": "Isolated, 500 kbit/s at most, safe up to 230.4 kbit/s; carries no supply"
+     },
+     "cable": {
+      "tr": "RJ14 (6P4C) fişli kablo: 3 numara N (D-), 4 numara P (D+), 2 ve 5 numara GND.",
+      "en": "Cable with an RJ14 plug (6P4C): 3 is N (D-), 4 is P (D+), 2 and 5 are GND."
+     },
+     "tips": [
+      {
+       "tr": "Telefon hattı takmayın. RJ45 fişi de bu sokete girmez.",
+       "en": "Never plug a telephone line in here. An RJ45 plug does not fit either."
+      }
+     ],
+     "sources": [
+      {
+       "of": "fl",
+       "where": "section \"RS485 serial interfaces\""
+      }
+     ]
+    },
+    {
+     "id": "relay",
+     "label": "",
+     "is": "relay",
+     "socket": "header",
+     "face": "front",
+     "at": {
+      "part": "connector",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Röle çıkışı: iki uçlu fiş, normalde açık kuru kontak.",
+      "en": "Relay output: plug with two contacts, a normally open dry contact."
+     },
+     "level": {
+      "tr": "en çok 30 V DC veya 24 V AC, 2 A",
+      "en": "30 V DC or 24 V AC, 2 A at most"
+     },
+     "tips": [
+      {
+       "tr": "Bobin için gerilim söndürücü içindedir. 230 V bağlamayın.",
+       "en": "Coil suppression is built in. Never connect 230 V."
+      }
+     ],
+     "sources": [
+      {
+       "of": "fl",
+       "where": "section \"Digital output\""
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Serbest buton: fabrikadan görevi yoktur, program okur.",
+      "en": "Free push-button: it has no job from the factory, the program reads it."
+     },
+     "sources": [
+      {
+       "of": "fl",
+       "where": "section \"Push-button\""
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "bottom",
+     "optional": true,
+     "purpose": {
+      "tr": "Kablosuz türlerde Wi-Fi ve Bluetooth anteni.",
+      "en": "Wi-Fi and Bluetooth antenna on the wireless types."
+     },
+     "level": {
+      "tr": "RP-SMA",
+      "en": "RP-SMA"
+     },
+     "tips": [
+      {
+       "tr": "Metal panoda anteni uzatma kablosuyla dışarı alın.",
+       "en": "In a metal cabinet bring the antenna outside with an extension cable."
+      }
+     ],
+     "placed": true,
+     "at": {
+      "x": 83.4,
+      "y": 35
+     }
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Power kırmızı",
+      "en": "Power red"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Cihazın giriş çıkış haberleşmesi başlatılamadı, çoğunlukla yapılandırma yanlış.",
+      "en": "The cyclic exchange of the inputs and outputs could not start, mostly a wrong configuration."
+     },
+     "remedy": {
+      "tr": "PiCtory içinde doğru cihazın seçili olduğuna bakın, kaydedip sürücüyü yeniden başlatın.",
+      "en": "Check in PiCtory that the right device is chosen, save it and restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Power sönük",
+      "en": "Power dark"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Besleme fişinde 24 V ve kutbu ölçün, sigortaya bakın.",
+      "en": "Measure 24 V and polarity at the supply plug, look at the fuse."
+     }
+    },
+    {
+     "sign": "A1, A2, A3, A4, A5",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-io.dio"
+   ],
+   "sources": [
+    {
+     "of": "dio",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "dio",
+     "where": "section \"Digital inputs\""
+    },
+    {
+     "of": "dio",
+     "where": "section \"Digital outputs\""
+    }
+   ],
+   "about": {
+    "tr": "RevPi temel cihazına yandan takılan dijital giriş çıkış modülü: 14 giriş, 14 çıkış. Girişler sayaç veya enkoder, çıkışlar PWM olarak da ayarlanır. Ayarlar PiCtory programında yapılır, değerler temel cihazdaki programda okunur ve yazılır.",
+    "en": "Digital I/O module that plugs at the side of a RevPi base device: 14 inputs, 14 outputs. Inputs can also count pulses or read encoders, outputs can give PWM. It is set up in PiCtory; the program on the base device reads and writes the values."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC (11,4–28,8 V), X4 modül için, X2 giriş ve çıkışlar için",
+     "en": "24 V DC (11.4–28.8 V), X4 for the module, X2 for inputs and outputs"
+    },
+    "power": {
+     "tr": "Modülün kendisi en çok 1,5 W",
+     "en": "1.5 W at most for the module itself"
+    },
+    "input": {
+     "tr": "14 giriş, 24 V DC, 2,4 mA: 1 için yaklaşık 9,4 V, 0 için yaklaşık 8,4 V; sayma en çok 2 kHz",
+     "en": "14 inputs, 24 V DC, 2.4 mA: on at about 9.4 V, off at about 8.4 V; counting up to 2 kHz"
+    },
+    "output": {
+     "tr": "14 transistör çıkış: high-side en çok 500 mA, push-pull en çok 100 mA; PWM 40–400 Hz",
+     "en": "14 transistor outputs: 500 mA high-side, 100 mA push-pull at most; PWM 40–400 Hz"
+    },
+    "isolation": {
+     "tr": "Girişler, çıkışlar ve hat birbirinden yalıtılmıştır; bunun için üç ayrı kaynak gerekir",
+     "en": "Inputs, outputs and bus are isolated from each other; that takes three separate supplies"
+    },
+    "temperature": {
+     "tr": "-40 ile +55 °C",
+     "en": "-40 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "IN*": {
+     "role": "input",
+     "level": {
+      "tr": "24 V DC, 2,4 mA; yaklaşık 9,4 V üstü 1",
+      "en": "24 V DC, 2.4 mA; 1 above about 9.4 V"
+     },
+     "what": {
+      "tr": "Dijital giriş. Sensör artısı X2 üzerindeki giriş beslemesinden alınır (PNP).",
+      "en": "Digital input. The sensor gets its plus from the input supply at X2 (PNP)."
+     }
+    },
+    "OUT*": {
+     "role": "output",
+     "level": {
+      "tr": "24 V DC, high-side en çok 500 mA; push-pull en çok 100 mA",
+      "en": "24 V DC, 500 mA high-side, 100 mA push-pull at most"
+     },
+     "what": {
+      "tr": "Dijital transistör çıkış.",
+      "en": "Digital transistor output."
+     },
+     "tip": {
+      "tr": "Yükün diğer ucu X2 üzerindeki çıkış 0V ucuna gider. Push-pull ayarındaki çıkışı 24 V ile birleştirmeyin.",
+      "en": "The other side of the load goes to the output 0V at X2. Never join a push-pull output to 24 V."
+     }
+    },
+    "24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (11,4–28,8 V)",
+      "en": "24 V DC (11.4–28.8 V)"
+     },
+     "what": {
+      "tr": "Cihazın 24 V besleme girişi.",
+      "en": "24 V supply input of the device."
+     },
+     "tip": {
+      "tr": "28,8 V değerini aşmayın, kutbu takmadan önce ölçün.",
+      "en": "Never more than 28.8 V; check the polarity before you plug it in."
+     }
+    },
+    "0V": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin 0 V ucu.",
+      "en": "0 V of the supply."
+     }
+    },
+    "FE": {
+     "role": "earth",
+     "what": {
+      "tr": "Fonksiyon topraklaması. Pano toprak barasına kısa telle bağlanır, parazitleri azaltır.",
+      "en": "Functional earth. Wire it with a short lead to the earth bar of the cabinet, it lowers interference."
+     },
+     "tip": {
+      "tr": "24 V beslemenin 0 V ucu ile karıştırmayın.",
+      "en": "Do not mistake it for the 0 V of the supply."
+     }
+    },
+    "·": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "pibridge",
+     "label": "PiBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "purpose": {
+      "tr": "Temel cihaza ve yandaki modüle giden iki köprü soketi.",
+      "en": "Two bridge sockets to the base device and to the next module."
+     },
+     "tips": [
+      {
+       "tr": "Yalnız 24 V kesikken takıp çıkarın. Modülün kendi beslemesi X4 fişinden gelir.",
+       "en": "Plug and unplug only with the 24 V off. The module has its own supply at X4."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "tr": "X2 fişinde soldaki 24V ve 0V girişleri, sağdaki 0V ve 24V çıkışları besler (I ve O yazısı). Biri eksikse o grup çalışmaz.",
+     "en": "At plug X2 the left 24V and 0V feed the inputs, the right 0V and 24V the outputs (marked I and O). If one is missing that group is dead."
+    },
+    {
+     "tr": "Yaylı klemens 0,2–1,5 mm² tel alır; 12 mm boyunda yüksük kullanın.",
+     "en": "The spring terminals take 0.2–1.5 mm²; use ferrules of 12 mm length."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Power yeşil",
+      "en": "Power green"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Normal: temel cihazla bağlantı kuruldu.",
+      "en": "Normal: connected to the base device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Power kırmızı, yanıp sönüyor",
+      "en": "Power red, flashes"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Temel cihazla bağlantı kuruluyor.",
+      "en": "The connection to the base device is being set up."
+     },
+     "remedy": {
+      "tr": "Uzun sürerse köprü fişlerini ve PiCtory yapılandırmasını kontrol edin.",
+      "en": "If it goes on for long check the bridge plugs and the PiCtory configuration."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Power kırmızı",
+      "en": "Power red"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Temel cihazla bağlantı koptu.",
+      "en": "The connection to the base device is lost."
+     },
+     "remedy": {
+      "tr": "Köprü fişine, modül sırasına ve temel cihazın PWR lambasına bakın; sonra sürücüyü yeniden başlatın.",
+      "en": "Look at the bridge plug, the module order and the PWR lamp of the base device, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "OUT kırmızı",
+      "en": "OUT red"
+     },
+     "lamp": "OUT",
+     "meaning": {
+      "tr": "Çıkış beslemesi yok veya düşük, ya da açık devre algılandı.",
+      "en": "Output supply missing or too low, or an open load was found."
+     },
+     "remedy": {
+      "tr": "X2 fişinin O tarafında 24 V ölçün, sonra yük kablolarını kontrol edin.",
+      "en": "Measure 24 V at the O side of X2, then check the wires to the loads."
+     }
+    },
+    {
+     "sign": {
+      "tr": "OUT kırmızı, yanıp sönüyor",
+      "en": "OUT red, flashes"
+     },
+     "lamp": "OUT",
+     "meaning": {
+      "tr": "Çıkışlarda hata: kısa devre veya aşırı ısınma.",
+      "en": "Fault at the outputs: short circuit or overheating."
+     },
+     "remedy": {
+      "tr": "Çıkışları tek tek sökerek kısa devreyi bulun, yük akımını ölçün.",
+      "en": "Unplug the outputs one by one to find the short, measure the load current."
+     }
+    },
+    {
+     "sign": {
+      "tr": "IN kırmızı",
+      "en": "IN red"
+     },
+     "lamp": "IN",
+     "meaning": {
+      "tr": "Giriş beslemesi yok veya düşük.",
+      "en": "Input supply missing or too low."
+     },
+     "remedy": {
+      "tr": "X2 fişinin I tarafında 24 V ölçün.",
+      "en": "Measure 24 V at the I side of X2."
+     }
+    },
+    {
+     "sign": {
+      "tr": "IN kırmızı, yanıp sönüyor",
+      "en": "IN red, flashes"
+     },
+     "lamp": "IN",
+     "meaning": {
+      "tr": "Girişlerde hata: düşük gerilim veya aşırı ısınma.",
+      "en": "Fault at the inputs: undervoltage or overheating."
+     },
+     "remedy": {
+      "tr": "Giriş beslemesini ve pano sıcaklığını kontrol edin.",
+      "en": "Check the input supply and the temperature in the cabinet."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-io.aio"
+   ],
+   "sources": [
+    {
+     "of": "aio",
+     "where": "section \"Technical data\""
+    },
+    {
+     "of": "aio",
+     "where": "pin assignment table"
+    }
+   ],
+   "about": {
+    "tr": "RevPi temel cihazına yandan takılan analog modül: 4 giriş, 2 çıkış ve 2 sıcaklık sensörü (Pt100 veya Pt1000). Ölçme aralığı PiCtory programında seçilir, değerler temel cihazdaki programda okunur ve yazılır.",
+    "en": "Analog module that plugs at the side of a RevPi base device: 4 inputs, 2 outputs and 2 temperature sensors (Pt100 or Pt1000). The ranges are chosen in PiCtory; the program on the base device reads and writes the values."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "current": {
+     "tr": "En çok 200 mA (24 V) veya 400 mA (12 V); açılışta 500 mA",
+     "en": "200 mA at most (24 V) or 400 mA (12 V); 500 mA at start"
+    },
+    "analog_input": {
+     "tr": "4 giriş: ±10 V, 0–10 V, ±5 V, 0–5 V veya 0–20 mA, 4–20 mA, 0–24 mA, ±25 mA; 2 giriş Pt100/Pt1000, -200 ile +850 °C",
+     "en": "4 inputs: ±10 V, 0–10 V, ±5 V, 0–5 V or 0–20 mA, 4–20 mA, 0–24 mA, ±25 mA; 2 inputs Pt100/Pt1000, -200 to +850 °C"
+    },
+    "analog_output": {
+     "tr": "2 çıkış: ±10 V, ±5 V, 0–10 V, 0–5 V (yük en az 1 kΩ) veya 0–20 mA, 4–20 mA, 0–24 mA (yük en çok 600 Ω)",
+     "en": "2 outputs: ±10 V, ±5 V, 0–10 V, 0–5 V (load 1 kΩ or more) or 0–20 mA, 4–20 mA, 0–24 mA (load 600 Ω at most)"
+    },
+    "isolation": {
+     "tr": "Girişler çıkışlardan ve hattan yalıtılmıştır; girişler kendi arasında yalıtılmamıştır",
+     "en": "Inputs are isolated from outputs and bus, but not from each other"
+    },
+    "temperature": {
+     "tr": "-30 ile +55 °C",
+     "en": "-30 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "IN1 +": {
+     "role": "analog_in",
+     "level": {
+      "tr": "±10 V DC veya ±25 mA değerine kadar, ayara göre",
+      "en": "Up to ±10 V DC or ±25 mA, as set"
+     },
+     "what": {
+      "tr": "1. analog girişin artı ucu.",
+      "en": "Positive side of analog input 1."
+     },
+     "tip": {
+      "tr": "Akım ölçmek için * ucuyla köprüleyin.",
+      "en": "For current bridge it to the * contact."
+     }
+    },
+    "IN1 -": {
+     "role": "analog_in",
+     "what": {
+      "tr": "1. analog girişin eksi ucu.",
+      "en": "Negative side of analog input 1."
+     }
+    },
+    "IN1 *": {
+     "role": "control",
+     "what": {
+      "tr": "1. girişte akım ölçümü seçimi: + ucuyla köprülenirse iç direnç devreye girer.",
+      "en": "Selects current measuring at input 1: a bridge to + switches the inner resistor in."
+     },
+     "tip": {
+      "tr": "Gerilim ölçerken köprü takılı kalmamalı.",
+      "en": "The bridge must not stay in when you measure voltage."
+     }
+    },
+    "IN2 +": {
+     "role": "analog_in",
+     "level": {
+      "tr": "±10 V DC veya ±25 mA değerine kadar, ayara göre",
+      "en": "Up to ±10 V DC or ±25 mA, as set"
+     },
+     "what": {
+      "tr": "2. analog girişin artı ucu.",
+      "en": "Positive side of analog input 2."
+     },
+     "tip": {
+      "tr": "Akım ölçmek için * ucuyla köprüleyin.",
+      "en": "For current bridge it to the * contact."
+     }
+    },
+    "IN2 -": {
+     "role": "analog_in",
+     "what": {
+      "tr": "2. analog girişin eksi ucu.",
+      "en": "Negative side of analog input 2."
+     }
+    },
+    "IN2 *": {
+     "role": "control",
+     "what": {
+      "tr": "2. girişte akım ölçümü seçimi: + ucuyla köprülenirse iç direnç devreye girer.",
+      "en": "Selects current measuring at input 2: a bridge to + switches the inner resistor in."
+     },
+     "tip": {
+      "tr": "Gerilim ölçerken köprü takılı kalmamalı.",
+      "en": "The bridge must not stay in when you measure voltage."
+     }
+    },
+    "IN3 +": {
+     "role": "analog_in",
+     "level": {
+      "tr": "±10 V DC veya ±25 mA değerine kadar, ayara göre",
+      "en": "Up to ±10 V DC or ±25 mA, as set"
+     },
+     "what": {
+      "tr": "3. analog girişin artı ucu.",
+      "en": "Positive side of analog input 3."
+     },
+     "tip": {
+      "tr": "Akım ölçmek için * ucuyla köprüleyin.",
+      "en": "For current bridge it to the * contact."
+     }
+    },
+    "IN3 -": {
+     "role": "analog_in",
+     "what": {
+      "tr": "3. analog girişin eksi ucu.",
+      "en": "Negative side of analog input 3."
+     }
+    },
+    "IN3 *": {
+     "role": "control",
+     "what": {
+      "tr": "3. girişte akım ölçümü seçimi: + ucuyla köprülenirse iç direnç devreye girer.",
+      "en": "Selects current measuring at input 3: a bridge to + switches the inner resistor in."
+     },
+     "tip": {
+      "tr": "Gerilim ölçerken köprü takılı kalmamalı.",
+      "en": "The bridge must not stay in when you measure voltage."
+     }
+    },
+    "IN4 +": {
+     "role": "analog_in",
+     "level": {
+      "tr": "±10 V DC veya ±25 mA değerine kadar, ayara göre",
+      "en": "Up to ±10 V DC or ±25 mA, as set"
+     },
+     "what": {
+      "tr": "4. analog girişin artı ucu.",
+      "en": "Positive side of analog input 4."
+     },
+     "tip": {
+      "tr": "Akım ölçmek için * ucuyla köprüleyin.",
+      "en": "For current bridge it to the * contact."
+     }
+    },
+    "IN4 -": {
+     "role": "analog_in",
+     "what": {
+      "tr": "4. analog girişin eksi ucu.",
+      "en": "Negative side of analog input 4."
+     }
+    },
+    "IN4 *": {
+     "role": "control",
+     "what": {
+      "tr": "4. girişte akım ölçümü seçimi: + ucuyla köprülenirse iç direnç devreye girer.",
+      "en": "Selects current measuring at input 4: a bridge to + switches the inner resistor in."
+     },
+     "tip": {
+      "tr": "Gerilim ölçerken köprü takılı kalmamalı.",
+      "en": "The bridge must not stay in when you measure voltage."
+     }
+    },
+    "OUT1 V+": {
+     "role": "analog_out",
+     "level": {
+      "tr": "en çok ±11 V DC, yük en az 1 kΩ",
+      "en": "up to ±11 V DC, load 1 kΩ or more"
+     },
+     "what": {
+      "tr": "1. çıkışın gerilim ucu.",
+      "en": "Voltage contact of output 1."
+     },
+     "tip": {
+      "tr": "Aynı çıkışın I+ ucunu aynı anda kullanmayın.",
+      "en": "Do not use I+ of the same output at the same time."
+     }
+    },
+    "OUT2 V+": {
+     "role": "analog_out",
+     "level": {
+      "tr": "en çok ±11 V DC, yük en az 1 kΩ",
+      "en": "up to ±11 V DC, load 1 kΩ or more"
+     },
+     "what": {
+      "tr": "2. çıkışın gerilim ucu.",
+      "en": "Voltage contact of output 2."
+     }
+    },
+    "OUT1 I+": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–24 mA, yük en çok 600 Ω",
+      "en": "0–24 mA, load 600 Ω at most"
+     },
+     "what": {
+      "tr": "1. çıkışın akım ucu.",
+      "en": "Current contact of output 1."
+     }
+    },
+    "OUT2 I+": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–24 mA, yük en çok 600 Ω",
+      "en": "0–24 mA, load 600 Ω at most"
+     },
+     "what": {
+      "tr": "2. çıkışın akım ucu.",
+      "en": "Current contact of output 2."
+     }
+    },
+    "OUT*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Analog çıkışların ortak 0 V ucu.",
+      "en": "Common 0 V of the analog outputs."
+     }
+    },
+    "RTD1 white (-) current": {
+     "role": "analog_in",
+     "what": {
+      "tr": "1. sıcaklık sensörü, beyaz tel, ölçme akımı. İki telli sensörde 12 numaralı uçla köprülenir.",
+      "en": "Temperature sensor 1, white wire, measuring current. With a 2-wire sensor bridge it to pin 12."
+     }
+    },
+    "RTD2 white (-) current": {
+     "role": "analog_in",
+     "what": {
+      "tr": "2. sıcaklık sensörü, beyaz tel, ölçme akımı. İki telli sensörde 18 numaralı uçla köprülenir.",
+      "en": "Temperature sensor 2, white wire, measuring current. With a 2-wire sensor bridge it to pin 18."
+     }
+    },
+    "RTD1 white (-) sense": {
+     "role": "analog_in",
+     "what": {
+      "tr": "1. sıcaklık sensörü, beyaz tel, ölçme girişi.",
+      "en": "Temperature sensor 1, white wire, measuring input."
+     }
+    },
+    "RTD2 white (-) sense": {
+     "role": "analog_in",
+     "what": {
+      "tr": "2. sıcaklık sensörü, beyaz tel, ölçme girişi.",
+      "en": "Temperature sensor 2, white wire, measuring input."
+     }
+    },
+    "RTD1 red (+) sense": {
+     "role": "analog_in",
+     "what": {
+      "tr": "1. sıcaklık sensörü, kırmızı tel, ölçme girişi.",
+      "en": "Temperature sensor 1, red wire, measuring input."
+     }
+    },
+    "RTD2 red (+) sense": {
+     "role": "analog_in",
+     "what": {
+      "tr": "2. sıcaklık sensörü, kırmızı tel, ölçme girişi.",
+      "en": "Temperature sensor 2, red wire, measuring input."
+     }
+    },
+    "RTD1 red (+) current": {
+     "role": "analog_in",
+     "what": {
+      "tr": "1. sıcaklık sensörü, kırmızı ikinci tel. Yalnız 4 telli sensörde kullanılır.",
+      "en": "Temperature sensor 1, second red wire. Only used with 4-wire sensors."
+     }
+    },
+    "RTD2 red (+) current": {
+     "role": "analog_in",
+     "what": {
+      "tr": "2. sıcaklık sensörü, kırmızı ikinci tel. Yalnız 4 telli sensörde kullanılır.",
+      "en": "Temperature sensor 2, second red wire. Only used with 4-wire sensors."
+     }
+    },
+    "24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (10,8–28,8 V)",
+      "en": "24 V DC (10.8–28.8 V)"
+     },
+     "what": {
+      "tr": "Cihazın 24 V besleme girişi.",
+      "en": "24 V supply input of the device."
+     },
+     "tip": {
+      "tr": "28,8 V değerini aşmayın, kutbu takmadan önce ölçün.",
+      "en": "Never more than 28.8 V; check the polarity before you plug it in."
+     }
+    },
+    "0V": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin 0 V ucu.",
+      "en": "0 V of the supply."
+     }
+    },
+    "FE": {
+     "role": "earth",
+     "what": {
+      "tr": "Fonksiyon topraklaması. Pano toprak barasına kısa telle bağlanır, parazitleri azaltır.",
+      "en": "Functional earth. Wire it with a short lead to the earth bar of the cabinet, it lowers interference."
+     },
+     "tip": {
+      "tr": "24 V beslemenin 0 V ucu ile karıştırmayın.",
+      "en": "Do not mistake it for the 0 V of the supply."
+     }
+    },
+    "·": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "pibridge",
+     "label": "PiBridge",
+     "is": "expansion",
+     "socket": "header",
+     "face": "top",
+     "purpose": {
+      "tr": "Temel cihaza ve yandaki modüle giden iki köprü soketi.",
+      "en": "Two bridge sockets to the base device and to the next module."
+     },
+     "tips": [
+      {
+       "tr": "Yalnız 24 V kesikken takıp çıkarın. Modülün kendi beslemesi X4 fişinden gelir.",
+       "en": "Plug and unplug only with the 24 V off. The module has its own supply at X4."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Akım girişi köprüsüz ölçmez: * ile + arasına kısa bir tel takın.",
+     "en": "A current input does not work without its bridge: put a short wire between * and +."
+    },
+    {
+     "tr": "3 m üstünde ekranlı kablo kullanın, ekranı pano girişinde topraklayın.",
+     "en": "Use shielded cable above 3 m and earth the shield where it enters the cabinet."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Power yeşil",
+      "en": "Power green"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Normal: temel cihazla bağlantı kuruldu.",
+      "en": "Normal: connected to the base device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Power kırmızı, yanıp sönüyor",
+      "en": "Power red, flashes"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Temel cihazla bağlantı kuruluyor.",
+      "en": "The connection to the base device is being set up."
+     },
+     "remedy": {
+      "tr": "Uzun sürerse köprü fişlerini ve PiCtory yapılandırmasını kontrol edin.",
+      "en": "If it goes on for long check the bridge plugs and the PiCtory configuration."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Power kırmızı",
+      "en": "Power red"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Temel cihazla bağlantı koptu.",
+      "en": "The connection to the base device is lost."
+     },
+     "remedy": {
+      "tr": "Köprü fişine, modül sırasına ve temel cihazın PWR lambasına bakın; sonra sürücüyü yeniden başlatın.",
+      "en": "Look at the bridge plug, the module order and the PWR lamp of the base device, then restart the driver."
+     }
+    },
+    {
+     "sign": {
+      "tr": "OUT kırmızı",
+      "en": "OUT red"
+     },
+     "lamp": "OUT",
+     "meaning": {
+      "tr": "Çıkış hatası.",
+      "en": "Output fault."
+     },
+     "remedy": {
+      "tr": "Besleme gerilimini ölçün: yaklaşık 10 V altında ve 28,8 V üstünde çıkışlar kapanır. Kısa devreye bakın.",
+      "en": "Measure the supply: below about 10 V and above 28.8 V the outputs switch off. Look for a short."
+     }
+    },
+    {
+     "sign": {
+      "tr": "OUT kırmızı, yanıp sönüyor",
+      "en": "OUT red, flashes"
+     },
+     "lamp": "OUT",
+     "meaning": {
+      "tr": "Programın yazdığı değer aralık dışında.",
+      "en": "The value written by the program is out of range."
+     },
+     "remedy": {
+      "tr": "PiCtory içindeki aralığı ve programdaki ölçeklemeyi karşılaştırın.",
+      "en": "Compare the range in PiCtory with the scaling in the program."
+     }
+    },
+    {
+     "sign": {
+      "tr": "IN kırmızı, yanıp sönüyor",
+      "en": "IN red, flashes"
+     },
+     "lamp": "IN",
+     "meaning": {
+      "tr": "Bir veya birkaç girişte gerilim veya akım çok yüksek.",
+      "en": "Voltage or current at one or more inputs is too high."
+     },
+     "remedy": {
+      "tr": "Seçilen aralığı ve * köprüsünü kontrol edin, sinyali ölçü aletiyle ölçün.",
+      "en": "Check the chosen range and the * bridge, measure the signal with a meter."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "kunbus.revpi-compact.compact"
+   ],
+   "sources": [
+    {
+     "of": "cm",
+     "where": "PDF p. 11–13, 31, 32"
+    },
+    {
+     "of": "cmp",
+     "where": "picture"
+    }
+   ],
+   "about": {
+    "tr": "Raspberry Pi tabanlı, bütün giriş çıkışları üzerinde olan yassı DIN raylı endüstriyel bilgisayar. İşletim sistemi Linux; modül eklenmez, değerler PiCtory programında ayarlanır. Küçük kumanda, veri toplama ve bina otomasyonunda kullanılır. Üretimi bitmiştir, yazılım desteği sürer.",
+    "en": "Flat industrial PC for the DIN rail, based on a Raspberry Pi module, with all inputs and outputs on board. It runs Linux; no modules can be added, the values are set up in PiCtory. Used for small controls, data logging and building automation. No longer made, software support goes on."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10,8–28,8 V)",
+     "en": "24 V DC (10.8–28.8 V)"
+    },
+    "power": {
+     "tr": "En çok 20 W (USB için 10 W dahil)",
+     "en": "20 W at most (10 W of it for USB)"
+    },
+    "input": {
+     "tr": "8 giriş, 24 V DC (en çok 36 V): 0 için 7 V altı, 1 için 10,2 V üstü",
+     "en": "8 inputs, 24 V DC (36 V at most): 0 below 7 V, 1 above 10.2 V"
+    },
+    "output": {
+     "tr": "8 transistör çıkış (high-side): çıkış başına en çok 500 mA, toplam en çok 2 A",
+     "en": "8 transistor outputs (high-side): 500 mA per output, 2 A in all at most"
+    },
+    "analog_input": {
+     "tr": "8 giriş: 0–10 V DC veya iki telli Pt100/Pt1000",
+     "en": "8 inputs: 0–10 V DC or 2-wire Pt100/Pt1000"
+    },
+    "analog_output": {
+     "tr": "2 çıkış: 0–10 V DC, en çok 10 mA",
+     "en": "2 outputs: 0–10 V DC, 10 mA at most"
+    },
+    "isolation": {
+     "tr": "Yalnız dijital çıkışlar yalıtılmıştır; girişler ve RS-485 yalıtılmamıştır",
+     "en": "Only the digital outputs are isolated; inputs and RS-485 are not"
+    },
+    "battery": {
+     "tr": "Saat enerjisiz en az 24 saat çalışır",
+     "en": "The clock runs at least 24 h without supply"
+    },
+    "temperature": {
+     "tr": "-20 ile +55 °C",
+     "en": "-20 to +55 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (10,8–28,8 V)",
+      "en": "24 V DC (10.8–28.8 V)"
+     },
+     "what": {
+      "tr": "Cihazın 24 V besleme girişi.",
+      "en": "24 V supply input of the device."
+     },
+     "tip": {
+      "tr": "28,8 V değerini aşmayın, kutbu takmadan önce ölçün.",
+      "en": "Never more than 28.8 V; check the polarity before you plug it in."
+     }
+    },
+    "0V": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V ucu: Power Supply fişinde beslemenin, diğer fişlerde sinyallerin 0 V ucudur.",
+      "en": "0 V: of the supply at Power Supply, of the signals at the other plugs."
+     }
+    },
+    "FE": {
+     "role": "earth",
+     "what": {
+      "tr": "Fonksiyon topraklaması. Pano toprak barasına kısa telle bağlanır, parazitleri azaltır.",
+      "en": "Functional earth. Wire it with a short lead to the earth bar of the cabinet, it lowers interference."
+     },
+     "tip": {
+      "tr": "24 V beslemenin 0 V ucu ile karıştırmayın.",
+      "en": "Do not mistake it for the 0 V of the supply."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "RS-485 hattının 0 V referansı, cihazın kendi 0 V ucudur.",
+      "en": "0 V reference of the RS-485 line, the 0 V of the device itself."
+     },
+     "tip": {
+      "tr": "Gerekmedikçe bağlamayın; ekranı FE ucuna alın.",
+      "en": "Leave it open unless it is needed; the shield goes to FE."
+     }
+    },
+    "P": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı veri hattı; başka üreticide D+ yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Positive RS-485 data line; other makers write D+. The letters A and B do not mean the same line at every maker."
+     },
+     "tip": {
+      "tr": "Haberleşme yoksa ilk iş P ve N uçlarını yer değiştirip deneyin.",
+      "en": "If there is no communication, first try swapping P and N."
+     }
+    },
+    "N": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi veri hattı; başka üreticide D- yazılır. A ve B harfleri her üreticide aynı hattı göstermez.",
+      "en": "Negative RS-485 data line; other makers write D-. The letters A and B do not mean the same line at every maker."
+     }
+    },
+    "24V EX": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (11,4–28,8 V)",
+      "en": "24 V DC (11.4–28.8 V)"
+     },
+     "what": {
+      "tr": "Dijital çıkışların ayrı 24 V beslemesi.",
+      "en": "Separate 24 V supply of the digital outputs."
+     },
+     "tip": {
+      "tr": "Bağlanmazsa hiçbir çıkış çalışmaz, giriş lambaları ise normal yanar.",
+      "en": "Without it no output works although the input lamps look normal."
+     }
+    },
+    "0V EX": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Dijital çıkışların ayrı 0 V ucu; yüklerin 0 V ucu da buraya gelir.",
+      "en": "Separate 0 V of the digital outputs; the 0 V of the loads comes here too."
+     }
+    },
+    "IN*": {
+     "role": "input",
+     "what": {
+      "tr": "Giriş ucu. Digital Inputs fişinde 24 V dijital giriş, Analog Inputs fişinde 0–10 V veya Pt100/Pt1000 girişidir.",
+      "en": "Input. At plug Digital Inputs a 24 V digital input, at plug Analog Inputs 0–10 V or Pt100/Pt1000."
+     },
+     "tip": {
+      "tr": "İki fişin yazıları aynıdır: analog girişe 24 V vermeyin.",
+      "en": "Both plugs carry the same names: never put 24 V on an analog input."
+     }
+    },
+    "OUT*": {
+     "role": "output",
+     "level": {
+      "tr": "Dijital en çok 500 mA, analog en çok 10 mA",
+      "en": "Digital 500 mA at most, analog 10 mA at most"
+     },
+     "what": {
+      "tr": "Çıkış ucu. Digital Outputs fişinde 24 V transistör çıkış, Analog Outputs fişinde 0–10 V çıkıştır.",
+      "en": "Output. At plug Digital Outputs a 24 V transistor output, at plug Analog Outputs a 0–10 V output."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "x1",
+     "label": "",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Monitör çıkışı (micro HDMI). Yalnız ilk kurulumda veya masaüstü kullanımında gerekir.",
+      "en": "Monitor output (micro HDMI). Only needed for the first set-up or desktop use."
+     },
+     "level": {
+      "tr": "HDMI, monitör için",
+      "en": "HDMI for a monitor"
+     },
+     "rows": [
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9",
+       "11",
+       "13",
+       "15",
+       "17",
+       "19"
+      ],
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10",
+       "12",
+       "14",
+       "16",
+       "18"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "HPD",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın takılı olduğunu bildirir.",
+        "en": "Tells the board that a display is plugged in."
+       }
+      },
+      "2": {
+       "signal": "Utility",
+       "role": "control",
+       "what": {
+        "tr": "Ek işlev ucu (Utility).",
+        "en": "Contact for extra functions (utility)."
+       }
+      },
+      "3": {
+       "signal": "TMDS D2+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, artı uç.",
+        "en": "Picture data, pair 2, positive line."
+       }
+      },
+      "4": {
+       "signal": "D2 shield",
+       "role": "shield",
+       "what": {
+        "tr": "2. veri çiftinin ekranı.",
+        "en": "Shield of the data 2 pair."
+       }
+      },
+      "5": {
+       "signal": "TMDS D2-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 2. çift, eksi uç.",
+        "en": "Picture data, pair 2, negative line."
+       }
+      },
+      "6": {
+       "signal": "TMDS D1+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, artı uç.",
+        "en": "Picture data, pair 1, positive line."
+       }
+      },
+      "7": {
+       "signal": "D1 shield",
+       "role": "shield",
+       "what": {
+        "tr": "1. veri çiftinin ekranı.",
+        "en": "Shield of the data 1 pair."
+       }
+      },
+      "8": {
+       "signal": "TMDS D1-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 1. çift, eksi uç.",
+        "en": "Picture data, pair 1, negative line."
+       }
+      },
+      "9": {
+       "signal": "TMDS D0+",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, artı uç.",
+        "en": "Picture data, pair 0, positive line."
+       }
+      },
+      "10": {
+       "signal": "D0 shield",
+       "role": "shield",
+       "what": {
+        "tr": "0. veri çiftinin ekranı.",
+        "en": "Shield of the data 0 pair."
+       }
+      },
+      "11": {
+       "signal": "TMDS D0-",
+       "role": "data",
+       "what": {
+        "tr": "Görüntü verisi, 0. çift, eksi uç.",
+        "en": "Picture data, pair 0, negative line."
+       }
+      },
+      "12": {
+       "signal": "TMDS CLK+",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin artı ucu.",
+        "en": "Positive line of the clock pair."
+       }
+      },
+      "13": {
+       "signal": "CLK shield",
+       "role": "shield",
+       "what": {
+        "tr": "Saat çiftinin ekranı.",
+        "en": "Shield of the clock pair."
+       }
+      },
+      "14": {
+       "signal": "TMDS CLK-",
+       "role": "data",
+       "what": {
+        "tr": "Saat çiftinin eksi ucu.",
+        "en": "Negative line of the clock pair."
+       }
+      },
+      "15": {
+       "signal": "CEC",
+       "role": "control",
+       "what": {
+        "tr": "Cihazların birbirine kumanda etmesi için tek telli hat.",
+        "en": "Single wire by which the devices control each other."
+       }
+      },
+      "16": {
+       "signal": "GND",
+       "role": "zero",
+       "what": {
+        "tr": "Kumanda ve tanıtım hatlarının 0 V ucu.",
+        "en": "0 V of the control and identity lines."
+       }
+      },
+      "17": {
+       "signal": "SCL",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın saati (DDC).",
+        "en": "Clock of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "18": {
+       "signal": "SDA",
+       "role": "control",
+       "what": {
+        "tr": "Ekranın kendini tanıttığı hattın verisi (DDC).",
+        "en": "Data of the line on which the display tells what it is (DDC)."
+       }
+      },
+      "19": {
+       "signal": "+5V",
+       "role": "supply_out",
+       "level": {
+        "tr": "+5 V DC, en çok 50 mA",
+        "en": "+5 V DC, 50 mA at most"
+       },
+       "what": {
+        "tr": "Yalnız ekranın tanıtım belleği için küçük besleme.",
+        "en": "Small supply, only for the identity memory of the display."
+       },
+       "tip": {
+        "tr": "Çevirici veya başka aygıt beslemek için kullanmayın.",
+        "en": "Do not feed converters or other devices from it."
+       }
+      }
+     },
+     "sources": [
+      {
+       "of": "pi4sch",
+       "where": "sheet 1: contact order of a micro HDMI socket"
+      }
+     ],
+     "tips": [
+      {
+       "tr": "Micro HDMI–HDMI kablo gerekir. Panoda monitör takılı bırakmak gerekmez; cihaza ağdan tarayıcıyla girilir.",
+       "en": "It takes a micro HDMI to HDMI cable. No monitor has to stay in the cabinet; the device is reached over the network with a browser."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "lan-a",
+     "label": "A",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "1. ağ soketi. Programlama, web arayüzü, Modbus TCP ve MQTT için.",
+      "en": "First network socket. For programming, web interface, Modbus TCP and MQTT."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s, hızlı olan",
+      "en": "10/100 Mbit/s, the faster one"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 25"
+      }
+     ]
+    },
+    {
+     "id": "lan-b",
+     "label": "B",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "2. ağ soketi. Makine ağını üst ağdan ayırmak için kullanılır.",
+      "en": "Second network socket. Used to keep the machine network apart from the upper network."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s; gerçekte en çok 2,1 MByte/s, parazite daha dayanıklı",
+      "en": "10/100 Mbit/s; 2.1 MByte/s at most in practice, stands interference better"
+     },
+     "switched": false,
+     "tips": [
+      {
+       "tr": "İki soket switch değildir; ikisine aynı alt ağdan adres vermeyin.",
+       "en": "The two sockets are no switch; do not give both an address in the same subnet."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 25, 26"
+      }
+     ]
+    },
+    {
+     "id": "usb1",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; içteki soketler en çok 1 A, dıştakiler 500 mA, hepsi birlikte 2 A",
+      "en": "USB 2.0, 5 V DC output; inner sockets 1 A, outer ones 500 mA, all together 2 A at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 26"
+      }
+     ]
+    },
+    {
+     "id": "usb2",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; içteki soketler en çok 1 A, dıştakiler 500 mA, hepsi birlikte 2 A",
+      "en": "USB 2.0, 5 V DC output; inner sockets 1 A, outer ones 500 mA, all together 2 A at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 26"
+      }
+     ]
+    },
+    {
+     "id": "usb3",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 2
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; içteki soketler en çok 1 A, dıştakiler 500 mA, hepsi birlikte 2 A",
+      "en": "USB 2.0, 5 V DC output; inner sockets 1 A, outer ones 500 mA, all together 2 A at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 26"
+      }
+     ]
+    },
+    {
+     "id": "usb4",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 3
+     },
+     "purpose": {
+      "tr": "USB bellek, klavye, seri çevirici veya modem için USB soketi.",
+      "en": "USB socket for a stick, keyboard, serial converter or modem."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; içteki soketler en çok 1 A, dıştakiler 500 mA, hepsi birlikte 2 A",
+      "en": "USB 2.0, 5 V DC output; inner sockets 1 A, outer ones 500 mA, all together 2 A at most"
+     },
+     "tips": [
+      {
+       "tr": "Aşırı akımda soketin beslemesi kesilir. Çok akım çeken aygıtı beslemeli hub üzerinden bağlayın.",
+       "en": "On overload the supply of the socket is cut. Put hungry devices on a powered hub."
+      }
+     ],
+     "placed": true,
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 26"
+      }
+     ]
+    },
+    {
+     "id": "image",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Yalnız işletim sistemini bilgisayardan yeniden yazmak için.",
+      "en": "Only for writing the operating system again from a PC."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı; cihazı beslemez",
+      "en": "USB device side; does not feed the device"
+     },
+     "tips": [
+      {
+       "tr": "Yeniden yazma bütün projeyi siler, önce yedek alın.",
+       "en": "Writing it again erases the whole project, make a backup first."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "rs485",
+     "label": "RS485",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "FE",
+       "GND",
+       "P",
+       "N"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sürücü ve sensörler.",
+      "en": "RS-485 bus: Modbus RTU meters, drives and sensors."
+     },
+     "level": {
+      "tr": "Yalıtılmamış, en çok 500 kbit/s; güvenle 230,4 kbit/s",
+      "en": "Not isolated, 500 kbit/s at most; safe up to 230.4 kbit/s"
+     },
+     "cable": {
+      "tr": "Bükümlü çift RS-485 kablosu: P uçları P (D+), N uçları N (D-) ile birleşir. 30 m üstünde ekranlı kablo, ekran FE ucuna.",
+      "en": "Twisted-pair RS-485 cable: P goes to P (D+), N to N (D-). Shielded above 30 m, shield to FE."
+     },
+     "tips": [
+      {
+       "tr": "İçindeki 120 Ω sonlandırma her açılışta kapalıdır, rs485_config aracıyla açılır.",
+       "en": "The inner 120 Ω resistor is off after every start and is switched on with rs485_config."
+      }
+     ],
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 21–24"
+      }
+     ],
+     "row": "RS485"
+    },
+    {
+     "id": "reset",
+     "label": "",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Reset butonu, küçük deliğin içinde.",
+      "en": "Reset button inside the small hole."
+     },
+     "tips": [
+      {
+       "tr": "Çalışan sistemde basmak dosyaları bozabilir; önce yazılımdan kapatmayı deneyin.",
+       "en": "Pressing it on a running system can damage files; try a shutdown in software first."
+      }
+     ],
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 12"
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Digital output sönük, program 1 yazıyor",
+      "en": "Digital output dark, program sets it"
+     },
+     "lamp": "Digital output 0",
+     "meaning": {
+      "tr": "Çıkışların bekçisi devreye girmiş veya 24V EX yok.",
+      "en": "The watchdog of the outputs has acted or 24V EX is missing."
+     },
+     "remedy": {
+      "tr": "24V EX ucunda 24 V ölçün, programın çalıştığını ve çıkış akımını kontrol edin; ısınan çıkış kendini kapatır.",
+      "en": "Measure 24 V at 24V EX, check that the program runs and the output current; an overheated output switches itself off."
+     },
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 29"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Digital input sönük",
+      "en": "Digital input dark"
+     },
+     "lamp": "Digital input 0",
+     "meaning": {
+      "tr": "Girişte 1 seviyesi yok (10,2 V altı).",
+      "en": "No 1 level at the input (below 10.2 V)."
+     },
+     "remedy": {
+      "tr": "Klemensle 0V arasında gerilim ölçün, sensörün PNP olduğuna bakın.",
+      "en": "Measure between terminal and 0V, check that the sensor is a PNP type."
+     },
+     "sources": [
+      {
+       "of": "cm",
+       "where": "PDF p. 28"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "Power Supply fişinde 24 V ve kutbu ölçün.",
+      "en": "Measure 24 V and polarity at the Power Supply plug."
+     }
+    },
+    {
+     "sign": "A1, A2",
+     "lamp": "A1",
+     "meaning": {
+      "tr": "Anlamı sabit değildir: bu lambaları kullanıcının programı yakar.",
+      "en": "No fixed meaning: the program of the user drives these lamps."
+     },
+     "remedy": {
+      "tr": "Hangi renk ne demek, makineyi programlayana veya projeye sorun.",
+      "en": "Ask the programmer or look at the project what each colour stands for."
+     }
+    }
+   ]
+  }
+ ]
+}

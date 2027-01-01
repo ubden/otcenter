@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Model } from '../../api/types'
-import { MARGIN } from '../../drawings'
+import { isProgram, MARGIN } from '../../drawings'
 import { useI18n } from '../../i18n'
 import { cx } from '../../ui/base'
 import { LiveDrawing } from '../../ui/LiveDrawing'
@@ -26,18 +26,20 @@ export function MeasuredDrawing({
   return (
     <div className="relative mx-auto w-full px-12 pt-9">
       <div className="relative">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 text-ink-3"
-          style={{ width: `min(100%, ${w * k}px)`, aspectRatio: `${w} / ${h}` }}
-        >
-          <Line className="-top-7 h-3" style={{ left: inset(w), right: inset(w) }}>
-            {mm(width)}
-          </Line>
-          <Line upright className="-left-7 w-3" style={{ top: inset(h), bottom: inset(h) }}>
-            {mm(height)}
-          </Line>
-        </div>
+        {!isProgram(model) && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 text-ink-3"
+            style={{ width: `min(100%, ${w * k}px)`, aspectRatio: `${w} / ${h}` }}
+          >
+            <Line className="-top-7 h-3" style={{ left: inset(w), right: inset(w) }}>
+              {mm(width)}
+            </Line>
+            <Line upright className="-left-7 w-3" style={{ top: inset(h), bottom: inset(h) }}>
+              {mm(height)}
+            </Line>
+          </div>
+        )}
         <div className="look-device" style={moving ? { viewTransitionName: 'library-model' } : undefined}>
           <LiveDrawing model={model} fit={fit} lampList />
         </div>

@@ -378,7 +378,11 @@
       "protocols": [
         {
           "name": "Modbus TCP",
-          "port": 502
+          "port": 510,
+          "note": {
+            "tr": "LOGO! Soft Comfort V9 güvenlik sihirbazında açılır.",
+            "en": "Enabled in the security wizard of LOGO! Soft Comfort V9."
+          }
         },
         {
           "name": "MQTT"
@@ -546,6 +550,10 @@
         {
           "title": "Siemens data sheet by order code, e.g. 6ED1052-2FB08-0BA3",
           "url": "https://mall.industry.siemens.com/teddatasheet/?format=pdf&mlfbs=6ED1052-2FB08-0BA3&language=en&caller=SIOS"
+        },
+        {
+          "title": "Data sheet 6ED1052-2MD08-0BA3",
+          "url": "https://docs.rs-online.com/4b3b/A700000015789638.pdf"
         }
       ],
       "models": [
@@ -569,6 +577,11 @@
               "kind": "ethernet",
               "count": 1,
               "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "digital_inputs": 8,
@@ -606,6 +619,11 @@
               "kind": "ethernet",
               "count": 1,
               "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "digital_inputs": 8,
@@ -638,6 +656,11 @@
               "kind": "ethernet",
               "count": 1,
               "label": "LAN"
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "digital_inputs": 8,
@@ -773,6 +796,10 @@
         {
           "title": "S7-200 System Manual",
           "url": "https://www.manualslib.com/manual/801761/Siemens-S7-200.html"
+        },
+        {
+          "title": "S7-200 System Manual, 08/2008",
+          "url": "https://cache.industry.siemens.com/dl/files/582/1109582/att_22063/v1/s7200_system_manual_en-US.pdf"
         }
       ],
       "models": [
@@ -792,6 +819,8 @@
               "label": "PORT 0"
             }
           ],
+          "digital_inputs": 6,
+          "digital_outputs": 4,
           "drawing": {
             "template": "siemens-s7-200",
             "params": {
@@ -799,8 +828,8 @@
             }
           },
           "note": {
-            "tr": "CPU 222 ile aynı kasa; genişleme modülü bağlanamaz.",
-            "en": "Same housing as CPU 222; it takes no expansion modules."
+            "tr": "İki tipte satılır, tip etikette yazar: DC/DC/DC 24 V DC besleme ve transistör çıkış, AC/DC/Relay 120-240 V AC besleme ve röle çıkış. Klemens sırası iki tipte farklıdır. CPU 222 ile aynı kasa; genişleme modülü bağlanamaz.",
+            "en": "Sold in two types, the label says which: DC/DC/DC has a 24 V DC supply and transistor outputs, AC/DC/Relay a 120-240 V AC supply and relay outputs. The order of the terminals differs between them. Same housing as CPU 222; it takes no expansion modules."
           }
         },
         {
@@ -819,11 +848,17 @@
               "label": "PORT 0"
             }
           ],
+          "digital_inputs": 8,
+          "digital_outputs": 6,
           "drawing": {
             "template": "siemens-s7-200",
             "params": {
               "analog": false
             }
+          },
+          "note": {
+            "tr": "İki tipte satılır, tip etikette yazar: DC/DC/DC 24 V DC besleme ve transistör çıkış, AC/DC/Relay 120-240 V AC besleme ve röle çıkış. Klemens sırası iki tipte farklıdır.",
+            "en": "Sold in two types, the label says which: DC/DC/DC has a 24 V DC supply and transistor outputs, AC/DC/Relay a 120-240 V AC supply and relay outputs. The order of the terminals differs between them."
           }
         },
         {
@@ -842,11 +877,17 @@
               "label": "PORT 0"
             }
           ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
           "drawing": {
             "template": "siemens-s7-200",
             "params": {
               "analog": false
             }
+          },
+          "note": {
+            "tr": "İki tipte satılır, tip etikette yazar: DC/DC/DC 24 V DC besleme ve transistör çıkış, AC/DC/Relay 120-240 V AC besleme ve röle çıkış. Klemens sırası iki tipte farklıdır.",
+            "en": "Sold in two types, the label says which: DC/DC/DC has a 24 V DC supply and transistor outputs, AC/DC/Relay a 120-240 V AC supply and relay outputs. The order of the terminals differs between them."
           }
         },
         {
@@ -854,33 +895,6 @@
           "name": "CPU 224XP",
           "size": {
             "width": 140,
-            "height": 80,
-            "depth": 62,
-            "confirmed": false
-          },
-          "ports": [
-            {
-              "kind": "rs485",
-              "count": 2,
-              "label": "PORT 0 / PORT 1"
-            }
-          ],
-          "drawing": {
-            "template": "siemens-s7-200",
-            "params": {
-              "analog": true
-            }
-          },
-          "note": {
-            "tr": "Gövdede analog klemensler ve ikinci seri port vardır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Has analog terminals and a second serial port on the body. The size is an estimate, not read in a document."
-          }
-        },
-        {
-          "id": "siemens.s7-200.cpu-226",
-          "name": "CPU 226",
-          "size": {
-            "width": 190,
             "height": 80,
             "depth": 62,
             "confirmed": true
@@ -892,6 +906,37 @@
               "label": "PORT 0 / PORT 1"
             }
           ],
+          "digital_inputs": 14,
+          "digital_outputs": 10,
+          "drawing": {
+            "template": "siemens-s7-200",
+            "params": {
+              "analog": true
+            }
+          },
+          "note": {
+            "tr": "İki tipte satılır, tip etikette yazar: DC/DC/DC 24 V DC besleme ve transistör çıkış, AC/DC/Relay 120-240 V AC besleme ve röle çıkış. Klemens sırası iki tipte farklıdır. DC tipinin 224XPsi adlı sürümünde çıkışlar eksi verir (NPN). Gövdede analog klemens ve ikinci seri port vardır.",
+            "en": "Sold in two types, the label says which: DC/DC/DC has a 24 V DC supply and transistor outputs, AC/DC/Relay a 120-240 V AC supply and relay outputs. The order of the terminals differs between them. The outputs of the 224XPsi, a version of the DC type, switch minus (NPN). Has analog terminals and a second serial port on the body."
+          }
+        },
+        {
+          "id": "siemens.s7-200.cpu-226",
+          "name": "CPU 226",
+          "size": {
+            "width": 196,
+            "height": 80,
+            "depth": 62,
+            "confirmed": true
+          },
+          "ports": [
+            {
+              "kind": "rs485",
+              "count": 2,
+              "label": "PORT 0 / PORT 1"
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
           "drawing": {
             "template": "siemens-s7-200",
             "params": {
@@ -899,8 +944,8 @@
             }
           },
           "note": {
-            "tr": "Bazı kaynaklar 196 mm verir; seçim tablosunda 190 mm okundu.",
-            "en": "Some sources give 196 mm; 190 mm was read in the selection chart."
+            "tr": "İki tipte satılır, tip etikette yazar: DC/DC/DC 24 V DC besleme ve transistör çıkış, AC/DC/Relay 120-240 V AC besleme ve röle çıkış. Klemens sırası iki tipte farklıdır. Sistem kılavuzu 196 mm verir (çizelge A-3); seçim tablosunda 190 mm yazar.",
+            "en": "Sold in two types, the label says which: DC/DC/DC has a 24 V DC supply and transistor outputs, AC/DC/Relay a 120-240 V AC supply and relay outputs. The order of the terminals differs between them. The system manual gives 196 mm (table A-3); the selection chart says 190 mm."
           }
         }
       ]
@@ -1048,6 +1093,10 @@
         {
           "title": "Siemens data sheet by order code, e.g. 6ES7288-1ST60-0AA0",
           "url": "https://mall.industry.siemens.com/teddatasheet/?format=pdf&mlfbs=6ES7288-1ST60-0AA0&language=en&caller=SIOS"
+        },
+        {
+          "title": "S7-200 SMART product sample, 09/2020",
+          "url": "https://www.visioncontrols.co.in/wp-content/uploads/2022/02/S7200.pdf"
         }
       ],
       "models": [
@@ -1129,6 +1178,18 @@
               "label": ""
             }
           ],
+          "digital_inputs": 18,
+          "digital_outputs": 12,
+          "io": [
+            {
+              "start": "I0.0",
+              "count": 18
+            },
+            {
+              "start": "Q0.0",
+              "count": 12
+            }
+          ],
           "drawing": {
             "template": "siemens-s7-200-smart",
             "params": {
@@ -1166,6 +1227,18 @@
               "kind": "micro_sd",
               "count": 1,
               "label": ""
+            }
+          ],
+          "digital_inputs": 24,
+          "digital_outputs": 16,
+          "io": [
+            {
+              "start": "I0.0",
+              "count": 24
+            },
+            {
+              "start": "Q0.0",
+              "count": 16
             }
           ],
           "drawing": {
@@ -1248,16 +1321,17 @@
               "label": "X20"
             }
           ],
+          "digital_inputs": 12,
+          "digital_outputs": 8,
           "drawing": {
             "template": "siemens-s7-200-smart",
             "params": {
-              "output": "relay",
-              "board": false
+              "output": "relay"
             }
           },
           "note": {
-            "tr": "Ethernet olmadığı genel bilgidir, belgeden okunmadı.",
-            "en": "That it has no Ethernet is general knowledge, not read in a document."
+            "tr": "Ethernet, bellek kartı ve sinyal kartı yoktur; tek portu RS-485 seri porttur.",
+            "en": "Has no Ethernet, no memory card and no signal board; its only port is the RS-485 serial port."
           }
         }
       ]
@@ -3325,7 +3399,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 6,
@@ -3361,7 +3435,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 8,
@@ -3397,7 +3471,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 8,
@@ -3435,7 +3509,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3471,7 +3545,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3509,7 +3583,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3545,7 +3619,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3583,7 +3657,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3774,7 +3848,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "supply": "24 V DC",
@@ -3809,7 +3883,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "supply": "24 V DC",
@@ -3845,7 +3919,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "digital_inputs": 14,
@@ -3882,7 +3956,7 @@
             {
               "kind": "sd",
               "count": 1,
-              "label": "MC"
+              "label": ""
             }
           ],
           "supply": "24 V DC",
@@ -4301,7 +4375,12 @@
                 "MAINT"
               ],
               "display": "small",
-              "onboardIo": true
+              "onboardIo": true,
+              "blocks": [
+                "AI 5 / AQ 2",
+                "DI 16 / DQ 16",
+                "DI 16 / DQ 16"
+              ]
             }
           },
           "note": {
@@ -5902,6 +5981,10 @@
         {
           "title": "Siemens data sheet by order code, e.g. 6ES7677-2DB42-0GK0",
           "url": "https://mall.industry.siemens.com/teddatasheet/?format=pdf&mlfbs=6ES7677-2DB42-0GK0&language=en&caller=SIOS"
+        },
+        {
+          "title": "SIMATIC IPC427E Operating Instructions, 09/2017",
+          "url": "https://www.standardelectricsupply.com/userfiles/ad/documents/Siemens_6AG41415BB020DA0_Manual.pdf"
         }
       ],
       "models": [
@@ -5964,11 +6047,27 @@
           "name": "SIMATIC IPC427E + CPU 1507S",
           "size": {
             "width": 262,
-            "height": 140,
-            "depth": 56,
-            "confirmed": false
+            "height": 133,
+            "depth": 55.5,
+            "confirmed": true
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "X1 P1 / X2 P1"
+            },
+            {
+              "kind": "usb_a",
+              "count": 4,
+              "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
+            }
+          ],
           "supply": "24 V DC",
           "drawing": {
             "template": "siemens-s7-1500-software-controller",
@@ -5982,8 +6081,8 @@
             }
           },
           "note": {
-            "tr": "Port listesi doğrulanmadığı için boş bırakıldı. CPU 1508S başka IPC tiplerinde de çalışır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The port list is left empty because it was not confirmed. CPU 1508S also runs on other IPC types. The size is an estimate, not read in a document."
+            "tr": "Ayrıca 2 DisplayPort vardır; USB portları 3.0 ve kart yuvası CFast tipindedir. Üçüncü Ethernet portu, COM1 ve COM2 isteğe bağlıdır. CPU 1508S başka IPC tiplerinde de çalışır.",
+            "en": "It also has 2 DisplayPort; the USB ports are 3.0 and the card slot is CFast. A third Ethernet port, COM1 and COM2 are optional. CPU 1508S also runs on other IPC types."
           }
         }
       ]

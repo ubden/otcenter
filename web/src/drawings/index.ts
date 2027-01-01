@@ -1,9 +1,12 @@
 import type { DeviceStatus, Model } from '../api/types.ts'
+import { isPart, isRow } from '../technical/resolve.ts'
+import type { Face } from '../technical/types.ts'
 import { abb } from './abb.ts'
 import { boards } from './boards.ts'
 import { delta } from './delta.ts'
 import { deltaHmi } from './delta-hmi.ts'
 import { esp } from './esp.ts'
+import { bodyColor, drawConnections, drawSide, faceSize, inkFor, inkOn, type Placed } from './faces.ts'
 import { fatek } from './fatek.ts'
 import { generic, unknown } from './generic.ts'
 import { DARK, type Lamps, type Scene, type Template, type Terminals, withParts, withTerminals } from './kit.ts'
@@ -23,6 +26,7 @@ import { weintek } from './weintek.ts'
 import { zigbeeCoordinators } from './zigbee-coordinators.ts'
 import { zigbeeDevices } from './zigbee-devices.ts'
 
+export { faceSize, knowsPlaces, type Placed } from './faces.ts'
 export type { Lamps, PartKind, Terminals } from './kit.ts'
 
 export const templates: Record<string, Template> = {
@@ -92,6 +96,39 @@ export function drawDevice(model: Model, lamps: Lamps): string {
 
 /** The drawing with its lamps, sockets and display as named elements, to put into a page. */
 export const drawParts = (model: Model, lamps: Lamps) => withParts(() => drawDevice(model, lamps))
+
+/**
+ * One side of the device with everything that is connected there, each as an element with the id of
+ * its connection. On the front only that is added which the drawing does not show by itself.
+ */
+export function drawFace(model: Model, face: Face, list: Placed[]): string {
+  const front = drawDevice(model, SHOWCASE)
+  const color = bodyColor(front)
+  const own = list.filter((c) => c.face === face && !isPart(c.at) && !isRow(c))
+  return withParts(() => {
+    const { w, h } = faceSize(model, face)
+    const more = drawConnections(own, { w, h }, face === 'front' ? inkOn(color) : inkFor(model, color))
+    if (face === 'front') return drawDevice(model, SHOWCASE).replace(/<\/svg>$/, `${more}</svg>`)
+    const m = MARGIN
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-m} ${-m} ${w + 2 * m} ${h + 2 * m}"` +
+      ` font-family="Arial,Helvetica,'Liberation Sans',sans-serif">${drawSide(model, face, color, own)}${more}</svg>`
+    )
+  }, true)
+}
+
+/** Programs stand in the library like devices, but the size of their window says nothing. */
+const PROGRAMS = ['openjs-node-red', 'zigbee2mqtt-bridge', 'mitsubishi-got-softgot']
+export const isProgram = (model: Model) => PROGRAMS.includes(model.drawing.template)
+/** Whether there is anything to look at closely: these programs have neither sockets nor fault codes. */
+export const hasDetails = (model: Model) => !PROGRAMS.slice(0, 2).includes(model.drawing.template)
+
+/** How many parts of each kind the front has. */
+export function frontParts(model: Model): Record<string, number> {
+  const out: Record<string, number> = {}
+  for (const [, kind] of drawParts(model, DARK).matchAll(/<g data-part="(\w+)"/g)) out[kind!] = (out[kind!] ?? 0) + 1
+  return out
+}
 
 /** The same with the lamps of these inputs and outputs lit; `data-io` tells which one a lamp belongs to. */
 export const drawFront = (model: Model, lamps: Lamps, on: Terminals) => withTerminals(on, () => drawParts(model, lamps))

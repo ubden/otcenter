@@ -3960,6 +3960,13 @@
                   "h": 1,
                   "n": 2,
                   "c": "#14261B"
+                },
+                {
+                  "k": "coax",
+                  "x": 122.1,
+                  "y": 2.25,
+                  "w": 2.6,
+                  "h": 2.7
                 }
               ],
               "holes": [],
@@ -4092,14 +4099,28 @@
                 "INPUT 3.3-24 V",
                 "QWIIC",
                 "supply"
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "CAN",
+                  51,
+                  52
+                ],
+                [
+                  "connector",
+                  "RS485A",
+                  53,
+                  54
+                ]
               ]
             }
           },
           "digital_inputs": 1,
           "digital_outputs": 0,
           "note": {
-            "tr": "CAN ve RS485 modüler (RJ) jaklardadır; uç sırası üreticinin sayfasında yazmaz, bağlamadan önce ölçün. Kart 128 × 62 mm’dir, jaklar dışarı taşar.",
-            "en": "CAN and RS485 are on modular (RJ) jacks; the vendor page does not give the order of their contacts: measure before wiring. The board is 128 × 62 mm, the jacks stand out."
+            "tr": "CAN ve RS485 modüler (RJ) jaklardadır. Devre şemasına göre CAN’da 1 H, 2 L, 3 GND; RS485’te 1 B, 2 A, 3 GND. Ağ kablosu takmayın. Kart 128 × 62 mm’dir, jaklar dışarı taşar.",
+            "en": "CAN and RS485 are on modular (RJ) jacks. By the circuit diagram CAN has 1 H, 2 L, 3 GND and RS485 has 1 B, 2 A, 3 GND. Do not plug in a network cable. The board is 128 × 62 mm, the jacks stand out."
           }
         }
       ],

@@ -3,6 +3,7 @@ import {
   box,
   button,
   cardSlot,
+  contact,
   cover,
   dial,
   disc,
@@ -14,6 +15,7 @@ import {
   led,
   ledColumn,
   line,
+  part,
   path,
   portCount,
   railClip,
@@ -35,6 +37,7 @@ const LIGHT = '#CDCFCC'
 const DARK = '#5A5B5D'
 const PALE = '#C9CBCA'
 const ORANGE = '#E8761E'
+const BROWN = '#8A3F12'
 const INK = '#2B3033'
 const INK_LIGHT = '#EDF0F1'
 
@@ -66,6 +69,31 @@ const terminalOf = (name: string): Terminal | undefined => {
   return letter ? [letter.endsWith('I') ? 'in' : 'out', Number(number)] : undefined
 }
 
+/** Spring terminals of the V3 types: names on top, then the orange levers, then the wire holes. `turn` sets the names upright. */
+const springs = (names: string[], pitch: number, height: number, turn = 0) =>
+  part(
+    'terminals',
+    box(0, 0, names.length * pitch, height, { fill: PALE, r: 0.5, stroke: '#000000', sw: 0.2 }) +
+      names
+        .map((name, i) => {
+          const cx = (i + 0.5) * pitch
+          return (
+            contact(
+              i,
+              disc(cx, height * 0.79, Math.min(pitch * 0.34, 1.6), { fill: '#0A0D0E' }) +
+                box(cx - pitch * 0.34, height * 0.44, pitch * 0.68, height * 0.15, { fill: ORANGE, r: 0.3 }) +
+                label(turn ? cx + 0.7 : cx, height * 0.24 + (turn ? 0 : 0.7), name, {
+                  size: 2,
+                  color: INK,
+                  anchor: 'middle',
+                  rotate: turn,
+                }),
+            ) + (i ? line(i * pitch, 0.6, i * pitch, height - 0.6, '#000000', 0.2, 0.35) : '')
+          )
+        })
+        .join(''),
+  )
+
 const ecoV3: Template = ({ w, h, model, lamps, param }) => {
   const a = w * 0.29
   const b = w * 0.64
@@ -90,19 +118,18 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
           box(7.4, y + 0.4, 13.8, 0.4, { fill: '#FFFFFF', opacity: 0.16 })
   }
 
+  const [power, error, run] = statusLeds(['PWR', 'ERR', 'RUN'], lamps)
+  const mark = { size: 2, w: 1.6, h: 1.6, color: INK_LIGHT }
   const left =
     label(3, 7.6, 'MC', { size: 2.2, color: INK_LIGHT }) +
     cardSlot(8, 5.2, { w: 13, h: 2.6 }) +
     seam(0.6, h * 0.11, a, h * 0.11) +
-    ledColumn(3.6, h * 0.14, 3.5, statusLeds(['PWR', 'ERR', 'RUN'], lamps), {
-      size: 2,
-      w: 1.6,
-      h: 1.6,
-      color: INK_LIGHT,
-    }) +
-    ledColumn(13.4, h * 0.14, 3.5, statusLeds(['MC', 'MOD1'], lamps), { size: 2, w: 1.6, h: 1.6, color: INK_LIGHT }) +
-    each(2, (i) => led(13.4 + i * 3.4, h * 0.14 + 7, false, 'yellow', { w: 1.6, h: 1.6 })) +
-    button(2, h * 0.232, a - 4, 7.8, '#3C3E40', 'RUN') +
+    ledColumn(4.4, h * 0.14, 3.5, [power!, error!], mark) +
+    ledColumn(13.4, h * 0.14, 3.5, statusLeds(['MC', 'MOD1'], lamps), mark) +
+    // The lowest pair has no name; the lamp RUN sits on the button.
+    each(2, (i) => led(i ? 13.4 : 4.4, h * 0.14 + 7, false, 'yellow', { w: 1.6, h: 1.6 })) +
+    part('button', button(2, h * 0.232, a - 4, 7.8, '#3C3E40')) +
+    ledColumn(4.4, h * 0.232 + 4.2, 0, [run!], mark) +
     each(2, socket) +
     box(3, h * 0.665, 8.4, 8.4, { fill: '#D9DBDB', r: 0.4 }) +
     each(9, (i) =>
@@ -112,16 +139,10 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
       }),
     ) +
     each(4, (i) => box(13, h * 0.665 + 0.6 + i * 2.1, i % 2 ? 6 : 8.4, 0.8, { fill: '#B9BDBE', opacity: 0.6 })) +
-    each(3, (i) => box(5.9 + i * 5, h * 0.832, 2.8, 2.2, { fill: ORANGE, r: 0.4, stroke: '#000000', sw: 0.15 })) +
-    terminals(4.8, h * 0.852, 3, {
-      pitch: 5,
-      height: 10,
-      type: 'push',
-      color: PALE,
-      names: ['L+', 'M', '⏚'],
-      nameColor: INK_LIGHT,
-      nameSide: 'bottom',
-    }) +
+    ['⏚', 'L+', 'M']
+      .map((name, i) => label(7.9 + i * 5.2, h * 0.84 - 1, name, { size: 1.9, color: INK_LIGHT, anchor: 'middle' }))
+      .join('') +
+    group(5.3, h * 0.84, springs(['1', '2', '3'], 5.2, 14.6)) +
     disc(2.6, h - 2.8, 1.3, { fill: '#1B1E20', stroke: '#8D9294', sw: 0.3 })
 
   const top = 12.4
@@ -147,23 +168,17 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
         : seam(a + 0.6, y - 0.8, b - 0.6, y - 0.8)
     })
 
-  // Vertical spring terminals; the wire side faces the orange levers.
-  const block = (y: number, poles: number, names: string[]) => {
+  // The wire holes are on the left, the names and the lamps on the right.
+  const block = (y: number, poles: number, names: string[], first = 1) => {
     const pitch = 4.86
     return (
-      group(
-        w * 0.85,
-        y,
-        terminals(0, 0, poles, { pitch, height: w * 0.15, type: 'push', color: PALE }) +
-          each(poles, (i) => box(i * pitch + 1, w * 0.15 + 0.6, pitch - 2, 1.7, { fill: ORANGE, r: 0.3 })),
-        90,
-      ) +
+      group(w * 0.85, y, springs(channels('', poles, first), pitch, w * 0.15, -90), 90) +
       names
         .map((name, i) => {
           if (!name) return ''
           const cy = y + (i + 0.5) * pitch
           return (
-            label(w * 0.86, cy + 0.65, name, { size: 1.8, color: INK_LIGHT, max: 3.8 }) +
+            label(w * 0.87, cy + 0.65, name, { size: 1.8, color: INK_LIGHT, max: 3.7 }) +
             (/^(I|O|NO|C)\d/.test(name)
               ? led(w * 0.94, cy, false, 'yellow', { w: 1.5, h: 1.5, io: terminalOf(name) })
               : '')
@@ -173,7 +188,7 @@ const ecoV3: Template = ({ w, h, model, lamps, param }) => {
     )
   }
   const right = twoRows
-    ? block(5.4, 13, inputs) + block(70.6, 12, [...lower, ...channels('C', 2, 12), 'UP', 'ZP'])
+    ? block(5.4, 13, inputs) + block(70.6, 12, [...lower, ...channels('C', 2, 12), 'UP', 'ZP'], 14)
     : block(5.4, 13, [...inputs, ...lower, ...(relay ? [] : ['UP', 'ZP'])]) +
       box(b + 2.6, 71.4, w - b - 5.2, h - 75, { fill: '#535456', r: 0.8, stroke: '#0B0F12', sw: 0.25 }) +
       box(b + 3, 71.8, w - b - 6, 0.4, { fill: '#FFFFFF', opacity: 0.16 })
@@ -219,7 +234,7 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
       names
         .map(
           (name, i) =>
-            label(47.4 + c * 8.8, 10.6 + i * 4.4, name, { size: 1.8, color: INK, anchor: 'end', max: 4.6 }) +
+            label(47.4 + c * 8.8, 10.6 + i * 4.4, name, { size: 1.8, color: INK_LIGHT, anchor: 'end', max: 4.6 }) +
             led(49.6 + c * 8.8, 10 + i * 4.4, false, 'yellow', { w: 2.2, h: 1.9, io: terminalOf(name) }),
         )
         .join(''),
@@ -228,49 +243,49 @@ const ecoV2: Template = ({ w, h, model, lamps, param }) => {
   return (
     railClip(w * 0.5, -1.8, w * 0.2) +
     railClip(w * 0.5, h - 0.4, w * 0.2) +
-    housing(0, 0, w, h, LIGHT, 1) +
+    housing(0, 0, w, h, DARK, 1) +
     strip(0.3, 0.3, w - 0.6, h * 0.04, model.name) +
-    label(4, 13.4, 'AC500-eCo', { size: 3.4, color: INK, weight: 600 }) +
-    label(4, 18, model.order_code ?? '', { size: 2, color: '#5F6567', max: 24 }) +
-    ledColumn(29.6, 11.4, 5, statusLeds(['PWR', 'RUN', 'ERR'], lamps), { size: 2, w: 2, h: 1.8, color: INK }) +
+    label(4, 13.4, 'AC500-eCo', { size: 3.4, color: INK_LIGHT, weight: 600 }) +
+    label(4, 18, model.order_code ?? '', { size: 2, color: '#C5C8CA', max: 24 }) +
+    ledColumn(29.6, 11.4, 5, statusLeds(['PWR', 'RUN', 'ERR'], lamps), { size: 2, w: 2, h: 1.8, color: INK_LIGHT }) +
     channelLamps +
     // Below the step the front stands a little further back.
     box(0.4, step, w - 0.8, h - step - 1.5, { fill: '#000000', opacity: 0.06 }) +
     box(0.4, step, w - 0.8, 1.1, { fill: '#000000', opacity: 0.2 }) +
-    group(w - 6, step + 1.6, terminals(0, 0, names.length, { pitch, height: w - 6 - tx, color: '#A3A7A5' }), 90) +
+    group(w - 6, step + 1.6, terminals(0, 0, names.length, { pitch, height: w - 6 - tx, color: '#2A2C2E' }), 90) +
     names
       .map((name, i) =>
         label(tx - 0.9, step + 1.6 + (i + 0.5) * pitch + 0.6, name, {
           size: 1.9,
-          color: INK,
+          color: INK_LIGHT,
           anchor: 'end',
           max: 6,
         }),
       )
       .join('') +
     // Cover over the options: switch, card slot and the place of the second serial port.
-    cover(1.4, h * 0.235, 36, h * 0.29, '#DADCD9', 1) +
-    box(4, h * 0.235 + 11, 6, 13, { fill: '#C3C6C3', r: 0.5, stroke: '#7E8486', sw: 0.25 }) +
+    cover(1.4, h * 0.235, 36, h * 0.29, '#626466', 1) +
+    box(4, h * 0.235 + 11, 6, 13, { fill: '#47494B', r: 0.5, stroke: '#2B2D2F', sw: 0.25 }) +
     slider(4.6, h * 0.235 + 27, 3.4, 6, lamps.run ? 0 : lamps.stop ? 1 : 0.5) +
-    label(9, h * 0.235 + 28.8, 'RUN', { size: 1.6, color: INK }) +
-    label(9, h * 0.235 + 32.8, 'STOP', { size: 1.6, color: INK }) +
+    label(9, h * 0.235 + 28.8, 'RUN', { size: 1.6, color: INK_LIGHT }) +
+    label(9, h * 0.235 + 32.8, 'STOP', { size: 1.6, color: INK_LIGHT }) +
     cardSlot(16.6, h * 0.235 + 6, { w: 24, h: 2.6, vertical: true }) +
-    label(18, h * 0.235 + 36, 'SD CARD', { size: 1.6, color: INK, anchor: 'middle' }) +
-    box(26, h * 0.235 + 8, 8.4, 24, { fill: '#C3C6C3', r: 0.5, stroke: '#7E8486', sw: 0.25 }) +
-    label(30.2, h * 0.235 + 36, 'COM2', { size: 1.6, color: INK, anchor: 'middle' }) +
+    label(18, h * 0.235 + 36, 'SD CARD', { size: 1.6, color: INK_LIGHT, anchor: 'middle' }) +
+    box(26, h * 0.235 + 8, 8.4, 24, { fill: '#47494B', r: 0.5, stroke: '#2B2D2F', sw: 0.25 }) +
+    label(30.2, h * 0.235 + 36, 'COM2', { size: 1.6, color: INK_LIGHT, anchor: 'middle' }) +
     (eth
       ? rj45(6.6, h * 0.578, { w: 15, h: 13.4, link: lamps.link }) +
-        label(23.4, h * 0.578 + 7.4, 'ETH', { size: 2.3, color: INK })
-      : box(6.6, h * 0.578, 15, 13.4, { fill: '#BFC2BF', r: 0.6, stroke: '#5F6567', sw: 0.25 })) +
-    box(4.6, h * 0.725, 18.6, 32.4, { fill: '#B4B8B5', r: 2.6, stroke: '#5F6567', sw: 0.3 }) +
+        label(23.4, h * 0.578 + 7.4, 'ETH', { size: 2.3, color: INK_LIGHT })
+      : box(6.6, h * 0.578, 15, 13.4, { fill: '#4B4D4F', r: 0.6, stroke: '#2B2D2F', sw: 0.25 })) +
+    box(4.6, h * 0.725, 18.6, 32.4, { fill: '#47494B', r: 2.6, stroke: '#2B2D2F', sw: 0.3 }) +
     dsub(8.2, h * 0.725 + 1.7, 9, { vertical: true, length: 29 }) +
-    label(24.6, h * 0.725 + 3.2, 'COM1', { size: 2.3, color: INK }) +
+    label(24.6, h * 0.725 + 3.2, 'COM1', { size: 2.3, color: INK_LIGHT }) +
     terminals(30, h - 16, 5, {
       pitch: 5,
       height: 10,
-      color: '#A3A7A5',
+      color: '#2A2C2E',
       names: [...(mains ? ['L', 'N'] : ['L+', 'M']), 'FE', 'L+', 'M'],
-      nameColor: INK,
+      nameColor: INK_LIGHT,
     })
   )
 }
@@ -313,8 +328,98 @@ const snowflake = (cx: number, cy: number, r: number, color: string) =>
     ),
   )
 
-const cpu: Template = ({ w, h, model, lamps, param }) => {
+/** The sockets on the lower half of the terminal base, measured in the figures of TB5620-2ETH and TB521-ETH. */
+function terminalBase(w: number, h: number, v3: boolean) {
+  // Terminals one below the other with the wire holes on the left; the names are on the block (V3) or beside it.
+  const block = (y: number, pitch: number, names: string[], title: string) =>
+    group(
+      38.9,
+      y,
+      v3
+        ? springs(names, pitch, 10.9, -90)
+        : terminals(0, 0, names.length, { pitch, height: 10.9, type: 'push', color: PALE }),
+      90,
+    ) +
+    (v3
+      ? ''
+      : names.map((name, i) => label(39.9, y + (i + 0.5) * pitch + 0.7, name, { size: 2, color: INK })).join('')) +
+    label(26.8, y + (names.length * pitch) / 2, title, { size: 2.1, color: INK, anchor: 'middle', rotate: -90 })
+  const ethernet = (y: number, title: string) =>
+    box(47.5, y, 16.6, 16, { fill: '#E4E6E4', stroke: '#5F6567', sw: 0.25 }) +
+    group(50.3, y + 15.2, rj45(0, 0, { w: 14.4, h: 13 }), -90) +
+    label(49.6, y + 8, title, { size: 2, color: INK, anchor: 'middle', rotate: -90, max: 14 })
+  const numbers = Array.from({ length: 9 }, (_, i) => String(i + 1))
+
+  const fieldBus = () =>
+    box(3.7, 80, 17, 53, { fill: '#D6D8D5', stroke: '#5F6567', sw: 0.4 }) +
+    line(3.7, 98.8, 20.7, 98.8, '#5F6567', 0.6) +
+    part(
+      'connector',
+      disc(12.2, 89, 5.5, { fill: '#AEB2AF', stroke: '#3C4245', sw: 0.3 }) +
+        disc(12.2, 89, 4.1, { fill: '#5C6265', stroke: '#1F2426', sw: 0.3 }) +
+        disc(12.2, 85.2, 0.8, { fill: '#AEB2AF' }) +
+        [
+          [1.8, -1.8],
+          [-1.8, -1.8],
+          [-1.8, 1.8],
+          [1.8, 1.8],
+          [0, 0],
+        ]
+          .map(([dx, dy], i) => contact(i, disc(12.2 + dx!, 89 + dy!, 0.75, { fill: '#D9C27A' })))
+          .join(''),
+      'FBP',
+    ) +
+    label(5, 96.9, 'FBP', { size: 2.1, color: INK }) +
+    disc(14.6, 107.5, 2, { fill: '#B7BBB8', stroke: '#5F6567', sw: 0.25 })
+
+  // Plug with two wire holes for every contact, the number between their levers.
+  const can = () =>
+    box(6, 94.6, 7.2, 35.6, { fill: '#BFC2BF', r: 0.8, stroke: '#5F6567', sw: 0.3 }) +
+    each(2, (i) => disc(9.5, i ? 127.6 : 97.1, 1.7, { fill: '#8C959B', stroke: '#3C4245', sw: 0.25 })) +
+    part(
+      'terminals',
+      box(4, 99.5, 18.6, 25.4, { fill: PALE, r: 0.5, stroke: '#000000', sw: 0.2 }) +
+        each(5, (i) => {
+          const y = 99.5 + (i + 0.5) * 5.08
+          return (
+            contact(
+              i,
+              each(
+                2,
+                (n) =>
+                  disc(n ? 17.6 : 6.5, y, 1.4, { fill: '#0A0D0E' }) +
+                  box(n ? 13.7 : 8.8, y - 1.8, 1.5, 3.6, { fill: BROWN, r: 0.3 }),
+              ) + label(12, y + 0.8, String(i + 1), { size: 2.2, color: INK, anchor: 'middle' }),
+            ) + (i ? line(4.4, y - 2.54, 22.2, y - 2.54, '#000000', 0.2, 0.35) : '')
+          )
+        }),
+    ) +
+    label(13.3, 92.4, 'CAN', { size: 2.1, color: INK, anchor: 'middle' }) +
+    path('M13 82L16.6 88.2H9.4Z', { fill: '#F2C200', stroke: '#1F2426', sw: 0.45 }) +
+    line(13, 84.2, 13, 86.2, '#1F2426', 0.6) +
+    disc(13, 87.2, 0.35, { fill: '#1F2426' })
+
+  return (
+    housing(0, 0, w, h, LIGHT, 1) +
+    // The CPU stands some way in front of its base.
+    box(0.4, 76, w - 0.8, 1.6, { fill: '#000000', opacity: 0.18 }) +
+    (v3
+      ? box(3, 80.2, 61.6, 52.4, { stroke: '#5F6567', sw: 0.4 })
+      : box(24.6, 80, 39.6, 53, { stroke: '#5F6567', sw: 0.4 })) +
+    (v3 ? can() : fieldBus()) +
+    block(80.8, 3.7, ['L+', 'L+', 'M', 'M', v3 ? '⏚' : 'FE'], v3 ? '24 V DC' : 'DC-IN') +
+    block(99.9, 3.62, numbers, 'COM1') +
+    ethernet(80.3, v3 ? 'ETHERNET 1' : 'ETHERNET') +
+    (v3
+      ? ethernet(98.2, 'ETHERNET 2')
+      : dsub(50, 98.7, 9, { vertical: true }) +
+        label(48.6, 114.2, 'COM2', { size: 2.1, color: INK, anchor: 'middle', rotate: -90 }))
+  )
+}
+
+const cpu: Template = ({ w, h: whole, model, lamps, param }) => {
   const v3 = param('gen', 3) >= 3
+  const h = 76
   const [dx, dy, dw, dh] = [w * 0.17, h * 0.13, w * 0.59, h * 0.2]
   const lit = lamps.power
   const ink = '#20261C'
@@ -348,8 +453,8 @@ const cpu: Template = ({ w, h, model, lamps, param }) => {
     .map(([name, on, color], i) => {
       const x = w * [0.24, 0.41, 0.59][i]!
       return (
-        led(x, h * 0.4, on, color, { w: 2.4, h: 2.4 }) +
-        label(x, h * 0.4 + 3.7, name, { size: 1.9, color: INK, anchor: 'middle' })
+        label(x, h * 0.4 - 1.5, name, { size: 1.9, color: INK, anchor: 'middle' }) +
+        led(x, h * 0.4 + 0.8, on, color, { w: 2.4, h: 2.4, name })
       )
     })
     .join('')
@@ -379,12 +484,16 @@ const cpu: Template = ({ w, h, model, lamps, param }) => {
 
   const [cx, cy, cw, ch] = [w * 0.785, h * 0.385, w * 0.175, h * 0.33]
   const card =
-    box(cx, cy, cw, ch, { fill: '#AEB2AF', r: cw / 2, stroke: '#5F6567', sw: 0.3 }) +
-    box(cx + 0.8, cy + 0.8, cw - 1.6, ch - 1.6, { fill: '#9A9F9C', r: cw / 2 - 0.8 }) +
-    box(cx + cw / 2 - 1.3, cy + 3, 2.6, ch - 6, { fill: '#0F1213', r: 0.5, stroke: '#D7DAD8', sw: 0.3 }) +
-    label(cx + cw / 2, cy + ch + 2.7, 'MC', { size: 2, color: INK, anchor: 'middle' })
+    part(
+      'card',
+      box(cx, cy, cw, ch, { fill: '#AEB2AF', r: cw / 2, stroke: '#5F6567', sw: 0.3 }) +
+        box(cx + 0.8, cy + 0.8, cw - 1.6, ch - 1.6, { fill: '#9A9F9C', r: cw / 2 - 0.8 }) +
+        box(cx + cw / 2 - 1.3, cy + 3, 2.6, ch - 6, { fill: '#0F1213', r: 0.5, stroke: '#D7DAD8', sw: 0.3 }),
+      'MC',
+    ) + label(cx + cw / 2, cy + ch + 2.7, 'MC', { size: 2, color: INK, anchor: 'middle' })
 
   return (
+    terminalBase(w, whole, v3) +
     housing(0, 0, w, h, LIGHT, 1) +
     strip(0.3, h * 0.025, w - 0.6, h * 0.065, model.name) +
     display +
@@ -411,11 +520,12 @@ const safety: Template = ({ w, h, model, lamps, param }) => {
   ]
   const address = (y: number, name: string) =>
     disc(w * 0.44, y, 5, { fill: '#E2D200' }) +
-    dial(w * 0.44, y, 4, 0, '#F4F4F0') +
+    dial(w * 0.44, y, 4, -90, '#F4F4F0') +
     hex
       .split('')
       .map((t, i) => {
-        const at = (i * Math.PI) / 8
+        // The scale has 4 on top and 0 on the left.
+        const at = ((i - 4) * Math.PI) / 8
         return label(w * 0.44 + Math.sin(at) * 6.2, y - Math.cos(at) * 6.2 + 0.6, t, {
           size: 1.7,
           color: ink,
@@ -433,7 +543,8 @@ const safety: Template = ({ w, h, model, lamps, param }) => {
       .map(([name, on, color], i) => {
         const y = h * (0.12 + i * 0.062)
         return (
-          led(w * 0.58, y, on, color, { w: 3.2, h: 2.2 }) + label(3, y + 0.9, name, { size: 2.5, color: ink, max: 9.5 })
+          led(w * 0.58, y, on, color, { w: 3.2, h: 2.2, name }) +
+          label(3, y + 0.9, name, { size: 2.5, color: ink, max: 9.5 })
         )
       })
       .join('') +
@@ -457,70 +568,244 @@ function glass(model: Model, maxW: number, maxH: number, fallback = 4 / 3) {
   return { sw: sh * ratio * fit, sh: sh * fit }
 }
 
+/** A CP400 front in millimetres, measured in the dimension figures of the manuals. */
+interface Front400 {
+  /** Distance of the foil from the left and the right edge, from the top and from the bottom. */
+  rim: [number, number, number]
+  /** Lower edge of the strip with the names and of the empty strip under it. */
+  band: [number, number]
+  window: [x: number, y: number, w: number, h: number]
+  /** Line over the lower strip. */
+  foot: number
+  lamps: [name: string, x: number, y: number][]
+}
+
+const row400 = (y: number, lamps: Record<string, number>) =>
+  Object.entries(lamps).map(([name, x]): [string, number, number] => [name, x, y])
+
+const FRONTS_400: Record<string, Front400> = {
+  CP405: { rim: [2.4, 1.7, 2], band: [10.8, 10.8], window: [24, 28, 155.6, 88.1], foot: 0, lamps: [] },
+  CP408: { rim: [1.6, 1.6, 1.6], band: [10.6, 10.6], window: [23.8, 34, 224.6, 127.4], foot: 0, lamps: [] },
+  CP410: {
+    rim: [3.9, 8.7, 9.4],
+    band: [13.9, 17],
+    window: [27.5, 20.3, 64, 34.2],
+    foot: 88.1,
+    lamps: [
+      ['Power', 157.1, 61],
+      ['COM1', 157.1, 78],
+    ],
+  },
+  CP415: {
+    rim: [0.8, 0.8, 0.8],
+    band: [5.4, 6.3],
+    window: [14.7, 7.6, 63, 64.1],
+    foot: 81.2,
+    lamps: row400(88.4, { COM1: 66.3, Power: 76.8 }),
+  },
+  CP420: {
+    rim: [0.8, 5.7, 2.5],
+    band: [10.7, 15.4],
+    window: [27.3, 20.2, 115.6, 59.7],
+    foot: 90.6,
+    lamps: [
+      ['Power', 157.8, 43.6],
+      ['COM1', 157.8, 50],
+      ['COM2', 157.8, 56.5],
+    ],
+  },
+  CP430: {
+    rim: [3.3, 4.4, 3.3],
+    band: [9.5, 19.5],
+    window: [38.8, 29.3, 116, 87.6],
+    foot: 126.3,
+    lamps: row400(135.5, { Network: 134.3, COM2: 143.2, COM1: 152.1, Power: 161 }),
+  },
+  CP435: {
+    rim: [0.8, 0.8, 0.8],
+    band: [5.9, 20.1],
+    window: [36.5, 28.3, 157, 95],
+    foot: 157.2,
+    lamps: row400(167.8, { Network: 163.3, COM3: 172.4, COM2: 181.5, COM1: 190.7, Power: 200.1 }),
+  },
+  CP440: {
+    rim: [3, 2.7, 3],
+    band: [7.8, 19.7],
+    window: [38.3, 29.6, 154.4, 116.2],
+    foot: 155.6,
+    lamps: row400(165.8, { Network: 162.8, COM3: 172, COM2: 180.8, COM1: 190, Power: 199 }),
+  },
+  CP450: {
+    rim: [3.4, 3.4, 4.3],
+    band: [8.5, 19.2],
+    window: [41.3, 30.3, 213.5, 160.6],
+    foot: 200.3,
+    lamps: row400(210, { Network: 224.1, COM3: 233.1, COM2: 242, COM1: 251.4, Power: 260.3 }),
+  },
+}
+
+const KEY = '#D3D6D6'
+const KEY_RIM = '#25292B'
+
+/** Key of a CP400, square or with one round end. */
+function key400(x: number, y: number, w: number, h: number, text: string, round: 'left' | 'right' | 'none') {
+  const r = h / 2
+  const shape = (d: number) => {
+    const [l, t, e, b, c] = [x - d, y - d, x + w + d, y + h + d, r + d]
+    if (round === 'none') return `M${l} ${t}H${e}V${b}H${l}Z`
+    return round === 'right'
+      ? `M${l} ${t}H${e - c}A${c} ${c} 0 0 1 ${e - c} ${b}H${l}Z`
+      : `M${e} ${t}H${l + c}A${c} ${c} 0 0 0 ${l + c} ${b}H${e}Z`
+  }
+  const menu = text === 'MENU'
+  return (
+    path(shape(0.6), { fill: KEY_RIM }) +
+    path(shape(0), { fill: menu ? '#8D9396' : KEY }) +
+    label(x + w / 2 + (round === 'right' ? -0.8 : round === 'left' ? 0.8 : 0), y + r + 1.3, text, {
+      size: 3.8,
+      color: INK,
+      anchor: 'middle',
+      weight: 600,
+      max: w - 4.4,
+    })
+  )
+}
+
+/** The keypad of the CP410: pads of three and four keys with the function, the digit and the hex letter. */
+function keypad410() {
+  const pad = (x: number, y: number, w: number, cuts: number[]) =>
+    box(x - 0.6, y - 0.6, w + 1.2, 11, { fill: KEY_RIM, r: 5.5 }) +
+    box(x, y, w, 9.8, { fill: KEY, r: 4.9 }) +
+    cuts.map((cx) => line(cx, y, cx, y + 9.8, KEY_RIM, 0.35)).join('')
+  const small = (x: number, y: number, text: string) => label(x, y, text, { size: 2.5, color: INK, weight: 600 })
+  const digit = (x: number, y: number, text: string) => label(x, y, text, { size: 6.6, color: INK, anchor: 'middle' })
+  const arrow = (x: number, y: number, length: number, turn: number) =>
+    group(
+      x,
+      y,
+      path(`M${-length / 2} 0H${length / 2}M${length / 2 - 1.8} -1L${length / 2} 0L${length / 2 - 1.8} 1`, {
+        stroke: INK,
+        sw: 0.45,
+      }),
+      turn,
+    )
+  const columns = [104.4, 121, 136.9]
+  const number = (c: number, y: number, n: number) =>
+    small(columns[c]! + (c ? 1 : 3.4), y + 3.2, `F${n || 10}`) + digit(columns[c]! + 8.6, y + 7.6, String(n))
+  return (
+    [7, 4, 1]
+      .map((first, r) => {
+        const y = 21.9 + r * 17
+        return (
+          pad(104.4, y, 49, [121, 136.9]) +
+          each(3, (c) => number(c, y, first + c) + small(columns[c]! + 12.6, y + 8.2, 'ABCDEF'[r * 3 + c] ?? ''))
+        )
+      })
+      .join('') +
+    pad(104.4, 72.9, 49, [121, 136.9]) +
+    arrow(108.8, 77.8, 6.4, 90) +
+    label(114, 80, '−', { size: 5, color: INK, anchor: 'middle' }) +
+    number(1, 72.9, 0) +
+    arrow(144.6, 79.4, 7.4, 180) +
+    line(148.3, 79.4, 148.3, 76, INK, 0.45) +
+    pad(25.2, 72.9, 68.6, [41.8, 59.5, 77.2]) +
+    small(28.6, 77.1, 'SHIFT') +
+    small(33.2, 81, '(A..F)') +
+    label(50.6, 77.1, 'BS', { size: 2.5, color: INK, anchor: 'middle', weight: 600 }) +
+    arrow(50.6, 79.8, 6.6, 180) +
+    label(68.3, 77.1, 'ESC', { size: 2.5, color: INK, anchor: 'middle', weight: 600 }) +
+    arrow(68.3, 79.8, 6.6, 0) +
+    arrow(81.4, 77.8, 6.4, -90) +
+    disc(88.8, 78, 0.6, { fill: INK })
+  )
+}
+
+/** Lamp of a CP400 with its mark above it, or to the right of it where the lamps stand in a column. */
+function lamp400(name: string, x: number, y: number, on: boolean, beside: boolean) {
+  const [mx, my] = beside ? [x + 4.8, y] : [x, y - 4.1]
+  const mark = { stroke: INK_LIGHT, sw: 0.35 }
+  return (
+    led(x, y, on, 'green', { w: 3, h: 1.9, name }) +
+    (name === 'Power'
+      ? disc(mx, my, 1.3, mark) + line(mx, my - 0.8, mx, my + 0.8, INK_LIGHT, 0.35)
+      : name === 'Network'
+        ? each(2, (i) => box(mx - 1.9 + i * 2, my - 1, 1.6, 1.1, mark)) +
+          line(mx - 2, my + 0.9, mx + 2, my + 0.9, INK_LIGHT, 0.35)
+        : label(beside ? mx - 1.4 : mx, my + 0.8, name, {
+            size: 2.1,
+            color: INK_LIGHT,
+            anchor: beside ? 'start' : 'middle',
+            weight: 600,
+          }))
+  )
+}
+
 const cp400: Template = (s) => {
   const { w, h, model, lamps, param } = s
   s.shadow.r = 4
   const keys = param<string>('keys', 'none')
-  const mono = param('mono', false)
+  const count = param('fkeys', 6)
+  const series = model.name.slice(0, 5)
+  const { sw, sh } = glass(model, w * 0.8, h * 0.7)
+  const front: Front400 = FRONTS_400[series] ?? {
+    rim: [3, 3, 3],
+    band: [9, 9],
+    window: [(w - sw) / 2, (h - sh) / 2, sw, sh],
+    foot: 0,
+    lamps: [],
+  }
+  const [side, top, bottom] = front.rim
+  const [x, y, ww, wh] = front.window
   // CP405 and CP408 are a later design with a dark, flat frame.
   const later = /^CP40\d/.test(model.name)
-  const frame = later ? '#3A3D40' : '#C4C7C8'
   const foil = later ? '#1D2022' : '#4A4E51'
-  const edge = Math.min(w, h) * (later ? 0.045 : 0.06)
-  const body =
-    housing(0, 0, w, h, frame, 4) +
-    box(edge, edge, w - 2 * edge, h - 2 * edge, { fill: foil, r: 2.4, stroke: '#0B0F12', sw: 0.3 }) +
-    box(edge + 0.4, edge + 0.4, w - 2 * edge - 0.8, 0.4, { fill: '#FFFFFF', opacity: 0.18 })
-  const show = (x: number, y: number, sw: number, sh: number, rim = 3) =>
-    box(x - rim, y - rim, sw + 2 * rim, sh + 2 * rim, { fill: '#15181A', r: 1.2 }) +
-    screen(x, y, sw, sh, lamps.power, { mono })
-  const brand = (x: number, y: number, size: number, max: number) =>
-    label(x, y, 'ABB', { size, color: '#FFFFFF', weight: 700 }) +
-    label(x + size * 2.4, y, model.name, { size: size * 0.8, color: '#C9CED0', max: max - size * 2.4 })
-
-  if (keys === 'full') {
-    const count = param('fkeys', 16)
-    const perRow = Math.ceil(count / 2)
-    const pitch = (w * 0.86) / perRow
-    const { sw, sh } = glass(model, w * 0.48, h * 0.38, 2)
-    const x = w * 0.09
-    return (
-      body +
-      show(x, h * 0.15, sw, sh, 2.6) +
-      label(w * 0.58, h * 0.24, 'ABB', { size: 6.4, color: '#FFFFFF', weight: 700 }) +
-      label(w * 0.58, h * 0.32, model.name, { size: 4, color: '#C9CED0', max: w * 0.32 }) +
-      line(w * 0.58, h * 0.36, w * 0.92, h * 0.36, RED, 1) +
-      box(w * 0.05, h * 0.565, w * 0.9, h * 0.355, { fill: '#5B6063', r: 2 }) +
-      each(count, (i) =>
-        button(
-          w * 0.07 + (i % perRow) * pitch + (pitch - 14) / 2,
-          h * (0.61 + Math.floor(i / perRow) * 0.16),
-          14,
-          10,
-          '#D3D6D6',
-        ),
-      )
-    )
-  }
-  if (keys === 'side') {
-    const names = ['Menu', ...channels('F', param('fkeys', 6), 1)]
-    const kw = w * 0.115
-    const kx = w - edge - kw - w * 0.02
-    const { sw, sh } = glass(model, kx - edge - w * 0.07, h * 0.67)
-    const x = edge + (kx - edge - sw) / 2
-    const y = (h - sh) / 2 + h * 0.015
-    const step = (h * 0.76) / names.length
-    return (
-      body +
-      brand(x, edge + (y - 3 - edge) * 0.66, Math.min(5, (y - edge) * 0.4), sw) +
-      show(x, y, sw, sh) +
-      names.map((t, i) => button(kx, h * 0.13 + i * step, kw, step * 0.74, i ? '#D3D6D6' : '#8D9396', t, INK)).join('')
-    )
-  }
-  const { sw, sh } = glass(model, w - 2 * edge - 8, h - 2 * edge - 14)
-  const x = (w - sw) / 2
-  const y = (h - sh) / 2 + (h - 2 * edge - sh > 20 ? h * 0.015 : 1.5)
-  return body + brand(x, edge + (y - 3 - edge) * 0.68, Math.min(5, (y - edge) * 0.42), sw) + show(x, y, sw, sh)
+  const across = (ly: number, sw: number) => line(side, ly, w - side, ly, '#0B0F12', sw)
+  // The type with the square screen leaves a wider border inside its window.
+  const gap = (ww - Math.min(ww - 1.2, series === 'CP415' ? 58.5 : ww)) / 2
+  const names = ['MENU', ...channels('F', count, 1)]
+  const keyRow = names.length - 1 || 1
+  return (
+    housing(0, 0, w, h, later ? '#3A3D40' : '#C4C7C8', 4) +
+    box(side, top, w - 2 * side, h - top - bottom, {
+      fill: foil,
+      r: side < 1 ? 3.4 : 1.6,
+      stroke: '#0B0F12',
+      sw: 0.3,
+    }) +
+    across(front.band[0], 0.2) +
+    (front.band[1] > front.band[0] ? across(front.band[1], 0.5) : '') +
+    (front.foot ? across(front.foot, 0.5) : '') +
+    label(side + 2.4, front.band[0] - 1.1, 'ABB', {
+      size: Math.min(4.8, (front.band[0] - top) * 0.86),
+      color: '#FFFFFF',
+      weight: 700,
+    }) +
+    label(w - side - 2, front.band[0] - 1.3, series, { size: 3.6, color: '#C9CED0', anchor: 'end', weight: 600 }) +
+    box(x, y, ww, wh, { fill: '#15181A', r: 0.5, stroke: '#000000', sw: 0.3 }) +
+    screen(x + gap, y + gap, ww - 2 * gap, wh - 2 * gap, lamps.power, { mono: param('mono', false) }) +
+    (keys === 'full' ? keypad410() : '') +
+    // The keys take the height of the window, or its width where they stand below it.
+    (keys === 'side'
+      ? names.map((t, i) => key400(x + ww + 8, y + (i * (wh - 9.8)) / keyRow, 17, 9.8, t, 'right')).join('')
+      : '') +
+    (keys === 'below'
+      ? names
+          .map((t, i) =>
+            key400(
+              x + (i * (ww - 17.3)) / keyRow,
+              y + wh + 7.9,
+              17.3,
+              9.8,
+              t,
+              i ? (i === keyRow ? 'right' : 'none') : 'left',
+            ),
+          )
+          .join('')
+      : '') +
+    front.lamps
+      .map(([name, lx, ly]) => lamp400(name, lx, ly, name === 'Power' && lamps.power, series === 'CP420'))
+      .join('')
+  )
 }
 
 const cp600Eco: Template = (s) => {
@@ -578,7 +863,9 @@ const cp600: Template = (s) => {
     }) +
     box(x - rim, y - rim, sw + 2 * rim, sh + 2 * rim, { fill: '#101314', r: 1.6, stroke: '#0B0F12', sw: 0.3 }) +
     screen(x, y, sw, sh, lamps.power) +
-    led(w * 0.962, h * 0.95, lamps.power, 'green', { r: 1 + w / 500 })
+    (second
+      ? led(w * 0.962, h * 0.95, lamps.power, 'green', { r: 1 + w / 500 })
+      : led(9, 5.6 + bar, lamps.power, lamps.error ? 'red' : 'green', { r: 1 + w / 500, name: 'Status LED' }))
   )
 }
 

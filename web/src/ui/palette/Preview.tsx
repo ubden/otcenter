@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { familyName } from '../../api/queries'
-import { MARGIN } from '../../drawings'
+import { isProgram, MARGIN } from '../../drawings'
 import { useI18n } from '../../i18n'
 import type { Row as Device } from '../../pages/devices/rows'
 import { cx } from '../base'
@@ -118,10 +118,12 @@ function About({ result: { device, area, entry, sub } }: { result: Result }) {
               <span className="font-mono text-xs">{order_code}</span>
             </Line>
           )}
-          <Line label={t('dims')}>
-            {[size.width, size.height, size.depth].filter(Boolean).join(' × ')} mm
-            {!size.confirmed && ` (${t('dims_guess')})`}
-          </Line>
+          {!isProgram(entry.model) && (
+            <Line label={t('dims')}>
+              {[size.width, size.height, size.depth].filter(Boolean).join(' × ')} mm
+              {!size.confirmed && ` (${t('dims_guess')})`}
+            </Line>
+          )}
         </Lines>
       </>
     )

@@ -4,6 +4,9 @@ One JSON file per manufacturer: `library/<vendor>.json`. The file is embedded in
 server and served to the UI. The Rust types in `crates/otc-core/src/library.rs` define the
 format; `cargo test -p otc-server library` checks every file.
 
+What each socket and terminal is for, its voltages and the fault codes stand apart, in
+[`technical/`](../technical/README.md).
+
 ## Rules
 
 1. **Never invent a value.** Leave a field out, or set `confirmed: false`, when no source backs it.
@@ -29,7 +32,8 @@ add one model and name the variants in `note`. Typical: 3 to 10 models per famil
 the English name; `check.mjs` asks for it. The same goes for the name of a family.
 
 `size` is the front view in millimetres (`width`, `height`, `depth`). For a rack system it is
-the CPU module alone, without rack and power supply. Set `confirmed: true` only when you read
+the CPU module alone, without rack and power supply. A CPU that has all its sockets on the terminal base below it
+(AC500) is measured with that base. Set `confirmed: true` only when you read
 the number in a vendor document or on a distributor's product page, and name that source.
 
 `ports[].kind`: `ethernet`, `fiber`, `rs232`, `rs485`, `rs422`, `usb_a`, `usb_b`, `usb_mini`,
@@ -51,6 +55,10 @@ one row per connector, every contact with its printed `name` and its `kind` (`si
 decide how the chip starts (`boot`), cannot drive anything (`input_only`) or belong to a part of the board
 (`reserved`). `x` and `y` are the centre in millimetres from the upper left corner. A wrong pin can destroy
 a board: take the order from the vendor's drawing, never from memory.
+
+The `id` of a row is what the board prints beside the connector, such as `J8` or `RS485`, or plain English words where
+nothing is printed, such as `inputs X01-X08`. The words stand as `rw_…` in `web/src/i18n`, so that the page can say
+them in the language of the reader; a test finds words that are missing there.
 
 ## Drawing
 

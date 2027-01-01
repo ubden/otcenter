@@ -1,0 +1,725 @@
+{
+ "vendor": "olimex",
+ "sources": {
+  "um": {
+   "title": "ESP32-POE and ESP32-POE-ISO user manual, rev. 2.7",
+   "url": "https://github.com/OLIMEX/ESP32-POE/blob/master/DOCUMENTS/ESP32-POE-user-manual.pdf"
+  },
+  "po": {
+   "title": "ESP32-POE pinout picture",
+   "url": "https://github.com/OLIMEX/ESP32-POE/blob/master/DOCUMENTS/ESP32-POE-PINOUT.png"
+  },
+  "e32": {
+   "title": "ESP32 series datasheet",
+   "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "olimex.esp32-poe.esp32-poe"
+   ],
+   "sources": [
+    {
+     "of": "um",
+     "where": "p. 3 to 24"
+    },
+    {
+     "of": "po",
+     "where": "whole picture"
+    },
+    {
+     "of": "e32",
+     "where": "tables 5-1 and 5-3, p. 51, 52"
+    }
+   ],
+   "about": {
+    "tr": "Ağ kablosundan beslenen küçük ESP32 kartı: Ethernet, Wi-Fi, Bluetooth, micro SD ve lityum pil şarjı vardır. Programı kullanıcı yazar (Arduino, ESP-IDF, MicroPython) veya ESPHome yükler. Klemensi ve kutusu yoktur, bütün uçlar 3,3 V çalışır; 24 V sensör ve röle için ara devre gerekir. Etiketinde WROVER yazan tür farklı uçlar kullanır.",
+    "en": "Small ESP32 board fed over the network cable, with Ethernet, Wi-Fi, Bluetooth, micro SD and a charger for a lithium battery. The user writes the program (Arduino, ESP-IDF, MicroPython) or loads ESPHome. It has no terminals and no case and all pins work at 3.3 V; 24 V sensors and relays need a circuit in between. The type marked WROVER uses other pins."
+   },
+   "values": {
+    "supply": {
+     "tr": "PoE (IEEE 802.3af, en az 37 V DC), 5 V DC USB, 5 V DC EXT1 ucu veya 3,7 V lityum pil",
+     "en": "PoE (IEEE 802.3af, at least 37 V DC), 5 V DC by USB, 5 V DC at EXT1 or a 3.7 V lithium battery"
+    },
+    "current": {
+     "tr": "Kartın kendisi 50–200 mA",
+     "en": "50–200 mA for the board itself"
+    },
+    "power": {
+     "tr": "PoE sınıf 0; +5V ve +3.3V uçlarından birlikte en çok 4 W, PoE ile beslenirken dış devreye yaklaşık 3 W kalır",
+     "en": "PoE class 0; +5V and +3.3V together give 4 W at most, on PoE about 3 W remain for outside circuits"
+    },
+    "sensor_supply": {
+     "tr": "+5V: en çok 0,8 A. +3.3V: en çok 0,5 A",
+     "en": "+5V: 0.8 A at most. +3.3V: 0.5 A at most"
+    },
+    "battery": {
+     "tr": "Tek hücre lityum polimer 3,7 V, yaklaşık 100 mA ile şarj olur",
+     "en": "Single lithium polymer cell 3.7 V, charged with about 100 mA"
+    },
+    "isolation": {
+     "tr": "PoE tarafı ile kart arasında yalıtım yoktur",
+     "en": "No isolation between the PoE side and the board"
+    },
+    "temperature": {
+     "tr": "0–70 °C; -IND türü -40 ile +85 °C",
+     "en": "0–70 °C; type -IND -40 to +85 °C"
+    }
+   },
+   "terms": {
+    "+5V": {
+     "role": "supply",
+     "level": {
+      "tr": "5 V DC; çıkışta en çok 0,8 A",
+      "en": "5 V DC; 0.8 A at most as an output"
+     },
+     "what": {
+      "tr": "USB veya PoE bağlıyken 5 V çıkışı. İkisi de yokken kart buradan beslenebilir.",
+      "en": "5 V output while USB or PoE is connected. Without both the board can be fed here."
+     },
+     "tip": {
+      "tr": "USB veya PoE bağlıyken buraya kaynak bağlamayın.",
+      "en": "Never connect a supply here while USB or PoE is connected."
+     }
+    },
+    "+3.3V": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC çıkış, en çok 0,5 A",
+      "en": "3.3 V DC output, 0.5 A at most"
+     },
+     "what": {
+      "tr": "Sensörler için 3,3 V. Yalnız çıkıştır.",
+      "en": "3.3 V for sensors. Output only."
+     },
+     "tip": {
+      "tr": "Dışarıdan gerilim vermeyin.",
+      "en": "Never feed a voltage in."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V ucu. PoE beslemesinden yalıtılmış değildir.",
+      "en": "0 V. Not isolated from the PoE supply."
+     }
+    },
+    "ESP_EN": {
+     "role": "control",
+     "level": {
+      "tr": "3,3 V",
+      "en": "3.3 V"
+     },
+     "what": {
+      "tr": "Reset ucu: GND ile birleşince işlemci durur, bırakınca yeniden başlar.",
+      "en": "Reset pin: joined to GND the processor stops, released it starts again."
+     }
+    },
+    "GPIO0": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Yükleme kipi ucu, açılışta okunur. Bazı türlerde Ethernet saat çıkışıdır.",
+      "en": "Boot mode pin, read at start. On some types it is the Ethernet clock."
+     },
+     "tip": {
+      "tr": "Açılışta GND ile birleşikse program çalışmaz.",
+      "en": "If it is at GND during start the program does not run."
+     }
+    },
+    "GPIO1": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "USB seri portunun çıkışı (TX).",
+      "en": "Output of the USB serial port (TX)."
+     },
+     "tip": {
+      "tr": "USB ile yükleme yapacaksanız boş bırakın.",
+      "en": "Leave it free if you load over USB."
+     }
+    },
+    "GPIO3": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "USB seri portunun girişi (RX).",
+      "en": "Input of the USB serial port (RX)."
+     },
+     "tip": {
+      "tr": "USB ile yükleme yapacaksanız boş bırakın.",
+      "en": "Leave it free if you load over USB."
+     }
+    },
+    "GPIO2": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "SD kart veri hattı, açılışta da okunur. SD kart yoksa serbesttir.",
+      "en": "Data line of the SD card, also read at start. Free without a card."
+     },
+     "tip": {
+      "tr": "SD kart veya UEXT modülü takılıyken kullanmayın.",
+      "en": "Do not use it with an SD card or a UEXT module."
+     }
+    },
+    "GPIO14": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "SD kart saat hattı. SD kart yoksa serbesttir.",
+      "en": "Clock of the SD card. Free without a card."
+     },
+     "tip": {
+      "tr": "SD kart veya UEXT modülü takılıyken kullanmayın.",
+      "en": "Do not use it with an SD card or a UEXT module."
+     }
+    },
+    "GPIO15": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "SD kart komut hattı. SD kart yoksa serbesttir.",
+      "en": "Command line of the SD card. Free without a card."
+     },
+     "tip": {
+      "tr": "SD kart veya UEXT modülü takılıyken kullanmayın.",
+      "en": "Do not use it with an SD card or a UEXT module."
+     }
+    },
+    "GPIO4": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç; UEXT soketinde seri port çıkışı (TX).",
+      "en": "Free pin; serial output (TX) at the UEXT socket."
+     },
+     "tip": {
+      "tr": "Aynı uç UEXT soketinde de vardır, ikisini birden kullanmayın.",
+      "en": "The same pin is also at the UEXT socket, do not use both."
+     }
+    },
+    "GPIO5": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç; UEXT soketinde SPI seçme ucu.",
+      "en": "Free pin; SPI select at the UEXT socket."
+     },
+     "tip": {
+      "tr": "Aynı uç UEXT soketinde de vardır, ikisini birden kullanmayın.",
+      "en": "The same pin is also at the UEXT socket, do not use both."
+     }
+    },
+    "GPIO13": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç; UEXT soketinde I2C veri hattı (SDA). 2,2 kΩ ile 3,3 V yönüne çekilir.",
+      "en": "Free pin; I2C data (SDA) at the UEXT socket. Pulled to 3.3 V through 2.2 kΩ."
+     },
+     "tip": {
+      "tr": "Aynı uç UEXT soketinde de vardır, ikisini birden kullanmayın.",
+      "en": "The same pin is also at the UEXT socket, do not use both."
+     }
+    },
+    "GPIO16": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç; UEXT soketinde I2C saat hattı (SCL). 2,2 kΩ ile 3,3 V yönüne çekilir.",
+      "en": "Free pin; I2C clock (SCL) at the UEXT socket. Pulled to 3.3 V through 2.2 kΩ."
+     },
+     "tip": {
+      "tr": "WROVER türünde burada GPIO33 vardır.",
+      "en": "On the WROVER type GPIO33 is here instead."
+     }
+    },
+    "GPIO32": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç, analog giriş de olur.",
+      "en": "Free pin, can also be an analog input."
+     }
+    },
+    "GPIO33": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest uç, analog giriş de olur.",
+      "en": "Free pin, can also be an analog input."
+     },
+     "tip": {
+      "tr": "WROVER türünde UEXT soketine bağlıdır.",
+      "en": "On the WROVER type it goes to the UEXT socket."
+     }
+    },
+    "GPI34": {
+     "role": "input",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Kart üzerindeki BUT1 butonuna bağlı, yalnız giriş.",
+      "en": "Goes to the button BUT1 on the board, input only."
+     }
+    },
+    "GPI35": {
+     "role": "input",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest, yalnız giriş. BAT_SENS_E1 köprüsü lehimlenirse pil gerilimini ölçer.",
+      "en": "Free, input only. Measures the battery voltage if the jumper BAT_SENS_E1 is soldered."
+     }
+    },
+    "GPI36": {
+     "role": "input",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Serbest, yalnız giriş; UEXT soketinde seri port girişi (RX).",
+      "en": "Free, input only; serial input (RX) at the UEXT socket."
+     },
+     "tip": {
+      "tr": "Aynı uç UEXT soketinde de vardır, ikisini birden kullanmayın.",
+      "en": "The same pin is also at the UEXT socket, do not use both."
+     }
+    },
+    "GPI39": {
+     "role": "input",
+     "level": {
+      "tr": "3,3 V, en çok 3,6 V",
+      "en": "3.3 V, 3.6 V at most"
+     },
+     "what": {
+      "tr": "Dış besleme olup olmadığını ölçer, yalnız giriş.",
+      "en": "Senses whether an outside supply is there, input only."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "PoE enerjisi varken USB, 5 V veya başka kaynak bağlamayın: kart, bilgisayar veya ikisi yanar. Yalnız ESP32-POE-ISO türü yalıtımlıdır.",
+     "en": "While PoE is on never connect USB, 5 V or another source: the board, the PC or both burn. Only the ESP32-POE-ISO type is isolated."
+    },
+    {
+     "tr": "Uçlara 5 V veya 24 V bağlamayın, işlemci yanar.",
+     "en": "Never connect 5 V or 24 V to a pin, the processor burns."
+    }
+   ],
+   "connections": [
+    {
+     "id": "ethernet",
+     "label": "LAN_CON1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kablolu ağ ve kartın beslemesi (PoE).",
+      "en": "Wired network and supply of the board (PoE)."
+     },
+     "level": {
+      "tr": "100 Mbit/s; PoE IEEE 802.3af, en az 37 V DC",
+      "en": "100 Mbit/s; PoE IEEE 802.3af, at least 37 V DC"
+     },
+     "tips": [
+      {
+       "tr": "PoE enerjisi varken USB, 5 V veya başka kaynak bağlamayın: kart, bilgisayar veya ikisi yanar. Yalnız ESP32-POE-ISO türü yalıtımlıdır.",
+       "en": "While PoE is on never connect USB, 5 V or another source: the board, the PC or both burn. Only the ESP32-POE-ISO type is isolated."
+      },
+      {
+       "tr": "24 V pasif PoE enjektör kartı çalıştırmaz. Çok kartta switch gücüne bakın: her kart için 15 W ayrılır.",
+       "en": "A passive 24 V PoE injector does not run the board. With many boards check the switch: it reserves 15 W for each."
+      }
+     ],
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 6, 18, 22"
+      }
+     ]
+    },
+    {
+     "id": "usb",
+     "label": "USB-UART1",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Program yüklemek, seri ekranı izlemek ve kartı beslemek için (CH340 çevirici).",
+      "en": "For loading the program, watching the serial output and feeding the board (CH340 converter)."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "USB besleme girişi, kartın 5 V hattına gider.",
+        "en": "USB supply input, goes to the 5 V line of the board."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Takmadan önce PoE veren ağ kablosunu çıkarın. Kabloyu çıkaramıyorsanız PoE vermeyen bir switch kullanın.",
+       "en": "First unplug a network cable that carries PoE. If you need the cable use a switch without PoE."
+      }
+     ],
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 3, 6, 15"
+      }
+     ]
+    },
+    {
+     "id": "card",
+     "label": "MICRO_SD1",
+     "is": "micro_sd",
+     "socket": "micro_sd",
+     "face": "back",
+     "purpose": {
+      "tr": "Kayıt ve dosyalar için micro SD kart, kartın arka yüzünde.",
+      "en": "Micro SD card for logs and files, on the back of the board."
+     },
+     "level": {
+      "tr": "1 bit kipinde, 3,3 V",
+      "en": "1-bit mode, 3.3 V"
+     },
+     "tips": [
+      {
+       "tr": "GPIO2, GPIO14 ve GPIO15 karta aittir; bu uçlara başka şey bağlıysa kart okunmaz.",
+       "en": "GPIO2, GPIO14 and GPIO15 belong to the card; with something else on them the card cannot be read."
+      }
+     ],
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 4, 9, 11"
+      }
+     ]
+    },
+    {
+     "id": "battery",
+     "label": "BAT1",
+     "is": "battery",
+     "socket": "header",
+     "face": "front",
+     "at": {
+      "part": "connector",
+      "index": 0
+     },
+     "pitch": 2,
+     "turned": true,
+     "placed": true,
+     "rows": [
+      [
+       "+",
+       "-"
+      ]
+     ],
+     "terms": {
+      "+": {
+       "role": "supply",
+       "level": {
+        "tr": "3,7 V DC, tek hücre",
+        "en": "3.7 V DC, single cell"
+       },
+       "what": {
+        "tr": "Pilin artı ucu.",
+        "en": "Plus of the battery."
+       }
+      },
+      "-": {
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Pilin eksi ucu.",
+        "en": "Minus of the battery."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "Lityum polimer pil: dış besleme kesilince kartı besler, besleme varken şarj olur.",
+      "en": "Lithium polymer battery: feeds the board when the supply fails and is charged while the supply is on."
+     },
+     "level": {
+      "tr": "3,7 V, JST 2,0 mm fiş, şarj yaklaşık 100 mA",
+      "en": "3.7 V, JST 2.0 mm plug, charged with about 100 mA"
+     },
+     "tips": [
+      {
+       "tr": "Başka markanın pilinde fişin artı ve eksisi ters olabilir. Takmadan önce karttaki + ve - yazısına göre ölçün, ters pil kartı bozar.",
+       "en": "On a battery of another make plus and minus may be swapped. Measure against the + and - on the board first, a reversed battery destroys it."
+      }
+     ],
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 8, 9, 15"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "label": "RST1",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kartı yeniden başlatır.",
+      "en": "Restarts the board."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 9"
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "BUT1",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Serbest buton, programdan okunur (GPI34).",
+      "en": "Free button, read by the program (GPI34)."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 9, 11"
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR1 sönük",
+      "en": "PWR1 dark"
+     },
+     "lamp": "CHRG1 / PWR1",
+     "meaning": {
+      "tr": "Kartta 5 V yok. Yalnız pille çalışırken lamba zaten yanmaz.",
+      "en": "There is no 5 V on the board. On battery alone the lamp stays dark anyway."
+     },
+     "remedy": {
+      "tr": "Switch çıkışının PoE verdiğine ve gücünün yettiğine bakın, sonra ağ kablosunu çıkarıp USB ile deneyin.",
+      "en": "Check that the switch port gives PoE and has power left, then unplug the network cable and try USB."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 20, 22, 23"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "LNK1 sönük",
+      "en": "LNK1 dark"
+     },
+     "lamp": "LNK1",
+     "meaning": {
+      "tr": "100 Mbit/s bağlantı yok: kablo takılı değil veya hat 10 Mbit/s çalışıyor.",
+      "en": "No 100 Mbit/s link: no cable or the line runs at 10 Mbit/s."
+     },
+     "remedy": {
+      "tr": "Kabloyu ve switch portunun hız ayarını kontrol edin.",
+      "en": "Check the cable and the speed setting of the switch port."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 20"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT1 sönük",
+      "en": "ACT1 dark"
+     },
+     "lamp": "ACT1",
+     "meaning": {
+      "tr": "Hatta veri yok.",
+      "en": "No data on the line."
+     },
+     "remedy": {
+      "tr": "LNK1 yanıyorsa programda Ethernet açılmamış olabilir; saat ucu ve kart seçimini kontrol edin.",
+      "en": "If LNK1 is lit the program may not have started Ethernet; check the clock pin and the board selection."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 18 to 20"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "CHRG1 sönük",
+      "en": "CHRG1 dark"
+     },
+     "lamp": "CHRG1 / PWR1",
+     "meaning": {
+      "tr": "Pil dolu veya takılı değil. Yanıyorsa pil şarj oluyordur.",
+      "en": "The battery is full or missing. While it is lit the battery is being charged."
+     },
+     "remedy": {
+      "tr": "Pil dolmuyorsa fişin kutbunu ve pil gerilimini ölçün.",
+      "en": "If the battery does not fill measure the polarity at the plug and the voltage."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 20"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Ethernet bazen açılışta gelmiyor",
+      "en": "Ethernet sometimes missing after power-up"
+     },
+     "meaning": {
+      "tr": "Ethernet entegresi saat gelmeden uyanıyor.",
+      "en": "The Ethernet chip wakes up before its clock runs."
+     },
+     "remedy": {
+      "tr": "Programda önce saati başlatın, GPIO12 ile Ethernet entegresini kısa süre resette tutun.",
+      "en": "In the program start the clock first and hold the Ethernet chip in reset through GPIO12 for a moment."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 19, 24"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "WROVER türünde Ethernet çalışmıyor",
+      "en": "No Ethernet on the WROVER type"
+     },
+     "meaning": {
+      "tr": "Bu türde saat ucu GPIO17 değil GPIO0.",
+      "en": "On this type the clock pin is GPIO0, not GPIO17."
+     },
+     "remedy": {
+      "tr": "Programda kart türünü ve saat ucunu buna göre seçin.",
+      "en": "Choose the board type and the clock pin to match in the program."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 7, 18, 24"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Bir direnç çok ısınıyor",
+      "en": "One resistor gets very hot"
+     },
+     "meaning": {
+      "tr": "PoE ile beslenirken normaldir, yaklaşık 0,5 W harcar.",
+      "en": "Normal on PoE, it burns about 0.5 W."
+     },
+     "remedy": {
+      "tr": "Dokunmayın, karta hava alan bir kutu seçin.",
+      "en": "Do not touch it and choose a case with openings for air."
+     },
+     "sources": [
+      {
+       "of": "um",
+       "where": "p. 23"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -121,28 +121,47 @@
               "pins": [
                 {
                   "number": 1,
-                  "name": "GND",
-                  "kind": "ground"
+                  "name": "1",
+                  "kind": "ground",
+                  "functions": [
+                    "GND"
+                  ]
                 },
                 {
                   "number": 2,
-                  "name": "TX- / D-",
-                  "kind": "signal"
+                  "name": "2",
+                  "kind": "signal",
+                  "functions": [
+                    "RS422 TX-",
+                    "RS485 D-"
+                  ]
                 },
                 {
                   "number": 3,
-                  "name": "RX-",
-                  "kind": "signal"
+                  "name": "3",
+                  "kind": "signal",
+                  "functions": [
+                    "RS422 RX-"
+                  ]
                 },
                 {
                   "number": 4,
-                  "name": "RX / TX+ / D+",
-                  "kind": "signal"
+                  "name": "4",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232 RX",
+                    "RS422 TX+",
+                    "RS485 D+"
+                  ]
                 },
                 {
                   "number": 5,
-                  "name": "TX / RX+",
-                  "kind": "signal"
+                  "name": "5",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232 TX",
+                    "RS422 RX+"
+                  ]
                 }
               ]
             }

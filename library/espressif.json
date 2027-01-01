@@ -5259,6 +5259,11 @@
               "kind": "expansion",
               "count": 1,
               "label": "GPIO"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "SPK"
             }
           ],
           "chip": "ESP32-S31",
@@ -5326,7 +5331,8 @@
                     "RGB LED"
                   ],
                   "x": 19.45,
-                  "y": 1.72
+                  "y": 1.72,
+                  "caution": "boot"
                 },
                 {
                   "number": 7,
@@ -5461,7 +5467,8 @@
                   "kind": "signal",
                   "address": "GPIO37",
                   "x": 42.31,
-                  "y": 4.26
+                  "y": 4.26,
+                  "caution": "boot"
                 },
                 {
                   "number": 24,
@@ -5469,7 +5476,8 @@
                   "kind": "signal",
                   "address": "GPIO36",
                   "x": 42.31,
-                  "y": 1.72
+                  "y": 1.72,
+                  "caution": "boot"
                 },
                 {
                   "number": 25,
@@ -9792,6 +9800,14 @@
                   0.9,
                   -90
                 ]
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "J5",
+                  10,
+                  12
+                ]
               ]
             }
           },
@@ -10814,6 +10830,14 @@
                   0.9,
                   -90
                 ]
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "J5",
+                  9,
+                  11
+                ]
               ]
             }
           },
@@ -11633,6 +11657,14 @@
                   19.37,
                   "Y1",
                   1
+                ]
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "J5",
+                  12,
+                  14
                 ]
               ]
             }
@@ -12613,6 +12645,14 @@
                   0.95,
                   -90
                 ]
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "J5",
+                  7,
+                  9
+                ]
               ]
             }
           },
@@ -13584,6 +13624,14 @@
                   "3V3",
                   0.9
                 ]
+              ],
+              "whole": [
+                [
+                  "connector",
+                  "J5",
+                  11,
+                  13
+                ]
               ]
             }
           },
@@ -13804,6 +13852,11 @@
               "kind": "expansion",
               "count": 1,
               "label": "MIPI CSI"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "SPK"
             }
           ],
           "chip": "ESP32-P4",
@@ -15731,6 +15784,11 @@
               "kind": "expansion",
               "count": 1,
               "label": "MIPI CSI"
+            },
+            {
+              "kind": "expansion",
+              "count": 1,
+              "label": "SPK"
             }
           ],
           "chip": "ESP32-P4",

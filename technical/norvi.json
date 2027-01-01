@@ -1,0 +1,706 @@
+{
+ "vendor": "norvi",
+ "sources": {
+  "ds": {
+   "title": "NORVI IIOT-AE01-R datasheet",
+   "url": "https://norvi.io/docs/norvi-iiot-ae01-r-datasheet/"
+  },
+  "ug": {
+   "title": "NORVI IIOT-AE01-R user guide",
+   "url": "https://norvi.io/docs/norvi-iiot-ae01-r-user-guide/"
+  },
+  "v11": {
+   "title": "NORVI IIOT series datasheet V11 (older)",
+   "url": "https://cdn.shopify.com/s/files/1/1913/0443/files/NORVI-IIOT-Series-V11.pdf"
+  },
+  "di": {
+   "title": "Digital input wiring",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/Digital-Input-Wiring.jpg"
+  },
+  "ro": {
+   "title": "Relay output wiring",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/Relay-Output-Wiring-AEO1-R-1024x1024.png"
+  },
+  "to": {
+   "title": "Transistor output wiring",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/Transistor-Output-Wiring-AEO1-R-1024x1024.png"
+  },
+  "rs": {
+   "title": "RS-485 wiring",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/RS-485-Wiring.jpg"
+  },
+  "usb": {
+   "title": "Place of USB socket and reset hole",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/USB-and-Reset-Pin.jpg"
+  },
+  "ex": {
+   "title": "NORVI EX-ANQ 04 user guide",
+   "url": "https://norvi.io/docs/user-guide-norvi-ex-anq-04/"
+  },
+  "e32": {
+   "title": "ESP32 series datasheet",
+   "url": "https://documentation.espressif.com/esp32_datasheet_en.pdf"
+  },
+  "rsp": {
+   "title": "Print beside the RS-485 terminals",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/NORVI-IIOT-AE01-R-RS-485.webp"
+  },
+  "exp": {
+   "title": "Expansion port, numbers of the contacts",
+   "url": "https://norvi.io/wp-content/uploads/2024/09/NORVI-IIOT-AE01-R-Expansion-Port.webp"
+  },
+  "nx": {
+   "title": "Modbus RTU on NORVI-X (another NORVI device)",
+   "url": "https://norvi.io/docs/modbus-rtu-norvi-x-esp32-plc-guide/"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "norvi.iiot.ae01-r"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "whole page"
+    },
+    {
+     "of": "ug",
+     "where": "whole page"
+    }
+   ],
+   "about": {
+    "tr": "ESP32 tabanlı küçük DIN raylı kumanda cihazı: 8 giriş, 6 röle, 2 transistör çıkış, RS-485, Wi-Fi, küçük ekran ve üç tuş. Programı kullanıcı Arduino IDE veya başka bir ESP32 aracıyla yazar; hazır PLC yazılımı yoktur. Yan soketten ek modül bağlanır. Küçük makine kumandası, veri toplama ve MQTT uygulamalarında kullanılır.",
+    "en": "Small ESP32 controller for the DIN rail: 8 inputs, 6 relays, 2 transistor outputs, RS-485, Wi-Fi, a small display and three keys. The user writes the program with the Arduino IDE or another ESP32 tool; there is no ready PLC software. More modules plug into the side socket. Used for small machines, data logging and MQTT."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC",
+     "en": "24 V DC"
+    },
+    "current": {
+     "tr": "400 mA; üretici 1 A kaynak önerir",
+     "en": "400 mA; the maker recommends a 1 A supply"
+    },
+    "input": {
+     "tr": "8 giriş, 18–32 V DC, NPN veya PNP (COM ucuna göre), en çok 1 kHz",
+     "en": "8 inputs, 18–32 V DC, NPN or PNP (depending on COM), 1 kHz at most"
+    },
+    "output": {
+     "tr": "6 röle, normalde açık: en çok 250 V AC veya 30 V DC, 5 A. 2 transistör (open collector): en çok 40 V DC, 100 mA",
+     "en": "6 relays, normally open: 250 V AC or 30 V DC, 5 A at most. 2 transistors (open collector): 40 V DC, 100 mA at most"
+    },
+    "temperature": {
+     "tr": "-10 ile +85 °C",
+     "en": "-10 to +85 °C"
+    },
+    "protection": {
+     "tr": "IP20",
+     "en": "IP20"
+    }
+   },
+   "terms": {
+    "24+": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC",
+      "en": "24 V DC"
+     },
+     "what": {
+      "tr": "Artı besleme, cihazda POWER + yazar.",
+      "en": "Positive supply, printed POWER + on the device."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin 0 V ucu, cihazda POWER − yazar.",
+      "en": "0 V of the supply, printed POWER − on the device."
+     }
+    },
+    "COM": {
+     "role": "common",
+     "level": {
+      "tr": "üstte 24 V DC veya 0 V; altta en çok 250 V AC veya 30 V DC",
+      "en": "upper row 24 V DC or 0 V; lower row 250 V AC or 30 V DC at most"
+     },
+     "what": {
+      "tr": "Ortak uç. Üst sırada girişlerin, alt sırada 6 rölenin ortağıdır; ikisi ayrıdır.",
+      "en": "Common. In the upper row of the inputs, in the lower row of the 6 relays; the two are separate."
+     },
+     "tip": {
+      "tr": "Girişlerde COM, sinyalin tersine bağlanır: PNP sensörde 0 V, NPN sensörde 24 V.",
+      "en": "At the inputs COM gets the opposite of the signal: 0 V with PNP sensors, 24 V with NPN."
+     }
+    },
+    "I.*": {
+     "role": "input",
+     "level": {
+      "tr": "18–32 V DC",
+      "en": "18–32 V DC"
+     },
+     "what": {
+      "tr": "Dijital giriş.",
+      "en": "Digital input."
+     },
+     "tip": {
+      "tr": "Programda ters okunur: sinyal varken LOW, yokken HIGH.",
+      "en": "Reads the other way round in the program: LOW with a signal, HIGH without."
+     }
+    },
+    "Q.0": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "0. röle çıkışı, cihazda R0 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 0, printed R0 on the device. Normally open contact, joins COM."
+     }
+    },
+    "Q.1": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "1. röle çıkışı, cihazda R1 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 1, printed R1 on the device. Normally open contact, joins COM."
+     }
+    },
+    "Q.2": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "2. röle çıkışı, cihazda R2 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 2, printed R2 on the device. Normally open contact, joins COM."
+     }
+    },
+    "Q.3": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "3. röle çıkışı, cihazda R3 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 3, printed R3 on the device. Normally open contact, joins COM."
+     }
+    },
+    "Q.4": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "4. röle çıkışı, cihazda R4 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 4, printed R4 on the device. Normally open contact, joins COM."
+     }
+    },
+    "Q.5": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 250 V AC veya 30 V DC, 5 A",
+      "en": "250 V AC or 30 V DC, 5 A at most"
+     },
+     "what": {
+      "tr": "5. röle çıkışı, cihazda R5 yazar. Normalde açık kontak, COM ile birleşir.",
+      "en": "Relay output 5, printed R5 on the device. Normally open contact, joins COM."
+     }
+    },
+    "P.0": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 40 V DC, 100 mA",
+      "en": "40 V DC, 100 mA at most"
+     },
+     "what": {
+      "tr": "Transistör çıkışı, cihazda T0.0 yazar. Açılınca yükü 0 V ucuna çeker (open collector).",
+      "en": "Transistor output, printed T0.0 on the device. When on it pulls the load to 0 V (open collector)."
+     },
+     "tip": {
+      "tr": "Yük, beslemenin artısı ile bu uç arasına bağlanır. Röle bobinine ters diyot takın.",
+      "en": "The load goes between plus of the supply and this contact. Fit a diode across a relay coil."
+     }
+    },
+    "P.1": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 40 V DC, 100 mA",
+      "en": "40 V DC, 100 mA at most"
+     },
+     "what": {
+      "tr": "Transistör çıkışı, cihazda T0.1 yazar. Açılınca yükü 0 V ucuna çeker (open collector).",
+      "en": "Transistor output, printed T0.1 on the device. When on it pulls the load to 0 V (open collector)."
+     },
+     "tip": {
+      "tr": "Yük, beslemenin artısı ile bu uç arasına bağlanır. Röle bobinine ters diyot takın.",
+      "en": "The load goes between plus of the supply and this contact. Fit a diode across a relay coil."
+     }
+    },
+    "A": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 hattının A ucu. Karşı cihazın A ucuna gider.",
+      "en": "Line A of RS-485. Goes to A of the other device."
+     }
+    },
+    "B": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 hattının B ucu. Karşı cihazın B ucuna gider.",
+      "en": "Line B of RS-485. Goes to B of the other device."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "6 röle tek COM ucunu paylaşır: aynı cihazda hem 230 V hem 24 V yük anahtarlamayın.",
+     "en": "All 6 relays share one COM: never switch 230 V and 24 V loads with the same device."
+    },
+    {
+     "tr": "Üretici giriş hattına 0,1 A, her çıkış yüküne ayrı sigorta gösterir.",
+     "en": "The maker shows a 0.1 A fuse for the inputs and a separate fuse for every output load."
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_mini",
+     "socket": "usb_mini",
+     "face": "front",
+     "at": {
+      "part": "usb_mini",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Bilgisayardan program yüklemek ve seri ekranı izlemek için.",
+      "en": "For loading the program from a PC and watching the serial output."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı, seri port olarak görünür",
+      "en": "USB device side, shows up as a serial port"
+     },
+     "tips": [
+      {
+       "tr": "RS-485 aynı seri portu kullanır: hat çalışırken seri ekran kullanılamaz, yükleme sırasında RS-485 fişini ayırın.",
+       "en": "RS-485 uses the same serial port: no serial output while the bus works; take the RS-485 wires off for loading."
+      }
+     ],
+     "sources": [
+      {
+       "of": "usb",
+       "where": "picture"
+      },
+      {
+       "of": "ug",
+       "where": "RS-485"
+      }
+     ]
+    },
+    {
+     "id": "rs485",
+     "label": "RS-485",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sensör ve sürücüler.",
+      "en": "RS-485 bus: Modbus RTU meters, sensors and drives."
+     },
+     "level": {
+      "tr": "RS-485, yarı çift yönlü (MAX485)",
+      "en": "RS-485, half duplex (MAX485)"
+     },
+     "cable": {
+      "tr": "Bükümlü çift RS-485 kablosu; ayrıca iki cihazın GND uçlarını birleştirin.",
+      "en": "Twisted-pair RS-485 cable; also join the GND of both devices."
+     },
+     "tips": [
+      {
+       "tr": "A ve B adları üreticilere göre değişir. Haberleşme yoksa ilk iş iki ucu değiştirin.",
+       "en": "The names A and B differ between makers. If there is no communication, first swap the two wires."
+      },
+      {
+       "tr": "Üreticinin belgeleri artı ve eksi işaretinde birleşmez: bu cihazın bağlantı resmi A ucunu eksiye götürür, NORVI-X kılavuzu A ucuna artı hat der, eski veri sayfası (V11) yalnız T+ ve T- yazar. İşarete değil, A ve B harflerine göre bağlayın.",
+       "en": "The documents of the maker do not agree on plus and minus: the wiring picture of this device takes A to minus, the guide of the NORVI-X calls A the plus line, and the older data sheet (V11) only says T+ and T-. Go by the letters A and B, not by a sign."
+      }
+     ],
+     "sources": [
+      {
+       "of": "rs",
+       "where": "picture"
+      },
+      {
+       "of": "ds",
+       "where": "RS-485"
+      },
+      {
+       "of": "rsp",
+       "where": "picture"
+      },
+      {
+       "of": "v11",
+       "where": "p. 1"
+      },
+      {
+       "of": "nx",
+       "where": "table 4"
+      }
+     ]
+    },
+    {
+     "id": "expansion",
+     "label": "",
+     "is": "expansion",
+     "socket": "header",
+     "face": "right",
+     "row": "expansion port",
+     "rows": [
+      [
+       "2",
+       "4",
+       "6",
+       "8",
+       "10"
+      ],
+      [
+       "1",
+       "3",
+       "5",
+       "7",
+       "9"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "IO25",
+       "role": "data",
+       "level": {
+        "tr": "3,3 V, en çok 3,6 V",
+        "en": "3.3 V, 3.6 V at most"
+       },
+       "what": {
+        "tr": "Serbest işlemci ucu (GPIO25).",
+        "en": "Free processor pin (GPIO25)."
+       }
+      },
+      "2": {
+       "signal": "TXD0",
+       "role": "data",
+       "level": {
+        "tr": "3,3 V",
+        "en": "3.3 V"
+       },
+       "what": {
+        "tr": "Seri port çıkışı (GPIO1); USB ve RS-485 ile ortaktır.",
+        "en": "Serial output (GPIO1), shared with USB and RS-485."
+       }
+      },
+      "3": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlı değil.",
+        "en": "Not connected."
+       }
+      },
+      "4": {
+       "signal": "RXD0",
+       "role": "data",
+       "level": {
+        "tr": "3,3 V, en çok 3,6 V",
+        "en": "3.3 V, 3.6 V at most"
+       },
+       "what": {
+        "tr": "Seri port girişi (GPIO3); USB ve RS-485 ile ortaktır.",
+        "en": "Serial input (GPIO3), shared with USB and RS-485."
+       }
+      },
+      "5": {
+       "signal": "BOOT",
+       "role": "control",
+       "level": {
+        "tr": "3,3 V, en çok 3,6 V",
+        "en": "3.3 V, 3.6 V at most"
+       },
+       "what": {
+        "tr": "Yükleme ucu (GPIO0).",
+        "en": "Loading pin (GPIO0)."
+       },
+       "tip": {
+        "tr": "Açılışta GND ile birleşikse program çalışmaz.",
+        "en": "If it is at GND during start the program does not run."
+       }
+      },
+      "6": {
+       "signal": "IO32",
+       "role": "analog_in",
+       "level": {
+        "tr": "3,3 V, en çok 3,6 V",
+        "en": "3.3 V, 3.6 V at most"
+       },
+       "what": {
+        "tr": "Ön tuşların okunduğu uç (GPIO32).",
+        "en": "Pin that reads the front keys (GPIO32)."
+       }
+      },
+      "7": {
+       "signal": "3.3V",
+       "role": "supply_out",
+       "level": {
+        "tr": "3,3 V DC çıkış",
+        "en": "3.3 V DC output"
+       },
+       "what": {
+        "tr": "Ek modül beslemesi.",
+        "en": "Supply for the module."
+       }
+      },
+      "8": {
+       "signal": "SCL",
+       "role": "data",
+       "level": {
+        "tr": "3,3 V",
+        "en": "3.3 V"
+       },
+       "what": {
+        "tr": "I2C saat hattı (GPIO17), ekran da bu hattadır.",
+        "en": "I2C clock (GPIO17), shared with the display."
+       }
+      },
+      "9": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "0 V ucu.",
+        "en": "0 V."
+       }
+      },
+      "10": {
+       "signal": "SDA",
+       "role": "data",
+       "level": {
+        "tr": "3,3 V",
+        "en": "3.3 V"
+       },
+       "what": {
+        "tr": "I2C veri hattı (GPIO16), ekran da bu hattadır.",
+        "en": "I2C data (GPIO16), shared with the display."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "Ek giriş çıkış modülleri için 10 uçlu soket, cihazın sağ yanında.",
+      "en": "10-pin socket for more I/O modules, on the right side."
+     },
+     "level": {
+      "tr": "3,3 V sinyaller",
+      "en": "3.3 V signals"
+     },
+     "tips": [
+      {
+       "tr": "Modülü yalnız enerji kesikken takın. Eski sürümlerde uçların sırası farklıdır: önce kendi cihazınızın belgesine bakın.",
+       "en": "Plug a module only with the power off. Older versions use another pin order: check the document of your device first."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ds",
+       "where": "Expansion Port"
+      },
+      {
+       "of": "ex",
+       "where": "expansion port, right side of the main module"
+      },
+      {
+       "of": "v11",
+       "where": "p. 3"
+      },
+      {
+       "of": "e32",
+       "where": "tables 5-1 and 5-3, p. 51, 52"
+      },
+      {
+       "of": "exp",
+       "where": "picture"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "label": "",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Reset butonu, USB soketinin yanındaki küçük delikte.",
+      "en": "Reset button in the small hole beside the USB socket."
+     },
+     "sources": [
+      {
+       "of": "usb",
+       "where": "picture"
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "power sönük",
+      "en": "power dark"
+     },
+     "lamp": "power",
+     "meaning": {
+      "tr": "Besleme yok.",
+      "en": "No supply."
+     },
+     "remedy": {
+      "tr": "24+ ile GND arasında 24 V DC ve kutbu ölçün.",
+      "en": "Measure 24 V DC and polarity between 24+ and GND."
+     }
+    },
+    {
+     "sign": {
+      "tr": "I0–I7 sönük, sensör çalışıyor",
+      "en": "I0 to I7 dark, the sensor works"
+     },
+     "lamp": "I0",
+     "meaning": {
+      "tr": "Giriş ortak ucu bağlı değil veya yanlış kutupta.",
+      "en": "The common of the inputs is open or at the wrong pole."
+     },
+     "remedy": {
+      "tr": "Üst COM ucunu sensörün tipine göre bağlayın: PNP için 0 V, NPN için 24 V. Girişte en az 18 V ölçün.",
+      "en": "Wire the upper COM to suit the sensor: 0 V for PNP, 24 V for NPN. Measure at least 18 V at the input."
+     },
+     "sources": [
+      {
+       "of": "di",
+       "where": "picture"
+      },
+      {
+       "of": "ds",
+       "where": "Digital Inputs"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "R0–R5 yanıyor, yük çalışmıyor",
+      "en": "R0 to R5 lit, the load does not work"
+     },
+     "lamp": "R0",
+     "meaning": {
+      "tr": "Röle çekmiş, hata yük tarafında.",
+      "en": "The relay has pulled in, the fault is on the load side."
+     },
+     "remedy": {
+      "tr": "Alt COM ucunda yük gerilimini ölçün, sonra sigortaya ve yük kablosuna bakın.",
+      "en": "Measure the load voltage at the lower COM, then look at the fuse and the wires."
+     },
+     "sources": [
+      {
+       "of": "ro",
+       "where": "picture"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "T0.0 veya T0.1 yanıyor, yük çalışmıyor",
+      "en": "T0.0 or T0.1 lit, the load does not work"
+     },
+     "lamp": "T0.0",
+     "meaning": {
+      "tr": "Transistör açık ama yük yanlış bağlı.",
+      "en": "The transistor is on but the load is wired wrongly."
+     },
+     "remedy": {
+      "tr": "Yük artı ile çıkış arasında olmalı; yük kaynağının 0 V ucu cihazın GND ucuna bağlanmalı.",
+      "en": "The load must sit between plus and the output; the 0 V of its supply must be joined to GND of the device."
+     },
+     "sources": [
+      {
+       "of": "to",
+       "where": "picture"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "tx yanıp sönüyor, rx sönük",
+      "en": "tx flashes, rx dark"
+     },
+     "lamp": "tx",
+     "meaning": {
+      "tr": "Cihaz soruyor, karşıdan cevap gelmiyor.",
+      "en": "The device asks and gets no answer."
+     },
+     "remedy": {
+      "tr": "A ve B uçlarını değiştirin; hız, parite ve adresi karşılaştırın; programda akış ucunu (GPIO4) kontrol edin.",
+      "en": "Swap A and B; compare speed, parity and address; check the direction pin (GPIO4) in the program."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "RS-485"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Program yüklenmiyor",
+      "en": "The program does not load"
+     },
+     "meaning": {
+      "tr": "Seri port meşgul veya sürücü yok.",
+      "en": "The serial port is busy or the driver is missing."
+     },
+     "remedy": {
+      "tr": "RS-485 uçlarını ayırın, seri ekranı kapatın, sonra kabloyu ve sürücüyü kontrol edin.",
+      "en": "Take the RS-485 wires off, close the serial monitor, then check cable and driver."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "RS-485, programming"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

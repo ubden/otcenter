@@ -118,9 +118,18 @@ const ARROWS: Record<string, [turn: number, heads: number]> = {
   pgup: [0, 2],
   pgdn: [180, 2],
 }
-const LETTERS = ['', '', 'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ']
 
-function padKey(a: Area, name: string, letters = false) {
+/** One or two arrow heads in the middle of a key. */
+function arrowIn(a: Area, name: string) {
+  const [turn, heads] = ARROWS[name]!
+  const at = `translate(${(a.x + a.w / 2).toFixed(2)} ${(a.y + a.h / 2).toFixed(2)}) rotate(${turn})`
+  return `<g transform="${at} scale(${(Math.min(a.w, a.h) * 0.22).toFixed(3)})">${each(heads, (i) => {
+    const y = heads === 1 ? -0.7 : -1.2 + i * 1.2
+    return path(`M0 ${y}L1 ${y + 1.2}H-1Z`, { fill: INK })
+  })}</g>`
+}
+
+function padKey(a: Area, name: string) {
   const digit = /^\d$/.test(name)
   const fill =
     name === 'ACK' ? '#F2D21B' : name === 'ENTER' ? '#1FAF54' : digit || /^[.()]|^\+/.test(name) ? KEY : SYSTEM
@@ -128,32 +137,24 @@ function padKey(a: Area, name: string, letters = false) {
   const cy = a.y + a.h / 2
   const d = Math.min(a.w, a.h)
   const arrow = ARROWS[name]
-  const sub = letters && digit ? LETTERS[Number(name)] : ''
   const size = digit ? d * 0.46 : name.length === 1 ? d * 0.5 : Math.min(d * 0.32, 4.4)
   return (
     box(a.x + 0.2, a.y + 0.45, a.w, a.h, { fill: '#000000', r: d * 0.1, opacity: 0.3 }) +
     box(a.x, a.y, a.w, a.h, { fill, r: d * 0.1, stroke: '#2B3136', sw: 0.2 }) +
     (arrow
-      ? `<g transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${arrow[0]}) scale(${(d * 0.22).toFixed(3)})">${each(
-          arrow[1],
-          (i) => {
-            const y = arrow[1] === 1 ? -0.7 : -1.2 + i * 1.2
-            return path(`M0 ${y}L1 ${y + 1.2}H-1Z`, { fill: INK })
-          },
-        )}</g>`
-      : label(cx, cy + size * 0.36 - (sub ? d * 0.12 : 0), name, {
+      ? arrowIn(a, name)
+      : label(cx, cy + size * 0.36, name, {
           size,
           anchor: 'middle',
           color: name === 'ENTER' ? '#FFFFFF' : INK,
           weight: digit ? 400 : 600,
           max: a.w - 2.2,
-        }) +
-        label(cx, a.y + a.h - d * 0.12, sub ?? '', { size: d * 0.2, anchor: 'middle', color: INK, max: a.w - 1.2 }))
+        }))
   )
 }
 
 /** Key block row by row. An empty name leaves a hole and an empty row makes a small gap. */
-function keyPad(a: Area, rows: string[][], letters = false) {
+function keyPad(a: Area, rows: string[][]) {
   const columns = Math.max(...rows.map((r) => r.length))
   const unit = a.h / rows.reduce((sum, r) => sum + (r.length ? 1 : 0.35), 0)
   const step = a.w / columns
@@ -168,7 +169,6 @@ function keyPad(a: Area, rows: string[][], letters = false) {
             ? padKey(
                 squarish({ x: a.x + (i + 0.07) * step, y: at + unit * 0.07, w: step * 0.86, h: unit * 0.86 }),
                 name,
-                letters,
               )
             : '',
         )
@@ -204,14 +204,16 @@ interface OldFace {
   name?: string
   /** Darker strips on the left and right side, in percent. */
   strips?: number
+  /** Height of the edge above and below the face, in mm. */
+  top?: number
 }
 
 /** Body of the panels before Comfort: a frame and a face inside a thin dark line. */
 function oldBody(s: Scene, o: OldFace) {
   const { w, h } = s
-  const { edge = '#C4C6C8', face = '#D4D6D8', strips = 0 } = o
+  const { edge = '#C4C6C8', face = '#D4D6D8', strips = 0, top = 2.2 } = o
   const side = (w * strips) / 100
-  const inner = strips ? { x: side, y: 2.2, w: w - 2 * side, h: h - 4.4 } : { x: 4, y: 4, w: w - 8, h: h - 8 }
+  const inner = strips ? { x: side, y: top, w: w - 2 * side, h: h - 2 * top } : { x: 4, y: 4, w: w - 8, h: h - 8 }
   return (
     housing(0, 0, w, h, edge, 3) +
     (strips
@@ -256,26 +258,16 @@ interface OldKeys extends OldFace {
   side: { x: Point; w: number; y: Point; count: number }
   rows: { at: Pct; columns: number; count: number; ends?: boolean }
   title: Title
-  pad?: Pct
-  keys?: string[][]
-  slots?: boolean
-  blue?: boolean
 }
 
-/** 5 columns: digits with letters, system keys, arrows, and the ACK and ENTER column. */
-const OLD_PAD = [
-  ['7', '8', '9', 'INS', 'DEL'],
-  ['4', '5', '6', 'A-Z', 'BSP'],
-  ['1', '2', '3', '(', ')'],
-  ['0', '.', '+/-', 'HOME', 'END'],
-  [],
-  ['TAB', 'SHIFT', 'CTRL', 'ALT', 'SPC'],
-  [],
-  ['pgup', '', 'up', '', 'HELP'],
-  ['pgdn', 'left', '', 'right', 'ESC'],
-  ['', '', 'down', '', 'ACK'],
-  ['', '', '', '', 'ENTER'],
-]
+/** Open slots in the left and right edge for a 19 inch rack; `y` is their distance from the top as a part of the height. */
+const rackSlots = ({ w, h }: Scene, y: number) =>
+  each(4, (i) => {
+    const cy = h * (i < 2 ? y : 1 - y)
+    return i % 2
+      ? path(`M${w} ${cy - 3.5}h-5a3.5 3.5 0 0 0 0 7h5Z`, { fill: '#2A2F33' })
+      : path(`M0 ${cy - 3.5}h5a3.5 3.5 0 0 1 0 7h-5Z`, { fill: '#2A2F33' })
+  })
 
 /**
  * Key panels of the old families. The keys that touch the screen are the soft
@@ -292,17 +284,9 @@ function oldKeys(s: Scene, o: OldKeys) {
   const kKey = (c: Area | undefined) => (c ? fKey(c, `K${++extra}`) : '')
   return (
     oldBody(s, o) +
-    (o.slots
-      ? each(4, (i) => {
-          const cy = s.h * (i < 2 ? 0.15 : 0.85)
-          return i % 2
-            ? path(`M${s.w} ${cy - 3.5}h-5a3.5 3.5 0 0 0 0 7h5Z`, { fill: '#2A2F33' })
-            : path(`M0 ${cy - 3.5}h5a3.5 3.5 0 0 1 0 7h-5Z`, { fill: '#2A2F33' })
-        })
-      : '') +
     o.fields.map((f) => field(area(s, f), TURQUOISE, 1.5)).join('') +
     field(grow(a, 1.4), BLACK, 0.8) +
-    show(s, a, o) +
+    show(s, a) +
     ([0, 1] as const)
       .map((k) =>
         column(k, side.y, side.count)
@@ -315,7 +299,6 @@ function oldKeys(s: Scene, o: OldKeys) {
       const middle = r ? '' : fKeys(row, 2 * side.count + 1)
       return kKey(ends[0]?.[r]) + (r ? row.map(kKey).join('') : middle) + kKey(ends[1]?.[r])
     }) +
-    (o.pad ? keyPad(area(s, o.pad), o.keys ?? OLD_PAD, true) : '') +
     header(s, ...titleAt(s, o.title), o.name ?? 'SIMATIC PANEL', INK)
   )
 }
@@ -333,30 +316,23 @@ const TEN_INCH: OldTouch = {
   touch: [87.5, 93, 14.5, 38],
   title: [6, 93.5, 8.2],
 }
-const OP_SIX: OldKeys = {
-  fields: [[7.8, 67.2, 11, 74.2]],
-  centre: [37, 40],
-  side: { x: [8.6, 61.4], w: 5, y: [17, 52], count: 4 },
-  rows: { at: [18, 56, 65, 83.6], columns: 6, count: 2, ends: true },
-  title: [8, 67, 6.6],
-  pad: [70.5, 95, 9, 93],
-}
-const OP_TEN: OldKeys = {
-  fields: [[9, 68, 10, 75]],
-  centre: [38.5, 38.8],
-  side: { x: [10, 62.6], w: 4.6, y: [11.6, 63], count: 6 },
-  rows: { at: [16.6, 60.4, 67.6, 90], columns: 8, count: 3 },
-  title: [9.2, 67.5, 6],
-  pad: [71, 93.5, 12, 91],
-  slots: true,
+
+/** Two arrow heads over the word; the arrow of the backspace key; the open box of the space key. */
+const jump = (word: string, d: string) =>
+  path(d, { fill: INK }) + label(0, 5.4, word, { size: 2.7, anchor: 'middle', color: INK, max: 12 })
+const SIGNS: Record<string, string> = {
+  HOME: jump('HOME', 'M0 -5.4l2 3.6h-4ZM0 -1.6l2 3.6h-4Z'),
+  END: jump('END', 'M0 -1.8l2 -3.6h-4ZM0 2l2 -3.6h-4Z'),
+  back: path('M-4 0l3.4 -1.5v1.1h4.6v0.8h-4.6v1.1Z', { fill: INK }),
+  space: path('M-3.4 0.4v2h6.8v-2', { stroke: INK, sw: 0.5 }),
 }
 
-/** Grey key of the small membrane panels; the second function stands small in the corner. */
-function foilKey(a: Area, name: string, second = '') {
-  const fill = name === 'ACK' ? '#F6C945' : name === 'ENTER' ? '#2DB46A' : '#96979B'
-  const digit = /^[\d.,]$/.test(name)
+/** Grey key of the membrane panels; the second function stands small in the corner. */
+function foilKey(a: Area, name: string, second = '', grey = '#96979B') {
+  const fill = name === 'ACK' ? '#F6C945' : name === 'ENTER' ? '#2DB46A' : grey
+  const digit = /^[\d.,/*+=#;-]$/.test(name)
   const arrow = ARROWS[name]
-  const words = name.split(' ')
+  const words = SIGNS[name] ? [] : name.split(' ')
   const size = digit ? 4.4 : 3.1
   const cx = a.x + a.w / 2
   const cy = a.y + a.h / 2 + (second ? 0.8 : 0)
@@ -383,24 +359,25 @@ function foilKey(a: Area, name: string, second = '') {
             }),
           )
           .join('')) +
+    (SIGNS[name] ? `<g transform="translate(${cx.toFixed(2)} ${cy.toFixed(2)})">${SIGNS[name]}</g>` : '') +
     label(a.x + a.w - 0.9, a.y + 2.7, second, { size: 2.1, anchor: 'end', color: WHITE, max: a.w - 1.8 })
   )
 }
 
-/** Function key with its dark name tab. Only the K keys have a lamp; its state is not read. */
-const tabKey = (x: number, y: number, d: number, name: string) =>
-  box(x, y, d, d, { fill: '#96979B', r: 0.5, stroke: '#7D7E82', sw: 0.2 }) +
+/** Function key with its dark name tab. Not every key has a lamp; its state is not read. */
+const tabKey = (x: number, y: number, d: number, name: string, fill = '#96979B', lamp = name.startsWith('K')) =>
+  box(x, y, d, d, { fill, r: 0.5, stroke: '#7D7E82', sw: 0.2 }) +
   box(x, y - d * 0.17, d * 0.4, d * 0.42, { fill: '#3A3F44', r: 0.3 }) +
   label(x + d * 0.06, y + d * 0.01, name, { size: d * 0.17, color: WHITE }) +
-  (name.startsWith('K') ? box(x + d * 0.07, y + d * 0.07, d * 0.14, d * 0.14, { fill: '#6A7076' }) : '')
+  (lamp ? box(x + d * 0.07, y + d * 0.07, d * 0.14, d * 0.14, { fill: '#6A7076' }) : '')
 
-const grid = (x: number, y: number, pitch: number, d: number, rows: (string | [string, string])[][]) =>
+const grid = (x: number, y: number, pitch: number, d: number, rows: (string | [string, string])[][], grey?: string) =>
   rows
     .map((row, r) =>
       row
         .map((key, c) => {
           const [name, second] = typeof key === 'string' ? [key, ''] : key
-          return name ? foilKey({ x: x + c * pitch, y: y + r * pitch, w: d, h: d }, name, second) : ''
+          return name ? foilKey({ x: x + c * pitch, y: y + r * pitch, w: d, h: d }, name, second, grey) : ''
         })
         .join(''),
     )
@@ -464,27 +441,148 @@ const panels70: Template = (s) => {
   )
 }
 
+const CURSOR = [
+  ['', 'up', ''],
+  ['left', '', 'right'],
+  ['', 'down', ''],
+]
+const LETTER_KEYS: [string, string][][] = [[['/', 'A B']], [['*', 'I J']], [['-', 'Q R']], [['+', 'Y Z']]]
+const DIGIT_KEYS: [string, string][][] = [
+  [
+    ['7', 'C D'],
+    ['8', 'E F'],
+    ['9', 'G H'],
+  ],
+  [
+    ['4', 'K L'],
+    ['5', 'M N'],
+    ['6', 'O P'],
+  ],
+  [
+    ['1', 'S T'],
+    ['2', 'U V'],
+    ['3', 'W X'],
+  ],
+  [
+    ['.', ''],
+    ['0', ''],
+    [',', ''],
+  ],
+]
+/** 36 system keys of the 6 and 8 inch types; `x` and `y` are the corner of the first key. */
+const smallPad = (x: number, y: number, grey?: string) =>
+  grid(x, y, 15.6, 14.7, LETTER_KEYS, grey) +
+  grid(x + 18.7, y, 15.6, 14.7, [...DIGIT_KEYS, ['A-Z', '=', 'space']], grey) +
+  grid(x + 18.7, y + 81.6, 15.6, 14.7, [['back', 'INS DEL', 'TAB']], grey) +
+  grid(x - 7.4, y + 73.6, 15.9, 14.5, [['HOME'], ['END']], grey) +
+  grid(x, y + 101, 15.4, 14.6, CURSOR, grey) +
+  grid(x + 49.9, y + 101, 15.4, 14.6, [['HELP'], ['ESC'], ['ACK']], grey) +
+  grid(x - 15.4, y + 151, 15.4, 14.6, [['FN', 'SHIFT', 'CTRL', 'ALT']], grey) +
+  foilKey({ x: x + 48.6, y: y + 149.4, w: 17.6, h: 17.6 }, 'ENTER')
+
+interface LargePad {
+  /** First column, digits, and the top of both. */
+  x: number
+  digits: number
+  y: number
+  /** Height of the row with A-Z, of the arrows and of the last row. */
+  middle: number
+  arrows: number
+  last: number
+  /** HOME, and the distance to END. */
+  home: readonly [x: number, y: number, pitch: number]
+  shift: string[]
+}
+
+/** 38 system keys of the 10 and 12 inch types. */
+const largePad = (p: LargePad, grey?: string) =>
+  grid(p.x, p.y, 15.7, 15, [...LETTER_KEYS, ['=']], grey) +
+  grid(p.digits, p.y, 15.7, 15, [...DIGIT_KEYS, ['#', ';', 'space']], grey) +
+  grid(p.x, p.middle, 15.7, 15, [['A-Z']], grey) +
+  grid(p.digits, p.middle, 15.7, 15, [['back', 'INS DEL', 'TAB']], grey) +
+  grid(p.home[0], p.home[1], p.home[2], 15, [['HOME'], ['END']], grey) +
+  grid(p.x, p.arrows, 15.9, 15, CURSOR, grey) +
+  grid(p.digits + 31.4, p.arrows, 15.9, 15, [['HELP'], ['ESC'], ['ACK']], grey) +
+  grid(p.x - 15.6, p.last, 15.8, 15, [p.shift], grey) +
+  foilKey({ x: p.digits + 29.2, y: p.last - 1.1, w: 18.6, h: 18.6 }, 'ENTER')
+const TEN_INCH_PAD: LargePad = {
+  x: 364,
+  digits: 394.2,
+  y: 42.6,
+  middle: 135,
+  arrows: 196.4,
+  last: 257.4,
+  home: [335, 201.3, 22.9],
+  shift: ['FN', 'SHIFT', 'CTRL', 'ALT'],
+}
+
+/** Warm grey of the 270 series, also taken for OP 170B. */
+const WARM: OldFace = { edge: '#C2C0BE', face: '#D2D0CD', top: 8.5 }
+/** Function keys of the 170 and 270 series, then function and system keys of the 277 and 377 series. */
+const DARK_KEY = '#5A5F63'
+const LIGHT_KEY = '#E9EBEC'
+const BLUE_GREY = '#8299B0'
+
+interface Membrane extends OldFace {
+  centre: Point
+  fields: Pct[]
+  title: Title
+  blue?: boolean
+}
+
+/** Key panels of the old families: function keys around the screen, system keys in blocks on the right or below. */
+function membrane(s: Scene, o: Membrane, keys: string) {
+  const a = picture(s, o.centre)
+  return (
+    oldBody(s, o) +
+    o.fields.map((f) => field(area(s, f), TURQUOISE, 0.6)).join('') +
+    field(grow(a, 1.2), BLACK, 0.8) +
+    show(s, a, o) +
+    keys +
+    header(s, ...titleAt(s, o.title), o.name ?? 'SIMATIC PANEL', INK)
+  )
+}
+
+const softRow = (fill: string, x: number, y: number, pitch: number, d: number, names: string[], lamp = true) =>
+  names.map((name, i) => tabKey(x + i * pitch, y, d, name, fill, lamp)).join('')
+/** F keys left and right of the screen, odd numbers on the left. */
+const softSides = (fill: string, x: Point, y: number, pitch: number, d: number, count: number) =>
+  each(count, (i) => softRow(fill, x[0], y + i * pitch, x[1] - x[0], d, [`F${2 * i + 1}`, `F${2 * i + 2}`]))
+const names = (letter: string, first: number, last: number) =>
+  Array.from({ length: last - first + 1 }, (_, i) => `${letter}${first + i}`)
+
+/** 35 system keys. All places of the key panels are in mm and come from the dimension drawings. */
+const op170 = (s: Scene) =>
+  membrane(
+    s,
+    {
+      ...WARM,
+      blue: true,
+      strips: 6.7,
+      centre: [50, 30.6],
+      fields: [
+        [20.5, 79.5, 13.9, 41.5],
+        [23.5, 76.5, 38, 55],
+      ],
+      title: [7.1, 92.6, 4.9],
+    },
+    softSides(DARK_KEY, [36.3, 189.2], 35.1, 18, 14.5, 4) +
+      softRow(DARK_KEY, 36.3, 131.8, 152.9, 14.5, ['K1', 'K2']) +
+      softRow(DARK_KEY, 63.6, 131.8, 19.6, 14.5, names('F', 9, 14), false) +
+      softRow(DARK_KEY, 36.3, 151.2, 152.9, 14.5, ['K3', 'K10']) +
+      softRow(DARK_KEY, 63.6, 151.2, 19.6, 14.5, names('K', 4, 9)) +
+      grid(21.1, 178.4, 15.5, 14.6, [['back'], ['INS DEL'], ['TAB'], ['A-Z']]) +
+      grid(49.2, 178.4, 15.5, 14.6, LETTER_KEYS) +
+      grid(71.9, 178.4, 15.5, 14.6, DIGIT_KEYS) +
+      grid(126, 178.4, 15.5, 14.6, [['HOME'], ['END'], ['='], ['space']]) +
+      grid(154.5, 175.1, 15.5, 14.6, CURSOR) +
+      grid(204.5, 175.1, 15.5, 14.6, [['HELP'], ['ESC'], ['ACK']]) +
+      grid(154.5, 224.7, 15.5, 14.6, [['SHIFT', 'CTRL', 'ALT']]) +
+      foilKey({ x: 203.2, y: 223.5, w: 17.2, h: 17.2 }, 'ENTER'),
+  )
+
 const panels170: Template = (s) =>
-  s.param('keys', false)
-    ? oldKeys(s, {
-        blue: true,
-        fields: [
-          [12, 88, 8.4, 49.5],
-          [21, 79, 40, 57.8],
-        ],
-        centre: [50, 30],
-        side: { x: [14.4, 79.4], w: 6.2, y: [13.5, 46.5], count: 4 },
-        rows: { at: [24, 76, 50.4, 65], columns: 6, count: 2, ends: true },
-        title: [12.5, 87.5, 4.8],
-        pad: [11, 89, 68.4, 95],
-        keys: [
-          ['7', '8', '9', 'INS', 'DEL', 'pgup', 'up', '', 'HELP'],
-          ['4', '5', '6', '+/-', 'BSP', 'left', 'HOME', 'right', 'ESC'],
-          ['1', '2', '3', '.', 'A-Z', 'pgdn', 'down', 'END', 'ACK'],
-          ['0', '(', ')', 'TAB', 'SHIFT', 'CTRL', 'ALT', 'SPC', 'ENTER'],
-        ],
-      })
-    : oldTouch(s, { ...SIX_INCH, strips: 0, title: [6, 94, 9], blue: true })
+  s.param('keys', false) ? op170(s) : oldTouch(s, { ...SIX_INCH, strips: 0, title: [6, 94, 9], blue: true })
 
 const panels177: Template = (s) => {
   const keys = s.param<string>('keys', 'none')
@@ -516,14 +614,94 @@ const panels177: Template = (s) => {
   return oldTouch(s, { ...SIX_INCH, blue: /177A/.test(s.model.name) })
 }
 
+const op270small = (s: Scene) =>
+  membrane(
+    s,
+    {
+      ...WARM,
+      strips: 5.3,
+      centre: [36.2, 37.5],
+      fields: [
+        [13.4, 59, 17.1, 50.8],
+        [15.6, 56.6, 45, 67.9],
+      ],
+      title: [5.9, 90.2, 6.4],
+    },
+    softSides(DARK_KEY, [26.7, 181], 34.8, 18, 14.7, 4) +
+      softRow(DARK_KEY, 26.7, 131.8, 154.3, 14.7, ['K1', 'K2']) +
+      softRow(DARK_KEY, 55.4, 131.8, 19.5, 14.7, names('F', 9, 14), false) +
+      softRow(DARK_KEY, 26.7, 151.2, 154.3, 14.7, ['K3', 'K10']) +
+      softRow(DARK_KEY, 55.4, 151.2, 19.5, 14.7, names('K', 4, 9)) +
+      smallPad(213.8, 19.4),
+  )
+
+const op270large = (s: Scene) =>
+  membrane(
+    s,
+    {
+      ...WARM,
+      strips: 3.8,
+      centre: [39.1, 38.5],
+      fields: [
+        [12.3, 65.7, 13.6, 56],
+        [14.1, 63.9, 50, 71.3],
+      ],
+      title: [9.3, 91.4, 8.4],
+    },
+    rackSlots(s, 0.12) +
+      softSides(DARK_KEY, [53, 308.9], 42.6, 23.2, 15.6, 6) +
+      softRow(DARK_KEY, 84.2, 211.7, 27.6, 15.6, names('F', 13, 20), false) +
+      softRow(DARK_KEY, 84.2, 234.5, 27.6, 15.6, names('K', 1, 8)) +
+      softRow(DARK_KEY, 84.2, 257.4, 27.6, 15.6, names('K', 9, 16)) +
+      largePad(TEN_INCH_PAD),
+  )
+
 const panels270: Template = (s) => {
   const wide = s.w > 320
-  if (s.param('keys', false)) return oldKeys(s, wide ? OP_TEN : OP_SIX)
-  return oldTouch(s, wide ? TEN_INCH : { ...SIX_INCH, strips: 0, title: [6, 94, 9] })
+  if (s.param('keys', false)) return wide ? op270large(s) : op270small(s)
+  return oldTouch(s, {
+    ...WARM,
+    ...(wide
+      ? {
+          strips: 5.4,
+          field: [11.4, 89, 12.4, 87.6],
+          centre: [50, 50],
+          touch: [90, 94.3, 12.2, 27],
+          title: [6.8, 93.5, 6.4],
+        }
+      : {
+          strips: 7.6,
+          field: [15.4, 84.3, 16.5, 86.8],
+          centre: [50, 50],
+          touch: [85, 92, 16, 46],
+          title: [8.2, 91.7, 9.7],
+        }),
+  })
 }
 
 const panels277: Template = (s) =>
-  s.param('keys', false) ? oldKeys(s, { ...OP_SIX, face: '#CED2D5' }) : oldTouch(s, SIX_INCH)
+  s.param('keys', false)
+    ? membrane(
+        s,
+        {
+          face: '#CED2D5',
+          top: 7,
+          strips: 5,
+          centre: [36.3, 39.8],
+          fields: [
+            [8.8, 63.8, 13.3, 63.1],
+            [15.9, 56.8, 60, 73.8],
+          ],
+          title: [5.9, 92.9, 6.3],
+        },
+        softSides(LIGHT_KEY, [27.2, 182], 39, 18.2, 14.4, 4) +
+          softRow(LIGHT_KEY, 27.2, 136.2, 154.8, 14.4, ['K1', 'K2']) +
+          softRow(LIGHT_KEY, 56, 136.2, 19.5, 14.4, names('F', 9, 14), false) +
+          softRow(LIGHT_KEY, 27.2, 155.9, 154.8, 14.4, ['K3', 'K10']) +
+          softRow(LIGHT_KEY, 56, 155.9, 19.5, 14.4, names('K', 4, 9)) +
+          smallPad(214.6, 19.2, BLUE_GREY),
+      )
+    : oldTouch(s, SIX_INCH)
 
 const MULTI: OldFace = { edge: '#A3ADA6', face: '#CDD2CF', name: 'SIMATIC MULTI PANEL' }
 
@@ -540,38 +718,71 @@ const mp277: Template = (s) => {
           title: [6, 93.5, 7.6],
         })
   }
-  const rows = { columns: s.param('f_columns', 8), count: s.param('f_rows', 2) }
-  const count = s.param('f_left', 5)
   return wide
-    ? oldKeys(s, {
-        ...OP_TEN,
-        ...MULTI,
-        side: { ...OP_TEN.side, count },
-        rows: { ...rows, at: OP_TEN.rows.at },
-      })
-    : oldKeys(s, {
-        ...MULTI,
-        fields: [[7.4, 68.6, 11, 79.6]],
-        centre: [38, 41],
-        side: { x: [8.6, 62.6], w: 4.8, y: [13, 61], count },
-        rows: { ...rows, at: [16.4, 59.6, 70.6, 89] },
-        title: [7.6, 68.4, 6.2],
-        pad: [71, 94, 11, 91],
-      })
+    ? membrane(
+        s,
+        {
+          ...MULTI,
+          top: 9.3,
+          strips: 3.7,
+          centre: [38.9, 38.6],
+          fields: [[10.8, 67, 10, 73.7]],
+          title: [4.2, 95.2, 6],
+        },
+        rackSlots(s, 0.12) +
+          softSides(LIGHT_KEY, [52.3, 308.2], 43.5, 23.1, 15.5, 6) +
+          softRow(LIGHT_KEY, 83.5, 212.9, 27.6, 15.5, names('F', 13, 20), false) +
+          softRow(LIGHT_KEY, 83.5, 235.4, 27.6, 15.5, names('K', 1, 8)) +
+          softRow(LIGHT_KEY, 83.5, 258, 27.6, 15.5, names('K', 9, 16)) +
+          largePad({ ...TEN_INCH_PAD, digits: 393.3 }, BLUE_GREY),
+      )
+    : membrane(
+        s,
+        {
+          ...MULTI,
+          top: 7.3,
+          strips: 4.4,
+          centre: [37.9, 40.6],
+          fields: [[8.9, 67.2, 12.4, 78.1]],
+          title: [4.9, 94, 6.3],
+        },
+        softSides(LIGHT_KEY, [32.1, 228], 35.9, 20.4, 15.3, 5) +
+          softRow(LIGHT_KEY, 59.4, 164.9, 20.1, 15.3, names('F', 11, 18), false) +
+          softRow(LIGHT_KEY, 59.4, 186.1, 20.1, 15.3, names('K', 1, 8)) +
+          smallPad(264.1, 28.6, BLUE_GREY),
+      )
 }
 
 const mp377: Template = (s) => {
   if (s.param('keys', false)) {
-    return oldKeys(s, {
-      ...MULTI,
-      fields: [[5.8, 71.4, 10, 82.9]],
-      centre: [38.6, 43],
-      side: { x: [6.8, 66.2], w: 4, y: [12.6, 70], count: 8 },
-      rows: { at: [13, 64.2, 75, 90.4], columns: 10, count: 2 },
-      title: [6, 71.2, 6],
-      pad: [73, 94.6, 12, 91],
-      slots: true,
-    })
+    return membrane(
+      s,
+      {
+        ...MULTI,
+        top: 9.9,
+        strips: 3.8,
+        centre: [38.7, 43.2],
+        fields: [[7, 70.3, 11.2, 89.5]],
+        title: [4.2, 95.8, 5.1],
+      },
+      rackSlots(s, 0.12) +
+        each(8, (i) => softRow(LIGHT_KEY, 35.6, 44.1 + i * 20.55, 287.3, 15.3, [`S${i + 1}`, `S${i + 9}`])) +
+        softRow(LIGHT_KEY, 67.9, 239, 24.85, 15.3, names('F', 1, 10)) +
+        softRow(LIGHT_KEY, 67.9, 260, 24.85, 15.3, names('F', 11, 20)) +
+        largePad(
+          {
+            x: 374.3,
+            digits: 398.7,
+            y: 44.1,
+            middle: 147.5,
+            arrows: 204.1,
+            last: 260,
+            home: [342.6, 210, 20.4],
+            shift: ['SHIFT', 'FN', 'CTRL', 'ALT'],
+          },
+          BLUE_GREY,
+        ),
+    )
   }
   const a = picture(s, [50, 50])
   const { w, h } = s
@@ -713,106 +924,262 @@ const basic2: Template = (s) => {
 
 const ALU = '#A9ABAC'
 
-const comfortPad = (narrow: boolean) =>
-  narrow
-    ? [
-        ...DIGITS,
-        [],
-        ['INS', 'DEL', 'A-Z'],
-        ['TAB', 'CTRL', 'ALT'],
-        ['SHIFT', 'HELP', 'ESC'],
-        [],
-        ['pgup', 'up', 'pgdn'],
-        ['left', '', 'right'],
-        ['', 'down', ''],
-        [],
-        ['ACK', '', 'ENTER'],
-      ]
-    : [
-        ['7', '8', '9', 'INS'],
-        ['4', '5', '6', 'DEL'],
-        ['1', '2', '3', 'A-Z'],
-        ['0', '.', '+/-', 'TAB'],
-        [],
-        ['SHIFT', 'CTRL', 'ALT', 'HELP'],
-        [],
-        ['pgup', 'up', '', 'ESC'],
-        ['left', '', 'right', 'ACK'],
-        ['pgdn', 'down', '', 'ENTER'],
-      ]
+/** The keys are fields of the foil. An angle marks each one, and a name in the style of a phone stands in it. */
+const MARK = '#5F6E80'
+const LETTERS: Record<string, string> = {
+  '1': '\\@#',
+  '2': 'ABC',
+  '3': 'DEF',
+  '4': 'GHI',
+  '5': 'JKL',
+  '6': 'MNO',
+  '7': 'PQRS',
+  '8': 'TUV',
+  '9': 'WXYZ',
+  '-': 'a/A',
+  '0': '+-*/=',
+  '.': '.,',
+}
+const NUMBERS = [
+  ['1', '2', '3'],
+  ['4', '5', '6'],
+  ['7', '8', '9'],
+  ['-', '0', '.'],
+]
+/** A name and the upper left corner; an empty name is a key that no document names. */
+type AngleKey = readonly [name: string, x: number, y: number]
+const keyRows = (names: string[][], x: number, y: number, step: number): AngleKey[] =>
+  names.flatMap((row, r) => row.map((name, c) => [name, x + c * step, y + r * step] as const))
 
-/** Keys around the screen and a key pad on the right: KP700 to KP1500. */
-function comfortKeys(s: Scene) {
-  const { w, h, param } = s
-  const a = picture(s, w < 330 ? [40, 41] : w < 400 ? [40, 41.6] : w < 470 ? [41, 43.4] : [45, 44.4])
-  const left = param('f_left', 4)
-  const right = param('f_right', 4)
-  const columns = Math.ceil(param('f_bottom', 16) / 2)
-  const top = h * 0.025
-  const glass = { x: a.x - w * 0.013, y: top, w: a.w + w * 0.026, h: a.y + a.h + h * 0.018 - top }
-  const kw = w * 0.05
-  const gap = w * 0.008
-  const edge = glass.x - gap * 2 - kw
-  // Two rows of about square keys, as far as the front has room for them.
-  const lowerY = glass.y + glass.h + h * 0.016
-  const keyW = (glass.w - 2.6 * (columns - 1)) / columns
-  const lower = { x: glass.x, y: lowerY, w: glass.w, h: Math.min(2 * keyW + 2.6, h * 0.945 - lowerY) }
-  const blue = {
-    x: edge,
-    y: top * 0.75,
-    w: glass.w + 2 * (glass.x - edge),
-    h: lower.y + lower.h + h * 0.02 - top * 0.75,
-  }
-  const side = (x: number, count: number, first: number) =>
-    cells({ x, y: a.y, w: kw, h: a.h }, 1, count, 0, 2.4)
-      .map((c, i) => fKey(squarish(c), `F${first + 2 * i}`))
-      .join('')
-  const padX = blue.x + blue.w + w * 0.014
-  const padY = Math.min(h * 0.1, a.y)
-  const narrow = w - padX < 58
+/** Window of a lamp that OTCenter cannot read, so it stays dark. */
+const lampWindow = (x: number, y: number) => box(x, y, 2.6, 2.6, { fill: '#DDE2E5', r: 0.2 })
+
+function angleKey([name, x, y]: AngleKey, d: number) {
+  const color = { SHIFT: WHITE, ACK: '#F2D21B', ENTER: '#18954A' }[name]
+  const middle = { size: 3.5, anchor: 'middle', color: color ?? INK, max: d - 2.4 } as const
+  const [cx, cy] = [x + d / 2 - 0.4, y + d / 2]
+  const letters = LETTERS[name]
   return (
-    field(blue, STEEL_BLUE, 2) +
-    field(glass, BLACK, 1.2) +
+    path(`M${(x + d).toFixed(2)} ${y.toFixed(2)}v${d}h${-d}`, { stroke: color ?? MARK, sw: 0.9 }) +
+    (['-', 'HELP', 'ACK'].includes(name) ? lampWindow(x + 0.2, y - 0.2) : '') +
+    (letters
+      ? label(x + (name === '-' ? 3.3 : 0.5), y + 2.1, letters, { size: 2.3, color: INK }) +
+        label(cx, cy + 2.2, name, { ...middle, size: 4.4 })
+      : name === 'back'
+        ? path(`M${(cx - 3.6).toFixed(2)} ${cy.toFixed(2)}h7.2`, { stroke: INK, sw: 0.7 }) +
+          path(`M${(cx - 4.2).toFixed(2)} ${cy.toFixed(2)}l2.6 -1.5v3Z`, { fill: INK })
+        : name === 'DEL'
+          ? label(cx, cy - 0.5, 'INS', { ...middle, color: WHITE }) + label(cx, cy + 3.2, 'DEL', middle)
+          : name && label(cx, cy + 1.2, name, middle))
+  )
+}
+
+/** Arrow keys around an empty middle, whose upper left corner is given. */
+const cursorKeys = ([x, y]: Point, step: number, d: number) =>
+  (
+    [
+      ['up', 0, -1],
+      ['right', 1, 0],
+      ['down', 0, 1],
+      ['left', -1, 0],
+    ] as const
+  )
+    .map(([name, dx, dy]) => {
+      const a = { x: x + dx * step, y: y + dy * step, w: d, h: d }
+      const turn = ARROWS[name]![0]
+      const at = `translate(${(a.x + d / 2).toFixed(2)} ${(a.y + d / 2).toFixed(2)}) rotate(${turn})`
+      return `<g transform="${at}">${path(`M${-d / 2} ${d / 2}v${-d}h${d}v${d}`, { stroke: MARK, sw: 0.9 })}</g>${arrowIn(a, name)}`
+    })
+    .join('')
+
+/** The two page keys share one frame; HOME and END are what they do together with SHIFT. */
+const pageKeys = ([x, y]: Point, step: number, d: number) =>
+  path(`M${x} ${y + d}v${-d}h${d}v${d}M${x} ${y + step}v${d}h${d}v${-d}`, { stroke: MARK, sw: 0.9 }) +
+  label(x + d / 2, y + 3.4, 'HOME', { size: 2.9, color: WHITE, anchor: 'middle' }) +
+  arrowIn({ x, y: y + 2, w: d, h: d }, 'pgup') +
+  arrowIn({ x, y: y + step - 2, w: d, h: d }, 'pgdn') +
+  label(x + d / 2, y + step + d - 1.5, 'END', { size: 2.9, color: WHITE, anchor: 'middle' })
+
+/** Function key: the angle points to the picture, and its lamp sits on the corner. */
+function angleF(x: number, y: number, d: number, n: number, mirrored = false) {
+  const corner = mirrored ? x + d : x
+  return (
+    disc(x + d / 2 + (mirrored ? -0.8 : 0.8), y + d / 2 + 0.8, d * 0.38, {
+      fill: '#6B8698',
+      stroke: '#8CA3B2',
+      sw: 0.3,
+    }) +
+    path(`M${(mirrored ? x : x + d).toFixed(2)} ${y.toFixed(2)}H${corner.toFixed(2)}v${d}`, {
+      stroke: '#C2CAD0',
+      sw: 0.9,
+    }) +
+    lampWindow(mirrored ? corner - 0.3 : corner - 2.3, y - 2.5) +
+    label(mirrored ? corner - 0.9 : corner + 0.9, y - 0.8, `F${n}`, {
+      size: 2.5,
+      color: INK,
+      anchor: mirrored ? 'end' : 'start',
+    })
+  )
+}
+
+/** Measured in the dimension drawings of the operating instructions, in millimetres from the upper left corner. */
+interface ComfortFront {
+  display: Area
+  glass?: Area
+  blue?: Area
+  /** Height of the maker's label. */
+  title: number
+  /** Edge of a key. */
+  d: number
+  /** Function keys beside the picture: left and right column, first key and distance. */
+  side?: { x: Point; y: number; step: number }
+  /** Function keys below the picture: first key, distance and distance of the rows. */
+  below: { x: number; y: number; step: number; row: number; columns: number }
+  keys: AngleKey[]
+  enter?: AngleKey
+  cursor?: { at: Point; step: number }
+  page?: { at: Point; step: number }
+}
+const at = (x: number, y: number, w: number, h: number): Area => ({ x, y, w, h })
+
+/** KP700, KP900 and KP1200 have the same pad, only further to the right. */
+const padRight = (x: number, y: number, edit: number, shift: Point, column: Point): AngleKey[] => [
+  ...keyRows(NUMBERS, x, y, 15),
+  ...keyRows([['back', 'TAB', 'DEL']], x, edit, 15),
+  ...keyRows([['SHIFT', 'CTRL', 'ALT']], ...shift, 15),
+  ...keyRows([['HELP'], ['ESC'], ['ACK']], ...column, 15),
+]
+
+const COMFORT_FRONTS: Record<string, ComfortFront> = {
+  'KP400 Comfort': {
+    display: at(27.5, 18.5, 97, 56),
+    glass: at(22.6, 4, 107.2, 74.9),
+    blue: at(11.1, 3.8, 130.2, 108),
+    title: 9,
+    d: 12.6,
+    below: { x: 35.4, y: 83.4, step: 23.05, row: 16.9, columns: 4 },
+    keys: [
+      ...keyRows(NUMBERS, 9.9, 122.4, 14.25),
+      ['back', 54, 150.7],
+      ['TAB', 54, 164.9],
+      ['DEL', 68.5, 164.9],
+      ...keyRows([['SHIFT', 'CTRL', 'ALT']], 84.5, 164.9, 14.2),
+      ...keyRows([['HELP'], ['ESC'], ['ACK']], 127.8, 122.7, 13.35),
+    ],
+    enter: ['ENTER', 128.2, 164.2],
+    cursor: { at: [78.5, 135.6], step: 13.3 },
+    page: { at: [111.6, 129.3], step: 13.2 },
+  },
+  'KTP400 Comfort': {
+    display: at(21.4, 18.7, 97.2, 55.4),
+    glass: at(12.6, 4, 114.2, 78.3),
+    blue: at(10.3, 4, 119.2, 97),
+    title: 9.7,
+    d: 12.4,
+    below: { x: 28.7, y: 88.5, step: 23.5, row: 0, columns: 4 },
+    keys: [],
+  },
+  'KP700 Comfort': {
+    display: at(46, 36.5, 154, 93.3),
+    title: 10.5,
+    d: 14.4,
+    side: { x: [18.8, 212.7], y: 39.3, step: 18.3 },
+    below: { x: 49.1, y: 141, step: 19.04, row: 19.1, columns: 8 },
+    keys: padRight(231.2, 39.3, 104.5, [235.5, 125.5], [282.1, 78.8]),
+    enter: ['ENTER', 281.5, 125.2],
+    cursor: { at: [246.1, 160.2], step: 14.95 },
+    page: { at: [282.1, 152.7], step: 14.8 },
+  },
+  'KP900 Comfort': {
+    display: at(46.5, 36.5, 196.4, 118.6),
+    title: 10.6,
+    d: 14.4,
+    side: { x: [19.5, 255.3], y: 39.9, step: 19.5 },
+    below: { x: 52.4, y: 166.9, step: 24.35, row: 19.5, columns: 8 },
+    keys: padRight(279.2, 39.9, 106.2, [284.4, 128.2], [331, 82]),
+    enter: ['ENTER', 330.4, 127.9],
+    cursor: { at: [293.9, 171.2], step: 14.95 },
+    page: { at: [331, 163.8], step: 14.8 },
+  },
+  'KP1200 Comfort': {
+    display: at(53, 41.6, 263.7, 165.2),
+    title: 10.5,
+    d: 14.4,
+    side: { x: [25.6, 330], y: 45.3, step: 20.45 },
+    below: { x: 60.1, y: 219.6, step: 26.2, row: 19.8, columns: 10 },
+    keys: padRight(360.7, 45.3, 111.9, [366.4, 134.1], [412.8, 86.9]),
+    enter: ['ENTER', 412.3, 133.6],
+    cursor: { at: [375.8, 223.8], step: 14.95 },
+    page: { at: [412.8, 216.3], step: 14.8 },
+  },
+  'KP1500 Comfort': {
+    display: at(54.6, 36.7, 333.6, 209.1),
+    title: 10.5,
+    d: 13.9,
+    side: { x: [20.1, 408.3], y: 41.6, step: 23 },
+    below: { x: 65.2, y: 263.1, step: 33.15, row: 19.4, columns: 10 },
+    // SHIFT, CTRL and ALT are the three keys without a name: the drawing does not tell which is which.
+    keys: [
+      ...keyRows(NUMBERS, 428.4, 28.2, 14.55),
+      ...keyRows([['back', 'TAB', 'DEL']], 428.4, 92.4, 14.55),
+      ...keyRows([['HELP'], ['ESC'], [''], ['', '']], 428.4, 164, 14.47),
+      ['ACK', 459.4, 190.8],
+    ],
+    enter: ['ENTER', 458.3, 206],
+    cursor: { at: [440, 268.4], step: 14.5 },
+    page: { at: [459.4, 229.2], step: 14.8 },
+  },
+}
+
+function comfortKeys(s: Scene, f: ComfortFront) {
+  const { display: a, d, side, below } = f
+  const [left, right, count] = [s.param('f_left', 0), s.param('f_right', 0), s.param('f_bottom', 0)]
+  const glass = f.glass ?? at(a.x - 5.6, 4, a.w + 11.2, a.y + a.h + 1.6)
+  const blue =
+    f.blue ??
+    at(
+      side ? side.x[0] - 0.4 : glass.x,
+      2.8,
+      side ? side.x[1] - side.x[0] + d + 0.8 : glass.w,
+      below.y + below.row + d - 2.2,
+    )
+  return (
+    field(blue, '#8096A6', 1.2) +
+    field(glass, BLACK, 0.8) +
     show(s, a) +
-    titleOver(s, a, top) +
-    side(glass.x - gap - kw, left, 1) +
-    side(glass.x + glass.w + gap, right, 2) +
-    fKeys(
-      cells(lower, columns, 2, 2.6).map((c) => squarish(c)),
-      left + right + 1,
+    header(s, a.x, a.x + a.w, f.title, 'SIMATIC HMI', WHITE) +
+    (side
+      ? each(left, (i) => angleF(side.x[0], side.y + i * side.step, d, 1 + 2 * i, true)) +
+        each(right, (i) => angleF(side.x[1], side.y + i * side.step, d, 2 + 2 * i))
+      : '') +
+    each(count, (i) =>
+      angleF(
+        below.x + (i % below.columns) * below.step,
+        below.y + Math.floor(i / below.columns) * below.row,
+        d,
+        left + right + 1 + i,
+      ),
     ) +
-    keyPad({ x: padX, y: padY, w: w * 0.98 - padX, h: h * 0.95 - padY }, comfortPad(narrow))
+    f.keys.map((k) => angleKey(k, d)).join('') +
+    (f.enter ? angleKey(f.enter, d + 2.9) : '') +
+    (f.cursor ? cursorKeys(f.cursor.at, f.cursor.step, d) : '') +
+    (f.page ? pageKeys(f.page.at, f.page.step, d) : '')
   )
 }
 
 const comfort: Template = (s) => {
-  const { w, h, param } = s
-  const body = housing(0, 0, w, h, ALU, 3)
-  const keypad = param<string>('keypad', 'none')
-  if (keypad === 'right') return body + comfortKeys(s)
-  const count = param('f_bottom', 0)
-  if (keypad === 'below') {
-    const a = picture(s, [50, 25.4])
+  const { w, h } = s
+  // A fine groove runs around the foil.
+  const body =
+    housing(0, 0, w, h, ALU, 3) + box(3.7, 3.7, w - 7.4, h - 7.4, { stroke: '#5C6164', sw: 0.35, r: 1, opacity: 0.7 })
+  const foil = COMFORT_FRONTS[s.model.name]
+  if (foil) {
+    const { x, w: pw, y } = foil.display
+    const touch = s.param('touch', false) ? at(x + pw, y, 8.2, 27.3) : undefined
     return (
       body +
-      field(area(s, [9, 91, 1.6, 61.5]), STEEL_BLUE, 2) +
-      field(area(s, [15, 85, 2.8, 42]), BLACK, 1.2) +
-      show(s, a) +
-      titleOver(s, a, h * 0.028) +
-      fKeys(cells(area(s, [16, 84, 44, 60]), Math.ceil(count / 2) || 4, 2, 5, 2.4).map((c) => squarish(c, 1.5))) +
-      padBelow(s, 63.5, ['TAB', 'DEL', 'SHIFT', 'CTRL', 'ALT'])
-    )
-  }
-  if (count) {
-    const a = picture(s, [50, 41.5])
-    return (
-      body +
-      field(area(s, [6, 94, 2.4, 92]), STEEL_BLUE, 2) +
-      field(area(s, [8.5, 91.5, 4, 70]), BLACK, 1.2) +
-      show(s, a) +
-      titleOver(s, a, h * 0.04) +
-      touchMark({ x: a.x + a.w + 1.4, y: a.y, w: 6.4, h: 28 }, STEEL_BLUE) +
-      fKeys(cells({ x: a.x, y: h * 0.735, w: a.w, h: h * 0.145 }, count, 1, 5).map((c) => squarish(c, 1.5)))
+      comfortKeys(s, foil) +
+      (touch ? field(touch, '#8096A6', 0) + touchMark({ ...touch, x: touch.x + 0.9, w: 6.4 }, INK) : '')
     )
   }
   // Touch only: from 15 inch up the picture sits closer to the edge.
@@ -824,7 +1191,8 @@ const comfort: Template = (s) => {
     field(grow(black, w * 0.013, h * 0.005, h * 0.02), STEEL_BLUE, 2) +
     field(black, BLACK, 1.4) +
     show(s, a) +
-    titleOver(s, a, black.y) +
+    // Measured for 7, 9 and 12 inch (p. 208 to 210); the drawings of the larger ones leave the label out.
+    (w > 400 ? titleOver(s, a, black.y) : header(s, a.x, a.x + a.w, w > 300 ? 18.7 : 11.3, 'SIMATIC HMI', WHITE)) +
     touchMark(
       { x: a.x + a.w + 2.4, y: a.y, w: Math.min(12, black.x + black.w - a.x - a.w - 4), h: Math.min(44, h * 0.27) },
       STEEL_BLUE,

@@ -1,0 +1,270 @@
+{
+ "vendor": "dresden-elektronik",
+ "sources": {
+  "t2": {
+   "title": "ConBee II technical specifications",
+   "url": "https://phoscon.de/en/conbee2/techspec"
+  },
+  "i2": {
+   "title": "ConBee II installation",
+   "url": "https://phoscon.de/en/conbee2/install"
+  },
+  "t3": {
+   "title": "ConBee III technical specifications",
+   "url": "https://phoscon.de/conbee3/techspec"
+  },
+  "i3": {
+   "title": "ConBee III installation",
+   "url": "https://phoscon.de/en/conbee3/install"
+  },
+  "dec": {
+   "title": "Zigbee2MQTT adapters: deCONZ",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/deconz.html"
+  },
+  "faq": {
+   "title": "Zigbee2MQTT FAQ",
+   "url": "https://www.zigbee2mqtt.io/guide/faq/"
+  },
+  "z2m": {
+   "title": "Zigbee2MQTT: improve range and stability",
+   "url": "https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "dresden-elektronik.conbee.*"
+   ],
+   "sources": [
+    {
+     "of": "t2",
+     "where": "technical data"
+    },
+    {
+     "of": "t3",
+     "where": "technical data"
+    },
+    {
+     "of": "i2",
+     "where": "installation, USB access"
+    },
+    {
+     "of": "i3",
+     "where": "installation, USB access"
+    },
+    {
+     "of": "dec",
+     "where": "ConBee II and ConBee III"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB üzerinden",
+     "en": "5 V DC over USB"
+    },
+    "temperature": {
+     "tr": "Ortam -20 ile 55 °C",
+     "en": "Ambient -20 to 55 °C"
+    }
+   },
+   "tips": [
+    {
+     "tr": "Çubuğu doğrudan bilgisayara değil, en az yarım metre uzatma kablosuyla takın ve USB 2.0 portunu seçin. USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+     "en": "Do not plug the stick straight into the computer; use an extension cable of half a metre or more and a USB 2.0 port. Near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+    },
+    {
+     "tr": "Linux üzerinde kullanıcıyı dialout grubuna ekleyin ve oturumu yeniden açın, yoksa porta erişemez.",
+     "en": "On Linux add the user to the group dialout and log in again, otherwise the port cannot be opened."
+    },
+    {
+     "tr": "Port adı olarak /dev/serial/by-id altındaki adı yazın. ttyACM0 veya ttyUSB0 başka sokete takınca değişir.",
+     "en": "Use the name under /dev/serial/by-id for the port. ttyACM0 or ttyUSB0 changes when the stick moves to another socket."
+    },
+    {
+     "tr": "Değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Zigbee2MQTT ile deconz tipinde başka çubuğa geçince, ikisi de ConBee olsa bile, bütün cihazları yeniden eşleştirmek gerekir.",
+     "en": "Copy the data folder of Zigbee2MQTT before you replace it. With the type deconz every device has to be paired again in Zigbee2MQTT when you change the stick, even from one ConBee to another."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Zigbee2MQTT adaptörü açamıyor",
+      "en": "Zigbee2MQTT cannot open the adapter"
+     },
+     "meaning": {
+      "tr": "Portu deCONZ gibi başka program tutuyor, hak yok veya port adı değişmiş.",
+      "en": "Another program such as deCONZ holds the port, rights are missing or its name has changed."
+     },
+     "remedy": {
+      "tr": "Çubuğu aynı anda yalnız bir program kullanır. deCONZ açıksa kapatın, dialout hakkına bakın.",
+      "en": "Only one program can use the stick at a time. Close deCONZ and check the dialout rights."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "dresden-elektronik.conbee.conbee-2"
+   ],
+   "sources": [
+    {
+     "of": "dec",
+     "where": "ConBee II"
+    },
+    {
+     "of": "t2",
+     "where": "technical data"
+    }
+   ],
+   "about": {
+    "tr": "Bilgisayarı Zigbee koordinatörü yapan USB çubuğudur, anteni içindedir. Kendi programı deCONZ ile veya Zigbee2MQTT ile çalışır; OTCenter yalnız Zigbee2MQTT üzerinden okur. Ayarda tipi deconz seçilir, hız yazmak gerekmez.",
+    "en": "A USB stick with a built-in antenna that makes a computer the Zigbee coordinator. It works with deCONZ of its maker or with Zigbee2MQTT; OTCenter reads only through Zigbee2MQTT. The type is deconz, a speed need not be given."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "MacNoAck, cihazlar kopuyor",
+      "en": "MacNoAck, devices drop out"
+     },
+     "meaning": {
+      "tr": "ConBee II için bilinen bağlantı sorunu.",
+      "en": "Known connection trouble of the ConBee II."
+     },
+     "remedy": {
+      "tr": "Çubuğa son kararlı yazılımı yükleyin, uzatma kablosu kullanın. Sürerse başka koordinatör düşünün.",
+      "en": "Load the latest stable firmware and use an extension cable. If it goes on, think about another coordinator."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "dresden-elektronik.conbee.conbee-3"
+   ],
+   "sources": [
+    {
+     "of": "i3",
+     "where": "reset with the service button"
+    },
+    {
+     "of": "dec",
+     "where": "ConBee III"
+    },
+    {
+     "of": "t3",
+     "where": "technical data"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Servis butonu, küçük deliğin içinde. Çubuk enerjili bir USB portuna takılıyken sivri uçla en az 15 saniye basmak fabrika ayarına döndürür.",
+      "en": "Service button in the small hole. With the stick in a live USB port, holding it with a pointed tool for at least 15 seconds brings back the factory settings."
+     },
+     "tips": [
+      {
+       "tr": "Bunu arıza denemesi için yapmayın: ağ anahtarı ve PAN ID değişir, kanal 11 olur, bütün cihazlar ağı kaybeder.",
+       "en": "Do not try this to chase a fault: network key and PAN ID change, the channel becomes 11 and all devices lose the network."
+      }
+     ]
+    }
+   ],
+   "about": {
+    "tr": "Bilgisayarı Zigbee koordinatörü yapan USB çubuğudur, ConBee II çubuğundan sonraki modeldir. Kendi programı deCONZ ile veya Zigbee2MQTT ile çalışır; OTCenter yalnız Zigbee2MQTT üzerinden okur. Ayarda tipi deconz, hızı 115200 seçilir.",
+    "en": "A USB stick that makes a computer the Zigbee coordinator, the model after the ConBee II. It works with deCONZ of its maker or with Zigbee2MQTT; OTCenter reads only through Zigbee2MQTT. The type is deconz, the speed 115200."
+   }
+  }
+ ]
+}

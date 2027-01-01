@@ -1,0 +1,836 @@
+{
+ "vendor": "nodemcu",
+ "sources": {
+  "e8266": {
+   "title": "ESP8266EX Datasheet v7.1 (Espressif)",
+   "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf"
+  },
+  "boot_8266": {
+   "title": "esptool documentation, ESP8266: Boot Mode Selection (Espressif)",
+   "url": "https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html"
+  },
+  "trouble": {
+   "title": "esptool documentation: Troubleshooting (Espressif)",
+   "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/troubleshooting.html"
+  },
+  "ard8266": {
+   "title": "ESP8266 Arduino Core documentation: Boards",
+   "url": "https://arduino-esp8266.readthedocs.io/en/latest/boards.html"
+  },
+  "crash8266": {
+   "title": "ESP8266 Arduino Core documentation: My ESP crashes running some code. How to troubleshoot it?",
+   "url": "https://arduino-esp8266.readthedocs.io/en/latest/faq/a02-my-esp-crashes.html"
+  },
+  "nmsch": {
+   "title": "NodeMCU DEVKIT V1.0 schematic (NodeMCU team)",
+   "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/NODEMCU_DEVKIT_V1.0.PDF"
+  },
+  "nmread": {
+   "title": "NodeMCU DEVKIT V1.0, README (NodeMCU team)",
+   "url": "https://raw.githubusercontent.com/nodemcu/nodemcu-devkit-v1.0/master/README.md"
+  },
+  "nmv3sch": {
+   "title": "NodeMCU V3 CH340 schematic (copy at mischianti.org)",
+   "url": "https://mischianti.org/wp-content/uploads/2024/01/nodemcu-v3-ch340-schematics.pdf"
+  },
+  "nmguide": {
+   "title": "envistiamall.com: NodeMCU V3 user guide",
+   "url": "https://envistiamall.com/blogs/learn/nodemcu-v3-esp8266-wifi-iot-development-board-user-guide"
+  },
+  "nmard": {
+   "title": "Arduino core for the ESP8266: pins of the NodeMCU",
+   "url": "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/nodemcu/pins_arduino.h"
+  },
+  "nmet": {
+   "title": "etechnophiles.com: NodeMCU ESP8266 pinout, versions V2 and V3",
+   "url": "https://www.etechnophiles.com/nodemcu-esp8266-pinout-specs-board-layout"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "nodemcu.devkit.v2"
+   ],
+   "sources": [
+    {
+     "of": "nmsch",
+     "where": "p. 2-7"
+    },
+    {
+     "of": "nmread",
+     "where": "whole page"
+    },
+    {
+     "of": "nmard",
+     "where": "pin names, LEDs"
+    }
+   ],
+   "about": {
+    "tr": "Tasarımı açık olan yaygın ESP8266 kartı; V1.0 diye de anılır. ESP-12E modülü, USB-seri çevirici ve 3,3 V dönüştürücü taşır. Breadboard a iki yanda delik kalacak kadar dardır. Wi-Fi sensörü, röle ve MQTT denemeleri için kullanılır. Arduino, Lua veya MicroPython ile programlanır.",
+    "en": "A common ESP8266 board with an open design, also called V1.0. It carries an ESP-12E module, a USB-serial chip and a 3.3 V converter. It is narrow enough to leave holes free on both sides of a breadboard. Used for Wi-Fi sensors, relays and MQTT trials. Programmed with Arduino, Lua or MicroPython."
+   },
+   "terms": {
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V. Bağladığınız her parçanın 0 V u ile birleşmelidir.",
+      "en": "0 V. It must be joined with the 0 V of everything you connect."
+     },
+     "tip": {
+      "tr": "Ayrı kaynakla beslenen röle veya sensörün 0 V u buraya gelmezse sinyal okunmaz.",
+      "en": "If the 0 V of a separately fed relay or sensor does not come here, its signal is not read."
+     }
+    },
+    "EN": {
+     "role": "control",
+     "level": {
+      "tr": "3,3 V: 1 çalışır, 0 kapalı",
+      "en": "3.3 V: high runs, low is off"
+     },
+     "what": {
+      "tr": "Çipin çalışma izni: 1 iken çalışır, 0 a çekilince kapanır, bırakılınca yeniden başlar.",
+      "en": "Enable of the chip: it runs while high, is off while pulled low and restarts when released."
+     },
+     "tip": {
+      "tr": "Dışarıdan yalnız 0 V a çeken buton veya açık kollektör bağlayın; buraya 5 V vermeyin.",
+      "en": "Connect only a push-button or open collector to 0 V; never 5 V."
+     }
+    },
+    "RST": {
+     "role": "control",
+     "level": {
+      "tr": "3,3 V: 0 iken durur",
+      "en": "3.3 V: low stops it"
+     },
+     "what": {
+      "tr": "Yeniden başlatma: 0 V a çekilince çip durur, bırakılınca baştan başlar.",
+      "en": "Restart: while pulled to 0 V the chip stands still, released it starts again."
+     },
+     "tip": {
+      "tr": "Derin uykudan uyanmak için GPIO16 buraya bağlanır. Dışarıdan yalnız 0 V a çeken buton bağlayın, 5 V vermeyin.",
+      "en": "GPIO16 is wired here for waking from deep sleep. Connect only a push-button to 0 V, never 5 V."
+     }
+    },
+    "A0": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–3,2 V",
+      "en": "0–3.2 V"
+     },
+     "what": {
+      "tr": "Tek analog giriş, 10 bit. Karttaki bölücü (220 kΩ / 100 kΩ) çipin 1 V luk girişini büyütür.",
+      "en": "The only analog input, 10 bits. A divider on the board (220 kΩ / 100 kΩ) widens the 1 V input of the chip."
+     },
+     "tip": {
+      "tr": "Daha yüksek gerilim çipe zarar verir. 10 V veya 4–20 mA için ayrı bölücü veya direnç gerekir.",
+      "en": "More harms the chip. 10 V or 4–20 mA needs a divider or resistor of its own."
+     }
+    },
+    "3V3": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC",
+      "en": "3.3 V DC"
+     },
+     "what": {
+      "tr": "Karttaki dönüştürücünün 3,3 V çıkışı; üç uç da aynı hattır.",
+      "en": "3.3 V output of the converter on the board; all three pins are the same rail."
+     },
+     "tip": {
+      "tr": "Çip de buradan beslenir. Röle, servo ve LED şeridini ayrı besleyin, 0 V ları birleştirin.",
+      "en": "The chip runs from it too. Feed relays, servos and LED strips separately and join the 0 V lines."
+     }
+    },
+    "D0": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V lojik, en çok 12 mA",
+      "en": "3.3 V logic, 12 mA at most"
+     },
+     "what": {
+      "tr": "GPIO16: genel giriş/çıkış, karttaki mavi lamba ve derin uykudan uyandırma ucu. 0 iken lamba yanar.",
+      "en": "GPIO16: general input or output, the blue lamp on the board and the wake-up line for deep sleep. The lamp lights at low level."
+     },
+     "tip": {
+      "tr": "Derin uyku için bu ucu RST ye bağlayın; program yüklerken bağlantıyı çıkarın.",
+      "en": "For deep sleep wire this pin to RST; remove the wire while you load a program."
+     }
+    },
+    "RSV": {
+     "role": "unused",
+     "what": {
+      "tr": "Ayrılmış iki uç, boş bırakın. Şemaya göre A0 ın yanındaki, çipin analog girişine bölücüsüz gider.",
+      "en": "Two reserved pins, leave them open. In the circuit diagram the one beside A0 goes to the analog input of the chip without a divider."
+     },
+     "tip": {
+      "tr": "A0 ın yanındaki uca 1 V tan fazlası çipe zarar verir.",
+      "en": "More than 1 V on the one beside A0 harms the chip."
+     }
+    },
+    "Vin": {
+     "role": "supply",
+     "level": {
+      "tr": "5 V DC",
+      "en": "5 V DC"
+     },
+     "what": {
+      "tr": "Dönüştürücünün 5 V girişi. USB takılıyken bir diyot üzerinden 5 V a yakın gerilim verir, USB yokken kart buradan beslenir.",
+      "en": "5 V input of the converter. With USB it carries almost 5 V through a diode; without USB the board is fed here."
+     },
+     "tip": {
+      "tr": "24 V bağlanmaz. Dönüştürücü fazla gerilimi ısıya çevirir; 5 V kullanın. Diyot, buradan verilen gerilimi USB ye geçirmez.",
+      "en": "Never connect 24 V. The converter turns extra voltage into heat; use 5 V. The diode keeps what you feed here away from USB."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kartı besler ve CP2102 USB-seri çevirici üzerinden program yükler, seri ekranı taşır.",
+      "en": "Feeds the board and, through the CP2102 USB-serial chip, loads programs and carries the serial monitor."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "cable": {
+      "tr": "Veri taşıyan USB kablosu. Yalnız şarj kablosu kartı besler ama bilgisayar kartı görmez.",
+      "en": "USB cable that carries data. A cable for charging only feeds the board, but the computer does not see it."
+     },
+     "tips": [
+      {
+       "tr": "Port görünmüyorsa soketin yanındaki çipin adını okuyup onun sürücüsünü kurun; CP2102 ve CH340 farklı sürücü ister.",
+       "en": "If no port shows up read the name of the chip near the socket and install its driver; CP2102 and CH340 need different ones."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Elle yükleme modu: FLASH butonunu basılı tutun, RST butonuna basıp bırakın, sonra FLASH butonunu bırakın. RST tek başına kartı yeniden başlatır.",
+     "en": "Download mode by hand: hold FLASH, press and release RST, then release FLASH. RST alone restarts the board."
+    },
+    {
+     "tr": "D1 gibi adlar GPIO numarası değildir (D1 = GPIO5, D2 = GPIO4). Arduino IDE de kart olarak NodeMCU 1.0 seçin.",
+     "en": "Names such as D1 are not GPIO numbers (D1 = GPIO5, D2 = GPIO4). Choose NodeMCU 1.0 as the board in the Arduino IDE."
+    }
+   ],
+   "faults": [
+    {
+     "sign": "LED",
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Karttaki mavi lamba D0 (GPIO16), modülün üstündeki lamba D4 (GPIO2) pinindedir. Karttaki lamba pin 0 iken yanar. Yalnız beslemeyi gösteren lamba yoktur.",
+      "en": "The blue lamp on the board sits on D0 (GPIO16), the lamp on the module on D4 (GPIO2). The one on the board lights while the pin is low. There is no lamp for the supply only."
+     },
+     "remedy": {
+      "tr": "Kart tepkisizse 3V3 ucunda 3,3 V ölçün.",
+      "en": "If the board is dead measure 3.3 V at 3V3."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nodemcu.devkit.v3"
+   ],
+   "sources": [
+    {
+     "of": "nmv3sch",
+     "where": "whole sheet"
+    },
+    {
+     "of": "nmet",
+     "where": "NodeMCU versions; pinout"
+    },
+    {
+     "of": "nmguide",
+     "where": "whole page"
+    },
+    {
+     "of": "nmard",
+     "where": "pin names, LEDs"
+    }
+   ],
+   "about": {
+    "tr": "NodeMCU nun daha geniş kopyası; V3 adını satıcılar vermiştir. Çalışması V2 gibidir, farkı CH340 USB çevirici ve USB nin 5 V unu veren VU ucudur. Breadboard un tamamını kaplar. Wi-Fi sensörü, röle ve MQTT denemeleri için kullanılır. Arduino, Lua veya MicroPython ile programlanır.",
+    "en": "A wider copy of the NodeMCU; sellers gave it the name V3. It works like the V2 but has a CH340 USB chip and a pin VU that gives the 5 V of USB. It covers a breadboard completely. Used for Wi-Fi sensors, relays and MQTT trials. Programmed with Arduino, Lua or MicroPython."
+   },
+   "terms": {
+    "G": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V. Bağladığınız her parçanın 0 V u ile birleşmelidir.",
+      "en": "0 V. It must be joined with the 0 V of everything you connect."
+     },
+     "tip": {
+      "tr": "Ayrı kaynakla beslenen röle veya sensörün 0 V u buraya gelmezse sinyal okunmaz.",
+      "en": "If the 0 V of a separately fed relay or sensor does not come here, its signal is not read."
+     }
+    },
+    "EN": {
+     "role": "control",
+     "level": {
+      "tr": "3,3 V: 1 çalışır, 0 kapalı",
+      "en": "3.3 V: high runs, low is off"
+     },
+     "what": {
+      "tr": "Çipin çalışma izni: 1 iken çalışır, 0 a çekilince kapanır, bırakılınca yeniden başlar.",
+      "en": "Enable of the chip: it runs while high, is off while pulled low and restarts when released."
+     },
+     "tip": {
+      "tr": "Dışarıdan yalnız 0 V a çeken buton veya açık kollektör bağlayın; buraya 5 V vermeyin.",
+      "en": "Connect only a push-button or open collector to 0 V; never 5 V."
+     }
+    },
+    "RST": {
+     "role": "control",
+     "level": {
+      "tr": "3,3 V: 0 iken durur",
+      "en": "3.3 V: low stops it"
+     },
+     "what": {
+      "tr": "Yeniden başlatma: 0 V a çekilince çip durur, bırakılınca baştan başlar.",
+      "en": "Restart: while pulled to 0 V the chip stands still, released it starts again."
+     },
+     "tip": {
+      "tr": "Derin uykudan uyanmak için GPIO16 buraya bağlanır. Dışarıdan yalnız 0 V a çeken buton bağlayın, 5 V vermeyin.",
+      "en": "GPIO16 is wired here for waking from deep sleep. Connect only a push-button to 0 V, never 5 V."
+     }
+    },
+    "A0": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–3,2 V",
+      "en": "0–3.2 V"
+     },
+     "what": {
+      "tr": "Tek analog giriş, 10 bit. Karttaki bölücü (220 kΩ / 100 kΩ) çipin 1 V luk girişini büyütür.",
+      "en": "The only analog input, 10 bits. A divider on the board (220 kΩ / 100 kΩ) widens the 1 V input of the chip."
+     },
+     "tip": {
+      "tr": "Daha yüksek gerilim çipe zarar verir. 10 V veya 4–20 mA için ayrı bölücü veya direnç gerekir.",
+      "en": "More harms the chip. 10 V or 4–20 mA needs a divider or resistor of its own."
+     }
+    },
+    "3V": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC",
+      "en": "3.3 V DC"
+     },
+     "what": {
+      "tr": "Karttaki dönüştürücünün 3,3 V çıkışı; üç uç da aynı hattır.",
+      "en": "3.3 V output of the converter on the board; all three pins are the same rail."
+     },
+     "tip": {
+      "tr": "Çip de buradan beslenir. Röle, servo ve LED şeridini ayrı besleyin, 0 V ları birleştirin.",
+      "en": "The chip runs from it too. Feed relays, servos and LED strips separately and join the 0 V lines."
+     }
+    },
+    "VU": {
+     "role": "supply_out",
+     "level": {
+      "tr": "5 V DC",
+      "en": "5 V DC"
+     },
+     "what": {
+      "tr": "USB nin 5 V u, doğrudan soketten gelir. Yalnız USB takılıyken gerilim vardır.",
+      "en": "The 5 V of USB straight from the socket. It carries voltage only while USB is plugged in."
+     },
+     "tip": {
+      "tr": "Buraya dışarıdan gerilim vermeyin, bilgisayarın portuna gider. Akım USB portunun verebildiği kadardır.",
+      "en": "Do not feed anything in, it goes to the port of the computer. The current is what the USB port can give."
+     }
+    },
+    "VIN": {
+     "role": "supply_in",
+     "level": {
+      "tr": "5 V DC",
+      "en": "5 V DC"
+     },
+     "what": {
+      "tr": "5 V besleme girişi; USB takılı değilken kart buradan çalışır.",
+      "en": "5 V supply input; the board runs from it when USB is not connected."
+     },
+     "tip": {
+      "tr": "Belgeler üst sınırda çelişir; 5 V kullanın, 12 V veya 24 V bağlamayın. USB takılıyken buradan besleme vermeyin: şema, bu ucun USB den bir diyotla ayrıldığını açık göstermez.",
+      "en": "The documents disagree on the upper limit; use 5 V and never connect 12 V or 24 V. Do not feed it while USB is plugged in: the circuit diagram does not show clearly that a diode separates this pin from USB."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "front",
+     "at": {
+      "part": "usb_micro",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kartı besler ve CH340 USB-seri çevirici üzerinden program yükler, seri ekranı taşır.",
+      "en": "Feeds the board and, through the CH340 USB-serial chip, loads programs and carries the serial monitor."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "cable": {
+      "tr": "Veri taşıyan USB kablosu. Yalnız şarj kablosu kartı besler ama bilgisayar kartı görmez.",
+      "en": "USB cable that carries data. A cable for charging only feeds the board, but the computer does not see it."
+     },
+     "tips": [
+      {
+       "tr": "Port görünmüyorsa soketin yanındaki çipin adını okuyup onun sürücüsünü kurun; CP2102 ve CH340 farklı sürücü ister.",
+       "en": "If no port shows up read the name of the chip near the socket and install its driver; CP2102 and CH340 need different ones."
+      }
+     ]
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Elle yükleme modu: FLASH butonunu basılı tutun, RST butonuna basıp bırakın, sonra FLASH butonunu bırakın. RST tek başına kartı yeniden başlatır.",
+     "en": "Download mode by hand: hold FLASH, press and release RST, then release FLASH. RST alone restarts the board."
+    },
+    {
+     "tr": "D1 gibi adlar GPIO numarası değildir (D1 = GPIO5, D2 = GPIO4). Arduino IDE de kart olarak NodeMCU 1.0 seçin.",
+     "en": "Names such as D1 are not GPIO numbers (D1 = GPIO5, D2 = GPIO4). Choose NodeMCU 1.0 as the board in the Arduino IDE."
+    },
+    {
+     "tr": "Birçok üretici yapar, bacak sırası ve parçalar değişebilir; bağlamadan önce kart üstündeki yazıyla karşılaştırın.",
+     "en": "Many makers build it, pin order and parts can differ; compare with the print on the board before wiring."
+    }
+   ],
+   "faults": [
+    {
+     "sign": "LED",
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Modülün üstündeki lamba D4 (GPIO2) pinindedir ve pin 0 iken yanar. Açılışta kısa titremesi normaldir.",
+      "en": "The lamp on the module sits on D4 (GPIO2) and lights while the pin is low. A short flicker at start is normal."
+     },
+     "remedy": {
+      "tr": "Sönük olması arıza demek değildir; 3V ucunda 3,3 V ölçün.",
+      "en": "Dark does not mean a fault; measure 3.3 V at 3V."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nodemcu.devkit.v2",
+    "nodemcu.devkit.v3"
+   ],
+   "sources": [
+    {
+     "of": "e8266",
+     "where": "p. 10-11 (pins), p. 18 (GPIO), p. 22 (ADC)"
+    },
+    {
+     "of": "e8266",
+     "where": "Table 5-1, p. 24; p. 25"
+    },
+    {
+     "of": "ard8266",
+     "where": "Minimal Hardware Setup; Boot Messages and Modes"
+    }
+   ],
+   "terms": {
+    "GPIO0": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA. Açılışta 1 olmalı",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most. Must be high at start"
+     },
+     "what": {
+      "tr": "Açılışta 1 ise program başlar, 0 ise yükleme modu açılır.",
+      "en": "High at start: the program runs. Low: download mode."
+     },
+     "tip": {
+      "tr": "Açılışta 0 V a çeken röle modülü, sensör veya anahtar bağlamayın; kart programa geçmez.",
+      "en": "Do not connect a relay module, sensor or switch that pulls it to 0 V at start; the board does not reach its program."
+     }
+    },
+    "GPIO2": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA. Açılışta 1 olmalı",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most. Must be high at start"
+     },
+     "what": {
+      "tr": "Açılışta 1 olmalı, yoksa çip hiçbir modda düzgün açılmaz. Sonra normal pin olur.",
+      "en": "Must be high at start, or the chip does not start properly in any mode. Afterwards it is a normal pin."
+     },
+     "tip": {
+      "tr": "Buraya bağlı LED veya sensör pini açılışta 0 V a çekmemeli.",
+      "en": "An LED or sensor here must not pull the pin to 0 V at start."
+     }
+    },
+    "GPIO15": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA. Açılışta 0 olmalı",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most. Must be low at start"
+     },
+     "what": {
+      "tr": "Açılışta 0 olmalı; 1 okunursa çip SD kart modunu dener ve program başlamaz.",
+      "en": "Must be low at start; if it is read as high the chip tries SD card mode and the program does not run."
+     },
+     "tip": {
+      "tr": "Yukarı çekme direnci takmayın. Buton yerine çıkış için kullanın.",
+      "en": "Do not add a pull-up. Use it as an output rather than for a push-button."
+     }
+    },
+    "GPIO16": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most"
+     },
+     "what": {
+      "tr": "Derin uykudan uyandırma ucu: RST ucuna bağlanırsa çip süre dolunca kendini uyandırır.",
+      "en": "Wake-up line for deep sleep: wired to RST the chip wakes itself when the time is over."
+     },
+     "tip": {
+      "tr": "İçinde yukarı çekme direnci yoktur, yalnız aşağı çekme vardır. RST ye bağlıyken program yüklemek zorlaşabilir.",
+      "en": "It has no pull-up inside, only a pull-down. While it is wired to RST, loading a program can be difficult."
+     }
+    },
+    "GPIO1": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most"
+     },
+     "what": {
+      "tr": "Seri hat gönderme ucu (TX): açılış mesajları ve program yükleme buradan geçer. Açılışta 0 V a çekilmemeli.",
+      "en": "Transmit line of the serial port (TX): start messages and program loading use it. It must not be pulled to 0 V at start."
+     },
+     "tip": {
+      "tr": "Karşı cihazın RX ucuna gider; seviye 3,3 V olmalıdır.",
+      "en": "Goes to RX of the other device; the level must be 3.3 V."
+     }
+    },
+    "GPIO3": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most"
+     },
+     "what": {
+      "tr": "Seri hat alma ucu (RX): program buradan yüklenir.",
+      "en": "Receive line of the serial port (RX): programs are loaded over it."
+     },
+     "tip": {
+      "tr": "Yükleme sırasında buraya bağlı cihazı ayırın.",
+      "en": "Disconnect what is wired here while you load a program."
+     }
+    },
+    "GPIO6": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO7": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO8": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO9": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO10": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO11": {
+     "role": "unused",
+     "what": {
+      "tr": "Flaş belleğin hattı. Boş bırakın.",
+      "en": "Line of the flash memory. Leave it open."
+     },
+     "tip": {
+      "tr": "Buraya bir şey bağlanırsa program okunamaz ve kart açılmaz.",
+      "en": "Anything connected here stops the program from being read and the board does not start."
+     }
+    },
+    "GPIO*": {
+     "role": "signal",
+     "level": {
+      "tr": "3,3 V: 0 en çok 0,82 V, 1 en az 2,48 V; en çok 12 mA",
+      "en": "3.3 V: 0 up to 0.82 V, 1 from 2.48 V; 12 mA at most"
+     },
+     "what": {
+      "tr": "Genel giriş/çıkış; yönünü ve işini program seçer.",
+      "en": "General input or output; the program chooses its direction and use."
+     },
+     "tip": {
+      "tr": "Pine 3,6 V tan fazlası gelmemeli. 5 V veya 24 V sinyal için araya seviye çevirici, optokuplör ya da röle koyun.",
+      "en": "No more than 3.6 V may reach the pin. For a 5 V or 24 V signal put a level converter, an optocoupler or a relay in between."
+     }
+    }
+   },
+   "values": {
+    "input": {
+     "tr": "3,3 V lojik: 0 en çok 0,25 × VIO, 1 en az 0,75 × VIO (3,3 V ta 0,82 V ve 2,48 V); en çok 3,6 V",
+     "en": "3.3 V logic: 0 up to 0.25 × VIO, 1 from 0.75 × VIO (0.82 V and 2.48 V at 3.3 V); never above 3.6 V"
+    },
+    "output": {
+     "tr": "Pin başına en çok 12 mA. Röle, motor ve parlak LED için transistör veya sürücü kullanın.",
+     "en": "12 mA per pin at most. Use a transistor or driver for relays, motors and bright LEDs."
+    },
+    "analog_input": {
+     "tr": "Tek analog giriş, 10 bit. Çipin kendi ucunda sınır 0–1,0 V.",
+     "en": "One analog input, 10 bits. At the pin of the chip itself the limit is 0–1.0 V."
+    },
+    "current": {
+     "tr": "Yalnız çip: Wi-Fi gönderirken 120–170 mA, alırken 50–56 mA, tipik. Karttaki diğer parçalar hariç.",
+     "en": "Chip alone: sending Wi-Fi 120–170 mA, receiving 50–56 mA, typical. Other parts of the board come on top."
+    }
+   }
+  },
+  {
+   "models": [
+    "nodemcu.devkit.v2",
+    "nodemcu.devkit.v3"
+   ],
+   "sources": [
+    {
+     "of": "boot_8266",
+     "where": "Boot Log"
+    },
+    {
+     "of": "ard8266",
+     "where": "Boot Messages and Modes"
+    }
+   ],
+   "faults": [
+    {
+     "sign": "boot mode:(1,x)",
+     "meaning": {
+      "tr": "Kart yükleme modunda açıldı ve program bekliyor. GPIO0 açılışta 0 okundu.",
+      "en": "The board started in download mode and waits for a program. GPIO0 was read as low at start."
+     },
+     "remedy": {
+      "tr": "GPIO0 a bağlı buton, röle modülü veya sensörü ayırın ve kartı yeniden başlatın. Normal açılışta (3,x) yazar.",
+      "en": "Disconnect the button, relay module or sensor on GPIO0 and restart the board. A normal start shows (3,x)."
+     }
+    },
+    {
+     "sign": "boot mode:(4,x) … (7,x)",
+     "meaning": {
+      "tr": "Kart SD kart modunda açıldı; program çalışmaz. GPIO15 açılışta 1 okundu.",
+      "en": "The board started in SD card mode; the program does not run. GPIO15 was read as high at start."
+     },
+     "remedy": {
+      "tr": "GPIO15 i 0 V a çeken direnci kontrol edin ve bu pine bağlı devreyi ayırın.",
+      "en": "Check the resistor that pulls GPIO15 to 0 V and disconnect what is wired to this pin."
+     }
+    },
+    {
+     "sign": "rst cause:4",
+     "meaning": {
+      "tr": "Donanım bekçi zamanlayıcısı kartı yeniden başlattı: program takıldı veya besleme bozuk.",
+      "en": "The hardware watchdog restarted the board: the program hung or the supply is bad."
+     },
+     "remedy": {
+      "tr": "Son eklenen döngüleri kontrol edin, sonra beslemeyi ölçün. rst cause:1 normal açılış, 2 ise RST ucuyla yeniden başlatmadır.",
+      "en": "Check the loops added last, then measure the supply. rst cause:1 is a normal start, 2 a restart through the RST pin."
+     }
+    },
+    {
+     "sign": "Soft WDT reset",
+     "meaning": {
+      "tr": "Program uzun süre ara vermeden çalıştı; Wi-Fi işleri sıra bulamadı ve kart yeniden başladı.",
+      "en": "The program ran too long without a pause; the Wi-Fi part got no turn and the board restarted."
+     },
+     "remedy": {
+      "tr": "Uzun döngülerin içine delay() veya yield() koyun.",
+      "en": "Put delay() or yield() inside long loops."
+     },
+     "sources": [
+      {
+       "of": "crash8266",
+       "where": "Watchdog; Exception Decoder"
+      }
+     ]
+    },
+    {
+     "sign": "Exception (…)",
+     "meaning": {
+      "tr": "Program çöktü; parantezdeki sayı nedenini verir. Çoğu zaman yanlış bellek adresi veya dolan yığın (4 KB) yüzündendir.",
+      "en": "The program crashed; the number in brackets gives the reason. Mostly a wrong memory address or a full stack (4 KB)."
+     },
+     "remedy": {
+      "tr": "Önce beslemeyi eleyin, sonra altındaki yığın dökümünü Exception Decoder ile okuyun.",
+      "en": "Rule out the supply first, then read the stack dump below it with the Exception Decoder."
+     },
+     "sources": [
+      {
+       "of": "crash8266",
+       "where": "What to do when crashed; Exception Decoder"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Açılışta anlamsız karakterler",
+      "en": "Odd characters at start"
+     },
+     "meaning": {
+      "tr": "Açılışta bir anlık anlamsız karakterler: çip açılış mesajlarını 74880 baud ile yazar, seri ekran başka hızdadır. Arıza değildir.",
+      "en": "A burst of odd characters at start: the chip writes its start messages at 74880 baud and the monitor uses another speed. Not a fault."
+     },
+     "remedy": {
+      "tr": "Mesajı okumak için seri ekranı 74880 yapın.",
+      "en": "Set the monitor to 74880 to read the message."
+     }
+    },
+    {
+     "sign": "Failed to connect to ESP8266",
+     "meaning": {
+      "tr": "Yükleme programı karttan yanıt almadı: yanlış port, yalnız şarj kablosu, eksik sürücü veya kart yükleme modunda değil.",
+      "en": "The loading tool got no answer from the board: wrong port, a cable for charging only, a missing driver, or the board is not in download mode."
+     },
+     "remedy": {
+      "tr": "Veri taşıyan bir kabloyla doğru portu seçin. Olmazsa elle geçin: FLASH butonunu basılı tutun, RST butonuna basıp bırakın, sonra FLASH butonunu bırakın.",
+      "en": "Take a cable that carries data and choose the right port. If that fails, do it by hand: Hold FLASH, press and release RST, then release FLASH."
+     },
+     "sources": [
+      {
+       "of": "trouble",
+       "where": "Bootloader Won’t Respond; Specific Errors"
+      }
+     ]
+    },
+    {
+     "sign": "Invalid head of packet (0x…)",
+     "meaning": {
+      "tr": "Yükleme sırasında seri hatta bozuk veri geldi: gürültü, zayıf besleme veya hatta karışan başka cihaz.",
+      "en": "Damaged data arrived while loading: interference, a weak supply, or another device on the same line."
+     },
+     "remedy": {
+      "tr": "Kısa kablo ve düşük hız (115200) deneyin, RX ve TX e bağlı modülleri ayırın.",
+      "en": "Try a short cable and a lower speed (115200) and disconnect modules on RX and TX."
+     },
+     "sources": [
+      {
+       "of": "trouble",
+       "where": "Bootloader Won’t Respond; Specific Errors"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "nodemcu.devkit.v2"
+   ],
+   "sources": [
+    {
+     "of": "nmsch",
+     "where": "p. 4, 7"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC mikro USB den veya Vin ucundan",
+     "en": "5 V DC over micro USB or at Vin"
+    },
+    "sensor_supply": {
+     "tr": "3,3 V dönüştürücü en çok 800 mA verir; çip de bundan beslenir. Sürekli kullanımda ısınır, payı küçük tutun.",
+     "en": "The 3.3 V converter gives 800 mA at most and the chip runs from it too. It gets warm in steady use, keep your share small."
+    },
+    "analog_input": {
+     "tr": "Tek kanal, 10 bit, 0–3,2 V (kart üstündeki bölücü ile)",
+     "en": "One channel, 10 bits, 0–3.2 V (with the divider on the board)"
+    }
+   }
+  },
+  {
+   "models": [
+    "nodemcu.devkit.v3"
+   ],
+   "sources": [
+    {
+     "of": "nmv3sch",
+     "where": "whole sheet"
+    },
+    {
+     "of": "nmet",
+     "where": "specifications"
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC mikro USB den veya VIN ucundan; ikisini aynı anda kullanmayın",
+     "en": "5 V DC over micro USB or at VIN; do not use both at the same time"
+    },
+    "analog_input": {
+     "tr": "Tek kanal, 10 bit, 0–3,2 V (kart üstündeki bölücü ile)",
+     "en": "One channel, 10 bits, 0–3.2 V (with the divider on the board)"
+    }
+   }
+  }
+ ]
+}

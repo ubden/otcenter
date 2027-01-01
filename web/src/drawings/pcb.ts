@@ -409,11 +409,11 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
       ),
     is: 'card',
   },
-  ribbon: { draw: ribbon },
-  ribbon_upright: { draw: ribbonUpright },
-  plug: { draw: plug },
+  ribbon: { draw: ribbon, is: 'connector' },
+  ribbon_upright: { draw: ribbonUpright, is: 'connector' },
+  plug: { draw: plug, is: 'connector' },
   terminal: { draw: terminal, is: 'terminals' },
-  header: { draw: header },
+  header: { draw: header, is: 'connector' },
   small: { draw: small },
   /** Bare solder pads, such as those for a longer module. */
   pads: {
@@ -449,6 +449,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
           box(w * 0.14, h * 0.78, w * 0.72, h * 0.22, { fill: p.c ?? '#2C3236', r: 0.4, ...edge }) +
           box(w * 0.2, h * 0.12, w * 0.6, h * 0.5, { fill: '#2C3236', r: 0.3 }),
       ),
+    is: 'connector',
   },
   /** Video socket of the first boards: coloured body, metal barrel out of the edge. */
   rca: {
@@ -461,6 +462,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
           can(w * 0.1, h * 0.53, w * 0.8, h * 0.47, 0.6) +
           each(3, (i) => line(w * (0.3 + i * 0.2), h * 0.56, w * (0.3 + i * 0.2), h * 0.98, '#8B949A', 0.18)),
       ),
+    is: 'connector',
   },
   /** Plated holes without a fitted header, 2.54 mm apart; the first one is square. `side` left or right counts from there. */
   holes: {
@@ -477,6 +479,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
         )
       })
     },
+    is: 'connector',
   },
   /** Round supply socket. */
   barrel: {
@@ -488,6 +491,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
           box(w * 0.06, 0, w * 0.88, h * 0.76, { fill: BLACK, r: w * 0.18, ...edge }) +
           box(w * 0.2, h * 0.08, w * 0.2, h * 0.6, { fill: '#FFFFFF', opacity: 0.1, r: 0.5 }),
       ),
+    is: 'connector',
   },
   /** Tiny round antenna socket. */
   coax: {
@@ -495,6 +499,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
       box(0, 0, w, h, { fill: '#E7E3D6', r: 0.2, ...edge }) +
       disc(w / 2, h / 2, Math.min(w, h) * 0.4, { fill: GOLD, ...edge }) +
       disc(w / 2, h / 2, Math.min(w, h) * 0.14, { fill: '#7A6430' }),
+    is: 'connector',
   },
   /** Threaded antenna socket. */
   sma: {
@@ -506,6 +511,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
           box(w * 0.12, h * 0.3, w * 0.76, h * 0.7, { fill: '#CFA94F', r: 0.4, ...edge }) +
           each(6, (i) => line(w * 0.12, h * (0.38 + i * 0.1), w * 0.88, h * (0.38 + i * 0.1), '#7A6430', 0.2)),
       ),
+    is: 'connector',
   },
   dsub: {
     draw: (_, __, p) =>
@@ -524,6 +530,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
       (w > h
         ? box(w * 0.03, h * 0.38, w * 0.94, h * 0.24, { fill: '#050607' })
         : box(w * 0.38, h * 0.03, w * 0.24, h * 0.94, { fill: '#050607' })),
+    is: 'connector',
   },
   module: { draw: module },
   shield: {
@@ -586,6 +593,7 @@ const PARTS: Record<string, { draw: Draw; is?: PartKind }> = {
       box(0, 0, w, h, { fill: BLACK, r: 0.6, ...edge }) +
       disc(w / 2, h / 2, Math.min(w, h) * 0.46, { fill: '#C9CFD3', ...edge }) +
       label(w / 2, h / 2 + 1.4, '+', { size: 4, anchor: 'middle', color: '#7D868C' }),
+    is: 'battery',
   },
   /** Antenna cut into the copper of the board: a field of a lighter colour that gets narrow toward `side`. */
   delta: {

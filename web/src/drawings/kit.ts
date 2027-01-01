@@ -61,6 +61,9 @@ export type PartKind =
   | 'pin'
   | 'hdmi'
   | 'button'
+  | 'switch'
+  | 'battery'
+  | 'connector'
 
 /** The inputs and outputs of a controller that are on, by their place in its own order. */
 export interface Terminals {
@@ -88,14 +91,20 @@ export const terminalLit = (io?: Terminal) => !!io && !!live?.[io[0]].has(io[1])
 export const terminalLamp = (io: Terminal, art: string) => (live ? part('lamp', art, '', terminalLit(io), io) : art)
 
 let marked = false
+let counted = false
 
-/** Lets `draw` name the parts of its drawing. Drawings used as images go without, to stay small. */
-export function withParts(draw: () => string): string {
+/**
+ * Lets `draw` name the parts of its drawing, and on request each contact in them. Drawings used as
+ * images go without, to stay small.
+ */
+export function withParts(draw: () => string, contacts = false): string {
   marked = true
+  counted = contacts
   try {
     return draw()
   } finally {
     marked = false
+    counted = false
   }
 }
 
@@ -103,6 +112,21 @@ export const part = (kind: PartKind, art: string, name = '', lit?: boolean, io?:
   marked
     ? `<g data-part="${kind}"${name ? ` data-name="${esc(name)}"` : ''}${lit === undefined ? '' : ` data-lit="${Number(lit)}"`}${live && io ? ` data-io="${io.join('-')}"` : ''}>${art}</g>`
     : art
+
+/** One contact of a socket or a terminal row, counted in the order it is drawn. */
+export const contact = (i: number, art: string) => (counted ? `<g data-contact="${i}">${art}</g>` : art)
+
+/** A contact in two layers: the hollows in the plastic, and what lies in them. */
+export type Layers = [hollow: string, inside: string]
+
+/**
+ * Contacts of a terminal strip or a plug, by the titles of their pins. One that `technical` explains as a
+ * whole has a `name`: what lies in its hollows is one block, and the hollows are the pins of the library.
+ * The page opens the smallest thing under the pointer, so every inside is a little smaller than its hollows together.
+ */
+export const contacts = (titles: (string | undefined)[], art: Layers[], name = '') =>
+  art.map(([hollow, inside], i) => part('pin', name ? hollow : hollow + inside, titles[i])).join('') +
+  (name ? part('terminals', art.map(([, inside], i) => contact(i, inside)).join(''), name) : '')
 
 const paint = ({ fill = 'none', stroke, sw = 0.4, opacity }: Style) =>
   `fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${n(sw)}"` : ''}${opacity === undefined ? '' : ` opacity="${opacity}"`}`
@@ -259,23 +283,29 @@ export function rj45(
   const { w = 14, h = 12, link = false, flip = false, shell = '#B9C0C5' } = s
   const tab = w * 0.34
   const hole = h * 0.72
-  const art =
+  const socket =
     box(0, 0, w, h, { fill: shell, r: 0.6, stroke: '#000000', sw: 0.25 }) +
     path(
       `M${n(w * 0.14)} ${n(h * 0.1)}H${n(w * 0.86)}V${n(hole)}H${n(w / 2 + tab / 2)}V${n(h * 0.9)}H${n(w / 2 - tab / 2)}V${n(hole)}H${n(w * 0.14)}Z`,
       { fill: '#0C0F11' },
     ) +
-    each(8, (i) => box(w * 0.22 + i * ((w * 0.56) / 7.4), h * 0.1, w * 0.035, h * 0.2, { fill: '#C9A24A' })) +
-    box(w * 0.03, h * 0.78, w * 0.16, h * 0.14, { fill: link ? LED.green : '#59636A' }) +
-    box(w * 0.81, h * 0.78, w * 0.16, h * 0.14, { fill: link ? LED.yellow : '#59636A' })
-  return part(
-    'ethernet',
-    flip ? `<g transform="translate(${n(x)} ${n(y + h)}) scale(1 -1)">${art}</g>` : group(x, y, art),
-  )
+    each(8, (i) => contact(i, box(w * 0.22 + i * ((w * 0.56) / 7.4), h * 0.1, w * 0.035, h * 0.2, { fill: '#C9A24A' })))
+  // The socket is turned, not mirrored: with the latch on top, contact 1 is on the other side.
+  const turned = flip ? `<g transform="translate(${n(w)} ${n(h)}) rotate(180)">${socket}</g>` : socket
+  const lampY = h * (flip ? 0.08 : 0.78)
+  const lamps =
+    box(w * 0.03, lampY, w * 0.16, h * 0.14, { fill: link ? LED.green : '#59636A' }) +
+    box(w * 0.81, lampY, w * 0.16, h * 0.14, { fill: link ? LED.yellow : '#59636A' })
+  return part('ethernet', group(x, y, turned + lamps))
 }
 
 /** D-sub socket seen from the front; `pins` is 9, 15 or 25. Length 31 mm for 9 pins. */
-export function dsub(x: number, y: number, pins = 9, s: { vertical?: boolean; length?: number; male?: boolean } = {}) {
+export function dsub(
+  x: number,
+  y: number,
+  pins = 9,
+  s: { vertical?: boolean | 'left'; length?: number; male?: boolean } = {},
+) {
   const natural = pins === 9 ? 31 : pins === 15 ? 39 : 53
   const L = s.length ?? natural
   const k = L / natural
@@ -283,9 +313,13 @@ export function dsub(x: number, y: number, pins = 9, s: { vertical?: boolean; le
   const inner = L - 14 * k
   const x0 = (L - inner) / 2
   const top = Math.ceil(pins / 2)
-  const row = (count: number, cy: number) =>
+  // Pin 1 is on the upper right of a socket and on the upper left of a plug.
+  const row = (count: number, cy: number, before: number) =>
     each(count, (i) =>
-      disc(L / 2 + (i - (count - 1) / 2) * 2.75 * k, cy, 0.62 * k, { fill: s.male ? '#D9C27A' : '#07090A' }),
+      contact(
+        before + (s.male ? i : count - 1 - i),
+        disc(L / 2 + (i - (count - 1) / 2) * 2.75 * k, cy, 0.62 * k, { fill: s.male ? '#D9C27A' : '#07090A' }),
+      ),
     )
   const art =
     box(0, 0, L, H, { fill: '#AEB6BB', r: 0.8 * k, stroke: '#000000', sw: 0.25 }) +
@@ -294,9 +328,10 @@ export function dsub(x: number, y: number, pins = 9, s: { vertical?: boolean; le
       stroke: '#7E878D',
       sw: 0.5 * k,
     }) +
-    row(top, H / 2 - 1.4 * k) +
-    row(pins - top, H / 2 + 1.4 * k) +
+    row(top, H / 2 - 1.4 * k, 0) +
+    row(pins - top, H / 2 + 1.4 * k, top) +
     each(2, (i) => disc(i ? L - 3.3 * k : 3.3 * k, H / 2, 1.7 * k, { fill: '#8C959B', stroke: '#000000', sw: 0.2 }))
+  if (s.vertical === 'left') return part('serial', group(x, y + L, art, -90))
   return part('serial', s.vertical ? group(x + H, y, art, 90) : group(x, y, art))
 }
 
@@ -336,6 +371,8 @@ export interface TerminalStyle {
   nameColor?: string
   /** Text above (default) or below the row. */
   nameSide?: 'top' | 'bottom'
+  /** Long names are written smaller, so that they do not run into each other. */
+  fitNames?: boolean
 }
 
 /** A horizontal terminal row; use `group` with a rotation for a vertical one. */
@@ -348,6 +385,7 @@ export function terminals(x: number, y: number, count: number, s: TerminalStyle 
     names,
     nameColor = '#20262B',
     nameSide = 'top',
+    fitNames = false,
   } = s
   const w = count * pitch
   const hole = Math.min(pitch, height) * 0.36
@@ -388,10 +426,10 @@ export function terminals(x: number, y: number, count: number, s: TerminalStyle 
         const cx = x + (i + 0.5) * pitch
         const text = names?.[i] ?? ''
         return (
-          one(cx) +
+          contact(i, one(cx)) +
           (i ? line(x + i * pitch, y + 0.6, x + i * pitch, y + height - 0.6, '#000000', 0.2, 0.35) : '') +
           label(cx, nameSide === 'top' ? y - 0.9 : y + height + 2.1, text, {
-            size: Math.min(1.9, pitch * 0.45),
+            size: Math.min(1.9, pitch * 0.45, fitNames ? (pitch * 0.94) / (Math.max(1, text.length) * 0.6) : 9),
             anchor: 'middle',
             color: nameColor,
           })
@@ -401,20 +439,26 @@ export function terminals(x: number, y: number, count: number, s: TerminalStyle 
 }
 
 /** Rotary switch with its pointer; `turn` is in degrees from 12 o'clock. */
-export const dial = (cx: number, cy: number, r: number, turn = 0, fill = '#D9DDE0') =>
+export const dial = (...where: Parameters<typeof knob>) => part('switch', knob(...where))
+
+/** The same without being a part of its own, for several that one reads about together. */
+export const knob = (cx: number, cy: number, r: number, turn = 0, fill = '#D9DDE0') =>
   disc(cx, cy, r, { fill: '#1B2024' }) +
   disc(cx, cy, r * 0.86, { fill, stroke: '#000000', sw: 0.2 }) +
   group(cx, cy, box(-r * 0.12, -r * 0.8, r * 0.24, r * 1.6, { fill: '#2B3237', r: 0.15 }), turn)
 
 /** Slide switch; `at` from 0 (left or top) to 1. */
-export const slider = (x: number, y: number, w: number, h: number, at = 0) => {
+export const slider = (...where: Parameters<typeof slide>) => part('switch', slide(...where))
+
+/** The same without being a part of its own. */
+export const slide = (x: number, y: number, w: number, h: number, at = 0) => {
   const across = w >= h
-  const knob = across ? w * 0.42 : h * 0.42
+  const grip = across ? w * 0.42 : h * 0.42
   return (
     box(x, y, w, h, { fill: '#0E1214', r: 0.4, stroke: '#8A939A', sw: 0.25 }) +
     (across
-      ? box(x + at * (w - knob), y + 0.3, knob, h - 0.6, { fill: '#E3E6E8', r: 0.3 })
-      : box(x + 0.3, y + at * (h - knob), w - 0.6, knob, { fill: '#E3E6E8', r: 0.3 }))
+      ? box(x + at * (w - grip), y + 0.3, grip, h - 0.6, { fill: '#E3E6E8', r: 0.3 })
+      : box(x + 0.3, y + at * (h - grip), w - 0.6, grip, { fill: '#E3E6E8', r: 0.3 }))
   )
 }
 

@@ -6,11 +6,13 @@ import type { Pin } from '../api/types.ts'
 import {
   box,
   button,
+  contacts,
   cover,
   disc,
   each,
   group,
   housing,
+  type Layers,
   label,
   lcd,
   led,
@@ -32,13 +34,15 @@ const n = (v: number) => String(Math.round(v * 100) / 100)
 
 /** Contacts of a row of the model. */
 const rowOf = (s: Scene, id: string): Pin[] => s.model.pins.find((r) => r.id === id)?.pins ?? []
-const contact = (p: Pin | undefined, art: string) => part('pin', art, p ? pinTitle(p) : '')
+const nameOf = (p: Pin | undefined) => (p ? pinTitle(p) : '')
+const contact = (p: Pin | undefined, art: string) => part('pin', art, nameOf(p))
 
-/** Slotted screw of a terminal. */
-const slotted = (cx: number, cy: number, r: number, turn = -35) =>
-  disc(cx, cy, r + 0.3, { fill: '#000000', opacity: 0.5 }) +
+/** Slotted screw of a terminal, in its seat. */
+const seat = (cx: number, cy: number, r: number) => disc(cx, cy, r + 0.3, { fill: '#000000', opacity: 0.5 })
+const head = (cx: number, cy: number, r: number, turn: number) =>
   disc(cx, cy, r, { fill: '#A9B1B6', stroke: '#000000', sw: 0.15 }) +
   group(cx, cy, box(-r * 0.85, -r * 0.14, r * 1.7, r * 0.28, { fill: '#39424A' }), turn)
+const slotted = (cx: number, cy: number, r: number, turn = -35) => seat(cx, cy, r) + head(cx, cy, r, turn)
 
 /** Metal shell of a USB-C socket from above, its mouth at the lower edge or, `right`, at the right one. */
 const usbShell = (x: number, y: number, w: number, h: number, right = false) =>
@@ -195,7 +199,7 @@ const core: Template = (s) => {
       disc(cx, cy, 1.9, { fill: '#33363A' }) +
       disc(cx, cy, 1.5, { fill: '#D9DDE0', stroke: '#0B0F12', sw: 0.15 })
     return (
-      box(0.8, top + 1.4, 54, 54, { fill: '#000000', r: 5, opacity: 0.18 }) +
+      box(0.8, top + 1.4, 54, 54, { fill: 'black', r: 5, opacity: 0.18 }) +
       // Base for the rail: a handle and four ears to screw it to a wall.
       path(`M19 ${top + 0.5}L21 3.5H33L35 ${top + 0.5}Z`, { fill: '#3C3F42', stroke: '#0B0F12', sw: 0.25 }) +
       box(24, 4.4, 6, 1, { fill: '#000000', r: 0.4, opacity: 0.4 }) +
@@ -263,7 +267,7 @@ const tab: Template = (s) => {
   s.shadow.r = 3
   const h = s.h
   return (
-    part('button', box(-0.6, 12, 1.2, 9, { fill: '#C9CDD0', r: 0.4, stroke: '#000000', sw: 0.15 }), 'Power') +
+    part('button', box(-0.6, 7.9, 1.2, 8, { fill: '#C9CDD0', r: 0.4, stroke: '#000000', sw: 0.15 }), 'Power') +
     rounded(0, 0, s.w, h, '#ECEDEE', 3) +
     box(1.2, 1.2, s.w - 2.4, h - 2.4, { fill: '#0B0E10', r: 2.2 }) +
     box(1.6, 1.6, s.w - 3.2, h - 3.2, { stroke: '#FFFFFF', sw: 0.2, r: 1.9, opacity: 0.12 }) +
@@ -273,11 +277,15 @@ const tab: Template = (s) => {
     disc(123.3, 40, 0.8, { fill: '#1C3350' }) +
     disc(122.9, 39.6, 0.3, { fill: '#FFFFFF', opacity: 0.7 }) +
     [23.5, 57.5].map((x) => disc(x, 3.5, 0.45, { fill: '#3A4247' })).join('') +
-    rim('usb_a', -0.3, 25, 1, 13.5, METAL) +
-    rim('usb_c', -0.3, 42, 1, 9, METAL) +
-    rim('', -0.3, 54.5, 0.9, 6, '#1B1E21') +
-    rim('', -0.4, 64, 1.1, 10.4, '#C8262D') +
-    rim('card', 44, -0.3, 13, 0.9, '#1B2023', 'microSD')
+    rim('usb_a', -0.3, 18.6, 1, 12.7, METAL) +
+    rim('usb_c', -0.3, 35.9, 1, 8.5, METAL) +
+    rim('', -0.3, 50.2, 0.9, 5.7, '#1B1E21') +
+    rim('', -0.4, 61, 1.1, 10.3, '#C8262D') +
+    // Sockets for two antennas; beside the card slot the 5 × 2 socket and the thread of a tripod.
+    [16.2, 65].map((x) => rim('', x - 2, -0.4, 4, 0.9, GOLD)).join('') +
+    rim('', 19.2, h - 0.5, 13.5, 0.9, '#1B1E21') +
+    rim('card', 42, h - 0.5, 13.5, 0.9, '#1B2023', 'microSD') +
+    rim('', 59.8, h - 0.5, 8.4, 0.9, GOLD)
   )
 }
 
@@ -326,22 +334,22 @@ const poesp32: Template = (s) => {
         (x) => disc(x, 60, 3, { fill: '#44474A' }) + disc(x, 60, 1.6, { fill: '#D9DDE0', stroke: '#1B1E21', sw: 0.2 }),
       )
       .join('') +
-    // The sockets open to the narrow sides.
-    part(
-      'ethernet',
-      box(4.8, -0.6, 16.4, 1.6, { fill: METAL, r: 0.3, stroke: '#000000', sw: 0.15 }) +
-        box(6.4, -0.6, 13.2, 0.6, { fill: HOLE }),
-    ) +
+    // Both sockets open to the narrow sides: the network one at the upper end, the serial one at the lower.
+    box(4.8, -0.6, 16.4, 1.6, { fill: METAL, r: 0.3, stroke: '#000000', sw: 0.15 }) +
     box(7.6, h - 1.1, 10.8, 1.8, { fill: '#2C6FB7', r: 0.4, stroke: '#000000', sw: 0.15 }) +
     box(8.6, h + 0.1, 8.8, 0.6, { fill: '#123A66' })
   )
 }
 
 /** Small socket for four-wire cables, seen from the front. */
-const grove = (x: number, y: number, w: number, h: number, fill: string, pins: Pin[], first: number) =>
-  box(x, y, w, h, { fill, r: 0.5, stroke: '#000000', sw: 0.2 }) +
-  box(x + 0.9, y + 0.9, w - 1.8, h - 1.8, { fill: '#000000', r: 0.2, opacity: 0.45 }) +
-  box(x + w / 2 - 1.6, y + h - 1, 3.2, 1, { fill, r: 0.2 }) +
+const grove = (x: number, y: number, w: number, h: number, fill: string, pins: Pin[], first: number, name: string) =>
+  part(
+    'connector',
+    box(x, y, w, h, { fill, r: 0.5, stroke: '#000000', sw: 0.2 }) +
+      box(x + 0.9, y + 0.9, w - 1.8, h - 1.8, { fill: '#000000', r: 0.2, opacity: 0.45 }) +
+      box(x + w / 2 - 1.6, y + h - 1, 3.2, 1, { fill, r: 0.2 }),
+    name,
+  ) +
   each(4, (i) =>
     contact(pins[i], box(first + i * 2 - 0.35, y + h * 0.36, 0.7, 1.5, { fill: GOLD, stroke: '#6E5A26', sw: 0.1 })),
   )
@@ -385,6 +393,8 @@ const stamplc: Template = (s) => {
     // Foot of the rail clip below the housing.
     box(29, H - 1, 14, 4, { fill: '#D3D5D8', r: 0.8, stroke: '#0B0F12', sw: 0.25 }) +
     box(33, H + 1, 6, 0.9, { fill: '#000000', r: 0.3, opacity: 0.4 }) +
+    // Hidden under the outline: gives the sides their colour, see `bodyColor`.
+    box(1, 3, 70, H - 4, { fill: body }) +
     path(shape, { fill: body, stroke: '#0B0F12', sw: 0.35 }) +
     box(0, H - 1.4, 72, 1.4, { fill: '#000000', r: 1, opacity: 0.1 }) +
     box(2, 4, 7, 5, { fill: '#C9CBCE', r: 2.5, stroke: '#9A9DA1', sw: 0.25 }) +
@@ -436,8 +446,8 @@ const stamplc: Template = (s) => {
     box(65, 23.2, 7, 8.1, { fill: '#0B0E10', r: 0.6 }) +
     usbShell(65.6, 23.8, 6.4, 6.9, true) +
     ['A', 'B', 'C'].map((t, i) => part('button', button(12.2 + i * 10.1, 37, 8.1, 5, '#3A3A3C', t), t)).join('') +
-    grove(43.7, 37.5, 10.5, 5.7, '#C8262D', rowOf(s, 'PORT.A'), 46) +
-    grove(55.6, 37.5, 10.5, 5.7, '#2C6FB7', rowOf(s, 'PORT.C'), 57.9) +
+    grove(43.7, 37.5, 10.5, 5.7, '#C8262D', rowOf(s, 'PORT.A'), 46, 'PORT.A') +
+    grove(55.6, 37.5, 10.5, 5.7, '#2C6FB7', rowOf(s, 'PORT.C'), 57.9, 'PORT.C') +
     seam(0.4, 48, 71.6, 48) +
     // Overview printed on the lower cover.
     box(2.5, 50.3, 18.4, 6.2, { fill: '#17191C', r: 0.5 }) +
@@ -505,16 +515,20 @@ const norvi: Template = (s) => {
     ...count(0, 5, 'Q.', 'R'),
     ['P.1', 'T0.1'],
     ['P.0', 'T0.0'],
-    ['T+', 'A'],
-    ['T-', 'B'],
+    ['A', 'A'],
+    ['B', 'B'],
   ])
   const body = '#DCDCE1'
   const ink = '#3A3F43'
-  const terminal = (p: (typeof top)[number], i: number, y: number) =>
-    contact(
-      p.pin,
-      disc(9.6 + 5.08 * i, y, 2, { fill: '#10241A', stroke: '#6E7378', sw: 0.25 }) +
-        slotted(9.6 + 5.08 * i, y, 1.35, i % 2 ? 30 : -25),
+  /** Screws of a row from contact `from` on. */
+  const terminal = (row: typeof top, y: number, from = 0, name = '') =>
+    contacts(
+      row.slice(from).map((p) => nameOf(p.pin)),
+      row.slice(from).map((_, k) => {
+        const [x, i] = [9.6 + 5.08 * (from + k), from + k]
+        return [disc(x, y, 2, { fill: '#10241A', stroke: '#6E7378', sw: 0.25 }), slotted(x, y, 1.35, i % 2 ? 30 : -25)]
+      }),
+      name,
     )
   const name = (p: (typeof top)[number], i: number, y: number) =>
     label(9.6 + 5.08 * i, y, p.printed, { size: 1.9, anchor: 'middle', color: ink, weight: 600, max: 4.7 })
@@ -537,10 +551,13 @@ const norvi: Template = (s) => {
     housing(0, 22.4, 70, 46.4, body, 1) +
     // The ventilation slots are in the upright faces: from the front only the reset hole is seen.
     part('button', disc(18.6, 73.4, 0.6, { fill: '#17191C', stroke: '#9A9CA2', sw: 0.15 }), 'RESET') +
-    top.map((p, i) => name(p, i, 5.5) + terminal(p, i, 8.4)).join('') +
+    top.map((p, i) => name(p, i, 5.5)).join('') +
+    terminal(top, 8.4) +
     bracket(0, 8, 3.7, 'DIGITAL INPUTS 24V SINK/SOURCE', 2.9) +
     bracket(9, 10, 3.7, 'POWER', 2.9) +
-    bottom.map((p, i) => terminal(p, i, 82.6) + name(p, i, 86.9)).join('') +
+    terminal(bottom.slice(0, 9), 82.6) +
+    terminal(bottom, 82.6, 9, 'RS-485') +
+    bottom.map((p, i) => name(p, i, 86.9)).join('') +
     bracket(0, 6, 87.6, 'RELAY 5A MAX', 89.3) +
     bracket(7, 8, 87.6, 'TRANSISTOR OUT', 89.3) +
     bracket(9, 10, 87.6, 'RS-485', 89.3) +
@@ -599,39 +616,47 @@ const norvi: Template = (s) => {
 const SLOT_GREEN = '#3C8F55'
 const LEVER = '#E8792B'
 
-/** Upright plug with spring contacts: wire holes, orange levers, test holes. */
-function springPlug(x: number, y: number, pins: Pin[], names: (p: Pin) => string = (p) => p.name) {
+/** Upright plug with spring contacts: wire holes, orange levers, test holes. `blocks` are parts of it with a name of their own. */
+function springPlug(x: number, y: number, pins: Pin[], blocks: [from: number, to: number, name: string][] = []) {
   const h = pins.length * 2.5
+  const art = pins.map((p, i): Layers => {
+    const cy = y + i * 2.5 + 0.1
+    // As wide for a short name as for a long one: the page puts its coloured dot in the middle of a contact.
+    const room = box(x + 0.9, cy - 0.7, 17, 1.9, {})
+    const all =
+      room +
+      line(x + 0.4, cy + 1.25, x + 11.1, cy + 1.25, '#000000', 0.12, 0.35) +
+      label(x + 12.3, cy + 0.6, p.name, { size: 1.65, color: '#20262B', weight: 600, max: 7.6 }) +
+      box(x + 0.9, cy - 0.85, 2.5, 1.7, { fill: HOLE, r: 0.85 }) +
+      box(x + 3.8, cy - 0.8, 2, 1.6, { fill: LEVER, r: 0.2, stroke: '#7A3A0C', sw: 0.12 }) +
+      disc(x + 9.6, cy, 0.5, { fill: HOLE })
+    // A block is always smaller than the whole plug, so the printed names can belong to it. The pin only keeps its place, unseen.
+    return [room, all]
+  })
   return (
     box(x, y - 1.25, 11.5, h + 0.6, { fill: SLOT_GREEN, r: 0.4, stroke: '#000000', sw: 0.2 }) +
     box(x + 0.3, y - 1, 10.9, 0.3, { fill: '#FFFFFF', opacity: 0.25 }) +
     pins
-      .map((p, i) => {
-        const cy = y + i * 2.5 + 0.1
-        return contact(
-          p,
-          box(x + 0.9, cy - 0.85, 2.5, 1.7, { fill: HOLE, r: 0.85 }) +
-            box(x + 3.8, cy - 0.8, 2, 1.6, { fill: LEVER, r: 0.2, stroke: '#7A3A0C', sw: 0.12 }) +
-            disc(x + 9.6, cy, 0.5, { fill: HOLE }) +
-            line(x + 0.4, cy + 1.25, x + 11.1, cy + 1.25, '#000000', 0.12, 0.35) +
-            label(x + 12.3, cy + 0.6, names(p), { size: 1.65, color: '#20262B', weight: 600, max: 7.6 }),
-        )
-      })
-      .join('')
+      .map((p, i) => (blocks.some(([from, to]) => i >= from && i < to) ? '' : contacts([nameOf(p)], [art[i]!])))
+      .join('') +
+    blocks.map(([from, to, name]) => contacts(pins.slice(from, to).map(nameOf), art.slice(from, to), name)).join('')
   )
 }
 
+/** Distance of two relays: each has two terminals of 5.08 mm. */
+const RELAY = 10.16
+
 /** Upright pair of screw terminals of a relay. */
 function relayPlug(x: number, y: number, name: string, pins: Pin[]) {
-  const top = y - 5.6
+  const at = (i: number) => y + (i - 0.5) * (RELAY / 2)
   return (
-    box(x, top, 11.5, 11.2, { fill: SLOT_GREEN, r: 0.4, stroke: '#000000', sw: 0.2 }) +
+    box(x, y - RELAY / 2, 11.5, RELAY, { fill: SLOT_GREEN, r: 0.4, stroke: '#000000', sw: 0.2 }) +
     pins
       .map((p, i) =>
         contact(
           p,
-          disc(x + 3.4, top + 3 + i * 5.1, 2, { fill: HOLE, stroke: '#24603A', sw: 0.3 }) +
-            slotted(x + 8.6, top + 3 + i * 5.1, 1.5, i ? 20 : -30),
+          disc(x + 3.4, at(i), 2, { fill: HOLE, stroke: '#24603A', sw: 0.3 }) +
+            slotted(x + 8.6, at(i), 1.5, i ? 20 : -30),
         ),
       )
       .join('') +
@@ -673,12 +698,19 @@ const plc: Template = (s) => {
       .join('')
   const first = (
     [
-      ['3.3 V, 5 V', 25.6],
-      ['I2C, TTL, VN, VP', 42.5],
-      ['RS485, SPI, RS232', 70],
-    ] as const
+      ['3.3 V, 5 V', 25.6, []],
+      ['I2C, TTL, VN, VP', 42.5, []],
+      [
+        'RS485, SPI, RS232',
+        70,
+        [
+          [0, 3, 'RS485'],
+          [8, 10, 'RS232'],
+        ],
+      ],
+    ] as [string, number, [number, number, string][]][]
   )
-    .map(([id, y]) => springPlug(5.2, y, rowOf(s, id)))
+    .map(([id, y, blocks]) => springPlug(5.2, y, rowOf(s, id), blocks))
     .join('')
   const zone = (kind: string, i: number) => {
     const x = 5.2 + 24.6 * (i + 1)
@@ -689,7 +721,7 @@ const plc: Template = (s) => {
         [8, 7, 6, 5, 4]
           .map((r, k) => {
             const pins = rowOf(s, `R${i}.4-R${i}.8`).slice(k * 2, k * 2 + 2)
-            return relayPlug(x, 27 + k * 12.2, `R${i}.${r}`, pins)
+            return relayPlug(x, 27.2 + k * RELAY, `R${i}.${r}`, pins)
           })
           .join('') +
         springPlug(x, 84.4, rowOf(s, `Q${i}, A${i}`))
@@ -710,6 +742,7 @@ const plc: Template = (s) => {
   }
   return (
     path(shape, { fill: '#000000', opacity: 0.18 }).replace('<path', '<path transform="translate(0.8 1.4)"') +
+    box(1.2, 9, w - 2.4, h - 11, { fill: body }) +
     path(shape, { fill: body, stroke: '#0B0F12', sw: 0.35 }) +
     box(0.8, 0.5, w - 1.6, 4.4, { fill: '#FFFFFF', r: 1.6, opacity: 0.5 }) +
     seam(0.2, 5.4, w - 0.2, 5.4) +
@@ -732,13 +765,17 @@ const plc: Template = (s) => {
       [6, 8],
       [8, 10, 'RS232'],
     ]) +
-    box(6.4, 96.6, 9.2, 10.6, { fill: '#C4262D', r: 0.4, stroke: '#000000', sw: 0.2 }) +
-    each(
-      4,
-      (i) =>
-        box(8.6, 97.8 + i * 2.4, 4.6, 1.5, { fill: '#7C1519', r: 0.2 }) +
-        box(8.7, 97.9 + i * 2.4, 1.9, 1.3, { fill: '#F4F5F6', r: 0.15 }) +
-        label(14, 99 + i * 2.4, String(i + 1), { size: 1.5, color: '#FFFFFF' }),
+    part(
+      'switch',
+      box(6.4, 96.6, 9.2, 10.6, { fill: '#C4262D', r: 0.4, stroke: '#000000', sw: 0.2 }) +
+        each(
+          4,
+          (i) =>
+            box(8.6, 97.8 + i * 2.4, 4.6, 1.5, { fill: '#7C1519', r: 0.2 }) +
+            box(8.7, 97.9 + i * 2.4, 1.9, 1.3, { fill: '#F4F5F6', r: 0.15 }) +
+            label(14, 99 + i * 2.4, String(i + 1), { size: 1.5, color: '#FFFFFF' }),
+        ),
+      'Communication',
     ) +
     box(17.2, 97.4, 9.6, 9.6, { stroke: '#8B949A', sw: 0.15, r: 0.4 }) +
     each(4, (i) => label(22, 99.2 + i * 2.4, String(i + 1), { size: 1.6, color: ink, anchor: 'middle', weight: 600 })) +
@@ -779,7 +816,7 @@ interface Group {
 const CASE = '#1F2225'
 
 /** Terminals at an edge of the case, seen from above: screws, and wire openings at the outside. */
-const strip = (s: Scene, g: Group, edge: 'top' | 'bottom') => {
+const strip = (s: Scene, g: Group, edge: 'top' | 'bottom', name = '') => {
   const y = edge === 'top' ? 0.6 : 81
   const h = 8.4
   const screwY = edge === 'top' ? 4.6 : 85.4
@@ -787,24 +824,30 @@ const strip = (s: Scene, g: Group, edge: 'top' | 'bottom') => {
   return (
     box(g.from, y, g.to - g.from, h, { fill: '#3E9F5C', r: 0.4, stroke: '#000000', sw: 0.2 }) +
     box(g.from, edge === 'top' ? y : y + h - 1.2, g.to - g.from, 1.2, { fill: '#000000', opacity: 0.2 }) +
-    pins
-      .map((p, i) => {
+    contacts(
+      pins.map(nameOf),
+      pins.map((_, i) => {
         const x = g.first + i * g.pitch
-        return contact(
-          p,
-          slotted(x, screwY, 1.65, i % 2 ? 25 : -35) +
-            box(x - 1.3, edge === 'top' ? y : y + h - 0.7, 2.6, 0.7, { fill: HOLE }),
-        )
-      })
-      .join('')
+        const hole = edge === 'top' ? y : y + h - 0.7
+        return [
+          seat(x, screwY, 1.65) + box(x - 1.3, hole, 2.6, 0.7, { fill: HOLE }),
+          head(x, screwY, 1.65, i % 2 ? 25 : -35) + box(x - 1.1, hole + 0.1, 2.2, 0.5, { fill: HOLE }),
+        ]
+      }),
+      name,
+    )
   )
 }
 
 /** Antenna socket that stands out at the upper edge. */
 const antenna = (cx: number) =>
-  box(cx - 3.2, 6, 6.4, 2.6, { fill: '#C89B3C', r: 0.3, stroke: '#6E5A26', sw: 0.2 }) +
-  box(cx - 2.6, -2.7, 5.2, 8.9, { fill: GOLD, r: 0.4, stroke: '#6E5A26', sw: 0.2 }) +
-  each(8, (i) => line(cx - 2.6, -1.8 + i, cx + 2.6, -1.8 + i, '#8A6E2C', 0.2))
+  part(
+    'connector',
+    box(cx - 3.2, 6, 6.4, 2.6, { fill: '#C89B3C', r: 0.3, stroke: '#6E5A26', sw: 0.2 }) +
+      box(cx - 2.6, -2.7, 5.2, 8.9, { fill: GOLD, r: 0.4, stroke: '#6E5A26', sw: 0.2 }) +
+      each(8, (i) => line(cx - 2.6, -1.8 + i, cx + 2.6, -1.8 + i, '#8A6E2C', 0.2)),
+    'ANT',
+  )
 
 /** White signs on the label of a Waveshare case, drawn around the middle of a dark field. */
 const SIGNS: Record<string, string> = {
@@ -979,7 +1022,7 @@ const waveshare: Template = (s) => {
     return (
       shell +
       cover(120.7, 17.2, 9.7, 55.7, '#26292D', 1.2) +
-      strip(s, rs485, 'top') +
+      strip(s, rs485, 'top', 'RS485') +
       strip(s, supply, 'top') +
       lamp(58.5, 3.8, 'TXD', false) +
       lamp(61.5, 3.8, 'RXD', false) +
@@ -1030,8 +1073,8 @@ const waveshare: Template = (s) => {
     }
     return (
       shell +
-      strip(s, rs485, 'top') +
-      strip(s, can, 'top') +
+      strip(s, rs485, 'top', 'RS485') +
+      strip(s, can, 'top', 'CAN') +
       strip(s, head, 'top') +
       push(100, 1.4, 6.2, 5, 'BOOT') +
       ['TX', 'RX', 'TX', 'RX']
@@ -1070,8 +1113,8 @@ const waveshare: Template = (s) => {
             label(139.9 + i * 5.8, 73.6, t, { size: 2.8, anchor: 'middle', color: white, weight: 700 }),
         )
         .join('') +
-      strip(s, outs, 'bottom') +
-      strip(s, ins, 'bottom') +
+      strip(s, outs, 'bottom', 'Digital Outputs') +
+      strip(s, ins, 'bottom', 'Digital Inputs') +
       strip(s, { row: 'supply', from: 136.5, to: 147.2, first: 139.2, pitch: 5.2 }, 'bottom')
     )
   }
@@ -1080,7 +1123,7 @@ const waveshare: Template = (s) => {
   const ins: Group = { row: 'inputs', from: 57.4, to: 105.9, first: 59.5, pitch: 4.9 }
   return (
     shell +
-    strip(s, rs485, 'top') +
+    strip(s, rs485, 'top', 'RS485') +
     strip(s, supply, 'top') +
     strip(s, ins, 'top') +
     push(107.3, 1.4, 6.4, 5, 'BOOT') +

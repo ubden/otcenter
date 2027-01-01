@@ -6,6 +6,7 @@
 import type { Pin } from '../api/types.ts'
 import {
   box,
+  contacts,
   disc,
   each,
   group,
@@ -32,37 +33,42 @@ import { pinTitle } from './pcb.ts'
 type Contact = Pick<Pin, 'name'> & Partial<Pin>
 
 const rowOf = (s: Scene, start: string): Contact[] => s.model.pins.find((r) => r.id.startsWith(start))?.pins ?? []
-const contact = (p: Contact, art: string) => part('pin', art, pinTitle({ number: 0, kind: 'signal', ...p } as Pin))
+const nameOf = (p: Contact) => pinTitle({ number: 0, kind: 'signal', ...p } as Pin)
+const contact = (p: Contact, art: string) => part('pin', art, nameOf(p))
 
 const HOLE = '#0A0D0E'
 const GOLD = '#D9B45B'
 
-const slotted = (cx: number, cy: number, r: number, turn = -30) =>
-  disc(cx, cy, r + 0.25, { fill: '#000000', opacity: 0.55 }) +
+const seat = (cx: number, cy: number, r: number) => disc(cx, cy, r + 0.25, { fill: '#000000', opacity: 0.55 })
+const head = (cx: number, cy: number, r: number, turn: number) =>
   disc(cx, cy, r, { fill: '#A9B1B6', stroke: '#000000', sw: 0.15 }) +
   group(cx, cy, box(-r * 0.85, -r * 0.14, r * 1.7, r * 0.28, { fill: '#39424A' }), turn)
+const slotted = (cx: number, cy: number, r: number, turn = -30) => seat(cx, cy, r) + head(cx, cy, r, turn)
+/** Opening for a wire, and the dark of its inside. */
+const opening = (x: number, y: number, w: number, h: number) => box(x, y, w, h, { fill: HOLE, r: 0.2 })
+const dark = (x: number, y: number, w: number, h: number) => opening(x + 0.15, y + 0.15, w - 0.3, h - 0.3)
 
 /** Plug-in terminal, lying: one screw and one wire opening for each contact. */
 function plug(
   pins: Contact[],
   at: { x: number; y: number; w: number; h: number; xs: number[]; screw: number; wire: number; r?: number },
-  color = '#1D2124',
+  name = '',
 ) {
   const r = at.r ?? 1.7
   const up = at.wire < at.screw
   return (
-    box(at.x, at.y, at.w, at.h, { fill: color, r: 0.4, stroke: '#000000', sw: 0.2 }) +
+    box(at.x, at.y, at.w, at.h, { fill: '#1D2124', r: 0.4, stroke: '#000000', sw: 0.2 }) +
     box(at.x + 0.3, at.y + 0.3, at.w - 0.6, 0.35, { fill: '#FFFFFF', opacity: 0.2 }) +
-    at.xs
-      .map((x, i) =>
-        contact(
-          pins[i] ?? { name: '' },
-          slotted(x, at.screw, r, i % 2 ? 20 : -35) +
-            box(x - 1.2, at.wire - 0.55, 2.4, 1.1, { fill: HOLE, r: 0.2 }) +
-            box(x - 1.2, at.wire + (up ? 0.55 : -0.8), 2.4, 0.25, { fill: '#FFFFFF', opacity: 0.18 }),
-        ),
-      )
-      .join('')
+    contacts(
+      pins.map(nameOf),
+      at.xs.map((x, i) => [
+        seat(x, at.screw, r) +
+          opening(x - 1.2, at.wire - 0.55, 2.4, 1.1) +
+          box(x - 1.2, at.wire + (up ? 0.55 : -0.8), 2.4, 0.25, { fill: '#FFFFFF', opacity: 0.18 }),
+        head(x, at.screw, r, i % 2 ? 20 : -35) + dark(x - 1.2, at.wire - 0.55, 2.4, 1.1),
+      ]),
+      name,
+    )
   )
 }
 
@@ -102,18 +108,25 @@ function usbPair(x: number, y: number, w: number, h: number, tongue: string, lyi
   return box(x, y, w, h, { fill: '#B4BBC0', r: 0.5, stroke: '#000000', sw: 0.25 }) + one(0) + one(1)
 }
 
-/** Shadow of the housing alone, for devices whose plugs stand out over it. */
+/**
+ * Shadow of the housing alone, for devices whose plugs stand out over it. Black by its name, because
+ * `bodyColor` takes the largest area with a number for the colour of the sides.
+ */
 function shadow(s: Scene, w: number, h: number, r: number) {
   s.shadow = { top: s.h, r: 0 }
-  return box(0.8, 1.4, w, h, { fill: '#000000', r, opacity: 0.18 })
+  return box(0.8, 1.4, w, h, { fill: 'black', r, opacity: 0.18 })
 }
 
 /** Antenna socket seen from the front. */
 const sma = (cx: number, cy: number, r: number) =>
-  disc(cx, cy, r, { fill: GOLD, stroke: '#6E5A26', sw: 0.2 }) +
-  disc(cx, cy, r * 0.78, { stroke: '#8A6E2C', sw: 0.25 }) +
-  disc(cx, cy, r * 0.6, { fill: '#22282C' }) +
-  disc(cx, cy, r * 0.2, { fill: '#F3DFA2' })
+  part(
+    'connector',
+    disc(cx, cy, r, { fill: GOLD, stroke: '#6E5A26', sw: 0.2 }) +
+      disc(cx, cy, r * 0.78, { stroke: '#8A6E2C', sw: 0.25 }) +
+      disc(cx, cy, r * 0.6, { fill: '#22282C' }) +
+      disc(cx, cy, r * 0.2, { fill: '#F3DFA2' }),
+    'Antenna',
+  )
 
 /** Edge of a socket whose opening points up or down. `out` is how far its shell stands out. */
 function mouth(kind: PartKind, x: number, y: number, w: number, face: 'up' | 'down', name: string, out = 0.6) {
@@ -166,7 +179,7 @@ const printed = (name: string, x: number, y: number, ink: string, size = 1.8) =>
     ? sign('ground', x, y, ink)
     : name === 'FE'
       ? sign('earth', x, y, ink)
-      : /^(NC|not printed)$/.test(name) || !name
+      : /^(NC|·)$/.test(name) || !name
         ? ''
         : label(x, y + size * 0.36, name, { size, color: ink, anchor: 'middle', weight: 600 })
 
@@ -267,17 +280,18 @@ const connect: Template = (s) => {
       disc(41.4, 53.7, 1.3, { fill: '#000000', opacity: 0.18 }) +
       usbPair(5.5, 58, 16.6, 15.5, '#E9ECEE') +
       box(30.3, 57.8, 9.8, 17.3, { fill: '#1D2124', r: 0.4, stroke: '#000000', sw: 0.2 }) +
-      bus
-        .map((p, i) => {
+      contacts(
+        bus.map(nameOf),
+        bus.map((_, i) => {
           const y = 61 + i * 3.6
-          return contact(
-            p,
+          return [
             box(34.9, y - 1.4, 3.9, 2.8, { fill: '#D9DDDF', r: 0.3, stroke: '#000000', sw: 0.15 }) +
-              box(35.6, y - 0.8, 2.5, 1.6, { fill: HOLE, r: 0.2 }) +
               box(31.1, y - 0.9, 2.8, 1.8, { fill: '#33393D', r: 0.3 }),
-          )
-        })
-        .join('') +
+            opening(35.6, y - 0.8, 2.5, 1.6) + box(31.3, y - 0.7, 2.4, 1.4, { fill: '#33393D', r: 0.2 }),
+          ]
+        }),
+        'RS485',
+      ) +
       bus.map((p, i) => printed(p.name, 42, 61 + i * 3.6, PRINT)).join('') +
       print(28.9, 66.4, 'RS485', 2, { anchor: 'middle', rotate: -90, weight: 600 }) +
       code(1.8, 74.9, 6.1, 6, PRINT) +
@@ -295,7 +309,7 @@ const connect: Template = (s) => {
       head('#F07504') +
       arc +
       part('hdmi', bay(2.5, 0.4, 19.4, 8), 'X1 HDMI') +
-      plug(upper, { x: 22.4, y: 0.3, w: 19.8, h: 8.1, xs: [25, 29.9, 34.9, 39.7], screw: 5.5, wire: 1.7 }) +
+      plug(upper, { x: 22.4, y: 0.3, w: 19.8, h: 8.1, xs: [25, 29.9, 34.9, 39.7], screw: 5.5, wire: 1.7 }, 'X2') +
       bracket(22.5, 43.5, 8.8, 11, 'X2') +
       path('M25 8.9V9.4H29.9V8.9', { stroke: PRINT, sw: 0.3 }) +
       sign('ground', 27.4, 10.2, PRINT) +
@@ -333,7 +347,7 @@ const connect: Template = (s) => {
     head('#EA5B04') +
     arc +
     part('hdmi', bay(1.6, 0.6, 20.6, 9.9), 'X1 HDMI') +
-    plug(x2, { x: 22.6, y: 1, w: 20.8, h: 9.8, xs: [25.2, 30, 35.4, 40.4], screw: 6.8, wire: 2.7 }) +
+    plug(x2, { x: 22.6, y: 1, w: 20.8, h: 9.8, xs: [25.2, 30, 35.4, 40.4], screw: 6.8, wire: 2.7 }, 'X2 RS485') +
     bracket(1.2, 22, 11, 13.8, 'X1 HDMI') +
     bracket(22.9, 43.8, 11, 13.8, 'X2 RS485') +
     row(x2, [26.2, 30.8, 36.2, 41], 12) +
@@ -362,7 +376,7 @@ const connect: Template = (s) => {
     [x4[2], x4[3]]
       .map((p, i) => label(36 + i * 5, 85, p?.name ?? '', { size: 1.7, color: PRINT, anchor: 'middle' }))
       .join('') +
-    plug(can, { x: 1.7, y: 86, w: 20.8, h: 9.5, xs: [4.6, 9.9, 15, 19.9], screw: 89.6, wire: 93.9 }) +
+    plug(can, { x: 1.7, y: 86, w: 20.8, h: 9.5, xs: [4.6, 9.9, 15, 19.9], screw: 89.6, wire: 93.9 }, 'X3 CAN') +
     plug(x4, { x: 22.6, y: 86, w: 20.6, h: 9.5, xs: [25.4, 30.5, 35.6, 40.2], screw: 89.6, wire: 93.9 })
   )
 }
@@ -442,22 +456,31 @@ const revpiIo: Template = (s) => {
 }
 
 /** Spring plug on the edge of the housing: wires enter outside, one lever for each contact. */
-function levers(pins: Contact[], x: number, w: number, y: number, up: boolean, xs: number[]) {
+function levers(
+  pins: Contact[],
+  x: number,
+  w: number,
+  y: number,
+  up: boolean,
+  xs: number[],
+  name: { socket?: string; block?: string } = {},
+) {
   const tip = up ? y - 12.8 : y + 12.8
-  return (
+  const body =
     box(x, up ? y - 9.4 : y, w, 9.4, { fill: '#22272A', r: 0.5, stroke: '#000000', sw: 0.2 }) +
-    box(x, up ? y - 2.2 : y, w, 2.2, { fill: '#000000', opacity: 0.35 }) +
-    xs
-      .map((cx, i) =>
-        contact(
-          pins[i] ?? { name: '' },
-          box(cx - 1.1, up ? tip : y + 8, 2.2, 4.8, { fill: '#2B3035', r: 0.4, stroke: '#000000', sw: 0.2 }) +
-            box(cx - 0.8, up ? tip + 0.4 : y + 11.9, 1.6, 0.5, { fill: '#FFFFFF', opacity: 0.25 }) +
-            box(cx - 1.05, up ? y - 7.6 : y + 4.2, 2.1, 3.4, { fill: HOLE, r: 0.3 }) +
-            box(cx - 0.6, up ? y - 7.2 : y + 4.6, 1.2, 0.5, { fill: '#8E979D' }),
-        ),
-      )
-      .join('')
+    box(x, up ? y - 2.2 : y, w, 2.2, { fill: '#000000', opacity: 0.35 })
+  return (
+    (name.socket ? part('connector', body, name.socket) : body) +
+    contacts(
+      pins.map(nameOf),
+      xs.map((cx) => [
+        box(cx - 1.1, up ? tip : y + 8, 2.2, 4.8, { fill: '#2B3035', r: 0.4, stroke: '#000000', sw: 0.2 }) +
+          box(cx - 1.05, up ? y - 7.6 : y + 4.2, 2.1, 3.4, { fill: HOLE, r: 0.3 }),
+        box(cx - 0.8, up ? tip + 0.4 : y + 11.9, 1.6, 0.5, { fill: '#FFFFFF', opacity: 0.25 }) +
+          box(cx - 0.6, up ? y - 7.2 : y + 4.6, 1.2, 0.5, { fill: '#8E979D' }),
+      ]),
+      name.block,
+    )
   )
 }
 
@@ -477,7 +500,7 @@ const flat: Template = (s) => {
     top,
     shadow(s, w, h, 1.5) +
       [15, 77].map((x) => box(x, -1.8, 13.8, 2.2, { fill: '#22272B', r: 0.4 })).join('') +
-      levers([{ name: 'relay contact 1' }, { name: 'relay contact 2' }], 5.6, 7.2, 0, true, [7.45, 10.85]) +
+      levers(rowOf(s, 'relay'), 5.6, 7.2, 0, true, [7.45, 10.85], { socket: 'Relay output' }) +
       mouth('usb_a', 19.8, 0, 13.4, 'up', 'USB') +
       mouth('ethernet', 39.6, 0, 15.6, 'up', 'LAN 0') +
       mouth('ethernet', 58, 0, 44, 'up', 'LAN 1 / SWITCH') +
@@ -536,7 +559,7 @@ const flat: Template = (s) => {
       plug(power, { x: 9.4, y: 89.8, w: 10, h: 10.4, xs: [11.9, 17], screw: 94.8, wire: 98.8, r: 1.35 }) +
       levers(analog, 25.6, 17.8, h, false, [27.5, 31, 34.5, 37.95, 41.45]) +
       box(46, 89.8, 13.8, 2.2, { fill: '#1D2124', r: 0.3 }) +
-      levers(bus, 47.4, 11, h, false, [49.5, 52.95, 56.4]) +
+      levers(bus, 47.4, 11, h, false, [49.5, 52.95, 56.4], { block: 'RS485-0' }) +
       side(power, [11.9, 17]) +
       side(analog, [27.5, 31, 34.5, 37.95, 41.45]) +
       side(bus, [49.5, 52.95, 56.4]) +
@@ -566,6 +589,7 @@ const compact: Template = (s) => {
             up
               ? { x: x0, y: -10, w: x1 - x0, h: 10.4, xs, screw: -4.6, wire: -8.6, r: 1.45 }
               : { x: x0, y: 89.6, w: x1 - x0, h: 10.4, xs, screw: 94.8, wire: 98.7, r: 1.45 },
+            name === 'RS485' ? name : '',
           ) +
           names
             .map((n, i) => {
@@ -620,7 +644,7 @@ const compact: Template = (s) => {
           )
         })
         .join('') +
-      disc(60.2, 55, 0.5, { fill: HOLE }) +
+      part('button', disc(60.2, 55, 0.5, { fill: HOLE }), 'Reset') +
       box(71.7, 40.1, 33.5, 17.7, { fill: '#6E767B', r: 0.5 }) +
       jackAt(72.2, 'B') +
       jackAt(88.9, 'A') +
@@ -648,7 +672,24 @@ const recomputer: Template = (s) => {
     led(47.1, y, lit, 'green', { w: 4.8, h: 2.4, off: '#B9BFC9', name }) +
     label(44.9, y + 3.2, name, { size: 1.45, color: '#E3E7EA', weight: 600 })
   const row = (i: number) => 78.7 + i * 3.81
-  const short = (name: string) => name.replace(/^RS485-(\d)_/, '$1').replace(/^RS232-(\d)_/, '$1')
+  /** Three contacts of the upper, middle or lower third of a column; the odd ones of the row stand on the left. */
+  const block = (third: number, left: 0 | 1, name: string) => {
+    const rows = [0, 1, 2].map((i) => third * 3 + i)
+    const x = left ? 17.4 : 25.6
+    return contacts(
+      rows.map((i) => nameOf(io[i * 2 + left]!)),
+      rows.map((i) => {
+        const y = row(i)
+        return [
+          disc(x, y, 1.45, { fill: '#1E6E40' }) + box(x + 1.7, y - 1.45, 2.9, 2.9, { fill: '#F08A1D', r: 0.3 }),
+          disc(x, y, 1.1, { fill: HOLE }) +
+            box(x + 1.7, y - 1.45, 2.9, 2.9, { r: 0.3, stroke: '#7A4A12', sw: 0.12 }) +
+            box(x + 2.95, y - 1.45, 0.3, 2.9, { fill: '#9A5610' }),
+        ]
+      }),
+      name,
+    )
+  }
   const grey = '#5A6167'
   const p = (x: number, y: number, text: string, t: TextStyle = {}) =>
     label(x, y, text, { size: 1.5, color: grey, ...t })
@@ -676,28 +717,21 @@ const recomputer: Template = (s) => {
     p(13.6, 70, 'USB', { rotate: -90, anchor: 'middle' }) +
     box(15, 75.6, 16.8, 37, { fill: '#2E9A5B', r: 0.4, stroke: '#0F4A29', sw: 0.25 }) +
     box(15, 75.6, 16.8, 0.6, { fill: '#FFFFFF', opacity: 0.25 }) +
+    block(0, 0, 'COM1') +
+    block(0, 1, 'COM2') +
+    block(1, 0, 'DI') +
+    block(1, 1, 'DO') +
+    block(2, 0, 'COM3') +
+    block(2, 1, 'COM4') +
     io
-      .map((q, i) => {
-        // Odd contacts stand in the right column, counted from the top.
-        const right = i % 2 === 0
-        const [x, y] = [right ? 25.6 : 17.4, row(Math.floor(i / 2))]
-        const text = short(q.name)
-        return (
-          contact(
-            q,
-            disc(x, y, 1.45, { fill: '#1E6E40' }) +
-              disc(x, y, 1.1, { fill: HOLE }) +
-              box(x + 1.7, y - 1.45, 2.9, 2.9, { fill: '#F08A1D', r: 0.3, stroke: '#7A4A12', sw: 0.12 }) +
-              box(x + 2.95, y - 1.45, 0.3, 2.9, { fill: '#9A5610' }),
-          ) +
-          label(right ? 32.1 : 14.7, y + 0.45, text, {
-            size: 1.25,
-            color: grey,
-            anchor: right ? 'start' : 'end',
-            max: right ? 3 : 4,
-          })
-        )
-      })
+      .map((q, i) =>
+        label(i % 2 ? 14.7 : 32.1, row(Math.floor(i / 2)) + 0.45, q.name, {
+          size: 1.25,
+          color: grey,
+          anchor: i % 2 ? 'end' : 'start',
+          max: i % 2 ? 4 : 3,
+        }),
+      )
       .join('') +
     ['PWR', 'ACT', 'USER', '4G', 'DI1', 'DI2']
       .map((n, i) => lamp(n, 24.5 + i * 5.96, n === 'PWR' && s.lamps.power))
@@ -761,21 +795,24 @@ function hanging(
   first: number,
   pitch: number,
   color: string,
+  name = '',
 ) {
   const r = pitch * 0.3
+  const hole = (cx: number) => [cx - pitch * 0.3, y + h - 1.3, pitch * 0.6, 1.3] as const
   return (
     box(x, y - 0.8, w, h + 0.8, { fill: color, r: 0.4, stroke: '#000000', sw: 0.2 }) +
     box(x, y - 0.8, w, 1.4, { fill: '#000000', opacity: 0.3 }) +
-    pins
-      .map((p, i) => {
+    contacts(
+      pins.map(nameOf),
+      pins.map((_, i) => {
         const cx = first + i * pitch
-        return contact(
-          p,
-          slotted(cx, y + h * 0.42, r, i % 2 ? 25 : -30) +
-            box(cx - pitch * 0.3, y + h - 1.3, pitch * 0.6, 1.3, { fill: HOLE, r: 0.2 }),
-        )
-      })
-      .join('') +
+        return [
+          seat(cx, y + h * 0.42, r) + opening(...hole(cx)),
+          head(cx, y + h * 0.42, r, i % 2 ? 25 : -30) + dark(...hole(cx)),
+        ]
+      }),
+      name,
+    ) +
     each(pins.length - 1, (i) =>
       line(first + (i + 0.5) * pitch, y + 0.8, first + (i + 0.5) * pitch, y + h, '#000000', 0.2, 0.4),
     )
@@ -792,7 +829,7 @@ const factor: Template = (s) => {
     shadow(s, w, h, 4) +
     hanging(power, 23.3, h, 26.2, 9, 31.32, 5.08, '#22272A') +
     [25.8, 47].map((x) => slotted(x, h + 3.8, 1.3)).join('') +
-    hanging(com, 51.9, h, 19.2, 7.5, 54.5, 3.5, '#22272A') +
+    hanging(com, 51.9, h, 19.2, 7.5, 54.5, 3.5, '#22272A', 'COM') +
     [12.9, 42.9, 80.8, 111].map((x) => box(x - 3.2, -0.3, 6.4, 1, { fill: '#C96400', r: 0.3 })).join('') +
     mouth('usb_c', 17.9, 0, 9.2, 'up', 'CONFIG (USB-C)', 0.4) +
     mouth('hdmi', 32, 0, 15.2, 'up', 'HDMI', 0.4) +
@@ -859,7 +896,9 @@ const strato: Template = (s) => {
     hanging(rowOf(s, 'power'), at(85.4), h, 10.4, 10.8, at(88.06), 5.08, '#3E9B3A') +
     mouth('ethernet', at(100.2), h, 15.6, 'down', 'LAN1', 0.3) +
     mouth('ethernet', at(139.4), h, 15.6, 'down', 'LAN2, USB2, USB1', 0.3) +
-    box(at(119.4), -0.4, 6.4, 1, { fill: '#8E9599', r: 0.3 }) +
+    // Openings for antennas: one below for the computer module, three above for an LTE board.
+    box(at(121.8), h - 0.6, 6.4, 1, { fill: '#8E9599', r: 0.3 }) +
+    [125, 107.2, 89].map((x) => box(at(x) - 3.2, -0.4, 6.4, 1, { fill: '#8E9599', r: 0.3 })).join('') +
     housing(0, 0, w, h, '#E3E2DD', 1.5) +
     // Steps of the housing: the middle stands out 45 mm high.
     box(0.4, 0.4, w - 0.8, 15.2, { fill: '#000000', opacity: 0.05 }) +
@@ -911,9 +950,12 @@ const strato: Template = (s) => {
         label(x + 2, 88.2, `L${k + 1}`, { size: 1.9, color: ink, anchor: 'middle' })
       )
     }) +
-    label(at(122.6), 4, 'ANT', { size: 1.9, color: ink, anchor: 'middle' }) +
+    ['GNSS', 'LTE-1', 'LTE-2']
+      .map((t, i) => label(at(125 - i * 18), 4, t, { size: 1.9, color: ink, anchor: 'middle' }))
+      .join('') +
     under(90.6, '10-50 V') +
     under(108, 'LAN1') +
+    under(125, 'ANT') +
     under(147.2, 'LAN2 USB2 USB1')
   )
 }

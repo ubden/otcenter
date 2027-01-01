@@ -1,5 +1,6 @@
 import { type Entry, useDrivers } from '../../api/queries'
 import type { Capability, Model } from '../../api/types'
+import { isProgram } from '../../drawings'
 import { type Key, useI18n } from '../../i18n'
 import { handsOut } from '../device/data/state'
 import { readsProgram } from '../devices/connection'
@@ -76,7 +77,7 @@ export function useFacts() {
     const size = [width, height, ...(depth ? [depth] : [])].map(number).join(' × ')
     return {
       id_order_code: m.order_code ?? '',
-      dims: `${size} mm${confirmed ? '' : ` (${t('dims_guess')})`}`,
+      dims: isProgram(m) ? '' : `${size} mm${confirmed ? '' : ` (${t('dims_guess')})`}`,
       screen: m.screen
         ? `${number(m.screen.inches)}″${m.screen.px_width ? `, ${m.screen.px_width} × ${m.screen.px_height}` : ''}`
         : '',
@@ -117,6 +118,7 @@ const ORDER: Capability['function'][] = [
   'fingerprint',
   'program_read',
   'program_write',
+  'restore',
   'image',
   'screen',
 ]
@@ -148,13 +150,27 @@ export function useAbilities() {
       const said = f.capabilities.find((c) => c.function === name)
       const own = driver?.capabilities.find((c) => c.function === name)
       // The program can come over a second connection beside the usual one.
-      const helper =
-        own || name !== 'program_read' ? undefined : drivers.find((d) => helpers.has(d.id) && readsProgram(d))
+      const isProgram = name === 'program_read' || name === 'restore'
+      const helper = own || !isProgram ? undefined : drivers.find((d) => helpers.has(d.id) && readsProgram(d))
       const does = own ?? helper?.capabilities.find((c) => c.function === name)
       const row = (state: AbilityState, proof: string, ...notes: string[]): Ability[] => [
         { function: name, state, proof, notes: notes.filter(Boolean) },
       ]
       const note = text(said?.note)
+      if (name === 'restore') {
+        // The makers' documents say nothing about this one; the driver does, for whatever can be read whole.
+        const isRead = f.capabilities.some(
+          (c) => (c.function === 'program_read' || c.function === 'image') && c.access === 'automatic',
+        )
+        if (!does || !isRead || isFailsafe({ family: f, model })) return []
+        const over = helper ? `${t('program_way')}: ${helper.name}` : ''
+        return row(
+          'ready',
+          t(`e_${does.evidence}`) + (does.requires_stop ? ` · ${t('needs_stop')}` : ''),
+          over,
+          text(does.note),
+        )
+      }
       if (name === 'program_write' && isFailsafe({ family: f, model })) return row('refused', '', t('failsafe_p'))
       if (does && (reachOnly || (name === 'health' && said?.access !== 'automatic'))) {
         const more = note && said?.access !== 'none'

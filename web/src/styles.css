@@ -197,6 +197,111 @@ a:focus-visible > .stage-spot > .stage-device {
     left 140ms ease,
     top 140ms ease;
 }
+/* The device as large as the page: what can be asked, what was chosen, and what each contact carries. */
+.look-canvas {
+  transform-origin: 0 0;
+}
+/* Under the name of the device the drawing fades out instead of being cut off. */
+.look-frame {
+  mask-image: linear-gradient(transparent, black 26px);
+}
+.look-canvas > [role="img"] {
+  filter: drop-shadow(0 22px 26px oklch(0 0 0 / 0.5));
+}
+.look-gliding {
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.look-spot {
+  outline: 1.5px solid color-mix(in oklab, var(--ink) 34%, transparent);
+  outline-offset: 2px;
+  transition: outline-color 140ms ease;
+}
+/* Under a cover that is closed */
+.look-spot-lid {
+  outline-style: dashed;
+  outline-color: color-mix(in oklab, var(--ink) 52%, transparent);
+}
+.look-canvas [data-lid] {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.look-canvas [data-lid].is-open {
+  opacity: 1;
+}
+.look-spot-near {
+  outline-color: var(--ink);
+}
+.look-spot-on,
+.look-spot:focus-visible {
+  outline: 2px solid var(--ink);
+  box-shadow: 0 0 0 7px color-mix(in oklab, var(--ink) 20%, transparent);
+}
+[data-role] {
+  --role: oklch(0.62 0.01 230);
+}
+[data-role="supply"],
+[data-role="supply_in"],
+[data-role="supply_out"] {
+  --role: oklch(0.62 0.21 27);
+}
+[data-role="zero"],
+[data-role="common"] {
+  --role: oklch(0.52 0.13 262);
+}
+[data-role="earth"] {
+  --role: oklch(0.7 0.18 135);
+}
+[data-role="input"],
+[data-role="analog_in"] {
+  --role: oklch(0.72 0.13 215);
+}
+[data-role="output"],
+[data-role="analog_out"] {
+  --role: oklch(0.76 0.16 65);
+}
+[data-role="data"],
+[data-role="signal"],
+[data-role="control"] {
+  --role: oklch(0.64 0.17 305);
+}
+.look-role {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--role);
+}
+.look-contact {
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 99px;
+  background: var(--role, oklch(0.62 0.01 230));
+  box-shadow: 0 0 0 1.5px oklch(0.16 0.01 235 / 0.85);
+}
+.look-contact-on {
+  box-shadow:
+    0 0 0 1.5px oklch(0.16 0.01 235 / 0.85),
+    0 0 0 4px #fff,
+    0 0 0 9px color-mix(in oklab, #fff 30%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .look-arrives {
+    animation: look-arrives 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes look-arrives {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .look-gliding {
+    transition: none;
+  }
+}
 /* The lamps of the drawings, repeated in lists. */
 .lamp-lit {
   background: #2fe06b;

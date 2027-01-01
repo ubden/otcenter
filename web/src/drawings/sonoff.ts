@@ -141,14 +141,17 @@ const clamp = (cx: number, cy: number, r: number, p?: Pin, turn = 45) =>
 
 /** Push button that is moulded into the body. */
 const key = (cx: number, cy: number, r: number, fill = WHITE) =>
-  disc(cx, cy, r, { fill, stroke: '#20272C', sw: 0.25 }) +
-  path(
-    `M${n(cx - r * 0.7)} ${n(cy + r * 0.45)}A${n(r * 0.84)} ${n(r * 0.84)} 0 0 0 ${n(cx + r * 0.7)} ${n(cy + r * 0.45)}`,
-    {
-      stroke: '#000000',
-      sw: 0.25,
-      opacity: 0.25,
-    },
+  part(
+    'button',
+    disc(cx, cy, r, { fill, stroke: '#20272C', sw: 0.25 }) +
+      path(
+        `M${n(cx - r * 0.7)} ${n(cy + r * 0.45)}A${n(r * 0.84)} ${n(r * 0.84)} 0 0 0 ${n(cx + r * 0.7)} ${n(cy + r * 0.45)}`,
+        {
+          stroke: '#000000',
+          sw: 0.25,
+          opacity: 0.25,
+        },
+      ),
   )
 
 /** A ring that lights up blue. */
@@ -162,6 +165,27 @@ const ring = (cx: number, cy: number, outer: number, inner: number, lit: boolean
       disc(cx, cy, inner, { stroke: '#20272C', sw: 0.2, opacity: 0.5 }),
     name,
     lit,
+  )
+}
+
+/** Two lamps of different colours behind one window or ring: the left half stands for the first, the right half for the second. */
+const twin = (cx: number, cy: number, outer: number, inner: number, lamps: [string, boolean, keyof typeof LED][]) => {
+  const [r, sw] = [(outer + inner) / 2, outer - inner]
+  const arc = (i: number) => `M${n(cx)} ${n(cy - r)}A${n(r)} ${n(r)} 0 0 ${i} ${n(cx)} ${n(cy + r)}`
+  return (
+    lamps
+      .map(([name, lit, color], i) =>
+        part(
+          'lamp',
+          (lit ? path(arc(i), { stroke: LED[color], sw: sw + 1.6, opacity: 0.3 }) : '') +
+            path(arc(i), { stroke: lit ? LED[color] : '#C9CFD2', sw }),
+          name,
+          lit,
+        ),
+      )
+      .join('') +
+    disc(cx, cy, outer, { stroke: '#20272C', sw: 0.2, opacity: 0.5 }) +
+    (inner ? disc(cx, cy, inner, { stroke: '#20272C', sw: 0.2, opacity: 0.5 }) : '')
   )
 }
 
@@ -210,6 +234,7 @@ const basic: Template = (s) => {
   const { model } = s
   const [input, output] = [rowOf(s, 'input'), rowOf(s, 'output')]
   const lines = s.param<string[]>('lines', [])
+  const color = s.param<keyof typeof LED>('wifi', 'blue')
   const lid = (x: number, y: number, toward: 1 | -1) =>
     path(
       `M${n(x)} ${n(y - 3.4)}A3.4 3.4 0 0 ${toward > 0 ? 0 : 1} ${n(x)} ${n(y + 3.4)}A4.4 3.4 0 0 ${toward > 0 ? 0 : 1} ${n(x)} ${n(y - 3.4)}Z`,
@@ -251,10 +276,18 @@ const basic: Template = (s) => {
     label(27.6, 17.4, `Model: ${model.name}`, { size: 1.6, color: INK }) +
     lines.map((t, i) => label(27.6, 19.9 + i * 2.3, t, { size: 1.6, color: INK })).join('') +
     marks(27.8, 28.4, 3, 4.2) +
-    disc(48.5, 30.2, 1.8, { fill: '#23282B', stroke: '#000000', sw: 0.2 }) +
-    disc(48, 29.7, 0.5, { fill: '#FFFFFF', opacity: 0.25 }) +
+    part(
+      'button',
+      disc(48.5, 30.2, 1.8, { fill: '#23282B', stroke: '#000000', sw: 0.2 }) +
+        disc(48, 29.7, 0.5, { fill: '#FFFFFF', opacity: 0.25 }),
+    ) +
     wifi(58.4, 26.6, 1.1) +
-    led(58.4, 30.1, s.lamps.link, s.param<keyof typeof LED>('wifi', 'blue'), { r: 1.45, off: '#C9CFD2', name: 'Wi-Fi' })
+    (s.param('onoff', false)
+      ? twin(58.4, 30.1, 1.45, 0, [
+          ['Wi-Fi', s.lamps.link, color],
+          ['ON/OFF', false, 'red'],
+        ])
+      : led(58.4, 30.1, s.lamps.link, color, { r: 1.45, off: '#C9CFD2', name: 'Wi-Fi' }))
   )
 }
 
@@ -266,8 +299,12 @@ const miniR2 = (s: Scene) => {
     body(s, rounded(0, 0, 42.6, 42.6, 2.3), '#E4E5E4') +
     path(rounded(1.6, 1.6, 39.4, 39.4, 1.6), { stroke: '#000000', sw: 0.25, opacity: 0.14 }) +
     brand(7.5, 17.7, 'SONOFF', 4.5, '#8C9499') +
-    slot('M34.95 10.7V14.5A2.05 2.05 0 1 0 37.05 14.5V10.7') +
-    slot('M34.3 10.7V14.1A2.7 2.7 0 1 0 37.7 14.1V10.7') +
+    part(
+      'button',
+      path('M34.95 10.7V14.5A2.05 2.05 0 1 0 37.05 14.5V10.7Z', { fill: '#E4E5E4' }) +
+        slot('M34.95 10.7V14.5A2.05 2.05 0 1 0 37.05 14.5V10.7') +
+        slot('M34.3 10.7V14.1A2.7 2.7 0 1 0 37.7 14.1V10.7'),
+    ) +
     led(36, 12.4, s.lamps.link, 'blue', { r: 0.55, off: '#B9C0C4', name: 'Wi-Fi' }) +
     led(36, 16.4, false, 'red', { r: 0.7, off: '#B9C0C4', name: 'ON/OFF' }) +
     box(6.5, 36.4, 20, 5.9, { fill: '#50565A', stroke: '#20272C', sw: 0.2 }) +
@@ -554,9 +591,11 @@ const s26: Template = (s) =>
   ) +
   socket(28, 28.1, 22.5, 20.5) +
   middle(28, 63.6, 'SONOFF', 4.4, { color: '#8C9499', weight: 700, spacing: 0.3 }) +
-  disc(28, 75.4, 4.8, { fill: '#FAFBFB' }) +
-  power(28, 75.6, 2.7, '#8C9499') +
-  ring(28, 75.4, 5.8, 4.7, s.lamps.link, 'Wi-Fi', '#C9CFD2')
+  part('button', disc(28, 75.4, 4.8, { fill: '#FAFBFB' }) + power(28, 75.6, 2.7, '#8C9499')) +
+  twin(28, 75.4, 5.8, 4.7, [
+    ['Wi-Fi', s.lamps.link, 'blue'],
+    ['ON/OFF', false, 'red'],
+  ])
 
 /** NSPanel: glass with the display above two wide buttons in one frame. */
 const nspanel: Template = (s) => {
@@ -586,10 +625,11 @@ const nspanel: Template = (s) => {
     ) +
     each(2, (i) => {
       const x = 2.4 + i * 40.8
-      return (
+      return part(
+        'button',
         box(x, 66.2, 40.5, 17.4, { fill: keys, r: 0.7, stroke: '#000000', sw: 0.25 }) +
-        box(x + 0.5, 66.7, 39.5, 0.5, { fill: '#FFFFFF', opacity: 0.16 }) +
-        box(x + 0.5, 82.5, 39.5, 0.7, { fill: '#000000', opacity: 0.12 })
+          box(x + 0.5, 66.7, 39.5, 0.5, { fill: '#FFFFFF', opacity: 0.16 }) +
+          box(x + 0.5, 82.5, 39.5, 0.7, { fill: '#000000', opacity: 0.12 }),
       )
     })
   )
@@ -622,6 +662,9 @@ const relayModule: Template = (s) => {
         ),
       )
       .join('')
+  const push = (i: number) =>
+    box(108.6 + i * 4.82, 1.8, 3.4, 4.6, { fill: '#C3C9CD', r: 0.3, stroke: '#000000', sw: 0.15 }) +
+    box(109.4 + i * 4.82, 2.8, 1.8, 2.6, { fill: '#D8C489', r: 0.3, stroke: '#000000', sw: 0.12 })
   const posts = [12, 163]
   return (
     each(2, (i) =>
@@ -660,13 +703,8 @@ const relayModule: Template = (s) => {
         box(94.6 + i * 1.75, 2.2, 1.1, 2.6, { fill: '#D9DEE0', r: 0.2 }) +
         box(94.6 + i * 1.75, 3, 1.1, 1, { fill: '#8C959B' }),
     ) +
-    each(9, (i) => {
-      const x = 108.6 + i * 4.82
-      return (
-        box(x, 1.8, 3.4, 4.6, { fill: '#C3C9CD', r: 0.3, stroke: '#000000', sw: 0.15 }) +
-        box(x + 0.8, 2.8, 1.8, 2.6, { fill: '#D8C489', r: 0.3, stroke: '#000000', sw: 0.12 })
-      )
-    }) +
+    part('button', each(8, push), 'Key 1 … Key 8') +
+    part('button', push(8), 'RSTR') +
     box(20.2, 7.4, 136, 0.8, { fill: '#000000', opacity: 0.18 }) +
     // Bottom opening: eight relays with three terminals each.
     box(20.2, 80.2, 136, 9.6, { fill: '#17325A' }) +
@@ -728,8 +766,10 @@ const din: Template = (s) => {
     led(9.4, 44, false, 'blue', { r: 1.3, off: '#8D969B', name: 'Status' }) +
     ['ON', 'OFF', 'Pair'].map((t, i) => label(13.2, 42.9 + i * 1.75, t, { size: 1.7, color: grey })).join('') +
     middle(9.5, 48.6, 'Status', 1.9, { color: grey, weight: 700 }) +
-    disc(9.5, 55.3, 4.9, { fill: '#0B9FE8', stroke: '#0A6FA3', sw: 0.25 }) +
-    power(9.5, 55.7, 2.8, '#FFFFFF', 0.9) +
+    part(
+      'button',
+      disc(9.5, 55.3, 4.9, { fill: '#0B9FE8', stroke: '#0A6FA3', sw: 0.25 }) + power(9.5, 55.7, 2.8, '#FFFFFF', 0.9),
+    ) +
     label(0.7, 60.6, 'Power', { size: 1.2, color: grey, weight: 700 }) +
     label(0.7, 61.9, 'Monitoring', { size: 1.2, color: grey, weight: 700 }) +
     line(15.2, 57.8, 15.2, 61.6, grey, 0.2) +

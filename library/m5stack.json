@@ -3278,7 +3278,10 @@
                 {
                   "number": 30,
                   "name": "BAT",
-                  "kind": "power"
+                  "kind": "power",
+                  "functions": [
+                    "3.3 V out"
+                  ]
                 }
               ]
             },
@@ -3535,15 +3538,15 @@
                 },
                 {
                   "number": 3,
-                  "name": "G17",
-                  "kind": "signal",
-                  "address": "GPIO17"
-                },
-                {
-                  "number": 4,
                   "name": "G16",
                   "kind": "signal",
                   "address": "GPIO16"
+                },
+                {
+                  "number": 4,
+                  "name": "G17",
+                  "kind": "signal",
+                  "address": "GPIO17"
                 }
               ]
             }
@@ -3746,12 +3749,12 @@
             {
               "kind": "can",
               "count": 1,
-              "label": "PWR-CAN"
+              "label": "PWRCAN"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "PWR-485"
+              "label": "PWR485"
             },
             {
               "kind": "micro_sd",
@@ -3770,7 +3773,7 @@
             {
               "kind": "expansion",
               "count": 1,
-              "label": "StamPLC-Bus"
+              "label": "GPIO.EXT"
             }
           ],
           "chip": "ESP32-S3",
@@ -3853,7 +3856,7 @@
               ]
             },
             {
-              "id": "StamPLC-Bus",
+              "id": "GPIO.EXT",
               "pins": [
                 {
                   "number": 1,
@@ -4154,8 +4157,8 @@
           "digital_inputs": 8,
           "digital_outputs": 4,
           "note": {
-            "tr": "Girişler ve röleler ESP32-S3’e bir G/Ç genişletici üzerinden bağlıdır, bu yüzden GPIO numaraları yoktur. PWR-CAN, PWR-485 ve besleme girişi yan yüzlerdedir.",
-            "en": "Inputs and relays are connected to the ESP32-S3 through an I/O expander and so have no GPIO number. PWR-CAN, PWR-485 and the supply input are on the sides."
+            "tr": "Girişler ve röleler ESP32-S3’e bir G/Ç genişletici üzerinden bağlıdır, bu yüzden GPIO numaraları yoktur. PWRCAN, PWR485 ve besleme girişi yan yüzlerdedir.",
+            "en": "Inputs and relays are connected to the ESP32-S3 through an I/O expander and so have no GPIO number. PWRCAN, PWR485 and the supply input are on the sides."
           }
         }
       ],

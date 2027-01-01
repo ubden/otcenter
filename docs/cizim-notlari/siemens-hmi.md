@@ -10,7 +10,7 @@ Veri dosyası: `library/siemens-hmi.json`. Şablon adı aile kimliğidir, noktal
 - Bütün renk kodları fotoğraftan göz kararıdır, ölçülmedi: **[G]**. Port ayrıntılarının renkleri **[T]**.
 
 Koordinatlar önyüzün sol üst köşesinden yüzdedir: x sağa, y aşağı. `x 14–86` ekranın sol ve sağ kenarıdır.
-JSON'daki derinlik montaj derinliğidir (önyüzün arkasında kalan kısım). Yalnızca Comfort PRO'da toplam derinliktir.
+JSON'daki derinlik montaj derinliğidir (önyüzün arkasında kalan kısım). Comfort PRO'da toplam derinliktir, Mobile Panel'lerde arkadaki tutma kolunu da kapsar.
 Bütün önyüz ölçüleri [B].
 
 ## Bütün aileler için ortak
@@ -26,6 +26,7 @@ Bütün önyüz ölçüleri [B].
 |---|---|
 | Petrol etiket | `#009999` |
 | Eski ailelerin gövdesi (170–377) | `#C4C6C8` kenar, `#D4D6D8` iç yüz |
+| TP/OP 270 ve OP 170B gövdesi | `#C2C0BE` kenar, `#D2D0CD` iç yüz |
 | Eski ailelerin turkuaz alanı | `#7FD0CE` |
 | Comfort ve Basic 2 çerçevesi | `#A2A4A7` |
 | Comfort ve Basic 2 mavi gri alanı | `#7590A3` |
@@ -55,6 +56,8 @@ Bütün önyüz ölçüleri [B].
 - `kp400`: sayı tuşları 3 x 4, x 10–36, y 65–94. Ok tuşları artı düzeninde, ortası x 57, y 75. Çift ok sütunu x 72–80, y 68–82. Sağ sütun x 82–91, y 65–94: en altta ENTER (yeşil), üstünde ACK (sarı). Alt sırada x 40–75, y 87–94 dört sistem tuşu [G]. Toplam 8 F tuşu ve 26 sistem tuşu [B].
 - KTP600 mono PN, color PN ve color DP ile KTP1000 PN ve DP: önyüz ve ölçü aynıdır, ölçü çizimleri tek tek okundu [B]. Mono tipte ekran tek renktir.
 - Alttan görünüş, KTP400 mono [G]: RJ45 x 22–34, ortada iki kıskaç oluğu x 41–54, topraklama vidası x 60, iki uçlu besleme fişi x 68–78. DP tiplerinde RJ45 yerine 9 uçlu Sub-D ve arkada DIP anahtarı bulunur [B].
+- DP tiplerinde PROFIBUS soketinin adı X2'dir (s. 141) [B].
+- KP300 derinliği 28,9 mm'dir (ölçü çizimi, s. 122) [B]; önyüz plakası buna 6,2 mm ekler.
 
 ## siemens-basic-panels-2
 
@@ -64,6 +67,9 @@ Bütün önyüz ölçüleri [B].
 - KTP400 ve KTP900 için KTP700 oranları kullanılır; KTP400'de tuş sırası y 74–87 [T].
 - F tuşları (`f_keys`: 4, 8, 8 veya 10) [B]: dolu kare değil, ince beyaz L çizgisiyle belirtilir; yanında küçük rakamla `F1`, `F2`... yazar [G]. Ekran genişliğine eşit aralıkla dağıtılır.
 - Alttan görünüş, soldan sağa [G]: PN tiplerinde RJ45, USB A, besleme. DP tiplerinde USB A, 9 uçlu Sub-D, besleme.
+- USB A soketinin adı X60'tır [B].
+- Derinlikler kılavuzun ölçü çizimlerindendir (10/2024, s. 110–115) [B]: KTP400 35, KTP700 39, KTP900 40, KTP1200 55 mm. Önyüz plakası buna 6,2 mm ekler. KTP400'ün eni 140 mm'dir.
+- KTP900 için bir kataloğun tablosu 55 mm yazar; ölçü çizimi esas alındı.
 
 ## siemens-comfort
 
@@ -75,15 +81,19 @@ Bütün önyüz ölçüleri [B].
   - TP1500: ekran x 10–90, y 13–81. TP1900 aynı oranla çizilir [T].
   - TP2200: ekran x 7–93, y 11–83.
 - KTP400: siyah alan x 9–91, y 4–70. Ekran x 15–85, y 16–64. Ekranın sağında mavi `TOUCH`. 4 F tuşu y 74–86.
-- KP400 (`keypad: "below"`): mavi alanda siyah çevre x 15–85, y 3–42; ekran x 18–82, y 10–40. F tuşları 2 sıra x 4, y 44 ve 53. Tuş takımı y 63–97: solda sayılar 3 x 4, ortada oklar, yanında çift ok sütunu, sağ sütunda HELP, ESC, ACK (sarı), ENTER (yeşil). Alt sırada TAB, INS/DEL, SHIFT, CTRL, ALT.
-- KP700 (`keypad: "right"`): mavi alan x 5–74, y 2–86. Siyah alan x 13–67, y 2–67. Ekran x 15–65, y 18–63. Yan F tuşları x 6–12 ve x 68–73. Alt F tuşları 2 sıra, y 68–86. Tuş takımı x 75–98, y 18–94: üstte sayılar, ortada sistem tuşları, altta oklar.
-- KP900 ve KP1200: KP700 düzeni; çizimde aynı bölünme görülür [G]. KP1200'de ekran x 12–70, y 14–72.
+- KP400, KTP400, KP700, KP900, KP1200, KP1500: her tuşun yeri milimetre olarak Comfort kılavuzunun ölçü çizimlerinden okundu (s. 200–207) ve `COMFORT_FRONTS` içinde durur. Tuşlar kabarık değildir: folyo üzerinde köşe çizgisiyle ayrılır (fotoğraflar s. 16 ve 70). SHIFT beyaz, ACK sarı, ENTER yeşildir.
+- F tuşları: tek sayılar solda, çiftler sağda, kalanlar altta iki sırada. KP700 4+4+16, KP900 5+5+16, KP1200 7+7+20, KP1500 8+8+20.
 - KP1500: ekran x 13–78, y 10–78. Sağ F sütunu x 82–86, sayı tuşları x 88–98, y 8–33. Oklar sağ altta.
 - F tuşu sayıları [B]: 8, 4, 24, 26, 34, 36. Sol, sağ ve alt dağılımı (`f_left`, `f_right`, `f_bottom`) çizimden sayıldı [G]; alt tuşlar iki eşit sıradır.
 - Arka gövde koyu mavi gri, ortalanmış kutudur [G]. Arkada iki kart yuvası: veri kartı ve sistem kartı [B].
+- Kart yuvalarının adı bütün tiplerde arkada yazar: X51 veri, X50 sistem (s. 17, 66) [B].
+- Derinlik, KP1500, TP1500, TP1900 ve TP2200 [B]: 73,2 mm (yeni sürüm, s. 206, 212, 214, 216). Eski sürümde (sipariş kodu -0AX0) 73,1 mm (s. 205, 211, 213, 215).
 - Alttan görünüş, soldan sağa [G]:
   - 7–12 inç: besleme X80, topraklama, X2, X61/X62, X1 (iki RJ45), X90, X60.
   - 15 inç ve üstü: X80, topraklama, X2, X3, X1, X61/X62, X90. Eski sürümde sonda X60.
+- X61 ve X62 üst üstedir, ortaları arası yaklaşık 9 mm'dir [G]. Arkaya yakın olan X61'dir: arkadaki yazılar soketleri bu sırayla gösterir (s. 19; Outdoor kılavuzunda s. 10) [G].
+- 15 inç ve üstünde soketlerin önyüz plakasına uzaklığı TP1500 çiziminden ölçüldü (s. 212, X60 için s. 211) [G]: X90 37,4, X62 38,6, X80 39,7, X1 ve X3 42,1, X2 42,3, X61 47,7 mm. Dört modelin arka kutusu aynıdır. X60, X90'ın 15,8 mm yanındadır (s. 211).
+- 15 inç ve üstünde topraklama vidasının yeri kesin değildir: s. 21'deki işaret X80 ile X2'nin arasını gösterir, ölçü çizimlerinde (s. 211, 212; Outdoor TP1500 için s. 30) ise tek vida X80'in öbür yanında, kutunun dışındadır. Yeri bu yüzden yaklaşık sayılır.
 
 ## siemens-comfort-outdoor
 
@@ -93,6 +103,8 @@ Bütün önyüz ölçüleri [B].
 - Ekran siyah cam, x 13–87, y 20–80. `TOUCH` yazısı ve tuş yoktur [G].
 - TP1500 Outdoor aynı düzenle çizilir; ekranı x 10–90, y 13–81 [T].
 - Alt portlar 7 inçlik standart Comfort gibidir; X3 yoktur [B].
+- X90 iki jaktır: arkaya yakın yeşil olan ses çıkışı (Line OUT), öne yakın kırmızı olan ses girişi (Line IN) [B, sıra G].
+- Derinlik [B]: TP700 64,5 mm, TP1500 74 mm (kılavuz 03/2016, s. 29–30). İkisinin arka kutusu aynıdır; TP1500'de 9,5 mm daha geride durur.
 
 ## siemens-comfort-pro
 
@@ -101,7 +113,7 @@ Bütün önyüz ölçüleri [B].
 - Ekran [G]: TP1200 x 8–92, y 13–87. TP1500 x 6–94, y 11–89. TP1900 x 5–95, y 10–90. TP2200 x 5–95, y 9–91.
 - Arka gövde açık gridir (`#D8D9DA`). Ortada üst kenardan %80'e kadar inen, x 26–74 arası çıkıntı ve beş düşey soğutma çizgisi vardır [G].
 - Bağlantı parçası istenirse alt kenarın ortasına çizilir: 76 mm genişlik, 48 mm yükseklik [B]. JSON'daki yükseklik bunu kapsamaz.
-- Portlar arka kapağın altındadır; dışarıdan görünmez [B].
+- Portlar arka kapağın altındadır; dışarıdan görünmez [B]. Dört modelde de aynıdır: X80, X2, X3, X1 P1, X1 P2, X61, X62 ve X90 (yalnızca ses çıkışı). TP1200'de de X3 vardır [B].
 
 ## siemens-mobile-panels-2
 
@@ -113,6 +125,9 @@ Bütün önyüz ölçüleri [B].
 - Ekran [G]: 4 inç x 25–75; 7 inç x 19–81; 9 inç x 18–82. Gövde yüksekliğinin %20'si ile %80'i arası.
 - Petrol etiket ekranın sol üstünde. Tuşların LED'i vardır [B].
 - Yan görünüşte sağ üstte yuvarlak bir düğme ve arkada tutma kolu vardır [G]. Kablo çıkışı ve onay düğmesi okunan çizimde ayırt edilemedi.
+- Derinlik, tutma kolu dahil [B] (kılavuz 09/2018, s. 225–229): KTP400F 87, KTP700 ve KTP700F 89, KTP900 ve KTP900F 91 mm.
+- X61 kapağının yeri aynı çizimlerden ölçüldü [G]. Sol yanda, en arkadan yaklaşık 59 mm (9 inçte 62,5 mm) öndedir. Üst kenardan uzaklığı KTP400F'de 51, KTP700'de 31, KTP700F'de 54, KTP900'de 32, KTP900F'de 55 mm'dir.
+- Arkadaki bağlantı bölmesinde RJ45 (X1 P1), bağlantı kablosunun 12 uçlu fişi (X80) ve SD kart yuvası (X50) vardır; KTP400F'de kart yuvası yoktur [B]. USB A (X61) yan kenarda, kapak altındadır [B].
 
 ## siemens-unified-basic
 
@@ -148,6 +163,8 @@ Bütün önyüz ölçüleri [B].
 - KP8 ve KP8F (`columns: 2, rows: 4`) [G]: sütunlar x 21–47 ve 52–78, sıralar y 15–87 arasında eşit aralıklı. İki tipin önyüzü aynıdır.
 - Tuş yüzeyi LED'i [B]: kırmızı, mavi, yeşil, sarı, beyaz. Yanarken bütün yüz o renkle dolar: `#D8232A`, `#2C6FBF`, `#3BA55C`, `#E5B33B`, `#F5F6F6`.
 - Arka yüz, KP8 [G]: açık gri. Üstte x 33–60, y 17–25 arası siyah klemens (besleme ve giriş/çıkış). Altta y 76–90 arası yan yana iki RJ45.
+- İki RJ45 soketinin adı X1 P1 ve X1 P2'dir [B].
+- KP32F'nin X60, X61 ve X80 klemenslerinde uç aralığını kılavuz vermez. Arka yüz fotoğrafından (05/2022, s. 17) X60 ve X61 için yaklaşık 3,7 mm ölçüldü [G]; bu değer veriye yazılmadı.
 
 ## siemens-panels-70
 
@@ -159,17 +176,21 @@ Bütün önyüz ölçüleri [B].
 
 ## siemens-panels-170
 
-- Fotoğraf görülmedi. Yerleşim, aynı ölçüdeki TP 177 ve OP 177B'den tahmin edildi [T].
+- Fotoğraf görülmedi. TP 170A ve TP 170B'nin yerleşimi aynı ölçüdeki TP 177'den alındı [T].
 - TP170A ve TP170B (`keys: false`): `siemens-panels-177` içindeki 6 inç dokunmatik düzeni.
-- OP170B (`keys: true`): ekran üst ortada, x 25–75, y 12–47. 24 F tuşu ekranın iki yanında ve altında, sistem tuşları en altta [T]. 24 F tuşunun 18'inde LED vardır, 35 sistem tuşu bulunur [B].
+- OP170B (`keys: true`): ekranın, 24 F tuşunun ve 35 sistem tuşunun yeri kılavuzun ölçü çiziminden (12/2001, s. 10-5), tuşların yazısı s. 4-8'deki resimden alındı [G]. 24 F tuşunun 18'inde LED vardır [B]; F9–F14'te yoktur [G]. Cihazın renkli resmi görülmedi, renkler OP 270 gibi alınır [T].
 - Renkler eski aile renkleri. Yazı: `SIMATIC PANEL` [T].
 
 ## siemens-panels-270
 
-- Fotoğraf görülmedi; ölçüler ve tuş sayıları [B], yerleşim [T].
-- TP270 6": `siemens-panels-177` 6 inç dokunmatik düzeni. TP270 10": `siemens-mp-277` 10" Touch düzeni, yazı `SIMATIC PANEL`.
-- OP270 6": `siemens-panels-277` OP 277 düzeni. 24 F tuşu (18 LED'li), 36 sistem tuşu [B].
-- OP270 10": `siemens-mp-277` 10" Key düzeni. 36 F tuşu (28 LED'li), 38 sistem tuşu [B].
+- Önyüz fotoğrafları kılavuzdadır (03/2004, s. 5-1 ile 5-4 arası), ölçü çizimleri s. 12-1 ile 12-4 arasındadır [G]. Gövde sıcak gridir, yanlarda koyu şerit vardır.
+- TP270 6" [G]: turkuaz alan x 15–84, y 16–87. `TOUCH` x 85–92, y 16–46. TP270 10" [G]: turkuaz alan x 11–89, y 12–88. `TOUCH` x 90–94, y 12–27. Yazı `SIMATIC PANEL`.
+- OP270 6": 24 F tuşu (18 LED'li), 36 sistem tuşu [B]. F tuşları koyu gri, sistem tuşları orta gridir [G].
+- OP270 10": 36 F tuşu (28 LED'li), 38 sistem tuşu [B]. Yalnızca ekranın altındaki ilk F sırasında LED yoktur [G].
+- Tuş takımı [G], yazılar s. 5-6 ve 5-7'den: solda `/ * - +` (10 inçte `=` de), yanında rakamlar ve altlarında `. 0 ,`. Son sıra 6 inçte `A-Z`, `=`, boşluk; 10 inçte `#`, `;`, boşluk. Altında geri silme, `INS DEL`, `TAB`; 10 inçte `A-Z` bu sıranın solundadır. Sonra `HOME` ve `END`, oklar, `HELP`, `ESC`, `ACK`; en altta `FN`, `SHIFT`, `CTRL`, `ALT`, `ENTER`. Aynı iki tuş takımı OP 277, MP 277 ve MP 377 Key tiplerinde de vardır, orada mavi gridir.
+- 10 inç tiplerin arkasında IF 1A, IF 1B, IF 2, USB ve CF-CARD yazar (s. 1-12) [B]. 6 inç tiplerin arka yazısı görülmedi.
+- Alttan görünüş, önyüz yukarıdayken soldan sağa [G]: USB A, IF 2, IF 1A, IF 1B, pil soketi, besleme, topraklama. Sub-D soketlerinin ve DIP anahtarının yeri arkadan görünüşlerden ölçüldü (s. 1-12, 1-13). Besleme, pil ve USB, 10 inç tiplerde arkadaki yazının hizasındadır; 6 inç tiplerde aynı aralık kabul edildi [T].
+- 10 inç tiplerin CF yuvası arka kutunun yan duvarındadır, cihazın kenarında değil (s. 1-12, 1-14, 12-1, 12-3) [G].
 
 ## siemens-panels-177
 
@@ -178,16 +199,15 @@ Bütün önyüz ölçüleri [B].
 - `keys: "four"` (TP 177B 4"): turkuaz alan x 11–90, y 11–88. Ekran x 15–85, y 16–64. 4 F tuşu y 74–87, sol üst köşeleri siyah kare [G].
 - `keys: "full"` (OP 177B): turkuaz alan x 15–85, y 9–46 ve ortada x 21–78 ile y 68'e kadar iner. Ekran x 25–75, y 15–59. `TOUCH` yatay yazılıdır, x 58–76, y 8–14. Solda x 12–18 ve sağda x 81–87 birer sütun: üstte 4 tuş (y 15–50), altta 3 tuş (y 64–90). Ortada 6 sütun x 3 sıra, x 26–75, y 64–90 [G]. Toplam 32 tuş, çizimden sayıldı.
 - Alttan görünüş, TP 177B 4", soldan sağa [G]: 9 uçlu Sub-D (X10), kıskaç oluğu, RJ45 (X1), sağda üstte besleme ve altında USB A (X20). Bellek kartı yuvası yan yüzdedir [B].
+- TP 177B 6" ve OP 177B iki tiptir: PN/DP ve DP. Kütüphanedeki kayıtlar PN/DP tipidir. DP tipinde RJ45'in yeri kapalıdır ve ekran 256 renk yerine mavi tonlu 4 renk gösterir [B].
+- Alttan görünüş, TP 177B 6" ve OP 177B, önyüz aşağıdayken soldan sağa [G]: topraklama, besleme, 9 uçlu Sub-D, RJ45 (yalnızca PN/DP), USB A. Arkada sağda MultiMediaCard yuvası vardır; SD kart almaz [B].
+- Arkadaki yazılar [B]: TP 177B 4"te X10/IF 1B, X1, X20 ve kart yuvasında X30 (s. 20). TP 177A'da IF 1B; TP 177B 6" ve OP 177B'de IF 1B, ETHERNET, USB ve MultiMediaCard (s. 17, 18, 21). Kılavuzun tablosu bu soketlere X10, X1 ve X20 der.
 
 ## siemens-panels-277
 
 - TP 277 (`keys: false`): önyüzü TP 177B 6" ile aynı ölçü ve düzendedir. Ekran çevresi x 16–84, ekran x 22–78 [G].
-- OP 277 (`keys: true`) [G]: gümüş gri yüz. Turkuaz alan x 9–66, y 12–74. Ekran x 17–57, y 18–62.
-  - Sol F sütunu x 9–14, sağ F sütunu x 61–66: üstte 4 tuş (y 17–52), altta 2 tuş (y 65–83).
-  - Alt F tuşları 2 sıra x 6, x 18–55, y 65–83. Toplam 24.
-  - Tuş takımı mavi gri, x 71–92: üstte y 9–47 harf ve sayı tuşları, y 49–57 sistem tuşları, çift ok sütunu x 69–74, y 45–60.
-  - Oklar artı düzeninde, ortası x 79, y 70. Sağ sütunda HELP y 63, ESC y 70, ACK (sarı) y 78, ENTER (yeşil) y 88.
-  - Alt sırada x 67–86, y 88: TAB, SHIFT, CTRL, ALT.
+- OP 277 (`keys: true`) [G]: gümüş gri yüz. Ekranın ve tuşların yeri ölçü çiziminden (09/2007, s. 12-2), renkler önyüz fotoğrafından (s. 1-3) alındı. Turkuaz alan x 9–64, y 13–63 ve ortada x 16–57 ile y 74'e kadar iner. F tuşları açık gri, 36 sistem tuşu mavi gridir; dizilişi OP 270 6" gibidir.
+- Arkada IF 1B, ETHERNET, USB ve Multi Media Card yazar (s. 1-3, 1-4) [B].
 - Yazı: `SIMATIC PANEL` [G].
 
 ## siemens-mp-277
@@ -195,17 +215,21 @@ Bütün önyüz ölçüleri [B].
 - Yazı her modelde `SIMATIC MULTI PANEL` [G].
 - 8" Touch [G]: yeşilimsi gri kenar (`#A3ADA6`), metalik iç yüz. Turkuaz alan x 14–85, y 13–87. Ekran x 18–82, y 19–81. `TOUCH` x 86–92, y 13–45.
 - 10" Touch [G]: turkuaz alan x 14–86, y 14–86. Ekran x 18–82, y 20–79. `TOUCH` x 87–94, y 14–38.
-- 8" Key [G]: petrol etiket x 5–14. Ekran x 16–60, y 15–67. Yan F tuşları 5+5 (x 9–13 ve 63–67, y 13–59). Alt F tuşları 2 sıra x 8, x 17–60, y 71–88. Tuş takımı x 69–92, y 13–88. Toplam 26 F tuşu, 18'i LED'li [B].
-- 10" Key [G]: çerçevenin dört köşesine yakın, sol ve sağ kenarda yarım yuvarlak vida yuvası vardır. Turkuaz alan x 10–67, y 11–74. Ekran x 16–61, y 13–64. Yan F tuşları 6+6, y 11–57. Alt F tuşları 3 sıra x 8, x 17–61, y 68–88. Tuş takımı x 71–92: harf ve sayılar y 14–40, sistem tuşları y 43–49, oklar ortası x 80, y 71, ACK sarı y 77, ENTER yeşil y 86. Kılavuz 34 F tuşu (26 LED'li) yazar [B], çizimde 36 sayıldı.
-- Alttan görünüş, 8" Touch, soldan sağa [G]: iki USB A (X20, X21), RJ45 (X1), 9 uçlu Sub-D (X10), besleme.
+- 8" Key [G]: yerler ölçü çiziminden (07/2014, s. 184), renkler ve yazılar s. 62'deki fotoğraftan. Yan F tuşları 5+5, alt F tuşları 2 sıra x 8; ekranın altındaki ilk sırada LED yoktur. Toplam 26 F tuşu, 18'i LED'li [B]. 36 sistem tuşu OP 270 6" dizilişindedir.
+- 10" Key [G]: yerler ölçü çiziminden (s. 186). Sol ve sağ kenarda ikişer açık vida yuvası vardır. Yan F tuşları 6+6, alt F tuşları 3 sıra x 8. 38 sistem tuşu OP 270 10" dizilişindedir. Kılavuz 34 F tuşu (26 LED'li) yazar [B], çizimde 36 sayıldı.
+- Alttan görünüş, 8" Touch, soldan sağa [G]: iki USB A, RJ45, 9 uçlu Sub-D, besleme.
+- Arkadaki yazılar (s. 11, 12, 14, 15) [B]: Ethernet Touch tiplerinde `LAN`, Key tiplerinde `ETHERNET`; seri port `IF 1B`, yalnızca 10" Key'de `IF.1`; iki USB soketi de `USB`. Kılavuzun tablosu bu soketlere X1, X10, X20 ve X21 der.
+- 8" Touch derinliği 60 mm'dir (ölçü çizimi, s. 183) [B].
 
 ## siemens-mp-377
 
-- Fotoğraf görülmedi; yerler ölçü çizimindendir [G]. Renkler MP 277 gibi alınır [T].
+- Yerler ölçü çizimindendir [G]. 12" Key'in önyüz fotoğrafı kılavuzdadır (09/2007, s. 68); Touch tiplerinin renkleri MP 277 gibi alınır [T].
 - 12" Touch: ekran x 13–86, y 16–85; çevresinde ince çift çizgi. `TOUCH` x 89–94, y 13–31.
 - 15" Touch: ekran x 12–88, y 13–87. `TOUCH` x 91–95, y 11–31.
 - 19" Touch: ekran x 11–89, y 10–86. Çizimde etiket, yazı ve `TOUCH` görülmez.
-- 12" Key: köşelere yakın dört vida yuvası. Ekran x 13–64, y 13–73. Yan F tuşları 8+8 (x 7–11 ve 67–70, y 13–66). Alt F tuşları 2 sıra x 10, x 14–63, y 76–89. Tuş takımı x 71–92: üst grup y 14–40, tek sıra y 47–52, oklar ortası x 82, y 73, alt sıra y 83–89.
+- 12" Key [G]: yerler ölçü çiziminden (s. 258). Solda S1–S8, sağda S9–S16, altta F1–F10 ve F11–F20 (adlar s. 68 ve 263); hepsi LED'lidir. 38 sistem tuşu OP 270 10" dizilişindedir, yalnızca son sıra `SHIFT` ile başlar.
+- Alttan görünüş, önyüz aşağıdayken soldan sağa [G]: besleme, 9 uçlu Sub-D (X10), iki RJ45 (X1 P1, X1 P2), iki USB A (X20, X21), üst üste iki ses jakı (X40): arkadaki yeşil çıkış, öndeki kırmızı giriş. 12" Key'in resminde (s. 18) yalnız yeşil jak görünür; öndekinin yerini bir montaj kelepçesi kapatır.
+- Kart yuvalarının adı arkada yazar: X30 SD ve MultiMediaCard, X31 CompactFlash (s. 17) [B].
 
 ## siemens-ipc477e
 
@@ -217,9 +241,10 @@ Bütün önyüz ölçüleri [B].
 
 ## Belirsiz kalanlar
 
-- TP/OP 170 ve 270 ailelerinin önyüzü hiç görülmedi.
+- TP 170A, TP 170B ve OP 170B'nin yalnızca çizimi görüldü; renkleri belgeden değildir.
+- TP 270 6" ve OP 270 6"da topraklama vidasının yeri kesin değildir. Arkadan görünüşte (s. 1-13) bir girintide büyük bir vida vardır, ama kılavuz adını yazmaz.
 - KP400 Basic color PN: kılavuz çizimi 162 x 190 mm, Japonya broşürünün tablosu 150 x 186 mm. Çizim esas alındı.
-- KP900, KP1200 ve KP1500 Comfort'ta F tuşlarının sol, sağ ve alt dağılımı küçük bir çizimden sayıldı.
+- KP1500 Comfort'ta SHIFT, CTRL ve ALT tuşlarının sırası hiçbir sayfada yazmıyor; bu üç tuş çizimde adsız durur.
 - Mobile Panel'lerin tuş altındaki kare düğmeleri ile yan düğmelerinin görevi okunmadı.
 - LED renkleri yalnızca Key Panel tuşları için belgelidir.
 

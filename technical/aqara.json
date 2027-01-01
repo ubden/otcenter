@@ -1,0 +1,1112 @@
+{
+ "vendor": "aqara",
+ "sources": {
+  "t2m": {
+   "title": "Aqara Dual Relay Module T2 user manual",
+   "url": "https://cdn.shopify.com/s/files/1/0710/9220/7830/files/28fc979c3a105e7e04ec0544f5d2c223.pdf"
+  },
+  "t2f": {
+   "title": "Aqara Dual Relay Module T2 FAQ",
+   "url": "https://www.aqara.com/en/dual-relay-module-t2/dual-relay-module-t2-faq/"
+  },
+  "t2": {
+   "title": "Aqara Dual Relay Module T2 product page",
+   "url": "https://www.aqara.com/eu/product/dual-relay-module-t2/"
+  },
+  "thm": {
+   "title": "Temperature and Humidity Sensor quick start guide",
+   "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Temperature-and-Humidity-Sensor_Manuals_EU.pdf"
+  },
+  "dom": {
+   "title": "Door and Window Sensor quick start guide",
+   "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Door-and-Window-Sensor_Manuals_EU.pdf"
+  },
+  "dos": {
+   "title": "Door and Window Sensor specifications",
+   "url": "https://aqara.com/us/product/door-and-window-sensor/specs/"
+  },
+  "wam": {
+   "title": "Water Leak Sensor quick start guide",
+   "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Water-Leak-Sensor_Manuals_EU.pdf"
+  },
+  "vim": {
+   "title": "Vibration Sensor quick start guide",
+   "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Vibration-Sensor_Manuals_EU.pdf"
+  },
+  "vis": {
+   "title": "Vibration Sensor specifications",
+   "url": "https://www.aqara.com/eu/product/vibration-sensor/specs/"
+  },
+  "p1m": {
+   "title": "Motion Sensor P1 user manual",
+   "url": "https://cdn.aqara.com/cdn/website/mainland/static/docs/Motion-Sensor-P1_User-Manual.pdf"
+  },
+  "p1f": {
+   "title": "Motion Sensor P1 FAQ",
+   "url": "https://www.aqara.com/eu/support/motion-sensor-p1"
+  },
+  "p1s": {
+   "title": "Motion Sensor P1 specifications",
+   "url": "https://www.aqara.com/en/product/motion-sensor-p1/specs/"
+  },
+  "zt": {
+   "title": "Zigbee2MQTT device page, WSDCGQ11LM",
+   "url": "https://www.zigbee2mqtt.io/devices/WSDCGQ11LM.html"
+  },
+  "zd": {
+   "title": "Zigbee2MQTT device page, MCCGQ11LM",
+   "url": "https://www.zigbee2mqtt.io/devices/MCCGQ11LM.html"
+  },
+  "zw": {
+   "title": "Zigbee2MQTT device page, SJCGQ11LM",
+   "url": "https://www.zigbee2mqtt.io/devices/SJCGQ11LM.html"
+  },
+  "zv": {
+   "title": "Zigbee2MQTT device page, DJT11LM",
+   "url": "https://www.zigbee2mqtt.io/devices/DJT11LM.html"
+  },
+  "zp": {
+   "title": "Zigbee2MQTT device page, RTCGQ14LM",
+   "url": "https://www.zigbee2mqtt.io/devices/RTCGQ14LM.html"
+  },
+  "wap": {
+   "title": "Water Leak Sensor product page",
+   "url": "https://www.aqara.com/en/product/water-sensor/"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "aqara.relay.dcm-k01"
+   ],
+   "sources": [
+    {
+     "of": "t2m",
+     "where": "p. 02–06"
+    },
+    {
+     "of": "t2f",
+     "where": "wiring, dry and wet contact, interlock"
+    },
+    {
+     "of": "t2",
+     "where": "safety features and footnotes 2–6"
+    }
+   ],
+   "terms": {
+    "L": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–250 V AC",
+      "en": "100–250 V AC"
+     },
+     "what": {
+      "tr": "Faz, modülün kendi beslemesi.",
+      "en": "Live, supply of the module itself."
+     },
+     "tip": {
+      "tr": "Üretici DC beslemede hangi ucun artı olduğunu okunabilen belgelerde yazmaz. DC için kutudaki şemaya bakın, tahmin etmeyin.",
+      "en": "For a DC supply the documents that could be read do not say which terminal is plus. Go by the drawing in the box and do not guess."
+     }
+    },
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr, modülün beslemesi için şarttır.",
+      "en": "Neutral, needed for the supply of the module."
+     }
+    },
+    "LIN": {
+     "role": "supply_in",
+     "level": {
+      "tr": "Şebekede 100–250 V AC",
+      "en": "100–250 V AC on mains"
+     },
+     "what": {
+      "tr": "Rölelere giren faz. Köprü takılıyken LOUT ucunu da besler.",
+      "en": "Live for the relays. With the jumper it feeds LOUT too."
+     }
+    },
+    "LOUT": {
+     "role": "common",
+     "level": {
+      "tr": "Köprü takılıysa şebeke gerilimi",
+      "en": "Mains when the jumper is fitted"
+     },
+     "what": {
+      "tr": "İki rölenin ortak ucu.",
+      "en": "Common terminal of the two relays."
+     },
+     "tip": {
+      "tr": "Kuru kontak için LIN ile LOUT arasındaki kırmızı köprüyü çıkarın. Köprü takılıyken buraya kombi veya kontrol girişi bağlamayın.",
+      "en": "For a dry contact take out the red jumper between LIN and LOUT. With the jumper in place do not connect a boiler or control input here."
+     }
+    },
+    "L1": {
+     "role": "output",
+     "level": {
+      "tr": "En çok 10 A dirençli, iki kanal toplamı",
+      "en": "10 A resistive at most, both channels together"
+     },
+     "what": {
+      "tr": "Birinci röle çıkışı. Köprü varken faz verir, köprüsüz kuru kontaktır.",
+      "en": "Output of the first relay. With the jumper it gives live, without it is a dry contact."
+     }
+    },
+    "L2": {
+     "role": "output",
+     "level": {
+      "tr": "En çok 10 A dirençli, iki kanal toplamı",
+      "en": "10 A resistive at most, both channels together"
+     },
+     "what": {
+      "tr": "İkinci röle çıkışı. Köprü varken faz verir, köprüsüz kuru kontaktır.",
+      "en": "Output of the second relay. With the jumper it gives live, without it is a dry contact."
+     },
+     "tip": {
+      "tr": "İki yönlü motorda uygulamadaki kilitleme (interlock) ayarını açmadan bağlantı yapmayın.",
+      "en": "For a motor with two directions switch on the interlock in the app before you connect it."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Yalnız duvar anahtarı; ucu gerilimli sayın",
+      "en": "Wall switch only; treat the terminal as live"
+     },
+     "what": {
+      "tr": "Birinci duvar anahtarı. Anahtar S1 ile COM arasına bağlanır.",
+      "en": "First wall switch. It goes between S1 and COM."
+     },
+     "tip": {
+      "tr": "Buraya faz veya nötr bağlamayın.",
+      "en": "Do not connect live or neutral here."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Yalnız duvar anahtarı; ucu gerilimli sayın",
+      "en": "Wall switch only; treat the terminal as live"
+     },
+     "what": {
+      "tr": "İkinci duvar anahtarı. Anahtar S2 ile COM arasına bağlanır.",
+      "en": "Second wall switch. It goes between S2 and COM."
+     },
+     "tip": {
+      "tr": "Buraya faz veya nötr bağlamayın.",
+      "en": "Do not connect live or neutral here."
+     }
+    },
+    "COM": {
+     "role": "common",
+     "level": {
+      "tr": "Ucu gerilimli sayın",
+      "en": "Treat the terminal as live"
+     },
+     "what": {
+      "tr": "İki duvar anahtarının ortak ucu.",
+      "en": "Common terminal of the two wall switches."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutmak ağ ayarını siler, 3 hızlı basış sinyal mesafesini sınar. Sert aletle bastırmayın.",
+      "en": "Pairing button. Holding it for 5 seconds clears the network data, 3 quick presses test the range. Do not push it with a hard tool."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–250 V AC, 50/60 Hz veya 24–60 V DC",
+     "en": "100–250 V AC, 50/60 Hz, or 24–60 V DC"
+    },
+    "output": {
+     "tr": "2 röle, sınırlar iki kanalın toplamıdır. AC: dirençli 10 A / 2500 W, LED ve kompakt lamba 1 A / 250 W, motor 1 A (1/4 HP). DC, yalnız dirençli: 24–30 V ile 10 A / 300 W, 30–60 V ile 1 A / 60 W",
+     "en": "2 relays, the limits are the sum of both channels. AC: resistive 10 A / 2500 W, LED and compact lamps 1 A / 250 W, motor 1 A (1/4 HP). DC, resistive only: 10 A / 300 W at 24–30 V, 1 A / 60 W at 30–60 V"
+    },
+    "fuse": {
+     "tr": "Önüne 10 A sigorta",
+     "en": "10 A breaker before it"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Buata veya panoya konan iki kanallı Zigbee röle modülüdür. Kutudan çıkan kırmızı köprü çalışma şeklini belirler: LIN ile LOUT arasında köprü varsa çıkışlar faz verir, köprü yoksa iki kontak kurudur. Gücü yalnız AC beslemede ölçer.",
+    "en": "A Zigbee relay module with two channels for a wall box or cabinet. The red jumper from the box decides how it works: with it between LIN and LOUT the outputs give live, without it the two contacts are dry. It measures power only on an AC supply."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Motor ve LED sınırı yalnız 1 A değeridir, 10 A dirençli yük içindir. Daha büyüğünü kontaktörle açıp kapatın.",
+     "en": "For motors and LED lamps the limit is only 1 A; the 10 A are for resistive loads. Switch anything larger with a contactor."
+    },
+    {
+     "tr": "Kabloyu 6–8 mm soyun. Anten teli dahil bütün iletkenler gerilimli olabilir; modülü elin yetişemeyeceği kapalı yere koyun.",
+     "en": "Strip the wire by 6–8 mm. Every conductor including the antenna wire may be live, so mount it closed and out of reach."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, iki kez yavaş yanıyor",
+      "en": "LED blue, two slow flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağa bağlandı.",
+      "en": "It has joined the network."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Güç hep 0 görünüyor",
+      "en": "Power always reads 0"
+     },
+     "meaning": {
+      "tr": "Besleme DC olabilir: güç ölçümü yalnız AC beslemede çalışır. Kuru kontak bağlantısında ölçüp ölçmediği kaynaklarda çelişkilidir.",
+      "en": "The supply may be DC: power is measured only on an AC supply. Whether it measures with the dry contact is told differently by the sources."
+     },
+     "remedy": {
+      "tr": "Kuru kontak veya DC gerekiyorsa gücü başka bir cihazla ölçün.",
+      "en": "If you need the dry contact or DC, measure the power with another device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "L1 ve L2 üzerinde gerilim yok",
+      "en": "No voltage on L1 and L2"
+     },
+     "meaning": {
+      "tr": "LOUT beslenmiyor: köprü çıkarılmış.",
+      "en": "LOUT has no supply: the jumper is out."
+     },
+     "remedy": {
+      "tr": "Faz veren çıkış isteniyorsa elektrikçi köprüyü LIN ile LOUT arasına takar.",
+      "en": "If the outputs shall give live, the electrician fits the jumper between LIN and LOUT."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Çıkış kendiliğinden kapanıyor",
+      "en": "Output goes off by itself"
+     },
+     "meaning": {
+      "tr": "Modülün aşırı yük ve aşırı ısınma koruması vardır; uygulamada güç sınırı da ayarlanabilir.",
+      "en": "The module protects itself against overload and overheating; a power limit can also be set in the app."
+     },
+     "remedy": {
+      "tr": "İki kanalın toplam akımını ölçün, LED ve motorda 1 A sınırına bakın. Modülün havasız kalmadığını kontrol edin.",
+      "en": "Measure the current of both channels together and mind the 1 A for LED lamps and motors. Check that the module gets air."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "aqara.sensor.wsdcgq11lm"
+   ],
+   "sources": [
+    {
+     "of": "thm",
+     "where": "product introduction, specifications"
+    },
+    {
+     "of": "zt",
+     "where": "pairing, notes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Eşleştirme butonu, üst kenarda. 5 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır, tek basış sinyali sınar.",
+      "en": "Pairing button at the upper edge. Holding it for 5 seconds clears the network data and starts pairing, a single press tests the signal."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2032 pil yuvası. Arka kapağın altındadır.",
+      "en": "Holder for the CR2032 cell. It is under the rear cover."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet CR2032 pil, 3 V DC",
+     "en": "1 CR2032 cell, 3 V DC"
+    },
+    "battery": {
+     "tr": "CR2032",
+     "en": "CR2032"
+    },
+    "input": {
+     "tr": "Sıcaklık -20 ile 50 °C (±0,3 °C), nem %0–100 (±%3), hava basıncı 30–110 kPa (±0,12 kPa)",
+     "en": "Temperature -20 to 50 °C (±0.3 °C), humidity 0–100 % (±3 %), air pressure 30–110 kPa (±0.12 kPa)"
+    },
+    "temperature": {
+     "tr": "Ölçme aralığı -20 ile 50 °C",
+     "en": "Measuring range -20 to 50 °C"
+    },
+    "protection": {
+     "tr": "IP sınıfı belgede yok; yalnız iç mekan, kuru yer",
+     "en": "No IP class in the document; indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "Sıcaklık, bağıl nem ve hava basıncını ölçen pilli Zigbee sensörüdür. Kablo gerekmez; değerler koordinatörden Zigbee2MQTT içine gelir. Sürekli değil, değişim oldukça ölçüm gönderir.",
+    "en": "A battery-powered Zigbee sensor for temperature, relative humidity and air pressure. It needs no wire; the values reach Zigbee2MQTT through the coordinator. It sends when something changes, not all the time."
+   },
+   "tips": [
+    {
+     "tr": "Isı kaynağının yanına ve havasız kapalı kutuya koymayın, değer yanıltır. Nemli yerde ve dışarıda kullanmayın.",
+     "en": "Do not put it next to a heat source or in a closed box without air, the value would mislead. Not for wet places or the open air."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Bu sensörler bazı marka yönlendiricilerle iyi çalışmaz ve ağdan düşer. Eşleştirirken butona koordinatörün yanında basın, doğrudan ona bağlansın.",
+     "en": "These sensors do not get on with routers of some brands and drop out. Press the button close to the coordinator while pairing so that they join it directly."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, üç kez yanıyor",
+      "en": "LED blue, three flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Buton basılı tutuldu, ağ ayarı silindi, eşleştirme başladı.",
+      "en": "The button was held, the network data are cleared and pairing starts."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi önce açın. Bağlanmazsa 5 saniye sonra butona kısa kısa basarak uyanık tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT first. If it does not join, keep it awake with short presses after the 5 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik. Pil yüzdesi dolu görünse de gerilimi düşük olabilir.",
+      "en": "The cell is weak or the signal is lost. Its voltage can be low even if the percentage looks full."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın, linkquality 20 altındaysa araya bir yönlendirici koyun. Pil yüzdesinin gelmesi 24 saat sürebilir.",
+      "en": "Fit a new cell; if linkquality is below 20 add a router. The percentage may take up to 24 hours to appear."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "aqara.sensor.mccgq11lm"
+   ],
+   "sources": [
+    {
+     "of": "dom",
+     "where": "product introduction, installation, specifications"
+    },
+    {
+     "of": "dos",
+     "where": "operating temperature"
+    },
+    {
+     "of": "zd",
+     "where": "pairing, notes, troubleshooting"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "bottom",
+     "purpose": {
+      "tr": "Eşleştirme butonu, sensörün alt kenarında. Üreticiye göre 3 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır; mavi lamba yanıp sönene kadar, yaklaşık 5 saniye tutun. Tek basış sinyali sınar.",
+      "en": "Pairing button at the lower edge of the sensor. By the maker, holding it for 3 seconds clears the network data and starts pairing; hold it until the blue lamp flashes, about 5 seconds. A single press tests the signal."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR1632 pil yuvası. Büyük parçadadır, mıknatısta pil yoktur.",
+      "en": "Holder for the CR1632 cell. It sits in the larger part; the magnet has none."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet CR1632 pil, 3 V DC",
+     "en": "1 CR1632 cell, 3 V DC"
+    },
+    "battery": {
+     "tr": "CR1632",
+     "en": "CR1632"
+    },
+    "input": {
+     "tr": "Mıknatıs aralığı en çok 22 mm",
+     "en": "Gap to the magnet 22 mm at most"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 45 °C",
+     "en": "Ambient -10 to 45 °C"
+    },
+    "protection": {
+     "tr": "IP sınıfı belgede yok; yalnız iç mekan, kuru yer",
+     "en": "No IP class in the document; indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "Kapı ve pencerenin açık mı kapalı mı olduğunu bildiren pilli Zigbee sensörüdür. Büyük parça sensör, küçük parça mıknatıstır; mıknatıs uzaklaşınca açık bilgisi gider. Pano kapağını izlemek için de kullanılır.",
+    "en": "A battery-powered Zigbee sensor that tells whether a door or window is open. The larger part is the sensor, the small one the magnet; when the magnet moves away it reports open. It also suits the door of a cabinet."
+   },
+   "tips": [
+    {
+     "tr": "Sensörü sabit tarafa, mıknatısı hareketli tarafa yapıştırın. İki çizgiyi karşı karşıya getirin, kapalıyken aralık 22 mm altında kalsın.",
+     "en": "Stick the sensor on the fixed side and the magnet on the moving one. Bring the two marks face to face and keep the gap below 22 mm when closed."
+    },
+    {
+     "tr": "Üretici belgelerinde üst sıcaklık 45 °C ve 50 °C diye iki farklı yazılır; burada düşük olan verildi.",
+     "en": "The documents of the maker give two upper temperatures, 45 °C and 50 °C; the lower one is stated here."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Bu sensörler bazı marka yönlendiricilerle iyi çalışmaz ve ağdan düşer. Eşleştirirken butona koordinatörün yanında basın, doğrudan ona bağlansın.",
+     "en": "These sensors do not get on with routers of some brands and drop out. Press the button close to the coordinator while pairing so that they join it directly."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, üç kez yanıyor",
+      "en": "LED blue, three flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Buton basılı tutuldu, ağ ayarı silindi, eşleştirme başladı.",
+      "en": "The button was held, the network data are cleared and pairing starts."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi önce açın. Bağlanmazsa 5 saniye sonra butona kısa kısa basarak uyanık tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT first. If it does not join, keep it awake with short presses after the 5 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Açık ve kapalı hızla değişiyor",
+      "en": "Open and closed alternate quickly"
+     },
+     "meaning": {
+      "tr": "Sürgülü kapıda mıknatıs sensörün yanından geçerken art arda durum gelir.",
+      "en": "On a sliding door several states arrive while the magnet passes the sensor."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde debounce ayarını 1 yapın.",
+      "en": "Set debounce to 1 in Zigbee2MQTT."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Hep açık görünüyor",
+      "en": "Always open"
+     },
+     "meaning": {
+      "tr": "Aralık 22 mm üstünde veya mıknatıs ters tarafta.",
+      "en": "The gap is above 22 mm or the magnet is on the wrong side."
+     },
+     "remedy": {
+      "tr": "Çizgileri hizalayın, parçaları yaklaştırın.",
+      "en": "Line up the marks and move the parts closer."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik. Pil yüzdesi dolu görünse de gerilimi düşük olabilir.",
+      "en": "The cell is weak or the signal is lost. Its voltage can be low even if the percentage looks full."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın, linkquality 20 altındaysa araya bir yönlendirici koyun. Pil yüzdesinin gelmesi 24 saat sürebilir.",
+      "en": "Fit a new cell; if linkquality is below 20 add a router. The percentage may take up to 24 hours to appear."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "aqara.sensor.sjcgq11lm"
+   ],
+   "sources": [
+    {
+     "of": "wam",
+     "where": "product introduction, installation, battery replacement, specifications"
+    },
+    {
+     "of": "zw",
+     "where": "pairing, notes"
+    },
+    {
+     "of": "wap",
+     "where": "protection rating"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu, üstteki damla işaretinin altında. 5 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır, tek basış sinyali sınar.",
+      "en": "Pairing button under the drop sign on the top. Holding it for 5 seconds clears the network data and starts pairing, a single press tests the signal."
+     },
+     "placed": true
+    },
+    {
+     "id": "probes",
+     "label": "",
+     "is": "other",
+     "socket": "stud",
+     "face": "back",
+     "purpose": {
+      "tr": "Alt yüzdeki iki metal uç. İkisi birden suya değince su kaçağı bildirilir.",
+      "en": "Two metal probes underneath. When water touches both, a leak is reported."
+     },
+     "tips": [
+      {
+       "tr": "Uçlar alyan anahtarla gevşetilip kablo bağlanabilir. Yalnız kuru kontak veya su teması içindir, gerilim vermeyin.",
+       "en": "The probes can be loosened with a hex key to connect cables. They are for water or a dry contact only; put no voltage on them."
+      }
+     ]
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2032 pil yuvası. Kapağı bozuk parayla sola çevirip açın, artı yüzü dışarı baksın.",
+      "en": "Holder for the CR2032 cell. Turn the cover to the left with a coin; the plus side faces out."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet CR2032 pil, 3 V DC",
+     "en": "1 CR2032 cell, 3 V DC"
+    },
+    "battery": {
+     "tr": "CR2032",
+     "en": "CR2032"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 55 °C",
+     "en": "Ambient -10 to 55 °C"
+    },
+    "protection": {
+     "tr": "IP67, pil kapağı sıkılmışsa; yalnız iç mekan",
+     "en": "IP67 with the battery cover tightened; indoors only"
+    }
+   },
+   "about": {
+    "tr": "Yere konan pilli Zigbee su kaçağı sensörüdür. Altındaki iki metal uç arasında su köprü kurunca alarm gönderir. Uyarı ağ üzerinden, koordinatör ve Zigbee2MQTT çalışıyorsa gelir.",
+    "en": "A battery-powered Zigbee water leak sensor that lies on the floor. When water bridges the two metal probes underneath it sends an alarm. The alarm comes over the network, so coordinator and Zigbee2MQTT must run."
+   },
+   "tips": [
+    {
+     "tr": "Pil kapağını yarığı iki uçla aynı hizaya gelene kadar sıkın, yoksa cihaz su alır.",
+     "en": "Tighten the battery cover until its groove is in line with the two probes, otherwise water gets in."
+    },
+    {
+     "tr": "Taktıktan sonra ıslak bezle deneyin. Alarmın gerçekten size ulaştığını görün.",
+     "en": "Test it with a wet cloth after fitting and see that the alarm really reaches you."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Büyük ağda eşleşmezse bütün ağ yerine yakındaki tek bir yönlendirici üzerinden katılmayı açın ve sensörü onun yanında eşleştirin. Yerine koyunca alarmın geldiğini yeniden deneyin.",
+     "en": "If it does not join in a large network, allow joining through one router nearby instead of the whole network and pair the sensor beside it. Test the alarm again once it is in its place."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, üç kez yanıyor",
+      "en": "LED blue, three flashes"
+     },
+     "meaning": {
+      "tr": "Buton basılı tutuldu, ağ ayarı silindi, eşleştirme başladı.",
+      "en": "The button was held, the network data are cleared and pairing starts."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi önce açın. Bağlanmazsa 5 saniye sonra butona kısa kısa basarak uyanık tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT first. If it does not join, keep it awake with short presses after the 5 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yer kuru ama alarm sürüyor",
+      "en": "Alarm stays although the floor is dry"
+     },
+     "meaning": {
+      "tr": "Uçların arası hâlâ nemli veya kirli.",
+      "en": "It is still damp or dirty between the probes."
+     },
+     "remedy": {
+      "tr": "Uçları ve alt yüzü kurulayıp silin.",
+      "en": "Dry and wipe the probes and the underside."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik.",
+      "en": "The cell is weak or the signal is lost."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın, sensörü koordinatöre yaklaştırıp deneyin, gerekirse araya bir yönlendirici koyun. Pil yüzdesinin gelmesi 24 saat sürebilir.",
+      "en": "Fit a new cell, try the sensor closer to the coordinator and add a router if needed. The percentage may take up to 24 hours to appear."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "aqara.sensor.djt11lm"
+   ],
+   "sources": [
+    {
+     "of": "vim",
+     "where": "product introduction, specifications"
+    },
+    {
+     "of": "vis",
+     "where": "operating temperature"
+    },
+    {
+     "of": "zv",
+     "where": "pairing, sensitivity, notes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Eşleştirme butonu, üst kenarda. 5 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır, tek basış sinyali sınar.",
+      "en": "Pairing button at the upper edge. Holding it for 5 seconds clears the network data and starts pairing, a single press tests the signal."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2032 pil yuvası. Arka kapağın altındadır.",
+      "en": "Holder for the CR2032 cell. It is under the rear cover."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet CR2032 pil, 3 V DC",
+     "en": "1 CR2032 cell, 3 V DC"
+    },
+    "battery": {
+     "tr": "CR2032",
+     "en": "CR2032"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 45 °C",
+     "en": "Ambient -10 to 45 °C"
+    },
+    "protection": {
+     "tr": "IP sınıfı belgede yok; yalnız iç mekan, kuru yer",
+     "en": "No IP class in the document; indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "Yapıştırıldığı parçanın titreşimini, eğilmesini ve düşmesini bildiren pilli Zigbee sensörüdür. Açı ve titreşim gücünü sayı olarak da gönderir. Makine titreşimi ölçen bir alet değildir, yalnız hareketi haber verir.",
+    "en": "A battery-powered Zigbee sensor that reports vibration, tilt and drop of what it is stuck to. It also sends angle and strength as numbers. It is no instrument for machine vibration; it only tells that something moved."
+   },
+   "tips": [
+    {
+     "tr": "Zigbee2MQTT içinde hassasiyet 1 ile 21 arasındadır, 1 en hassastır. Ayarı göndermeden önce butona basıp sensörü uyandırın.",
+     "en": "In Zigbee2MQTT the sensitivity runs from 1 to 21, with 1 the most sensitive. Press the button to wake it before you send the setting."
+    },
+    {
+     "tr": "Üretici belgelerinde üst sıcaklık 45 °C ve 50 °C diye iki farklı yazılır; burada düşük olan verildi.",
+     "en": "The documents of the maker give two upper temperatures, 45 °C and 50 °C; the lower one is stated here."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Bu sensörler bazı marka yönlendiricilerle iyi çalışmaz ve ağdan düşer. Eşleştirirken butona koordinatörün yanında basın, doğrudan ona bağlansın.",
+     "en": "These sensors do not get on with routers of some brands and drop out. Press the button close to the coordinator while pairing so that they join it directly."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, üç kez yanıyor",
+      "en": "LED blue, three flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Buton basılı tutuldu, ağ ayarı silindi, eşleştirme başladı.",
+      "en": "The button was held, the network data are cleared and pairing starts."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi önce açın. Bağlanmazsa 5 saniye sonra butona kısa kısa basarak uyanık tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT first. If it does not join, keep it awake with short presses after the 5 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Titreşim dakikada yalnız bir kez geliyor",
+      "en": "Vibration arrives only once a minute"
+     },
+     "meaning": {
+      "tr": "Olağan durum: titreşim sürse de dakikada en çok bir kez bildirir. Güç değeri 300 saniyede bir gelir.",
+      "en": "Normal: it reports at most once a minute even if the vibration goes on. The strength comes every 300 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik. Pil yüzdesi dolu görünse de gerilimi düşük olabilir.",
+      "en": "The cell is weak or the signal is lost. Its voltage can be low even if the percentage looks full."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın, linkquality 20 altındaysa araya bir yönlendirici koyun. Pil yüzdesinin gelmesi 24 saat sürebilir.",
+      "en": "Fit a new cell; if linkquality is below 20 add a router. The percentage may take up to 24 hours to appear."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "aqara.sensor.rtcgq14lm"
+   ],
+   "sources": [
+    {
+     "of": "p1m",
+     "where": "p. 01–08"
+    },
+    {
+     "of": "p1f",
+     "where": "indicator light (read as a search excerpt)"
+    },
+    {
+     "of": "p1s",
+     "where": "detection range"
+    },
+    {
+     "of": "zp",
+     "where": "pairing, settings"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu, merceğin arka tarafında. 5 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır, tek basış sinyali sınar.",
+      "en": "Pairing button on the side away from the lens. Holding it for 5 seconds clears the network data and starts pairing, a single press tests the signal."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "bottom",
+     "placed": true,
+     "purpose": {
+      "tr": "İki CR2450 pilin yuvası. Kapak, gövdenin yapıştırılan düz ucundadır.",
+      "en": "Holder for two CR2450 cells. The cover is the flat end that is stuck to the wall."
+     },
+     "level": {
+      "tr": "Pil başına 3 V DC",
+      "en": "3 V DC per cell"
+     },
+     "tips": [
+      {
+       "tr": "Kapağı yarığından tornavidayla kaldırın, iki pili birlikte yenileyin ve oklara göre kapatın. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Lift the cover at its gap with a screwdriver, change both cells together and close it by the arrows. Keep cells away from children: swallowing one can kill."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "2 adet CR2450 pil",
+     "en": "2 CR2450 cells"
+    },
+    "battery": {
+     "tr": "2 x CR2450",
+     "en": "2 x CR2450"
+    },
+    "input": {
+     "tr": "Hareket: 170°, 7 m",
+     "en": "Motion: 170°, 7 m"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 55 °C",
+     "en": "Ambient -10 to 55 °C"
+    },
+    "protection": {
+     "tr": "IP sınıfı belgede yok; yalnız iç mekan, kuru yer",
+     "en": "No IP class in the document; indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "İnsan hareketini ısıdan algılayan (PIR) pilli Zigbee sensörüdür, ortam ışığını da ölçer. Hareketi görünce bilgi gönderir, sonra ayarlanan süre dolana kadar bekler. Duran insanı görmez.",
+    "en": "A battery-powered Zigbee motion sensor that sees the heat of people (PIR) and also measures the light. It reports when somebody moves and then waits for the time that is set. It does not see a person who stays still."
+   },
+   "tips": [
+    {
+     "tr": "1,2 ile 2 m yüksekliğe takın. Isıtıcıya ve ısınan cihaza baktırmayın, boşuna tetiklenir.",
+     "en": "Mount it 1.2 to 2 m high. Do not point it at a heater or a warm device, it would trigger for nothing."
+    },
+    {
+     "tr": "Hassasiyet ve bekleme süresini Zigbee2MQTT içinde değiştirmeden hemen önce butona basın, yoksa ayar geçmez.",
+     "en": "Press the button right before you change sensitivity or waiting time in Zigbee2MQTT, otherwise the setting fails."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED mavi, üç kez yanıyor",
+      "en": "LED blue, three flashes"
+     },
+     "meaning": {
+      "tr": "Buton basılı tutuldu, ağ ayarı silindi, eşleştirme başladı.",
+      "en": "The button was held, the network data are cleared and pairing starts."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi önce açın. Bağlanmazsa 5 saniye sonra butona kısa kısa basarak uyanık tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT first. If it does not join, keep it awake with short presses after the 5 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Butona basınca iki kez yanıyor",
+      "en": "Button pressed: two flashes"
+     },
+     "meaning": {
+      "tr": "Ağa bağlı ve haberleşiyor.",
+      "en": "It is in the network and talks."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Butona basınca bir kez yanıyor",
+      "en": "Button pressed: one flash"
+     },
+     "meaning": {
+      "tr": "Kayıtlı ama şu an ağa ulaşamıyor.",
+      "en": "It is registered but cannot reach the network now."
+     },
+     "remedy": {
+      "tr": "Koordinatörün çalıştığını ve sinyali kontrol edin.",
+      "en": "Check that the coordinator runs and the signal."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Butona basınca lamba yanmıyor",
+      "en": "Button pressed: no flash"
+     },
+     "meaning": {
+      "tr": "Eşleştirilmemiş, pili bitmiş veya arızalı.",
+      "en": "Not paired, empty or defective."
+     },
+     "remedy": {
+      "tr": "Önce iki pili yenileyin, sonra yeniden eşleştirin.",
+      "en": "Change both cells first, then pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik.",
+      "en": "The cell is weak or the signal is lost."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın, sensörü koordinatöre yaklaştırıp deneyin, gerekirse araya bir yönlendirici koyun. Pil yüzdesinin gelmesi 24 saat sürebilir.",
+      "en": "Fit a new cell, try the sensor closer to the coordinator and add a router if needed. The percentage may take up to 24 hours to appear."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Hareket görünce mavi lamba bir kez yanıp sönüyor",
+      "en": "Blue lamp flashes once on motion"
+     },
+     "meaning": {
+      "tr": "Olağan durum: ağa katıldıktan sonraki ilk 5 dakikada ve tetikleme lambası ayarı açıkken her algılamada yanar.",
+      "en": "Normal: it does so in the first 5 minutes after joining and at every detection while the trigger indicator is switched on."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Lamba mavi yerine kırmızı",
+      "en": "Lamp red instead of blue"
+     },
+     "meaning": {
+      "tr": "Pil zayıf.",
+      "en": "The cells are low."
+     },
+     "remedy": {
+      "tr": "İki CR2450 pili birlikte yenileyin.",
+      "en": "Change both CR2450 cells together."
+     }
+    }
+   ]
+  }
+ ]
+}

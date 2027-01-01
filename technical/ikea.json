@@ -1,0 +1,795 @@
+{
+ "vendor": "ikea",
+ "sources": {
+  "pam": {
+   "title": "IKEA PARASOLL manual",
+   "url": "https://www.ikea.com/nl/en/manuals/parasoll-door-window-sensor-smart-white__AA-2426062-2-100.pdf"
+  },
+  "bam": {
+   "title": "IKEA BADRING manual",
+   "url": "https://www.ikea.com/om/en/manuals/badring-water-leakage-sensor-smart__AA-2426054-2-100.pdf"
+  },
+  "vam": {
+   "title": "IKEA VALLHORN manual",
+   "url": "https://www.ikea.com/us/en/manuals/vallhorn-wireless-motion-sensor-smart-white__AA-2402442-4-100.pdf"
+  },
+  "vap": {
+   "title": "IKEA VALLHORN product page",
+   "url": "https://www.ikea.com/bh/en/p/vallhorn-wireless-motion-sensor-smart-white-90504341/"
+  },
+  "inm": {
+   "title": "IKEA INSPELNING manual",
+   "url": "https://www.ikea.com/at/de/manuals/inspelning-steckdose-smart-stromzaehler__AA-2416441-7-2.pdf"
+  },
+  "zpa": {
+   "title": "Zigbee2MQTT device page, E2013",
+   "url": "https://www.zigbee2mqtt.io/devices/E2013.html"
+  },
+  "zba": {
+   "title": "Zigbee2MQTT device page, E2202",
+   "url": "https://www.zigbee2mqtt.io/devices/E2202.html"
+  },
+  "zva": {
+   "title": "Zigbee2MQTT device page, E2134",
+   "url": "https://www.zigbee2mqtt.io/devices/E2134.html"
+  },
+  "zin": {
+   "title": "Zigbee2MQTT device page, E22xx",
+   "url": "https://www.zigbee2mqtt.io/devices/E22xx.html"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "ikea.sensor.parasoll"
+   ],
+   "sources": [
+    {
+     "of": "pam",
+     "where": "English part, p. 5–7"
+    },
+    {
+     "of": "zpa",
+     "where": "pairing, known issues"
+    }
+   ],
+   "connections": [
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "AAA (HR03) pil yuvası. Arka kapağın altındadır.",
+      "en": "Holder for one AAA (HR03) cell. It is under the rear cover."
+     },
+     "level": {
+      "tr": "1,2 V DC",
+      "en": "1.2 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz 1,2 V şarjlı pil (HR03) önerir. Artı ve eksi yönüne dikkat edin, yanlış tip pil patlayabilir.",
+       "en": "The manual recommends a rechargeable 1.2 V cell (HR03). Mind plus and minus; a wrong type can explode."
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu, arka kapağın altında. 4 hızlı basış (5 saniye içinde) fabrika ayarına döndürür, 10 saniye basılı tutmak sensörü bir IKEA lambasına bağlar.",
+      "en": "Pairing button under the rear cover. 4 quick presses within 5 seconds bring the factory settings back, holding it for 10 seconds links the sensor to an IKEA lamp."
+     },
+     "covered": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet AAA/HR03 pil, 1,2 V DC",
+     "en": "1 AAA/HR03 cell, 1.2 V DC"
+    },
+    "battery": {
+     "tr": "1 x AAA/HR03",
+     "en": "1 x AAA/HR03"
+    },
+    "input": {
+     "tr": "Mıknatıs aralığı en çok 5 mm",
+     "en": "Gap to the magnet 5 mm at most"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 45 °C",
+     "en": "Ambient 0 to 45 °C"
+    },
+    "protection": {
+     "tr": "IP44",
+     "en": "IP44"
+    }
+   },
+   "about": {
+    "tr": "Kapı ve pencerenin açık mı kapalı mı olduğunu bildiren pilli Zigbee sensörüdür. Büyük parça sensör, ince parça mıknatıstır. Koordinatörle çalışır veya bir IKEA lambasını doğrudan yakar.",
+    "en": "A battery-powered Zigbee sensor that tells whether a door or window is open. The larger part is the sensor, the thin one the magnet. It works with a coordinator or switches an IKEA lamp directly."
+   },
+   "tips": [
+    {
+     "tr": "Sensör ile mıknatıs arası en çok 5 mm olmalı. Yapıştırmadan önce kapıyı açıp kapatarak deneyin.",
+     "en": "Sensor and magnet may be 5 mm apart at most. Try it with the door before you stick them on."
+    },
+    {
+     "tr": "Zigbee2MQTT sayfası bu modeli önermez: bazı ağlarda bağlantısı kopar ve pili çabuk biter. Önemli bir kapıda başka sensör seçin.",
+     "en": "The Zigbee2MQTT page advises against this model: in some networks it drops out and empties its battery. Choose another sensor for a door that matters."
+    },
+    {
+     "tr": "Mıknatısın yapıştığı metal yüzeyde, örneğin sac pano kapağında çalışmaz. Metal pano sinyali de keser; uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "It does not work on a metal surface that a magnet sticks to, such as the steel door of a cabinet. A metal cabinet also blocks the signal; for a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Lamba iki kez yanıp sönüyor",
+      "en": "Lamp flashes twice"
+     },
+     "meaning": {
+      "tr": "Kapı veya pencere açıldı.",
+      "en": "The door or window was opened."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Lamba bir kez yanıp sönüyor",
+      "en": "Lamp flashes once"
+     },
+     "meaning": {
+      "tr": "Kapı veya pencere kapandı.",
+      "en": "The door or window was closed."
+     },
+     "remedy": {
+      "tr": "Kapanınca yanıp sönmüyorsa aralık 5 mm üstündedir, mıknatısı yaklaştırın.",
+      "en": "If it does not flash on closing, the gap is above 5 mm; move the magnet closer."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Kırmızı lamba üç kez yanıyor",
+      "en": "Red lamp, three flashes"
+     },
+     "meaning": {
+      "tr": "Pil zayıf.",
+      "en": "The cell is weak."
+     },
+     "remedy": {
+      "tr": "Yeni AAA/HR03 pil takın.",
+      "en": "Fit a new AAA/HR03 cell."
+     }
+    },
+    {
+     "sign": {
+      "tr": "4 basıştan sonra lamba yanıp sönüyor, sonra sürekli yanıyor",
+      "en": "Lamp flashes, then stays lit after 4 presses"
+     },
+     "meaning": {
+      "tr": "Fabrika ayarına döndü.",
+      "en": "It is back to factory settings."
+     },
+     "remedy": {
+      "tr": "Şimdi yeniden eşleştirin.",
+      "en": "Pair it again now."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik.",
+      "en": "The cell is weak or the signal is lost."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın. Uzaktaysa araya şebekeden beslenen bir Zigbee cihazı koyun.",
+      "en": "Fit a new cell. If it is far away, put a mains-powered Zigbee device in between."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "ikea.sensor.badring"
+   ],
+   "sources": [
+    {
+     "of": "bam",
+     "where": "English part, p. 5–7"
+    },
+    {
+     "of": "zba",
+     "where": "speaker, pairing"
+    }
+   ],
+   "connections": [
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "AAA (HR03) pil yuvası. Arka kapağın altındadır.",
+      "en": "Holder for one AAA (HR03) cell. It is under the rear cover."
+     },
+     "level": {
+      "tr": "1,2 V DC",
+      "en": "1.2 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz 1,2 V şarjlı pil (HR03) önerir. Artı ve eksi yönüne dikkat edin, yanlış tip pil patlayabilir.",
+       "en": "The manual recommends a rechargeable 1.2 V cell (HR03). Mind plus and minus; a wrong type can explode."
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu, pilin yanında. 4 hızlı basış (5 saniye içinde) fabrika ayarına döndürür ve eşleştirmeyi başlatır.",
+      "en": "Pairing button beside the cell. 4 quick presses within 5 seconds bring the factory settings back and start pairing."
+     },
+     "covered": true
+    },
+    {
+     "id": "probes",
+     "label": "",
+     "is": "other",
+     "socket": "stud",
+     "face": "back",
+     "purpose": {
+      "tr": "Alt yüzdeki iki metal uç. İkisi birden suya değince alarm başlar.",
+      "en": "Two metal prongs underneath. The alarm starts when both touch water."
+     },
+     "tips": [
+      {
+       "tr": "Uçlar yere bakmalıdır. Altına bant veya yapıştırıcı koymayın, yalnız yere bırakın.",
+       "en": "The prongs must face the floor. Put no tape or glue under it, just lay it down."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "1 adet AAA/HR03 pil, 1,2 V DC",
+     "en": "1 AAA/HR03 cell, 1.2 V DC"
+    },
+    "battery": {
+     "tr": "1 x AAA/HR03",
+     "en": "1 x AAA/HR03"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP44; gövde su geçirmez değildir, yalnız iç mekan",
+     "en": "IP44; the housing is not waterproof, indoors only"
+    }
+   },
+   "about": {
+    "tr": "Yere konan pilli Zigbee su kaçağı sensörüdür. Su iki metal ucu birleştirince kendi sesli alarmını çalar ve ağa haber gönderir. Uçlar kuruyunca alarm durur.",
+    "en": "A battery-powered Zigbee water leak sensor that lies on the floor. When water bridges the two prongs it sounds its own alarm and reports to the network. The alarm stops once the prongs are dry."
+   },
+   "tips": [
+    {
+     "tr": "Taktıktan sonra deneyin: içinde 1–2 mm su olan kaba yalnız uçları değecek şekilde koyun.",
+     "en": "Test it after fitting: put it in a bowl with 1–2 mm of water so that only the prongs get wet."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    },
+    {
+     "tr": "Pil %30 altına inince yaklaşık her 64 dakikada bir kısa bir melodi çalabilir. Bu su alarmı değildir, pili değiştirin.",
+     "en": "Below 30 % battery it may play a short tune about every 64 minutes. That is not the water alarm; change the cell."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Alarm çalıyor",
+      "en": "Alarm sounds"
+     },
+     "meaning": {
+      "tr": "İki uç arasında su var.",
+      "en": "There is water between the two prongs."
+     },
+     "remedy": {
+      "tr": "Kaçağı bulun, uçları ve yeri kurulayın.",
+      "en": "Find the leak, dry the prongs and the floor."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Kırmızı lamba üç kez yanıyor",
+      "en": "Red lamp, three flashes"
+     },
+     "meaning": {
+      "tr": "Pil zayıf.",
+      "en": "The cell is weak."
+     },
+     "remedy": {
+      "tr": "Yeni AAA/HR03 pil takın.",
+      "en": "Fit a new AAA/HR03 cell."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Öndeki kırmızı lamba yanıp sönüyor, sonra yavaşça parlayıp sönüyor",
+      "en": "Red front lamp flashes, then pulses"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join in Zigbee2MQTT."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik.",
+      "en": "The cell is weak or the signal is lost."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın. Uzaktaysa araya şebekeden beslenen bir Zigbee cihazı koyun.",
+      "en": "Fit a new cell. If it is far away, put a mains-powered Zigbee device in between."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "ikea.sensor.vallhorn"
+   ],
+   "sources": [
+    {
+     "of": "vam",
+     "where": "p. 3–5"
+    },
+    {
+     "of": "vap",
+     "where": "detection range"
+    },
+    {
+     "of": "zva",
+     "where": "pairing, batteries, notes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "İki AAA (HR03) pilin yuvası. Arkadaki pil kapağının altındadır.",
+      "en": "Holder for two AAA (HR03) cells. They sit under the battery lid at the back."
+     },
+     "level": {
+      "tr": "Pil başına 1,2 V DC, toplam 2,4 V",
+      "en": "1.2 V DC per cell, 2.4 V in total"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz 1,2 V şarjlı pil (HR03) önerir. İki pil aynı tip ve aynı yaşta olsun. Artı ve eksi yönüne dikkat edin, yanlış tip pil patlayabilir.",
+       "en": "The manual recommends rechargeable 1.2 V cells (HR03). Both must be of one type and age. Mind plus and minus; a wrong type can explode."
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu, pil kapağının altında. 4 hızlı basış (5 saniye içinde) fabrika ayarına döndürür, 10 saniye basılı tutmak sensörü bir IKEA ürününe bağlar.",
+      "en": "Pairing button under the battery lid. 4 quick presses within 5 seconds bring the factory settings back, holding it for 10 seconds links the sensor to an IKEA product."
+     },
+     "covered": true
+    },
+    {
+     "id": "time",
+     "label": "",
+     "is": "other",
+     "socket": "switch",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Süre seçimi, pil kapağının altında. Doğrudan bağlı lambanın kaç dakika yanacağını belirler.",
+      "en": "Time setting under the battery lid. It sets how many minutes a directly linked lamp stays on."
+     }
+    },
+    {
+     "id": "mode",
+     "label": "",
+     "is": "other",
+     "socket": "switch",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Aydınlık ve karanlık seçimi, pil kapağının altında. Karanlık konumunda lambayı yalnız ortam karanlıkken yakar.",
+      "en": "Light or dark setting under the battery lid. In the dark position it switches the lamp only when it is dark."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "2 adet AAA/HR03 pil, toplam 2,4 V DC",
+     "en": "2 AAA/HR03 cells, 2.4 V DC in total"
+    },
+    "battery": {
+     "tr": "2 x AAA/HR03",
+     "en": "2 x AAA/HR03"
+    },
+    "input": {
+     "tr": "Hareket: en çok 120°; menzil ürün sayfasında 5 m, kılavuzda yaklaşık 10 m",
+     "en": "Motion: 120° at most; range 5 m on the product page, about 10 m in the manual"
+    },
+    "temperature": {
+     "tr": "Ortam -5 ile 40 °C",
+     "en": "Ambient -5 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP44",
+     "en": "IP44"
+    }
+   },
+   "about": {
+    "tr": "Hareketi algılayan pilli Zigbee sensörüdür, ortam ışığını da ölçer. Koordinatörle çalışır veya bir IKEA lambasını doğrudan yakar. Doğrudan bağlı lambanın yanma süresi arkadan seçilir.",
+    "en": "A battery-powered Zigbee motion sensor that also measures the light. It works with a coordinator or switches an IKEA lamp directly. How long a directly linked lamp stays on is set at the back."
+   },
+   "tips": [
+    {
+     "tr": "1,2 V şarjlı pil kullanın. Zigbee2MQTT sayfasına göre 1,5 V piller kopmaya ve boşuna hareket bildirimine yol açar.",
+     "en": "Use rechargeable 1.2 V cells. According to the Zigbee2MQTT page 1.5 V cells cause drop-outs and motion reports for nothing."
+    },
+    {
+     "tr": "Menzili 5 m sayıp yerleştirin. Işık değeri 1364 lx üstünü göstermez.",
+     "en": "Plan with a range of 5 m. The light value never goes above 1364 lx."
+    },
+    {
+     "tr": "Doğrudan güneşe ve ısı kaynağının yanına koymayın.",
+     "en": "Keep it out of direct sun and away from heat sources."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Merceğin altında kırmızı lamba",
+      "en": "Red lamp under the lens"
+     },
+     "meaning": {
+      "tr": "Piller zayıf.",
+      "en": "The cells are weak."
+     },
+     "remedy": {
+      "tr": "İki pili birlikte yenileyin.",
+      "en": "Change both cells together."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Butona basılıyken kırmızı lamba sürekli yanıyor",
+      "en": "Red lamp steady while the button is held"
+     },
+     "meaning": {
+      "tr": "Bir IKEA ürününe bağlanıyor.",
+      "en": "It is being linked to an IKEA product."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Boş odada hareket bildirimi",
+      "en": "Motion reported in an empty room"
+     },
+     "meaning": {
+      "tr": "Çoğunlukla 1,5 V pil veya yakın ısı kaynağı.",
+      "en": "Mostly 1.5 V cells or a heat source nearby."
+     },
+     "remedy": {
+      "tr": "1,2 V pil takın, yerini değiştirin.",
+      "en": "Fit 1.2 V cells and move it."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeni değer gelmiyor, \"last seen\" eski",
+      "en": "No new values, \"last seen\" is old"
+     },
+     "meaning": {
+      "tr": "Pil zayıf veya sinyal kesik.",
+      "en": "The cell is weak or the signal is lost."
+     },
+     "remedy": {
+      "tr": "Yeni pil takın. Uzaktaysa araya şebekeden beslenen bir Zigbee cihazı koyun.",
+      "en": "Fit a new cell. If it is far away, put a mains-powered Zigbee device in between."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "ikea.plug.inspelning"
+   ],
+   "sources": [
+    {
+     "of": "inm",
+     "where": "English part, p. 4–6"
+    },
+    {
+     "of": "zin",
+     "where": "pairing, options, notes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "outlet",
+     "label": "",
+     "is": "other",
+     "socket": "outlet",
+     "face": "front",
+     "at": {
+      "x": 28,
+      "y": 28
+     },
+     "purpose": {
+      "tr": "Topraklı priz, yükün fişi takılır. Röle takılan cihazı açıp kapatır.",
+      "en": "Earthed socket for the plug of the load. The relay switches what is plugged in."
+     },
+     "level": {
+      "tr": "220–240 V AC",
+      "en": "220–240 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "output",
+       "level": {
+        "tr": "220–240 V AC",
+        "en": "220–240 V AC"
+       },
+       "what": {
+        "tr": "Yükün faz veya nötr ucu. Schuko fiş iki yönlü takılabildiği için hangisi olduğu belli değildir.",
+        "en": "Live or neutral for the load. A Schuko plug fits both ways round, so which one it is stays open."
+       },
+       "tip": {
+        "tr": "Çıkış kapalıyken de gerilimsiz saymayın: röle iki iletkeni birden kesmeyebilir.",
+        "en": "Do not take it for dead when the output is off: the relay may cut one conductor only."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı, duvar prizinden geçer.",
+        "en": "Protective earth, passed on from the wall socket."
+       }
+      },
+      "N/L": {
+       "role": "output",
+       "level": {
+        "tr": "220–240 V AC",
+        "en": "220–240 V AC"
+       },
+       "what": {
+        "tr": "Yükün diğer ucu: nötr veya faz.",
+        "en": "The other side of the load: neutral or live."
+       }
+      }
+     },
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Aç kapa butonu, üst kenarda. Prizi elle açıp kapatır.",
+      "en": "Button for on and off at the upper edge. It switches the socket by hand."
+     }
+    },
+    {
+     "id": "pair",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Eşleştirme deliği, yuvarlak butonun altında. İğneyle basılır; en az 5 saniye tutmak ağ ayarını siler.",
+      "en": "Pairing hole below the round button. Press with a needle; holding it for at least 5 seconds clears the network data."
+     }
+    },
+    {
+     "id": "plug",
+     "label": "",
+     "is": "other",
+     "socket": "mains_plug",
+     "face": "back",
+     "purpose": {
+      "tr": "Duvar prizine giren topraklı fiş. Cihaz ve yük buradan beslenir.",
+      "en": "Earthed plug for the wall socket. It feeds the device and the load."
+     },
+     "level": {
+      "tr": "220–240 V AC",
+      "en": "220–240 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "supply_in",
+       "level": {
+        "tr": "220–240 V AC",
+        "en": "220–240 V AC"
+       },
+       "what": {
+        "tr": "Faz veya nötr; fişin takılış yönüne bağlıdır.",
+        "en": "Live or neutral, depending on which way round the plug sits."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı. Topraksız prizde veya adaptörle kullanmayın.",
+        "en": "Protective earth. Do not use it in a socket without earth or with an adapter."
+       }
+      },
+      "N/L": {
+       "role": "supply_in",
+       "level": {
+        "tr": "220–240 V AC",
+        "en": "220–240 V AC"
+       },
+       "what": {
+        "tr": "Diğer iletken: nötr veya faz.",
+        "en": "The other conductor: neutral or live."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "220–240 V AC, 50/60 Hz, duvar prizinden",
+     "en": "220–240 V AC, 50/60 Hz, from the wall socket"
+    },
+    "output": {
+     "tr": "1 röle: dirençli yük en çok 16 A, 3680 W; motor en çok 300 W",
+     "en": "1 relay: resistive load 16 A, 3680 W at most; motor 300 W at most"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 35 °C",
+     "en": "Ambient 0 to 35 °C"
+    },
+    "protection": {
+     "tr": "Yalnız iç mekan, kuru yer",
+     "en": "Indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "Duvar prizine takılan, gücü ve enerjiyi ölçen Zigbee prizidir; elektrikçi gerekmez. Uzaktan veya üstündeki butonla açılıp kapanır.",
+    "en": "A Zigbee plug for the wall socket that measures power and energy; no electrician is needed. It is switched from afar or by the button on top."
+   },
+   "tips": [
+    {
+     "tr": "Motorlu yük için sınır yalnız 300 W değeridir. Süpürge, pompa ve kompresör takmayın.",
+     "en": "For a motor the limit is only 300 W. Do not plug in a vacuum cleaner, a pump or a compressor."
+    },
+    {
+     "tr": "Fişe takılır, elektrikçi gerekmez. Üst üste iki akıllı priz takmayın, üstünü örtmeyin, nemli yerde ve dışarıda kullanmayın.",
+     "en": "It plugs in and needs no electrician. Do not plug two of them into each other, do not cover it, and keep it out of wet places and the open air."
+    },
+    {
+     "tr": "Isıtıcı gibi büyük yük sınıra yakın uzun süre çalışırsa fiş ısınır; ara sıra elle kontrol edin.",
+     "en": "A large load such as a heater running long near the limit warms the plug; feel it now and then."
+    },
+    {
+     "tr": "Kapalı görünen priz cihazı şebekeden ayırmaz. Bakım için fişi çekin.",
+     "en": "A plug that is off does not separate the device from mains. Pull it out for service."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Beyaz lamba yavaşça parlayıp sönüyor",
+      "en": "White lamp pulses"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi açın. Lamba bağlanınca söner.",
+      "en": "Allow new devices to join in Zigbee2MQTT. The lamp goes out once it has joined."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Enerji sayacı sıçrıyor",
+      "en": "Energy counter jumps"
+     },
+     "meaning": {
+      "tr": "2.4.34 ve 2.4.45 yazılımlarının bilinen hatası.",
+      "en": "Known fault of the firmware 2.4.34 and 2.4.45."
+     },
+     "remedy": {
+      "tr": "Yeni yazılım varsa Zigbee2MQTT içinden yükleyin.",
+      "en": "Load newer firmware through Zigbee2MQTT if there is one."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Lamba hiç yanmıyor",
+      "en": "Lamp stays off"
+     },
+     "meaning": {
+      "tr": "led_enable ayarının anlamı terstir: TRUE lambayı kapatır.",
+      "en": "The setting led_enable works the other way round: TRUE switches the lamp off."
+     },
+     "remedy": {
+      "tr": "Ayarı FALSE yapın.",
+      "en": "Set it to FALSE."
+     }
+    }
+   ]
+  }
+ ]
+}

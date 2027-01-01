@@ -1,0 +1,4781 @@
+{
+ "vendor": "industrial-shields",
+ "sources": {
+  "ds": {
+   "title": "ESP32 PLC family datasheet, 2025-05-23",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8734/ESP32-PLC-Family-Datasheet.pdf"
+  },
+  "ug": {
+   "title": "ESP32 Ethernet and WiFi and Bluetooth PLC family user guide, rev. 10, 2023-04-14",
+   "url": "https://cdn.robotshop.com/media/I/Ind/RB-Ind-103/pdf/esp32-modular-plc-for-industrial-automation-w-42-i-os-esp32-plc-42-user-guide.pdf"
+  },
+  "dc": {
+   "title": "ESP32 PLC features and communications",
+   "url": "https://docs.industrialshields.com/esp32plc/esp32-plc-features-communications/"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "industrial-shields.esp32-plc.*"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 to 3"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 18, 19, 28 to 33, 36 to 39, 48 to 52"
+    }
+   ],
+   "terms": {
+    "Vdc": {
+     "role": "supply_in",
+     "level": {
+      "tr": "12–24 V DC (en çok 25,4 V)",
+      "en": "12–24 V DC (25.4 V at most)"
+     },
+     "what": {
+      "tr": "Cihazın artı beslemesi.",
+      "en": "Positive supply of the device."
+     },
+     "tip": {
+      "tr": "Bağlamadan önce kutbu ölçün, artı ve eksiyi karıştırmayın.",
+      "en": "Measure the polarity before you connect, never swap plus and minus."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "0 V ucu: besleme, analog sinyaller ve haberleşme uçları için.",
+      "en": "0 V: for the supply, the analog signals and the communication terminals."
+     },
+     "tip": {
+      "tr": "GND uçları birbirinden yalıtılmamıştır; farklı toprağa bağlı cihaz araya yalıtıcı ister.",
+      "en": "The GND terminals are not isolated from each other; a device on another ground needs an isolator."
+     }
+    },
+    "Gnd": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "3,3 V ve 5 V çıkışlarının 0 V ucu.",
+      "en": "0 V of the 3.3 V and 5 V outputs."
+     }
+    },
+    "3.3V": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC çıkış",
+      "en": "3.3 V DC output"
+     },
+     "what": {
+      "tr": "Küçük devreler için 3,3 V.",
+      "en": "3.3 V for small circuits."
+     },
+     "tip": {
+      "tr": "Dışarıdan gerilim vermeyin. Çekilebilecek akım belgede yazmaz.",
+      "en": "Never feed a voltage in. The allowed current is not documented."
+     }
+    },
+    "5V": {
+     "role": "supply_out",
+     "level": {
+      "tr": "5 V DC çıkış",
+      "en": "5 V DC output"
+     },
+     "what": {
+      "tr": "Küçük devreler için 5 V.",
+      "en": "5 V for small circuits."
+     },
+     "tip": {
+      "tr": "Dışarıdan gerilim vermeyin. Çekilebilecek akım belgede yazmaz.",
+      "en": "Never feed a voltage in. The allowed current is not documented."
+     }
+    },
+    "SCL": {
+     "role": "data",
+     "level": {
+      "tr": "Boşta 3,3 V; en çok 5 V",
+      "en": "3.3 V at rest, 5 V at most"
+     },
+     "what": {
+      "tr": "I2C saat hattı (GPIO22). Cihazın kendi giriş çıkış entegreleri de bu hattadır.",
+      "en": "I2C clock (GPIO22). The input and output chips of the device use it too."
+     },
+     "tip": {
+      "tr": "Adresi çakışan veya hattı kilitleyen bir sensör cihazın tüm giriş çıkışlarını durdurur.",
+      "en": "A sensor with the same address or one that blocks the bus stops all inputs and outputs of the device."
+     }
+    },
+    "SDA": {
+     "role": "data",
+     "level": {
+      "tr": "Boşta 3,3 V; en çok 5 V",
+      "en": "3.3 V at rest, 5 V at most"
+     },
+     "what": {
+      "tr": "I2C veri hattı (GPIO21). Çekme dirençleri kart üzerindedir.",
+      "en": "I2C data (GPIO21). The pull-up resistors are on the board."
+     }
+    },
+    "TX1": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "1. seri portun çıkışı. RS-485 ile aynı hattı kullanır; 3 numaralı anahtar ON olunca çalışır.",
+      "en": "Output of serial port 1. Shares its line with RS-485; works with switch 3 at ON."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "RX1": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "1. seri portun girişi. RS-485 ile aynı hattı kullanır; 3 numaralı anahtar ON olunca çalışır.",
+      "en": "Input of serial port 1. Shares its line with RS-485; works with switch 3 at ON."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "TX2": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "2. seri portun çıkışı. RS-232 ile aynı hattı kullanır; 2 numaralı anahtar ON olunca çalışır.",
+      "en": "Output of serial port 2. Shares its line with RS-232; works with switch 2 at ON."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "RX2": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "2. seri portun girişi. RS-232 ile aynı hattı kullanır; 2 numaralı anahtar ON olunca çalışır.",
+      "en": "Input of serial port 2. Shares its line with RS-232; works with switch 2 at ON."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "VN": {
+     "role": "analog_in",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "Doğrudan işlemciye giden analog giriş (GPIO39), yalnız giriş.",
+      "en": "Analog input straight to the processor (GPIO39), input only."
+     },
+     "tip": {
+      "tr": "Koruması yoktur: 3,3 V üstü işlemciyi bozar.",
+      "en": "It has no protection: more than 3.3 V destroys the processor."
+     }
+    },
+    "VP": {
+     "role": "analog_in",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "Doğrudan işlemciye giden analog giriş (GPIO36), yalnız giriş.",
+      "en": "Analog input straight to the processor (GPIO36), input only."
+     },
+     "tip": {
+      "tr": "Koruması yoktur: 3,3 V üstü işlemciyi bozar.",
+      "en": "It has no protection: more than 3.3 V destroys the processor."
+     }
+    },
+    "B-": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi hattı (B).",
+      "en": "Negative RS-485 line (B)."
+     }
+    },
+    "A+": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı hattı (A).",
+      "en": "Positive RS-485 line (A)."
+     }
+    },
+    "SO": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "SPI veri girişi, MISO (GPIO19). Ethernet ve micro SD de bu hattadır.",
+      "en": "SPI data in, MISO (GPIO19). Ethernet and micro SD use it too."
+     },
+     "tip": {
+      "tr": "Ethernet kullanılıyorsa boş bırakın.",
+      "en": "Leave it free if Ethernet is used."
+     }
+    },
+    "SI": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "SPI veri çıkışı, MOSI (GPIO23). Ethernet ve micro SD de bu hattadır.",
+      "en": "SPI data out, MOSI (GPIO23). Ethernet and micro SD use it too."
+     },
+     "tip": {
+      "tr": "Ethernet kullanılıyorsa boş bırakın.",
+      "en": "Leave it free if Ethernet is used."
+     }
+    },
+    "SCK": {
+     "role": "data",
+     "level": {
+      "tr": "en çok 3,3 V",
+      "en": "3.3 V at most"
+     },
+     "what": {
+      "tr": "SPI saat hattı (GPIO18). Ethernet ve micro SD de bu hattadır.",
+      "en": "SPI clock (GPIO18). Ethernet and micro SD use it too."
+     },
+     "tip": {
+      "tr": "Ethernet kullanılıyorsa boş bırakın.",
+      "en": "Leave it free if Ethernet is used."
+     }
+    },
+    "GPIO 0": {
+     "role": "data",
+     "what": {
+      "tr": "Programdan kullanılan küçük giriş veya çıkış, yalnız sinyal için.",
+      "en": "Small input or output for the program, for signals only."
+     },
+     "tip": {
+      "tr": "Belgeler gerilimde anlaşmaz: birinde 3,3 V, ötekinde 5 V yazar. Bağlamadan önce ölçün. Yeni baskıda bu uç NC olabilir.",
+      "en": "The documents disagree on the voltage: one says 3.3 V, another 5 V. Measure before you connect. On the newer print this contact may be NC."
+     }
+    },
+    "TX": {
+     "role": "data",
+     "level": {
+      "tr": "RS-232 seviyesi",
+      "en": "RS-232 levels"
+     },
+     "what": {
+      "tr": "RS-232 çıkışı: karşı cihazın RX ucuna gider.",
+      "en": "RS-232 output: goes to RX of the other device."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "RX": {
+     "role": "data",
+     "level": {
+      "tr": "RS-232 seviyesi",
+      "en": "RS-232 levels"
+     },
+     "what": {
+      "tr": "RS-232 girişi: karşı cihazın TX ucuna gider.",
+      "en": "RS-232 input: goes to TX of the other device."
+     },
+     "tip": {
+      "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+      "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+     }
+    },
+    "QVdc": {
+     "role": "supply_in",
+     "level": {
+      "tr": "5–24 V DC",
+      "en": "5–24 V DC"
+     },
+     "what": {
+      "tr": "Dijital çıkışların beslemesi, artı. Dışarıdan verilir.",
+      "en": "Supply of the digital outputs, plus. You feed it in."
+     },
+     "tip": {
+      "tr": "Bağlı değilse lamba yansa bile çıkıştan gerilim gelmez.",
+      "en": "If it is not connected no voltage comes out, even with the lamp lit."
+     }
+    },
+    "COM(-)": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Dijital çıkışların 0 V ucu; yüklerin dönüşü buraya gelir.",
+      "en": "0 V of the digital outputs; the loads return here."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Kullanılmayan uçlara hiçbir şey bağlamayın.",
+     "en": "Do not connect anything to unused terminals."
+    },
+    {
+     "tr": "Klemensler 0,14–0,5 mm² tel içindir. Enerji varken fiş çıkarıp takmayın.",
+     "en": "The terminals take wires of 0.14–0.5 mm². Never plug or unplug with the power on."
+    }
+   ],
+   "connections": [
+    {
+     "id": "ethernet",
+     "label": "",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "top",
+     "purpose": {
+      "tr": "Kablolu ağ (W5500): Modbus TCP, MQTT veya web sayfası, programa göre.",
+      "en": "Wired network (W5500): Modbus TCP, MQTT or web page, depending on the program."
+     },
+     "level": {
+      "tr": "Ethernet, PoE yok",
+      "en": "Ethernet, no PoE"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız USB ile beslerken Ethernet düzgün çalışmaz, 12–24 V DC beslemeyi bağlayın.",
+       "en": "Ethernet does not work properly on USB power alone, connect the 12–24 V DC supply."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28, picture of the top; p. 37"
+      },
+      {
+       "of": "dc",
+       "where": "Ethernet"
+      }
+     ]
+    },
+    {
+     "id": "usb",
+     "label": "Program",
+     "is": "usb_micro",
+     "socket": "usb_micro",
+     "face": "back",
+     "purpose": {
+      "tr": "Bilgisayardan program yüklemek ve hata aramak için. Klemens yüzünün karşısındadır.",
+      "en": "For loading the program from a PC and for debugging. On the side opposite the communication terminals."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı, yalnız programlama için",
+      "en": "USB device side, only for programming"
+     },
+     "tips": [
+      {
+       "tr": "Sürekli bağlı kalacak bir haberleşme portu olarak kullanmayın. Bilgisayar portu görmezse CP210x sürücüsünü kurun.",
+       "en": "Do not use it as a port that stays connected. If the PC shows no port install the CP210x driver."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 18, 24, 29, 45"
+      }
+     ]
+    },
+    {
+     "id": "rs485",
+     "label": "RS485",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "pitch": 2.5,
+     "turned": true,
+     "placed": true,
+     "rows": [
+      [
+       "B-",
+       "A+",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sensör ve sürücüler.",
+      "en": "RS-485 bus: Modbus RTU meters, sensors and drives."
+     },
+     "level": {
+      "tr": "RS-485, yarı çift yönlü (MAX485), yalıtılmamış",
+      "en": "RS-485, half duplex (MAX485), not isolated"
+     },
+     "cable": {
+      "tr": "Ekranlı bükümlü çift kablo: A+ ucu A+ ile, B- ucu B- ile birleşir.",
+      "en": "Shielded twisted pair: A+ goes to A+, B- to B-."
+     },
+     "tips": [
+      {
+       "tr": "3 numaralı anahtar OFF olmalıdır, yoksa hat yerine TX1 ve RX1 çalışır.",
+       "en": "Switch 3 must be OFF, otherwise TX1 and RX1 work instead of the bus."
+      },
+      {
+       "tr": "Üreticiye göre 120 Ω direnç içeride hep bağlıdır: cihazı hattın ucuna koyun.",
+       "en": "According to the maker a 120 Ω resistor is always connected inside: put the device at the end of the line."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28, 32, 46"
+      },
+      {
+       "of": "dc",
+       "where": "RS-485"
+      }
+     ]
+    },
+    {
+     "id": "rs232",
+     "label": "RS232",
+     "is": "rs232",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 1
+     },
+     "pitch": 2.5,
+     "turned": true,
+     "placed": true,
+     "rows": [
+      [
+       "TX",
+       "RX"
+      ]
+     ],
+     "terms": {
+      "TX": {
+       "role": "data",
+       "level": {
+        "tr": "RS-232 seviyesi",
+        "en": "RS-232 levels"
+       },
+       "what": {
+        "tr": "RS-232 çıkışı: karşı cihazın RX ucuna gider.",
+        "en": "RS-232 output: goes to RX of the other device."
+       },
+       "tip": {
+        "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+        "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+       }
+      },
+      "RX": {
+       "role": "data",
+       "level": {
+        "tr": "RS-232 seviyesi",
+        "en": "RS-232 levels"
+       },
+       "what": {
+        "tr": "RS-232 girişi: karşı cihazın TX ucuna gider.",
+        "en": "RS-232 input: goes to TX of the other device."
+       },
+       "tip": {
+        "tr": "Cihazınızın yanındaki yazıya bakın: 2025 belgesinde bu fişin uçları başka sıradadır.",
+        "en": "Look at the print on your device: the 2025 document shows another order for this plug."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "RS-232 portu: tartı, barkod okuyucu, eski cihazlar.",
+      "en": "RS-232 port: scales, barcode readers, older devices."
+     },
+     "level": {
+      "tr": "RS-232",
+      "en": "RS-232"
+     },
+     "cable": {
+      "tr": "Ekranlı, çapraz kablo: TX karşının RX ucuna, RX karşının TX ucuna. GND uçlarını da birleştirin.",
+      "en": "Shielded, crossed cable: TX to RX of the other side, RX to its TX. Join the GND of both too."
+     },
+     "tips": [
+      {
+       "tr": "2 numaralı anahtar OFF olmalıdır, yoksa TX2 ve RX2 çalışır.",
+       "en": "Switch 2 must be OFF, otherwise TX2 and RX2 work instead."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28, 32, 46"
+      }
+     ]
+    },
+    {
+     "id": "card",
+     "label": "",
+     "is": "micro_sd",
+     "socket": "micro_sd",
+     "face": "top",
+     "covered": true,
+     "purpose": {
+      "tr": "Kayıt ve dosyalar için micro SD kart, üst kapağın altında.",
+      "en": "Micro SD card for logs and files, under the lid on top."
+     },
+     "level": {
+      "tr": "SPI ile okunur",
+      "en": "Read over SPI"
+     },
+     "tips": [
+      {
+       "tr": "Kartı yalnız enerji kesikken takıp çıkarın; çalışırken takmak programı durdurabilir.",
+       "en": "Insert and remove the card only with the power off; doing it while running can stop the program."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28, 38, 39"
+      }
+     ]
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "battery",
+     "socket": "battery",
+     "face": "top",
+     "covered": true,
+     "purpose": {
+      "tr": "Saatin pili, üst kapağın altında.",
+      "en": "Battery of the clock, under the lid on top."
+     },
+     "level": {
+      "tr": "CR1220 (CR1216 da uyar)",
+      "en": "CR1220 (CR1216 fits too)"
+     },
+     "tips": [
+      {
+       "tr": "Saat her açılışta sıfırlanıyorsa pili değiştirin.",
+       "en": "If the clock starts from zero after every power-up change the battery."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28"
+      },
+      {
+       "of": "ds",
+       "where": "p. 3, RTC"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "label": "",
+     "is": "switch",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Reset butonu, altında besleme lambası vardır.",
+      "en": "Reset button, the power lamp is below it."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 28"
+      }
+     ]
+    },
+    {
+     "id": "dip",
+     "label": "",
+     "is": "switch",
+     "socket": "switch",
+     "face": "front",
+     "at": {
+      "part": "switch",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Haberleşme seçimi: 3 OFF iken RS-485, ON iken TX1 ve RX1. 2 OFF iken RS-232, ON iken TX2 ve RX2.",
+      "en": "Chooses the communication: 3 OFF gives RS-485, ON gives TX1 and RX1. 2 OFF gives RS-232, ON gives TX2 and RX2."
+     },
+     "tips": [
+      {
+       "tr": "4 numara yalnız ek kart içindir (EXP2): 2 ve 4 ON. Yeni baskıda anahtarların anlamı farklıdır, cihazdaki yazıya bakın.",
+       "en": "Number 4 is only for an add-on board (EXP2): 2 and 4 ON. On the newer print the switches mean something else, read the label."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 32"
+      },
+      {
+       "of": "ds",
+       "where": "p. 1 and p. 3, switch pictures"
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "purpose": {
+      "tr": "Wi-Fi ve Bluetooth anteni.",
+      "en": "Wi-Fi and Bluetooth antenna."
+     },
+     "level": {
+      "tr": "SMA dişi, 2,4 GHz",
+      "en": "SMA female, 2.4 GHz"
+     },
+     "tips": [
+      {
+       "tr": "Metal panoda anteni uzatma kablosuyla dışarı alın.",
+       "en": "In a metal cabinet bring the antenna outside with an extension cable."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 20"
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Besleme lambası sönük",
+      "en": "Power lamp dark"
+     },
+     "meaning": {
+      "tr": "Besleme yok, kutup ters veya iç sigorta atmış (2,5 A).",
+      "en": "No supply, wrong polarity or the inner fuse has blown (2.5 A)."
+     },
+     "remedy": {
+      "tr": "Vdc ile GND arasında 12–24 V DC ve kutbu ölçün. Gerilim varsa cihaz servis ister.",
+      "en": "Measure 12–24 V DC and polarity between Vdc and GND. If the voltage is there the device needs service."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 18, 28"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Q lambası yanıyor, yük çalışmıyor",
+      "en": "Q lamp lit, the load does not work"
+     },
+     "meaning": {
+      "tr": "Çıkış beslemesi yok veya küçük anahtar analog konumda.",
+      "en": "The outputs have no supply or the small switch is at analog."
+     },
+     "remedy": {
+      "tr": "QVdc ile COM(-) arasında 5–24 V DC ölçün, sonra bölümün anahtarını ON yapın.",
+      "en": "Measure 5–24 V DC between QVdc and COM(-), then set the switch of the section to ON."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33, 51, 52"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "I lambası sönük, sensör çalışıyor",
+      "en": "I lamp dark, the sensor works"
+     },
+     "meaning": {
+      "tr": "Yalıtılmış girişin (-) ucu boş.",
+      "en": "The (-) terminal of the isolated input is open."
+     },
+     "remedy": {
+      "tr": "Aynı numaralı (-) ucunu sensör beslemesinin 0 V ucuna bağlayın.",
+      "en": "Join the (-) terminal with the same number to 0 V of the sensor supply."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 48, 49"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "RS-485 cevap vermiyor",
+      "en": "No answer on RS-485"
+     },
+     "meaning": {
+      "tr": "Anahtar yanlış konumda veya A+ ile B- yer değiştirmiş.",
+      "en": "The switch is at the wrong position or A+ and B- are swapped."
+     },
+     "remedy": {
+      "tr": "3 numaralı anahtarı OFF yapın; A+, B- ve hız, parite, adres ayarını kontrol edin.",
+      "en": "Set switch 3 to OFF; check A+, B- and speed, parity and address."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 32, 46"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "RS-232 cevap vermiyor",
+      "en": "No answer on RS-232"
+     },
+     "meaning": {
+      "tr": "Anahtar yanlış konumda veya kablo düz.",
+      "en": "The switch is at the wrong position or the cable is straight."
+     },
+     "remedy": {
+      "tr": "2 numaralı anahtarı OFF yapın, TX ile RX uçlarını çapraz bağlayın.",
+      "en": "Set switch 2 to OFF and cross TX and RX."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 32, 46"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Bilgisayar portu görmüyor",
+      "en": "The PC shows no port"
+     },
+     "meaning": {
+      "tr": "USB sürücüsü yok veya kablo yalnız şarj kablosu.",
+      "en": "The USB driver is missing or the cable only charges."
+     },
+     "remedy": {
+      "tr": "CP210x sürücüsünü kurup bilgisayarı yeniden başlatın, kabloyu değiştirin.",
+      "en": "Install the CP210x driver, restart the PC and change the cable."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 45"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Ağ veya SD kart ara sıra kopuyor",
+      "en": "Network or SD card fails now and then"
+     },
+     "meaning": {
+      "tr": "İkisi de SPI hattını kullanır; SO, SI, SCK uçlarına bağlı cihaz onları bozar.",
+      "en": "Both use the SPI bus; a device at SO, SI, SCK disturbs them."
+     },
+     "remedy": {
+      "tr": "Bu üç ucu boşaltın ve cihazı USB yerine 12–24 V DC ile besleyin.",
+      "en": "Take everything off these three terminals and feed the device with 12–24 V DC instead of USB."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 38"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.21"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 13 giriş, 8 dijital çıkış. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 13 inputs, 8 digital outputs. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "7 yalıtılmış giriş ve 6 dijital/analog giriş, 5–24 V DC",
+     "en": "7 isolated inputs and 6 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "8 dijital çıkış, 5–24 V DC, en çok 70 mA",
+     "en": "8 digital outputs, 5–24 V DC, 70 mA at most"
+    },
+    "analog_input": {
+     "tr": "6 kanal, 0–10 V",
+     "en": "6 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "3 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "3 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q0.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "analog-out-0",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A0.5-A0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A0.7",
+       "A0.6",
+       "A0.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A0.5–A0.7 ve GND. Q0.5–Q0.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A0.5 to A0.7, 0–10 V, and GND. They share their channels with Q0.5 to Q0.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q0.0-Q0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q0.7",
+       "Q0.6",
+       "Q0.5",
+       "Q0.4",
+       "Q0.3",
+       "Q0.2",
+       "Q0.1",
+       "Q0.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q0.0–Q0.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q0.0 to Q0.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.42"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 26 giriş, 16 dijital çıkış. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 26 inputs, 16 digital outputs. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "14 yalıtılmış giriş ve 12 dijital/analog giriş, 5–24 V DC",
+     "en": "14 isolated inputs and 12 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "16 dijital çıkış, 5–24 V DC, en çok 70 mA",
+     "en": "16 digital outputs, 5–24 V DC, 70 mA at most"
+    },
+    "analog_input": {
+     "tr": "12 kanal, 0–10 V",
+     "en": "12 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "6 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "6 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q0.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "I1.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I1.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I1.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q1.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q1.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q1.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q1.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A1.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "analog-out-0",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A0.5-A0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A0.7",
+       "A0.6",
+       "A0.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A0.5–A0.7 ve GND. Q0.5–Q0.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A0.5 to A0.7, 0–10 V, and GND. They share their channels with Q0.5 to Q0.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q0.0-Q0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q0.7",
+       "Q0.6",
+       "Q0.5",
+       "Q0.4",
+       "Q0.3",
+       "Q0.2",
+       "Q0.1",
+       "Q0.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q0.0–Q0.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q0.0 to Q0.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "analog-out-1",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A1.5-A1.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A1.7",
+       "A1.6",
+       "A1.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A1.5–A1.7 ve GND. Q1.5–Q1.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A1.5 to A1.7, 0–10 V, and GND. They share their channels with Q1.5 to Q1.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-1",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q1.0-Q1.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q1.7",
+       "Q1.6",
+       "Q1.5",
+       "Q1.4",
+       "Q1.3",
+       "Q1.2",
+       "Q1.1",
+       "Q1.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q1.0–Q1.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q1.0 to Q1.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.58"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 37 giriş, 24 dijital çıkış. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 37 inputs, 24 digital outputs. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "21 yalıtılmış giriş ve 16 dijital/analog giriş, 5–24 V DC",
+     "en": "21 isolated inputs and 16 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "24 dijital çıkış, 5–24 V DC, en çok 70 mA",
+     "en": "24 digital outputs, 5–24 V DC, 70 mA at most"
+    },
+    "analog_input": {
+     "tr": "16 kanal, 0–10 V",
+     "en": "16 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "9 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "9 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q0.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "I1.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I1.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I1.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q1.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q1.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q1.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q1.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A1.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "I2.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I2.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I2.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q2.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q2.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q2.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q2.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A2.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "NC": {
+     "role": "unused",
+     "what": {
+      "tr": "Bağlantı yapılmaz.",
+      "en": "Nothing is connected here."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "analog-out-0",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 83.8,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A0.5-A0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A0.7",
+       "A0.6",
+       "A0.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A0.5–A0.7 ve GND. Q0.5–Q0.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A0.5 to A0.7, 0–10 V, and GND. They share their channels with Q0.5 to Q0.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 83.8,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q0.0-Q0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q0.7",
+       "Q0.6",
+       "Q0.5",
+       "Q0.4",
+       "Q0.3",
+       "Q0.2",
+       "Q0.1",
+       "Q0.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q0.0–Q0.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q0.0 to Q0.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "analog-out-1",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A1.5-A1.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A1.7",
+       "A1.6",
+       "A1.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A1.5–A1.7 ve GND. Q1.5–Q1.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A1.5 to A1.7, 0–10 V, and GND. They share their channels with Q1.5 to Q1.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-1",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q1.0-Q1.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q1.7",
+       "Q1.6",
+       "Q1.5",
+       "Q1.4",
+       "Q1.3",
+       "Q1.2",
+       "Q1.1",
+       "Q1.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q1.0–Q1.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q1.0 to Q1.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "analog-out-2",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A2.5-A2.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A2.7",
+       "A2.6",
+       "A2.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A2.5–A2.7 ve GND. Q2.5–Q2.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A2.5 to A2.7, 0–10 V, and GND. They share their channels with Q2.5 to Q2.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-2",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q2.0-Q2.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q2.7",
+       "Q2.6",
+       "Q2.5",
+       "Q2.4",
+       "Q2.3",
+       "Q2.2",
+       "Q2.1",
+       "Q2.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q2.0–Q2.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q2.0 to Q2.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.19r"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 6 giriş, 3 dijital çıkış ve 8 röle. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 6 inputs, 3 digital outputs and 8 relays. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "2 yalıtılmış giriş ve 4 dijital/analog giriş, 5–24 V DC",
+     "en": "2 isolated inputs and 4 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "3 dijital çıkış, 5–24 V DC, en çok 70 mA; 8 röle, en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+     "en": "3 digital outputs, 5–24 V DC, 70 mA at most; 8 relays, 220 V AC, 5 A or 30 V DC, 3 A at most"
+    },
+    "analog_input": {
+     "tr": "4 kanal, 0–10 V",
+     "en": "4 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "3 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "3 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R0.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "relays-low-0",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R0.1-R0.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R0.3",
+       "R0.3",
+       "R0.2",
+       "R0.2",
+       "R0.1",
+       "R0.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R0.1–R0.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R0.1 to R0.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I0.0-I0.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I0.5",
+       "I0.4",
+       "I0.3",
+       "I0.2",
+       "I0.1/INT",
+       "(-) I0.1/INT",
+       "I0.0/INT",
+       "(-) I0.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I0.2–I0.5 dijital veya 0–10 V analog, I0.0 ve I0.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I0.2 to I0.5 digital or 0–10 V analog, I0.0 and I0.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.38r"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 12 giriş, 6 dijital çıkış ve 16 röle. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 12 inputs, 6 digital outputs and 16 relays. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "4 yalıtılmış giriş ve 8 dijital/analog giriş, 5–24 V DC",
+     "en": "4 isolated inputs and 8 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "6 dijital çıkış, 5–24 V DC, en çok 70 mA; 16 röle, en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+     "en": "6 digital outputs, 5–24 V DC, 70 mA at most; 16 relays, 220 V AC, 5 A or 30 V DC, 3 A at most"
+    },
+    "analog_input": {
+     "tr": "8 kanal, 0–10 V",
+     "en": "8 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "6 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "6 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R0.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    },
+    "I1.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I1.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I1.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q1.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A1.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R1.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "relays-low-0",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R0.1-R0.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R0.3",
+       "R0.3",
+       "R0.2",
+       "R0.2",
+       "R0.1",
+       "R0.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R0.1–R0.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R0.1 to R0.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I0.0-I0.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I0.5",
+       "I0.4",
+       "I0.3",
+       "I0.2",
+       "I0.1/INT",
+       "(-) I0.1/INT",
+       "I0.0/INT",
+       "(-) I0.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I0.2–I0.5 dijital veya 0–10 V analog, I0.0 ve I0.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I0.2 to I0.5 digital or 0–10 V analog, I0.0 and I0.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "relays-low-1",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R1.1-R1.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R1.3",
+       "R1.3",
+       "R1.2",
+       "R1.2",
+       "R1.1",
+       "R1.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R1.1–R1.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R1.1 to R1.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-1",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I1.0-I1.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I1.5",
+       "I1.4",
+       "I1.3",
+       "I1.2",
+       "I1.1/INT",
+       "(-) I1.1/INT",
+       "I1.0/INT",
+       "(-) I1.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I1.2–I1.5 dijital veya 0–10 V analog, I1.0 ve I1.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I1.2 to I1.5 digital or 0–10 V analog, I1.0 and I1.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.38ar"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 19 giriş, 11 dijital çıkış ve 8 röle. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 19 inputs, 11 digital outputs and 8 relays. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "9 yalıtılmış giriş ve 10 dijital/analog giriş, 5–24 V DC",
+     "en": "9 isolated inputs and 10 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "11 dijital çıkış, 5–24 V DC, en çok 70 mA; 8 röle, en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+     "en": "11 digital outputs, 5–24 V DC, 70 mA at most; 8 relays, 220 V AC, 5 A or 30 V DC, 3 A at most"
+    },
+    "analog_input": {
+     "tr": "10 kanal, 0–10 V",
+     "en": "10 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "6 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "6 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.2": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.3": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.4": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.5/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.6/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital çıkış: açılınca QVdc gerilimini verir. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital output: gives the QVdc voltage when on. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Valf ve kontaktör bobini 70 mA üstündeyse araya yardımcı röle koyun.",
+      "en": "If a valve or contactor coil needs more than 70 mA put a small relay in between."
+     }
+    },
+    "Q0.5": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.6": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "Q0.7": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "I1.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I1.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I1.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q1.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A1.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R1.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "analog-out-0",
+     "label": "",
+     "is": "analog",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 74.2
+     },
+     "turned": true,
+     "row": "A0.5-A0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "A0.7",
+       "A0.6",
+       "A0.5"
+      ]
+     ],
+     "purpose": {
+      "tr": "0–10 V analog çıkışlar A0.5–A0.7 ve GND. Q0.5–Q0.7 ile aynı kanallardır; hangisinin çalışacağını kutudaki anahtar seçer.",
+      "en": "Analog outputs A0.5 to A0.7, 0–10 V, and GND. They share their channels with Q0.5 to Q0.7; a switch on the device selects which one works."
+     },
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "outputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 93.9
+     },
+     "turned": true,
+     "row": "Q0.0-Q0.7",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "QVdc",
+       "COM(-)",
+       "Q0.7",
+       "Q0.6",
+       "Q0.5",
+       "Q0.4",
+       "Q0.3",
+       "Q0.2",
+       "Q0.1",
+       "Q0.0"
+      ]
+     ],
+     "purpose": {
+      "tr": "Dijital çıkışlar Q0.0–Q0.7. Yüklerin beslemesi QVdc ve COM(-) uçlarına ayrıca bağlanır.",
+      "en": "Digital outputs Q0.0 to Q0.7. The supply of the loads is connected separately, to QVdc and COM(-)."
+     },
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 30, 33"
+      }
+     ]
+    },
+    {
+     "id": "relays-low-1",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R1.1-R1.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R1.3",
+       "R1.3",
+       "R1.2",
+       "R1.2",
+       "R1.1",
+       "R1.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R1.1–R1.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R1.1 to R1.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-1",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I1.0-I1.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I1.5",
+       "I1.4",
+       "I1.3",
+       "I1.2",
+       "I1.1/INT",
+       "(-) I1.1/INT",
+       "I1.0/INT",
+       "(-) I1.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I1.2–I1.5 dijital veya 0–10 V analog, I1.0 ve I1.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I1.2 to I1.5 digital or 0–10 V analog, I1.0 and I1.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "industrial-shields.esp32-plc.57r"
+   ],
+   "sources": [
+    {
+     "of": "ds",
+     "where": "p. 1 and p. 2"
+    },
+    {
+     "of": "ug",
+     "where": "PDF p. 16, 18, 30, 31, 33"
+    }
+   ],
+   "about": {
+    "tr": "DIN raylı, ESP32 tabanlı PLC: 18 giriş, 9 dijital çıkış ve 24 röle. Ethernet, Wi-Fi, RS-485 ve RS-232 vardır. Programı kullanıcı Arduino IDE ile yazar; pimler I0_0, Q0_0 gibi adlarla kullanılır. Üretici iki ayrı klemens baskısı gösterir: bağlamadan önce cihazın yanındaki yazıyı bu resimle karşılaştırın. Güvenlik işlevi için kullanılmaz.",
+    "en": "ESP32 based PLC for the DIN rail: 18 inputs, 9 digital outputs and 24 relays. It has Ethernet, Wi-Fi, RS-485 and RS-232. The user writes the program with the Arduino IDE; pins have names such as I0_0 and Q0_0. The maker shows two different terminal prints: compare the label on the device with this picture before wiring. Not for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC (11,4–25,4 V)",
+     "en": "12–24 V DC (11.4–25.4 V)"
+    },
+    "current": {
+     "tr": "24 V DC için 700 mA, en çok 1,5 A",
+     "en": "700 mA at 24 V DC, 1.5 A at most"
+    },
+    "power": {
+     "tr": "en çok 30 W",
+     "en": "30 W at most"
+    },
+    "fuse": {
+     "tr": "İçeride 2,5 A sigorta",
+     "en": "2.5 A fuse inside"
+    },
+    "input": {
+     "tr": "6 yalıtılmış giriş ve 12 dijital/analog giriş, 5–24 V DC",
+     "en": "6 isolated inputs and 12 digital/analog inputs, 5–24 V DC"
+    },
+    "output": {
+     "tr": "9 dijital çıkış, 5–24 V DC, en çok 70 mA; 24 röle, en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+     "en": "9 digital outputs, 5–24 V DC, 70 mA at most; 24 relays, 220 V AC, 5 A or 30 V DC, 3 A at most"
+    },
+    "analog_input": {
+     "tr": "12 kanal, 0–10 V",
+     "en": "12 channels, 0–10 V"
+    },
+    "analog_output": {
+     "tr": "9 kanal, 0–10 V, en çok 20 mA (dijital çıkışlarla ortak)",
+     "en": "9 channels, 0–10 V, 20 mA at most (shared with digital outputs)"
+    },
+    "battery": {
+     "tr": "Saat için CR1220 veya CR1216",
+     "en": "CR1220 or CR1216 for the clock"
+    },
+    "temperature": {
+     "tr": "-20 ile +70 °C (2025 belgesi); eski kılavuzda 0 ile 60 °C",
+     "en": "-20 to +70 °C (2025 document); 0 to 60 °C in the older guide"
+    }
+   },
+   "terms": {
+    "I0.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I0.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I0.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I0.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q0.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A0.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R0.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    },
+    "I1.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I1.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I1.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I1.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q1.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A1.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R1.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    },
+    "I2.*": {
+     "role": "input",
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "what": {
+      "tr": "Dijital veya 0–10 V analog giriş, programda seçilir. Ortak ucu GND.",
+      "en": "Digital or 0–10 V analog input, chosen in the program. GND is the common."
+     },
+     "tip": {
+      "tr": "4–20 mA sensörü doğrudan bağlamayın. Analog sinyalde ekranlı kablo kullanın.",
+      "en": "Do not connect a 4–20 mA sensor directly. Use shielded cable for analog signals."
+     }
+    },
+    "I2.0/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "I2.1/INT": {
+     "role": "input",
+     "level": {
+      "tr": "5–24 V DC, 2–12 mA",
+      "en": "5–24 V DC, 2–12 mA"
+     },
+     "what": {
+      "tr": "Yalıtılmış dijital giriş. Dönüş ucu, aynı numaralı (-) klemenstir.",
+      "en": "Isolated digital input. Its return is the (-) terminal with the same number."
+     },
+     "tip": {
+      "tr": "PNP sensör ve artı anahtarlayan kontak uyar. (-) ucu boş kalırsa giriş hiç çalışmaz.",
+      "en": "Suits PNP sensors and contacts that switch plus. If the (-) terminal is left open the input never works."
+     }
+    },
+    "(-) I2.*": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Aynı numaralı yalıtılmış girişin eksi ucu. Sensör beslemesinin 0 V ucuna bağlanır.",
+      "en": "Minus of the isolated input with the same number. Goes to 0 V of the sensor supply."
+     }
+    },
+    "Q2.*": {
+     "role": "output",
+     "level": {
+      "tr": "5–24 V DC, en çok 70 mA",
+      "en": "5–24 V DC, 70 mA at most"
+     },
+     "what": {
+      "tr": "Dijital veya PWM çıkış; aynı kanal analog çıkış olarak da kullanılır. Yük bu uç ile COM(-) arasına bağlanır.",
+      "en": "Digital or PWM output; the same channel can be an analog output instead. The load goes between this terminal and COM(-)."
+     },
+     "tip": {
+      "tr": "Çıkış yoksa bölümün küçük anahtarına bakın: dijital için ON, analog için OFF.",
+      "en": "If nothing comes out look at the small switch of this section: ON for digital, OFF for analog."
+     }
+    },
+    "A2.*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V, en çok 20 mA",
+      "en": "0–10 V, 20 mA at most"
+     },
+     "what": {
+      "tr": "Analog çıkış. Ortak ucu GND.",
+      "en": "Analog output. GND is the common."
+     },
+     "tip": {
+      "tr": "Çalışması için aynı numaralı küçük anahtar OFF olmalıdır.",
+      "en": "The small switch with the same number must be OFF for this."
+     }
+    },
+    "R2.*": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "what": {
+      "tr": "Röle kontağının iki ucundan biri. Kontak normalde açıktır, röle çekince iki uç birleşir.",
+      "en": "One of the two ends of the relay contact. It is normally open; the two ends join when the relay pulls in."
+     },
+     "tip": {
+      "tr": "Her rölenin kendi iki ucu vardır, ortak COM yoktur. Şebeke bağlıysa önce sigortayı kapatın.",
+      "en": "Every relay has its own two ends, there is no shared COM. With mains connected switch the breaker off first."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "relays-low-0",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 83.8,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R0.1-R0.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R0.3",
+       "R0.3",
+       "R0.2",
+       "R0.2",
+       "R0.1",
+       "R0.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R0.1–R0.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R0.1 to R0.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-0",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 83.8,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I0.0-I0.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I0.5",
+       "I0.4",
+       "I0.3",
+       "I0.2",
+       "I0.1/INT",
+       "(-) I0.1/INT",
+       "I0.0/INT",
+       "(-) I0.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I0.2–I0.5 dijital veya 0–10 V analog, I0.0 ve I0.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I0.2 to I0.5 digital or 0–10 V analog, I0.0 and I0.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "relays-low-1",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R1.1-R1.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R1.3",
+       "R1.3",
+       "R1.2",
+       "R1.2",
+       "R1.1",
+       "R1.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R1.1–R1.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R1.1 to R1.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-1",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 59.2,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I1.0-I1.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I1.5",
+       "I1.4",
+       "I1.3",
+       "I1.2",
+       "I1.1/INT",
+       "(-) I1.1/INT",
+       "I1.0/INT",
+       "(-) I1.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I1.2–I1.5 dijital veya 0–10 V analog, I1.0 ve I1.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I1.2 to I1.5 digital or 0–10 V analog, I1.0 and I1.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "relays-low-2",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 38.5
+     },
+     "turned": true,
+     "row": "R2.1-R2.3",
+     "pitch": 5.1,
+     "rows": [
+      [
+       "R2.3",
+       "R2.3",
+       "R2.2",
+       "R2.2",
+       "R2.1",
+       "R2.1"
+      ]
+     ],
+     "purpose": {
+      "tr": "R2.1–R2.3 röleleri. Her rölenin kontağı iki uca çıkar ve akımı siz verirsiniz.",
+      "en": "Relays R2.1 to R2.3. The contact of each relay comes out on two terminals; you bring the current."
+     },
+     "level": {
+      "tr": "en çok 220 V AC, 5 A veya 30 V DC, 3 A",
+      "en": "220 V AC, 5 A or 30 V DC, 3 A at most"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "inputs-2",
+     "label": "",
+     "is": "io",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 34.6,
+      "y": 82.4
+     },
+     "turned": true,
+     "row": "I2.0-I2.5",
+     "pitch": 2.5,
+     "rows": [
+      [
+       "GND",
+       "I2.5",
+       "I2.4",
+       "I2.3",
+       "I2.2",
+       "I2.1/INT",
+       "(-) I2.1/INT",
+       "I2.0/INT",
+       "(-) I2.0/INT"
+      ]
+     ],
+     "purpose": {
+      "tr": "Röle bölümünün girişleri: I2.2–I2.5 dijital veya 0–10 V analog, I2.0 ve I2.1 yalıtılmış kesme girişleri.",
+      "en": "Inputs of the relay zone: I2.2 to I2.5 digital or 0–10 V analog, I2.0 and I2.1 isolated interrupt inputs."
+     },
+     "level": {
+      "tr": "dijital 5–24 V DC, analog 0–10 V",
+      "en": "digital 5–24 V DC, analog 0–10 V"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 31"
+      }
+     ]
+    },
+    {
+     "id": "supply",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "back",
+     "turned": true,
+     "row": "supply",
+     "rows": [
+      [
+       "Vdc",
+       "GND"
+      ]
+     ],
+     "purpose": {
+      "tr": "Cihazın beslemesi, USB soketinin olduğu yüzde.",
+      "en": "Supply of the device, on the side with the USB socket."
+     },
+     "level": {
+      "tr": "12–24 V DC",
+      "en": "12–24 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Kılavuz iki ucun sırasını iki türlü gösterir: uç listesinde Vdc üsttedir (PDF s. 29), bağlantı resminde GND (PDF s. 27). Bağlamadan önce cihazdaki yazıyı okuyun.",
+       "en": "The guide shows the two terminals in both orders: Vdc above in the list of terminals (PDF p. 29), GND above in the wiring picture (PDF p. 27). Read the print on the device before connecting."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "PDF p. 27, 29"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

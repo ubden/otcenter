@@ -2,8 +2,9 @@
  * Circuit boards without a housing. Each is drawn from the places of its own parts and pins in the
  * library, so the picture shows the real order of the pins and the real place of every socket.
  */
-import { box, label, type Scene, type Template } from './kit.ts'
-import { type BoardPart, boardPart, METAL, pinRow, type RowStyle } from './pcb.ts'
+import type { PinRow } from '../api/types.ts'
+import { box, contact, disc, label, line, type PartKind, part, type Scene, type Template } from './kit.ts'
+import { type BoardPart, boardPart, METAL, pinRow, pinTitle, type RowStyle } from './pcb.ts'
 
 /** Outline of the board in the drawing; an antenna may stand out over it. */
 interface Outline {
@@ -19,6 +20,9 @@ interface Outline {
 
 /** Lettering on the board: place, text, size and turn. */
 type Print = [number, number, string, number?, number?]
+
+/** Parts that are one thing for a person, such as a battery holder: what it is, its name, first and last part. */
+type Whole = [PartKind, string, number, number]
 
 const n = (v: number) => v.toFixed(2)
 
@@ -190,6 +194,30 @@ function pinNames(s: Scene, parts: BoardPart[], holes: [number, number, number][
     .join('')
 }
 
+/**
+ * Screws of a bus, which `technical` explains as a whole: the heads are one block, their seats are the pins of
+ * the library. The page opens the smallest thing under the pointer, so the block is the smaller one.
+ */
+const busRow = (row: PinRow) => {
+  const at = row.pins.flatMap((p) => (p.x != null && p.y != null ? [[p, p.x, p.y] as const] : []))
+  return (
+    at.map(([p, x, y]) => part('pin', disc(x, y, 1.5, { fill: '#0F1214', opacity: 0.55 }), pinTitle(p))).join('') +
+    part(
+      'terminals',
+      at
+        .map(([, x, y], i) =>
+          contact(
+            i,
+            disc(x, y, 1.25, { fill: '#C9CFD3', stroke: '#000000', sw: 0.12 }) +
+              line(x - 0.85, y + 0.45, x + 0.85, y - 0.45, '#4A5359', 0.36),
+          ),
+        )
+        .join(''),
+      row.id,
+    )
+  )
+}
+
 const board: Template = (s) => {
   const outline = s.param<Outline>('board', { x: 0, y: 0, w: s.w, h: s.h, color: '#16191B' })
   const parts = s.param<BoardPart[]>('parts', [])
@@ -200,13 +228,19 @@ const board: Template = (s) => {
   s.shadow = { top: s.h, r: 0 }
   // Screens and mounted boards lie above everything else.
   const above = (p: BoardPart) => p.k === 'display' || p.k === 'board'
+  const below = parts.map((p) => (above(p) ? '' : boardPart(p, s.lamps)))
+  for (const [kind, name, from, to] of s.param<Whole[]>('whole', [])) {
+    below[from] = part(kind, below.slice(from, to + 1).join(''), name)
+    below.fill('', from + 1, to + 1)
+  }
   return (
     plate(outline, holes, s.param('ring', METAL), s.param('ring_width', 0.9), s.param('cuts', [])) +
-    parts
-      .filter((p) => !above(p))
-      .map((p) => boardPart(p, s.lamps))
+    below.join('') +
+    s.model.pins
+      .map((row) =>
+        rows[row.id] === 'screw' && row.id === 'RS485' ? busRow(row) : pinRow(row, rows[row.id] ?? 'header', outline),
+      )
       .join('') +
-    s.model.pins.map((row) => pinRow(row, rows[row.id] ?? 'header', outline)).join('') +
     parts
       .filter(above)
       .map((p) => boardPart(p, s.lamps))

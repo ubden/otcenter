@@ -1,13 +1,14 @@
-import { ChevronLeft, ChevronRight, Columns2, Copy, Info, Plus, X } from 'lucide-react'
-import { type MouseEvent, type ReactNode, useState } from 'react'
-import { Link } from 'react-router'
-import { type Entry, useDevices } from '../../api/queries'
+import { Columns2, Copy, Info, Maximize2, Plus, X } from 'lucide-react'
+import { type MouseEvent, useState } from 'react'
+import type { Entry } from '../../api/queries'
 import { useI18n } from '../../i18n'
 import { copyText, cx, IconButton } from '../../ui/base'
 import { DISPLAY, STAGE_ACTION, STAGE_PRIMARY } from '../../ui/stage'
 import { AbilityMark } from './AbilityMark'
 import { type Fact, useAbilities, useFacts } from './facts'
+import { InPlant } from './InPlant'
 import { MeasuredDrawing } from './MeasuredDrawing'
+import { Stepper } from './Stepper'
 
 const SHOWN: Fact[] = ['dims', 'screen', 'io', 'ports', 'supply', 'software']
 
@@ -21,6 +22,7 @@ export function Showcase({
   onCompare,
   onDetails,
   onStep,
+  onLook,
   onVendor,
   onFamily,
   onClose,
@@ -33,7 +35,9 @@ export function Showcase({
   onAdd?: () => void
   onCompare: () => void
   onDetails: () => void
-  onStep: (by: number) => void
+  onStep?: (by: number) => void
+  /** The device as large as the page, with its sockets. */
+  onLook?: () => void
   onVendor: () => void
   onFamily: () => void
   onClose: () => void
@@ -46,6 +50,14 @@ export function Showcase({
     <div className="grid flex-1 grid-cols-1 items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
       <div className="min-w-0">
         <MeasuredDrawing key={model.id} model={model} fit={{ w: 460, h: 330, max: 3 }} moving={moving} />
+        {onLook && (
+          <p className="mt-6 text-center">
+            <button type="button" className={STAGE_ACTION} onClick={onLook}>
+              <Maximize2 size={16} />
+              {t('insp_open')}
+            </button>
+          </p>
+        )}
       </div>
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-x-4 max-sm:flex-col-reverse">
@@ -60,13 +72,7 @@ export function Showcase({
             {family.lifecycle !== 'active' && ` · ${t(`l_${family.lifecycle}`)}`}
           </p>
           <span className="flex shrink-0 items-center max-sm:-mr-2 max-sm:self-end">
-            <IconButton label={t('lib_previous')} onClick={() => onStep(-1)}>
-              <ChevronLeft size={18} />
-            </IconButton>
-            <span className="min-w-12 text-center text-[13px] text-ink-3 tabular-nums">{place}</span>
-            <IconButton label={t('lib_next')} onClick={() => onStep(1)}>
-              <ChevronRight size={18} />
-            </IconButton>
+            <Stepper place={place} onStep={onStep} />
             <IconButton label={t('close')} className="ml-1" onClick={onClose}>
               <X size={18} />
             </IconButton>
@@ -158,26 +164,5 @@ function Abilities({ entry }: { entry: Entry }) {
         ))}
       </ul>
     </section>
-  )
-}
-
-/** The devices of this model that stand in the plant already. */
-function InPlant({ model }: { model: string }) {
-  const { t } = useI18n()
-  const list = (useDevices().data ?? []).filter((d) => d.model_id === model)
-  if (!list.length) return null
-  const links = list.slice(0, 3).map<ReactNode>((d, i) => (
-    <span key={d.id}>
-      {i > 0 && ', '}
-      <Link to={`/cihaz/${d.id}`} viewTransition className="font-medium text-ink underline-offset-2 hover:underline">
-        {d.name}
-      </Link>
-    </span>
-  ))
-  return (
-    <p className="mt-5 text-[13px] text-ink-2">
-      {t('lib_in_plant', { n: list.length })} {links}
-      {list.length > 3 && ` +${list.length - 3}`}
-    </p>
   )
 }

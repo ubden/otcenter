@@ -1,0 +1,1456 @@
+{
+ "vendor": "kincony",
+ "sources": {
+  "h16": {
+   "title": "KC868-A16 hardware design details",
+   "url": "https://www.kincony.com/esp32-board-16-channel-relay-hardware.html"
+  },
+  "c16": {
+   "title": "KC868-A16 connection picture",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/a16-connections.jpg"
+  },
+  "t16": {
+   "title": "KC868-A16 board picture, version 1.4",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/a16-pcb-top.jpg"
+  },
+  "di16": {
+   "title": "KC868-A16 circuit of the digital inputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch03-digital.png"
+  },
+  "do16": {
+   "title": "KC868-A16 circuit of the outputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch06-relays.png"
+  },
+  "ai16": {
+   "title": "KC868-A16 circuit of the analog inputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch04-analog.png"
+  },
+  "ht16": {
+   "title": "KC868-A16 circuit of the sensor inputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch07-sensors.png"
+  },
+  "r16": {
+   "title": "KC868-A16 circuit of the RS485 port",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch19-rs485.png"
+  },
+  "p16": {
+   "title": "KC868-A16 circuit of the supply",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A16-images/ch00-power.png"
+  },
+  "f24": {
+   "title": "Forum of the maker: KC868-A16 supply 12 or 24 V",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=6569"
+  },
+  "fcur": {
+   "title": "Forum of the maker: KC868-A16 current",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=1685"
+  },
+  "fout": {
+   "title": "Forum of the maker: output and input voltage of the A series",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=2683"
+  },
+  "h6": {
+   "title": "KC868-A6 hardware design details",
+   "url": "https://www.kincony.com/kc868-a6-hardware-design-details.html"
+  },
+  "c6": {
+   "title": "KC868-A6 connection picture",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-connections.jpg"
+  },
+  "s6": {
+   "title": "KC868-A6 circuit of the RS232 port",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-11-rs232.png"
+  },
+  "r6": {
+   "title": "KC868-A6 circuit of the RS485 port",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-12-rs485.png"
+  },
+  "di6": {
+   "title": "KC868-A6 circuit of the digital inputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-03-di.png"
+  },
+  "ht6": {
+   "title": "KC868-A6 circuit of the sensor inputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-07-sensors.png"
+  },
+  "dac6": {
+   "title": "KC868-A6 circuit of the analog outputs",
+   "url": "https://www.kincony.com/images/user-guide/manual/KC868-A6-images/a6-05-dac.png"
+  },
+  "f6": {
+   "title": "Forum of the maker: KC868-A6 supply",
+   "url": "https://www.kincony.com/forum/showthread.php?tid=7061"
+  },
+  "fmos": {
+   "title": "Forum of the maker: KC868-A16 current of one output",
+   "url": "https://www.kincony.com/forum/printthread.php?tid=7929"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "kincony.kc868.a16"
+   ],
+   "sources": [
+    {
+     "of": "h16",
+     "where": "whole page"
+    },
+    {
+     "of": "c16",
+     "where": "picture"
+    },
+    {
+     "of": "f24",
+     "where": "reply of the maker"
+    },
+    {
+     "of": "fcur",
+     "where": "reply of the maker"
+    },
+    {
+     "of": "fout",
+     "where": "reply of the maker"
+    },
+    {
+     "of": "di16",
+     "where": "circuit"
+    },
+    {
+     "of": "do16",
+     "where": "circuit"
+    },
+    {
+     "of": "ai16",
+     "where": "circuit"
+    },
+    {
+     "of": "ht16",
+     "where": "circuit"
+    },
+    {
+     "of": "fmos",
+     "where": "reply of the maker"
+    }
+   ],
+   "about": {
+    "tr": "Kapaksız ESP32 kumanda kartı: 16 kuru kontak girişi, 16 transistör çıkışı, 4 analog giriş, Ethernet ve Wi-Fi. Üzerindeki yazılım çıkışları web sayfasından ve MQTT ile yönetir; ESPHome, Tasmota veya Arduino da yüklenir. Çıkışlar röle değildir: 12 veya 24 V DC yükleri artı taraftan açıp kapatır. Ev ve küçük makine otomasyonunda kullanılır.",
+    "en": "ESP32 controller board: 16 dry contact inputs, 16 transistor outputs, 4 analog inputs, Ethernet and Wi-Fi. Its firmware drives the outputs from a web page and over MQTT; ESPHome, Tasmota or Arduino can be loaded instead. The outputs are not relays: they switch the plus of 12 or 24 V DC loads. Used in homes and small machines."
+   },
+   "values": {
+    "supply": {
+     "tr": "12 V DC (kart üzerindeki yazı). Üretici 24 V DC beslemeye de izin verir",
+     "en": "12 V DC (printed on the board). The maker also allows 24 V DC"
+    },
+    "current": {
+     "tr": "Kartın kendisi 500 mA altında; çıkış yükleri bunun dışında",
+     "en": "Below 500 mA for the board itself; the loads come on top"
+    },
+    "input": {
+     "tr": "16 kuru kontak girişi, GND ile 1 olur, optik yalıtımlı",
+     "en": "16 dry contact inputs, on when joined to GND, optically isolated"
+    },
+    "output": {
+     "tr": "16 MOSFET çıkış, artıyı anahtarlar, 12 veya 24 V DC. Üretici transistör başına en çok 10 A der; bir fişin toplam akımı belgede yazmaz",
+     "en": "16 MOSFET outputs that switch the plus, 12 or 24 V DC. The maker names 10 A at most per transistor; the total of one plug is not documented"
+    },
+    "analog_input": {
+     "tr": "4 giriş, 0–5 V DC",
+     "en": "4 inputs, 0–5 V DC"
+    }
+   },
+   "terms": {
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Kartın 0 V ucu: beslemenin eksisi, girişlerin ve sinyallerin ortak ucu.",
+      "en": "0 V of the board: minus of the supply and common of inputs and signals."
+     }
+    },
+    "12V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "12 V DC; çıkış fişinde 12 veya 24 V DC",
+      "en": "12 V DC; at output plugs 12 or 24 V DC"
+     },
+     "what": {
+      "tr": "Artı besleme girişi. Kart fişinde kartı, çıkış fişlerinde o 8 çıkışın yüklerini besler (12 veya 24 V DC).",
+      "en": "Positive supply input. At the supply plug it feeds the board, at an output plug the loads of those 8 outputs (12 or 24 V DC)."
+     },
+     "tip": {
+      "tr": "İki çıkış fişinin 12V uçları birbirine bağlı değildir, ikisini de besleyin.",
+      "en": "The 12V contacts of the two output plugs are not joined, feed both."
+     }
+    },
+    "Y*": {
+     "role": "output",
+     "level": {
+      "tr": "12 veya 24 V DC",
+      "en": "12 or 24 V DC"
+     },
+     "what": {
+      "tr": "MOSFET çıkış, açılınca 12V ucundaki gerilimi verir. Yükün diğer ucu GND.",
+      "en": "MOSFET output; when on it gives the voltage of the 12V contact. The other side of the load goes to GND."
+     },
+     "tip": {
+      "tr": "Yalnız DC yük bağlayın; 230 V ve 24 V AC için ara röle kullanın. Büyük yükte de ara röle kullanın: 8 çıkışın bütün akımı tek 12V ucundan geçer.",
+      "en": "DC loads only; use an interposing relay for 230 V or 24 V AC. Do the same for big loads: the current of all 8 outputs runs through the one 12V contact."
+     }
+    },
+    "X*": {
+     "role": "input",
+     "level": {
+      "tr": "Kart kendi besler (besleme gerilimi, 2 kΩ), dışarıdan gerilim gerekmez",
+      "en": "Fed by the board (supply voltage through 2 kΩ), needs no outside voltage"
+     },
+     "what": {
+      "tr": "Kuru kontak girişi: GND ile birleşince 1 olur.",
+      "en": "Dry contact input: joining it to GND turns it on."
+     },
+     "tip": {
+      "tr": "NPN sensör çalışır. PNP sensörün 24 V çıkışını bağlamayın.",
+      "en": "NPN sensors work. Do not connect the 24 V output of a PNP sensor."
+     }
+    },
+    "CH*": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–5 V DC",
+      "en": "0–5 V DC"
+     },
+     "what": {
+      "tr": "Analog giriş.",
+      "en": "Analog input."
+     },
+     "tip": {
+      "tr": "0–10 V çıkışlı sensörü doğrudan bağlamayın. Ortak uç GND.",
+      "en": "Do not connect a 0–10 V sensor directly. GND is the common."
+     }
+    },
+    "HT*": {
+     "role": "data",
+     "level": {
+      "tr": "0–3,3 V",
+      "en": "0–3.3 V"
+     },
+     "what": {
+      "tr": "Sıcaklık veya nem sensörü ucu (DS18B20, DHT gibi), doğrudan işlemciye gider. İçinde 3,3 V yönüne 4,7 kΩ direnç vardır.",
+      "en": "Contact for a temperature or humidity sensor (such as DS18B20, DHT), goes straight to the processor. It has a 4.7 kΩ resistor to 3.3 V."
+     },
+     "tip": {
+      "tr": "5 V, 12 V veya 24 V bağlamayın.",
+      "en": "Never connect 5 V, 12 V or 24 V."
+     }
+    },
+    "3V3": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC çıkış",
+      "en": "3.3 V DC output"
+     },
+     "what": {
+      "tr": "Yalnız sensörler için 3,3 V çıkışı.",
+      "en": "3.3 V output, only for sensors."
+     },
+     "tip": {
+      "tr": "Buraya dışarıdan gerilim vermeyin; 5 V veya 12 V işlemciyi yakar.",
+      "en": "Never feed a voltage in here; 5 V or 12 V destroys the processor."
+     }
+    },
+    "A": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı hattı (A).",
+      "en": "Positive RS-485 line (A)."
+     }
+    },
+    "B": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi hattı (B).",
+      "en": "Negative RS-485 line (B)."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "24 V ile beslerseniz girişler de 24 V ile çalışır; kart eskiyse önce satıcıya sorun. Çıkış yükleri 24 V isterse çıkış fişlerinin 12V ucuna 24 V verin.",
+     "en": "If you feed 24 V the inputs work with 24 V too; ask the seller first if the board is an old one. Loads for 24 V need 24 V at the 12V contact of their output plug."
+    },
+    {
+     "tr": "Çıkış yüklerinin 0 V ucu ile kartın GND ucu aynı barada birleşmelidir.",
+     "en": "The 0 V of the loads and GND of the board must meet at one bar."
+    }
+   ],
+   "connections": [
+    {
+     "id": "ethernet",
+     "label": "",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kablolu ağ: web sayfası, MQTT ve uzaktan yükleme. Wi-Fi yerine veya yedek olarak kullanılır.",
+      "en": "Wired network: web page, MQTT and loading over the network. Used instead of Wi-Fi or as its backup."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     }
+    },
+    {
+     "id": "usb",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Bilgisayardan program yüklemek ve seri ekranı izlemek için (CH340C çevirici).",
+      "en": "For loading the program from a PC and watching the serial output (CH340C converter)."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı, seri port olarak görünür",
+      "en": "USB device side, shows up as a serial port"
+     },
+     "tips": [
+      {
+       "tr": "Bilgisayar port görmüyorsa CH340 sürücüsünü kurun ve veri taşıyan bir kablo deneyin.",
+       "en": "If the PC shows no port install the CH340 driver and try a cable that carries data."
+      }
+     ],
+     "label": "USB"
+    },
+    {
+     "id": "rs485",
+     "label": "485",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "pitch": 4.06,
+     "placed": true,
+     "rows": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sensör ve sürücüler.",
+      "en": "RS-485 bus: Modbus RTU meters, sensors and drives."
+     },
+     "level": {
+      "tr": "RS-485, yalıtılmamış, kartta 120 Ω takılı",
+      "en": "RS-485, not isolated, 120 Ω fitted on the board"
+     },
+     "cable": {
+      "tr": "Bükümlü çift RS-485 kablosu: A ucu A (D+), B ucu B (D-) ile birleşir.",
+      "en": "Twisted-pair RS-485 cable: A goes to A (D+), B to B (D-)."
+     },
+     "tips": [
+      {
+       "tr": "Haberleşme yoksa ilk iş A ve B uçlarını yer değiştirin.",
+       "en": "If there is no communication, first swap A and B."
+      },
+      {
+       "tr": "120 Ω kart üzerinde sabittir: kartı hattın ucuna koyun.",
+       "en": "The 120 Ω resistor is fixed on the board: put the board at the end of the line."
+      }
+     ],
+     "sources": [
+      {
+       "of": "r16",
+       "where": "circuit R79"
+      },
+      {
+       "of": "t16",
+       "where": "print beside the plug"
+      }
+     ],
+     "row": "RS485"
+    },
+    {
+     "id": "reset",
+     "label": "RESET",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kartı yeniden başlatır.",
+      "en": "Restarts the board."
+     }
+    },
+    {
+     "id": "download",
+     "label": "DOWNLOAD",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Yükleme butonu (GPIO0): kartı program yükleme moduna alır.",
+      "en": "Loading button (GPIO0): puts the board into loading mode."
+     },
+     "tips": [
+      {
+       "tr": "Yükleme başlamazsa bu butonu basılı tutup RESET butonuna kısa basın.",
+       "en": "If loading does not start hold this button and press RESET briefly."
+      }
+     ]
+    },
+    {
+     "id": "i2c",
+     "label": "",
+     "is": "expansion",
+     "socket": "header",
+     "face": "front",
+     "at": {
+      "part": "connector",
+      "index": 2
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Ekran veya sensör için I2C delikleri (GPIO4 SDA, GPIO5 SCL), konnektör takılı gelmez.",
+      "en": "I2C holes for a display or sensor (GPIO4 SDA, GPIO5 SCL), no connector fitted."
+     },
+     "level": {
+      "tr": "3,3 V",
+      "en": "3.3 V"
+     },
+     "sources": [
+      {
+       "of": "c16",
+       "where": "picture"
+      },
+      {
+       "of": "h16",
+       "where": "I2C"
+      }
+     ]
+    },
+    {
+     "id": "rf433",
+     "label": "",
+     "is": "other",
+     "socket": "header",
+     "face": "front",
+     "at": {
+      "part": "connector",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "433 MHz alıcı ve verici modüllerinin takıldığı soketler.",
+      "en": "Sockets for 433 MHz receiver and transmitter modules."
+     },
+     "sources": [
+      {
+       "of": "c16",
+       "where": "picture"
+      },
+      {
+       "of": "h16",
+       "where": "433 MHz"
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "POWER sönük",
+      "en": "POWER dark"
+     },
+     "lamp": "POWER",
+     "meaning": {
+      "tr": "3,3 V yok: besleme gelmiyor veya ters bağlı.",
+      "en": "No 3.3 V: the supply is missing or reversed."
+     },
+     "remedy": {
+      "tr": "GND ile 12V arasında gerilimi ve kutbu ölçün; ters bağlantıda koruma diyotu kartı kapalı tutar.",
+      "en": "Measure voltage and polarity between GND and 12V; with reversed wires the protection diode keeps the board off."
+     },
+     "sources": [
+      {
+       "of": "p16",
+       "where": "D21, D12"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Y lambası yanıyor, yük çalışmıyor",
+      "en": "A Y lamp is lit, the load does not work"
+     },
+     "lamp": "Y1",
+     "meaning": {
+      "tr": "Çıkış açık; hata yük tarafında.",
+      "en": "The output is on; the fault is on the load side."
+     },
+     "remedy": {
+      "tr": "Y ucu ile GND arasında gerilim ölçün, yükün GND telini kontrol edin.",
+      "en": "Measure between Y and GND, check the GND wire of the load."
+     },
+     "sources": [
+      {
+       "of": "do16",
+       "where": "circuit"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Y lambası yanmıyor, program açıyor",
+      "en": "The Y lamp stays dark, the program switches it on"
+     },
+     "lamp": "Y1",
+     "meaning": {
+      "tr": "O 8 çıkışın 12V ucunda gerilim yok. Lamba da oradan beslenir.",
+      "en": "No voltage at the 12V contact of those 8 outputs. The lamp is fed from there too."
+     },
+     "remedy": {
+      "tr": "Çıkış fişindeki 12V ucunu ölçün.",
+      "en": "Measure at the 12V contact of the output plug."
+     },
+     "sources": [
+      {
+       "of": "do16",
+       "where": "circuit"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Giriş hiç değişmiyor",
+      "en": "An input never changes"
+     },
+     "meaning": {
+      "tr": "Girişler GND ile çalışır, pozitif gerilimle değil.",
+      "en": "The inputs work with GND, not with a positive voltage."
+     },
+     "remedy": {
+      "tr": "Giriş ucunu kısa bir telle GND ucuna değdirin; 1 oluyorsa sorun sensör tipinde veya kablodadır.",
+      "en": "Touch the input to GND with a short wire; if it turns on, the sensor type or the cable is at fault."
+     },
+     "sources": [
+      {
+       "of": "di16",
+       "where": "circuit"
+      },
+      {
+       "of": "h16",
+       "where": "USB"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Bilgisayar kartı görmüyor",
+      "en": "The PC does not see the board"
+     },
+     "meaning": {
+      "tr": "CH340C sürücüsü yok veya kablo yalnız şarj kablosu.",
+      "en": "The CH340C driver is missing or the cable only charges."
+     },
+     "remedy": {
+      "tr": "Sürücüyü kurun, kabloyu değiştirin, sonra kartın beslemesini kontrol edin.",
+      "en": "Install the driver, change the cable, then check the supply of the board."
+     },
+     "sources": [
+      {
+       "of": "di16",
+       "where": "circuit"
+      },
+      {
+       "of": "h16",
+       "where": "USB"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "kincony.kc868.a6"
+   ],
+   "sources": [
+    {
+     "of": "h6",
+     "where": "whole page"
+    },
+    {
+     "of": "c6",
+     "where": "picture"
+    },
+    {
+     "of": "f6",
+     "where": "second post"
+    },
+    {
+     "of": "di6",
+     "where": "circuit"
+    },
+    {
+     "of": "ht6",
+     "where": "circuit"
+    },
+    {
+     "of": "dac6",
+     "where": "circuit"
+    }
+   ],
+   "about": {
+    "tr": "Kapaksız ESP32 kumanda kartı: 6 röle, 6 kuru kontak girişi, 4 analog giriş, 2 analog çıkış, RS-232 ve RS-485. Üzerindeki yazılım röleleri web sayfasından ve MQTT ile yönetir; ESPHome, Tasmota veya Arduino da yüklenir. Kablosuz ağ kullanır, Ethernet soketi yoktur. LoRa veya nRF24 modülü ve küçük ekran takılabilir.",
+    "en": "ESP32 controller board: 6 relays, 6 dry contact inputs, 4 analog inputs, 2 analog outputs, RS-232 and RS-485. Its firmware drives the relays from a web page and over MQTT; ESPHome, Tasmota or Arduino can be loaded instead. It uses Wi-Fi and has no Ethernet socket. A LoRa or nRF24 module and a small display can be plugged in."
+   },
+   "values": {
+    "supply": {
+     "tr": "12 V DC (11–13 V)",
+     "en": "12 V DC (11–13 V)"
+    },
+    "input": {
+     "tr": "6 kuru kontak girişi, GND ile 1 olur, optik yalıtımlı",
+     "en": "6 dry contact inputs, on when joined to GND, optically isolated"
+    },
+    "output": {
+     "tr": "6 röle, değiştiren kontak, 220 V AC gerilimde en çok 10 A",
+     "en": "6 relays, change-over contact, 10 A at most at 220 V AC"
+    },
+    "analog_input": {
+     "tr": "4 giriş, 0–5 V DC",
+     "en": "4 inputs, 0–5 V DC"
+    },
+    "analog_output": {
+     "tr": "2 çıkış, 0–10 V DC",
+     "en": "2 outputs, 0–10 V DC"
+    },
+    "battery": {
+     "tr": "CR1220, yalnız saat için",
+     "en": "CR1220, only for the clock"
+    }
+   },
+   "terms": {
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Kartın 0 V ucu: beslemenin eksisi, girişlerin ve sinyallerin ortak ucu.",
+      "en": "0 V of the board: minus of the supply and common of inputs and signals."
+     }
+    },
+    "12V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "12 V DC (11–13 V)",
+      "en": "12 V DC (11–13 V)"
+     },
+     "what": {
+      "tr": "Kartın artı beslemesi.",
+      "en": "Positive supply of the board."
+     },
+     "tip": {
+      "tr": "24 V bağlamayın: 15 V bile röleleri yakar.",
+      "en": "Never connect 24 V: even 15 V destroys the relays."
+     }
+    },
+    "DI*": {
+     "role": "input",
+     "level": {
+      "tr": "Kart kendi besler (12 V, 2 kΩ), dışarıdan gerilim gerekmez",
+      "en": "Fed by the board (12 V through 2 kΩ), needs no outside voltage"
+     },
+     "what": {
+      "tr": "Kuru kontak girişi: GND ile birleşince 1 olur.",
+      "en": "Dry contact input: joining it to GND turns it on."
+     },
+     "tip": {
+      "tr": "NPN sensör çalışır. PNP sensörün 24 V çıkışını bağlamayın.",
+      "en": "NPN sensors work. Do not connect the 24 V output of a PNP sensor."
+     }
+    },
+    "A1": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–5 V DC",
+      "en": "0–5 V DC"
+     },
+     "what": {
+      "tr": "Analog giriş.",
+      "en": "Analog input."
+     },
+     "tip": {
+      "tr": "0–10 V çıkışlı sensörü doğrudan bağlamayın. Ortak uç GND.",
+      "en": "Do not connect a 0–10 V sensor directly. GND is the common."
+     }
+    },
+    "A2": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–5 V DC",
+      "en": "0–5 V DC"
+     },
+     "what": {
+      "tr": "Analog giriş.",
+      "en": "Analog input."
+     },
+     "tip": {
+      "tr": "0–10 V çıkışlı sensörü doğrudan bağlamayın. Ortak uç GND.",
+      "en": "Do not connect a 0–10 V sensor directly. GND is the common."
+     }
+    },
+    "A3": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–5 V DC",
+      "en": "0–5 V DC"
+     },
+     "what": {
+      "tr": "Analog giriş.",
+      "en": "Analog input."
+     },
+     "tip": {
+      "tr": "0–10 V çıkışlı sensörü doğrudan bağlamayın. Ortak uç GND.",
+      "en": "Do not connect a 0–10 V sensor directly. GND is the common."
+     }
+    },
+    "A4": {
+     "role": "analog_in",
+     "level": {
+      "tr": "0–5 V DC",
+      "en": "0–5 V DC"
+     },
+     "what": {
+      "tr": "Analog giriş.",
+      "en": "Analog input."
+     },
+     "tip": {
+      "tr": "0–10 V çıkışlı sensörü doğrudan bağlamayın. Ortak uç GND.",
+      "en": "Do not connect a 0–10 V sensor directly. GND is the common."
+     }
+    },
+    "HT*": {
+     "role": "data",
+     "level": {
+      "tr": "0–3,3 V",
+      "en": "0–3.3 V"
+     },
+     "what": {
+      "tr": "Sıcaklık veya nem sensörü ucu (DS18B20, DHT gibi), doğrudan işlemciye gider. İçinde 3,3 V yönüne 4,7 kΩ direnç vardır.",
+      "en": "Contact for a temperature or humidity sensor (such as DS18B20, DHT), goes straight to the processor. It has a 4.7 kΩ resistor to 3.3 V."
+     },
+     "tip": {
+      "tr": "5 V, 12 V veya 24 V bağlamayın.",
+      "en": "Never connect 5 V, 12 V or 24 V."
+     }
+    },
+    "DAC*": {
+     "role": "analog_out",
+     "level": {
+      "tr": "0–10 V DC",
+      "en": "0–10 V DC"
+     },
+     "what": {
+      "tr": "Analog gerilim çıkışı, örneğin dimmer veya sürücü referansı.",
+      "en": "Analog voltage output, for example for a dimmer or a drive setpoint."
+     },
+     "tip": {
+      "tr": "Buraya gerilim vermeyin. Ortak uç GND.",
+      "en": "Never feed a voltage in here. GND is the common."
+     }
+    },
+    "3V3": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC çıkış",
+      "en": "3.3 V DC output"
+     },
+     "what": {
+      "tr": "Yalnız sensörler için 3,3 V çıkışı.",
+      "en": "3.3 V output, only for sensors."
+     },
+     "tip": {
+      "tr": "Buraya dışarıdan gerilim vermeyin; 5 V veya 12 V işlemciyi yakar.",
+      "en": "Never feed a voltage in here; 5 V or 12 V destroys the processor."
+     }
+    },
+    "A": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 artı hattı (A).",
+      "en": "Positive RS-485 line (A)."
+     }
+    },
+    "B": {
+     "role": "data",
+     "what": {
+      "tr": "RS-485 eksi hattı (B).",
+      "en": "Negative RS-485 line (B)."
+     }
+    },
+    "SCL": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V",
+      "en": "3.3 V"
+     },
+     "what": {
+      "tr": "I2C saat hattı (GPIO15).",
+      "en": "I2C clock (GPIO15)."
+     }
+    },
+    "SDA": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V",
+      "en": "3.3 V"
+     },
+     "what": {
+      "tr": "I2C veri hattı (GPIO4).",
+      "en": "I2C data (GPIO4)."
+     }
+    },
+    "IO1*": {
+     "role": "data",
+     "level": {
+      "tr": "3,3 V",
+      "en": "3.3 V"
+     },
+     "what": {
+      "tr": "Serbest işlemci ucu, ikinci seri hat için ayrılmış.",
+      "en": "Free processor pin, meant for a second serial line."
+     },
+     "tip": {
+      "tr": "RS-232 veya 5 V bağlamayın.",
+      "en": "Never connect RS-232 or 5 V."
+     }
+    },
+    "K1 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "1. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 1: joins COM when the relay pulls in."
+     }
+    },
+    "K1 COM": {
+     "role": "common",
+     "what": {
+      "tr": "1. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 1; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K1 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "1. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 1: opens when the relay pulls in."
+     }
+    },
+    "K2 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "2. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 2: joins COM when the relay pulls in."
+     }
+    },
+    "K2 COM": {
+     "role": "common",
+     "what": {
+      "tr": "2. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 2; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K2 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "2. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 2: opens when the relay pulls in."
+     }
+    },
+    "K3 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "3. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 3: joins COM when the relay pulls in."
+     }
+    },
+    "K3 COM": {
+     "role": "common",
+     "what": {
+      "tr": "3. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 3; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K3 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "3. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 3: opens when the relay pulls in."
+     }
+    },
+    "K4 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "4. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 4: joins COM when the relay pulls in."
+     }
+    },
+    "K4 COM": {
+     "role": "common",
+     "what": {
+      "tr": "4. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 4; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K4 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "4. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 4: opens when the relay pulls in."
+     }
+    },
+    "K5 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "5. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 5: joins COM when the relay pulls in."
+     }
+    },
+    "K5 COM": {
+     "role": "common",
+     "what": {
+      "tr": "5. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 5; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K5 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "5. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 5: opens when the relay pulls in."
+     }
+    },
+    "K6 NO": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "6. rölenin normalde açık ucu: röle çekince COM ile birleşir.",
+      "en": "Normally open contact of relay 6: joins COM when the relay pulls in."
+     }
+    },
+    "K6 COM": {
+     "role": "common",
+     "what": {
+      "tr": "6. rölenin ortak ucu; yükün fazı veya artısı buraya gelir.",
+      "en": "Common of relay 6; the phase or plus of the load comes here."
+     },
+     "tip": {
+      "tr": "230 V bağlıysa vidaya dokunmadan önce sigortayı kapatın.",
+      "en": "With mains connected switch the breaker off before you touch the screws."
+     }
+    },
+    "K6 NC": {
+     "role": "output",
+     "level": {
+      "tr": "en çok 220 V AC, 10 A",
+      "en": "220 V AC, 10 A at most"
+     },
+     "what": {
+      "tr": "6. rölenin normalde kapalı ucu: röle çekince açılır.",
+      "en": "Normally closed contact of relay 6: opens when the relay pulls in."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Röle klemensi kart altında açık lehimlidir. 230 V anahtarlıyorsanız kartı kapalı bir kutuya koyun.",
+     "en": "The solder points of the relay terminals are open at the bottom. Put the board into a closed box if it switches mains."
+    },
+    {
+     "tr": "Motor ve bobinlerde kontağın ömrü için söndürücü takın veya kontaktör kullanın.",
+     "en": "For motors and coils fit a suppressor or use a contactor, it saves the contacts."
+    }
+   ],
+   "connections": [
+    {
+     "id": "rs232",
+     "label": "",
+     "is": "rs232",
+     "socket": "db9_female",
+     "face": "front",
+     "at": {
+      "part": "serial",
+      "index": 0
+     },
+     "placed": true,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      [
+       "6",
+       "7",
+       "8",
+       "9"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      },
+      "2": {
+       "signal": "RxD",
+       "role": "input",
+       "level": {
+        "tr": "RS-232 seviyesi",
+        "en": "RS-232 level"
+       },
+       "what": {
+        "tr": "Kartın aldığı veri (RS-232).",
+        "en": "Data the board receives (RS-232)."
+       }
+      },
+      "3": {
+       "signal": "TxD",
+       "role": "output",
+       "level": {
+        "tr": "RS-232 seviyesi",
+        "en": "RS-232 level"
+       },
+       "what": {
+        "tr": "Kartın gönderdiği veri (RS-232).",
+        "en": "Data the board sends (RS-232)."
+       }
+      },
+      "4": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      },
+      "5": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Sinyal 0 V ucu.",
+        "en": "Signal 0 V."
+       }
+      },
+      "6": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      },
+      "7": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      },
+      "8": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      },
+      "9": {
+       "role": "unused",
+       "what": {
+        "tr": "Bağlantı yapılmamıştır.",
+        "en": "Not connected."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "RS-232 cihazları için: sayaç, terazi, barkod okuyucu, projeksiyon.",
+      "en": "For RS-232 devices: meters, scales, barcode readers, projectors."
+     },
+     "level": {
+      "tr": "RS-232, besleme taşımaz",
+      "en": "RS-232, carries no supply"
+     },
+     "cable": {
+      "tr": "Bilgisayara çapraz (null modem) kablo: soketin 2 ucu karşının 3 ucuna, 3 ucu karşının 2 ucuna, 5 ucu 5 ucuna gider. Üretici kablo adı vermez.",
+      "en": "To a PC a crossed (null modem) cable: 2 goes to 3, 3 to 2 and 5 to 5. The maker names no cable."
+     },
+     "tips": [
+      {
+       "tr": "Soket dişidir ama uçları bilgisayar gibi dizilmiştir. Düz kabloyla cevap gelmezse çapraz kablo deneyin.",
+       "en": "The socket is female but wired like a PC. If a straight cable gives no answer try a crossed one."
+      }
+     ],
+     "sources": [
+      {
+       "of": "s6",
+       "where": "JP1 and U14"
+      }
+     ]
+    },
+    {
+     "id": "usb",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Bilgisayardan program yüklemek ve seri ekranı izlemek için (CH340C çevirici).",
+      "en": "For loading the program from a PC and watching the serial output (CH340C converter)."
+     },
+     "level": {
+      "tr": "USB aygıt tarafı, seri port olarak görünür",
+      "en": "USB device side, shows up as a serial port"
+     },
+     "tips": [
+      {
+       "tr": "Bilgisayar port görmüyorsa CH340 sürücüsünü kurun ve veri taşıyan bir kablo deneyin.",
+       "en": "If the PC shows no port install the CH340 driver and try a cable that carries data."
+      }
+     ],
+     "label": ""
+    },
+    {
+     "id": "rs485",
+     "label": "",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "pitch": 4.3,
+     "placed": true,
+     "rows": [
+      [
+       "A",
+       "B"
+      ]
+     ],
+     "purpose": {
+      "tr": "RS-485 hattı: Modbus RTU sayaç, sensör ve sürücüler.",
+      "en": "RS-485 bus: Modbus RTU meters, sensors and drives."
+     },
+     "level": {
+      "tr": "RS-485, yalıtılmamış, kartta 120 Ω takılı",
+      "en": "RS-485, not isolated, 120 Ω fitted on the board"
+     },
+     "cable": {
+      "tr": "Bükümlü çift RS-485 kablosu: A ucu A (D+), B ucu B (D-) ile birleşir.",
+      "en": "Twisted-pair RS-485 cable: A goes to A (D+), B to B (D-)."
+     },
+     "tips": [
+      {
+       "tr": "Haberleşme yoksa ilk iş A ve B uçlarını yer değiştirin.",
+       "en": "If there is no communication, first swap A and B."
+      },
+      {
+       "tr": "120 Ω kart üzerinde sabittir: kartı hattın ucuna koyun.",
+       "en": "The 120 Ω resistor is fixed on the board: put the board at the end of the line."
+      }
+     ],
+     "sources": [
+      {
+       "of": "r6",
+       "where": "circuit R54"
+      },
+      {
+       "of": "c6",
+       "where": "picture"
+      }
+     ],
+     "row": "RS485"
+    },
+    {
+     "id": "radio",
+     "label": "",
+     "is": "expansion",
+     "socket": "header",
+     "face": "front",
+     "at": {
+      "part": "connector",
+      "index": 4
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "LoRa veya nRF24L01 kablosuz modülünün takıldığı soketler.",
+      "en": "Sockets for a LoRa or nRF24L01 radio module."
+     },
+     "level": {
+      "tr": "3,3 V, SPI",
+      "en": "3.3 V, SPI"
+     },
+     "tips": [
+      {
+       "tr": "Aynı anda yalnız bir modül takın. LoRa modülünü anteni takılı değilken çalıştırmayın.",
+       "en": "Fit only one of them at a time. Never run a LoRa module without its antenna."
+      }
+     ],
+     "sources": [
+      {
+       "of": "h6",
+       "where": "wireless"
+      },
+      {
+       "of": "c6",
+       "where": "picture"
+      }
+     ]
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "battery",
+     "socket": "battery",
+     "face": "front",
+     "at": {
+      "part": "battery",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Saat pili (CR1220). Enerji kesilince saati korur.",
+      "en": "Clock battery (CR1220). Keeps the time without supply."
+     },
+     "level": {
+      "tr": "CR1220, 3 V",
+      "en": "CR1220, 3 V"
+     },
+     "sources": [
+      {
+       "of": "h6",
+       "where": "RTC"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "label": "S1",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kart üzerindeki iki butondan biri: S1 ve S2 kartı yeniden başlatma ve program yükleme butonlarıdır.",
+      "en": "One of the two buttons: S1 and S2 are for restarting the board and for loading a program."
+     }
+    },
+    {
+     "id": "download",
+     "label": "S2",
+     "is": "switch",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Kart üzerindeki iki butondan biri: S1 ve S2 kartı yeniden başlatma ve program yükleme butonlarıdır.",
+      "en": "One of the two buttons: S1 and S2 are for restarting the board and for loading a program."
+     }
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "K lambası yanıyor, yük çalışmıyor",
+      "en": "A K lamp is lit, the load does not work"
+     },
+     "lamp": "K1",
+     "meaning": {
+      "tr": "Röleye çek komutu gitmiş; hata kontak tarafında.",
+      "en": "The relay is told to pull in; the fault is on the contact side."
+     },
+     "remedy": {
+      "tr": "Rölenin tık sesini dinleyin, besleme en az 11 V mu ölçün, sonra COM ve NO bağlantısına bakın.",
+      "en": "Listen for the click, check that the supply is at least 11 V, then look at the COM and NO wires."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Giriş hiç değişmiyor",
+      "en": "An input never changes"
+     },
+     "meaning": {
+      "tr": "Girişler GND ile çalışır, pozitif gerilimle değil.",
+      "en": "The inputs work with GND, not with a positive voltage."
+     },
+     "remedy": {
+      "tr": "Giriş ucunu kısa bir telle GND ucuna değdirin; 1 oluyorsa sorun sensör tipinde veya kablodadır.",
+      "en": "Touch the input to GND with a short wire; if it turns on, the sensor type or the cable is at fault."
+     },
+     "sources": [
+      {
+       "of": "di6",
+       "where": "circuit"
+      },
+      {
+       "of": "h6",
+       "where": "USB"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Bilgisayar kartı görmüyor",
+      "en": "The PC does not see the board"
+     },
+     "meaning": {
+      "tr": "CH340C sürücüsü yok veya kablo yalnız şarj kablosu.",
+      "en": "The CH340C driver is missing or the cable only charges."
+     },
+     "remedy": {
+      "tr": "Sürücüyü kurun, kabloyu değiştirin, sonra kartın beslemesini kontrol edin.",
+      "en": "Install the driver, change the cable, then check the supply of the board."
+     },
+     "sources": [
+      {
+       "of": "di6",
+       "where": "circuit"
+      },
+      {
+       "of": "h6",
+       "where": "USB"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Röle sesi yok, besleme 12 V altında",
+      "en": "No relay click, supply below 12 V"
+     },
+     "meaning": {
+      "tr": "Röle bobinleri doğrudan beslemeden çalışır; 11 V altında çekmeyebilir.",
+      "en": "The relay coils run straight from the supply; below 11 V they may not pull in."
+     },
+     "remedy": {
+      "tr": "Bütün röleler açıkken klemenste gerilim ölçün.",
+      "en": "Measure at the terminals with all relays on."
+     },
+     "sources": [
+      {
+       "of": "f6",
+       "where": "second post"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

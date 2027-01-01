@@ -1,0 +1,916 @@
+{
+ "vendor": "onlogic",
+ "sources": {
+  "mn": {
+   "title": "FR201 manual",
+   "url": "https://support.onlogic.com/product-documentation/industrial-products/factor-fr200-series/fr201"
+  },
+  "sp": {
+   "title": "FR201 spec sheet, V1",
+   "url": "https://static.onlogic.com/resources/spec-sheets/OnLogic-FR201-SpecSheet-V1.pdf"
+  },
+  "tr": {
+   "title": "FR201 and FR202 technical resources",
+   "url": "https://support.onlogic.com/support-articles/how-tos/firmware-bios-drivers/fr201-and-fr202-technical-resources.md"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "onlogic.factor.fr201"
+   ],
+   "sources": [
+    {
+     "of": "mn",
+     "where": "whole page"
+    },
+    {
+     "of": "sp",
+     "where": "p. 1, 2"
+    },
+    {
+     "of": "tr",
+     "where": "whole page"
+    }
+   ],
+   "about": {
+    "tr": "Raspberry Pi Compute Module 4 taşıyan, fansız metal kutulu küçük endüstriyel bilgisayar. Linux (Raspberry Pi OS veya Ubuntu) çalışır; programı kullanıcı kurar. İki ayrı ağ portu ve bir seri portu vardır, bu yüzden daha çok ağ geçidi olarak kullanılır. Dijital giriş çıkışı yoktur. Gerilim gelince kendiliğinden açılır.",
+    "en": "Small fanless industrial computer in a metal case with a Raspberry Pi Compute Module 4. It runs Linux (Raspberry Pi OS or Ubuntu) and the user installs the program. It has two separate network ports and one serial port, so it mostly serves as a gateway. There are no digital inputs or outputs. It starts by itself when the supply comes on."
+   },
+   "values": {
+    "supply": {
+     "tr": "12–24 V DC; PoE modülü varsa LAN 1 üzerinden de beslenir (802.3at)",
+     "en": "12–24 V DC; with the PoE module also through LAN 1 (802.3at)"
+    },
+    "power": {
+     "tr": "En çok 22 W; üreticinin 12 V ölçümü donanıma göre boşta 3,9–5,3 W, işlemci yükünde 6,7–8,2 W",
+     "en": "22 W at most; measured by the maker at 12 V, by equipment: 3.9–5.3 W idle, 6.7–8.2 W with the processor under load"
+    },
+    "battery": {
+     "tr": "CR2032, kablolu (saat)",
+     "en": "CR2032 with cable (clock)"
+    },
+    "temperature": {
+     "tr": "-20 ile +60 °C; 4 çekirdek yükte 50 °C üstünde işlemci yavaşlar",
+     "en": "-20 to +60 °C; with load on 4 cores the processor slows down above 50 °C"
+    },
+    "protection": {
+     "tr": "6,5 V altında kapanır; 27 V üstü cihazı bozabilir",
+     "en": "Switches off below 6.5 V; more than 27 V may damage it"
+    }
+   },
+   "terms": {
+    "12-24V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "12–24 V DC; en çok 27 V",
+      "en": "12–24 V DC; 27 V at most"
+     },
+     "what": {
+      "tr": "Beslemenin artı ucu (3), kutuda + işaretli.",
+      "en": "Plus of the supply (3), marked + on the case."
+     },
+     "tip": {
+      "tr": "Aynı anda tek besleme: ya bu klemens ya PoE. İkisini birlikte bağlamayın.",
+      "en": "One supply at a time: these terminals or PoE. Never connect both."
+     }
+    },
+    "chassis / earth": {
+     "role": "earth",
+     "what": {
+      "tr": "Gövde ve koruma topraklaması ucu (2). 0 V değildir.",
+      "en": "Chassis and protective earth (2). This is not 0 V."
+     },
+     "tip": {
+      "tr": "Pano toprağına bağlayın, eksiyle karıştırmayın.",
+      "en": "Connect it to the earth of the cabinet, do not mix it up with minus."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin eksi ucu (1), 0 V.",
+      "en": "Minus of the supply (1), 0 V."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Aynı anda tek besleme: ya bu klemens ya PoE. İkisini birlikte bağlamayın.",
+     "en": "One supply at a time: these terminals or PoE. Never connect both."
+    },
+    {
+     "tr": "Fansızdır: her yanda en az 5 cm boşluk bırakın, metal yan plakalar dikey dursun.",
+     "en": "It has no fan: leave at least 5 cm free on every side and mount it with the metal side plates upright."
+    },
+    {
+     "tr": "Beslemeyi kesmeden önce Linux sistemini kapatın.",
+     "en": "Shut Linux down before you cut the supply."
+    },
+    {
+     "tr": "Besleme fişi: Dinkle 2ESSM-03P veya eşdeğeri. Takmadan önce artı ve eksiyi ölçün.",
+     "en": "Supply plug: Dinkle 2ESSM-03P or equal. Measure plus and minus before you plug it in."
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan-1",
+     "label": "1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "Birinci ağ portu, bilgisayar modülünün kendi portu. PoE modülü takılıysa cihazı da besler.",
+      "en": "First network port, the own port of the computer module. With the PoE module it also feeds the device."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s; isteğe bağlı PoE girişi 802.3at",
+      "en": "10/100/1000 Mbit/s; PoE input 802.3at as an option"
+     },
+     "cable": {
+      "tr": "Ekranlı CAT5e veya CAT6 kablo",
+      "en": "Shielded CAT5e or CAT6 cable"
+     },
+     "tips": [
+      {
+       "tr": "Aynı anda tek besleme: ya bu klemens ya PoE. İkisini birlikte bağlamayın.",
+       "en": "One supply at a time: these terminals or PoE. Never connect both."
+      },
+      {
+       "tr": "Ağustos 2024 öncesi cihazlarda PoE modülü yalıtımsızdır (ADP122); toprak farkı olan cihazlarla dikkat edin.",
+       "en": "Devices from before August 2024 have a PoE module without isolation (ADP122); take care with partners on another earth."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Bottom I/O with its picture"
+      },
+      {
+       "of": "tr",
+       "where": "section \"PoE\""
+      }
+     ]
+    },
+    {
+     "id": "lan-2",
+     "label": "2",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "İkinci, ayrı ağ portu; örneğin makine ağı için. PoE almaz.",
+      "en": "Second, separate network port, for the machine network for example. It takes no PoE."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "cable": {
+      "tr": "Ekranlı CAT5e veya CAT6 kablo",
+      "en": "Shielded CAT5e or CAT6 cable"
+     },
+     "tips": [
+      {
+       "tr": "LAN 1 ile switch değildir; her porta ayrı ağdan adres verin.",
+       "en": "It is no switch with LAN 1; give each port an address in its own network."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Bottom I/O with its picture"
+      },
+      {
+       "of": "mn",
+       "where": "section 2.7 \"Block Diagram\""
+      }
+     ]
+    },
+    {
+     "id": "com",
+     "label": "COM",
+     "is": "rs485",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "pitch": 3.44,
+     "placed": true,
+     "row": "COM (5 pins)",
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Seri hattın ortak ucu, her kipte GND.",
+        "en": "Common of the serial line, GND in every mode."
+       }
+      },
+      "2": {
+       "signal": "TX- / D-",
+       "role": "data",
+       "level": {
+        "tr": "RS-422 ve RS-485 fark sinyali",
+        "en": "RS-422 and RS-485 differential signal"
+       },
+       "what": {
+        "tr": "RS-485: D- (TX-/RX-). RS-422: TX-. RS-232 kipinde boş.",
+        "en": "RS-485: D- (TX-/RX-). RS-422: TX-. Not used in RS-232 mode."
+       }
+      },
+      "3": {
+       "signal": "RX-",
+       "role": "data",
+       "level": {
+        "tr": "RS-422 ve RS-485 fark sinyali",
+        "en": "RS-422 and RS-485 differential signal"
+       },
+       "what": {
+        "tr": "RS-422: RX-. RS-232 ve RS-485 kipinde boş.",
+        "en": "RS-422: RX-. Not used in RS-232 and RS-485 mode."
+       }
+      },
+      "4": {
+       "signal": "RX / TX+ / D+",
+       "role": "data",
+       "level": {
+        "tr": "RS-232 seviyesi veya fark sinyali",
+        "en": "RS-232 level or differential signal"
+       },
+       "what": {
+        "tr": "RS-232: RX, cihazın girişi. RS-422: TX+. RS-485: D+ (TX+/RX+).",
+        "en": "RS-232: RX, input of the device. RS-422: TX+. RS-485: D+ (TX+/RX+)."
+       },
+       "tip": {
+        "tr": "Kip değişince görevi de değişir, önce kipi kontrol edin.",
+        "en": "Its task changes with the mode, check the mode first."
+       }
+      },
+      "5": {
+       "signal": "TX / RX+",
+       "role": "data",
+       "level": {
+        "tr": "RS-232 seviyesi veya fark sinyali",
+        "en": "RS-232 level or differential signal"
+       },
+       "what": {
+        "tr": "RS-232: TX, cihazın çıkışı. RS-422: RX+. RS-485 kipinde boş.",
+        "en": "RS-232: TX, output of the device. RS-422: RX+. Not used in RS-485 mode."
+       },
+       "tip": {
+        "tr": "Kip değişince görevi de değişir, önce kipi kontrol edin.",
+        "en": "Its task changes with the mode, check the mode first."
+       }
+      }
+     },
+     "purpose": {
+      "tr": "Seri port: sayaç, sürücü veya PLC için. RS-232, RS-422 veya RS-485 olarak yazılımdan ayarlanır.",
+      "en": "Serial port for a meter, drive or PLC. Set to RS-232, RS-422 or RS-485 in software."
+     },
+     "level": {
+      "tr": "RS-232 / RS-422 / RS-485; Linux adı genellikle /dev/ttyUSB0",
+      "en": "RS-232 / RS-422 / RS-485; Linux name usually /dev/ttyUSB0"
+     },
+     "cable": {
+      "tr": "Fiş: Dinkle 0221-2005 veya eşdeğeri. RS-485: 4 → D+, 2 → D-, 1 → GND. RS-232 ile bilgisayarın DB9 soketine: 5 → 2, 4 → 3, 1 → 5.",
+      "en": "Plug: Dinkle 0221-2005 or equal. RS-485: 4 → D+, 2 → D-, 1 → GND. RS-232 to the DB9 socket of a PC: 5 → 2, 4 → 3, 1 → 5."
+     },
+     "tips": [
+      {
+       "tr": "Kabloyu takmadan önce ayarlı kipi kontrol edin. Kip cihazda saklanır, değişince yeniden başlatın.",
+       "en": "Check the set mode before you plug in. The mode is stored in the device, restart after a change."
+      },
+      {
+       "tr": "Başka USB dönüştürücü takılınca ttyUSB numarası değişebilir.",
+       "en": "The ttyUSB number may change when another USB converter is plugged in."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2, table \"COM terminal pinout\""
+      },
+      {
+       "of": "tr",
+       "where": "section \"Serial Mode Configuration\""
+      }
+     ]
+    },
+    {
+     "id": "config",
+     "label": "CONFIG",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Servis soketi: bilgisayardan sistem yazmak ve açılış yazılımını güncellemek için.",
+      "en": "Service socket for writing the system and updating the boot software from a PC."
+     },
+     "level": {
+      "tr": "USB 2.0; cihazı beslemez, aygıtlara gerilim vermez",
+      "en": "USB 2.0; does not feed the device and gives no voltage to others"
+     },
+     "terms": {
+      "A4": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Bilgisayardan gelen 5 V. Cihazı beslemez.",
+        "en": "5 V from the PC. It does not feed the device."
+       }
+      },
+      "A9": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Bilgisayardan gelen 5 V. Cihazı beslemez.",
+        "en": "5 V from the PC. It does not feed the device."
+       }
+      },
+      "B4": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Bilgisayardan gelen 5 V. Cihazı beslemez.",
+        "en": "5 V from the PC. It does not feed the device."
+       }
+      },
+      "B9": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Bilgisayardan gelen 5 V. Cihazı beslemez.",
+        "en": "5 V from the PC. It does not feed the device."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Cihaz ayrıca klemensten veya PoE ile beslenmelidir.",
+       "en": "The device needs its own supply at the terminals or by PoE."
+      },
+      {
+       "tr": "Ekran, disk veya şarj aleti takmayın.",
+       "en": "Do not plug in a screen, a disk or a charger."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "hdmi",
+     "label": "HDMI",
+     "is": "hdmi",
+     "socket": "hdmi",
+     "face": "front",
+     "at": {
+      "part": "hdmi",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Ekran için; kurulumda ve arıza ararken gerekir.",
+      "en": "For a screen, needed for setup and for finding faults."
+     },
+     "level": {
+      "tr": "En çok 4096 × 2304, 60 Hz",
+      "en": "4096 × 2304 at 60 Hz at most"
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "usb-3",
+     "label": "USB 3.0",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Hızlı disk veya kurulum belleği için.",
+      "en": "For a fast disk or the setup stick."
+     },
+     "level": {
+      "tr": "USB 3.2 Gen 1 (5 Gbit/s), 5 V DC çıkış",
+      "en": "USB 3.2 Gen 1 (5 Gbit/s), 5 V DC output"
+     },
+     "tips": [
+      {
+       "tr": "Fabrikada açılış sırasında kapalıdır, sistem açılınca çalışır. Yazılımdan veya karttaki köprüden değişir.",
+       "en": "Off during start from the factory, it works once the system runs. Software or the jumper on the board changes this."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "usb-2a",
+     "label": "USB 2.0",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 1
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Klavye, dönüştürücü veya bellek için.",
+      "en": "For a keyboard, a converter or a stick."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; iki soket birlikte en çok 2 A",
+      "en": "USB 2.0, 5 V DC output; 2 A at most for both sockets"
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "usb-2b",
+     "label": "USB 2.0",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "top",
+     "at": {
+      "x": 94.8,
+      "y": 13.6
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Klavye, dönüştürücü veya bellek için.",
+      "en": "For a keyboard, a converter or a stick."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış; iki soket birlikte en çok 2 A",
+      "en": "USB 2.0, 5 V DC output; 2 A at most for both sockets"
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "reset",
+     "label": "RESET",
+     "is": "switch",
+     "socket": "button",
+     "face": "top",
+     "at": {
+      "x": 115.6,
+      "y": 25.5
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "Bilgisayarı hemen yeniden başlatır; ince bir uçla basılır.",
+      "en": "Restarts the computer at once; press it with a thin tool."
+     },
+     "tips": [
+      {
+       "tr": "Önce Linux içinden yeniden başlatmayı deneyin, kayıtsız veri kaybolur.",
+       "en": "Try a restart from Linux first, unsaved data is lost."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "antenna-1",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 12.9,
+      "y": 9.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "Wi-Fi veya mobil ağ anteni için delik. Radyo modülü yoksa kapalıdır.",
+      "en": "Hole for a Wi-Fi or mobile network antenna. Closed when there is no radio module."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "antenna-2",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 42.8,
+      "y": 9.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "Wi-Fi veya mobil ağ anteni için delik. Radyo modülü yoksa kapalıdır.",
+      "en": "Hole for a Wi-Fi or mobile network antenna. Closed when there is no radio module."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "antenna-3",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 81,
+      "y": 9.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "Wi-Fi veya mobil ağ anteni için delik. Radyo modülü yoksa kapalıdır.",
+      "en": "Hole for a Wi-Fi or mobile network antenna. Closed when there is no radio module."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "antenna-4",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 111,
+      "y": 9.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "Wi-Fi veya mobil ağ anteni için delik. Radyo modülü yoksa kapalıdır.",
+      "en": "Hole for a Wi-Fi or mobile network antenna. Closed when there is no radio module."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O with its picture"
+      }
+     ]
+    },
+    {
+     "id": "m2-sata",
+     "label": "",
+     "is": "expansion",
+     "socket": "board",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "M.2 B-Key yuva, SATA disk için (2280).",
+      "en": "M.2 B-key slot for a SATA disk (2280)."
+     },
+     "level": {
+      "tr": "SATA, 6 Gbit/s değerine kadar",
+      "en": "SATA up to 6 Gbit/s"
+     },
+     "tips": [
+      {
+       "tr": "Kutunun içindedir. Değişimi yetkili kişi yapar, önce besleme ve PoE kesilir.",
+       "en": "It is inside the case. Trained staff change it, with supply and PoE off."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "sections 2.2, M.2 B-Key (SATA), and 2.3 \"Motherboard Connectors\""
+      }
+     ]
+    },
+    {
+     "id": "m2-modem",
+     "label": "",
+     "is": "expansion",
+     "socket": "board",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "M.2 B-Key yuva, mobil ağ modemi gibi USB kartlar için.",
+      "en": "M.2 B-key slot for USB cards such as a mobile network modem."
+     },
+     "level": {
+      "tr": "USB 3.2 (5 Gbit/s) ve USB 2.0",
+      "en": "USB 3.2 (5 Gbit/s) and USB 2.0"
+     },
+     "tips": [
+      {
+       "tr": "Kutunun içindedir. Değişimi yetkili kişi yapar, önce besleme ve PoE kesilir.",
+       "en": "It is inside the case. Trained staff change it, with supply and PoE off."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "sections 2.2, M.2 B-Key (MODEM), and 2.3 \"Motherboard Connectors\""
+      }
+     ]
+    },
+    {
+     "id": "rtc-battery",
+     "label": "",
+     "is": "battery",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Kablolu saat pili, besleme yokken saati yürütür.",
+      "en": "Clock battery with cable, keeps the time without supply."
+     },
+     "level": {
+      "tr": "CR2032, 3 V, şarj edilmez",
+      "en": "CR2032, 3 V, not rechargeable"
+     },
+     "tips": [
+      {
+       "tr": "Kutunun içindedir. Değişimi yetkili kişi yapar, önce besleme ve PoE kesilir.",
+       "en": "It is inside the case. Trained staff change it, with supply and PoE off."
+      }
+     ],
+     "sources": [
+      {
+       "of": "mn",
+       "where": "sections 1.2 \"Safety\" and 2.3 \"Motherboard Connectors\""
+      }
+     ]
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Power sönük",
+      "en": "Power dark"
+     },
+     "lamp": "Power",
+     "meaning": {
+      "tr": "Besleme yok veya 6,5 V altında. Cihaz çalışıyorsa lamba ayarı yanlıştır.",
+      "en": "No supply or less than 6.5 V. If the device works the setting of the lamp is wrong."
+     },
+     "remedy": {
+      "tr": "1 ve 3 numaralı uçlar arasında 12–24 V DC ölçün. Çalışan cihazda config.txt içindeki pwr_led satırlarını düzeltin.",
+      "en": "Measure 12–24 V DC between contacts 1 and 3. On a working device correct the pwr_led lines in config.txt."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"Power LED Off\""
+      },
+      {
+       "of": "mn",
+       "where": "section 2.5 \"Power Management\", table \"Protection Circuitry\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "LAN 1 sönük",
+      "en": "LAN 1 dark"
+     },
+     "lamp": "LAN 1",
+     "meaning": {
+      "tr": "LAN 1 üzerinde veri yok. Soketteki iki lamba da sönükse bağlantı yoktur.",
+      "en": "No data on LAN 1. If both lamps in the socket are dark too there is no link."
+     },
+     "remedy": {
+      "tr": "Kabloyu ve karşı portu kontrol edin. Ubuntu’da port netplan dosyasında tanımlı mı bakın.",
+      "en": "Check the cable and the port at the other end. On Ubuntu see whether the port is in the netplan file."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2, table \"LAN activity light description\" of LAN 1"
+      },
+      {
+       "of": "tr",
+       "where": "section \"Missing/Disabled Ethernet (Ubuntu)\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "LAN 2 sönük",
+      "en": "LAN 2 dark"
+     },
+     "lamp": "LAN 2",
+     "meaning": {
+      "tr": "LAN 2 üzerinde veri yok. Soketteki iki lamba da sönükse bağlantı yoktur.",
+      "en": "No data on LAN 2. If both lamps in the socket are dark too there is no link."
+     },
+     "remedy": {
+      "tr": "Kabloyu ve karşı portu kontrol edin. Ubuntu’da port netplan dosyasında tanımlı mı bakın.",
+      "en": "Check the cable and the port at the other end. On Ubuntu see whether the port is in the netplan file."
+     },
+     "sources": [
+      {
+       "of": "mn",
+       "where": "section 2.2, table \"LAN activity light description\" of LAN 2"
+      },
+      {
+       "of": "tr",
+       "where": "section \"Missing/Disabled Ethernet (Ubuntu)\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Ekranda yalnız tanı sayfası var",
+      "en": "Only a diagnostic page on the screen"
+     },
+     "meaning": {
+      "tr": "Kurulu işletim sistemi bulunamadı.",
+      "en": "No operating system was found."
+     },
+     "remedy": {
+      "tr": "Sistemi eMMC veya M.2 diske yazın.",
+      "en": "Write the system to the eMMC or the M.2 disk."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"First Boot\", No OS"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USB bellekten açılmıyor",
+      "en": "Does not start from the USB stick"
+     },
+     "meaning": {
+      "tr": "Önce eMMC, sonra M.2 disk, en son USB denenir. İlk ikisinde sistem varsa o açılır.",
+      "en": "It tries the eMMC first, then the M.2 disk and USB last. A system on the first two is started."
+     },
+     "remedy": {
+      "tr": "Belleği USB 3.0 soketine takın. Kılavuza göre bu soket açılışta fabrikada kapalıdır; yazılımdan veya karttaki köprüden açılır. eMMC ve disk silinirse üstündeki her şey gider, önce yedek alın.",
+      "en": "Use the USB 3.0 socket. The manual says it is off during start from the factory; software or the jumper on the board turns it on. Wiping the eMMC and the disk deletes everything on them, make a backup first."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"USB Boot Black Screen\""
+      },
+      {
+       "of": "mn",
+       "where": "section 2.2 \"I/O Definitions\", Top I/O, USB 3.2 Gen 1"
+      }
+     ]
+    },
+    {
+     "sign": "CPU Panic",
+     "meaning": {
+      "tr": "Kurulum sırasında çıkıyorsa çoğunlukla USB bellek eski veya bozuktur.",
+      "en": "During setup this mostly comes from an old or faulty USB stick."
+     },
+     "remedy": {
+      "tr": "Yeni bir USB 3.0 bellekle, USB 3.0 soketinde tekrar deneyin.",
+      "en": "Try again with a new USB 3.0 stick in the USB 3.0 socket."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"CPU Panic error messages\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Seri port cevap vermiyor",
+      "en": "Serial port does not answer"
+     },
+     "meaning": {
+      "tr": "Port başka kipte veya ttyUSB numarası değişmiş.",
+      "en": "The port is in another mode or its ttyUSB number has changed."
+     },
+     "remedy": {
+      "tr": "Kipi (RS-232, 422, 485) ve cihaz adını kontrol edin, sonra 2 ve 4 numaralı uçların yerini karşılaştırın.",
+      "en": "Check the mode (RS-232, 422, 485) and the device name, then compare the places of contacts 2 and 4."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"Serial Mode Configuration\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Saat kayboluyor",
+      "en": "The clock is lost"
+     },
+     "meaning": {
+      "tr": "Saat pili bitmiş veya saat sürücüsü yüklenmemiş.",
+      "en": "The clock battery is empty or the clock driver is not loaded."
+     },
+     "remedy": {
+      "tr": "config.txt içinde pcf85063a saat satırına bakın, sonra pili yetkili kişiye değiştirtin.",
+      "en": "Look for the pcf85063a clock line in config.txt, then have the battery changed by trained staff."
+     },
+     "sources": [
+      {
+       "of": "tr",
+       "where": "section \"Enabling the Real Time Clock (RTC)\""
+      },
+      {
+       "of": "mn",
+       "where": "section 2.3, RTC battery"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

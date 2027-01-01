@@ -54,6 +54,7 @@ const MARKS: Record<string, Shown> = {
   'device.recovered': 'ok',
   'device.warning': 'warning',
   'device.cleared': 'ok',
+  'program.restored': 'ok',
   'load.done': 'ok',
   'copy.back': 'ok',
 }

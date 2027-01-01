@@ -12,14 +12,17 @@ export function LibraryBrowser({
   onPick,
   height,
   moving,
+  first,
 }: {
   onPick: (e: Entry) => void
   height?: string
   /** The model that is on its way to another place, see `Shelves`. */
   moving?: string
+  /** What is known of the device already. */
+  first?: Partial<Filter>
 }) {
   const lib = useLibrary()
-  const [filter, setFilter] = useState<Filter>(NO_FILTER)
+  const [filter, setFilter] = useState<Filter>({ ...NO_FILTER, ...first })
   const found = useMemo(() => sift(lib.entries, filter), [lib, filter])
   const change = (c: Partial<Filter>) => setFilter((f) => ({ ...f, ...c }))
   const props = { filter, onChange: change, found }

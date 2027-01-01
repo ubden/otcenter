@@ -1,0 +1,1701 @@
+{
+ "vendor": "nous",
+ "sources": {
+  "d1t": {
+   "title": "NOUS D1T product page",
+   "url": "https://nous.technology/product/d1t.html"
+  },
+  "d1tm": {
+   "title": "NOUS D1T operating manual",
+   "url": "https://nous.technology/product/pdf?slug=d1t&alias=eng"
+  },
+  "b1t": {
+   "title": "NOUS B1T product page",
+   "url": "https://nous.technology/product/b1t.html"
+  },
+  "b1tm": {
+   "title": "NOUS B1T operation manual",
+   "url": "https://nous.technology/product/pdf?slug=b1t&alias=EN"
+  },
+  "b2t": {
+   "title": "NOUS B2T product page",
+   "url": "https://nous.technology/product/b2t.html"
+  },
+  "b3t": {
+   "title": "NOUS B3T product page",
+   "url": "https://nous.technology/product/b3t.html"
+  },
+  "b3tm": {
+   "title": "NOUS B3T operation manual",
+   "url": "https://nous.technology/product/pdf?slug=b3t&alias=eng"
+  },
+  "a1t": {
+   "title": "NOUS A1T product page",
+   "url": "https://nous.technology/product/a1t.html"
+  },
+  "a1tm": {
+   "title": "NOUS A1T operation manual",
+   "url": "https://nous.technology/product/pdf?slug=a1t&alias=template"
+  },
+  "d1z": {
+   "title": "NOUS D1Z product page",
+   "url": "https://nous.technology/product/d1z.html"
+  },
+  "d1zm": {
+   "title": "NOUS D1Z operating manual",
+   "url": "https://nous.technology/product/pdf?slug=d1z&alias=eng"
+  },
+  "d4z": {
+   "title": "NOUS D4Z product page",
+   "url": "https://nous.technology/product/d4z.html"
+  },
+  "d4zm": {
+   "title": "NOUS D4Z user manual",
+   "url": "https://nous.technology/product/pdf?slug=d4z&alias=EN+-+User+Manual"
+  },
+  "a1z": {
+   "title": "NOUS A1Z product page",
+   "url": "https://nous.technology/product/a1z-1.html"
+  },
+  "a1zm": {
+   "title": "NOUS A1Z operation manual",
+   "url": "https://nous.technology/product/pdf?slug=a1z-1&alias=eng"
+  },
+  "td1t": {
+   "title": "Tasmota template, NOUS D1T",
+   "url": "https://templates.blakadder.com/nous_D1T.html"
+  },
+  "tb1t": {
+   "title": "Tasmota template, NOUS B1T",
+   "url": "https://templates.blakadder.com/nous_B1T.html"
+  },
+  "tb3t": {
+   "title": "Tasmota template, NOUS B3T",
+   "url": "https://templates.blakadder.com/nous_B3T.html"
+  },
+  "ta1t": {
+   "title": "Tasmota template, NOUS A1T",
+   "url": "https://templates.blakadder.com/nous_A1T.html"
+  },
+  "led": {
+   "title": "Tasmota: status LED",
+   "url": "https://tasmota.github.io/docs/Lights/"
+  },
+  "btn": {
+   "title": "Tasmota: buttons and switches",
+   "url": "https://tasmota.github.io/docs/Buttons-and-Switches/"
+  },
+  "rec": {
+   "title": "Tasmota: device recovery",
+   "url": "https://tasmota.github.io/docs/Device-Recovery/"
+  },
+  "zd1z": {
+   "title": "Zigbee2MQTT device page, D1Z",
+   "url": "https://www.zigbee2mqtt.io/devices/D1Z.html"
+  },
+  "zd4z": {
+   "title": "Zigbee2MQTT device page, D4Z",
+   "url": "https://www.zigbee2mqtt.io/devices/D4Z.html"
+  },
+  "za1z": {
+   "title": "Zigbee2MQTT device page, A1Z",
+   "url": "https://www.zigbee2mqtt.io/devices/A1Z.html"
+  },
+  "b2tm": {
+   "title": "NOUS B2T operation manual",
+   "url": "https://nous.technology/product/pdf?slug=b2t&alias=eng"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "nous.din.d1t"
+   ],
+   "sources": [
+    {
+     "of": "d1t",
+     "where": "product data"
+    },
+    {
+     "of": "d1tm",
+     "where": "p. 2 controls, p. 3 terminals and wiring, p. 4 reset"
+    },
+    {
+     "of": "td1t",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. Üstteki uç (Power) şebekeden gelir, alttaki uç (Load) yüke gider.",
+      "en": "Neutral. The upper terminal (Power) comes from mains, the lower one (Load) goes to the load."
+     },
+     "tip": {
+      "tr": "Cihazın beslemesi için nötr şarttır.",
+      "en": "The device needs the neutral for its own supply."
+     }
+    },
+    "L": {
+     "role": "supply",
+     "level": {
+      "tr": "90–240 V AC, en çok 16 A",
+      "en": "90–240 V AC, 16 A at most"
+     },
+     "what": {
+      "tr": "Faz. Üstteki uç (Power) şebeke girişi, alttaki uç (Load) röle çıkışıdır.",
+      "en": "Live. The upper terminal (Power) is the mains input, the lower one (Load) is the output of the relay."
+     },
+     "tip": {
+      "tr": "Çıkış potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Giriş ile çıkışı ters bağlamayın.",
+      "en": "The output is not potential-free: it gives mains when the relay closes. Do not swap input and output."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Tasmota butonu. Kısa basış röleyi açıp kapatır; 6 hızlı basış Wi-Fi kurulumunu açar, 40 saniye basılı tutmak her ayarı siler.",
+      "en": "Tasmota button. A short press switches the relay; 6 quick presses open the Wi-Fi setup, holding it for 40 seconds erases every setting."
+     }
+    }
+   ],
+   "values": {
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: en çok 16 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 16 A at most; no separate value for motors"
+    },
+    "temperature": {
+     "tr": "Ortam -25 ile 70 °C",
+     "en": "Ambient -25 to 70 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız pano içi",
+     "en": "IP20, only inside a cabinet"
+    },
+    "supply": {
+     "tr": "90–240 V AC; nötr gerekir",
+     "en": "90–240 V AC; neutral needed"
+    }
+   },
+   "about": {
+    "tr": "Pano rayına takılan, bir modül genişliğinde Wi-Fi rölesidir ve gücü ölçer. Şebeke üstten girer, yük alttan çıkar. Tasmota yüklü satılır; OTCenter onu ağdan doğrudan okur. Sigorta değildir, önüne ayrıca sigorta konur.",
+    "en": "A Wi-Fi relay one module wide for the DIN rail that measures power. Mains enters at the top, the load leaves at the bottom. It is sold with Tasmota, so OTCenter reads it straight from the network. It is no breaker; a breaker has to sit before it."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Aynı görünüşte 20 A ve 25 A tipleri de vardır. Bu değerler 16 A tipi içindir; önündeki sigortayı ön yüzde yazan akıma göre seçin.",
+     "en": "There are 20 A and 25 A types that look the same. These values are for the 16 A type; choose the breaker before it by the current printed on the front."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    },
+    {
+     "tr": "Tasmota sıcaklığı yanlış veya eksi gösteriyorsa şablon sayfasındaki AdcParam komutunu girin.",
+     "en": "If Tasmota shows a wrong or negative temperature, enter the AdcParam command from the template page."
+    },
+    {
+     "tr": "Üreticinin şemasında iki kutuplu bir sigorta cihazdan önce gelir; faz ve nötr üst uçlara oradan girer.",
+     "en": "In the wiring of the maker a two-pole breaker sits before the device; live and neutral come from it to the upper terminals."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "lamp": "Status",
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin. 5 GHz ağa bağlanmaz.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server. It cannot use 5 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "6 kısa enerji kesintisinden sonra LED yanıp sönüyor",
+      "en": "LED flashes after 6 short power cuts"
+     },
+     "lamp": "Status",
+     "meaning": {
+      "tr": "Ayarlar silindi, yeniden kurulmayı bekliyor.",
+      "en": "The settings are erased and it waits to be set up again."
+     },
+     "remedy": {
+      "tr": "Telefonla cihazın kendi Wi-Fi ağına bağlanıp ağ bilgisini girin.",
+      "en": "Join the Wi-Fi network of the device with a phone and enter the network data."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.zigbee-din.d1z"
+   ],
+   "sources": [
+    {
+     "of": "d1z",
+     "where": "product data"
+    },
+    {
+     "of": "d1zm",
+     "where": "p. 2 controls, p. 3 terminals and wiring, p. 4 pairing"
+    },
+    {
+     "of": "zd1z",
+     "where": "exposes, alarm_set_1 and alarm_set_2"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. Üstteki uç (Power) şebekeden gelir, alttaki uç (Load) yüke gider.",
+      "en": "Neutral. The upper terminal (Power) comes from mains, the lower one (Load) goes to the load."
+     },
+     "tip": {
+      "tr": "Cihazın beslemesi için nötr şarttır.",
+      "en": "The device needs the neutral for its own supply."
+     }
+    },
+    "L": {
+     "role": "supply",
+     "level": {
+      "tr": "90–240 V AC, en çok 16 A",
+      "en": "90–240 V AC, 16 A at most"
+     },
+     "what": {
+      "tr": "Faz. Üstteki uç (Power) şebeke girişi, alttaki uç (Load) röle çıkışıdır.",
+      "en": "Live. The upper terminal (Power) is the mains input, the lower one (Load) is the output of the relay."
+     },
+     "tip": {
+      "tr": "Çıkış potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Giriş ile çıkışı ters bağlamayın.",
+      "en": "The output is not potential-free: it gives mains when the relay closes. Do not swap input and output."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış röleyi açıp kapatır, 5–7 saniye basılı tutmak ağ ayarını siler ve eşleştirmeyi başlatır.",
+      "en": "Button for on/off and pairing. A short press switches the relay, holding it for 5–7 seconds clears the network data and starts pairing."
+     }
+    }
+   ],
+   "values": {
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: en çok 16 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 16 A at most; no separate value for motors"
+    },
+    "temperature": {
+     "tr": "Ortam -25 ile 70 °C",
+     "en": "Ambient -25 to 70 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız pano içi",
+     "en": "IP20, only inside a cabinet"
+    },
+    "supply": {
+     "tr": "90–240 V AC; nötr gerekir",
+     "en": "90–240 V AC; neutral needed"
+    }
+   },
+   "about": {
+    "tr": "Pano rayına takılan, bir modül genişliğinde Zigbee rölesidir; gerilim, akım, güç ve enerjiyi ölçer. Şebeke üstten girer, yük alttan çıkar. Akım veya gerilim sınırı aşılınca çıkışı kapatabilir. Bu özellik sigortanın yerini tutmaz.",
+    "en": "A Zigbee relay one module wide for the DIN rail that measures voltage, current, power and energy. Mains enters at the top, the load leaves at the bottom. It can switch off when a limit for current or voltage is passed. This does not replace a breaker."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Aynı görünüşte 20 A ve 25 A tipleri de vardır. Bu değerler 16 A tipi içindir; önündeki sigortayı ön yüzde yazan akıma göre seçin.",
+     "en": "There are 20 A and 25 A types that look the same. These values are for the 16 A type; choose the breaker before it by the current printed on the front."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Aşırı akım alarmının ön ayarı 63 A değeridir, yani 16 A tipini korumaz. Zigbee2MQTT içinde eşiği yüke göre düşürün.",
+     "en": "The over-current alarm is preset to 63 A, which does not protect the 16 A type. Lower the limit in Zigbee2MQTT to suit the load."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    },
+    {
+     "tr": "Üreticinin şemasında iki kutuplu bir sigorta cihazdan önce gelir; faz ve nötr üst uçlara oradan girer.",
+     "en": "In the wiring of the maker a two-pole breaker sits before the device; live and neutral come from it to the upper terminals."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Status, hızlı yanıp sönüyor",
+      "en": "Status, flashes fast"
+     },
+     "lamp": "Status",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi açın. Yanıp sönmüyorsa butonu 5–7 saniye basılı tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT. If it does not flash, hold the button for 5–7 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Çıkış kendiliğinden kapandı",
+      "en": "Output switched off by itself"
+     },
+     "meaning": {
+      "tr": "Akım, gerilim veya sıcaklık eşiği aşılmış olabilir.",
+      "en": "A limit for current, voltage or temperature may have been passed."
+     },
+     "remedy": {
+      "tr": "Ön ayarlar 275 V üst, 175 V alt gerilim ve 80 °C cihaz sıcaklığıdır. Sebebi bulmadan yeniden açmayın.",
+      "en": "The presets are 275 V over-voltage, 175 V under-voltage and 80 °C inside the device. Find the cause before you switch it on again."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.zigbee-din.d4z"
+   ],
+   "sources": [
+    {
+     "of": "d4z",
+     "where": "product data"
+    },
+    {
+     "of": "d4zm",
+     "where": "p. 2 controls, p. 2–3 wiring, terminals and transformers, p. 4 pairing"
+    },
+    {
+     "of": "zd4z",
+     "where": "pairing, exposes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "voltage",
+     "label": "",
+     "is": "power",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Üstteki geçmeli klemens: üç fazın ve nötrün gerilim girişi. Cihaz hem buradan beslenir hem buradan ölçer.",
+      "en": "Plug-in terminal at the top: voltage input for the three phases and neutral. The device is fed and measures from here."
+     },
+     "level": {
+      "tr": "Faz ile nötr arası 220–240 V AC, faz arası 380–415 V AC",
+      "en": "220–240 V AC live to neutral, 380–415 V AC between phases"
+     },
+     "rows": [
+      [
+       "N",
+       "X",
+       "Y",
+       "Z"
+      ]
+     ],
+     "terms": {
+      "N": {
+       "role": "zero",
+       "what": {
+        "tr": "Nötr, mavi kablo.",
+        "en": "Neutral, blue wire."
+       },
+       "tip": {
+        "tr": "Nötr ucuna yanlışlıkla faz bağlanırsa cihaz bozulabilir. Enerji vermeden önce ölçün.",
+        "en": "A live wire on the neutral terminal by mistake can damage the device. Measure before you switch on."
+       }
+      },
+      "X": {
+       "role": "supply_in",
+       "level": {
+        "tr": "Nötre göre 220–240 V AC",
+        "en": "220–240 V AC to neutral"
+       },
+       "what": {
+        "tr": "Birinci faz. Akım trafosu X aynı fazın kablosuna takılır.",
+        "en": "First phase. The current transformer X sits on the wire of the same phase."
+       },
+       "tip": {
+        "tr": "Uçların hepsi şebeke gerilimlidir. Fiş çıkarılmadan önce sigortayı kapatın.",
+        "en": "All poles carry mains. Switch the breaker off before you pull the plug-in terminal."
+       }
+      },
+      "Y": {
+       "role": "supply_in",
+       "level": {
+        "tr": "Nötre göre 220–240 V AC",
+        "en": "220–240 V AC to neutral"
+       },
+       "what": {
+        "tr": "İkinci faz. Akım trafosu Y aynı fazın kablosuna takılır.",
+        "en": "Second phase. The current transformer Y sits on the wire of the same phase."
+       }
+      },
+      "Z": {
+       "role": "supply_in",
+       "level": {
+        "tr": "Nötre göre 220–240 V AC",
+        "en": "220–240 V AC to neutral"
+       },
+       "what": {
+        "tr": "Üçüncü faz. Akım trafosu Z aynı fazın kablosuna takılır.",
+        "en": "Third phase. The current transformer Z sits on the wire of the same phase."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Uçlar arka arkaya dizilidir: ön yüzden raya doğru N, X, Y, Z. Aralarındaki uçlar boştur. Önden yalnız klemensin ucu görünür.",
+       "en": "The poles lie behind each other: from the front towards the rail N, X, Y, Z. The poles between them are empty. From the front only the end of the terminal is seen."
+      },
+      {
+       "tr": "Yaylı klemenstir: turuncu tırnağa tornavidayla basın, kabloyu itin, bırakın. Dört kablo da üreticinin şemasında bir koruma elemanından geçer.",
+       "en": "Spring terminal: press the orange tab with a screwdriver, push the wire in, let go. In the wiring of the maker all four wires come through a protective device."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "ct",
+     "label": "",
+     "is": "other",
+     "socket": "terminals",
+     "face": "front",
+     "at": {
+      "part": "terminals",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "Alttaki geçmeli klemens: üç akım trafosunun girişi. Yalnız kutudan çıkan açılır trafolar bağlanır.",
+      "en": "Plug-in terminal at the bottom: input for the three current transformers. Only the split-core ones from the box go here."
+     },
+     "level": {
+      "tr": "Trafo başına en çok 120 A ana akım",
+      "en": "120 A at most through each transformer"
+     },
+     "rows": [
+      [
+       "X+",
+       "X-",
+       "Y+",
+       "Y-",
+       "Z+",
+       "Z-"
+      ]
+     ],
+     "terms": {
+      "X+": {
+       "role": "analog_in",
+       "what": {
+        "tr": "Birinci fazın akım trafosu, kırmızı kablo.",
+        "en": "Current transformer of the first phase, red wire."
+       },
+       "tip": {
+        "tr": "Trafoyu kablo gerilimsizken takın ve önce klemense bağlayın.",
+        "en": "Fit the transformer while the wire is dead and connect it to the terminal first."
+       }
+      },
+      "X-": {
+       "role": "analog_in",
+       "what": {
+        "tr": "Birinci fazın akım trafosu, siyah kablo.",
+        "en": "Current transformer of the first phase, black wire."
+       }
+      },
+      "Y+": {
+       "role": "analog_in",
+       "what": {
+        "tr": "İkinci fazın akım trafosu, kırmızı kablo.",
+        "en": "Current transformer of the second phase, red wire."
+       }
+      },
+      "Y-": {
+       "role": "analog_in",
+       "what": {
+        "tr": "İkinci fazın akım trafosu, siyah kablo.",
+        "en": "Current transformer of the second phase, black wire."
+       }
+      },
+      "Z+": {
+       "role": "analog_in",
+       "what": {
+        "tr": "Üçüncü fazın akım trafosu, kırmızı kablo.",
+        "en": "Current transformer of the third phase, red wire."
+       }
+      },
+      "Z-": {
+       "role": "analog_in",
+       "what": {
+        "tr": "Üçüncü fazın akım trafosu, siyah kablo.",
+        "en": "Current transformer of the third phase, black wire."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Bir trafonun içinden yalnız bir faz kablosu geçirin ve tamamen kapatın. Kabloyu iki bağla trafoya yaslayın; ölçüm böyle doğru kalır.",
+       "en": "Pass only one phase wire through each transformer and close it fully. Fix the wire against it with two straps; that keeps the value right."
+      },
+      {
+       "tr": "Trafonun üstündeki ok enerjinin aktığı yönü gösterir: şebekeden yüke. Uçlar ön yüzden raya doğru X, Y, Z sırasındadır.",
+       "en": "The arrow on the transformer shows the way the energy flows: from mains to the load. From the front towards the rail the poles come in the order X, Y, Z."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "reset",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Reset butonu. 5–7 saniye basılı tutunca ağ ayarını siler ve eşleştirme başlar.",
+      "en": "Reset button. Holding it for 5–7 seconds clears the network data and starts pairing."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "220–240 V AC (faz-nötr), 380–415 V AC (faz-faz), 50/60 Hz",
+     "en": "220–240 V AC (live to neutral), 380–415 V AC (between phases), 50/60 Hz"
+    },
+    "input": {
+     "tr": "3 akım trafosu, faz başına en çok 120 A",
+     "en": "3 current transformers, 120 A per phase at most"
+    },
+    "temperature": {
+     "tr": "Ortam -25 ile 70 °C",
+     "en": "Ambient -25 to 70 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız pano içi",
+     "en": "IP20, only inside a cabinet"
+    }
+   },
+   "about": {
+    "tr": "Pano rayına takılan üç fazlı Zigbee enerji ölçerdir, rölesi yoktur. Fazların gerilimini klemensten, akımını kablolara takılan üç trafodan ölçer. Tüketilen ve şebekeye verilen enerjiyi ayrı sayar. Faturaya esas sayaç değildir.",
+    "en": "A three-phase Zigbee energy meter for the DIN rail without a relay. It takes the voltage from its terminals and the current from three transformers around the wires. It counts energy used and energy fed back separately. It is no meter for billing."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Gerilim kablolarının önüne sigorta koyun ve her trafonun kendi fazında olduğunu kontrol edin: X trafosu X ucunun fazına. Karışırsa güç yanlış veya eksi çıkar. Aşırı akım alarmı kapalı gelir, eşiği 100 A değeridir.",
+     "en": "Put a breaker before the voltage wires and check that each transformer is on its own phase: transformer X on the phase of pole X. If they are mixed up, the power is wrong or negative. The over-current alarm comes switched off, with its limit at 100 A."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Durum lambası (ACT) yanıp sönüyor",
+      "en": "Status lamp (ACT) flashes"
+     },
+     "lamp": "status",
+     "meaning": {
+      "tr": "Eşleştirme modu: henüz Zigbee ağına bağlı değil.",
+      "en": "Pairing mode: not in a Zigbee network yet."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi açın. Yanıp sönmüyorsa butonu 5–7 saniye basılı tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT. If it does not flash, hold the button for 5–7 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Alarm lambası (AL) yanıyor",
+      "en": "Alarm lamp (AL) lit"
+     },
+     "lamp": "alarm",
+     "meaning": {
+      "tr": "Alarm lambası; hangi durumda yandığını belge anlatmıyor.",
+      "en": "Alarm lamp; the document does not say when it lights."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde faults alanına bakın: aşırı akım, gerilim, faz kaybı gibi alarmlar orada yazar.",
+      "en": "Look at the field faults in Zigbee2MQTT: alarms such as over-current, voltage or a lost phase are named there."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Bir fazın gücü eksi görünüyor",
+      "en": "Power of one phase is negative"
+     },
+     "meaning": {
+      "tr": "Trafo ters takılı, başka fazda veya enerji şebekeye veriliyor.",
+      "en": "The transformer is the wrong way round or on another phase, or energy is fed back."
+     },
+     "remedy": {
+      "tr": "Trafonun fazını ve okun yönünü elektrikçiye kontrol ettirin.",
+      "en": "Have an electrician check the phase of the transformer and the direction of its arrow."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.module.b1t"
+   ],
+   "sources": [
+    {
+     "of": "b1t",
+     "where": "product data"
+    },
+    {
+     "of": "b1tm",
+     "where": "p. 2 controls, p. 3 wiring and terminals, p. 6 reset"
+    },
+    {
+     "of": "tb1t",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "terms": {
+    "O": {
+     "role": "output",
+     "level": {
+      "tr": "16 A (AC), 10 A (DC)",
+      "en": "16 A (AC), 10 A (DC)"
+     },
+     "what": {
+      "tr": "Röle çıkışı. Röle çekince I ucuyla birleşir.",
+      "en": "Output of the relay. Joined to I when the relay is on."
+     }
+    },
+    "I": {
+     "role": "common",
+     "level": {
+      "tr": "16 A (AC), 10 A (DC)",
+      "en": "16 A (AC), 10 A (DC)"
+     },
+     "what": {
+      "tr": "Röle girişi. Yükü besleyen gerilim buraya bağlanır.",
+      "en": "Input of the relay. The voltage for the load comes here."
+     },
+     "tip": {
+      "tr": "Kontak potansiyelsizdir: I ucu boşsa çıkış gerilim vermez. 230 V yük için fazı buraya da getirin.",
+      "en": "The contact is potential-free: with I empty the output gives nothing. For a 230 V load bring the live here too."
+     }
+    },
+    "S": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke beslemesinde 100–240 V AC, DC beslemede eksi",
+      "en": "100–240 V AC on mains supply, minus on a DC supply"
+     },
+     "what": {
+      "tr": "Duvar anahtarı girişi. Anahtar bu uç ile L / ⊥ arasına bağlanır: şebekede faza, DC beslemede eksiye.",
+      "en": "Input for the wall switch. The switch goes between this terminal and L / ⊥: to live on mains, to minus on a DC supply."
+     },
+     "tip": {
+      "tr": "Cihaz şebekeden besleniyorsa bu uç da şebeke gerilimlidir.",
+      "en": "On mains supply this terminal carries mains too."
+     }
+    },
+    "+12V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "12 V DC",
+      "en": "12 V DC"
+     },
+     "what": {
+      "tr": "12 V DC beslemenin artı ucu; eksi L / ⊥ ucuna gelir.",
+      "en": "Plus of a 12 V DC supply; the minus goes to L / ⊥."
+     },
+     "tip": {
+      "tr": "Buraya şebeke veya 24 V bağlamayın; 24 V DC için N / + ucu vardır.",
+      "en": "No mains and no 24 V here; for 24 V DC use N / +."
+     }
+    },
+    "L / ⊥": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC faz veya DC eksi",
+      "en": "100–240 V AC live, or DC minus"
+     },
+     "what": {
+      "tr": "Şebekede faz, DC beslemede 0 V ucu.",
+      "en": "Live on mains, 0 V on a DC supply."
+     },
+     "tip": {
+      "tr": "Uçlar iki beslemede ortaktır. Fazın ucu DC beslemede artı değil eksidir. Önce beslemeyi belirleyin; ters veya karışık bağlantı cihazı yakabilir.",
+      "en": "Both supplies share these terminals. The one for live is minus on a DC supply, not plus. Decide on the supply first; a reversed or mixed connection can destroy the device."
+     }
+    },
+    "N / +": {
+     "role": "supply_in",
+     "level": {
+      "tr": "Nötr veya 24–48 V DC artı",
+      "en": "Neutral, or plus of 24–48 V DC"
+     },
+     "what": {
+      "tr": "Şebekede nötr, 24–48 V DC beslemede artı uç. 12 V DC beslemede boş kalır.",
+      "en": "Neutral on mains, plus on a 24–48 V DC supply. Stays empty on a 12 V DC supply."
+     }
+    }
+   },
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC (nötr gerekir) veya 12–48 V DC",
+     "en": "100–240 V AC (neutral needed) or 12–48 V DC"
+    },
+    "output": {
+     "tr": "1 potansiyelsiz röle kontağı: AC ile en çok 16 A, DC ile en çok 10 A. Kontağın DC gerilim sınırı ve motor değeri yazmıyor",
+     "en": "1 potential-free relay contact: 16 A at most on AC, 10 A on DC. No DC voltage limit for the contact and no motor value is stated"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız buat veya pano içi",
+     "en": "IP20, only inside a wall box or cabinet"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan tek röleli Wi-Fi modülüdür, Tasmota yüklü satılır. Kontağı O ile I arasında kuru olduğu için hem 230 V lambayı hem de kombi veya kapı gibi düşük gerilimli bir devreyi açıp kapatabilir. Şebekeden veya DC ile beslenir. OTCenter onu ağdan doğrudan okur.",
+    "en": "A Wi-Fi module with one relay for a wall box, sold with Tasmota. Its contact between O and I is dry, so it can switch a 230 V lamp or a low-voltage circuit such as that of a boiler or a gate. It runs on mains or DC. OTCenter reads it straight from the network."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    },
+    {
+     "tr": "Şebekeden beslenirken kuru kontağa düşük gerilim bağlıyorsanız iki devrenin kablolarını buatta ayrı tutun.",
+     "en": "If the module runs on mains and switches low voltage, keep the wires of the two circuits apart in the box."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin. 5 GHz ağa bağlanmaz.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server. It cannot use 5 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "6 kısa enerji kesintisinden sonra LED yanıp sönüyor",
+      "en": "LED flashes after 6 short power cuts"
+     },
+     "meaning": {
+      "tr": "Ayarlar silindi, yeniden kurulmayı bekliyor.",
+      "en": "The settings are erased and it waits to be set up again."
+     },
+     "remedy": {
+      "tr": "Telefonla cihazın kendi Wi-Fi ağına bağlanıp ağ bilgisini girin.",
+      "en": "Join the Wi-Fi network of the device with a phone and enter the network data."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.module.b2t"
+   ],
+   "sources": [
+    {
+     "of": "b2t",
+     "where": "product data"
+    },
+    {
+     "of": "b2tm",
+     "where": "p. 2 controls, p. 3 wiring and terminals, p. 5 reset"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "terms": {
+    "O": {
+     "role": "output",
+     "level": {
+      "tr": "16 A (AC), 10 A (DC)",
+      "en": "16 A (AC), 10 A (DC)"
+     },
+     "what": {
+      "tr": "Röle çıkışı. Röle çekince L / ⊥ ucuyla birleşir: şebekede fazı, DC beslemede eksiyi verir. Yükün diğer ucu şebekede nötre, DC beslemede artıya gider.",
+      "en": "Output of the relay. Joined to L / ⊥ when the relay is on: it gives live on mains and minus on a DC supply. The other side of the load goes to neutral on mains, to plus on DC."
+     },
+     "tip": {
+      "tr": "Ayrı bir röle girişi yoktur, çıkış cihazın beslemesini taşır. Kuru kontak isteyen girişe bağlamayın.",
+      "en": "There is no separate relay input, so the output carries the supply of the device. Do not wire it to an input that expects a dry contact."
+     }
+    },
+    "S": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke beslemesinde 100–240 V AC, DC beslemede eksi",
+      "en": "100–240 V AC on mains supply, minus on a DC supply"
+     },
+     "what": {
+      "tr": "Duvar anahtarı girişi. Anahtar bu uç ile L / ⊥ arasına bağlanır: şebekede faza, DC beslemede eksiye.",
+      "en": "Input for the wall switch. The switch goes between this terminal and L / ⊥: to live on mains, to minus on a DC supply."
+     },
+     "tip": {
+      "tr": "Cihaz şebekeden besleniyorsa bu uç da şebeke gerilimlidir.",
+      "en": "On mains supply this terminal carries mains too."
+     }
+    },
+    "L / ⊥": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC faz veya DC eksi",
+      "en": "100–240 V AC live, or DC minus"
+     },
+     "what": {
+      "tr": "Şebekede faz, DC beslemede 0 V ucu. Aynı adı taşıyan üç uç vardır.",
+      "en": "Live on mains, 0 V on a DC supply. There are three terminals of this name."
+     },
+     "tip": {
+      "tr": "Uçlar iki beslemede ortaktır. Fazın ucu DC beslemede artı değil eksidir. Önce beslemeyi belirleyin; ters veya karışık bağlantı cihazı yakabilir.",
+      "en": "Both supplies share these terminals. The one for live is minus on a DC supply, not plus. Decide on the supply first; a reversed or mixed connection can destroy the device."
+     }
+    },
+    "N / +": {
+     "role": "supply_in",
+     "level": {
+      "tr": "Nötr veya 24–30 V DC artı",
+      "en": "Neutral, or plus of 24–30 V DC"
+     },
+     "what": {
+      "tr": "Şebekede nötr, DC beslemede artı uç.",
+      "en": "Neutral on mains, plus on a DC supply."
+     }
+    }
+   },
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC (nötr gerekir) veya 24–30 V DC",
+     "en": "100–240 V AC (neutral needed) or 24–30 V DC"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: AC ile en çok 16 A, DC ile en çok 10 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 16 A at most on AC, 10 A on DC; no separate value for motors"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız buat veya pano içi",
+     "en": "IP20, only inside a wall box or cabinet"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan, gücü ölçen tek röleli Wi-Fi modülüdür, Tasmota yüklü satılır. Duvar anahtarı S ucuna bağlanır ve çalışmaya devam eder. Şebekeden veya 24–30 V DC ile beslenir. OTCenter onu ağdan doğrudan okur.",
+    "en": "A Wi-Fi module with one relay for a wall box that measures power, sold with Tasmota. The wall switch goes to S and keeps working. It runs on mains or 24–30 V DC. OTCenter reads it straight from the network."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    },
+    {
+     "tr": "Güç değeri fabrikadan tam doğru gelmez. Bilinen bir yükle Tasmota güç kalibrasyonunu yapın.",
+     "en": "The power value is not exact as delivered. Calibrate it in Tasmota with a load you know."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin. 5 GHz ağa bağlanmaz.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server. It cannot use 5 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "6 kısa enerji kesintisinden sonra LED yanıp sönüyor",
+      "en": "LED flashes after 6 short power cuts"
+     },
+     "meaning": {
+      "tr": "Ayarlar silindi, yeniden kurulmayı bekliyor.",
+      "en": "The settings are erased and it waits to be set up again."
+     },
+     "remedy": {
+      "tr": "Telefonla cihazın kendi Wi-Fi ağına bağlanıp ağ bilgisini girin.",
+      "en": "Join the Wi-Fi network of the device with a phone and enter the network data."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.module.b3t"
+   ],
+   "sources": [
+    {
+     "of": "b3t",
+     "where": "product data"
+    },
+    {
+     "of": "b3tm",
+     "where": "p. 2 controls, p. 3 wiring and terminals, p. 6 shutter mode and reset"
+    },
+    {
+     "of": "tb3t",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "terms": {
+    "01": {
+     "role": "output",
+     "level": {
+      "tr": "Kanal başına 10 A, toplam 16 A",
+      "en": "10 A per channel, 16 A in total"
+     },
+     "what": {
+      "tr": "1. röle çıkışı: şebekede fazı, DC beslemede eksiyi verir. Yükün diğer ucu şebekede nötre, DC beslemede artıya gider. Panjurda motorun bir yönüdür.",
+      "en": "Output 1: gives live on mains, minus on a DC supply. The other side of the load goes to neutral on mains, to plus on DC. With a shutter it is one direction of the motor."
+     },
+     "tip": {
+      "tr": "Çıkış cihazın beslemesini taşır, potansiyelsiz değildir.",
+      "en": "The output carries the supply of the device, it is not potential-free."
+     }
+    },
+    "02": {
+     "role": "output",
+     "level": {
+      "tr": "Kanal başına 10 A, toplam 16 A",
+      "en": "10 A per channel, 16 A in total"
+     },
+     "what": {
+      "tr": "2. röle çıkışı, 01 gibi çalışır. Panjurda motorun diğer yönüdür.",
+      "en": "Output 2, works like 01. With a shutter it is the other direction of the motor."
+     },
+     "tip": {
+      "tr": "Motoru bağlamadan önce kılavuzdaki komutları girin: SetOption80 1, ShutterRelay1 1, Interlock 1,2, Interlock ON. Kilitleme (interlock) olmadan iki yön birlikte enerjilenebilir ve motor yanabilir.",
+      "en": "Enter the commands of the manual before a motor is connected: SetOption80 1, ShutterRelay1 1, Interlock 1,2, Interlock ON. Without the interlock both directions can be on together and burn the motor."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke beslemesinde 100–240 V AC, DC beslemede eksi",
+      "en": "100–240 V AC on mains supply, minus on a DC supply"
+     },
+     "what": {
+      "tr": "Duvar anahtarı girişi. Anahtar bu uç ile L / ⊥ arasına bağlanır: şebekede faza, DC beslemede eksiye.",
+      "en": "Input for the wall switch. The switch goes between this terminal and L / ⊥: to live on mains, to minus on a DC supply."
+     },
+     "tip": {
+      "tr": "Cihaz şebekeden besleniyorsa bu uç da şebeke gerilimlidir.",
+      "en": "On mains supply this terminal carries mains too."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke beslemesinde 100–240 V AC, DC beslemede eksi",
+      "en": "100–240 V AC on mains supply, minus on a DC supply"
+     },
+     "what": {
+      "tr": "Duvar anahtarı girişi. Anahtar bu uç ile L / ⊥ arasına bağlanır: şebekede faza, DC beslemede eksiye.",
+      "en": "Input for the wall switch. The switch goes between this terminal and L / ⊥: to live on mains, to minus on a DC supply."
+     },
+     "tip": {
+      "tr": "Cihaz şebekeden besleniyorsa bu uç da şebeke gerilimlidir.",
+      "en": "On mains supply this terminal carries mains too."
+     }
+    },
+    "L / ⊥": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC faz veya DC eksi",
+      "en": "100–240 V AC live, or DC minus"
+     },
+     "what": {
+      "tr": "Şebekede faz, DC beslemede 0 V ucu. Aynı adı taşıyan iki uç vardır.",
+      "en": "Live on mains, 0 V on a DC supply. There are two terminals of this name."
+     },
+     "tip": {
+      "tr": "Uçlar iki beslemede ortaktır. Fazın ucu DC beslemede artı değil eksidir. Önce beslemeyi belirleyin; ters veya karışık bağlantı cihazı yakabilir.",
+      "en": "Both supplies share these terminals. The one for live is minus on a DC supply, not plus. Decide on the supply first; a reversed or mixed connection can destroy the device."
+     }
+    },
+    "N / +": {
+     "role": "supply_in",
+     "level": {
+      "tr": "Nötr veya 24–30 V DC artı",
+      "en": "Neutral, or plus of 24–30 V DC"
+     },
+     "what": {
+      "tr": "Şebekede nötr, DC beslemede artı uç.",
+      "en": "Neutral on mains, plus on a DC supply."
+     }
+    }
+   },
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC (nötr gerekir) veya 24–30 V DC",
+     "en": "100–240 V AC (neutral needed) or 24–30 V DC"
+    },
+    "output": {
+     "tr": "2 röle, potansiyelsiz değil: kanal başına 10 A, toplam 16 A; DC ile 10 A. Motor için ayrı değer yok",
+     "en": "2 relays, not potential-free: 10 A per channel, 16 A in total; 10 A on DC. No separate value for motors"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız buat veya pano içi",
+     "en": "IP20, only inside a wall box or cabinet"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan, gücü ölçen iki röleli Wi-Fi modülüdür, Tasmota yüklü satılır. İki ışığı ayrı ayrı veya bir panjur motorunu iki yönde sürer. İki duvar anahtarı S1 ve S2 uçlarına bağlanır. OTCenter onu ağdan doğrudan okur.",
+    "en": "A Wi-Fi module with two relays for a wall box that measures power, sold with Tasmota. It drives two lights one by one or a shutter motor in both directions. The two wall switches go to S1 and S2. OTCenter reads it straight from the network."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    },
+    {
+     "tr": "Güç değeri fabrikadan tam doğru gelmez. Bilinen bir yükle Tasmota güç kalibrasyonunu yapın.",
+     "en": "The power value is not exact as delivered. Calibrate it in Tasmota with a load you know."
+    },
+    {
+     "tr": "Panjur şeması yalnız 110–240 V AC için çizilmiştir. Motorun ortak ucu nötre, iki yön ucu 01 ve 02 klemensine gider.",
+     "en": "The wiring for a shutter is drawn for 110–240 V AC only. The common wire of the motor goes to neutral, its two directions to 01 and 02."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin. 5 GHz ağa bağlanmaz.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server. It cannot use 5 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "6 kısa enerji kesintisinden sonra LED yanıp sönüyor",
+      "en": "LED flashes after 6 short power cuts"
+     },
+     "meaning": {
+      "tr": "Ayarlar silindi, yeniden kurulmayı bekliyor.",
+      "en": "The settings are erased and it waits to be set up again."
+     },
+     "remedy": {
+      "tr": "Telefonla cihazın kendi Wi-Fi ağına bağlanıp ağ bilgisini girin.",
+      "en": "Join the Wi-Fi network of the device with a phone and enter the network data."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.plug.a1t"
+   ],
+   "sources": [
+    {
+     "of": "a1t",
+     "where": "product data"
+    },
+    {
+     "of": "a1tm",
+     "where": "p. 2 controls, p. 4 reset"
+    },
+    {
+     "of": "ta1t",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "connections": [
+    {
+     "id": "outlet",
+     "label": "",
+     "is": "other",
+     "socket": "outlet",
+     "face": "front",
+     "at": {
+      "x": 23,
+      "y": 23
+     },
+     "purpose": {
+      "tr": "Topraklı priz, yükün fişi takılır. Röle takılan cihazı açıp kapatır.",
+      "en": "Earthed socket for the plug of the load. The relay switches what is plugged in."
+     },
+     "level": {
+      "tr": "110–230 V AC",
+      "en": "110–230 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "output",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Yükün faz veya nötr ucu. Schuko fiş iki yönlü takılabildiği için hangisi olduğu belli değildir.",
+        "en": "Live or neutral for the load. A Schuko plug fits both ways round, so which one it is stays open."
+       },
+       "tip": {
+        "tr": "Çıkış kapalıyken de gerilimsiz saymayın: röle iki iletkeni birden kesmeyebilir.",
+        "en": "Do not take it for dead when the output is off: the relay may cut one conductor only."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı, duvar prizinden geçer.",
+        "en": "Protective earth, passed on from the wall socket."
+       }
+      },
+      "N/L": {
+       "role": "output",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Yükün diğer ucu: nötr veya faz.",
+        "en": "The other side of the load: neutral or live."
+       }
+      }
+     },
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "left",
+     "purpose": {
+      "tr": "Tasmota butonu. Kısa basış röleyi açıp kapatır; 6 hızlı basış Wi-Fi kurulumunu açar, 40 saniye basılı tutmak her ayarı siler.",
+      "en": "Tasmota button. A short press switches the relay; 6 quick presses open the Wi-Fi setup, holding it for 40 seconds erases every setting."
+     }
+    },
+    {
+     "id": "plug",
+     "label": "",
+     "is": "other",
+     "socket": "mains_plug",
+     "face": "back",
+     "purpose": {
+      "tr": "Duvar prizine giren topraklı fiş. Cihaz ve yük buradan beslenir.",
+      "en": "Earthed plug for the wall socket. It feeds the device and the load."
+     },
+     "level": {
+      "tr": "110–230 V AC",
+      "en": "110–230 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "supply_in",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Faz veya nötr; fişin takılış yönüne bağlıdır.",
+        "en": "Live or neutral, depending on which way round the plug sits."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı. Topraksız prizde veya adaptörle kullanmayın.",
+        "en": "Protective earth. Do not use it in a socket without earth or with an adapter."
+       }
+      },
+      "N/L": {
+       "role": "supply_in",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Diğer iletken: nötr veya faz.",
+        "en": "The other conductor: neutral or live."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "110–230 V AC, 50/60 Hz, duvar prizinden",
+     "en": "110–230 V AC, 50/60 Hz, from the wall socket"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız iç mekan",
+     "en": "IP20, indoors only"
+    },
+    "output": {
+     "tr": "1 röle: en çok 10 A, 2500 W; motor için ayrı değer yok",
+     "en": "1 relay: 10 A, 2500 W at most; no separate value for motors"
+    },
+    "power": {
+     "tr": "Beklemede 0,53 W",
+     "en": "0.53 W in standby"
+    }
+   },
+   "about": {
+    "tr": "Duvar prizine takılan, gücü ölçen Wi-Fi prizidir; elektrikçi gerekmez. Tasmota yüklü satılır, OTCenter onu ağdan doğrudan okur. Çevresindeki halka durumu gösterir.",
+    "en": "A Wi-Fi plug for the wall socket that measures power; no electrician is needed. It is sold with Tasmota, so OTCenter reads it straight from the network. The ring around it shows its state."
+   },
+   "tips": [
+    {
+     "tr": "Üreticinin sayfası en çok yükü 10 A (2500 W) verir, ürün adında ve röle tarifinde ise 16 A yazar. Küçük olan değere uyun: 10 A değerini aşmayın.",
+     "en": "The page of the maker gives 10 A (2500 W) as the largest load, while the name and the text on the relay say 16 A. Keep to the smaller value: do not go above 10 A."
+    },
+    {
+     "tr": "Belge motor için ayrı akım vermiyor. Buzdolabı, pompa ve kompresör kalkışta çok akım çeker; böyle yükler için kullanmayın.",
+     "en": "The document gives no separate current for motors. Fridges, pumps and compressors draw a lot when they start; do not use it for them."
+    },
+    {
+     "tr": "Fişe takılır, elektrikçi gerekmez. Üst üste iki akıllı priz takmayın, üstünü örtmeyin, nemli yerde ve dışarıda kullanmayın.",
+     "en": "It plugs in and needs no electrician. Do not plug two of them into each other, do not cover it, and keep it out of wet places and the open air."
+    },
+    {
+     "tr": "Isıtıcı gibi büyük yük sınıra yakın uzun süre çalışırsa fiş ısınır; ara sıra elle kontrol edin.",
+     "en": "A large load such as a heater running long near the limit warms the plug; feel it now and then."
+    },
+    {
+     "tr": "Güç değeri fabrikadan tam doğru gelmez. Bilinen bir yükle Tasmota güç kalibrasyonunu yapın.",
+     "en": "The power value is not exact as delivered. Calibrate it in Tasmota with a load you know."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin. 5 GHz ağa bağlanmaz.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server. It cannot use 5 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "6 kısa enerji kesintisinden sonra LED yanıp sönüyor",
+      "en": "LED flashes after 6 short power cuts"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ayarlar silindi, yeniden kurulmayı bekliyor.",
+      "en": "The settings are erased and it waits to be set up again."
+     },
+     "remedy": {
+      "tr": "Telefonla cihazın kendi Wi-Fi ağına bağlanıp ağ bilgisini girin.",
+      "en": "Join the Wi-Fi network of the device with a phone and enter the network data."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nous.zigbee-plug.a1z"
+   ],
+   "sources": [
+    {
+     "of": "a1z",
+     "where": "product data"
+    },
+    {
+     "of": "a1zm",
+     "where": "p. 1–2 controls, p. 3 pairing"
+    },
+    {
+     "of": "za1z",
+     "where": "pairing, exposes"
+    }
+   ],
+   "connections": [
+    {
+     "id": "outlet",
+     "label": "",
+     "is": "other",
+     "socket": "outlet",
+     "face": "front",
+     "at": {
+      "x": 23,
+      "y": 23
+     },
+     "purpose": {
+      "tr": "Topraklı priz, yükün fişi takılır. Röle takılan cihazı açıp kapatır.",
+      "en": "Earthed socket for the plug of the load. The relay switches what is plugged in."
+     },
+     "level": {
+      "tr": "110–230 V AC",
+      "en": "110–230 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "output",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Yükün faz veya nötr ucu. Schuko fiş iki yönlü takılabildiği için hangisi olduğu belli değildir.",
+        "en": "Live or neutral for the load. A Schuko plug fits both ways round, so which one it is stays open."
+       },
+       "tip": {
+        "tr": "Çıkış kapalıyken de gerilimsiz saymayın: röle iki iletkeni birden kesmeyebilir.",
+        "en": "Do not take it for dead when the output is off: the relay may cut one conductor only."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı, duvar prizinden geçer.",
+        "en": "Protective earth, passed on from the wall socket."
+       }
+      },
+      "N/L": {
+       "role": "output",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Yükün diğer ucu: nötr veya faz.",
+        "en": "The other side of the load: neutral or live."
+       }
+      }
+     },
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "left",
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış prizi açıp kapatır, 5–7 saniye basılı tutmak ağ ayarını siler.",
+      "en": "Button for on/off and pairing. A short press switches the socket, holding it for 5–7 seconds clears the network data."
+     }
+    },
+    {
+     "id": "plug",
+     "label": "",
+     "is": "other",
+     "socket": "mains_plug",
+     "face": "back",
+     "purpose": {
+      "tr": "Duvar prizine giren topraklı fiş. Cihaz ve yük buradan beslenir.",
+      "en": "Earthed plug for the wall socket. It feeds the device and the load."
+     },
+     "level": {
+      "tr": "110–230 V AC",
+      "en": "110–230 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "supply_in",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Faz veya nötr; fişin takılış yönüne bağlıdır.",
+        "en": "Live or neutral, depending on which way round the plug sits."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı. Topraksız prizde veya adaptörle kullanmayın.",
+        "en": "Protective earth. Do not use it in a socket without earth or with an adapter."
+       }
+      },
+      "N/L": {
+       "role": "supply_in",
+       "level": {
+        "tr": "110–230 V AC",
+        "en": "110–230 V AC"
+       },
+       "what": {
+        "tr": "Diğer iletken: nötr veya faz.",
+        "en": "The other conductor: neutral or live."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "110–230 V AC, 50/60 Hz, duvar prizinden",
+     "en": "110–230 V AC, 50/60 Hz, from the wall socket"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 40 °C",
+     "en": "Ambient 0 to 40 °C"
+    },
+    "protection": {
+     "tr": "IP20, yalnız iç mekan",
+     "en": "IP20, indoors only"
+    },
+    "output": {
+     "tr": "1 röle: en çok 10 A, 2500 W; motor için ayrı değer yok",
+     "en": "1 relay: 10 A, 2500 W at most; no separate value for motors"
+    },
+    "power": {
+     "tr": "Beklemede 0,5 W",
+     "en": "0.5 W in standby"
+    }
+   },
+   "about": {
+    "tr": "Duvar prizine takılan, gücü ve enerjiyi ölçen Zigbee prizidir; elektrikçi gerekmez. Elektrik kesintisinden sonra açık mı kapalı mı kalacağı ayarlanabilir.",
+    "en": "A Zigbee plug for the wall socket that measures power and energy; no electrician is needed. Whether it comes back on or off after a power cut can be set."
+   },
+   "tips": [
+    {
+     "tr": "Üreticinin sayfası en çok yükü 10 A (2500 W) verir, ürün adında ise 16 A yazar. Küçük olan değere uyun: 10 A değerini aşmayın.",
+     "en": "The page of the maker gives 10 A (2500 W) as the largest load, while the name says 16 A. Keep to the smaller value: do not go above 10 A."
+    },
+    {
+     "tr": "Belge motor için ayrı akım vermiyor. Buzdolabı, pompa ve kompresör kalkışta çok akım çeker; böyle yükler için kullanmayın.",
+     "en": "The document gives no separate current for motors. Fridges, pumps and compressors draw a lot when they start; do not use it for them."
+    },
+    {
+     "tr": "Fişe takılır, elektrikçi gerekmez. Üst üste iki akıllı priz takmayın, üstünü örtmeyin, nemli yerde ve dışarıda kullanmayın.",
+     "en": "It plugs in and needs no electrician. Do not plug two of them into each other, do not cover it, and keep it out of wet places and the open air."
+    },
+    {
+     "tr": "Isıtıcı gibi büyük yük sınıra yakın uzun süre çalışırsa fiş ısınır; ara sıra elle kontrol edin.",
+     "en": "A large load such as a heater running long near the limit warms the plug; feel it now and then."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Lamba hızlı yanıp sönüyor",
+      "en": "Indicator flashes fast"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde yeni cihaz eklemeyi açın. Yanıp sönmüyorsa butonu 5–7 saniye basılı tutun.",
+      "en": "Allow new devices to join in Zigbee2MQTT. If it does not flash, hold the button for 5–7 seconds."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Buton bir şey yapmıyor",
+      "en": "Button does nothing"
+     },
+     "meaning": {
+      "tr": "Çocuk kilidi açık olabilir.",
+      "en": "The child lock may be on."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT içinde child_lock ayarını kapatın.",
+      "en": "Switch child_lock off in Zigbee2MQTT."
+     }
+    }
+   ]
+  }
+ ]
+}

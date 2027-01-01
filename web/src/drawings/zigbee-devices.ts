@@ -484,8 +484,7 @@ const sjcgq11lm: Template = (s) =>
     disc(24.3, 23.6, 17, { fill: '#F4F5F6' }),
     disc(23.4, 21.8, 11, { fill: '#FBFCFC' }),
     path('M5.4 34.4A21.8 21.8 0 0 0 44.6 34.4A24.6 24.6 0 0 1 5.4 34.4Z', { fill: '#000000', opacity: 0.07 }),
-    path(drop(25, 25.7, 11.1), { fill: '#D3D6D7' }),
-    path(drop(25, 24.3, 5.4), { fill: '#FBFCFC' }),
+    part('button', path(drop(25, 25.7, 11.1), { fill: '#D3D6D7' }) + path(drop(25, 24.3, 5.4), { fill: '#FBFCFC' })),
   )
 
 /** Upright body with the window of the detector; its foot is not drawn. */
@@ -624,11 +623,15 @@ const d1z: Template = (s) =>
 
 /** Three-phase meter: the green plugs stand edge-on, their poles lie behind each other. */
 const d4z: Template = (s) => {
+  /** Only the end of each terminal is seen: its contacts lie one behind the other, toward the rail. */
   const plug = (x: number, y: number, w: number, h: number, cut: number[]) =>
     box(x + 0.6, y + 0.8, w, h, { fill: '#000000', opacity: 0.18 }) +
-    box(x, y, w, h, { fill: '#8FD94A', stroke: '#3F6B1B', sw: 0.3, r: 0.4 }) +
-    box(x + w - 1.5, y + 0.4, 1.2, h - 0.8, { fill: '#000000', opacity: 0.12 }) +
-    cut.map((c) => line(x + 0.2, c, x + w - 0.2, c, '#3F6B1B', 0.3, 0.8)).join('')
+    part(
+      'terminals',
+      box(x, y, w, h, { fill: '#8FD94A', stroke: '#3F6B1B', sw: 0.3, r: 0.4 }) +
+        box(x + w - 1.5, y + 0.4, 1.2, h - 0.8, { fill: '#000000', opacity: 0.12 }) +
+        cut.map((c) => line(x + 0.2, c, x + w - 0.2, c, '#3F6B1B', 0.3, 0.8)).join(''),
+    )
   const lamp = (y: number, name: string, color: 'green' | 'red', off: string) =>
     label(12.4, y + 0.7, name, { size: 1.9, color: INK, weight: 700, anchor: 'end' }) +
     led(15.6, y, false, color, { w: 4.7, h: 1.9, off, name })

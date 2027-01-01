@@ -3063,23 +3063,35 @@
               "pins": [
                 {
                   "number": 1,
-                  "name": "RS485-1_A",
-                  "kind": "signal"
+                  "name": "A1",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485-1_A"
+                  ]
                 },
                 {
                   "number": 2,
-                  "name": "RS485-2_A",
-                  "kind": "signal"
+                  "name": "A2",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485-2_A"
+                  ]
                 },
                 {
                   "number": 3,
-                  "name": "RS485-1_B",
-                  "kind": "signal"
+                  "name": "B1",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485-1_B"
+                  ]
                 },
                 {
                   "number": 4,
-                  "name": "RS485-2_B",
-                  "kind": "signal"
+                  "name": "B2",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485-2_B"
+                  ]
                 },
                 {
                   "number": 5,
@@ -3123,23 +3135,35 @@
                 },
                 {
                   "number": 13,
-                  "name": "RS232-3_RX",
-                  "kind": "signal"
+                  "name": "RX3",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232-3_RX"
+                  ]
                 },
                 {
                   "number": 14,
-                  "name": "RS232-4_RX",
-                  "kind": "signal"
+                  "name": "RX4",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232-4_RX"
+                  ]
                 },
                 {
                   "number": 15,
-                  "name": "RS232-3_TX",
-                  "kind": "signal"
+                  "name": "TX3",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232-3_TX"
+                  ]
                 },
                 {
                   "number": 16,
-                  "name": "RS232-4_TX",
-                  "kind": "signal"
+                  "name": "TX4",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232-4_TX"
+                  ]
                 },
                 {
                   "number": 17,
@@ -3349,103 +3373,157 @@
               "pins": [
                 {
                   "number": 1,
-                  "name": "CANH",
-                  "kind": "signal"
+                  "name": "CH",
+                  "kind": "signal",
+                  "functions": [
+                    "CAN H"
+                  ]
                 },
                 {
                   "number": 2,
-                  "name": "CANL",
-                  "kind": "signal"
+                  "name": "CL",
+                  "kind": "signal",
+                  "functions": [
+                    "CAN L"
+                  ]
                 },
                 {
                   "number": 3,
-                  "name": "GND_ISO",
-                  "kind": "ground"
+                  "name": "GS",
+                  "kind": "ground",
+                  "functions": [
+                    "isolated ground"
+                  ]
                 },
                 {
                   "number": 4,
-                  "name": "RS485A",
-                  "kind": "signal"
+                  "name": "RA",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 A"
+                  ]
                 },
                 {
                   "number": 5,
-                  "name": "RS485B",
-                  "kind": "signal"
+                  "name": "RB",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 B"
+                  ]
                 },
                 {
                   "number": 6,
-                  "name": "GND_ISO",
-                  "kind": "ground"
+                  "name": "GS",
+                  "kind": "ground",
+                  "functions": [
+                    "isolated ground"
+                  ]
                 },
                 {
                   "number": 7,
-                  "name": "RS232_TX",
-                  "kind": "signal"
+                  "name": "RT",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232 TX"
+                  ]
                 },
                 {
                   "number": 8,
-                  "name": "RS232_RX",
-                  "kind": "signal"
+                  "name": "RX",
+                  "kind": "signal",
+                  "functions": [
+                    "RS232 RX"
+                  ]
                 },
                 {
                   "number": 9,
-                  "name": "GND",
+                  "name": "GD",
                   "kind": "ground"
                 },
                 {
                   "number": 10,
-                  "name": "GND",
+                  "name": "GD",
                   "kind": "ground"
                 },
                 {
                   "number": 11,
-                  "name": "DI1",
-                  "kind": "signal"
+                  "name": "I1",
+                  "kind": "signal",
+                  "functions": [
+                    "DI1"
+                  ]
                 },
                 {
                   "number": 12,
-                  "name": "DI2",
-                  "kind": "signal"
+                  "name": "I2",
+                  "kind": "signal",
+                  "functions": [
+                    "DI2"
+                  ]
                 },
                 {
                   "number": 13,
-                  "name": "DI3",
-                  "kind": "signal"
+                  "name": "I3",
+                  "kind": "signal",
+                  "functions": [
+                    "DI3"
+                  ]
                 },
                 {
                   "number": 14,
-                  "name": "DI4",
-                  "kind": "signal"
+                  "name": "I4",
+                  "kind": "signal",
+                  "functions": [
+                    "DI4"
+                  ]
                 },
                 {
                   "number": 15,
-                  "name": "GND_DI",
-                  "kind": "ground"
+                  "name": "GI",
+                  "kind": "ground",
+                  "functions": [
+                    "ground of the inputs"
+                  ]
                 },
                 {
                   "number": 16,
-                  "name": "DO1",
-                  "kind": "signal"
+                  "name": "O1",
+                  "kind": "signal",
+                  "functions": [
+                    "DO1"
+                  ]
                 },
                 {
                   "number": 17,
-                  "name": "DO2",
-                  "kind": "signal"
+                  "name": "O2",
+                  "kind": "signal",
+                  "functions": [
+                    "DO2"
+                  ]
                 },
                 {
                   "number": 18,
-                  "name": "DO3",
-                  "kind": "signal"
+                  "name": "O3",
+                  "kind": "signal",
+                  "functions": [
+                    "DO3"
+                  ]
                 },
                 {
                   "number": 19,
-                  "name": "DO4",
-                  "kind": "signal"
+                  "name": "O4",
+                  "kind": "signal",
+                  "functions": [
+                    "DO4"
+                  ]
                 },
                 {
                   "number": 20,
-                  "name": "GND_DO",
-                  "kind": "ground"
+                  "name": "GD",
+                  "kind": "ground",
+                  "functions": [
+                    "ground of the outputs"
+                  ]
                 }
               ]
             }
@@ -3463,8 +3541,8 @@
           "digital_inputs": 4,
           "digital_outputs": 4,
           "note": {
-            "tr": "Bütün soketler ve klemensler arkadadır. Dijital giriş ve çıkışlar ters mantıkla çalışır.",
-            "en": "All sockets and terminals are at the rear. Digital inputs and outputs use negative logic."
+            "tr": "Soketler ve klemensler kutunun alt yüzünde, dört anten yeri üst yüzündedir. Dijital giriş ve çıkışlar ters mantıkla çalışır.",
+            "en": "The sockets and terminals are on the underside of the box, the four places for antennas on top. Digital inputs and outputs use negative logic."
           }
         }
       ],

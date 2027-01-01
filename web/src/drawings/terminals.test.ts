@@ -81,10 +81,12 @@ test('models with factory addresses count from left to right or downwards within
   expect(built.length).toBeGreaterThan(50)
   for (const { model, count } of built) {
     const place = new Map(lampsOf(drawFront(model, DARK, on('in'))).map((l) => [l.io, l]))
+    // Here the numbers of the terminals are the lamps, in two rows that stand half a step apart.
+    const staggered = /^omron\.cp1[lh]\./.test(model.id)
     for (const side of ['in', 'out'] as const)
       for (let i = 1; i < count[side]; i++) {
         const [a, b] = [place.get(`${side}-${i - 1}`)!, place.get(`${side}-${i}`)!]
-        const onwards = Math.abs(a.y - b.y) < 0.1 ? b.x > a.x : b.y > a.y
+        const onwards = staggered || Math.abs(a.y - b.y) < 0.1 ? b.x > a.x : b.y > a.y
         // A block of 16 with its own socket begins at the top again.
         expect(onwards || i % 16 === 0, `${model.id} ${side} ${i}`).toBe(true)
       }
@@ -93,11 +95,11 @@ test('models with factory addresses count from left to right or downwards within
 
 test.each([
   ['omron.cp1l.m60dr-a', 'in', 11, '11'],
-  ['omron.cp1l.m60dr-a', 'in', 12, '0'],
-  ['omron.cp1l.m60dr-a', 'out', 23, '7'],
-  ['ls.xbc.xbc-dr60su', 'in', 10, 'A'],
-  ['ls.xbc.xbc-dr60su', 'in', 16, '0'],
-  ['ls.xbc.xbc-dr60su', 'out', 23, '7'],
+  ['omron.cp1l.m60dr-a', 'in', 12, '00'],
+  ['omron.cp1l.m60dr-a', 'out', 23, '07'],
+  ['ls.xbc.xbc-dr60su', 'in', 10, '0A'],
+  ['ls.xbc.xbc-dr60su', 'in', 16, '10'],
+  ['ls.xbc.xbc-dr60su', 'out', 23, '57'],
   ['fatek.fbs.fbs-60ma', 'in', 35, '35'],
   ['fatek.fbs.fbs-60ma', 'out', 8, '8'],
   ['mitsubishi.iq-f.fx5u-80m', 'in', 8, '10'],
@@ -118,21 +120,25 @@ test('fronts that number every lamp print the numbers of the factory addresses',
   const printed = (id: string, start: string, i: number) =>
     id.startsWith('omron.cp1')
       ? String(Number(start.split('.')[1]) + i)
-      : /^ls\.x[be]c/.test(id)
-        ? (i % 16).toString(16).toUpperCase()
-        : id.startsWith('fatek.fbs')
+      : /^ls\.x[be]c\..*(e|su)$/.test(id)
+        ? // The figures of the manuals: XBC in two digits with the letter A to F, XEC decimal.
+          id.startsWith('ls.xec')
           ? String(i)
-          : undefined
+          : (Number.parseInt(start.slice(1), 16) + i).toString(16).toUpperCase()
+        : /^ls\.x[be]c/.test(id)
+          ? (i % 16).toString(16).toUpperCase()
+          : id.startsWith('fatek.fbs')
+            ? String(i)
+            : undefined
   let checked = 0
   for (const { model, count } of fronts) {
-    // The terminals of this one have gaps, so it is never shown live.
-    if (!model.io.length || model.id === 'omron.cp1h.y20dt-d') continue
+    if (!model.io.length) continue
     const wanted = model.io.flatMap((r) => Array.from({ length: r.count }, (_, i) => printed(model.id, r.start, i)))
     if (wanted.includes(undefined)) continue
     const svg = drawFront(model, DARK, on('in'))
     const place = new Map(lampsOf(svg).map((l) => [l.io, l]))
     const seen = wanted.map((_, i) =>
-      beside(svg, place.get(i < count.in ? `in-${i}` : `out-${i - count.in}`)!)?.replace(/^[XY]/, ''),
+      beside(svg, place.get(i < count.in ? `in-${i}` : `out-${i - count.in}`)!)?.replace(/^([XY]|0(?=[\dA-F]))/, ''),
     )
     expect(seen, model.id).toEqual(wanted)
     checked++

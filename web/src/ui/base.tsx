@@ -504,7 +504,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       onKeyDown={step}
-      className="inline-flex h-9 items-center gap-0.5 rounded-[10px] border border-line bg-raised p-0.5"
+      className="inline-flex min-h-9 flex-wrap items-stretch gap-0.5 rounded-[10px] border border-line bg-raised p-0.5"
     >
       {options.map((o) => (
         // biome-ignore lint/a11y/useSemanticElements: a segmented control keeps its own look
@@ -516,7 +516,7 @@ export function Segmented<T extends string>({
           tabIndex={o.value === value ? 0 : -1}
           onClick={() => onChange(o.value)}
           className={cx(
-            'inline-flex h-full items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium',
+            'inline-flex min-h-7.5 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap',
             o.value === value ? 'bg-panel text-ink shadow-sm ring-1 ring-line' : 'text-ink-2 hover:text-ink',
           )}
         >

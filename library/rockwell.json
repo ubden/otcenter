@@ -133,6 +133,10 @@
         {
           "title": "libplctag",
           "url": "https://github.com/libplctag/libplctag"
+        },
+        {
+          "title": "Enhanced and Ethernet PLC-5 user manual, 1785-UM012D, 07/2005, pages 1-3 to 1-7",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1785-um012_-en-p.pdf"
         }
       ],
       "models": [
@@ -169,8 +173,8 @@
             }
           },
           "note": {
-            "tr": "1785-L11B ve L30B aynı yüz düzeniyle çizilir; bu varsayımdır. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "1785-L11B and L30B are drawn with the same front layout; this is an assumption. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "1785-L11B ve L30B aynı yüz düzeniyle çizilir; bu varsayımdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "1785-L11B and L30B are drawn with the same front layout; this is an assumption. The size is an estimate, not read in a document."
           }
         },
         {
@@ -208,8 +212,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -250,8 +254,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -292,8 +296,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -334,8 +338,8 @@
             }
           },
           "note": {
-            "tr": "Üretimi 31 Temmuz 2017 tarihinde bitti. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Discontinued on 31 July 2017. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Üretimi 31 Temmuz 2017 tarihinde bitti. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "Discontinued on 31 July 2017. The size is an estimate, not read in a document."
           }
         }
       ]
@@ -475,6 +479,10 @@
         {
           "title": "SLC 5/01 and 5/02 installation instructions (copy)",
           "url": "https://manuzoid.com.de/manuals/GqpoA-Allen-Bradley%20SLC%205%2001"
+        },
+        {
+          "title": "SLC 500 modular hardware style user manual, 1747-UM011F, 05/2007, pages 84-92",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1747-um011_-en-p.pdf"
         }
       ],
       "models": [
@@ -499,17 +507,17 @@
             "template": "rockwell-slc-500",
             "params": {
               "leds": [
-                "RUN",
-                "FLT",
-                "BATT",
-                "FORCE"
+                "PC RUN",
+                "CPU FAULT",
+                "BATTERY LOW",
+                "FORCED I/O"
               ],
               "channel1": "dh485"
             }
           },
           "note": {
-            "tr": "1K komut belleği. DH-485 ağında yalnızca yanıt verir. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
-            "en": "1K instruction memory. On DH-485 it only answers. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+            "tr": "1K komut belleği. DH-485 ağında yalnızca yanıt verir. Kip anahtarı ve kanal 0 yoktur. Göstergeler ve yerleri kılavuzdan okundu. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "1K instruction memory. On DH-485 it only answers. It has no key switch and no channel 0. The indicators and their places were read in the manual. The size was read for the 1747-L551; assumed to be the same here."
           }
         },
         {
@@ -533,17 +541,17 @@
             "template": "rockwell-slc-500",
             "params": {
               "leds": [
-                "RUN",
-                "FLT",
-                "BATT",
-                "FORCE"
+                "PC RUN",
+                "CPU FAULT",
+                "BATTERY LOW",
+                "FORCED I/O"
               ],
               "channel1": "dh485"
             }
           },
           "note": {
-            "tr": "4K komut belleği. DH-485 ağında yalnızca yanıt verir. Ön yüzü L511 ile aynıdır. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
-            "en": "4K instruction memory. On DH-485 it only answers. Its front equals that of the L511. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+            "tr": "4K komut belleği. DH-485 ağında yalnızca yanıt verir. Ön yüzü L511 ile aynıdır. Kip anahtarı ve kanal 0 yoktur. Göstergeler ve yerleri kılavuzdan okundu. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "4K instruction memory. On DH-485 it only answers. Its front equals that of the L511. It has no key switch and no channel 0. The indicators and their places were read in the manual. The size was read for the 1747-L551; assumed to be the same here."
           }
         },
         {
@@ -568,17 +576,17 @@
             "params": {
               "leds": [
                 "RUN",
-                "FLT",
-                "BATT",
-                "FORCE",
+                "CPU FAULT",
+                "BATTERY LOW",
+                "FORCED I/O",
                 "COMM"
               ],
               "channel1": "dh485"
             }
           },
           "note": {
-            "tr": "4K komut belleği. 5/01 tipinden farkı COMM göstergesidir. Kip anahtarı ve kanal 0 yoktur. Göstergeler kaynaktan okundu, ön yüzdeki yerleri tahmindir. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
-            "en": "4K instruction memory. It differs from the 5/01 by the COMM indicator. It has no key switch and no channel 0. The indicators were read in a source, their places on the front are an estimate. The size was read for the 1747-L551; assumed to be the same here."
+            "tr": "4K komut belleği. 5/01 tipinden farkı COMM göstergesidir. Kip anahtarı ve kanal 0 yoktur. Göstergeler ve yerleri kılavuzdan okundu. Ölçü 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "4K instruction memory. It differs from the 5/01 by the COMM indicator. It has no key switch and no channel 0. The indicators and their places were read in the manual. The size was read for the 1747-L551; assumed to be the same here."
           }
         },
         {
@@ -592,6 +600,11 @@
             "confirmed": false
           },
           "ports": [
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "DH-485"
+            },
             {
               "kind": "rs232",
               "count": 1,
@@ -613,8 +626,8 @@
             }
           },
           "note": {
-            "tr": "Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Height, width and depth were read for the 1747-L551; assumed to be the same here. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Kanal 1 DH-485 portudur. Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "Channel 1 is the DH-485 port. Height, width and depth were read for the 1747-L551; assumed to be the same here."
           }
         },
         {
@@ -649,8 +662,8 @@
             }
           },
           "note": {
-            "tr": "Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Height, width and depth were read for the 1747-L551; assumed to be the same here. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Yükseklik, genişlik ve derinlik 1747-L551 için okundu; bu tipte aynı olduğu varsayılır.",
+            "en": "Height, width and depth were read for the 1747-L551; assumed to be the same here."
           }
         },
         {
@@ -876,6 +889,26 @@
         {
           "title": "MicroLogix 1500 installation instructions, 1764-5.1 (copy)",
           "url": "https://docs.rs-online.com/73bc/0900766b8002c606.pdf"
+        },
+        {
+          "title": "MicroLogix 1000 user manual, 1761-6.3 (copy)",
+          "url": "https://docs.rs-online.com/fc4b/0900766b80dfb3a1.pdf"
+        },
+        {
+          "title": "MicroLogix 1100 user manual, 1763-UM001B, 04/2007",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1763-um001_-en-p.pdf"
+        },
+        {
+          "title": "MicroLogix 1200 user manual, 1762-UM001E, 02/2006",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1762-um001_-en-p.pdf"
+        },
+        {
+          "title": "MicroLogix 1400 installation instructions, 1766-IN001B, 12/2008",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1766-in001_-en-p.pdf"
+        },
+        {
+          "title": "MicroLogix 1500 user manual, 1764-UM001B, 04/2002",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1764-um001_-en-p.pdf"
         }
       ],
       "models": [
@@ -913,8 +946,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC, çıkışlar röledir.",
+            "en": "24 V DC inputs, relay outputs."
           }
         },
         {
@@ -951,8 +984,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC, çıkışlar röledir.",
+            "en": "24 V DC inputs, relay outputs."
           }
         },
         {
@@ -989,8 +1022,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
           }
         },
         {
@@ -1025,10 +1058,6 @@
                 "FORCE"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1065,8 +1094,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC, çıkışlar röledir.",
+            "en": "24 V DC inputs, relay outputs."
           }
         },
         {
@@ -1103,8 +1132,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC; çıkışların 4 tanesi transistör, 2 tanesi röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs; 4 of the outputs are transistor, 2 are relay. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC; çıkışların 4 tanesi transistör, 2 tanesi röledir.",
+            "en": "24 V DC inputs; 4 of the outputs are transistor, 2 are relay."
           }
         },
         {
@@ -1145,8 +1174,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 120 V AC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "120 V AC inputs, relay outputs. It also has 4 analog inputs and 1 analog output. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır.",
+            "en": "120 V AC inputs, relay outputs. It also has 4 analog inputs and 1 analog output."
           }
         },
         {
@@ -1187,8 +1216,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs, relay outputs. It also has 4 analog inputs and 1 analog output. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Ayrıca 4 analog giriş ve 1 analog çıkış vardır.",
+            "en": "24 V DC inputs, relay outputs. It also has 4 analog inputs and 1 analog output."
           }
         },
         {
@@ -1225,8 +1254,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
           }
         },
         {
@@ -1261,10 +1290,6 @@
                 "FORCE"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1301,8 +1326,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC, çıkışlar röledir.",
+            "en": "24 V DC inputs, relay outputs."
           }
         },
         {
@@ -1339,8 +1364,8 @@
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC; çıkışların 10 tanesi transistör, 2 tanesi röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs; 10 of the outputs are transistor, 2 are relay. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC; çıkışların 10 tanesi transistör, 2 tanesi röledir.",
+            "en": "24 V DC inputs; 10 of the outputs are transistor, 2 are relay."
           }
         },
         {
@@ -1564,7 +1589,9 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
@@ -1602,13 +1629,11 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1645,13 +1670,15 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; ön yüzdeki yeri tahmindir.",
-            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; its place on the front is an estimate."
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; bu port sol yandadır.",
+            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; that port is on the left side."
           }
         },
         {
@@ -1683,7 +1710,9 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
@@ -1721,7 +1750,9 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
@@ -1759,13 +1790,11 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -1802,13 +1831,15 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; ön yüzdeki yeri tahmindir.",
-            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; its place on the front is an estimate."
+            "tr": "Girişler 24 V DC, çıkışlar röledir. Sonunda R olan tipte ikinci bir programlama ve panel portu vardır; bu port sol yandadır.",
+            "en": "24 V DC inputs, relay outputs. The type ending in R has a second port for programming and panels; that port is on the left side."
           }
         },
         {
@@ -1840,7 +1871,9 @@
                 "POWER",
                 "RUN",
                 "FAULT",
-                "FORCE"
+                "FORCE",
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
@@ -1941,10 +1974,6 @@
                 "FORCE"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -2186,13 +2215,14 @@
                 "FAULT",
                 "FORCE",
                 "BAT.LO",
-                "COMM 0"
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
           "note": {
-            "tr": "Girişler 120 V AC, çıkışlar röledir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "120 V AC inputs, relay outputs. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 120 V AC, çıkışlar röledir.",
+            "en": "120 V AC inputs, relay outputs."
           }
         },
         {
@@ -2226,13 +2256,10 @@
                 "FAULT",
                 "FORCE",
                 "BAT.LO",
-                "COMM 0"
+                "COMM 0",
+                "DCOMM"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -2266,13 +2293,14 @@
                 "FAULT",
                 "FORCE",
                 "BAT.LO",
-                "COMM 0"
+                "COMM 0",
+                "DCOMM"
               ]
             }
           },
           "note": {
-            "tr": "Girişler 24 V DC; çıkışların 6 tanesi röle, 6 tanesi transistördür. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "24 V DC inputs; 6 of the outputs are relay, 6 are transistor. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Girişler 24 V DC; çıkışların 6 tanesi röle, 6 tanesi transistördür.",
+            "en": "24 V DC inputs; 6 of the outputs are relay, 6 are transistor."
           }
         }
       ]
@@ -2434,6 +2462,14 @@
         {
           "title": "Micro830/850/870 User Manual 2080-UM002P, 12/2023 (copy)",
           "url": "https://www.elmark.com.pl/amfile/file/download/file/140760/product/91017"
+        },
+        {
+          "title": "Micro810 installation instructions, 2080-IN006A, 09/2010",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2080-in006_-en-p.pdf"
+        },
+        {
+          "title": "Micro800 installation instructions, 2080-IN013A, 04/2022 (copy)",
+          "url": "https://docs.rs-online.com/e5ea/A700000008774073.pdf"
         }
       ],
       "models": [
@@ -2609,11 +2645,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2658,11 +2695,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2707,11 +2745,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2756,11 +2795,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2810,11 +2850,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2864,11 +2905,12 @@
               "points": 20,
               "plugins": 2,
               "leds": [
-                "POWER",
                 "RUN",
                 "FAULT",
                 "FORCE",
-                "COMM"
+                "COMM",
+                "ENET",
+                "SD"
               ]
             }
           },
@@ -2917,8 +2959,8 @@
             }
           },
           "note": {
-            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Micro830 satıştan kaldırıldı.",
+            "en": "The Micro830 is no longer sold."
           }
         },
         {
@@ -2961,8 +3003,8 @@
             }
           },
           "note": {
-            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Micro830 satıştan kaldırıldı.",
+            "en": "The Micro830 is no longer sold."
           }
         },
         {
@@ -3005,8 +3047,8 @@
             }
           },
           "note": {
-            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Micro830 satıştan kaldırıldı.",
+            "en": "The Micro830 is no longer sold."
           }
         },
         {
@@ -3049,8 +3091,8 @@
             }
           },
           "note": {
-            "tr": "Micro830 satıştan kaldırıldı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The Micro830 is no longer sold. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Micro830 satıştan kaldırıldı.",
+            "en": "The Micro830 is no longer sold."
           }
         },
         {
@@ -3520,6 +3562,18 @@
         {
           "title": "NHP product page 1769L33ER",
           "url": "https://www.nhp.com.au/product/1769L33ER"
+        },
+        {
+          "title": "CompactLogix 5370 L1 installation instructions, 1769-IN029A, 05/2020 (copy)",
+          "url": "https://es.dcsmodule.com/js/htmledit/kindeditor/attached/20220222/20220222113432_34768.pdf"
+        },
+        {
+          "title": "CompactLogix 5370 L2 installation instructions, 1769-IN090B, 07/2020 (copy)",
+          "url": "https://manuals.plus/m/070ed141f1fcbdbcc480a23cba3dc7abb9774404706ccf7448e3365353a22dd9_optim.pdf"
+        },
+        {
+          "title": "Compact GuardLogix 5370 user manual, 1769-UM022C, 06/2018 (copy)",
+          "url": "https://docs.rs-online.com/76db/A700000009500025.pdf"
         }
       ],
       "models": [
@@ -3572,8 +3626,8 @@
             }
           },
           "note": {
-            "tr": "Tümleşik giriş ve çıkış vardır; sayısı kaynaktan okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "It has built-in I/O; the count was not read in a source. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "24 V DC için 16 giriş ve 16 çıkış, tek klemens bloğundadır.",
+            "en": "16 inputs and 16 outputs for 24 V DC, on one terminal block."
           }
         },
         {
@@ -3627,8 +3681,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 512 KB. Ön yüzü L16ER ile aynıdır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "512 KB memory. Its front equals that of the L16ER. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 512 KB. Ön yüzü L16ER ile aynıdır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı.",
+            "en": "512 KB memory. Its front equals that of the L16ER. A distributor page gives the size; it was not read in a vendor document."
           }
         },
         {
@@ -3680,10 +3734,6 @@
                 "SD"
               ]
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -3735,8 +3785,8 @@
             }
           },
           "note": {
-            "tr": "Daha geniş gövde; ek analog ve sayaç bölümü genel ürün bilgisidir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Wider body; the extra analog and counter section is general product knowledge. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Daha geniş gövde. 4 analog giriş, 2 analog çıkış ve 4 hızlı sayıcı vardır.",
+            "en": "Wider body. It has 4 analog inputs, 2 analog outputs and 4 high-speed counters."
           }
         },
         {
@@ -3790,8 +3840,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 1 MB. 4 analog giriş, 2 analog çıkış ve 4 hızlı sayıcı vardır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "1 MB memory. It has 4 analog inputs, 2 analog outputs and 4 high-speed counters. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 1 MB. 4 analog giriş, 2 analog çıkış ve 4 hızlı sayıcı vardır. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı.",
+            "en": "1 MB memory. It has 4 analog inputs, 2 analog outputs and 4 high-speed counters. A distributor page gives the size; it was not read in a vendor document."
           }
         },
         {
@@ -3843,8 +3893,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 1 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "1 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 1 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı.",
+            "en": "1 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document."
           }
         },
         {
@@ -3896,8 +3946,8 @@
             }
           },
           "note": {
-            "tr": "Tümleşik giriş ve çıkış yoktur. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "No built-in I/O. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Tümleşik giriş ve çıkış yoktur.",
+            "en": "No built-in I/O."
           }
         },
         {
@@ -3949,8 +3999,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 2 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "2 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 2 MB. Tümleşik giriş ve çıkış yoktur. Ölçüyü distribütör sayfası verir, üretici belgesinden okunmadı.",
+            "en": "2 MB memory. No built-in I/O. A distributor page gives the size; it was not read in a vendor document."
           }
         },
         {
@@ -4002,8 +4052,8 @@
             }
           },
           "note": {
-            "tr": "Tümleşik giriş ve çıkış yoktur; distribütör sayfasındaki 16/16 değeri kullanılmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "No built-in I/O; the 16/16 value on the distributor page was not used. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Tümleşik giriş ve çıkış yoktur; distribütör sayfasındaki 16/16 değeri kullanılmadı.",
+            "en": "No built-in I/O; the 16/16 value on the distributor page was not used."
           }
         }
       ]
@@ -4154,6 +4204,10 @@
         {
           "title": "NHP product page 5069L320ER",
           "url": "https://www.nhp.com.au/product/5069L320ER"
+        },
+        {
+          "title": "CompactLogix 5380 installation instructions, 5069-IN013I, 03/2022 (copy)",
+          "url": "http://5.imimg.com/data5/SELLER/Doc/2023/8/336151577/VK/HZ/AM/25100041/5069-l306er-compactlogix-5380.pdf"
         }
       ],
       "models": [
@@ -4195,19 +4249,19 @@
               "text": "L306ER",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır.",
+            "en": "The common size row of the family was used; the front is the same as on the other types."
           }
         },
         {
@@ -4248,19 +4302,19 @@
               "text": "L310ER",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Bellek 1 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "1 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 1 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır.",
+            "en": "1 MB memory. The common size row of the family was used; the front is the same as on the other types."
           }
         },
         {
@@ -4301,19 +4355,19 @@
               "text": "L320ER",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 2 MB. Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır.",
+            "en": "2 MB memory. The common size row of the family was used; the front is the same as on the other types."
           }
         },
         {
@@ -4354,19 +4408,19 @@
               "text": "L330ER",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Bellek 3 MB. Sökülebilir klemensler ayrı satılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "3 MB memory. Removable terminals are sold separately. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 3 MB. Sökülebilir klemensler ayrı satılır.",
+            "en": "3 MB memory. Removable terminals are sold separately."
           }
         },
         {
@@ -4407,19 +4461,19 @@
               "text": "L340ER",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The common size row of the family was used; the front is the same as on the other types. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Aileye ait ortak ölçü satırı kullanıldı; yüz diğer tiplerle aynıdır.",
+            "en": "The common size row of the family was used; the front is the same as on the other types."
           }
         }
       ]
@@ -4558,6 +4612,10 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "CompactLogix 5480 installation instructions, 5069-IN019D, 07/2019 (copy)",
+          "url": "https://manuals.plus/m/ad13f618ae7bfd38292e07b4d2096e2939051ea1fc67e4feea950314714d9d6a_optim.pdf"
         }
       ],
       "models": [
@@ -4588,6 +4646,16 @@
               "label": "B1"
             },
             {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "usb_a",
               "count": 2,
               "label": ""
@@ -4603,16 +4671,18 @@
             "params": {
               "text": "L430ERMW",
               "leds": [
+                "OK",
+                "FAN 1",
                 "RUN",
-                "FORCE",
                 "SD",
-                "OK"
+                "FORCE",
+                "FAN 2"
               ]
             }
           },
           "note": {
-            "tr": "Belge metni USB ve DisplayPort bağlantılarından söz eder; sayıları okunmadı. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The document mentions USB and DisplayPort connections; their number was not read. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "X1 Ethernet portu, iki USB 3.0 portu ve DisplayPort Windows tarafına aittir ve alt yüzdedir. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır.",
+            "en": "The Ethernet port X1, two USB 3.0 ports and DisplayPort belong to the Windows side and are on the underside. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model."
           }
         },
         {
@@ -4642,6 +4712,16 @@
               "label": "B1"
             },
             {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "X1"
+            },
+            {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "usb_a",
               "count": 2,
               "label": ""
@@ -4657,16 +4737,18 @@
             "params": {
               "text": "L4100ERMW",
               "leds": [
+                "OK",
+                "FAN 1",
                 "RUN",
-                "FORCE",
                 "SD",
-                "OK"
+                "FORCE",
+                "FAN 2"
               ]
             }
           },
           "note": {
-            "tr": "Belge metni USB ve DisplayPort bağlantılarından söz eder; sayıları okunmadı. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The document mentions USB and DisplayPort connections; their number was not read. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "X1 Ethernet portu, iki USB 3.0 portu ve DisplayPort Windows tarafına aittir ve alt yüzdedir. 130,21 x 166,2 x 126,54 mm bir distribütörde L4100ERMW için geçer; teknik belgenin bir kopyasında ait olduğu model belirsiz başka bir ölçü vardır.",
+            "en": "The Ethernet port X1, two USB 3.0 ports and DisplayPort belong to the Windows side and are on the underside. A distributor gives 130.21 x 166.2 x 126.54 mm for the L4100ERMW; a copy of the technical data has another size without a clear model."
           }
         }
       ]
@@ -4847,6 +4929,18 @@
         {
           "title": "NHP product page 1756L85E",
           "url": "https://www.nhp.com.au/product/1756L85E"
+        },
+        {
+          "title": "ControlLogix system user manual, 1756-UM001O, 10/2014, pages 21, 36-41",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1756-um001_-en-p.pdf"
+        },
+        {
+          "title": "ControlLogix and GuardLogix technical data, 1756-TD001W, 10/2025 (copy)",
+          "url": "https://produktdata.wexoe.dk/79.89.022/79.89.022.063_LeverandoerDatablad_1.pdf"
+        },
+        {
+          "title": "ControlLogix 5590 selection guide, 1756-SG900B, 10/2025 (copy), page 4",
+          "url": "https://ideadigitalasset.com/DAMRoot/Original/53/11994_ZW0B4TEG3XKMHRLN.pdf"
         }
       ],
       "models": [
@@ -4887,8 +4981,8 @@
             }
           },
           "note": {
-            "tr": "Önceki kuşak. Ethernet için ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Previous generation. Ethernet needs a separate 1756 module. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Önceki kuşak. CompactFlash kartı seri A tipinde alttan, seri B tipinde ön kapağın arkasından takılır. Ethernet için ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "Previous generation. Series A takes the CompactFlash card from the bottom, series B behind the front door. Ethernet needs a separate 1756 module. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -4928,8 +5022,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 2 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "2 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 2 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "2 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -4969,8 +5063,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 4 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "4 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 4 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "4 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5010,8 +5104,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 8 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "8 MB memory. The controller has no Ethernet; a separate 1756 module is needed. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 8 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "8 MB memory. The controller has no Ethernet; a separate 1756 module is needed. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5051,8 +5145,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 16 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "16 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 16 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "16 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5092,8 +5186,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 32 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "32 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 32 MB. Kontrolörde Ethernet yoktur, ayrı 1756 modülü gerekir. Ön yüzü L73 ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "32 MB memory. The controller has no Ethernet; a separate 1756 module is needed. Its front equals that of the L73; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5144,8 +5238,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 3 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "3 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 3 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "3 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5196,8 +5290,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 5 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "5 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 5 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "5 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5300,8 +5394,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 20 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "20 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 20 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "20 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5352,8 +5446,8 @@
             }
           },
           "note": {
-            "tr": "Bellek 40 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "40 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Bellek 40 MB. Ön yüzü L83E ile aynıdır, yalnızca yazısı değişir. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "40 MB memory. Its front equals that of the L83E; only the print differs. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5378,7 +5472,7 @@
               "label": ""
             },
             {
-              "kind": "sd",
+              "kind": "micro_sd",
               "count": 1,
               "label": ""
             }
@@ -5407,8 +5501,8 @@
             }
           },
           "note": {
-            "tr": "1756-L905TS ve L908TS aynı ailedendir. İki Ethernet portu, sekiz göstergeden çıkarılmıştır. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "1756-L905TS and L908TS are from the same series. Two Ethernet ports are inferred from the eight indicators. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "1756-L905TS ve L908TS aynı ailedendir. İki Ethernet portu vardır, kart microSD boyundadır. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "1756-L905TS and L908TS are from the same series. It has two Ethernet ports; the card is a microSD. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         }
       ]
@@ -5546,6 +5640,10 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "GuardLogix controllers user manual, 1756-UM020H, 04/2012",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/1756-um020_-en-p.pdf"
         }
       ],
       "models": [
@@ -5584,8 +5682,8 @@
             }
           },
           "note": {
-            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5634,8 +5732,8 @@
             }
           },
           "note": {
-            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. 34,55 mm genişlik ve 145,2 mm yükseklik 1756-L83EPXT için bir distribütörde okundu; bu tip için aynı olduğu varsayılır. Derinlik tahmindir.",
+            "en": "The order code is left empty because it was not read in a source. 34.55 mm width and 145.2 mm height were read at a distributor for the 1756-L83EPXT; assumed to be the same here. The depth is an estimate."
           }
         },
         {
@@ -5802,6 +5900,14 @@
         {
           "title": "Logix Designer SDK Getting Results Guide",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/ldsdk-gr001_-en-p.pdf"
+        },
+        {
+          "title": "Compact GuardLogix 5370 user manual, 1769-UM022C, 06/2018 (copy)",
+          "url": "https://docs.rs-online.com/76db/A700000009500025.pdf"
+        },
+        {
+          "title": "Compact GuardLogix 5380 SIL 2 installation instructions, 5069-IN014F, 12/2022 (copy)",
+          "url": "https://www.nhp.com.au/public/assets/pim/Original/10044/Allen-Bradley-GuardLogix-5380-SIL2-Controllers-Installation-Manual.pdf"
         }
       ],
       "models": [
@@ -5849,13 +5955,17 @@
                 "NS",
                 "LINK 1",
                 "LINK 2",
-                "SD"
+                "SD",
+                "SFTY RUN",
+                "SFTY TASK",
+                "SFTY LOCK",
+                "SFTY OK"
               ]
             }
           },
           "note": {
-            "tr": "89 mm genişlik L3 güvenlik tipi için okundu; yükseklik ve derinlik standart L3 tipinden alındı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The 89 mm width was read for the L3 safety type; height and depth come from the standard L3 type. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "89 mm genişlik L3 güvenlik tipi için okundu; yükseklik ve derinlik standart L3 tipinden alındı.",
+            "en": "The 89 mm width was read for the L3 safety type; height and depth come from the standard L3 type."
           }
         },
         {
@@ -5897,19 +6007,19 @@
               "text": "L320ERS2",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır.",
+            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type."
           }
         },
         {
@@ -5951,19 +6061,19 @@
               "text": "L330ERS2",
               "leds": [
                 "RUN",
-                "FORCE",
-                "SD",
                 "OK",
                 "NET A1",
-                "LINK A1",
                 "NET A2",
+                "FORCE",
+                "SD",
+                "LINK A1",
                 "LINK A2"
               ]
             }
           },
           "note": {
-            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ölçü standart CompactLogix 5380 tablosundan alındı; güvenlik tipi için aynı olduğu varsayılır.",
+            "en": "The size comes from the standard CompactLogix 5380 table; assumed to be the same for the safety type."
           }
         }
       ]
@@ -6099,6 +6209,10 @@
         {
           "title": "PanelView 1400 data sheet",
           "url": "https://www.artisantg.com/info/rab_panelview_1400_datasheet.pdf"
+        },
+        {
+          "title": "PanelView Standard user manual, 2711-UM014G, 09/2008 (copy)",
+          "url": "https://www.artisantg.com/info/AB_PV_Standard_Manual.pdf"
         }
       ],
       "models": [
@@ -6114,7 +6228,13 @@
           "screen": {
             "inches": 3
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            }
+          ],
           "drawing": {
             "template": "rockwell-panelview-standard",
             "params": {
@@ -6123,8 +6243,8 @@
             }
           },
           "note": {
-            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Bir kaynak 5,2 x 4,4 inç verir, başka bir kaynak farklı ölçü yazar. Ekran boyu ürün adından alındı.",
-            "en": "The communication port depends on the order code, so the port list is empty. One source gives 5.2 x 4.4 inches, another gives a different size. The screen size is taken from the product name."
+            "tr": "Tek haberleşme portu sağ yandaki yuvarlak 8 uçlu RS-232 soketidir. Bir kaynak 5,2 x 4,4 inç verir, başka bir kaynak farklı ölçü yazar. Ekran boyu ürün adından alındı.",
+            "en": "Its only communication port is the round 8-pin RS-232 socket on the right side. One source gives 5.2 x 4.4 inches, another gives a different size. The screen size is taken from the product name."
           }
         },
         {
@@ -6185,10 +6305,10 @@
           "id": "rockwell.panelview-standard.1000-keypad",
           "name": "PanelView 1000 Keypad",
           "size": {
-            "width": 420,
-            "height": 280,
-            "depth": 110,
-            "confirmed": false
+            "width": 423,
+            "height": 282,
+            "depth": 112,
+            "confirmed": true
           },
           "screen": {
             "inches": 10.4
@@ -6202,18 +6322,18 @@
             }
           },
           "note": {
-            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur.",
+            "en": "The communication port depends on the order code, so the port list is empty."
           }
         },
         {
           "id": "rockwell.panelview-standard.1000-touch",
           "name": "PanelView 1000 Touch",
           "size": {
-            "width": 330,
-            "height": 280,
-            "depth": 110,
-            "confirmed": false
+            "width": 370,
+            "height": 282,
+            "depth": 112,
+            "confirmed": true
           },
           "screen": {
             "inches": 10.4
@@ -6226,18 +6346,18 @@
             }
           },
           "note": {
-            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur.",
+            "en": "The communication port depends on the order code, so the port list is empty."
           }
         },
         {
           "id": "rockwell.panelview-standard.1400-keypad",
           "name": "PanelView 1400 Keypad",
           "size": {
-            "width": 480,
-            "height": 400,
-            "depth": 380,
-            "confirmed": false
+            "width": 483,
+            "height": 355,
+            "depth": 394,
+            "confirmed": true
           },
           "screen": {
             "inches": 14
@@ -6251,8 +6371,8 @@
             }
           },
           "note": {
-            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The communication port depends on the order code, so the port list is empty. The size is an estimate, not read in a document."
+            "tr": "Haberleşme portu sipariş koduna bağlıdır, bu yüzden port listesi boştur.",
+            "en": "The communication port depends on the order code, so the port list is empty."
           }
         }
       ]
@@ -6471,6 +6591,21 @@
               "kind": "rs232",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "supply": "18-32 V DC",
@@ -6484,8 +6619,8 @@
             }
           },
           "note": {
-            "tr": "USB aygıt portu kullanıcı için değildir. Montaj derinliği 39 mm. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The USB device port is not meant for the user. Mounted depth 39 mm. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "USB aygıt portu kullanıcı için değildir. Montaj derinliği 39 mm.",
+            "en": "The USB device port is not meant for the user. Mounted depth 39 mm."
           }
         },
         {
@@ -6513,6 +6648,21 @@
               "kind": "rs232",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "supply": "18-32 V DC",
@@ -6526,8 +6676,8 @@
             }
           },
           "note": {
-            "tr": "USB aygıt portu kullanıcı için değildir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The USB device port is not meant for the user. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "USB aygıt portu kullanıcı için değildir.",
+            "en": "The USB device port is not meant for the user."
           }
         },
         {
@@ -6555,6 +6705,21 @@
               "kind": "rs232",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1,
+              "label": ""
             }
           ],
           "supply": "18-32 V DC",
@@ -6568,8 +6733,8 @@
             }
           },
           "note": {
-            "tr": "USB aygıt portu kullanıcı için değildir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The USB device port is not meant for the user. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "USB aygıt portu kullanıcı için değildir.",
+            "en": "The USB device port is not meant for the user."
           }
         }
       ]
@@ -6798,6 +6963,10 @@
         {
           "title": "Servo Dynamics, security practices for PanelView Plus 6 and 7",
           "url": "https://servodynamics.com.vn/security-best-practices-for-panelview-plus-6-panelview-plus-7-terminals/"
+        },
+        {
+          "title": "PanelView Plus 6 user manual, 2711P-UM006A, 11/2010",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2711p-um006_-en-p.pdf"
         }
       ],
       "models": [
@@ -6831,6 +7000,11 @@
               "label": ""
             },
             {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -6843,8 +7017,8 @@
             }
           },
           "note": {
-            "tr": "Yerine 2711P-T7C22D9P önerilir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The suggested replacement is 2711P-T7C22D9P. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Yerine 2711P-T7C22D9P önerilir.",
+            "en": "The suggested replacement is 2711P-T7C22D9P."
           }
         },
         {
@@ -6852,9 +7026,9 @@
           "name": "PanelView Plus 6 700 Keypad",
           "size": {
             "width": 290,
-            "height": 192,
+            "height": 193,
             "depth": 55,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 6.5
@@ -6876,6 +7050,11 @@
               "label": ""
             },
             {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -6887,10 +7066,6 @@
               "keys": "full",
               "function_keys": 10
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -6898,7 +7073,7 @@
           "name": "PanelView Plus 6 1000",
           "order_code": "2711P-T10C4A8",
           "size": {
-            "width": 399,
+            "width": 329,
             "height": 248,
             "depth": 55,
             "confirmed": true
@@ -6923,6 +7098,11 @@
               "label": ""
             },
             {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -6933,10 +7113,6 @@
             "params": {
               "keys": "none"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         }
       ]
@@ -7215,6 +7391,10 @@
         {
           "title": "Rockwell release note 12.104: VNC not supported yet on Series B",
           "url": "https://compatibility.rockwellautomation.com/GeneratedReleaseNote.aspx?v1=61566"
+        },
+        {
+          "title": "PanelView Plus 7 Standard user manual, 2711P-UM007C, 05/2015",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2711p-um007_-en-p.pdf"
         }
       ],
       "models": [
@@ -7242,6 +7422,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7255,8 +7440,8 @@
             }
           },
           "note": {
-            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The order code is left empty because it was not read in a source. The size is an estimate, not read in a document. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Sipariş kodu kaynaktan okunmadığı için boş bırakıldı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The order code is left empty because it was not read in a source. The size is an estimate, not read in a document."
           }
         },
         {
@@ -7286,7 +7471,17 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -7298,10 +7493,6 @@
               "keys": "none",
               "edition": "performance"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7331,7 +7522,17 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -7343,10 +7544,6 @@
               "keys": "none",
               "edition": "performance"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7374,7 +7571,17 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -7388,8 +7595,8 @@
             }
           },
           "note": {
-            "tr": "Ekran WXGA sınıfıdır; piksel sayısı okunmadı. Ölçü paslanmaz çelik tip için okundu; standart tipte yükseklik farklı olabilir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The screen is of the WXGA class; the pixel count was not read. The size was read for the stainless steel type; the height of the standard type may differ. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Ekran WXGA sınıfıdır; piksel sayısı okunmadı. Ölçü paslanmaz çelik tip için okundu; standart tipte yükseklik farklı olabilir.",
+            "en": "The screen is of the WXGA class; the pixel count was not read. The size was read for the stainless steel type; the height of the standard type may differ."
           }
         },
         {
@@ -7417,7 +7624,17 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -7429,10 +7646,6 @@
               "keys": "none",
               "edition": "performance"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7462,7 +7675,17 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -7474,10 +7697,6 @@
               "keys": "none",
               "edition": "performance"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         }
       ]
@@ -7691,7 +7910,7 @@
           "url": "https://www.rockwellautomation.com/en-us/docs/studio-5000-view-designer/10-00/studio-5000-view-designer-help-ditamap/-st5k--view-designer-help/select-an-hmi-device/screen-scaling-overview/panelview-5000-hmi-device-dimensions-and-dpi.html"
         },
         {
-          "title": "Rockwell 2713P-UM001D, PanelView 5310 user manual (March 2019), page 60",
+          "title": "Rockwell 2713P-UM001D, PanelView 5310 user manual (March 2019), pages 12, 60",
           "url": "https://configurator.rockwellautomation.com/api/Doc/2713p-um001_-en-p.pdf"
         },
         {
@@ -7717,6 +7936,10 @@
         {
           "title": "Rockwell 9324-GR001, View Designer guide (search excerpt only)",
           "url": "https://literature.rockwellautomation.com/idc/groups/literature/documents/gr/9324-gr001_-en-p.pdf"
+        },
+        {
+          "title": "PanelView 5510 user manual, 2715P-UM001C, 03/2019",
+          "url": "https://configurator.rockwellautomation.com/api/Doc/2715p-um001_-en-p.pdf"
         }
       ],
       "models": [
@@ -7745,6 +7968,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7756,10 +7984,6 @@
               "keys": "none",
               "series": "5310"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7787,6 +8011,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7800,8 +8029,8 @@
             }
           },
           "note": {
-            "tr": "Yalnızca 237 mm genişlik okundu; yükseklik ve derinlik tahmindir. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Only the 237 mm width was read; height and depth are estimates. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Yalnızca 237 mm genişlik okundu; yükseklik ve derinlik tahmindir.",
+            "en": "Only the 237 mm width was read; height and depth are estimates."
           }
         },
         {
@@ -7829,6 +8058,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7842,8 +8076,8 @@
             }
           },
           "note": {
-            "tr": "Yükseklik ve derinlik okundu; genişlik 5510 10 inç tipinden alındı. Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "Height and depth were read; the width comes from the 10 inch 5510 type. The port list or type is general product knowledge, not confirmed from a source here."
+            "tr": "Yükseklik ve derinlik okundu; genişlik 5510 10 inç tipinden alındı.",
+            "en": "Height and depth were read; the width comes from the 10 inch 5510 type."
           }
         },
         {
@@ -7871,6 +8105,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7882,10 +8121,6 @@
               "keys": "none",
               "series": "5310"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7914,6 +8149,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7925,10 +8165,6 @@
               "keys": "none",
               "series": "5510"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -7957,6 +8193,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -7968,10 +8209,6 @@
               "keys": "none",
               "series": "5510"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         },
         {
@@ -8000,6 +8237,11 @@
               "label": ""
             },
             {
+              "kind": "usb_b",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -8011,10 +8253,6 @@
               "keys": "none",
               "series": "5510"
             }
-          },
-          "note": {
-            "tr": "Port listesi veya türü genel ürün bilgisidir, bu çalışmada kaynaktan doğrulanmadı.",
-            "en": "The port list or type is general product knowledge, not confirmed from a source here."
           }
         }
       ]

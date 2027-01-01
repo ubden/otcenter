@@ -3171,8 +3171,8 @@
             "params": {}
           },
           "note": {
-            "tr": "16 A (AC) veya 10 A (DC), güç ölçer. DC beslemede eksi L1 ucuna, artı N ucuna bağlanır.",
-            "en": "16 A (AC) or 10 A (DC), measures power. With a DC supply minus goes to L1 and plus to N."
+            "tr": "16 A (AC) veya 10 A (DC), güç ölçer. DC beslemede eksi L1 ucuna, artı N ucuna bağlanır. L içeride L1 ile birleşiktir; kılavuzun uç listesi eksiyi L ucunda gösterir.",
+            "en": "16 A (AC) or 10 A (DC), measures power. With a DC supply minus goes to L1 and plus to N. L is joined with L1 inside; the list of terminals in the guide marks L as minus."
           }
         },
         {
@@ -3602,7 +3602,12 @@
             "px_width": 720,
             "px_height": 720
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            }
+          ],
           "digital_inputs": 1,
           "digital_outputs": 1,
           "supply": "100-240 V AC",
@@ -3660,7 +3665,12 @@
             "px_width": 1440,
             "px_height": 720
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "usb_c",
+              "count": 1
+            }
+          ],
           "digital_inputs": 1,
           "digital_outputs": 1,
           "supply": "100-240 V AC",

@@ -128,6 +128,26 @@
         {
           "title": "Schneider eShop SR2A101BD",
           "url": "https://eshop.se.com/eg/compact-smart-relay-zelio-logic-10-i-o-24-v-dc-no-clock-display-sr2a101bd.html"
+        },
+        {
+          "title": "SR2 instruction sheet 1724026",
+          "url": "https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_name=1724026_01A55.pdf"
+        },
+        {
+          "title": "SR3 instruction sheet 1724027",
+          "url": "https://download.se.com/files?p_Doc_Ref=1724027_01A55&p_File_name=1724027_01A55.pdf"
+        },
+        {
+          "title": "SR2A201E data sheet",
+          "url": "https://nonprod.docs.rs-online.com/60f7/0900766b81325854.pdf"
+        },
+        {
+          "title": "SR2A101BD data sheet",
+          "url": "https://docs.rs-online.com/9283/0900766b815f9b01.pdf"
+        },
+        {
+          "title": "Zelio Logic user manual EIO0000002690",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000002690&p_File_name=EIO0000002690.pdf"
         }
       ],
       "models": [
@@ -140,7 +160,7 @@
             "width": 71.2,
             "height": 90,
             "depth": 59.5,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [],
           "digital_inputs": 6,
@@ -155,8 +175,8 @@
             }
           },
           "note": {
-            "tr": "Saatsiz tiptir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Type without a clock. The size is an estimate, not read in a document."
+            "tr": "Saatsiz tiptir.",
+            "en": "Type without a clock."
           }
         },
         {
@@ -168,7 +188,7 @@
             "width": 71.2,
             "height": 90,
             "depth": 59.5,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [],
           "digital_inputs": 8,
@@ -183,8 +203,8 @@
             }
           },
           "note": {
-            "tr": "RS sayfası 71,2 x 107,6 x 59,5 mm yazar. 107,6 mm büyük olasılıkla açılmış vida kulaklarıyla olan boydur; gövde 90 mm alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The RS page gives 71.2 x 107.6 x 59.5 mm. The 107.6 mm is probably the height with the screw lugs pulled out; 90 mm is used for the body. The size is an estimate, not read in a document."
+            "tr": "Vida kulakları açıkken boyu 107,6 mm olur.",
+            "en": "With the screw lugs pulled out it is 107.6 mm high."
           }
         },
         {
@@ -199,6 +219,7 @@
             "confirmed": true
           },
           "ports": [],
+          "supply": "48 V AC",
           "drawing": {
             "template": "schneider-zelio",
             "params": {
@@ -208,8 +229,8 @@
             }
           },
           "note": {
-            "tr": "SR2B201FU ve SR2B201JD gibi 20 G/Ç tipleri de bu gövdeyi temsil eder. Ölçü distribütör sayfasından alındı.",
-            "en": "Also stands for other 20 I/O types such as SR2B201FU and SR2B201JD. The size comes from a distributor page."
+            "tr": "SR2B201FU ve SR2B201JD gibi 20 G/Ç tipleri de bu gövdeyle gösterilir; beslemeleri farklıdır. Ölçü distribütör sayfasından alındı.",
+            "en": "Also stands for other 20 I/O types such as SR2B201FU and SR2B201JD; their supply differs. The size comes from a distributor page."
           }
         },
         {
@@ -415,6 +436,7 @@
           ],
           "digital_inputs": 6,
           "digital_outputs": 4,
+          "supply": "100-240 V AC, 24 V DC",
           "drawing": {
             "template": "schneider-twido",
             "params": {
@@ -446,6 +468,7 @@
           ],
           "digital_inputs": 9,
           "digital_outputs": 7,
+          "supply": "100-240 V AC, 24 V DC",
           "drawing": {
             "template": "schneider-twido",
             "params": {
@@ -474,6 +497,10 @@
               "kind": "rs485",
               "count": 1,
               "label": "PORT 1"
+            },
+            {
+              "kind": "expansion",
+              "count": 1
             }
           ],
           "digital_inputs": 14,
@@ -507,6 +534,10 @@
               "kind": "rs485",
               "count": 1,
               "label": "PORT 1"
+            },
+            {
+              "kind": "expansion",
+              "count": 1
             }
           ],
           "digital_inputs": 24,
@@ -545,6 +576,10 @@
               "kind": "ethernet",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "expansion",
+              "count": 1
             }
           ],
           "digital_inputs": 24,
@@ -635,10 +670,6 @@
               "terminals": "screw",
               "blocks": 2
             }
-          },
-          "note": {
-            "tr": "Klemens sayısı çizimde yaklaşıktır.",
-            "en": "The number of terminals in the drawing is approximate."
           }
         },
         {
@@ -795,6 +826,10 @@
         {
           "title": "Schneider product page TM200CE32R",
           "url": "https://www.se.com/mk/en/product/TM200CE32R/controller-m200-20i-12o-relay-ethernet-220v-ac"
+        },
+        {
+          "title": "M100/M200 Hardware Guide EIO0000002023",
+          "url": "http://5.imimg.com/data5/SELLER/Doc/2025/8/534218939/PV/LG/ZY/127258808/schneider-tm200ce24r.pdf"
         }
       ],
       "models": [
@@ -803,10 +838,10 @@
           "name": "TM200C16R",
           "order_code": "TM200C16R",
           "size": {
-            "width": 90,
+            "width": 110,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -818,6 +853,10 @@
               "kind": "rs485",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
             }
           ],
           "digital_inputs": 9,
@@ -830,8 +869,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Genişlik ve yükseklik donanım kılavuzundan okundu; derinlik, okunan TM200C24R değeridir.",
+            "en": "Width and height were read in the hardware guide; the depth is that read for the TM200C24R."
           }
         },
         {
@@ -854,6 +893,10 @@
               "kind": "rs485",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
             }
           ],
           "digital_inputs": 14,
@@ -866,8 +909,8 @@
             }
           },
           "note": {
-            "tr": "Giriş ve çıkış sayısı aynı gövdeli TM200CE24R tablosundan alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The input and output counts are taken from the TM200CE24R table row. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Genişlik ve yükseklik donanım kılavuzundan okundu; derinlik, okunan TM200C24R değeridir.",
+            "en": "Width and height were read in the hardware guide; the depth is that read for the TM200C24R."
           }
         },
         {
@@ -878,7 +921,7 @@
             "width": 130,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -895,6 +938,10 @@
               "kind": "ethernet",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
             }
           ],
           "digital_inputs": 14,
@@ -907,8 +954,8 @@
             }
           },
           "note": {
-            "tr": "TM200C24R için okunan 130 mm kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the 130 mm read for the TM200C24R. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Genişlik ve yükseklik donanım kılavuzundan okundu; derinlik, okunan TM200C24R değeridir.",
+            "en": "Width and height were read in the hardware guide; the depth is that read for the TM200C24R."
           }
         },
         {
@@ -919,7 +966,7 @@
             "width": 175,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -936,6 +983,10 @@
               "kind": "ethernet",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
             }
           ],
           "digital_inputs": 20,
@@ -948,8 +999,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Genişlik ve yükseklik donanım kılavuzundan okundu; derinlik, okunan TM200C24R değeridir.",
+            "en": "Width and height were read in the hardware guide; the depth is that read for the TM200C24R."
           }
         },
         {
@@ -960,7 +1011,7 @@
             "width": 175,
             "height": 90,
             "depth": 70,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -977,6 +1028,10 @@
               "kind": "ethernet",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "micro_sd",
+              "count": 1
             }
           ],
           "digital_inputs": 24,
@@ -989,8 +1044,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Genişlik ve yükseklik donanım kılavuzundan okundu; derinlik, okunan TM200C24R değeridir.",
+            "en": "Width and height were read in the hardware guide; the depth is that read for the TM200C24R."
           }
         }
       ]
@@ -1161,6 +1216,10 @@
         {
           "title": "TM221CE40T data sheet",
           "url": "https://mouser.com/datasheet/2/357/Modicon_M221_TM221CE40T-1789007.pdf"
+        },
+        {
+          "title": "M221 Hardware Guide EIO0000003313",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003313&p_File_name=M221-Hardware-Guide-EN-EIO0000003313.pdf"
         }
       ],
       "models": [
@@ -1170,8 +1229,8 @@
           "order_code": "TM221C16R",
           "size": {
             "width": 95,
-            "height": 90,
-            "depth": 70,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1186,16 +1245,12 @@
               "label": "SL1"
             },
             {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
-            },
-            {
               "kind": "sd",
               "count": 1,
               "label": "SD"
             }
           ],
+          "supply": "100-240 V AC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1205,8 +1260,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1215,8 +1270,8 @@
           "order_code": "TM221C16T",
           "size": {
             "width": 95,
-            "height": 90,
-            "depth": 70,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1229,11 +1284,6 @@
               "kind": "rs485",
               "count": 1,
               "label": "SL1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
             },
             {
               "kind": "sd",
@@ -1253,8 +1303,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır.",
-            "en": "Its outputs are transistor type; the front is that of the relay type."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1263,9 +1313,9 @@
           "order_code": "TM221CE16R",
           "size": {
             "width": 95,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "height": 103.6,
+            "depth": 75.9,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1301,8 +1351,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü, aynı gövdeli TM221CE16U tipinin belgesinden alındı.",
-            "en": "The size comes from the document of the TM221CE16U, which has the same body."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1311,9 +1361,9 @@
           "order_code": "TM221CE16T",
           "size": {
             "width": 95,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "height": 103.6,
+            "depth": 75.9,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1349,8 +1399,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221CE16U tipinin belgesinden alındı.",
-            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221CE16U, which has the same body."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1359,8 +1409,8 @@
           "order_code": "TM221C24R",
           "size": {
             "width": 110,
-            "height": 90,
-            "depth": 70,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1375,11 +1425,6 @@
               "label": "SL1"
             },
             {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
-            },
-            {
               "kind": "sd",
               "count": 1,
               "label": "SD"
@@ -1387,6 +1432,7 @@
           ],
           "digital_inputs": 14,
           "digital_outputs": 10,
+          "supply": "100-240 V AC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1396,8 +1442,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1406,9 +1452,9 @@
           "order_code": "TM221C24T",
           "size": {
             "width": 110,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "height": 103.6,
+            "depth": 75.9,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1420,11 +1466,6 @@
               "kind": "rs485",
               "count": 1,
               "label": "SL1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
             },
             {
               "kind": "sd",
@@ -1444,8 +1485,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221C24R tipinin belgesinden alındı.",
-            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221C24R, which has the same body."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1454,8 +1495,8 @@
           "order_code": "TM221CE24R",
           "size": {
             "width": 110,
-            "height": 90,
-            "depth": 70,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1480,6 +1521,7 @@
               "label": "SD"
             }
           ],
+          "supply": "100-240 V AC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1489,8 +1531,8 @@
             }
           },
           "note": {
-            "tr": "Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1499,9 +1541,9 @@
           "order_code": "TM221CE24T",
           "size": {
             "width": 110,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "height": 103.6,
+            "depth": 75.9,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1537,8 +1579,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221CE24R tipinin belgesinden alındı.",
-            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221CE24R, which has the same body."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1546,9 +1588,9 @@
           "name": "TM221C40R",
           "order_code": "TM221C40R",
           "size": {
-            "width": 160,
-            "height": 90,
-            "depth": 70,
+            "width": 163,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1561,11 +1603,6 @@
               "kind": "rs485",
               "count": 1,
               "label": "SL1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
             },
             {
               "kind": "sd",
@@ -1583,6 +1620,10 @@
               "io": 40,
               "cartridges": 2
             }
+          },
+          "note": {
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1590,10 +1631,10 @@
           "name": "TM221C40T",
           "order_code": "TM221C40T",
           "size": {
-            "width": 160,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "width": 163,
+            "height": 103.6,
+            "depth": 75.9,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1605,11 +1646,6 @@
               "kind": "rs485",
               "count": 1,
               "label": "SL1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL2"
             },
             {
               "kind": "sd",
@@ -1629,8 +1665,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır. Ölçü, aynı gövdeli TM221C40R tipinin belgesinden alındı.",
-            "en": "Its outputs are transistor type; the front is that of the relay type. The size comes from the document of the TM221C40R, which has the same body."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1638,9 +1674,9 @@
           "name": "TM221CE40R",
           "order_code": "TM221CE40R",
           "size": {
-            "width": 160,
-            "height": 90,
-            "depth": 70,
+            "width": 163,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1665,6 +1701,7 @@
               "label": "SD"
             }
           ],
+          "supply": "100-240 V AC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1674,8 +1711,8 @@
             }
           },
           "note": {
-            "tr": "Bir RS sayfası 95 mm genişlik verir; üretici sayfası 160 mm yazar. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "One RS page gives a width of 95 mm; the vendor page says 160 mm. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1683,9 +1720,9 @@
           "name": "TM221CE40T",
           "order_code": "TM221CE40T",
           "size": {
-            "width": 160,
-            "height": 90,
-            "depth": 70,
+            "width": 163,
+            "height": 103.6,
+            "depth": 75.9,
             "confirmed": true
           },
           "ports": [
@@ -1722,8 +1759,8 @@
             }
           },
           "note": {
-            "tr": "Çıkışları transistördür; ön yüz röleli tiple aynıdır.",
-            "en": "Its outputs are transistor type; the front is that of the relay type."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1732,8 +1769,8 @@
           "order_code": "TM221M16R",
           "size": {
             "width": 70,
-            "height": 90,
-            "depth": 70,
+            "height": 102,
+            "depth": 85,
             "confirmed": true
           },
           "ports": [
@@ -1760,6 +1797,7 @@
           ],
           "digital_inputs": 8,
           "digital_outputs": 8,
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1770,8 +1808,8 @@
             }
           },
           "note": {
-            "tr": "TM221M16RG yaylı klemensli tiptir. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "TM221M16RG is the type with spring terminals. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "TM221M16RG yaylı klemensli tiptir. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "TM221M16RG is the type with spring terminals. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1780,9 +1818,9 @@
           "order_code": "TM221ME16R",
           "size": {
             "width": 70,
-            "height": 90,
-            "depth": 70,
-            "confirmed": false
+            "height": 102,
+            "depth": 85,
+            "confirmed": true
           },
           "ports": [
             {
@@ -1806,6 +1844,7 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1816,8 +1855,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1826,8 +1865,8 @@
           "order_code": "TM221M32TK",
           "size": {
             "width": 70,
-            "height": 90,
-            "depth": 70,
+            "height": 102,
+            "depth": 85,
             "confirmed": true
           },
           "ports": [
@@ -1854,6 +1893,7 @@
           ],
           "digital_inputs": 16,
           "digital_outputs": 16,
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m221",
             "params": {
@@ -1864,8 +1904,8 @@
             }
           },
           "note": {
-            "tr": "Bir distribütör 32 giriş ve 32 çıkış yazar; 16 ve 16 ürün adındaki 32 G/Ç ile uyumludur. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "One distributor lists 32 inputs and 32 outputs; 16 and 16 match the 32 I/O in the product name. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         },
         {
@@ -1874,8 +1914,8 @@
           "order_code": "TM221ME32TK",
           "size": {
             "width": 70,
-            "height": 90,
-            "depth": 70,
+            "height": 102,
+            "depth": 85,
             "confirmed": true
           },
           "ports": [
@@ -1911,8 +1951,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Çıkışları transistördür. Yükseklik, gövdenin altına takılan besleme fişiyledir; gövde 90 mm'dir.",
+            "en": "Its outputs are transistor type. The height includes the supply plug below the body; the body is 90 mm high."
           }
         }
       ]
@@ -2094,9 +2134,9 @@
           "order_code": "TM241C24R",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2131,8 +2171,8 @@
             }
           },
           "note": {
-            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2141,8 +2181,8 @@
           "order_code": "TM241C24T",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
+            "height": 94.5,
+            "depth": 87.5,
             "confirmed": true
           },
           "ports": [
@@ -2178,8 +2218,8 @@
             }
           },
           "note": {
-            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2188,9 +2228,9 @@
           "order_code": "TM241CE24R",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2230,8 +2270,8 @@
             }
           },
           "note": {
-            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2240,9 +2280,9 @@
           "order_code": "TM241CE24T",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2282,8 +2322,8 @@
             }
           },
           "note": {
-            "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2292,9 +2332,9 @@
           "order_code": "TM241CEC24R",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2339,8 +2379,8 @@
             }
           },
           "note": {
-            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2349,9 +2389,9 @@
           "order_code": "TM241CEC24T",
           "size": {
             "width": 150,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2396,8 +2436,8 @@
             }
           },
           "note": {
-            "tr": "24 noktalı TM241C24T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the size read for the 24 point TM241C24T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2406,9 +2446,9 @@
           "order_code": "TM241C40R",
           "size": {
             "width": 190,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2443,8 +2483,8 @@
             }
           },
           "note": {
-            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2453,9 +2493,9 @@
           "order_code": "TM241C40T",
           "size": {
             "width": 190,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2490,8 +2530,8 @@
             }
           },
           "note": {
-            "tr": "Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2500,9 +2540,9 @@
           "order_code": "TM241CE40R",
           "size": {
             "width": 190,
-            "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "height": 94.5,
+            "depth": 87.5,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2542,8 +2582,8 @@
             }
           },
           "note": {
-            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Genişlik donanım kılavuzundaki çizimden okundu; kılavuz ray mandalıyla 94,5 mm yükseklik ve 87,5 mm derinlik verir. Yükseklik ve derinlik ailenin diğer tipleriyle aynı yazıldı.",
-            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The width was read in the drawing of the hardware guide; the guide gives a height of 94.5 mm with the rail clip and a depth of 87.5 mm. Height and depth are written as for the other types of the family."
+            "tr": "Röle çıkışlı tip; 4 hızlı çıkışı transistördür. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "Type with relay outputs; its 4 fast outputs are transistor type. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         },
         {
@@ -2552,8 +2592,8 @@
           "order_code": "TM241CE40T",
           "size": {
             "width": 190,
-            "height": 90,
-            "depth": 95,
+            "height": 94.5,
+            "depth": 87.5,
             "confirmed": true
           },
           "ports": [
@@ -2594,8 +2634,8 @@
             }
           },
           "note": {
-            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "U ile biten tipte yalnızca çıkış türü değişir. SL1 hem RS232 hem RS485 çalışır. Yükseklik ray mandalıyladır; gövde 90 mm'dir. SL1 yuvası üst yüzdedir, önden görünmez.",
+            "en": "The type ending in U differs only in the output type. SL1 works as RS232 and RS485. The height includes the rail clip; the body is 90 mm high. The SL1 socket is on the upper side and cannot be seen from the front."
           }
         }
       ]
@@ -2752,6 +2792,10 @@
         {
           "title": "M251 Programming Guide EIO0000003089",
           "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003089&p_enDocType=User+guide"
+        },
+        {
+          "title": "M251 Hardware Guide EIO0000003101",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003101&p_File_name=M251-Hardware-Guide-EN-EIO0000003101.pdf"
         }
       ],
       "models": [
@@ -2762,7 +2806,7 @@
           "size": {
             "width": 54,
             "height": 90,
-            "depth": 95,
+            "depth": 90,
             "confirmed": true
           },
           "ports": [
@@ -2792,6 +2836,7 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m251",
             "params": {
@@ -2799,8 +2844,8 @@
             }
           },
           "note": {
-            "tr": "Aynı RS sayfasındaki derinlik değerleri birbirini tutmaz; 95 mm tablodan alındı. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The depth values on the same RS page disagree; 95 mm is from the table. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Besleme fişi gövdenin altındadır ve ölçüye girmez.",
+            "en": "The supply plug is on the underside and is not part of the size."
           }
         },
         {
@@ -2810,8 +2855,8 @@
           "size": {
             "width": 54,
             "height": 90,
-            "depth": 95,
-            "confirmed": false
+            "depth": 90,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2840,6 +2885,7 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m251",
             "params": {
@@ -2847,8 +2893,8 @@
             }
           },
           "note": {
-            "tr": "CANopen konnektörü 9 uçlu D-sub'dır. TM251MESE ölçüsü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The CANopen connector is a 9-pin D-sub. Uses the TM251MESE size. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "CANopen konnektörü 9 uçlu D-sub'dır. Besleme fişi gövdenin altındadır ve ölçüye girmez.",
+            "en": "The CANopen connector is a 9-pin D-sub. The supply plug is on the underside and is not part of the size."
           }
         }
       ]
@@ -3008,6 +3054,10 @@
         {
           "title": "M262 Programming Guide EIO0000003651",
           "url": "https://daxautomacao.com.br/wp-content/uploads/2020/09/M262-Guia-de-Programacao_compressed.pdf"
+        },
+        {
+          "title": "M262 Hardware Guide EIO0000003659",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003659&p_File_name=M262-Hardware-Guide-EN-EIO0000003659.pdf"
         }
       ],
       "models": [
@@ -3018,56 +3068,7 @@
           "size": {
             "width": 125,
             "height": 100,
-            "depth": 90,
-            "confirmed": false
-          },
-          "ports": [
-            {
-              "kind": "usb_mini",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "ethernet",
-              "count": 1,
-              "label": "Ethernet 1"
-            },
-            {
-              "kind": "ethernet",
-              "count": 2,
-              "label": "Ethernet 2"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "SL"
-            },
-            {
-              "kind": "sd",
-              "count": 1,
-              "label": "SD"
-            }
-          ],
-          "drawing": {
-            "template": "schneider-m262",
-            "params": {
-              "io": 8,
-              "motion": false
-            }
-          },
-          "note": {
-            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
-          }
-        },
-        {
-          "id": "schneider.m262.tm262l20mese8t",
-          "name": "TM262L20MESE8T",
-          "order_code": "TM262L20MESE8T",
-          "size": {
-            "width": 125,
-            "height": 100,
-            "depth": 90,
+            "depth": 84.3,
             "confirmed": true
           },
           "ports": [
@@ -3097,16 +3098,59 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m262",
             "params": {
               "io": 8,
               "motion": false
             }
+          }
+        },
+        {
+          "id": "schneider.m262.tm262l20mese8t",
+          "name": "TM262L20MESE8T",
+          "order_code": "TM262L20MESE8T",
+          "size": {
+            "width": 125,
+            "height": 100,
+            "depth": 84.3,
+            "confirmed": true
           },
-          "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+          "ports": [
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet 1"
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "Ethernet 2"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "SL"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-m262",
+            "params": {
+              "io": 8,
+              "motion": false
+            }
           }
         },
         {
@@ -3116,8 +3160,8 @@
           "size": {
             "width": 125,
             "height": 100,
-            "depth": 90,
-            "confirmed": false
+            "depth": 84.3,
+            "confirmed": true
           },
           "ports": [
             {
@@ -3146,16 +3190,13 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m262",
             "params": {
               "io": 8,
               "motion": true
             }
-          },
-          "note": {
-            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
           }
         },
         {
@@ -3165,8 +3206,8 @@
           "size": {
             "width": 125,
             "height": 100,
-            "depth": 90,
-            "confirmed": false
+            "depth": 84.3,
+            "confirmed": true
           },
           "ports": [
             {
@@ -3195,16 +3236,13 @@
               "label": "SD"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-m262",
             "params": {
               "io": 8,
               "motion": true
             }
-          },
-          "note": {
-            "tr": "TM262L20MESE8T için okunan ölçü kullanıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Uses the size read for the TM262L20MESE8T. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
           }
         }
       ]
@@ -4938,6 +4976,14 @@
         {
           "title": "Schneider FAQ: single and double width processors",
           "url": "https://www.se.com/uk/en/faqs/FA266827"
+        },
+        {
+          "title": "Premium and Atrium Processors, Racks and Power Supply Modules 35010524",
+          "url": "https://download.se.com/files?p_Doc_Ref=35010524K01000&p_File_name=35010524.pdf"
+        },
+        {
+          "title": "Premium PLCs with PL7, TSX 57/PCX 57 Processors 35011052",
+          "url": "https://download.se.com/files?p_Doc_Ref=35011052K01000&p_File_name=35011052.pdf"
         }
       ],
       "models": [
@@ -4954,12 +5000,13 @@
           "drawing": {
             "template": "schneider-premium",
             "params": {
-              "format": "single"
+              "format": "single",
+              "fipio": true
             }
           },
           "note": {
-            "tr": "PL7 işlemcisi, tek genişlik. Terminal portu 8 uçlu mini-DIN olarak çizilir, tahmindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "PL7 processor, single width. The terminal port is drawn as an 8-pin mini-DIN, a guess. The size is an estimate, not read in a document."
+            "tr": "PL7 işlemcisi, tek genişlik. Yerleşik Fipio bağlantısı vardır. Ölçü tahmindir, belgeden okunmadı. TER ve AUX yuvaları RS-485 çalışır.",
+            "en": "PL7 processor, single width. It has a built-in Fipio connector. The size is an estimate, not read in a document. The TER and AUX sockets work as RS-485."
           }
         },
         {
@@ -4979,8 +5026,8 @@
             }
           },
           "note": {
-            "tr": "PL7 işlemcisi, çift genişlik. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "PL7 processor, double width. The size is an estimate, not read in a document."
+            "tr": "PL7 işlemcisi, çift genişlik. Ölçü tahmindir, belgeden okunmadı. TER ve AUX yuvaları RS-485 çalışır.",
+            "en": "PL7 processor, double width. The size is an estimate, not read in a document. The TER and AUX sockets work as RS-485."
           }
         },
         {
@@ -5000,8 +5047,8 @@
             }
           },
           "note": {
-            "tr": "Unity işlemcisi. Çift genişlikli olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Unity processor. Its double width is a guess. The size is an estimate, not read in a document."
+            "tr": "Unity işlemcisi. Ölçü tahmindir, belgeden okunmadı. TER ve AUX yuvaları RS-485 çalışır.",
+            "en": "Unity processor. The size is an estimate, not read in a document. The TER and AUX sockets work as RS-485."
           }
         },
         {
@@ -5023,13 +5070,12 @@
           "drawing": {
             "template": "schneider-premium",
             "params": {
-              "format": "double",
-              "fipio": true
+              "format": "double"
             }
           },
           "note": {
-            "tr": "Unity işlemcisi, Ethernet ve Fipio içerir. Çift genişlikli olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Unity processor with Ethernet and Fipio. Its double width is a guess. The size is an estimate, not read in a document."
+            "tr": "Unity işlemcisi, Ethernet içerir; Fipio portu yoktur. Ölçü tahmindir, belgeden okunmadı. TER ve AUX yuvaları RS-485 çalışır.",
+            "en": "Unity processor with Ethernet; it has no Fipio port. The size is an estimate, not read in a document. The TER and AUX sockets work as RS-485."
           }
         }
       ]
@@ -5159,6 +5205,10 @@
         {
           "title": "Quantum selection guide",
           "url": "https://www.mroelectric.com/static/app/product/pdfs/TSXMFPP128K.pdf"
+        },
+        {
+          "title": "Quantum Hardware Reference Manual 35010529",
+          "url": "https://download.se.com/files?p_Doc_Ref=35010529K01000&p_File_name=35010529_K01_000_19.pdf"
         }
       ],
       "models": [
@@ -5186,8 +5236,8 @@
             }
           },
           "note": {
-            "tr": "Üretici bu ölçüyü tek yuvalı Quantum modülleri için verir; belirli bir CPU için okunmadı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The vendor gives this size for single-slot Quantum modules; it was not read for a specific CPU. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Üretici bu ölçüyü tek yuvalı Quantum modülleri için verir; belirli bir CPU için okunmadı. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The vendor gives this size for single-slot Quantum modules; it was not read for a specific CPU. The size is an estimate, not read in a document."
           }
         },
         {
@@ -5225,8 +5275,8 @@
             }
           },
           "note": {
-            "tr": "Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The width is twice the single slot width that was read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Modbus portu RS-232 veya RS-485 çalışır. Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The Modbus port works as RS-232 or RS-485. The width is twice the single slot width that was read. The size is an estimate, not read in a document."
           }
         },
         {
@@ -5264,8 +5314,8 @@
             }
           },
           "note": {
-            "tr": "Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The width is twice the single slot width that was read. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Modbus portu RS-232 veya RS-485 çalışır. Genişlik, okunan tek yuva ölçüsünün iki katıdır. Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The Modbus port works as RS-232 or RS-485. The width is twice the single slot width that was read. The size is an estimate, not read in a document."
           }
         }
       ]
@@ -5472,6 +5522,10 @@
         {
           "title": "Schneider FA301376, Web Gate and HTTPS, list of panels",
           "url": "https://www.se.com/us/en/faqs/FA301376/"
+        },
+        {
+          "title": "Magelis XBT GT, XBT GK, XBT GH Hardware Guide 35010372",
+          "url": "https://download.se.com/files?p_Doc_Ref=35010372K01000&p_File_name=35010372.pdf"
         }
       ],
       "models": [
@@ -5482,7 +5536,8 @@
           "size": {
             "width": 167.5,
             "height": 135,
-            "confirmed": false
+            "depth": 59.5,
+            "confirmed": true
           },
           "screen": {
             "inches": 5.7,
@@ -5509,8 +5564,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "cf",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-magelis-xbt",
             "params": {
@@ -5518,8 +5578,8 @@
             }
           },
           "note": {
-            "tr": "Okunan pano kesiti 156 x 123,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The panel cut-out read is 156 x 123.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Okunan pano kesiti 156 x 123,5 mm'dir.",
+            "en": "The panel cut-out read is 156 x 123.5 mm."
           }
         },
         {
@@ -5557,8 +5617,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "cf",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-magelis-xbt",
             "params": {
@@ -5566,8 +5631,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
           }
         },
         {
@@ -5577,7 +5642,8 @@
           "size": {
             "width": 395,
             "height": 294,
-            "confirmed": false
+            "depth": 60,
+            "confirmed": true
           },
           "screen": {
             "inches": 15,
@@ -5604,6 +5670,14 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "cf",
+              "count": 1
+            },
+            {
+              "kind": "audio",
+              "count": 1
             }
           ],
           "supply": "24 V DC",
@@ -5614,8 +5688,8 @@
             }
           },
           "note": {
-            "tr": "Okunan pano kesiti 383,5 x 282,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The panel cut-out read is 383.5 x 282.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Okunan pano kesiti 383,5 x 282,5 mm'dir. Ses yuvası mikrofon girişidir; ayrıca bir kamera girişi vardır.",
+            "en": "The panel cut-out read is 383.5 x 282.5 mm. The audio socket is a microphone input; there is a camera input too."
           }
         },
         {
@@ -5623,9 +5697,10 @@
           "name": "XBT GK2330",
           "order_code": "XBTGK2330",
           "size": {
-            "width": 220,
+            "width": 220.3,
             "height": 265,
-            "confirmed": false
+            "depth": 60.3,
+            "confirmed": true
           },
           "screen": {
             "inches": 5.7
@@ -5650,17 +5725,18 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-magelis-xbt",
             "params": {
               "keys": "keypad"
             }
-          },
-          "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
           }
         }
       ]
@@ -5880,6 +5956,10 @@
         {
           "title": "Schneider FA301376, Web Gate and HTTPS, list of panels",
           "url": "https://www.se.com/us/en/faqs/FA301376/"
+        },
+        {
+          "title": "HMI GTO user manual EIO0000001133",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000001133&p_File_name=EIO0000001133.pdf"
         }
       ],
       "models": [
@@ -5918,13 +5998,9 @@
               "kind": "rs232",
               "count": 1,
               "label": "COM1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "COM2"
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -5932,8 +6008,8 @@
             }
           },
           "note": {
-            "tr": "Tuş sayısının bu tipe ait olduğu tahmindir. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "That the key count belongs to this type is a guess. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "COM1, RS-232C veya RS-485 çalışır.",
+            "en": "COM1 works as RS-232C or RS-485."
           }
         },
         {
@@ -5976,8 +6052,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -5985,8 +6066,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
           }
         },
         {
@@ -5997,10 +6078,12 @@
             "width": 218,
             "height": 173,
             "depth": 60,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
-            "inches": 7
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
           },
           "ports": [
             {
@@ -6027,8 +6110,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -6036,8 +6124,8 @@
             }
           },
           "note": {
-            "tr": "Üretici sayfası bu ölçüyü 204,5 x 159,5 mm pano kesitiyle birlikte verir; modele bağlanması çıkarımdır. Tuş sayısının bu tipe ait olduğu tahmindir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The vendor page gives this size with a 204.5 x 159.5 mm cut-out; linking it to this model is an inference. That the key count belongs to this type is a guess. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "HMIGTO3510 tipidir; pano kesiti 204,5 x 159,5 mm'dir.",
+            "en": "This is the HMIGTO3510; its panel cut-out is 204.5 x 159.5 mm."
           }
         },
         {
@@ -6048,7 +6136,7 @@
             "width": 218,
             "height": 173,
             "depth": 60,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 7.5,
@@ -6080,8 +6168,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -6089,8 +6182,8 @@
             }
           },
           "note": {
-            "tr": "Üretici sayfası bu ölçüyü 204,5 x 159,5 mm pano kesitiyle birlikte verir; modele bağlanması çıkarımdır. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The vendor page gives this size with a 204.5 x 159.5 mm cut-out; linking it to this model is an inference. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Pano kesiti 204,5 x 159,5 mm'dir.",
+            "en": "The panel cut-out is 204.5 x 159.5 mm."
           }
         },
         {
@@ -6133,8 +6226,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -6142,8 +6240,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
           }
         },
         {
@@ -6153,7 +6251,8 @@
           "size": {
             "width": 315,
             "height": 241,
-            "confirmed": false
+            "depth": 56,
+            "confirmed": true
           },
           "screen": {
             "inches": 12.1,
@@ -6185,8 +6284,13 @@
               "kind": "rs485",
               "count": 1,
               "label": "COM2"
+            },
+            {
+              "kind": "sd",
+              "count": 1
             }
           ],
+          "supply": "24 V DC",
           "drawing": {
             "template": "schneider-harmony-gto",
             "params": {
@@ -6194,8 +6298,8 @@
             }
           },
           "note": {
-            "tr": "Okunan pano kesiti 301,5 x 227,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The panel cut-out read is 301.5 x 227.5 mm. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Okunan pano kesiti 301,5 x 227,5 mm'dir.",
+            "en": "The panel cut-out read is 301.5 x 227.5 mm."
           }
         }
       ]
@@ -6438,6 +6542,10 @@
         {
           "title": "Schneider FA367972, operating systems of the Open Box modules",
           "url": "https://www.se.com/us/en/faqs/FA367972/"
+        },
+        {
+          "title": "Harmony GTU user manual EIO0000001735",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000001735&p_File_name=EIO0000001735.pdf"
         }
       ],
       "models": [
@@ -6448,7 +6556,8 @@
           "size": {
             "width": 203.6,
             "height": 148.6,
-            "confirmed": false
+            "depth": 36,
+            "confirmed": true
           },
           "screen": {
             "inches": 7,
@@ -6456,6 +6565,7 @@
             "px_height": 480
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtu",
             "params": {
@@ -6463,8 +6573,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü, 7 inçlik GTUX ekranından tahmin edildi. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is estimated from the 7 inch GTUX display. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box."
           }
         },
         {
@@ -6472,9 +6582,10 @@
           "name": "HMIDT551",
           "order_code": "HMIDT551",
           "size": {
-            "width": 270,
-            "height": 200,
-            "confirmed": false
+            "width": 268.5,
+            "height": 198.5,
+            "depth": 67,
+            "confirmed": true
           },
           "screen": {
             "inches": 10.1,
@@ -6482,6 +6593,7 @@
             "px_height": 800
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtu",
             "params": {
@@ -6489,8 +6601,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box."
           }
         },
         {
@@ -6500,7 +6612,8 @@
           "size": {
             "width": 308.5,
             "height": 230.5,
-            "confirmed": false
+            "depth": 67,
+            "confirmed": true
           },
           "screen": {
             "inches": 12.1,
@@ -6508,6 +6621,7 @@
             "px_height": 800
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtu",
             "params": {
@@ -6515,8 +6629,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü, aynı boydaki P6 ekranından tahmin edildi. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is estimated from the P6 display of the same screen size. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box."
           }
         },
         {
@@ -6534,7 +6648,17 @@
             "px_width": 1024,
             "px_height": 768
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1
+            }
+          ],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtu",
             "params": {
@@ -6542,8 +6666,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü distribütör sayfasından alındı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size comes from a distributor page."
+            "tr": "Ön yüzdeki kapağın arkasında USB-A ve mini-B yuvası vardır. Öteki portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir.",
+            "en": "There is a USB-A and a mini-B socket behind the cover on the front. The other ports are on the box module fitted behind the display and depend on the box."
           }
         },
         {
@@ -6551,16 +6675,27 @@
           "name": "HMIDT752",
           "order_code": "HMIDT752",
           "size": {
-            "width": 410,
-            "height": 291,
-            "confirmed": false
+            "width": 414,
+            "height": 295,
+            "depth": 69,
+            "confirmed": true
           },
           "screen": {
             "inches": 15.6,
             "px_width": 1366,
             "px_height": 768
           },
-          "ports": [],
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1
+            }
+          ],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtu",
             "params": {
@@ -6568,8 +6703,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 396 x 277 mm'dir. Kaynak ekranı 15 inç geniş diye adlandırır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 396 x 277 mm. The source calls the screen 15 inch wide. The size is an estimate, not read in a document."
+            "tr": "Ön yüzdeki kapağın arkasında USB-A ve mini-B yuvası vardır. Öteki portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 396 x 277 mm'dir. Kaynak ekranı 15 inç geniş diye adlandırır.",
+            "en": "There is a USB-A and a mini-B socket behind the cover on the front. The other ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 396 x 277 mm. The source calls the screen 15 inch wide."
           }
         }
       ]
@@ -6789,6 +6924,10 @@
         {
           "title": "Schneider FA301376, Web Gate and HTTPS",
           "url": "https://www.se.com/us/en/faqs/FA301376/"
+        },
+        {
+          "title": "Harmony GTUX user manual EIO0000003565",
+          "url": "https://download.se.com/files?p_Doc_Ref=EIO0000003565&p_File_name=EIO0000003565.pdf"
         }
       ],
       "models": [
@@ -6808,6 +6947,7 @@
             "px_height": 480
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtux",
             "params": {}
@@ -6833,6 +6973,7 @@
             "px_height": 800
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtux",
             "params": {}
@@ -6849,19 +6990,23 @@
           "size": {
             "width": 408,
             "height": 264,
-            "confirmed": false
+            "depth": 68,
+            "confirmed": true
           },
           "screen": {
-            "inches": 15.6
+            "inches": 15.6,
+            "px_width": 1366,
+            "px_height": 768
           },
           "ports": [],
+          "supply": "12-24 V DC",
           "drawing": {
             "template": "schneider-harmony-gtux",
             "params": {}
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. 394 x 250 mm pano kesitinin bu tipe ait olduğu çıkarımdır. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. That the 394 x 250 mm cut-out belongs to this type is an inference. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Pano kesiti 394 x 250 mm'dir.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out is 394 x 250 mm."
           }
         }
       ]
@@ -7130,7 +7275,7 @@
               "label": ""
             },
             {
-              "kind": "usb_mini",
+              "kind": "usb_micro",
               "count": 1,
               "label": ""
             },
@@ -7151,8 +7296,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı. COM1, RS-232C veya RS-485 çalışır.",
+            "en": "The size comes from a distributor page. COM1 works as RS-232C or RS-485."
           }
         },
         {
@@ -7177,56 +7322,7 @@
               "label": ""
             },
             {
-              "kind": "usb_mini",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "ethernet",
-              "count": 2,
-              "label": ""
-            },
-            {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "COM2"
-            }
-          ],
-          "drawing": {
-            "template": "schneider-harmony-st6",
-            "params": {}
-          },
-          "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
-          }
-        },
-        {
-          "id": "schneider.harmony-st6.hmist6500",
-          "name": "HMIST6500",
-          "order_code": "HMIST6500",
-          "size": {
-            "width": 273,
-            "height": 203,
-            "depth": 47,
-            "confirmed": true
-          },
-          "screen": {
-            "inches": 10.1
-          },
-          "ports": [
-            {
-              "kind": "usb_a",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "usb_mini",
+              "kind": "usb_micro",
               "count": 1,
               "label": ""
             },
@@ -7252,8 +7348,60 @@
             "params": {}
           },
           "note": {
-            "tr": "Başka bir RS sayfası 188 x 131 x 45 mm yazar; 10 inç ekrana uymadığı için kullanılmadı. Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "Another RS page gives 188 x 131 x 45 mm; it does not fit a 10 inch screen and was not used. The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
+          }
+        },
+        {
+          "id": "schneider.harmony-st6.hmist6500",
+          "name": "HMIST6500",
+          "order_code": "HMIST6500",
+          "size": {
+            "width": 273,
+            "height": 203,
+            "depth": 47,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 10.1,
+            "px_width": 1024,
+            "px_height": 600
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM2"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-st6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Başka bir RS sayfası 188 x 131 x 45 mm yazar; 10 inç ekrana uymadığı için kullanılmadı. Ölçü distribütör sayfasından alındı.",
+            "en": "Another RS page gives 188 x 131 x 45 mm; it does not fit a 10 inch screen and was not used. The size comes from a distributor page."
           }
         },
         {
@@ -7278,7 +7426,7 @@
               "label": ""
             },
             {
-              "kind": "usb_mini",
+              "kind": "usb_micro",
               "count": 1,
               "label": ""
             },
@@ -7304,8 +7452,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
           }
         },
         {
@@ -7330,7 +7478,7 @@
               "label": ""
             },
             {
-              "kind": "usb_mini",
+              "kind": "usb_micro",
               "count": 1,
               "label": ""
             },
@@ -7356,8 +7504,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "Ölçü distribütör sayfasından alındı.",
+            "en": "The size comes from a distributor page."
           }
         }
       ]
@@ -7593,56 +7741,15 @@
           "name": "HMISTM6200",
           "order_code": "HMISTM6200",
           "size": {
-            "width": 132,
-            "height": 106,
-            "confirmed": false
-          },
-          "screen": {
-            "inches": 4.3
-          },
-          "ports": [
-            {
-              "kind": "usb_a",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "usb_mini",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "ethernet",
-              "count": 1,
-              "label": ""
-            },
-            {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            }
-          ],
-          "drawing": {
-            "template": "schneider-harmony-stm6",
-            "params": {}
-          },
-          "note": {
-            "tr": "Ekran boyu ST6 adlandırmasından çıkarıldı. Ölçü tahmindir, belgeden okunmadı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The screen size is inferred from the ST6 naming. The size is an estimate, not read in a document. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
-          }
-        },
-        {
-          "id": "schneider.harmony-stm6.hmistm6400",
-          "name": "HMISTM6400",
-          "order_code": "HMISTM6400",
-          "size": {
-            "width": 201.2,
-            "height": 137.2,
-            "depth": 57.7,
+            "width": 140.4,
+            "height": 101.1,
+            "depth": 53.95,
             "confirmed": true
           },
           "screen": {
-            "inches": 7
+            "inches": 4.3,
+            "px_width": 480,
+            "px_height": 272
           },
           "ports": [
             {
@@ -7651,7 +7758,7 @@
               "label": ""
             },
             {
-              "kind": "usb_mini",
+              "kind": "usb_micro",
               "count": 1,
               "label": ""
             },
@@ -7672,8 +7779,55 @@
             "params": {}
           },
           "note": {
-            "tr": "Ölçü distribütör sayfasından alındı. Port listesi, türü veya sayısı kısmen genel ürün bilgisidir; kaynaktan tam doğrulanmadı.",
-            "en": "The size comes from a distributor page. The port list, type or count is partly general product knowledge, not fully confirmed from a source."
+            "tr": "COM1, RS-232C veya RS-485 çalışır. Genişlik ve yükseklik ekran modülünündür; derinlik arkasındaki modülle birliktedir.",
+            "en": "COM1 works as RS-232C or RS-485. Width and height are those of the display module; the depth includes the module behind it."
+          }
+        },
+        {
+          "id": "schneider.harmony-stm6.hmistm6400",
+          "name": "HMISTM6400",
+          "order_code": "HMISTM6400",
+          "size": {
+            "width": 201.2,
+            "height": 137.2,
+            "depth": 57.7,
+            "confirmed": true
+          },
+          "screen": {
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
+          },
+          "ports": [
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": ""
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1"
+            }
+          ],
+          "supply": "24 V DC",
+          "drawing": {
+            "template": "schneider-harmony-stm6",
+            "params": {}
+          },
+          "note": {
+            "tr": "Ölçü distribütör sayfasından alındı. COM1, RS-232C veya RS-485 çalışır.",
+            "en": "The size comes from a distributor page. COM1 works as RS-232C or RS-485."
           }
         }
       ]
@@ -7902,6 +8056,10 @@
         {
           "title": "TightVNC for Windows, installation and getting started",
           "url": "https://www.tightvnc.com/doc/win/TightVNC_for_Windows-Installation_and_Getting_Started.pdf"
+        },
+        {
+          "title": "HMIDM6700WC data sheet",
+          "url": "https://docs.rs-online.com/9c0e/A700000015449917.pdf"
         }
       ],
       "models": [
@@ -7922,6 +8080,7 @@
             "px_height": 800
           },
           "ports": [],
+          "supply": "12 V DC",
           "drawing": {
             "template": "schneider-harmony-p6",
             "params": {
@@ -7929,8 +8088,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü distribütör sayfasından alındı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size comes from a distributor page."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü distribütör sayfasından alındı. Beslemesini bu kutudan alır.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size comes from a distributor page. It gets its supply from this box."
           }
         },
         {
@@ -7939,9 +8098,9 @@
           "name_en": "P6 15\" Wide",
           "order_code": "HMIDM6700WCCTO",
           "size": {
-            "width": 414,
-            "height": 295,
-            "confirmed": false
+            "width": 408,
+            "height": 264,
+            "confirmed": true
           },
           "screen": {
             "inches": 15.6,
@@ -7949,6 +8108,7 @@
             "px_height": 768
           },
           "ports": [],
+          "supply": "12 V DC",
           "drawing": {
             "template": "schneider-harmony-p6",
             "params": {
@@ -7956,8 +8116,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Beslemesini bu kutudan alır.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. It gets its supply from this box."
           }
         },
         {
@@ -7976,6 +8136,7 @@
             "px_height": 1080
           },
           "ports": [],
+          "supply": "12 V DC",
           "drawing": {
             "template": "schneider-harmony-p6",
             "params": {
@@ -7983,8 +8144,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Ölçü tahmindir, belgeden okunmadı. Beslemesini bu kutudan alır.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The size is an estimate, not read in a document. It gets its supply from this box."
           }
         },
         {
@@ -8001,6 +8162,7 @@
             "inches": 22
           },
           "ports": [],
+          "supply": "12 V DC",
           "drawing": {
             "template": "schneider-harmony-p6",
             "params": {
@@ -8008,8 +8170,8 @@
             }
           },
           "note": {
-            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 518,5 x 316,5 mm'dir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 518.5 x 316.5 mm. The size is an estimate, not read in a document."
+            "tr": "Portlar arkaya takılan kutu modülündedir ve seçilen kutuya göre değişir. Okunan pano kesiti 518,5 x 316,5 mm'dir. Ölçü tahmindir, belgeden okunmadı. Beslemesini bu kutudan alır.",
+            "en": "The ports are on the box module fitted behind the display and depend on the box. The panel cut-out read is 518.5 x 316.5 mm. The size is an estimate, not read in a document. It gets its supply from this box."
           }
         }
       ]

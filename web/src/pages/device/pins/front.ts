@@ -9,7 +9,7 @@ export interface Front {
 }
 
 /** The order of their lamps was found in no document, and nothing is printed beside them. */
-const UNPROVEN = new Set(['ls.xbm.xbm-dn32h', 'siemens.s7-200-smart.cpu-sr20', 'siemens.s7-200-smart.cpu-st60'])
+const UNPROVEN = new Set(['ls.xbm.xbm-dn32h'])
 
 const written = (ranges: { start: string; count: string | number }[]) =>
   ranges.map((r) => `${r.start.trim().replace(/^%/, '').toUpperCase()}:${Number(r.count)}`).join()

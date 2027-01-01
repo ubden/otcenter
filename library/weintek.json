@@ -371,6 +371,26 @@
         {
           "title": "Weintek cMT2166X product page",
           "url": "https://www.weintek.com/Product/Model/cMT2166X"
+        },
+        {
+          "title": "Weintek cMT3092X data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT3092X_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT3092X Installation Instruction",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/cmt3092x_installation.pdf"
+        },
+        {
+          "title": "Weintek cMT3152X data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT3152X_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT3152X Installation Instruction",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/cmt3152x_installation.pdf"
+        },
+        {
+          "title": "Weintek HMI Pin Assignment (COM ports of all panels)",
+          "url": "https://www.rusavtomatika.com/upload_files/drivers/HMI_Pin_Assignment.pdf"
         }
       ],
       "models": [
@@ -400,14 +420,9 @@
               "label": "USB Host"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
@@ -418,8 +433,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
-            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+            "tr": "Panel kesimi 119 x 93 mm. COM soketi COM1 (RS-232 ve RS-485) ile COM3 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 119 x 93 mm. The COM socket carries COM1 (RS-232 and RS-485) and COM3 (RS-485)."
           }
         },
         {
@@ -449,13 +464,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -466,8 +481,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm.",
-            "en": "Panel cutout 192 x 138 mm."
+            "tr": "Panel kesimi 192 x 138 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -497,18 +512,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -519,8 +529,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm.",
-            "en": "Panel cutout 192 x 138 mm."
+            "tr": "Panel kesimi 192 x 138 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -555,13 +565,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -572,8 +582,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. Önceki sürümler cMT3072X ve cMT3072XH adını taşır.",
-            "en": "Panel cutout 192 x 138 mm. Earlier versions are named cMT3072X and cMT3072XH."
+            "tr": "Panel kesimi 192 x 138 mm. Önceki sürümler cMT3072X ve cMT3072XH adını taşır. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. Earlier versions are named cMT3072X and cMT3072XH. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -603,18 +613,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -625,8 +630,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. Alüminyum gövdelidir.",
-            "en": "Panel cutout 192 x 138 mm. The case is aluminium."
+            "tr": "Panel kesimi 192 x 138 mm. Alüminyum gövdelidir. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. The case is aluminium. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -656,13 +661,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -673,8 +678,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 250 x 192 mm.",
-            "en": "Panel cutout 250 x 192 mm."
+            "tr": "Panel kesimi 250 x 192 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır. Veri sayfası Con.A için CAN Bus da yazar, yeni kurulum kılavuzu göstermez; soketin yanındaki yazıya bakın.",
+            "en": "Panel cutout 250 x 192 mm. The Con.A socket carries RS-485, the Con.B socket RS-232. The data sheet also lists CAN Bus on Con.A, the newer installation guide does not show it; read the print beside the socket."
           }
         },
         {
@@ -704,13 +709,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -721,8 +726,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm. Tek Ethernet portu vardır.",
-            "en": "Panel cutout 260 x 202 mm. It has one Ethernet port."
+            "tr": "Panel kesimi 260 x 202 mm. Tek Ethernet portu vardır. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. It has one Ethernet port. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -752,13 +757,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -769,8 +774,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm.",
-            "en": "Panel cutout 260 x 202 mm."
+            "tr": "Panel kesimi 260 x 202 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -800,18 +805,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -822,8 +822,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm.",
-            "en": "Panel cutout 260 x 202 mm."
+            "tr": "Panel kesimi 260 x 202 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -853,18 +853,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -875,8 +870,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 255 x 185 mm.",
-            "en": "Panel cutout 255 x 185 mm."
+            "tr": "Panel kesimi 255 x 185 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 255 x 185 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -906,18 +901,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -928,8 +918,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 255 x 185 mm. Kapasitif cam yüzey, plastik gövde.",
-            "en": "Panel cutout 255 x 185 mm. Capacitive glass, plastic case."
+            "tr": "Panel kesimi 255 x 185 mm. Kapasitif cam yüzey, plastik gövde. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 255 x 185 mm. Capacitive glass, plastic case. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -964,13 +954,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -981,8 +971,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 305 x 231 mm.",
-            "en": "Panel cutout 305 x 231 mm."
+            "tr": "Panel kesimi 305 x 231 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 305 x 231 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -1017,13 +1007,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             },
             {
               "kind": "audio",
@@ -1039,8 +1029,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir.",
-            "en": "Panel cutout 352 x 279 mm. The case is aluminium."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -1075,13 +1065,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             },
             {
               "kind": "audio",
@@ -1097,8 +1087,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 352 x 279 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka.",
-            "en": "Panel cutout 352 x 279 mm. Capacitive glass, plastic bezel, aluminium rear."
+            "tr": "Panel kesimi 352 x 279 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. Con.A soketi RS-485, Con.B soketi RS-232 taşır. Veri sayfası Con.A için CAN Bus da yazar, yeni kurulum kılavuzu göstermez; soketin yanındaki yazıya bakın.",
+            "en": "Panel cutout 352 x 279 mm. Capacitive glass, plastic bezel, aluminium rear. The Con.A socket carries RS-485, the Con.B socket RS-232. The data sheet also lists CAN Bus on Con.A, the newer installation guide does not show it; read the print beside the socket."
           }
         },
         {
@@ -1128,13 +1118,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1145,8 +1135,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. Tek Ethernet portu vardır.",
-            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. It has one Ethernet port."
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. Tek Ethernet portu vardır. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. It has one Ethernet port. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -1176,18 +1166,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1198,8 +1183,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka.",
-            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear."
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -1229,18 +1214,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1251,8 +1231,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 532 x 340 mm. Kapasitif cam yüzey, alüminyum gövde.",
-            "en": "Panel cutout 532 x 340 mm. Capacitive glass, aluminium case."
+            "tr": "Panel kesimi 532 x 340 mm. Kapasitif cam yüzey, alüminyum gövde. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 532 x 340 mm. Capacitive glass, aluminium case. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         }
       ]
@@ -1561,6 +1541,10 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek HMI Pin Assignment (COM ports of all panels)",
+          "url": "https://www.rusavtomatika.com/upload_files/drivers/HMI_Pin_Assignment.pdf"
         }
       ],
       "models": [
@@ -1591,13 +1575,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1608,8 +1592,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. CODESYS lisansı seçenektir.",
-            "en": "Panel cutout 192 x 138 mm. The CODESYS licence is optional."
+            "tr": "Panel kesimi 192 x 138 mm. CODESYS lisansı seçenektir. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. The CODESYS licence is optional. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -1639,18 +1623,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1661,8 +1640,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm. CODESYS lisansı seçenektir.",
-            "en": "Panel cutout 260 x 202 mm. The CODESYS licence is optional."
+            "tr": "Panel kesimi 260 x 202 mm. CODESYS lisansı seçenektir. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. The CODESYS licence is optional. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -1692,18 +1671,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -1714,8 +1688,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. CODESYS lisansı seçenektir.",
-            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. The CODESYS licence is optional."
+            "tr": "Panel kesimi 384 x 247 mm. Kapasitif cam yüzey, plastik çerçeve, alüminyum arka. CODESYS lisansı seçenektir. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 384 x 247 mm. Capacitive glass, plastic bezel, aluminium rear. The CODESYS licence is optional. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         }
       ]
@@ -1843,6 +1817,14 @@
         {
           "title": "Weintek cMT-CTRL01 product page",
           "url": "https://www.weintek.com/Product/Model/cMT-CTRL01"
+        },
+        {
+          "title": "Weintek cMT-CTRL01 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT-CTRL01_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT-CTRL01 Installation Instruction",
+          "url": "https://www.rusavtomatika.com/manuals/weintek/cMT-CTRL01_Installation.pdf"
         }
       ],
       "models": [
@@ -1867,14 +1849,14 @@
               "label": "Ethernet 2"
             },
             {
-              "kind": "rs232",
+              "kind": "rs485",
               "count": 1,
-              "label": "COM1"
+              "label": "COM (RS-232/485)"
             },
             {
-              "kind": "rs485",
-              "count": 2,
-              "label": "COM2/COM3"
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
             },
             {
               "kind": "expansion",
@@ -1888,8 +1870,8 @@
             "params": {}
           },
           "note": {
-            "tr": "35 mm raya takılır. Ethernet 1 gigabit, Ethernet 2 100 Mbit hızındadır. G/Ç modülleri iç veri yoluna eklenir.",
-            "en": "Mounts on a 35 mm rail. Ethernet 1 is gigabit, Ethernet 2 is 100 Mbit. I/O modules attach to the internal bus."
+            "tr": "35 mm raya takılır. Ethernet 1 gigabit, Ethernet 2 100 Mbit hızındadır. G/Ç modülleri iç veri yoluna eklenir. COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "Mounts on a 35 mm rail. Ethernet 1 is gigabit, Ethernet 2 is 100 Mbit. I/O modules attach to the internal bus. The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         }
       ]
@@ -2115,8 +2097,8 @@
       },
       "sources": [
         {
-          "title": "cMT3090 data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/cMT3090.pdf"
+          "title": "Weintek cMT3090 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT3090_Datasheet_ENG.pdf"
         },
         {
           "title": "Weintek replacement table (distributor) (search excerpt only)",
@@ -2153,6 +2135,10 @@
         {
           "title": "Weintek cMT3151 data sheet (distributor copy)",
           "url": "https://www.rusavtomatika.com/manuals/cMT3151.pdf"
+        },
+        {
+          "title": "Weintek cMT3072 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT3072_Datasheet_ENG.pdf"
         }
       ],
       "models": [
@@ -2162,18 +2148,44 @@
           "size": {
             "width": 200.3,
             "height": 146.3,
-            "confirmed": false
+            "depth": 35,
+            "confirmed": true
           },
           "screen": {
-            "inches": 7
+            "inches": 7,
+            "px_width": 1024,
+            "px_height": 600
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 2,
+              "label": "LAN1/LAN2"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Con.B (RS-232)"
+            }
+          ],
+          "supply": "12-24 VDC",
           "drawing": {
             "template": "weintek-cmt",
             "params": {}
           },
           "note": {
-            "tr": "Ölçü doğrulanmadı. Panel kesimi bir satıcı tablosunda 192 x 138 mm olarak geçer; dış ölçü benzer panellerden tahmin edildi.",
-            "en": "The size is not confirmed. A seller table gives the panel cutout as 192 x 138 mm; the outer size is estimated from similar panels."
+            "tr": "Panel kesimi 192 x 138 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 192 x 138 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -2203,18 +2215,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             },
             {
               "kind": "sd",
@@ -2228,8 +2235,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 250 x 192 mm.",
-            "en": "Panel cutout 250 x 192 mm."
+            "tr": "Panel kesimi 250 x 192 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 250 x 192 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -2265,17 +2272,12 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
+              "label": "COM1/COM3 (RS-232)"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
-            },
-            {
-              "kind": "can",
-              "count": 1,
-              "label": "CAN Bus"
+              "label": "COM1/COM3 (RS-485, CAN)"
             },
             {
               "kind": "sd",
@@ -2296,8 +2298,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. COM1 RS-485, COM3 RS-232 de taşır. İki görüntü girişi vardır.",
-            "en": "Panel cutout 352 x 279 mm. The case is aluminium. COM1 also carries RS-485 and COM3 also RS-232. It has two video inputs."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. Bir soket COM1 ve COM3 hatlarını RS-232 olarak, öteki aynı hatları RS-485 olarak ve CAN Bus taşır.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. One socket carries COM1 and COM3 as RS-232, the other one the same lines as RS-485 and CAN Bus."
           }
         }
       ]
@@ -2520,8 +2522,8 @@
           "url": "https://www.wolfautomation.com/content/weintek-cmt-series-brochure.pdf"
         },
         {
-          "title": "cMT-FHD data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/cMT-FHD.pdf"
+          "title": "Weintek cMT-FHD data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT-FHD_Datasheet_ENG.pdf"
         },
         {
           "title": "Weintek TCP port list",
@@ -2554,6 +2556,22 @@
         {
           "title": "Weintek cMT-FHDX-820 product page",
           "url": "https://www.weintek.com/Product/Model/cMT-FHDX-820"
+        },
+        {
+          "title": "Weintek cMT-SVRX-820 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT-SVRX-820_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT-FHDX-820 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT-FHDX-820_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT-G01 data sheet",
+          "url": "https://dl.weintek.com/public/cMT/eng/Datasheet/cMT-G01_Datasheet_ENG.pdf"
+        },
+        {
+          "title": "Weintek cMT-G01/G02 User Manual UM017003E",
+          "url": "https://www.rusavtomatika.com/manuals/weintek/cMT-G01G02_UserManual_eng.pdf"
         }
       ],
       "models": [
@@ -2578,31 +2596,24 @@
               "label": "USB Host"
             },
             {
-              "kind": "micro_sd",
+              "kind": "sd",
               "count": 1,
-              "label": "microSD"
-            },
-            {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
+              "label": "SD"
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "COM2/COM3"
+              "count": 1,
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
-            "params": {
-              "hdmi": false
-            }
+            "params": {}
           },
           "note": {
-            "tr": "Ölçü ve portlar cMT-SVR-100 ve 102 tipinindir. 200 ve 202 tiplerinde tek Ethernet portu vardır. Portların yüzdeki yeri belgeden alınmadı.",
-            "en": "Size and ports are those of the types cMT-SVR-100 and 102. The types 200 and 202 have one Ethernet port. The position of the ports on the face is not taken from a document."
+            "tr": "Ölçü, portlar, besleme ve çizim cMT-SVR-100 ve 102 tipinindir. 200 ve 202 tiplerinde tek Ethernet portu ve Wi-Fi anten soketi vardır; bunlar 10,5–28 V DC ile çalışır. COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "Size, ports, supply and drawing are those of the types cMT-SVR-100 and 102. The types 200 and 202 have one Ethernet port and a Wi-Fi antenna socket and run on 10.5–28 V DC. The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         },
         {
@@ -2631,36 +2642,29 @@
               "label": "microSD"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
-              "count": 2,
-              "label": "COM2/COM3"
+              "count": 1,
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
-            "params": {
-              "hdmi": false
-            }
+            "params": {}
           },
           "note": {
-            "tr": "Portların yüzdeki yeri belgeden alınmadı.",
-            "en": "The position of the ports on the face is not taken from a document."
+            "tr": "COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         },
         {
           "id": "weintek.cmt-headless.cmt-fhd",
           "name": "cMT-FHD",
           "size": {
-            "width": 130,
-            "height": 115,
-            "depth": 30,
-            "confirmed": false
+            "width": 29.8,
+            "height": 130,
+            "depth": 115,
+            "confirmed": true
           },
           "ports": [
             {
@@ -2669,20 +2673,29 @@
               "label": "LAN1/LAN2"
             },
             {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM (RS-232/485)"
+            },
+            {
               "kind": "hdmi",
               "count": 1,
               "label": "HDMI"
             }
           ],
+          "supply": "12-24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
-            "params": {
-              "hdmi": true
-            }
+            "params": {}
           },
           "note": {
-            "tr": "Ölçü doğrulanmadı. Kaba tahmindir. HDMI çıkışı 1920 x 1080 noktadır.",
-            "en": "The size is not confirmed. This is a rough guess. The HDMI output is 1920 x 1080."
+            "tr": "HDMI çıkışı 1920 x 1080 noktadır. COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "The HDMI output is 1920 x 1080. The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         },
         {
@@ -2706,19 +2719,9 @@
               "label": "USB Host"
             },
             {
-              "kind": "micro_sd",
-              "count": 1,
-              "label": "microSD"
-            },
-            {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
-              "count": 2,
-              "label": "COM2/COM3"
+              "count": 1,
+              "label": "COM (RS-232/485)"
             },
             {
               "kind": "hdmi",
@@ -2729,13 +2732,11 @@
           "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
-            "params": {
-              "hdmi": true
-            }
+            "params": {}
           },
           "note": {
-            "tr": "HDMI çıkışı en çok 1920 x 1080 noktadır. Portların yüzdeki yeri belgeden alınmadı.",
-            "en": "The HDMI output goes up to 1920 x 1080. The position of the ports on the face is not taken from a document."
+            "tr": "HDMI çıkışı en çok 1920 x 1080 noktadır. Kart yuvası yoktur. COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "The HDMI output goes up to 1920 x 1080. It has no card slot. The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         },
         {
@@ -2745,7 +2746,7 @@
             "width": 27,
             "height": 109,
             "depth": 81,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -2754,20 +2755,19 @@
               "label": "LAN1/LAN2"
             },
             {
-              "kind": "rs232",
+              "kind": "rs485",
               "count": 1,
-              "label": "COM1"
+              "label": "COM (RS-232/485)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-cmt-headless",
-            "params": {
-              "hdmi": false
-            }
+            "params": {}
           },
           "note": {
-            "tr": "Ölçü doğrulanmadı. Kaynakta ölçü bulunamadı, cMT-CTRL01 gövdesine bakılarak tahmin edildi.",
-            "en": "The size is not confirmed. No size was found in a source; it is estimated from the cMT-CTRL01 case."
+            "tr": "35 mm raya takılır. COM soketi COM1 (RS-232), COM2 ve COM3 (RS-485) hatlarının üçünü de taşır.",
+            "en": "Mounts on a 35 mm rail. The COM socket carries all three lines: COM1 (RS-232), COM2 and COM3 (RS-485)."
           }
         }
       ]
@@ -2956,7 +2956,7 @@
           "url": "https://www.weintek.com/Product/Model/MT8072iP"
         },
         {
-          "title": "MT8071iP data sheet (search excerpt only)",
+          "title": "Weintek MT8071iP data sheet",
           "url": "https://www.rusavtomatika.com/manuals/MT8071iP.pdf"
         },
         {
@@ -2998,6 +2998,10 @@
         {
           "title": "Weintek MT6071iP data sheet (distributor copy)",
           "url": "https://www.rusavtomatika.com/manuals/MT6071iP.pdf"
+        },
+        {
+          "title": "Weintek HMI Pin Assignment (COM ports of all panels)",
+          "url": "https://www.rusavtomatika.com/upload_files/drivers/HMI_Pin_Assignment.pdf"
         }
       ],
       "models": [
@@ -3027,14 +3031,9 @@
               "label": "USB Host"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "12-24 VDC",
@@ -3043,8 +3042,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
-            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+            "tr": "Panel kesimi 119 x 93 mm. COM soketi COM1 (RS-232 ve RS-485) ile COM3 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 119 x 93 mm. The COM socket carries COM1 (RS-232 and RS-485) and COM3 (RS-485)."
           }
         },
         {
@@ -3075,12 +3074,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "COM2"
+              "label": "COM1/COM2 (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
@@ -3089,8 +3083,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. Plastik gövde.",
-            "en": "Panel cutout 192 x 138 mm. Plastic case."
+            "tr": "Panel kesimi 192 x 138 mm. Plastik gövde. Tek seri soket COM1 (RS-232) ve COM2 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 192 x 138 mm. Plastic case. The one serial socket carries COM1 (RS-232) and COM2 (RS-485)."
           }
         },
         {
@@ -3121,12 +3115,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "COM2"
+              "label": "COM1/COM2 (RS-232/485)"
             }
           ],
           "supply": "12-24 VDC",
@@ -3135,8 +3124,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm.",
-            "en": "Panel cutout 192 x 138 mm."
+            "tr": "Panel kesimi 192 x 138 mm. Tek seri soket COM1 (RS-232) ve COM2 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 192 x 138 mm. The one serial socket carries COM1 (RS-232) and COM2 (RS-485)."
           }
         },
         {
@@ -3167,12 +3156,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
-            },
-            {
-              "kind": "rs485",
-              "count": 1,
-              "label": "COM2"
+              "label": "COM1/COM2 (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
@@ -3181,8 +3165,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 192 x 138 mm. Ethernet portu yoktur; ağdan izlenemez.",
-            "en": "Panel cutout 192 x 138 mm. It has no Ethernet port, so it cannot be watched over the network."
+            "tr": "Panel kesimi 192 x 138 mm. Ethernet portu yoktur; ağdan izlenemez. Tek seri soket COM1 (RS-232) ve COM2 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 192 x 138 mm. It has no Ethernet port, so it cannot be watched over the network. The one serial socket carries COM1 (RS-232) and COM2 (RS-485)."
           }
         },
         {
@@ -3212,13 +3196,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "12-24 VDC",
@@ -3227,8 +3211,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm.",
-            "en": "Panel cutout 260 x 202 mm."
+            "tr": "Panel kesimi 260 x 202 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         }
       ]
@@ -3457,16 +3441,16 @@
       },
       "sources": [
         {
-          "title": "MT8051iE data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/MT8051iE.pdf"
+          "title": "Weintek MT8051iE data sheet",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/mt8051ie1.pdf"
         },
         {
           "title": "MT8071iE product page (distributor) (search excerpt only)",
           "url": "https://www.zoro.com/weintek-hmi-panel-7-inch-mt8071ie/i/G423561666/"
         },
         {
-          "title": "MT8102iE data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/MT8102iE.pdf"
+          "title": "Weintek MT8102iE data sheet",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/mt8102ie1.pdf"
         },
         {
           "title": "Weintek TCP port list",
@@ -3511,6 +3495,14 @@
         {
           "title": "Weintek MT8121iE data sheet (distributor copy)",
           "url": "https://www.rusavtomatika.com/manuals/MT8121iE.pdf"
+        },
+        {
+          "title": "Weintek MT8071iE data sheet",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/mt8071ie1.pdf"
+        },
+        {
+          "title": "Weintek HMI Pin Assignment (COM ports of all panels)",
+          "url": "https://www.rusavtomatika.com/upload_files/drivers/HMI_Pin_Assignment.pdf"
         }
       ],
       "models": [
@@ -3540,14 +3532,9 @@
               "label": "USB Host"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
@@ -3556,8 +3543,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
-            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+            "tr": "Panel kesimi 119 x 93 mm. COM soketi COM1 (RS-232 ve RS-485) ile COM3 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 119 x 93 mm. The COM socket carries COM1 (RS-232 and RS-485) and COM3 (RS-485)."
           }
         },
         {
@@ -3586,14 +3573,9 @@
               "label": "USB Host"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM (RS-232/485)"
             }
           ],
           "supply": "24 VDC",
@@ -3602,8 +3584,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 119 x 93 mm. COM1 RS-485 de taşır.",
-            "en": "Panel cutout 119 x 93 mm. COM1 also carries RS-485."
+            "tr": "Panel kesimi 119 x 93 mm. COM soketi COM1 (RS-232 ve RS-485) ile COM3 (RS-485) hatlarını taşır.",
+            "en": "Panel cutout 119 x 93 mm. The COM socket carries COM1 (RS-232 and RS-485) and COM3 (RS-485)."
           }
         },
         {
@@ -3634,12 +3616,12 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
+              "label": "COM1 (RS-232)"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM1/COM3 (RS-485)"
             }
           ],
           "supply": "24 VDC",
@@ -3680,12 +3662,12 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
+              "label": "COM1 (RS-232)"
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "COM2/COM3"
+              "count": 1,
+              "label": "COM2/COM3 (RS-485)"
             }
           ],
           "supply": "24 VDC",
@@ -3725,13 +3707,13 @@
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "COM1/COM3"
+              "count": 1,
+              "label": "COM1/COM3 (RS-232)"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "COM2"
+              "label": "COM2/COM3 (RS-485)"
             }
           ],
           "supply": "24 VDC",
@@ -3771,13 +3753,13 @@
             },
             {
               "kind": "rs485",
-              "count": 3,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -3786,8 +3768,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm.",
-            "en": "Panel cutout 260 x 202 mm."
+            "tr": "Panel kesimi 260 x 202 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -3817,13 +3799,13 @@
             },
             {
               "kind": "rs485",
-              "count": 3,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
+              "count": 1,
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -3832,8 +3814,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 260 x 202 mm. Wi-Fi vardır.",
-            "en": "Panel cutout 260 x 202 mm. It has Wi-Fi."
+            "tr": "Panel kesimi 260 x 202 mm. Wi-Fi vardır. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 260 x 202 mm. It has Wi-Fi. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -3862,19 +3844,19 @@
               "label": "USB Host"
             },
             {
-              "kind": "usb_b",
+              "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
             },
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
+              "label": "COM1 (RS-232)"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM1/COM3 (RS-485)"
             },
             {
               "kind": "sd",
@@ -3888,8 +3870,8 @@
             "params": {}
           },
           "note": {
-            "tr": "Panel kesimi 305 x 231 mm. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
-            "en": "Panel cutout 305 x 231 mm. COM1 also carries RS-485. The type of the USB Client socket is a guess."
+            "tr": "Panel kesimi 305 x 231 mm. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 305 x 231 mm. COM1 also carries RS-485."
           }
         }
       ]
@@ -4118,16 +4100,16 @@
       },
       "sources": [
         {
-          "title": "MT8092XE data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/MT8092XE.pdf"
+          "title": "Weintek MT8092XE data sheet",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/mt8092xe1.pdf"
         },
         {
-          "title": "MT8121XE3 data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/MT8121XE3.pdf"
+          "title": "Weintek MT8121XE3 data sheet",
+          "url": "https://nnz-ipc.ru/files/documentation/weintek/mt8121xe3.pdf"
         },
         {
-          "title": "MT8150XE data sheet (search excerpt only)",
-          "url": "https://www.rusavtomatika.com/manuals/MT8150XE.pdf"
+          "title": "Weintek MT8150XE data sheet",
+          "url": "https://download.plcsystems.ru/Weintek/doc/MT8150XE_Datasheet_ENG.pdf"
         },
         {
           "title": "Weintek TCP port list",
@@ -4160,6 +4142,14 @@
         {
           "title": "Weintek iE / XE / iP series brochure, 2023 (distributor copy)",
           "url": "https://www.wolfautomation.com/content/weintek-ie-xe-ip-series-hmi-brochure.pdf"
+        },
+        {
+          "title": "Weintek MT8090XE data sheet",
+          "url": "https://www.wolfautomation.com/content/weintek-mt8090xe-datasheet.pdf"
+        },
+        {
+          "title": "Weintek HMI Pin Assignment (COM ports of all panels)",
+          "url": "https://www.rusavtomatika.com/upload_files/drivers/HMI_Pin_Assignment.pdf"
         }
       ],
       "models": [
@@ -4190,13 +4180,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485)"
             },
             {
               "kind": "rs232",
               "count": 1,
-              "label": "Con.B"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -4207,8 +4197,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 250 x 192 mm.",
-            "en": "Panel cutout 250 x 192 mm."
+            "tr": "Panel kesimi 250 x 192 mm. Con.A soketi RS-485, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 250 x 192 mm. The Con.A socket carries RS-485, the Con.B socket RS-232."
           }
         },
         {
@@ -4238,18 +4228,13 @@
             },
             {
               "kind": "rs485",
-              "count": 2,
-              "label": "Con.A"
+              "count": 1,
+              "label": "Con.A (RS-485, CAN)"
             },
             {
               "kind": "rs232",
-              "count": 2,
-              "label": "Con.B"
-            },
-            {
-              "kind": "can",
               "count": 1,
-              "label": "Con.A"
+              "label": "Con.B (RS-232)"
             }
           ],
           "supply": "24 VDC",
@@ -4260,8 +4245,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 250 x 192 mm.",
-            "en": "Panel cutout 250 x 192 mm."
+            "tr": "Panel kesimi 250 x 192 mm. Con.A soketi RS-485 ile birlikte CAN Bus da taşır, Con.B soketi RS-232 taşır.",
+            "en": "Panel cutout 250 x 192 mm. The Con.A socket carries CAN Bus besides RS-485, the Con.B socket carries RS-232."
           }
         },
         {
@@ -4290,19 +4275,19 @@
               "label": "USB Host"
             },
             {
-              "kind": "usb_b",
+              "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
             },
             {
-              "kind": "rs232",
-              "count": 1,
-              "label": "COM1"
-            },
-            {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "Con.A (RS-485)"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "Con.B (RS-232)"
             },
             {
               "kind": "sd",
@@ -4318,8 +4303,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 305 x 231 mm. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
-            "en": "Panel cutout 305 x 231 mm. COM1 also carries RS-485. The type of the USB Client socket is a guess."
+            "tr": "Panel kesimi 305 x 231 mm. Con.A soketi COM1 ve COM3 hatlarını RS-485 olarak, Con.B soketi COM1 hattını RS-232 olarak taşır.",
+            "en": "Panel cutout 305 x 231 mm. The Con.A socket carries COM1 and COM3 as RS-485, the Con.B socket COM1 as RS-232."
           }
         },
         {
@@ -4348,19 +4333,19 @@
               "label": "USB Host"
             },
             {
-              "kind": "usb_b",
+              "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
             },
             {
               "kind": "rs232",
               "count": 1,
-              "label": "COM1"
+              "label": "COM1 (RS-232)"
             },
             {
               "kind": "rs485",
               "count": 1,
-              "label": "COM3"
+              "label": "COM1/COM3 (RS-485)"
             },
             {
               "kind": "sd",
@@ -4376,8 +4361,8 @@
             }
           },
           "note": {
-            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. COM1 RS-485 de taşır. USB Client soketinin tipi tahmindir.",
-            "en": "Panel cutout 352 x 279 mm. The case is aluminium. COM1 also carries RS-485. The type of the USB Client socket is a guess."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. COM1 RS-485 de taşır.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. COM1 also carries RS-485."
           }
         }
       ]
@@ -4606,15 +4591,15 @@
       },
       "sources": [
         {
-          "title": "eMT3070B1 data sheet (search excerpt only)",
+          "title": "Weintek eMT3070B1 data sheet",
           "url": "https://www.rusavtomatika.com/manuals/weintek/eMT3070B1_Datasheet_ENG.pdf"
         },
         {
-          "title": "eMT3120A data sheet (search excerpt only)",
+          "title": "Weintek eMT3120A data sheet",
           "url": "https://www.rusavtomatika.com/manuals/eMT3120A.pdf"
         },
         {
-          "title": "eMT3150A data sheet (search excerpt only)",
+          "title": "Weintek eMT3150A data sheet",
           "url": "https://www.rusavtomatika.com/manuals/eMT3150A.pdf"
         },
         {
@@ -4651,32 +4636,56 @@
           "id": "weintek.emt.emt3070b1",
           "name": "eMT3070B1",
           "size": {
-            "width": 200,
-            "height": 146,
-            "confirmed": false
+            "width": 200.3,
+            "height": 146.3,
+            "depth": 42.5,
+            "confirmed": true
           },
           "screen": {
-            "inches": 7
+            "inches": 7,
+            "px_width": 800,
+            "px_height": 480
           },
           "ports": [
             {
-              "kind": "rs485",
+              "kind": "ethernet",
               "count": 1,
-              "label": "COM3"
+              "label": "Ethernet"
             },
             {
-              "kind": "can",
+              "kind": "usb_a",
               "count": 1,
-              "label": "CAN Bus"
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_micro",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM3 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485, CAN)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-emt",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 192 x 138 mm. Dış ölçü bundan tahmin edildi.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 192 x 138 mm. The outer size is estimated from it."
+            "tr": "Panel kesimi 192 x 138 mm. Alüminyum gövdelidir. Bir soket COM1 ve COM3 hatlarını RS-232 olarak, öteki aynı hatları RS-485 olarak ve CAN Bus taşır.",
+            "en": "Panel cutout 192 x 138 mm. The case is aluminium. One socket carries COM1 and COM3 as RS-232, the other one the same lines as RS-485 and CAN Bus."
           }
         },
         {
@@ -4684,19 +4693,55 @@
           "name": "eMT3120A",
           "size": {
             "width": 317,
-            "height": 243,
-            "confirmed": false
+            "height": 244,
+            "depth": 46,
+            "confirmed": true
           },
           "screen": {
-            "inches": 12.1
+            "inches": 12.1,
+            "px_width": 1024,
+            "px_height": 768
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM3 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485, CAN)"
+            }
+          ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-emt",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 305 x 231 mm. Dış ölçü bundan tahmin edildi, portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 305 x 231 mm. The outer size is estimated from it; the ports could not be read."
+            "tr": "Panel kesimi 305 x 231 mm. Alüminyum gövdelidir. Bir soket COM1 ve COM3 hatlarını RS-232 olarak, öteki aynı hatları RS-485 olarak ve CAN Bus taşır.",
+            "en": "Panel cutout 305 x 231 mm. The case is aluminium. One socket carries COM1 and COM3 as RS-232, the other one the same lines as RS-485 and CAN Bus."
           }
         },
         {
@@ -4705,18 +4750,54 @@
           "size": {
             "width": 366,
             "height": 293,
-            "confirmed": false
+            "depth": 57,
+            "confirmed": true
           },
           "screen": {
-            "inches": 15
+            "inches": 15,
+            "px_width": 1024,
+            "px_height": 768
           },
+          "ports": [
+            {
+              "kind": "ethernet",
+              "count": 1,
+              "label": "Ethernet"
+            },
+            {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
+              "kind": "usb_mini",
+              "count": 1,
+              "label": "USB Client"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM3 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485, CAN)"
+            }
+          ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-emt",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Yalnızca panel kesimi okundu: 352 x 279 mm. Dış ölçü bundan tahmin edildi, portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Only the panel cutout was read: 352 x 279 mm. The outer size is estimated from it; the ports could not be read."
+            "tr": "Panel kesimi 352 x 279 mm. Alüminyum gövdelidir. Bir soket COM1 ve COM3 hatlarını RS-232 olarak, öteki aynı hatları RS-485 olarak ve CAN Bus taşır.",
+            "en": "Panel cutout 352 x 279 mm. The case is aluminium. One socket carries COM1 and COM3 as RS-232, the other one the same lines as RS-485 and CAN Bus."
           }
         }
       ]
@@ -4921,16 +5002,16 @@
       },
       "sources": [
         {
-          "title": "MT6070iH data sheet (search excerpt only)",
-          "url": "https://rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6070iH_Datasheet_ENG_120814.pdf"
+          "title": "Weintek MT6070iH data sheet",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6070iH_Datasheet_ENG_120814.pdf"
         },
         {
-          "title": "MT8070iH data sheet (search excerpt only)",
+          "title": "Weintek MT8070iH data sheet",
           "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT8070iH_Datasheet_ENG_120814.pdf"
         },
         {
-          "title": "MT6056i data sheet (search excerpt only)",
-          "url": "https://rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6056i_Datasheet_ENG_110520.pdf"
+          "title": "Weintek MT6056i data sheet",
+          "url": "https://www.rusavtomatika.com/upload_files/documents/weintek/MT8000/eng/Datasheet/i_series/MT6056i_Datasheet_ENG_110520.pdf"
         },
         {
           "title": "i series brochure (search excerpt only)",
@@ -4943,6 +5024,10 @@
         {
           "title": "Maple Systems: Enabling VNC",
           "url": "https://maplesystems.com/?p=46666"
+        },
+        {
+          "title": "Weintek MT8100i data sheet",
+          "url": "https://www.rusavtomatika.com/upload_files/manuals/MT8100i.pdf"
         }
       ],
       "models": [
@@ -4953,25 +5038,38 @@
             "width": 204,
             "height": 150,
             "depth": 48,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
-            "inches": 5.6
+            "inches": 5.6,
+            "px_width": 320,
+            "px_height": 234
           },
           "ports": [
             {
               "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1 (RS-485)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-mt8000-i",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Ekran boyutu ve USB tipi tahmindir. Seri portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. Screen size and USB type are guesses. The serial ports could not be read."
+            "tr": "Panel kesimi 192 x 138 mm. COM1 iki sokettedir: birinde RS-232, ötekinde RS-485.",
+            "en": "Panel cutout 192 x 138 mm. COM1 is on two sockets: RS-232 on one, RS-485 on the other."
           }
         },
         {
@@ -4981,7 +5079,7 @@
             "width": 200,
             "height": 146,
             "depth": 42.5,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 7,
@@ -4990,18 +5088,34 @@
           },
           "ports": [
             {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
               "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM2 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-mt8000-i",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. USB tipi tahmindir. Seri portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The USB type is a guess. The serial ports could not be read."
+            "tr": "Panel kesimi 192 x 138 mm. RS-485 soketi COM3 hattını RS-232 olarak da taşır.",
+            "en": "Panel cutout 192 x 138 mm. The RS-485 socket also carries COM3 as RS-232."
           }
         },
         {
@@ -5010,7 +5124,8 @@
           "size": {
             "width": 200.3,
             "height": 146.3,
-            "confirmed": false
+            "depth": 42.5,
+            "confirmed": true
           },
           "screen": {
             "inches": 7,
@@ -5032,15 +5147,36 @@
               "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Line Out"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM2 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-mt8000-i",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. Panel kesimi 192 x 138 mm. Çözünürlük MT6070iH ile aynı kabul edildi.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. Panel cutout 192 x 138 mm. The resolution is assumed equal to the MT6070iH."
+            "tr": "Panel kesimi 192 x 138 mm. RS-485 soketi COM3 hattını RS-232 olarak da taşır.",
+            "en": "Panel cutout 192 x 138 mm. The RS-485 socket also carries COM3 as RS-232."
           }
         },
         {
@@ -5050,7 +5186,7 @@
             "width": 271,
             "height": 212,
             "depth": 50,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 10,
@@ -5064,18 +5200,44 @@
               "label": "Ethernet"
             },
             {
+              "kind": "usb_a",
+              "count": 1,
+              "label": "USB Host"
+            },
+            {
               "kind": "usb_mini",
               "count": 1,
               "label": "USB Client"
+            },
+            {
+              "kind": "sd",
+              "count": 1,
+              "label": "SD"
+            },
+            {
+              "kind": "audio",
+              "count": 1,
+              "label": "Line Out"
+            },
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": "COM1/COM2 (RS-232)"
+            },
+            {
+              "kind": "rs485",
+              "count": 1,
+              "label": "COM1/COM3 (RS-485)"
             }
           ],
+          "supply": "24 VDC",
           "drawing": {
             "template": "weintek-mt8000-i",
             "params": {}
           },
           "note": {
-            "tr": "Veri sayfasının arama alıntısından alındı, belgenin kendisi açılmadı. USB tipi tahmindir. Seri portlar okunamadı.",
-            "en": "Taken from a search excerpt of the data sheet; the document itself was not opened. The USB type is a guess. The serial ports could not be read."
+            "tr": "Panel kesimi 259 x 201 mm. RS-485 soketi COM3 hattını RS-232 olarak da taşır.",
+            "en": "Panel cutout 259 x 201 mm. The RS-485 socket also carries COM3 as RS-232."
           }
         }
       ]

@@ -1,0 +1,2304 @@
+{
+ "vendor": "sfera-labs",
+ "sources": {
+  "ug": {
+   "title": "Strato Pi Max User Guide, rev. 013 (November 2026)",
+   "url": "https://sferalabs.cc/documentation/stratopimax-user-guide"
+  },
+  "pp": {
+   "title": "Strato Pi Max product page",
+   "url": "https://www.sferalabs.cc/product/strato-pi-max/"
+  },
+  "conf": {
+   "title": "Raspberry Pi documentation: configuration (LED behaviour, LED warning flash codes)",
+   "url": "https://www.raspberrypi.com/documentation/computers/configuration.html"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "sfera-labs.strato-pi.*"
+   ],
+   "sources": [
+    {
+     "of": "ug",
+     "where": "p. 5 to 56"
+    },
+    {
+     "of": "pp",
+     "where": "whole page"
+    }
+   ],
+   "about": {
+    "tr": "Raspberry Pi Compute Module 4 veya 5 taşıyan ray tipi bilgisayar. Linux çalışır, programı kullanıcı kurar. Giriş çıkış ve seri portlar kutuya takılan genişleme kartlarıyla gelir; temel cihazda yalnız ağ ve USB vardır. Ayrı bir küçük işlemci beslemeyi izler ve bilgisayar kilitlenirse onu yeniden başlatabilir. Güvenlik işlevleri için kullanılmaz.",
+    "en": "DIN rail computer with a Raspberry Pi Compute Module 4 or 5. It runs Linux and the user installs the program. Inputs, outputs and serial ports come with expansion boards inside the case; the base device only has network and USB. A second small processor watches the supply and can restart the computer when it hangs. It is not meant for safety functions."
+   },
+   "values": {
+    "supply": {
+     "tr": "24 V DC (10–50 V DC)",
+     "en": "24 V DC (10–50 V DC)"
+    },
+    "current": {
+     "tr": "24 V ile CM4, ağ ve SSD: düşük işlemci yükünde 0,19 A, tam yükte 0,28 A; UPS kartı pili doldururken yaklaşık 0,9 A. Üst sınır 3 A",
+     "en": "At 24 V with CM4, network and SSD: 0.19 A at low processor load, 0.28 A at full load; about 0.9 A while a UPS board charges its battery. Limit 3 A"
+    },
+    "power": {
+     "tr": "Cihazın iç beslemesi en çok 30 W verir",
+     "en": "The inner supply gives 30 W at most"
+    },
+    "fuse": {
+     "tr": "İçte kendini toparlayan 3,3 A sigorta (20 °C)",
+     "en": "Resettable 3.3 A fuse inside (20 °C)"
+    },
+    "battery": {
+     "tr": "CR1220 veya BR1220 (saat)",
+     "en": "CR1220 or BR1220 (clock)"
+    },
+    "temperature": {
+     "tr": "-20 ile +60 °C",
+     "en": "-20 to +60 °C"
+    },
+    "protection": {
+     "tr": "IP20; ters bağlantı ve aşırı gerilim darbesine karşı korumalı",
+     "en": "IP20; protected against wrong polarity and surges"
+    }
+   },
+   "terms": {
+    "+": {
+     "role": "supply_in",
+     "level": {
+      "tr": "24 V DC (10–50 V DC), en çok 3 A",
+      "en": "24 V DC (10–50 V DC), 3 A at most"
+     },
+     "what": {
+      "tr": "Beslemenin artı ucu.",
+      "en": "Plus of the supply."
+     },
+     "tip": {
+      "tr": "Yalnız DC. Kablo en çok 3,31 mm², vida en çok 0,5 Nm.",
+      "en": "DC only. Wire up to 3.31 mm², screw 0.5 Nm at most."
+     }
+    },
+    "-": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin eksi ucu.",
+      "en": "Minus of the supply."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Besleme kesilmeden önce Linux sistemini kapatın. Bunu sağlayamıyorsanız UPS kartı takın.",
+     "en": "Shut Linux down before the supply goes off. If you cannot make sure of that, fit a UPS board."
+    },
+    {
+     "tr": "Donanım gözcüsü (watchdog) fabrikada kapalıdır; sahadaki cihazda açın.",
+     "en": "The hardware watchdog is off from the factory; switch it on for a device in the field."
+    },
+    {
+     "tr": "Kutuda fan vardır: hava yolunu kapatmayın, tozunu düzenli temizleyin.",
+     "en": "There is a fan inside: keep the air path free and clean off dust from time to time."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "PWR sönük",
+      "en": "PWR dark"
+     },
+     "lamp": "PWR",
+     "meaning": {
+      "tr": "Besleme yok. Lamba normalde mavi yanar.",
+      "en": "No supply. The lamp is normally lit blue."
+     },
+     "remedy": {
+      "tr": "Klemenste 10–50 V DC ve kutbu ölçün. İç sigorta attıysa beslemeyi kesin, soğumasını bekleyin.",
+      "en": "Measure 10–50 V DC and the polarity at the terminals. If the inner fuse has tripped switch off and let it cool."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 19, 20, 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "Yük artınca cihaz kapanıyor",
+      "en": "Device goes off under load"
+     },
+     "meaning": {
+      "tr": "24 V altındaki beslemede akım yükselir ve iç sigorta atar.",
+      "en": "With less than 24 V the current rises and the inner fuse trips."
+     },
+     "remedy": {
+      "tr": "24 V veya üstüyle (en çok 50 V DC) besleyin, USB soketlerindeki yükü azaltın.",
+      "en": "Feed it with 24 V or more (50 V DC at most) and take load off the USB sockets."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 20"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 1 kez yanıp sönüyor",
+      "en": "USR red blinks 1 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Watchdog etkin. Arıza değildir ve fabrika ayarında gösterilmez.",
+      "en": "Watchdog enabled. No fault, and not shown with the factory setting."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 2 kez yanıp sönüyor",
+      "en": "USR red blinks 2 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Program zamanında haber vermedi, süre doldu; yeniden başlatma henüz başlamadı.",
+      "en": "The program did not report in time and the time is over; the restart has not begun yet."
+     },
+     "remedy": {
+      "tr": "Programın çalıştığına ve watchdog süresine bakın.",
+      "en": "Check that the program runs and look at the watchdog time."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 3 kez yanıp sönüyor",
+      "en": "USR red blinks 3 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Yeniden başlatma istendi, kapanma için bekleniyor.",
+      "en": "A power cycle was started and the shutdown delay is running."
+     },
+     "remedy": {
+      "tr": "Bekleyin, Linux bu sürede kapanır.",
+      "en": "Wait, Linux shuts down in this time."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 4 kez yanıp sönüyor",
+      "en": "USR red blinks 4 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Bilgisayar modülü yeniden başlatma için kapatıldı.",
+      "en": "The computer module was switched off by the power cycle."
+     },
+     "remedy": {
+      "tr": "Kendiliğinden açılmıyorsa besleme gerilimini ölçün.",
+      "en": "If it does not come back measure the supply voltage."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 5 kez yanıp sönüyor",
+      "en": "USR red blinks 5 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Kullanıcının verdiği açılış gecikmesi sürüyor.",
+      "en": "The start delay set by the user is running."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 6 kez yanıp sönüyor",
+      "en": "USR red blinks 6 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Sistem, örneğin bir genişleme kartı için bekliyor.",
+      "en": "The system waits, for an expansion board for example."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USR kırmızı 7 kez yanıp sönüyor",
+      "en": "USR red blinks 7 times"
+     },
+     "lamp": "USR",
+     "meaning": {
+      "tr": "Besleme düşük veya kararsız, modül bu yüzden açılmıyor.",
+      "en": "The supply is low or unstable, so the module is not started."
+     },
+     "remedy": {
+      "tr": "Yük altında gerilimi ölçün, kaynağı ve klemensi kontrol edin.",
+      "en": "Measure the voltage under load and check supply and terminals."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT yeşil titreşiyor",
+      "en": "ACT flickers green"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Normal: karta veya eMMC belleğe erişiliyor. Kırmızı ACT lambası besleme lambasıdır, Raspberry Pi üzerindeki gibi.",
+      "en": "Normal: the card or the eMMC is being read or written. The red ACT lamp is the power lamp, as on a Raspberry Pi."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 4 kısa",
+      "en": "ACT: 4 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Açılış dosyası start*.elf bulunamadı.",
+      "en": "The boot file start*.elf was not found."
+     },
+     "remedy": {
+      "tr": "Kartı bilgisayarda yeniden yazın; yazma programı doğru modeli seçmiş mi bakın.",
+      "en": "Write the card again on a PC; check that the right model was chosen in the writing tool."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 7 kısa",
+      "en": "ACT: 7 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Linux çekirdeği dosyası bulunamadı.",
+      "en": "The kernel image was not found."
+     },
+     "remedy": {
+      "tr": "Kart bozuk veya sistem bu modele uygun değil: güncel sistemi yeniden yazın.",
+      "en": "The card is damaged or the system does not suit this model: write a current system again."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 3 kısa",
+      "en": "ACT: 3 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Genel açılış hatası: başlatılacak sistem bulunamadı.",
+      "en": "General boot failure: no system to start was found."
+     },
+     "remedy": {
+      "tr": "Kart tam takılı mı bakın, başka kartla deneyin, sonra kartı yeniden yazın.",
+      "en": "Check that the card sits home, try another card, then write the card again."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 8 kısa",
+      "en": "ACT: 8 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Bellek (SDRAM) hatası.",
+      "en": "Memory (SDRAM) fault."
+     },
+     "remedy": {
+      "tr": "Beslemeyi kesip yeniden deneyin; sürerse kart arızalıdır, değiştirin.",
+      "en": "Switch off and try again; if it stays, the board is faulty and has to be replaced."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 9 kısa",
+      "en": "ACT: 9 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Bellek (SDRAM) bu sistem için yetersiz.",
+      "en": "Not enough memory (SDRAM) for this system."
+     },
+     "remedy": {
+      "tr": "Sistemi güncelleyin veya kartın modeline uygun sistemi yazın.",
+      "en": "Update the system or write one that suits the model."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 10 kısa",
+      "en": "ACT: 10 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Kart kapalı (HALT) durumunda; arıza değildir.",
+      "en": "The board is halted; this is no fault."
+     },
+     "remedy": {
+      "tr": "Yeniden başlatmak için beslemeyi kesip verin.",
+      "en": "Cycle the supply to start again."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 2 uzun, 1 kısa",
+      "en": "ACT: 2 long, 1 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Açılış bölümü FAT biçiminde değil.",
+      "en": "The boot partition is not FAT."
+     },
+     "remedy": {
+      "tr": "Kartı Raspberry Pi yazma programıyla yeniden yazın.",
+      "en": "Write the card again with the Raspberry Pi tool."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 2 uzun, 2 kısa",
+      "en": "ACT: 2 long, 2 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Açılış bölümü okunamadı.",
+      "en": "The boot partition could not be read."
+     },
+     "remedy": {
+      "tr": "Kart aşınmış olabilir: yenisiyle değiştirin.",
+      "en": "The card may be worn out: replace it."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 4 uzun, 4 kısa",
+      "en": "ACT: 4 long, 4 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Yüklenen yazılım bu kart modelini tanımıyor.",
+      "en": "The loaded software does not support this board."
+     },
+     "remedy": {
+      "tr": "Daha yeni bir sistem yazın.",
+      "en": "Write a newer system."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 4 uzun, 5 kısa",
+      "en": "ACT: 4 long, 5 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Kart yazılımında (firmware) ölümcül hata.",
+      "en": "Fatal error of the firmware."
+     },
+     "remedy": {
+      "tr": "Sistemi ve açılış yazılımını güncelleyin, bütün ek kartları çıkarıp deneyin.",
+      "en": "Update system and boot software, take off all add-on boards and try again."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "ACT: 4 uzun, 6 veya 7 kısa",
+      "en": "ACT: 4 long, 6 or 7 short"
+     },
+     "lamp": "ACT",
+     "meaning": {
+      "tr": "Besleme arızası (tip A veya B).",
+      "en": "Power failure (type A or B)."
+     },
+     "remedy": {
+      "tr": "Kaynağı ve kabloyu değiştirin, USB ve GPIO bağlantılarını sökün. Sürerse kart arızalıdır.",
+      "en": "Change supply and cable, unplug USB and GPIO. If it stays, the board is faulty."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 22"
+      },
+      {
+       "of": "conf",
+       "where": "section \"LED warning flash codes\""
+      }
+     ]
+    },
+    {
+     "sign": {
+      "tr": "USB aygıtı kapanıyor",
+      "en": "USB device drops out"
+     },
+     "meaning": {
+      "tr": "Soket 500 mA üstünde veya ısınınca kendini kapatır.",
+      "en": "The socket switches off above 500 mA or when it gets hot."
+     },
+     "remedy": {
+      "tr": "Aygıtı ayrı beslemeli hub üzerinden bağlayın.",
+      "en": "Connect the device through a powered hub."
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "sfera-labs.strato-pi.max-xl"
+   ],
+   "sources": [
+    {
+     "of": "ug",
+     "where": "p. 12, 13, 17, 23 to 25"
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan1",
+     "label": "LAN1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "Hızlı ağ portu, doğrudan bilgisayar modülüne bağlıdır. Soket alt yüzdedir.",
+      "en": "The fast network port, joined directly to the computer module. The socket is on the lower side."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 23"
+      }
+     ]
+    },
+    {
+     "id": "lan2",
+     "label": "LAN2",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "İkinci, ayrı ağ portu; örneğin makine ağı için. USB1 ve USB2 ile aynı yerde, en üsttedir.",
+      "en": "Second, separate network port, for the machine network for example. Above USB1 and USB2."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "tips": [
+      {
+       "tr": "LAN1 ile switch değildir; her porta ayrı ağdan adres verin.",
+       "en": "It is no switch with LAN1; give each port an address in its own network."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 23"
+      }
+     ]
+    },
+    {
+     "id": "usb-1",
+     "label": "USB1",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "bottom",
+     "at": {
+      "x": 146.3,
+      "y": 46
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "USB aygıtı için, alttaki soket.",
+      "en": "For a USB device, the lower socket."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış, en çok 500 mA",
+      "en": "USB 2.0, 5 V DC output, 500 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "500 mA aşılırsa soket kendini kapatır. Büyük disk için ayrı beslemeli hub kullanın.",
+       "en": "Above 500 mA the socket switches off. Use a powered hub for a large disk."
+      },
+      {
+       "tr": "Bilgisayar modülü yeniden başlatılırken USB beslemesi de kesilir.",
+       "en": "USB power is also cut while the computer module is power cycled."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 22, 23, 52"
+      }
+     ]
+    },
+    {
+     "id": "usb-2",
+     "label": "USB2",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "bottom",
+     "at": {
+      "x": 146.3,
+      "y": 37.4
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "USB aygıtı için, üstteki soket.",
+      "en": "For a USB device, the upper socket."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış, en çok 500 mA",
+      "en": "USB 2.0, 5 V DC output, 500 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "500 mA aşılırsa soket kendini kapatır. Büyük disk için ayrı beslemeli hub kullanın.",
+       "en": "Above 500 mA the socket switches off. Use a powered hub for a large disk."
+      },
+      {
+       "tr": "Bilgisayar modülü yeniden başlatılırken USB beslemesi de kesilir.",
+       "en": "USB power is also cut while the computer module is power cycled."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 22, 23, 52"
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "ANT",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "bottom",
+     "at": {
+      "x": 125,
+      "y": 23.7
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "İsteğe bağlı Wi-Fi ve Bluetooth anteni. Anten seti yoksa yalnız kesik izi vardır.",
+      "en": "Antenna for Wi-Fi and Bluetooth, an option. Without the kit there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "tips": [
+      {
+       "tr": "Metal pano içinde sinyal çıkmaz, anteni pano dışına uzatın.",
+       "en": "Inside a metal cabinet no signal gets out, lead the antenna outside."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 8, 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "sd-a",
+     "label": "SDA",
+     "is": "micro_sd",
+     "socket": "micro_sd",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Birinci micro SD yuvası, kutu içinde. Fabrika ayarında sistem buradan açılır.",
+      "en": "First micro SD slot, inside the case. With the factory setting the system starts from here."
+     },
+     "tips": [
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      },
+      {
+       "tr": "CM5 ile hızlı kartlarda sorun olabilir, üreticinin yazdığı hız ayarını yapın.",
+       "en": "With a CM5 fast cards may cause trouble, use the speed setting named by the maker."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 17, 23 to 25"
+      }
+     ]
+    },
+    {
+     "id": "sd-b",
+     "label": "SDB",
+     "is": "micro_sd",
+     "socket": "micro_sd",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "İkinci micro SD yuvası, kutu içinde. Ek depolama veya yedek sistem için.",
+      "en": "Second micro SD slot, inside the case. For more storage or a spare system."
+     },
+     "tips": [
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      },
+      {
+       "tr": "Sistem kartı kullanırken yuvayı yazılımdan ayırmayın, veri bozulur.",
+       "en": "Do not switch the slot off in software while the system uses the card, data gets lost."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 17, 23 to 25"
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "label": "",
+     "is": "expansion",
+     "socket": "board",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Kutu içinde M.2 yuvası (Key M, 2242): NVMe disk veya PCIe kart için.",
+      "en": "M.2 slot (key M, 2242) inside the case, for an NVMe disk or a PCIe card."
+     },
+     "level": {
+      "tr": "PCIe Gen 2, 1 hat",
+      "en": "PCIe Gen 2, 1 lane"
+     },
+     "tips": [
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 16, 17, 23"
+      }
+     ]
+    },
+    {
+     "id": "rtc-battery",
+     "label": "",
+     "is": "battery",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Kutu içinde saat pili. Beslemesiz en az 3 yıl dayanır, 5 yılda bir değiştirilir.",
+      "en": "Clock battery inside the case. Lasts 3 years or more without supply, replace it every 5 years."
+     },
+     "level": {
+      "tr": "CR1220 veya BR1220, şarj edilmez",
+      "en": "CR1220 or BR1220, not rechargeable"
+     },
+     "tips": [
+      {
+       "tr": "Eksi yüz dikey karta bakar. Pil çıkınca saat hemen sıfırlanır, sonra saati yeniden ayarlayın.",
+       "en": "The minus side faces the upright board. The clock is lost as soon as the battery is out, set it again."
+      },
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 17 to 19"
+      }
+     ]
+    },
+    {
+     "id": "slot-1-l",
+     "label": "L1",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "bottom",
+     "at": {
+      "x": 66.8,
+      "y": 33.2
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "1. yuvadaki genişleme kartının alt klemensi. Uçlar yukarıdan aşağıya 1–8 numaralıdır.",
+      "en": "Lower terminals of the expansion board in slot 1. Contacts are numbered 1 to 8 from top to bottom."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir. Önce kartın kılavuzuna bakın, sonra bağlayın.",
+       "en": "What a contact does and its voltage depend on the board inside. Read the guide of that board before you wire."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-1-h",
+     "label": "H1",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 66.8,
+      "y": 28.8
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "1. yuvadaki genişleme kartının üst klemensi, 1–8 numaralı. Kart kullanmıyorsa kapaklıdır.",
+      "en": "Upper terminals of the expansion board in slot 1, numbered 1 to 8. Closed by a lid if the board does not use them."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir, kartın kılavuzuna bakın.",
+       "en": "What a contact does and its voltage depend on the board inside, see the guide of that board."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-2-l",
+     "label": "L2",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "bottom",
+     "at": {
+      "x": 47.5,
+      "y": 33.2
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "2. yuvadaki genişleme kartının alt klemensi. Uçlar yukarıdan aşağıya 1–8 numaralıdır.",
+      "en": "Lower terminals of the expansion board in slot 2. Contacts are numbered 1 to 8 from top to bottom."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir. Önce kartın kılavuzuna bakın, sonra bağlayın.",
+       "en": "What a contact does and its voltage depend on the board inside. Read the guide of that board before you wire."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-2-h",
+     "label": "H2",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 47.5,
+      "y": 28.8
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "2. yuvadaki genişleme kartının üst klemensi, 1–8 numaralı. Kart kullanmıyorsa kapaklıdır.",
+      "en": "Upper terminals of the expansion board in slot 2, numbered 1 to 8. Closed by a lid if the board does not use them."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir, kartın kılavuzuna bakın.",
+       "en": "What a contact does and its voltage depend on the board inside, see the guide of that board."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-3-l",
+     "label": "L3",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "bottom",
+     "at": {
+      "x": 28.2,
+      "y": 33.2
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "3. yuvadaki genişleme kartının alt klemensi. Uçlar yukarıdan aşağıya 1–8 numaralıdır.",
+      "en": "Lower terminals of the expansion board in slot 3. Contacts are numbered 1 to 8 from top to bottom."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir. Önce kartın kılavuzuna bakın, sonra bağlayın.",
+       "en": "What a contact does and its voltage depend on the board inside. Read the guide of that board before you wire."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-3-h",
+     "label": "H3",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 28.2,
+      "y": 28.8
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "3. yuvadaki genişleme kartının üst klemensi, 1–8 numaralı. Kart kullanmıyorsa kapaklıdır.",
+      "en": "Upper terminals of the expansion board in slot 3, numbered 1 to 8. Closed by a lid if the board does not use them."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir, kartın kılavuzuna bakın.",
+       "en": "What a contact does and its voltage depend on the board inside, see the guide of that board."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-4-l",
+     "label": "L4",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "bottom",
+     "at": {
+      "x": 8.9,
+      "y": 33.2
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "4. yuvadaki genişleme kartının alt klemensi. Uçlar yukarıdan aşağıya 1–8 numaralıdır.",
+      "en": "Lower terminals of the expansion board in slot 4. Contacts are numbered 1 to 8 from top to bottom."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir. Önce kartın kılavuzuna bakın, sonra bağlayın.",
+       "en": "What a contact does and its voltage depend on the board inside. Read the guide of that board before you wire."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-4-h",
+     "label": "H4",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 8.9,
+      "y": 28.8
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "4. yuvadaki genişleme kartının üst klemensi, 1–8 numaralı. Kart kullanmıyorsa kapaklıdır.",
+      "en": "Upper terminals of the expansion board in slot 4, numbered 1 to 8. Closed by a lid if the board does not use them."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir, kartın kılavuzuna bakın.",
+       "en": "What a contact does and its voltage depend on the board inside, see the guide of that board."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "gnss",
+     "label": "GNSS",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 125,
+      "y": 38
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının konum anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Antenna for positioning of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    },
+    {
+     "id": "lte-1",
+     "label": "LTE-1",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 107.2,
+      "y": 38
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının mobil ağ anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Mobile network antenna of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    },
+    {
+     "id": "lte-2",
+     "label": "LTE-2",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 89,
+      "y": 38
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının mobil ağ anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Mobile network antenna of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "models": [
+    "sfera-labs.strato-pi.max-xs"
+   ],
+   "sources": [
+    {
+     "of": "ug",
+     "where": "p. 12, 13, 17"
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan1",
+     "label": "LAN1",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 0
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "Hızlı ağ portu, doğrudan bilgisayar modülüne bağlıdır. Soket alt yüzdedir.",
+      "en": "The fast network port, joined directly to the computer module. The socket is on the lower side."
+     },
+     "level": {
+      "tr": "10/100/1000 Mbit/s",
+      "en": "10/100/1000 Mbit/s"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 23"
+      }
+     ]
+    },
+    {
+     "id": "lan2",
+     "label": "LAN2",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "front",
+     "at": {
+      "part": "ethernet",
+      "index": 1
+     },
+     "placed": true,
+     "switched": false,
+     "purpose": {
+      "tr": "İkinci, ayrı ağ portu; örneğin makine ağı için. USB1 ve USB2 ile aynı yerde, en üsttedir.",
+      "en": "Second, separate network port, for the machine network for example. Above USB1 and USB2."
+     },
+     "level": {
+      "tr": "10/100 Mbit/s",
+      "en": "10/100 Mbit/s"
+     },
+     "tips": [
+      {
+       "tr": "LAN1 ile switch değildir; her porta ayrı ağdan adres verin.",
+       "en": "It is no switch with LAN1; give each port an address in its own network."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 23"
+      }
+     ]
+    },
+    {
+     "id": "usb-1",
+     "label": "USB1",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "bottom",
+     "at": {
+      "x": 92.7,
+      "y": 45.9
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "USB aygıtı için, alttaki soket.",
+      "en": "For a USB device, the lower socket."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış, en çok 500 mA",
+      "en": "USB 2.0, 5 V DC output, 500 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "500 mA aşılırsa soket kendini kapatır. Büyük disk için ayrı beslemeli hub kullanın.",
+       "en": "Above 500 mA the socket switches off. Use a powered hub for a large disk."
+      },
+      {
+       "tr": "Bilgisayar modülü yeniden başlatılırken USB beslemesi de kesilir.",
+       "en": "USB power is also cut while the computer module is power cycled."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 22, 23, 52"
+      }
+     ]
+    },
+    {
+     "id": "usb-2",
+     "label": "USB2",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "bottom",
+     "at": {
+      "x": 92.7,
+      "y": 37.3
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "USB aygıtı için, üstteki soket.",
+      "en": "For a USB device, the upper socket."
+     },
+     "level": {
+      "tr": "USB 2.0, 5 V DC çıkış, en çok 500 mA",
+      "en": "USB 2.0, 5 V DC output, 500 mA at most"
+     },
+     "tips": [
+      {
+       "tr": "500 mA aşılırsa soket kendini kapatır. Büyük disk için ayrı beslemeli hub kullanın.",
+       "en": "Above 500 mA the socket switches off. Use a powered hub for a large disk."
+      },
+      {
+       "tr": "Bilgisayar modülü yeniden başlatılırken USB beslemesi de kesilir.",
+       "en": "USB power is also cut while the computer module is power cycled."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 22, 23, 52"
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "ANT",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "bottom",
+     "at": {
+      "x": 71.2,
+      "y": 23.6
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "İsteğe bağlı Wi-Fi ve Bluetooth anteni. Anten seti yoksa yalnız kesik izi vardır.",
+      "en": "Antenna for Wi-Fi and Bluetooth, an option. Without the kit there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "tips": [
+      {
+       "tr": "Metal pano içinde sinyal çıkmaz, anteni pano dışına uzatın.",
+       "en": "Inside a metal cabinet no signal gets out, lead the antenna outside."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 8, 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "label": "",
+     "is": "expansion",
+     "socket": "board",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Kutu içinde M.2 yuvası (Key M, 2242): NVMe disk veya PCIe kart için.",
+      "en": "M.2 slot (key M, 2242) inside the case, for an NVMe disk or a PCIe card."
+     },
+     "level": {
+      "tr": "PCIe Gen 2, 1 hat",
+      "en": "PCIe Gen 2, 1 lane"
+     },
+     "tips": [
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 16, 17, 23"
+      }
+     ]
+    },
+    {
+     "id": "rtc-battery",
+     "label": "",
+     "is": "battery",
+     "socket": "battery",
+     "face": "back",
+     "covered": true,
+     "purpose": {
+      "tr": "Kutu içinde saat pili. Beslemesiz en az 3 yıl dayanır, 5 yılda bir değiştirilir.",
+      "en": "Clock battery inside the case. Lasts 3 years or more without supply, replace it every 5 years."
+     },
+     "level": {
+      "tr": "CR1220 veya BR1220, şarj edilmez",
+      "en": "CR1220 or BR1220, not rechargeable"
+     },
+     "tips": [
+      {
+       "tr": "Eksi yüz dikey karta bakar. Pil çıkınca saat hemen sıfırlanır, sonra saati yeniden ayarlayın.",
+       "en": "The minus side faces the upright board. The clock is lost as soon as the battery is out, set it again."
+      },
+      {
+       "tr": "Kutuyu açmadan önce beslemeyi, USB ve ağ kablolarını sökün.",
+       "en": "Unplug supply, USB and network cables before you open the case."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 17 to 19"
+      }
+     ]
+    },
+    {
+     "id": "slot-1-l",
+     "label": "L1",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "bottom",
+     "at": {
+      "x": 13.1,
+      "y": 33
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "1. yuvadaki genişleme kartının alt klemensi. Uçlar yukarıdan aşağıya 1–8 numaralıdır.",
+      "en": "Lower terminals of the expansion board in slot 1. Contacts are numbered 1 to 8 from top to bottom."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir. Önce kartın kılavuzuna bakın, sonra bağlayın.",
+       "en": "What a contact does and its voltage depend on the board inside. Read the guide of that board before you wire."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "slot-1-h",
+     "label": "H1",
+     "is": "expansion",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 13.1,
+      "y": 29
+     },
+     "placed": true,
+     "turned": true,
+     "pitch": 3.75,
+     "rows": [
+      [
+       "8",
+       "7",
+       "6",
+       "5",
+       "4",
+       "3",
+       "2",
+       "1"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 1. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 1 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "2": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 2. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 2 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "3": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 3. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 3 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "4": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 4. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 4 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "5": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 5. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 5 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "6": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 6. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 6 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "7": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 7. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 7 of the board. Its task and voltage depend on the board in the slot."
+       }
+      },
+      "8": {
+       "role": "signal",
+       "what": {
+        "tr": "Karttaki 8. uç. Görevi ve gerilimi yuvadaki karta bağlıdır.",
+        "en": "Contact 8 of the board. Its task and voltage depend on the board in the slot."
+       }
+      }
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "1. yuvadaki genişleme kartının üst klemensi, 1–8 numaralı. Kart kullanmıyorsa kapaklıdır.",
+      "en": "Upper terminals of the expansion board in slot 1, numbered 1 to 8. Closed by a lid if the board does not use them."
+     },
+     "tips": [
+      {
+       "tr": "Uçların görevi ve gerilimi takılı karta göre değişir, kartın kılavuzuna bakın.",
+       "en": "What a contact does and its voltage depend on the board inside, see the guide of that board."
+      }
+     ],
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 12, 13"
+      }
+     ]
+    },
+    {
+     "id": "gnss",
+     "label": "GNSS",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 71.4,
+      "y": 38.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının konum anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Antenna for positioning of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    },
+    {
+     "id": "lte-1",
+     "label": "LTE-1",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 53.6,
+      "y": 38.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının mobil ağ anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Mobile network antenna of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    },
+    {
+     "id": "lte-2",
+     "label": "LTE-2",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "top",
+     "at": {
+      "x": 35.5,
+      "y": 38.4
+     },
+     "placed": true,
+     "optional": true,
+     "purpose": {
+      "tr": "LTE kartının mobil ağ anteni. Kart yoksa yalnız kesik izi vardır.",
+      "en": "Mobile network antenna of the LTE board. Without the board there is only a pre-cut opening."
+     },
+     "level": {
+      "tr": "SMA soketi",
+      "en": "SMA socket"
+     },
+     "sources": [
+      {
+       "of": "ug",
+       "where": "p. 13"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { type Entry, useCan, useDrivers, useLibrary, useRetry } from '../api/queries'
 import type { DeviceClass } from '../api/types'
+import { hasDetails } from '../drawings'
 import { useI18n } from '../i18n'
+import { FACES, type Face } from '../technical/types'
 import { useAddress, useTypedText } from '../ui/address'
 import { Loading } from '../ui/base'
 import { Failed } from '../ui/Failed'
@@ -12,6 +15,7 @@ import { Differences, Lineup, MOST } from './library/Compare'
 import { Dock } from './library/Dock'
 import { KindChips, NothingFound, SearchRow, VendorChips } from './library/Filters'
 import { calm, useFlow } from './library/flow'
+import { Inspector } from './library/inspect/Inspector'
 import { ModelDetails } from './library/ModelDetails'
 import { Ruler } from './library/Ruler'
 import { Shelves } from './library/Shelves'
@@ -21,6 +25,14 @@ import { Welcome } from './library/Welcome'
 
 export { LibraryBrowser } from './library/Browser'
 export { ModelDetails } from './library/ModelDetails'
+
+/** Stands for the page of a device, from which the close look can be opened too. */
+const AWAY = 'away'
+/** For a link that leads to the close look of a model and, once it is closed, back again. */
+export const closeLook = (model: string) => ({
+  to: `/kutuphane?model=${encodeURIComponent(model)}&incele=front`,
+  state: { opened: AWAY },
+})
 
 /** Where the drawing of a model stands before it flows to its new place. */
 type Place = 'shelf' | 'stage'
@@ -46,6 +58,9 @@ function Showroom() {
   const lib = useLibrary()
   const engineer = useCan('engineer')
   const [params, change] = useAddress()
+  const navigate = useNavigate()
+  /** The page from which the close look was opened. */
+  const { opened } = (useLocation().state ?? {}) as { opened?: string }
   const [q, setQ] = useTypedText('ara')
   const [adding, setAdding] = useState<Entry>()
   const [details, setDetails] = useState(false)
@@ -63,6 +78,9 @@ function Showroom() {
     .flatMap((id) => lib.byId.get(id) ?? [])
     .slice(0, MOST)
   const comparing = compared.length > 0
+  /** The side of the device that is looked at closely, on the whole page. */
+  const face =
+    entry && !comparing && hasDetails(entry.model) ? FACES.find((f) => f === params.get('incele')) : undefined
   const [vendor, kind, size] = [params.get('marka') ?? '', params.get('tur') ?? '', params.get('ekran') ?? '']
   const filter = useMemo<Filter>(
     () => ({ q, vendor, kind: kind as DeviceClass | '', size: size as SizeId | '' }),
@@ -86,7 +104,7 @@ function Showroom() {
 
   /** The browser carries the drawing of `id` to its new place once the address has changed. */
   const arrival = useRef<{ model: string; shelvesAt?: number; done: () => void }>(undefined)
-  const shown = `${params.get('model') ?? ''}|${params.get('kiyas') ?? ''}`
+  const shown = [params.get('model') ?? '', params.get('kiyas') ?? '', params.get('incele') ?? ''].join('|')
   useLayoutEffect(() => {
     if (arrival.current?.model !== shown) return
     const { shelvesAt, done } = arrival.current
@@ -100,20 +118,31 @@ function Showroom() {
       done()
     })
   })
-  const glide = (to: { model?: string; kiyas?: string }, id?: string, from: Place = 'stage') => {
-    const next = { model: params.get('model') ?? '', kiyas: params.get('kiyas') ?? '', ...to }
-    const model = `${next.model}|${next.kiyas}`
+  const glide = (to: { model?: string; kiyas?: string; incele?: Face | '' }, id?: string, from: Place = 'stage') => {
+    const now = {
+      model: params.get('model') ?? '',
+      kiyas: params.get('kiyas') ?? '',
+      incele: params.get('incele') ?? '',
+    }
+    const next = { ...now, ...to }
+    const model = `${next.model}|${next.kiyas}|${next.incele}`
     if (model === shown) return
     chosenHere.current = next.model
-    // Looking around in the library is one step back in the browser, not fifty.
-    const options = { replace: !!shown.replace('|', '') }
+    // Looking around in the library is one step back in the browser, not fifty. The close look is one of its own.
+    const isOpening = !!next.incele && !now.incele
+    const options = {
+      replace: !!shown.replaceAll('|', '') && !isOpening,
+      state: next.incele ? { opened: isOpening ? shown : opened } : undefined,
+    }
     flow(
       id ? { id, from } : undefined,
       () =>
         new Promise<void>((done) => {
           const shelvesAt = from === 'shelf' ? shelves.current?.getBoundingClientRect().top : undefined
           arrival.current = { model, shelvesAt, done }
-          change(next, options)
+          // It ends where it began, so that one step back in the browser is not the same page again.
+          if (now.incele && opened === model) navigate(-1)
+          else change(next, options)
         }),
     )
   }
@@ -173,7 +202,7 @@ function Showroom() {
 
   // The button that was used is gone together with what stood on the stage before.
   const front = useRef<HTMLDivElement>(null)
-  const scene = comparing ? 'comparison' : entry ? 'model' : 'welcome'
+  const scene = face ? 'look' : comparing ? 'comparison' : entry ? 'model' : 'welcome'
   const before = useRef(scene)
   useEffect(() => {
     if (before.current === scene) return
@@ -181,101 +210,129 @@ function Showroom() {
     if (document.activeElement === document.body) front.current?.focus({ preventScroll: true })
   }, [scene])
 
+  // What stands under the close look keeps its place meanwhile.
+  const left = useRef(0)
+  const close = !!face
+  useLayoutEffect(() => {
+    stage.current?.closest('main')?.scrollTo({ top: close ? 0 : left.current, behavior: 'instant' })
+  }, [close])
+  const look = () => {
+    left.current = stage.current?.closest('main')?.scrollTop ?? 0
+    if (entry) glide({ incele: 'front' }, entry.model.id)
+  }
+  /** There is no other model in the family to go to. */
+  const alone = family.length < 2
+  const step = (by: number) => glide({ model: family[(at + by + family.length) % family.length]!.id })
+
   const filters = { filter, onChange: filterBy, found }
   const add = engineer && entry ? () => setAdding(entry) : undefined
   return (
     <>
-      <StageSurface ref={stage}>
-        <div ref={top} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-110 max-h-full" />
-        <div
-          ref={front}
-          tabIndex={-1}
-          className="relative z-2 flex flex-col px-5 pt-7 pb-8 outline-none sm:min-h-[540px] sm:px-8 sm:pt-9"
-        >
-          {comparing ? (
-            <Lineup
-              list={compared}
-              full={full}
-              moving={inView ? onStage : undefined}
-              onRemove={pick}
-              onOpen={(e) => glide({ model: e.model.id, kiyas: '' }, e.model.id)}
-              onClose={() => glide({ kiyas: '' })}
-            />
-          ) : entry ? (
-            <Showcase
-              entry={entry}
-              place={`${at + 1} / ${family.length}`}
-              moving={inView && onStage === entry.model.id}
-              details={details}
-              onAdd={add}
-              onCompare={compare}
-              onDetails={() => setDetails(!details)}
-              onStep={(by) => glide({ model: family[(at + by + family.length) % family.length]!.id })}
-              onVendor={() => {
-                filterBy({ ...NO_FILTER, vendor: entry.vendor.id })
-                tools.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' })
-              }}
-              onFamily={() => toFamily(entry.family.id)}
-              onClose={() => glide({ model: '' }, entry.model.id)}
-            />
-          ) : (
-            <Welcome moving={onStage} onPick={(e) => pick(e, 'stage')} />
-          )}
-        </div>
-      </StageSurface>
-      {comparing && compared.length > 1 && (
-        <div className="px-5 pb-12 sm:px-8">
-          <Differences list={compared} />
-        </div>
-      )}
-      {!comparing && entry && details && (
-        <div className="px-5 py-10 sm:px-8">
-          <ModelDetails entry={entry} />
-        </div>
-      )}
-
-      <div ref={tools} className="sticky top-0 z-10 border-b border-line bg-sheet px-5 py-3 sm:px-8">
-        <SearchRow {...filters} />
-      </div>
-      {found.total > 0 && (
-        <div className="flex flex-col gap-3 px-5 pt-5 pb-10 sm:px-8">
-          <VendorChips {...filters} />
-          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-            <KindChips {...filters} />
-            <Ruler scale={scale} onChange={setScale} />
-          </div>
-        </div>
-      )}
-      <div ref={shelves}>
-        <Shelves
-          families={found.families}
-          scale={scale}
-          marked={comparing ? compared.map((e) => e.model.id) : entry ? [entry.model.id] : []}
-          many={comparing}
-          moving={onShelf}
-          codes={/\d/.test(q)}
-          onPick={pickFromShelf}
+      {entry && face && (
+        <Inspector
+          entry={entry}
+          face={face}
+          place={`${at + 1} / ${family.length}`}
+          moving={onStage === entry.model.id}
+          onFace={(to) => change({ incele: to }, { replace: true, state: { opened } })}
+          onStep={alone ? undefined : step}
+          onClose={() => (opened === AWAY ? navigate(-1) : glide({ incele: '' }, entry.model.id))}
         />
-      </div>
-      {!found.total && (
-        <NothingFound onChange={filterBy}>
-          <Relatives entries={nearest(lib.entries, q)} onPick={pick} />
-        </NothingFound>
       )}
-      <Dock
-        list={comparing ? compared : entry ? [entry] : []}
-        comparing={comparing}
-        full={full}
-        open={!inView && (comparing || !!entry)}
-        moving={inView ? undefined : onStage}
-        onRaise={raise}
-        onCompare={compare}
-        onAdd={add}
-      />
-      <p role="status" className="sr-only">
-        {full ? t('compare_full') : comparing ? t('compare_n', { n: compared.length }) : entry?.model.name}
-      </p>
-      {adding && <DeviceForm entry={adding} onClose={() => setAdding(undefined)} />}
+      <div hidden={close}>
+        <StageSurface ref={stage} morph={!close}>
+          <div ref={top} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-110 max-h-full" />
+          <div
+            ref={front}
+            tabIndex={-1}
+            className="relative z-2 flex flex-col px-5 pt-7 pb-8 outline-none sm:min-h-[540px] sm:px-8 sm:pt-9"
+          >
+            {comparing ? (
+              <Lineup
+                list={compared}
+                full={full}
+                moving={inView ? onStage : undefined}
+                onRemove={pick}
+                onOpen={(e) => glide({ model: e.model.id, kiyas: '' }, e.model.id)}
+                onClose={() => glide({ kiyas: '' })}
+              />
+            ) : entry ? (
+              <Showcase
+                entry={entry}
+                place={`${at + 1} / ${family.length}`}
+                moving={inView && !close && onStage === entry.model.id}
+                details={details}
+                onAdd={add}
+                onCompare={compare}
+                onDetails={() => setDetails(!details)}
+                onStep={alone ? undefined : step}
+                onLook={hasDetails(entry.model) ? look : undefined}
+                onVendor={() => {
+                  filterBy({ ...NO_FILTER, vendor: entry.vendor.id })
+                  tools.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' })
+                }}
+                onFamily={() => toFamily(entry.family.id)}
+                onClose={() => glide({ model: '' }, entry.model.id)}
+              />
+            ) : (
+              <Welcome moving={onStage} onPick={(e) => pick(e, 'stage')} />
+            )}
+          </div>
+        </StageSurface>
+        {comparing && compared.length > 1 && (
+          <div className="px-5 pb-12 sm:px-8">
+            <Differences list={compared} />
+          </div>
+        )}
+        {!comparing && entry && details && (
+          <div className="px-5 py-10 sm:px-8">
+            <ModelDetails entry={entry} />
+          </div>
+        )}
+
+        <div ref={tools} className="sticky top-0 z-10 border-b border-line bg-sheet px-5 py-3 sm:px-8">
+          <SearchRow {...filters} />
+        </div>
+        {found.total > 0 && (
+          <div className="flex flex-col gap-3 px-5 pt-5 pb-10 sm:px-8">
+            <VendorChips {...filters} />
+            <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+              <KindChips {...filters} />
+              <Ruler scale={scale} onChange={setScale} />
+            </div>
+          </div>
+        )}
+        <div ref={shelves}>
+          <Shelves
+            families={found.families}
+            scale={scale}
+            marked={comparing ? compared.map((e) => e.model.id) : entry ? [entry.model.id] : []}
+            many={comparing}
+            moving={onShelf}
+            codes={/\d/.test(q)}
+            onPick={pickFromShelf}
+          />
+        </div>
+        {!found.total && (
+          <NothingFound onChange={filterBy}>
+            <Relatives entries={nearest(lib.entries, q)} onPick={pick} />
+          </NothingFound>
+        )}
+        <Dock
+          list={comparing ? compared : entry ? [entry] : []}
+          comparing={comparing}
+          full={full}
+          open={!inView && (comparing || !!entry)}
+          moving={inView ? undefined : onStage}
+          onRaise={raise}
+          onCompare={compare}
+          onAdd={add}
+        />
+        <p role="status" className="sr-only">
+          {full ? t('compare_full') : comparing ? t('compare_n', { n: compared.length }) : entry?.model.name}
+        </p>
+        {adding && <DeviceForm entry={adding} onClose={() => setAdding(undefined)} />}
+      </div>
     </>
   )
 }

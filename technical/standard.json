@@ -1,0 +1,3725 @@
+{
+  "sources": {
+    "pncabling": {
+      "title": "PROFINET Cabling and Interconnection Technology, 2.252, V5.3 (PROFIBUS & PROFINET International, 2023)",
+      "url": "https://se.profibus.com/fileadmin/media/downloadsection/installation_guide/PN-Cabling-Guide_2252_V53_May23.pdf"
+    },
+    "pnasm": {
+      "title": "PROFINET Installation Guideline: Cabling and Assembly, 8.072, V2.12 (PROFIBUS & PROFINET International, 2022)",
+      "url": "https://se.profibus.com/fileadmin/media/downloadsection/installation_guide/PROFINET_Assembling_8072_V212_Sept22.pdf"
+    },
+    "pbasm": {
+      "title": "PROFIBUS Installation Guideline: Cabling and Assembly, 8.022, V1.47 (PROFIBUS & PROFINET International, 2020)",
+      "url": "https://se.profibus.com/fileadmin/media/downloadsection/installation_guide/PROFIBUS_Assembling_8022_V147_Sep20.pdf"
+    },
+    "pbnet": {
+      "title": "SIMATIC NET PROFIBUS Network Manual, 04/2009, C79000-G8976-C124-03 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/591/35222591/att_105793/v1/mn_pbnets_76.pdf"
+    },
+    "s7300": {
+      "title": "S7-300 CPU 31xC and CPU 31x: Installation, 03/2011, A5E00105492-12 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/499/13008499/att_108151/v1/s7300_cpu_31xc_and_cpu_31x_operating_instructions_en-US_en-US.pdf"
+    },
+    "comfort": {
+      "title": "SIMATIC HMI Comfort Panels, Operating Instructions, 03/2012, A5E03404994-02 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/233/49313233/att_59649/v1/hmi_comfort_panels_operating_instructions_en-US_en-US.pdf"
+    },
+    "emc": {
+      "title": "The EMC Directive 2014/30/EU in Practice, 10/2024, A5E36921113002A/RS-AB/002 (Siemens)",
+      "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:35693b57-596d-4f23-977b-3f10baa47c1d/controlpanelsemec-techguide-icp-us.pdf"
+    },
+    "analog": {
+      "title": "SIMATIC S7-1500, ET 200MP, ET 200SP: Analogwertverarbeitung, 06/2014, A5E03461438-AC (Siemens, German)",
+      "url": "https://cache.industry.siemens.com/dl/files/094/67989094/att_57769/v1/s71500_analog_value_processing_manual_de-DE_de-DE.pdf"
+    },
+    "ditypes": {
+      "title": "Connection of Encoder Types in Compliance with IEC 61131-2 to DI Modules, entry 109477921 (Siemens, 2015)",
+      "url": "https://cache.industry.siemens.com/dl/files/921/109477921/att_863631/v2/109477921_Compliance_IEC_61131-2_DI_module_en.pdf"
+    },
+    "fx3gc": {
+      "title": "FX3GC Series Hardware Manual, JY997D45201 D, 11/2016 (Mitsubishi Electric)",
+      "url": "https://eu-assets.contentstack.com/v3/assets/blt5412ff9af9aef77f/blta14763b09177885a/61725d468a05786c3d922860/JY997D45201-D.pdf"
+    },
+    "relayuse": {
+      "title": "Relay: cautions for use (Panasonic Industry)",
+      "url": "https://industry.panasonic.com/global/en/products/control/relay/cautions_use"
+    },
+    "acmodule": {
+      "title": "AC500: Replace a module without hot swap (ABB)",
+      "url": "https://en.help.plc.abb.com/replace_a_module_without_hot_swap.html"
+    },
+    "rs485guide": {
+      "title": "The RS-485 Design Guide, SLLA272D (Texas Instruments, 2021)",
+      "url": "https://www.ti.com/lit/an/slla272d/slla272d.pdf"
+    },
+    "rs422": {
+      "title": "RS-422 and RS-485 Standards Overview and System Configurations, SLLA070D (Texas Instruments)",
+      "url": "https://www.ti.com/lit/an/slla070d/slla070d.pdf"
+    },
+    "rs232": {
+      "title": "Interface Circuits for TIA/EIA-232-F, SLLA037A (Texas Instruments)",
+      "url": "https://www.ti.com/lit/an/slla037a/slla037a.pdf"
+    },
+    "serialpins": {
+      "title": "Pinouts for Serial Interfaces, technical reference (Black Box, 1997)",
+      "url": "https://ftp1.digi.com/support/images/PinoutStndrds.pdf"
+    },
+    "cia303": {
+      "title": "CiA 303-1: Cabling and connector pin assignment, V1.9.0 (CAN in Automation, 2017)",
+      "url": "https://forum.opencyphal.org/uploads/short-url/sD8Lh7kPVdOfL9hOrx7jNR30QV9.pdf"
+    },
+    "canphy": {
+      "title": "Controller Area Network Physical Layer Requirements, SLLA270 (Texas Instruments)",
+      "url": "https://www.ti.com/lit/an/slla270/slla270.pdf"
+    },
+    "usbc": {
+      "title": "USB Type-C Cable and Connector Specification, Release 1.3, July 2017 (USB 3.0 Promoter Group)",
+      "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/USB-Type_2D00_C-Specification-Release-1.3.pdf"
+    },
+    "usblength": {
+      "title": "What is the maximum length allowable for a single USB cable? (Digi)",
+      "url": "https://www.digi.com/Support/knowledge-base/what-is-the-maximum-length-allowable-for-a-single"
+    },
+    "usbhw": {
+      "title": "USB hardware (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/USB_hardware"
+    },
+    "microab": {
+      "title": "SAMA5D27 SOM1 Kit1 User's Guide, 3.2.7.3 USB-A Interface (Microchip)",
+      "url": "https://onlinedocs.microchip.com/oxy/GUID-4F28D8A1-1A8D-4973-B7C3-4F63D191E011-en-US-4/GUID-A7226F0B-2AB1-4C3F-B770-488DAAAAD8AD.html"
+    },
+    "ipc227e": {
+      "title": "SIMATIC IPC227E Operating Instructions, 06/2015 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/846/109477846/att_850630/v1/ipc227e_operating_instructions_en-US_en-US.pdf"
+    },
+    "ipc427c": {
+      "title": "SIMATIC IPC427C Operating Instructions, 10/2010 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/954/37028954/att_62774/v1/ipc_427c_operating_instructions_en-US_en-US.pdf"
+    },
+    "pc677": {
+      "title": "SIMATIC Panel PC 677 Operating Instructions, 07/2006, A5E00877769-01 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/711/21457711/att_108682/v1/SIMATIC_Panel_PC_677_BA_en.pdf"
+    },
+    "atlas": {
+      "title": "Industrial Flat Panel PC Monitor User's Guide, Appendix A, Rev. J 08/22 (AutomationDirect)",
+      "url": "https://cdn.automationdirect.com/static/manuals/atlasmonitorsm/appx.pdf"
+    },
+    "dvi": {
+      "title": "CX5000: DVI-D connection (Beckhoff)",
+      "url": "https://infosys.beckhoff.com/content/1033/cx5000_hw/212990347.html"
+    },
+    "hdmipins": {
+      "title": "HDMI and MHL poster, 3606-8489-82, V03.02 (Rohde & Schwarz)",
+      "url": "https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_brochures_and_datasheets/pdf_1/HDMI_po_en_3606-8489-82_v0302.pdf"
+    },
+    "hdmi": {
+      "title": "HDMI (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/HDMI"
+    },
+    "sdcard": {
+      "title": "Capacity: SD, SDHC, SDXC and SDUC (SD Association)",
+      "url": "https://www.sdcard.org/developers/sd-standard-overview/capacity-sd-sdhc-sdxc-sduc/"
+    },
+    "antenna": {
+      "title": "SCALANCE WxM763 Operating Instructions, 04/2024, C79000-G8976-C653-05 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/597/109963597/att_1276949/v1/BA_SCALANCE-WxM763_76_en-US.pdf"
+    },
+    "rpi": {
+      "title": "Raspberry Pi computers: GPIO (Raspberry Pi)",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html"
+    },
+    "usbpd": {
+      "title": "USB Charger (USB Power Delivery) (USB-IF)",
+      "url": "https://www.usb.org/usb-charger-pd"
+    },
+    "poe": {
+      "title": "Power over Ethernet (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet"
+    },
+    "vgawiki": {
+      "title": "VGA connector (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/VGA_connector"
+    },
+    "pcadapter": {
+      "title": "PC Adapter USB, 10/2007, A5E01134250-01 (Siemens)",
+      "url": "https://cache.industry.siemens.com/dl/files/464/16983464/att_109094/v1/PC_Adapter_USB_e.pdf"
+    }
+  },
+  "kinds": {
+    "ethernet": {
+      "purpose": {
+        "tr": "Ağ soketi: program yükleme ve izleme, HMI ile PLC arası haberleşme, uzak G/Ç, sürücü ve üst sistem bağlantısı bu soketten yapılır.",
+        "en": "Network socket: loading and watching the program, talk between panel and PLC, remote I/O, drives and higher systems all run over it."
+      },
+      "level": {
+        "tr": "100 Mbit/s için 2 tel çifti, 1000 Mbit/s için 4 tel çifti; bakır kabloda en çok 100 m",
+        "en": "2 wire pairs up to 100 Mbit/s, 4 pairs for 1000 Mbit/s; copper line up to 100 m"
+      },
+      "tips": [
+        {
+          "tr": "Bakır hat cihazdan cihaza, ek bağlantılar dahil en çok 100 m olur. Daha uzağa veya başka binaya fiber çekin; fiber cihazları birbirinden yalıtır ve parazit almaz.",
+          "en": "A copper line from device to device is 100 m at most, joints included. Go further, or to another building, with fibre: it isolates the devices and picks up no interference."
+        },
+        {
+          "tr": "İki soketli cihaz her zaman switch değildir: bazılarında soketler dahili switch ile bağlıdır (tek IP, hat kurulabilir), bazılarında ayrı ağlardır. Hat kurulduysa aradaki cihazın switch bölümü durunca arkasındakiler de kopar.",
+          "en": "Two sockets do not always make a switch: on some devices they are joined by a built-in switch (one IP address, a line can be built), on others they are separate networks. In a line, all devices behind one are cut off when its switch part stops."
+        },
+        {
+          "tr": "Panoda ekranlı endüstriyel kablo kullanın, ekranı iki uçta topraklayın ve pano girişinde geniş yüzeyle baraya bağlayın. Sabit tesisatta tek telli (tip A), hareketli yerde esnek (tip B, C) kablo seçin.",
+          "en": "Use shielded industrial cable, earth the shield at both ends and clamp it over a large area where it enters the cabinet. Take solid wire (type A) for fixed laying and flexible cable (type B, C) where it moves."
+        },
+        {
+          "tr": "Kabloyu keskin bükmeyin: bir kez bükmede kablo çapının yaklaşık 10 katı, sürekli bükülen yerde 20 katı yarıçap bırakın.",
+          "en": "Do not bend the cable sharply: leave a radius of about 10 times its diameter for a single bend and 20 times where it bends again and again."
+        }
+      ],
+      "sources": [
+        {
+          "of": "pncabling",
+          "where": "Table 1, p. 18; p. 31; Table 117, p. 123"
+        },
+        {
+          "of": "pnasm",
+          "where": "p. 23, 26, 37, 40, 50"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 192, note 1 (integrated switch)"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 153 (line behind an integrated switch)"
+        }
+      ]
+    },
+    "fiber": {
+      "purpose": {
+        "tr": "Fiber optik ağ bağlantısı: uzun mesafede, binalar arasında ve parazitin çok olduğu yerde bakır kablo yerine kullanılır.",
+        "en": "Optical network link: used instead of copper for long distances, between buildings and where interference is strong."
+      },
+      "level": {
+        "tr": "PROFINET için: POF 50 m, PCF 100 m, çok modlu 2000 m, tek modlu 14 000 m. 1000 Mbit/s hızda çok modlu 1 km, tek modlu 10 km",
+        "en": "For PROFINET: POF 50 m, PCF 100 m, multimode 2000 m, single-mode 14,000 m. At 1000 Mbit/s multimode 1 km, single-mode 10 km"
+      },
+      "tips": [
+        {
+          "tr": "Bağlantıda verici karşı tarafın alıcısına gelmelidir, yani iki lif çapraz gider. Işık yoksa önce iki lifin yerini kontrol edin.",
+          "en": "The transmitter must meet the receiver of the other side, so the two fibres cross. If there is no link, check first whether the two fibres are swapped."
+        },
+        {
+          "tr": "Boş soket ve fişlere toz kapağı takın. Takmadan önce uç yüzeyi izopropil alkollü, tiftiksiz bezle tek yönde silin; kir bağlantıyı bozar.",
+          "en": "Keep dust caps on unused sockets and plugs. Before plugging in, wipe the end face in one direction with a lint-free tissue and isopropyl alcohol; dirt spoils the link."
+        },
+        {
+          "tr": "Çalışan vericiye bağlı lifin ucuna bakmayın: 850 ve 1300 nm ışığı göz görmez ama göze zarar verebilir.",
+          "en": "Never look into a fibre that is connected to a working transmitter: the eye does not see light of 850 and 1300 nm, but it can be hurt by it."
+        },
+        {
+          "tr": "Lifi genelde kablo çapının 15 katından dar bükmeyin ve çekerken zorlamayın; hasar bazen yıllar sonra kopukluk yapar.",
+          "en": "As a rule do not bend the cable tighter than 15 times its diameter and do not pull it hard; the damage may show years later as dropouts."
+        }
+      ],
+      "sources": [
+        {
+          "of": "pnasm",
+          "where": "Table 6, p. 40; p. 26, 29, 41, 63, 74"
+        },
+        {
+          "of": "pncabling",
+          "where": "Table 1, p. 18"
+        }
+      ]
+    },
+    "rs232": {
+      "purpose": {
+        "tr": "İki cihaz arasında noktadan noktaya seri bağlantı: programlama, yazıcı, barkod okuyucu, modem veya HMI ile PLC arası.",
+        "en": "Serial link from one device to exactly one other: programming, printer, barcode reader, modem or panel to PLC."
+      },
+      "level": {
+        "tr": "Verici ±5 ile ±15 V, alıcı eşiği ±3 V; en çok ±25 V. Kablo yaklaşık 15–20 m",
+        "en": "Driver ±5 to ±15 V, receiver threshold ±3 V; never above ±25 V. Cable about 15–20 m"
+      },
+      "tips": [
+        {
+          "tr": "Kablo sınırı metreden çok kapasitedir: toplam 2500 pF, sıradan kabloda yaklaşık 15–20 m eder. Daha uzağa RS-422 veya RS-485 ile gidin.",
+          "en": "The limit of the cable is its capacitance rather than its length: 2500 pF in all, about 15 to 20 m of common cable. Go further with RS-422 or RS-485."
+        },
+        {
+          "tr": "9 uçlu sokette bilgisayar tipi cihaz (DTE) 3 numaradan, modem tipi cihaz (DCE) 2 numaradan gönderir; 25 uçluda tersidir. İki DTE arasında 2 ile 3 çapraz olan null modem kablosu gerekir.",
+          "en": "On 9 contacts a device of the computer type (DTE) sends on 3, one of the modem type (DCE) on 2; on 25 contacts it is the other way round. Two DTEs need a null modem cable, in which 2 and 3 cross."
+        },
+        {
+          "tr": "Birçok PLC ve HMI üreticisi aynı 9 uçlu soketi kendine göre bağlar, bazen içinde 24 V de vardır. Kabloyu üreticinin tablosuna göre yapın.",
+          "en": "Many makers of PLCs and panels wire the same 9-pin socket in their own way, sometimes even with 24 V on it. Make the cable by the table of the maker."
+        }
+      ],
+      "sources": [
+        {
+          "of": "rs232",
+          "where": "p. 3, 4, 7, 8"
+        },
+        {
+          "of": "serialpins",
+          "where": "p. 2"
+        },
+        {
+          "of": "pbnet",
+          "where": "Table 4-4, p. 70 (24 V on a 9-pin socket)"
+        }
+      ]
+    },
+    "rs485": {
+      "purpose": {
+        "tr": "İki telli seri hat: Modbus RTU, sürücü, enerji analizörü, HMI ve PLC gibi çok sayıda cihaz aynı kabloya sırayla bağlanır.",
+        "en": "Two-wire serial line: many devices such as Modbus RTU slaves, drives, power meters, panels and PLCs hang on the same cable one after the other."
+      },
+      "level": {
+        "tr": "Fark sinyali: verici en az 1,5 V, alıcı eşiği 200 mV; ortak mod -7 ile +12 V. Düşük hızda yaklaşık 1200 m",
+        "en": "Differential signal: driver at least 1.5 V, receiver threshold 200 mV; common mode -7 to +12 V. About 1200 m at low speed"
+      },
+      "tips": [
+        {
+          "tr": "Hattın yalnız iki ucuna 120 Ω koyun, aradaki cihazların direncini kapatın. Kabloyu cihazdan cihaza sırayla götürün, yıldız yapmayın, yan kolları kısa tutun.",
+          "en": "Put 120 Ω at the two ends of the line only and switch it off at all devices between. Run the cable from device to device, not as a star, and keep stubs short."
+        },
+        {
+          "tr": "120 Ω bükümlü çift ekranlı kablo kullanın. Hesap için: metre çarpı bit/s 10 milyonu geçmesin; hız arttıkça hat kısalır.",
+          "en": "Use shielded twisted pair of 120 Ω. As a rule of thumb metres times bit/s stays below 10 million: the faster, the shorter."
+        },
+        {
+          "tr": "Bir hatta 32 birim yük olabilir; 1/8 yüklü alıcılarla 256 cihaza çıkılır. Daha fazlası için tekrarlayıcı gerekir.",
+          "en": "A line carries 32 unit loads; with receivers of 1/8 load up to 256 devices. Beyond that a repeater is needed."
+        },
+        {
+          "tr": "Uzak panoların toprağı arasında gerilim farkı olur ve hat sürücüsünü yakar. Toprakları ince telle birleştirmeyin, yalıtılmış RS-485 kullanın. Haberleşme yoksa + ve - uçlarını kontrol edin.",
+          "en": "Earths of distant cabinets differ in voltage, which burns the line driver. Do not join them with a thin wire; use isolated RS-485. If nothing answers, check + and -."
+        }
+      ],
+      "sources": [
+        {
+          "of": "rs485guide",
+          "where": "p. 1-7"
+        },
+        {
+          "of": "rs422",
+          "where": "p. 9; Table 4, p. 23"
+        }
+      ]
+    },
+    "rs422": {
+      "purpose": {
+        "tr": "Dört telli seri hat: gönderme ve alma ayrı çifttedir. Genelde HMI ile PLC arasında uzun ve gürültüye dayanıklı bağlantı için kullanılır.",
+        "en": "Four-wire serial line with one pair for sending and one for receiving. Mostly used between panel and PLC for a longer link that resists interference."
+      },
+      "level": {
+        "tr": "Verici 2–10 V fark, alıcı ±200 mV; ortak mod ±7 V. En çok 10 Mbit/s, düşük hızda yaklaşık 1200 m",
+        "en": "Driver 2–10 V differential, receiver ±200 mV; common mode ±7 V. Up to 10 Mbit/s, about 1200 m at low speed"
+      },
+      "tips": [
+        {
+          "tr": "Bir verici en çok 10 alıcıya gider. Aynı çifte iki verici bağlanmaz; çok vericili hat için RS-485 gerekir.",
+          "en": "One driver feeds 10 receivers at most. Two drivers must not share a pair; a line with several senders needs RS-485."
+        },
+        {
+          "tr": "Sonlandırma direnci yalnız hattın uzak ucundaki alıcıya konur ve kablonun empedansına eşittir. 200 kbit/s altında çoğu zaman gerekmez.",
+          "en": "The terminating resistor goes only to the receiver at the far end and equals the impedance of the cable. Below 200 kbit/s it is mostly not needed."
+        },
+        {
+          "tr": "Bir tarafın TX+ ve TX- uçları karşının RX+ ve RX- uçlarına gider. Uç numaraları üreticiye göre değişir; standart konnektör yoktur.",
+          "en": "TX+ and TX- of one side go to RX+ and RX- of the other. Contact numbers differ by maker; no standard names a connector."
+        }
+      ],
+      "sources": [
+        {
+          "of": "rs422",
+          "where": "p. 3, 8; Table 4, p. 23"
+        },
+        {
+          "of": "serialpins",
+          "where": "p. 3"
+        }
+      ]
+    },
+    "usb_a": {
+      "purpose": {
+        "tr": "Cihaz burada ana taraftır: USB bellek, klavye, fare, barkod okuyucu veya yazıcı takılır.",
+        "en": "Here the device is the host: a USB stick, keyboard, mouse, barcode reader or printer is plugged in."
+      },
+      "level": {
+        "tr": "5 V DC çıkış; standartta port başına USB 2.0 için 500 mA, USB 3.x için 900 mA. Bütün portların toplam sınırı daha düşük olabilir, cihazın kılavuzu geçerlidir",
+        "en": "5 V DC output; by the standard 500 mA per port for USB 2.0 and 900 mA for USB 3.x. The limit for all ports together can be lower, the manual of the device counts"
+      },
+      "tips": [
+        {
+          "tr": "Toplam akımı aşmayın: disk gibi çok akım çeken cihazı kendi beslemesi olan hub üzerinden bağlayın. Hub, cihaza geri gerilim vermemelidir.",
+          "en": "Do not exceed the total current: connect hungry devices such as disks through a hub with its own supply. The hub must not feed voltage back into the device."
+        },
+        {
+          "tr": "Kablo en çok 5 m, düşük hızlı cihazlarda 3 m. Bazı operatör panelleri daha azına izin verir (örneğin 1,5 m).",
+          "en": "Cable up to 5 m, 3 m for low-speed devices. Some operator panels allow less, for example 1.5 m."
+        },
+        {
+          "tr": "USB 3.x soketinde aynı dört ucun yanında beş uç daha vardır; USB 2.0 cihaz yalnız ilk dördünü kullanır.",
+          "en": "A USB 3.x socket has five more contacts besides the same four; a USB 2.0 device uses only the first four."
+        }
+      ],
+      "sources": [
+        {
+          "of": "usbc",
+          "where": "p. 25"
+        },
+        {
+          "of": "usblength",
+          "where": "whole page"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 49, 207"
+        },
+        {
+          "of": "ipc227e",
+          "where": "p. 86, 90-91"
+        },
+        {
+          "of": "ipc427c",
+          "where": "p. 37"
+        }
+      ]
+    },
+    "usb_b": {
+      "purpose": {
+        "tr": "Cihaz burada bağlı taraftır: bilgisayardan program yüklemek veya dokunmatik ekranı bilgisayara bağlamak için kullanılır.",
+        "en": "Here the device is the one being connected: for loading a program from a PC or for linking a touch screen to a PC."
+      },
+      "level": {
+        "tr": "5 V DC, bilgisayardan gelir",
+        "en": "5 V DC, comes from the PC"
+      },
+      "tips": [
+        {
+          "tr": "Kablo en çok 5 m. Haberleşme takılıyorsa önce kısa ve onaylı bir USB 2.0 kablo deneyin.",
+          "en": "Cable up to 5 m. If the link drops, first try a short certified USB 2.0 cable."
+        },
+        {
+          "tr": "PLC ve panelde bu soket genelde servis içindir; sürekli bağlantı için Ethernet kullanın. Dokunmatik monitörde ise USB kablosu hep takılı kalır.",
+          "en": "On a PLC or panel this socket is mostly meant for service; use Ethernet for a lasting link. On a touch monitor the USB cable stays plugged in."
+        }
+      ],
+      "sources": [
+        {
+          "of": "usblength",
+          "where": "whole page"
+        },
+        {
+          "of": "atlas",
+          "where": "p. A-4"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 46"
+        }
+      ]
+    },
+    "usb_mini": {
+      "purpose": {
+        "tr": "Küçük servis soketi: bilgisayardan program veya proje yüklemek için kullanılır.",
+        "en": "Small service socket: for loading a program or project from a PC."
+      },
+      "level": {
+        "tr": "5 V DC, bilgisayardan gelir",
+        "en": "5 V DC, comes from the PC"
+      },
+      "tips": [
+        {
+          "tr": "PLC ve panelde genelde yalnız devreye alma ve bakım içindir; yazıcı veya bellek gibi çevre birimi takılmaz.",
+          "en": "On PLCs and panels mostly for commissioning and service only, not for peripherals such as a printer or a stick."
+        },
+        {
+          "tr": "USB 2.0 onaylı, kısa kablo kullanın. Bazı paneller 1,5 m üstünde aktarımı garanti etmez.",
+          "en": "Use a short, certified USB 2.0 cable. Some panels do not ensure the transfer beyond 1.5 m."
+        },
+        {
+          "tr": "Bilgisayar cihazı görmüyorsa önce kabloyu değiştirin (bazı kablolar yalnız şarj içindir), sonra sürücüyü kontrol edin.",
+          "en": "If the PC does not see the device, change the cable first (some are made for charging only), then check the driver."
+        }
+      ],
+      "sources": [
+        {
+          "of": "comfort",
+          "where": "p. 46-47"
+        }
+      ]
+    },
+    "usb_micro": {
+      "purpose": {
+        "tr": "Küçük USB soketi: kartlarda besleme ve program yükleme, bazı cihazlarda servis bağlantısı için kullanılır.",
+        "en": "Small USB socket: supply and program loading on boards, service link on some devices."
+      },
+      "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+      },
+      "tips": [
+        {
+          "tr": "Cihaz bu soketten besleniyorsa kısa ve kalın damarlı kablo ile yeterli akım veren adaptör kullanın. Açılıp kapanan kartta ilk şüpheli kablodur.",
+          "en": "If the device is fed through this socket, use a short cable with thick wires and a supply with enough current. When a board keeps restarting, suspect the cable first."
+        },
+        {
+          "tr": "4 numaralı uç (ID) kablonun hangi ucunun takıldığını söyler; ana taraf fişinde toprağa bağlıdır, diğerinde boştur.",
+          "en": "Contact 4 (ID) tells which end of a cable was plugged in: tied to ground in a host plug, open in the other."
+        },
+        {
+          "tr": "Fiş ters girmez, zorlamayın. Panoda titreşime karşı kabloyu yakından sabitleyin.",
+          "en": "The plug fits one way only, do not force it. In a cabinet fasten the cable close by against vibration."
+        }
+      ],
+      "sources": [
+        {
+          "of": "microab",
+          "where": "Table 3-11"
+        },
+        {
+          "of": "usbhw",
+          "where": "section on pinouts"
+        }
+      ]
+    },
+    "usb_c": {
+      "purpose": {
+        "tr": "İki yönlü takılan USB soketi: besleme, program yükleme, çevre birimi ve bazı cihazlarda görüntü çıkışı.",
+        "en": "USB socket whose plug fits either way round: supply, program loading, peripherals and on some devices a picture output."
+      },
+      "level": {
+        "tr": "5 V DC, en çok 3 A. USB PD destekleyen cihazda gerilim anlaşmayla yükselir: 20 V ve 5 A, PD 3.1 ile 48 V’a kadar. Cihazın kılavuzu geçerlidir",
+        "en": "5 V DC, up to 3 A. With USB PD the two sides agree on more: 20 V and 5 A, up to 48 V since PD 3.1. The manual of the device counts"
+      },
+      "tips": [
+        {
+          "tr": "Soketin C olması her işi yaptığı anlamına gelmez: bazıları yalnız besleme, bazıları yalnız USB 2.0 taşır. Cihazın kılavuzuna bakın.",
+          "en": "The shape says nothing about the function: some sockets only supply, some carry only USB 2.0. Look into the manual of the device."
+        },
+        {
+          "tr": "Sıradan kablo 3 A taşır; 5 A için elektronik işaretli kablo gerekir.",
+          "en": "A common cable carries 3 A; for 5 A it must be an electronically marked one."
+        },
+        {
+          "tr": "Pratik kablo boyu USB 2.0 için 4 m, USB 3.1 Gen 1 için 2 m, Gen 2 için 1 m.",
+          "en": "Practical cable lengths: 4 m for USB 2.0, 2 m for USB 3.1 Gen 1 and 1 m for Gen 2."
+        }
+      ],
+      "sources": [
+        {
+          "of": "usbc",
+          "where": "Table 2-1, p. 26; Table 3-1, p. 28"
+        },
+        {
+          "of": "usbpd",
+          "where": "whole page"
+        }
+      ]
+    },
+    "sd": {
+      "purpose": {
+        "tr": "SD kart yuvası: proje, reçete, kayıt ve yedek için; bazı PLC ve panellerde program aktarma ve cihaz değişimi de kartla yapılır.",
+        "en": "Slot for an SD card: project, recipes, logs and backups; on some PLCs and panels the card also carries the program to a replacement device."
+      },
+      "tips": [
+        {
+          "tr": "Kart okunur veya yazılırken çekmeyin, veri kaybolur. Emin değilseniz önce cihazı durdurun veya enerjisini kesin.",
+          "en": "Do not pull the card while it is read or written, data will be lost. If in doubt stop the device or switch it off first."
+        },
+        {
+          "tr": "Cihazın izin verdiği boyu geçmeyin: SD 2 GB (FAT12/16), SDHC 32 GB (FAT32), SDXC 2 TB (exFAT). Yalnız kılavuzda yazan türü alın.",
+          "en": "Stay within the size the device allows: SD to 2 GB (FAT12/16), SDHC to 32 GB (FAT32), SDXC to 2 TB (exFAT). Buy only the type named in the manual."
+        },
+        {
+          "tr": "Üretici kendi kartını istiyorsa onu kullanın; market kartında enerji kesilince son yazılan veri kaybolabilir. Kartın yanındaki yazma kilidini de kontrol edin.",
+          "en": "If the maker asks for its own card, use it; with a common one the last data may be lost at power-off. Check the write lock at the side of the card too."
+        }
+      ],
+      "sources": [
+        {
+          "of": "comfort",
+          "where": "p. 56, 58"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 147"
+        },
+        {
+          "of": "sdcard",
+          "where": "table of capacities"
+        }
+      ]
+    },
+    "micro_sd": {
+      "purpose": {
+        "tr": "Mikro SD kart yuvası: işletim sistemi, proje, kayıt veya yedek bu kartta durur.",
+        "en": "Slot for a micro SD card that holds the operating system, project, logs or a backup."
+      },
+      "tips": [
+        {
+          "tr": "Kart kullanılırken çekmeyin ve enerjiyi yazma sırasında kesmeyin; dosya sistemi bozulur.",
+          "en": "Do not pull the card while it is in use and do not cut the power while it is written; the file system breaks."
+        },
+        {
+          "tr": "Boy ve biçim cihazın izin verdiği gibi olmalı: SDHC 32 GB değerine kadar FAT32, SDXC daha büyük ve exFAT.",
+          "en": "Size and format must be what the device allows: SDHC to 32 GB with FAT32, SDXC larger with exFAT."
+        }
+      ],
+      "sources": [
+        {
+          "of": "sdcard",
+          "where": "table of capacities"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 147"
+        }
+      ]
+    },
+    "cf": {
+      "purpose": {
+        "tr": "CompactFlash kart yuvası: eski panel ve endüstriyel bilgisayarda proje, işletim sistemi, reçete ve kayıt için.",
+        "en": "Slot for a CompactFlash card: project, operating system, recipes and logs in older panels and industrial PCs."
+      },
+      "tips": [
+        {
+          "tr": "Kılavuz izin vermiyorsa kartı enerji altında takıp çıkarmayın; bazı bilgisayarlarda bu yuva buna uygun değildir.",
+          "en": "Unless the manual allows it, do not plug or pull the card under power; in some PCs this slot is not made for it."
+        },
+        {
+          "tr": "Kart ters girmez. Direnç varsa çevirin, zorlamayın; yuvanın iğneleri eğilir.",
+          "en": "The card fits one way only. If it resists turn it over, never force it; the pins of the slot would bend."
+        },
+        {
+          "tr": "Endüstriyel tip kart alın ve çalışan kartın bir kopyasını saklayın.",
+          "en": "Buy cards of industrial grade and keep a copy of the working card."
+        }
+      ],
+      "sources": [
+        {
+          "of": "pc677",
+          "where": "p. 12-26 to 12-28"
+        }
+      ]
+    },
+    "can": {
+      "purpose": {
+        "tr": "CAN hattı: CANopen veya DeviceNet ile sürücü, enkoder, uzak G/Ç ve araç kumandaları iki telli bir veri hattına bağlanır.",
+        "en": "CAN line: drives, encoders, remote I/O and vehicle controls share a two-wire data line, for example with CANopen or DeviceNet."
+      },
+      "level": {
+        "tr": "Hat boyu hıza bağlı: 1 Mbit/s 40 m, 500 kbit/s 100 m, 250 kbit/s 200 m, 100 kbit/s 500 m, 50 kbit/s 1000 m",
+        "en": "Length depends on speed: 1 Mbit/s 40 m, 500 kbit/s 100 m, 250 kbit/s 200 m, 100 kbit/s 500 m, 50 kbit/s 1000 m"
+      },
+      "tips": [
+        {
+          "tr": "Hattın iki ucuna 120 Ω koyun. Direnci cihazın içine değil hattın ucuna takın; cihaz sökülünce sonlandırma kaybolmasın. Enerjisiz hatta CAN_H ile CAN_L arası yaklaşık 60 Ω ölçülür.",
+          "en": "Put 120 Ω at both ends of the line, not inside a device, or the line loses it when the device is removed. With the power off you measure about 60 Ω between CAN_H and CAN_L."
+        },
+        {
+          "tr": "Yan kollar 1 Mbit/s hızda en çok 0,3 m olsun; hat cihazdan cihaza gitsin.",
+          "en": "Keep stubs to 0.3 m at 1 Mbit/s; the line runs from device to device."
+        },
+        {
+          "tr": "CAN_GND ucunu da taşıyın ve hattı tek noktada topraklayın. Yalıtılmamış cihazdan hatta en çok bir tane olsun.",
+          "en": "Take CAN_GND along too and earth the line at one point only. No more than one device without isolation may be on it."
+        }
+      ],
+      "sources": [
+        {
+          "of": "canphy",
+          "where": "p. 5-6, Table 1"
+        },
+        {
+          "of": "cia303",
+          "where": "Table 2, p. 7; p. 8"
+        }
+      ]
+    },
+    "profibus": {
+      "purpose": {
+        "tr": "PROFIBUS DP hattı: PLC uzak G/Ç, sürücü ve HMI ile buradan haberleşir; mor kablo cihazdan cihaza gider.",
+        "en": "PROFIBUS DP line: the PLC talks here with remote I/O, drives and panels; the purple cable runs from device to device."
+      },
+      "level": {
+        "tr": "RS-485; 9,6–187,5 kbit/s 1000 m, 500 kbit/s 400 m, 1,5 Mbit/s 200 m, 3–12 Mbit/s 100 m",
+        "en": "RS-485; 9.6–187.5 kbit/s 1000 m, 500 kbit/s 400 m, 1.5 Mbit/s 200 m, 3–12 Mbit/s 100 m"
+      },
+      "tips": [
+        {
+          "tr": "Sonlandırma anahtarı yalnız iki uçtaki fişte ON olur. ON yapınca çoğu fiş çıkan kabloyu ayırır; uçta kabloyu giriş tarafına bağlayın. ON olan ortadaki fişin arkası görünmez.",
+          "en": "Switch the termination ON only in the plugs at both ends. Most plugs then cut off the outgoing cable, so use the incoming side at the ends. A plug left ON in the middle hides everything behind it."
+        },
+        {
+          "tr": "Sonlandırma cihazdan beslenir: uçtaki cihaz kapanırsa bütün hat bozulabilir. Bu cihaz kapanacaksa kendi beslemesi olan aktif sonlandırıcı takın.",
+          "en": "The termination is fed by the device: when the last one is switched off, the whole line may fail. If that can happen, fit an active terminator with its own supply."
+        },
+        {
+          "tr": "Bir bölümde en çok 32 katılımcı olur, tekrarlayıcı da sayılır. Yeşil tel A, kırmızı tel B ucuna gider ve hiçbir yerde değişmez.",
+          "en": "A segment takes 32 attachments, repeaters included. The green wire goes to A, the red one to B, the same everywhere."
+        },
+        {
+          "tr": "Ekranı iki uçta topraklayın. Panolar arasında akım akıyorsa ekranı ayırmayın, eşpotansiyel iletken çekin veya fiber kullanın.",
+          "en": "Earth the shield at both ends. If current flows between cabinets do not open the shield; lay a bonding conductor or use fibre."
+        }
+      ],
+      "sources": [
+        {
+          "of": "s7300",
+          "where": "Table 4-16, p. 64"
+        },
+        {
+          "of": "pbnet",
+          "where": "p. 41-43, 81, 265, 267"
+        },
+        {
+          "of": "pbasm",
+          "where": "p. 60, 64"
+        }
+      ]
+    },
+    "mpi": {
+      "purpose": {
+        "tr": "Siemens S7-300/400 programlama ve HMI soketi: program yükleme, panel bağlantısı ve CPU’lar arası küçük veri alışverişi.",
+        "en": "Programming and panel socket of Siemens S7-300/400: loading the program, linking a panel and small data exchange between CPUs."
+      },
+      "level": {
+        "tr": "RS-485, ilk ayar 187,5 kbit/s: yalıtılmamış arabirimde 50 m, yalıtılmış olanda 1000 m. Hız artınca kısalır: 1,5 Mbit/s 200 m, 3–12 Mbit/s 100 m",
+        "en": "RS-485, 187.5 kbit/s as delivered: 50 m with an interface that is not isolated, 1000 m with an isolated one. Shorter when faster: 1.5 Mbit/s 200 m, 3–12 Mbit/s 100 m"
+      },
+      "tips": [
+        {
+          "tr": "Adresleri çakıştırmayın: CPU 2 ile gelir. Servis bilgisayarı için 0, servis paneli için 1 adresini boş bırakın.",
+          "en": "Do not use an address twice: the CPU comes with 2. Keep 0 free for a service PC and 1 for a service panel."
+        },
+        {
+          "tr": "Kablo ve fiş PROFIBUS ile aynıdır: sonlandırma yalnız iki uçta ON ve o cihazlar enerjili olmalıdır.",
+          "en": "Cable and plugs are those of PROFIBUS: termination ON at the two ends only, and those devices must have power."
+        },
+        {
+          "tr": "Bilgisayar normal seri kabloyla bağlanmaz; MPI adaptörü gerekir. Sokette 24 V olabilir, başka cihazın 9 uçlu kablosunu takmayın.",
+          "en": "A PC cannot be linked with a common serial cable; it needs an MPI adapter. There may be 24 V on this socket, so never plug in a 9-pin cable of some other device."
+        }
+      ],
+      "sources": [
+        {
+          "of": "s7300",
+          "where": "Table 4-15, p. 63; p. 60, 125; Table 9-3"
+        },
+        {
+          "of": "pbnet",
+          "where": "Table 4-4, p. 70"
+        }
+      ]
+    },
+    "expansion": {
+      "purpose": {
+        "tr": "Genişleme bağlantısı: PLC’de ek giriş çıkış, analog veya haberleşme modülü, küçük kartlarda ek kart veya başka parça takılır. Takılan parça veriyi ve çoğu zaman beslemesini buradan alır.",
+        "en": "Expansion link: on a PLC extra I/O, analog or communication modules, on small boards an add-on board or other part. What is plugged in gets its data and often its supply here."
+      },
+      "tips": [
+        {
+          "tr": "Modülü veya ara kabloyu takıp sökmeden önce enerjiyi kesin; hem PLC beslemesini hem saha gerilimini. Enerji altında sökülebildiği açıkça yazan sistemler ayrıdır.",
+          "en": "Switch off before you plug or pull a module or its cable: the PLC supply and the field voltage. Only systems whose manual clearly allows it are an exception."
+        },
+        {
+          "tr": "Modüllerin çektiği akımı toplayın ve CPU’nun verebildiği ile karşılaştırın; yetmezse ek besleme modülü gerekir.",
+          "en": "Add up what the modules draw and compare it with what the CPU can deliver; if it is not enough a supply module is needed.",
+          "boards": false
+        },
+        {
+          "tr": "Değişimden sonra modül görünmüyorsa enerjiyi kesip konnektörün tam oturduğuna ve mandalın kapalı olduğuna bakın. Sıra değişirse adresler de değişebilir.",
+          "en": "If a module is not found after a change, switch off and see whether the connector sits fully and the latch is closed. When the order changes, the addresses may change too.",
+          "boards": false
+        },
+        {
+          "tr": "Küçük kartların GPIO uçlarına 24 V vermeyin: Raspberry Pi 3,3 V ile çalışır, 5 V bile kalıcı bozar. Takmadan önce kartın uç tablosuna bakın.",
+          "en": "Never put 24 V on the GPIO contacts of a small board: a Raspberry Pi works with 3.3 V and even 5 V damages it for good. Look at the contact table of the board first.",
+          "boards": true
+        }
+      ],
+      "sources": [
+        {
+          "of": "fx3gc",
+          "where": "PDF p. 1, start-up and maintenance precautions"
+        },
+        {
+          "of": "acmodule",
+          "where": "whole page"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 35-36 (bus current of the modules)"
+        },
+        {
+          "of": "rpi",
+          "where": "section on GPIO"
+        }
+      ]
+    },
+    "audio": {
+      "purpose": {
+        "tr": "Ses girişi veya çıkışı: alarm sesi için kendi yükselteci olan hoparlör veya amplifikatör bağlanır.",
+        "en": "Sound input or output: an active speaker or an amplifier is connected for alarm sounds."
+      },
+      "level": {
+        "tr": "Çoğunlukla hat seviyesi; hoparlörü doğrudan sürmez",
+        "en": "Mostly line level, which does not drive a bare speaker"
+      },
+      "tips": [
+        {
+          "tr": "Çıkışa pasif hoparlör değil, aktif hoparlör veya amplifikatör bağlayın.",
+          "en": "Connect an active speaker or an amplifier to the output, not a bare speaker."
+        },
+        {
+          "tr": "Sürekli kullanımda ekranlı ses kablosu şarttır; ekransız kulaklık kablosu parazit yayar, yalnız devreye almada kullanın.",
+          "en": "For lasting use take shielded audio cable; an unshielded headphone lead gives off interference and is for commissioning only."
+        }
+      ],
+      "sources": [
+        {
+          "of": "comfort",
+          "where": "p. 51, 207"
+        }
+      ]
+    },
+    "hdmi": {
+      "purpose": {
+        "tr": "Dijital görüntü ve ses çıkışı: monitör, televizyon veya endüstriyel ekran bağlanır.",
+        "en": "Digital picture and sound output for a monitor, television or industrial display."
+      },
+      "level": {
+        "tr": "Fark sinyali, ayrıca yalnız ekran elektroniği için yaklaşık 50 mA veren +5 V ucu",
+        "en": "Differential signals, plus a +5 V contact that gives about 50 mA for the electronics of the display only"
+      },
+      "tips": [
+        {
+          "tr": "Standart kablo için kesin bir uzunluk vermez; çözünürlük arttıkça kısalır. Görüntü gidip geliyorsa önce kısa kabloyla deneyin.",
+          "en": "The standard sets no cable length; the higher the resolution the shorter it gets. If the picture comes and goes, try a short cable first."
+        },
+        {
+          "tr": "Mini (C) ve mikro (D) soketlerde uç sırası büyük A soketinden farklıdır; örneğin mini sokette 13 topraktır, A sokette CEC. Uç numarasına göre lehim yapmayın, hazır kablo kullanın.",
+          "en": "Mini (C) and micro (D) sockets number their contacts differently from the large type A: 13 is ground on the mini socket but CEC on type A. Use a ready-made cable instead of soldering by number."
+        },
+        {
+          "tr": "Fişin kilidi yoktur; titreşimli yerde kabloyu sabitleyin. Ekran tanınmıyorsa 19 numaralı uç (ekran algılama) temassız olabilir.",
+          "en": "The plug has no lock; fasten the cable where it vibrates. If the display is not found, contact 19 (display detect) may have no contact."
+        }
+      ],
+      "sources": [
+        {
+          "of": "hdmipins",
+          "where": "table of the type A and E contacts"
+        },
+        {
+          "of": "hdmi",
+          "where": "sections on connectors and cables"
+        }
+      ]
+    },
+    "power": {
+      "purpose": {
+        "tr": "Cihazın besleme girişi. Bazı cihazlarda yanında sensörler için besleme çıkışı da vardır.",
+        "en": "Supply input of the device. Some devices have an output beside it that feeds sensors."
+      },
+      "level": {
+        "tr": "PLC ve panelde çoğunlukla 24 V DC, bazı modellerde şebeke gerilimi; küçük kartlarda 5 V gibi düşük gerilim. Cihazın etiketi veya kılavuzu geçerlidir",
+        "en": "On PLCs and panels mostly 24 V DC, on some models mains voltage; on small boards a low voltage such as 5 V. The label or manual of the device counts"
+      },
+      "tips": [
+        {
+          "tr": "Bağlamadan önce etikete bakın: aynı serinin 24 V DC ve şebeke gerilimli modelleri birbirine benzer. 24 V cihaza şebeke gerilimi verilirse cihaz yanar ve tehlike oluşur.",
+          "en": "Read the label before wiring: 24 V DC and mains models of one series look alike. Mains voltage on a 24 V device destroys it and is dangerous."
+        },
+        {
+          "tr": "24 V için şebekeden güvenli yalıtılmış (SELV/PELV) güç kaynağı kullanın; çıkış cihazın izin verdiği aralıkta kalmalıdır.",
+          "en": "For 24 V use a supply with safe isolation from the mains (SELV/PELV) whose voltage stays within the range the device allows."
+        },
+        {
+          "tr": "L+ ile M ters bağlanırsa bazı cihazların iç sigortası atar. Enerji vermeden önce kutupları ölçün.",
+          "en": "With L+ and M swapped the internal fuse of some devices blows. Measure the polarity before you switch on."
+        },
+        {
+          "tr": "Kablolamadan önce enerjiyi kesin ve hattı sigorta ile koruyun. Güç kaynağını seçerken açılış akımını ve bütün çıkışların yükünü toplayın.",
+          "en": "Switch off before wiring and protect the line with a fuse. When choosing the supply add the inrush current and the load of all outputs."
+        }
+      ],
+      "sources": [
+        {
+          "of": "comfort",
+          "where": "p. 44"
+        },
+        {
+          "of": "s7300",
+          "where": "Table 4-10, p. 54; p. 109, 112"
+        },
+        {
+          "of": "rpi",
+          "where": "section on GPIO (5 V power pins)"
+        }
+      ]
+    },
+    "io": {
+      "purpose": {
+        "tr": "Dijital giriş ve çıkışlar: buton, sınır anahtarı ve sensör girişe; röle, valf, lamba ve kontaktör çıkışa bağlanır.",
+        "en": "Digital inputs and outputs: push-buttons, limit switches and sensors go to inputs; relays, valves, lamps and contactors to outputs."
+      },
+      "level": {
+        "tr": "PLC’de çoğunlukla 24 V DC; IEC 61131-2’ye göre 1 sinyali tip 1 girişte 15–30 V, tip 2 ve 3 girişte 11–30 V. Kartlarda çok daha düşüktür (Raspberry Pi 3,3 V)",
+        "en": "On PLCs mostly 24 V DC; by IEC 61131-2 a 1 is 15–30 V at a type 1 input and 11–30 V at type 2 and 3. On boards much lower (Raspberry Pi 3.3 V)"
+      },
+      "tips": [
+        {
+          "tr": "PNP sensör girişe + verir, NPN sensör girişi 0 V’a çeker. Ortak uç (M, COM, S/S) buna göre bağlanır; giriş lambası yanmıyorsa ilk buna bakın.",
+          "en": "A PNP sensor gives + to the input, an NPN sensor pulls it to 0 V. The common (M, COM, S/S) is wired to match; if the input lamp stays dark look at this first."
+        },
+        {
+          "tr": "İki telli sensör kapalıyken de az akım geçirir. Giriş hep 1 kalıyorsa kaçak akımı girişin sınırıyla karşılaştırın, gerekirse paralel direnç koyun.",
+          "en": "A two-wire sensor lets some current through even when off. If the input stays at 1, compare this current with the limit of the input and add a parallel resistor if needed."
+        },
+        {
+          "tr": "Bobin süren DC çıkışta bobine ters paralel diyot koyun; diyot bırakmayı 6–9 kat uzatır, Zener ile daha hızlıdır. Araya acil durdurma kontağı girerse bu daha da önemlidir.",
+          "en": "At a DC output that drives a coil put a diode across the coil; it makes the release 6 to 9 times slower, a Zener diode is faster. It matters even more when an emergency stop contact lies in between."
+        },
+        {
+          "tr": "Mikrodenetleyici ve tek kart bilgisayarların uçları 24 V değildir; örneğin Raspberry Pi 3,3 V ile çalışır ve 5 V bile bozar. Araya seviye dönüştürücü veya röle koyun.",
+          "en": "Pins of microcontrollers and single-board computers are not for 24 V: a Raspberry Pi works with 3.3 V and even 5 V damages it. Put a level converter or relay between.",
+          "boards": true
+        }
+      ],
+      "sources": [
+        {
+          "of": "ditypes",
+          "where": "Table 2-1, p. 7; p. 5, 8"
+        },
+        {
+          "of": "fx3gc",
+          "where": "PDF p. 6; p. 7, 3.6.1 and 3.6.2"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 290-291"
+        },
+        {
+          "of": "emc",
+          "where": "p. 42"
+        },
+        {
+          "of": "rpi",
+          "where": "section on GPIO"
+        }
+      ]
+    },
+    "analog": {
+      "purpose": {
+        "tr": "Analog giriş ve çıkışlar: basınç, seviye ve sıcaklık vericisi okunur; sürücü hızı veya oransal valf ayarı verilir.",
+        "en": "Analog inputs and outputs: read transmitters for pressure, level and temperature; set the speed of a drive or a proportional valve."
+      },
+      "level": {
+        "tr": "PLC’de çoğunlukla 0–10 V veya 4–20 mA. Küçük kartlarda sınır çok daha düşük olabilir; kılavuza bakmadan bağlamayın",
+        "en": "On PLCs mostly 0–10 V or 4–20 mA. On small boards the limit can be far lower; do not connect before you have looked into the manual"
+      },
+      "tips": [
+        {
+          "tr": "Mümkünse 4–20 mA seçin: kablo koparsa akım 4 mA altına düşer ve modül kablo kopukluğunu bildirebilir. 0–10 V’ta modül kopuk kabloyu bildiremez.",
+          "en": "Prefer 4–20 mA: when the wire breaks the current falls below 4 mA and the module can report it. With 0–10 V it cannot report a broken wire."
+        },
+        {
+          "tr": "Ekranlı bükümlü çift kablo kullanın, motor ve şebeke kablolarından uzak çekin. Ekranı pano girişinde geniş yüzeyle bağlayın.",
+          "en": "Use shielded twisted pair and keep it away from motor and mains cables. Clamp the shield over a large area where it enters the cabinet."
+        },
+        {
+          "tr": "Ekran normalde iki uçta topraklanır. Küçük analog sinyalde düşük frekanslı toprak döngüsü olursa yalnız alıcı tarafta bağlamak daha iyi olabilir.",
+          "en": "As a rule the shield is earthed at both ends. With small analog signals and a low-frequency ground loop it can be better to connect it at the receiving end only."
+        },
+        {
+          "tr": "Akım ve gerilim girişini karıştırmayın: ayar hem yazılımda hem klemenste aynı olmalı. Kullanılmayan kanalı yazılımda kapatın, çevrim süresi kısalır.",
+          "en": "Do not mix up current and voltage input: setting in the software and terminals must agree. Switch unused channels off in the software, which shortens the cycle."
+        }
+      ],
+      "sources": [
+        {
+          "of": "analog",
+          "where": "p. 43, 51, 66, 67"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 50, 266, 275-276"
+        },
+        {
+          "of": "emc",
+          "where": "p. 61"
+        }
+      ]
+    },
+    "relay": {
+      "purpose": {
+        "tr": "Röle çıkışı: kuru kontaktır, kendisi gerilim vermez. Farklı gerilimdeki lamba, valf veya kontaktör bobini ortak uçtan beslenerek açılıp kapatılır.",
+        "en": "Relay output: a dry contact that gives no voltage of its own. Lamps, valves or contactor coils of any allowed voltage are fed through the common and switched."
+      },
+      "level": {
+        "tr": "Kontağın akım ve gerilim sınırı üreticinin tablosundadır; bobin gibi yükte dirençli yükten daha azdır",
+        "en": "Current and voltage limits stand in the table of the maker; they are lower for coils than for resistive loads"
+      },
+      "tips": [
+        {
+          "tr": "Yükte kısa devre olursa kart yanar: her ortak uç grubuna yüke uygun sigorta koyun. Röle modülünün içinde çoğu zaman koruma yoktur.",
+          "en": "A short circuit burns the board: fit a fuse for each group with its own common. A relay output mostly has no protection inside."
+        },
+        {
+          "tr": "Bobin yükünde kontak arkla yıpranır. DC’de yüke ters paralel diyot, AC’de RC elemanı veya varistör koyun; yüke yakın olsun. AC’de diyot kullanılmaz.",
+          "en": "Coils wear the contact by arcing. Put a diode across the load for DC and an RC element or varistor for AC, close to the load. Never use a diode on AC."
+        },
+        {
+          "tr": "Kontağın ömrü sınırlıdır; hızlı açma kapama ve PWM için transistör çıkış seçin. Flamanlı lamba açılışta 10–15 kat akım çeker.",
+          "en": "A contact has a limited life; for fast switching and PWM choose a transistor output. A filament lamp draws 10 to 15 times its current when switched on."
+        },
+        {
+          "tr": "Çok küçük akımda kontak güvenilir iletmeyebilir; en küçük yük değerine bakın. İleri ve geri kontaktörünü yazılıma ek olarak kablo ile de kilitleyin.",
+          "en": "With very small currents a contact may not conduct reliably; look at its minimum load. Interlock forward and reverse contactors by wiring too, not only in the program."
+        }
+      ],
+      "sources": [
+        {
+          "of": "fx3gc",
+          "where": "PDF p. 7, 3.5.1, 3.6.2 and 3.6.3"
+        },
+        {
+          "of": "relayuse",
+          "where": "contact protection, inrush current, low level loads"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 291-292"
+        }
+      ]
+    },
+    "ground": {
+      "purpose": {
+        "tr": "Topraklama ucu: parazit akımlarını ve arıza akımını toprağa götürür, ekranlar için ortak nokta olur.",
+        "en": "Earth connection: leads interference and fault current to earth and is the common point for shields."
+      },
+      "tips": [
+        {
+          "tr": "Kısa ve kalın iletkenle doğrudan pano topraklama barasına gidin; cihazdan cihaza zincir yapmayın, yıldız bağlayın.",
+          "en": "Go straight to the earth bar of the cabinet with a short, thick conductor; do not chain from device to device, wire it as a star."
+        },
+        {
+          "tr": "Panolar arasında gerilim farkı varsa ayrı eşpotansiyel iletken çekin; en az 16 mm² önerilir. Kablo ekranı bu işe yaramaz.",
+          "en": "If cabinets differ in potential lay a separate bonding conductor; at least 16 mm² is advised. The shield of a cable is no substitute."
+        },
+        {
+          "tr": "Boyalı yüzeye bağlamayın, temas yerini temizleyin ve paslanmaya karşı koruyun.",
+          "en": "Do not connect to painted metal; clean the contact area and protect it against corrosion."
+        }
+      ],
+      "sources": [
+        {
+          "of": "comfort",
+          "where": "p. 42-43"
+        },
+        {
+          "of": "pnasm",
+          "where": "p. 23"
+        },
+        {
+          "of": "s7300",
+          "where": "p. 267, 273-274"
+        },
+        {
+          "of": "pbnet",
+          "where": "p. 267-268"
+        },
+        {
+          "of": "emc",
+          "where": "p. 41-42"
+        }
+      ]
+    },
+    "video": {
+      "purpose": {
+        "tr": "Görüntü çıkışı: ek monitör veya uzak ekran bağlanır (VGA analog, DVI ve DisplayPort dijital).",
+        "en": "Picture output for an extra monitor or a remote display (VGA is analog, DVI and DisplayPort are digital)."
+      },
+      "tips": [
+        {
+          "tr": "DVI kablosu ek elektronik olmadan 5 m’yi geçmesin. Daha uzak ekran için uzatıcı veya uzatma elektroniği olan panel kullanın.",
+          "en": "Keep a DVI cable within 5 m unless there are extra electronics. For a display further away use an extender or a panel with built-in extension."
+        },
+        {
+          "tr": "DVI-D soketinde VGA sinyali yoktur; basit DVI-VGA çevirici yalnız DVI-I soketinde çalışır.",
+          "en": "A DVI-D socket carries no VGA signal; a simple DVI to VGA adapter works only on DVI-I."
+        },
+        {
+          "tr": "VGA ve DVI fişinin vidalarını sıkın. Bilgisayar açılırken ekran takılı olsun; bazıları ekranı yalnız açılışta tanır.",
+          "en": "Tighten the screws of VGA and DVI plugs. Have the display connected when the PC starts; some look for it only then."
+        }
+      ],
+      "sources": [
+        {
+          "of": "dvi",
+          "where": "whole page"
+        },
+        {
+          "of": "ipc427c",
+          "where": "p. 37 (display connected at start)"
+        }
+      ]
+    },
+    "antenna": {
+      "purpose": {
+        "tr": "Anten konnektörü: kablosuz ağ, mobil şebeke veya GPS anteni takılır.",
+        "en": "Antenna connector for wireless network, mobile network or GPS."
+      },
+      "level": {
+        "tr": "Çoğunlukla 50 Ω",
+        "en": "Mostly 50 Ω"
+      },
+      "tips": [
+        {
+          "tr": "Metal panonun içinde anten iyi çalışmaz; uygun kablo ile anteni pano dışına alın. Kabloyu kısa tutun, her metresi sinyali azaltır.",
+          "en": "An antenna works badly inside a metal cabinet; bring it outside with a suitable cable. Keep the cable short, every metre costs signal."
+        },
+        {
+          "tr": "İki soketten yalnız birini kullanıyorsanız kılavuzda yazan soketi seçin ve boş olana üreticinin istediği sonlandırma direncini takın.",
+          "en": "If you use only one of two sockets, take the one named in the manual and put the terminating resistor the maker asks for on the other."
+        },
+        {
+          "tr": "Dış anten yıldırımdan korunmuş alanda olmalıdır; araya konan koruyucu tek başına yetmez.",
+          "en": "An outdoor antenna must stand inside the area covered by the lightning protection; an arrester in the cable alone is not enough."
+        },
+        {
+          "tr": "Takarken yalnız somunu çevirin, anteni döndürmeyin; soket zarar görür. Kablo fişi cihazdaki soketin tipine (SMA, R-SMA, N) uymalıdır.",
+          "en": "Turn only the nut, not the antenna, or the socket is damaged. The plug of the cable must match the type of the socket (SMA, R-SMA, N)."
+        }
+      ],
+      "sources": [
+        {
+          "of": "antenna",
+          "where": "p. 26, 49-50, 57-58, 70"
+        }
+      ]
+    },
+    "battery": {
+      "purpose": {
+        "tr": "Yedek pil: enerji yokken saati ve cihaza göre programı veya kalıcı veriyi korur.",
+        "en": "Backup battery: keeps the clock and, depending on the device, the program or retentive data while the power is off."
+      },
+      "tips": [
+        {
+          "tr": "Pili uyarı lambasını beklemeden, üreticinin verdiği sürede değiştirin (bir endüstriyel bilgisayar için bu süre beş yıldır). Yalnız üreticinin sipariş kodundaki tipi kullanın.",
+          "en": "Change it at the interval of the maker, not only when the lamp warns (five years for one industrial PC). Use only the type with the order code of the maker."
+        },
+        {
+          "tr": "Değiştirmeden önce programı ve ayarları yedekleyin; bazı cihazlarda pil çıkınca bunlar silinir. Enerji açıkken mi kapalıyken mi değiştirileceğini kılavuz söyler.",
+          "en": "Back up program and settings first; on some devices they are lost without the battery. The manual says whether to change it with the power on or off."
+        },
+        {
+          "tr": "Lityum pili ateşe atmayın, kısa devre etmeyin, ters takmayın, lehim yapmayın ve şarj etmeyin. Boş pili atık pil kutusuna verin.",
+          "en": "Never throw a lithium battery into fire, short it, reverse it, solder it or charge it. Hand in the empty one as battery waste."
+        }
+      ],
+      "sources": [
+        {
+          "of": "pc677",
+          "where": "p. 2-3, 12-30, 12-31"
+        },
+        {
+          "of": "fx3gc",
+          "where": "PDF p. 1, start-up and maintenance precautions"
+        }
+      ]
+    },
+    "switch": {
+      "purpose": {
+        "tr": "Cihaz üzerindeki anahtar: çalışma modu (RUN, STOP), adres, hız veya hat sonlandırması buradan ayarlanır.",
+        "en": "Switch on the device: sets the operating mode (RUN, STOP), an address, the speed or the line termination."
+      },
+      "tips": [
+        {
+          "tr": "RUN’dan STOP’a almak bütün çıkışları etkiler ve makineyi durdurur. Önce sahadakilere haber verin.",
+          "en": "Going from RUN to STOP acts on all outputs and stops the machine. Tell the people on site first.",
+          "for": "\\bRUN\\b.*\\bSTOP\\b|\\bSTOP\\b.*\\bRUN\\b|\\bMANU\\b|\\bPRO?G\\b|\\bMem Prt\\b"
+        },
+        {
+          "tr": "Sonlandırma anahtarı yalnız hattın iki ucunda ON olur ve o cihazlar enerjili kalmalıdır.",
+          "en": "A termination switch is ON at the two ends of the line only, and those devices must stay powered.",
+          "for": "[Tt]erminat"
+        },
+        {
+          "tr": "Bazı cihazlar adres anahtarını yalnız açılışta okur; değiştirdikten sonra enerjiyi kesip verin.",
+          "en": "Some devices read an address switch only at start; switch the power off and on after a change.",
+          "for": "[Aa]ddress|[Rr]ack number|[Nn]ode number"
+        }
+      ],
+      "sources": [
+        {
+          "of": "s7300",
+          "where": "p. 125, 150-151"
+        }
+      ]
+    }
+  },
+  "pinouts": {
+    "ethernet/rj45": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "TX+ / BI_DA+",
+          "role": "data",
+          "what": {
+            "tr": "10/100 Mbit/s hızda gönderme +; 1000 Mbit/s hızda BI_DA+ (iki yönlü). T568A: yeşil-beyaz, T568B: turuncu-beyaz. PROFINET kablosunda sarı.",
+            "en": "At 10/100 Mbit/s transmit +; at 1000 Mbit/s BI_DA+ (both directions). T568A: white/green, T568B: white/orange. In PROFINET cable yellow."
+          },
+          "tip": {
+            "tr": "Switch soketinde gönderme ve alma çiftleri yer değiştirir. Çoğu yeni cihaz bunu kendi ayarlar; eskisinde çapraz kablo gerekebilir.",
+            "en": "On a switch the pairs for sending and receiving change places. Most newer devices adapt by themselves; an old one may need a crossed cable."
+          }
+        },
+        "2": {
+          "signal": "TX- / BI_DA-",
+          "role": "data",
+          "what": {
+            "tr": "10/100 Mbit/s hızda gönderme -; 1000 Mbit/s hızda BI_DA- (iki yönlü). T568A: yeşil, T568B: turuncu. PROFINET kablosunda turuncu.",
+            "en": "At 10/100 Mbit/s transmit -; at 1000 Mbit/s BI_DA- (both directions). T568A: green, T568B: orange. In PROFINET cable orange."
+          }
+        },
+        "3": {
+          "signal": "RX+ / BI_DB+",
+          "role": "data",
+          "what": {
+            "tr": "10/100 Mbit/s hızda alma +; 1000 Mbit/s hızda BI_DB+ (iki yönlü). T568A: turuncu-beyaz, T568B: yeşil-beyaz. PROFINET kablosunda beyaz.",
+            "en": "At 10/100 Mbit/s receive +; at 1000 Mbit/s BI_DB+ (both directions). T568A: white/orange, T568B: white/green. In PROFINET cable white."
+          },
+          "tip": {
+            "tr": "PoE beslemesi veri çiftlerinden de gelebilir: 1-2 bir kutup, 3-6 öbür kutuptur (44–57 V DC).",
+            "en": "PoE can also come over the data pairs: 1-2 are one pole, 3-6 the other (44–57 V DC)."
+          }
+        },
+        "4": {
+          "signal": "BI_DC+",
+          "role": "data",
+          "what": {
+            "tr": "Yalnız 1000 Mbit/s hızda kullanılır (BI_DC+, iki yönlü); 10/100 Mbit/s hızda veri taşımaz. T568A ve T568B: mavi.",
+            "en": "Used at 1000 Mbit/s only (BI_DC+, both directions); no data at 10/100 Mbit/s. T568A and T568B: blue."
+          },
+          "tip": {
+            "tr": "Bağlantı 100 Mbit/s hızda kalıyorsa 4, 5, 7, 8 numaralı tellerden biri kopuk veya kablo iki çiftli olabilir.",
+            "en": "If the link stays at 100 Mbit/s, one of the wires 4, 5, 7, 8 may be broken or the cable has only two pairs."
+          }
+        },
+        "5": {
+          "signal": "BI_DC-",
+          "role": "data",
+          "what": {
+            "tr": "Yalnız 1000 Mbit/s hızda kullanılır (BI_DC-, iki yönlü); 10/100 Mbit/s hızda veri taşımaz. T568A ve T568B: mavi-beyaz.",
+            "en": "Used at 1000 Mbit/s only (BI_DC-, both directions); no data at 10/100 Mbit/s. T568A and T568B: white/blue."
+          },
+          "tip": {
+            "tr": "PoE hattında 4 ve 5 artı, 7 ve 8 eksi besleme taşıyabilir (44–57 V DC). Ucu boş sanıp başka iş için kullanmayın.",
+            "en": "With PoE 4 and 5 can carry the plus, 7 and 8 the minus of the supply (44–57 V DC). Do not take them for spare wires."
+          }
+        },
+        "6": {
+          "signal": "RX- / BI_DB-",
+          "role": "data",
+          "what": {
+            "tr": "10/100 Mbit/s hızda alma -; 1000 Mbit/s hızda BI_DB- (iki yönlü). T568A: turuncu, T568B: yeşil. PROFINET kablosunda mavi.",
+            "en": "At 10/100 Mbit/s receive -; at 1000 Mbit/s BI_DB- (both directions). T568A: orange, T568B: green. In PROFINET cable blue."
+          }
+        },
+        "7": {
+          "signal": "BI_DD+",
+          "role": "data",
+          "what": {
+            "tr": "Yalnız 1000 Mbit/s hızda kullanılır (BI_DD+, iki yönlü); 10/100 Mbit/s hızda veri taşımaz. T568A ve T568B: kahverengi-beyaz.",
+            "en": "Used at 1000 Mbit/s only (BI_DD+, both directions); no data at 10/100 Mbit/s. T568A and T568B: white/brown."
+          },
+          "tip": {
+            "tr": "Standart PoE önce cihazı yoklar, PoE’siz cihaza gerilim vermez. Pasif PoE adaptörü ise yoklamadan verir ve uygun olmayan cihazı bozabilir.",
+            "en": "Standard PoE tests the device first and gives no voltage to one without PoE. A passive PoE injector does not test and can damage a device not made for it."
+          }
+        },
+        "8": {
+          "signal": "BI_DD-",
+          "role": "data",
+          "what": {
+            "tr": "Yalnız 1000 Mbit/s hızda kullanılır (BI_DD-, iki yönlü); 10/100 Mbit/s hızda veri taşımaz. T568A ve T568B: kahverengi.",
+            "en": "Used at 1000 Mbit/s only (BI_DD-, both directions); no data at 10/100 Mbit/s. T568A and T568B: brown."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "pncabling",
+          "where": "Table 117, p. 123"
+        },
+        {
+          "of": "ipc427c",
+          "where": "p. 120, 149"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 206"
+        },
+        {
+          "of": "poe",
+          "where": "sections on pinouts, detection and passive PoE"
+        }
+      ]
+    },
+    "ethernet/m12": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "TX+",
+          "role": "data",
+          "what": {
+            "tr": "Gönderme +. RJ45 tarafında 1 numaraya gider, PROFINET kablosunda sarı tel.",
+            "en": "Transmit +. Goes to contact 1 of an RJ45, yellow wire in PROFINET cable."
+          }
+        },
+        "2": {
+          "signal": "RX+",
+          "role": "data",
+          "what": {
+            "tr": "Alma +. RJ45 tarafında 3 numaraya gider, PROFINET kablosunda beyaz tel.",
+            "en": "Receive +. Goes to contact 3 of an RJ45, white wire in PROFINET cable."
+          }
+        },
+        "3": {
+          "signal": "TX-",
+          "role": "data",
+          "what": {
+            "tr": "Gönderme -. RJ45 tarafında 2 numaraya gider, PROFINET kablosunda turuncu tel.",
+            "en": "Transmit -. Goes to contact 2 of an RJ45, orange wire in PROFINET cable."
+          }
+        },
+        "4": {
+          "signal": "RX-",
+          "role": "data",
+          "what": {
+            "tr": "Alma -. RJ45 tarafında 6 numaraya gider, PROFINET kablosunda mavi tel.",
+            "en": "Receive -. Goes to contact 6 of an RJ45, blue wire in PROFINET cable."
+          },
+          "tip": {
+            "tr": "Bu, 100 Mbit/s için D kodlu 4 uçlu sokettir. 1000 Mbit/s için 8 uçlu X kodlu soket kullanılır; ikisi birbirine takılmaz.",
+            "en": "This is the D-coded socket with 4 contacts for 100 Mbit/s. 1000 Mbit/s uses the X-coded one with 8 contacts; the two do not mate."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "pncabling",
+          "where": "Table 117 and 118, p. 123"
+        }
+      ]
+    },
+    "rs232/db9_male": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "DCD",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: modem hatta taşıyıcı bulduğunu bildirir.",
+            "en": "Input: the modem says that it has found a carrier on the line."
+          }
+        },
+        "2": {
+          "signal": "RxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: cihaz veriyi buradan alır.",
+            "en": "Input: the device receives data here."
+          },
+          "tip": {
+            "tr": "Karşı cihazın gönderme ucuna gider. Haberleşme yoksa önce 2 ile 3’ün yer değiştirmesi gerekip gerekmediğine bakın.",
+            "en": "Goes to the sending contact of the other device. If nothing answers, first check whether 2 and 3 have to be crossed."
+          }
+        },
+        "3": {
+          "signal": "TxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz veriyi buradan gönderir.",
+            "en": "Output: the device sends data here."
+          }
+        },
+        "4": {
+          "signal": "DTR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz açık ve hazır olduğunu bildirir.",
+            "en": "Output: the device says that it is on and ready."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Sinyal ortağı, bütün hatların 0 V referansı.",
+            "en": "Signal ground, the 0 V reference of all lines."
+          },
+          "tip": {
+            "tr": "İki cihaz arasında mutlaka bağlanır; yalnız 2 ve 3 ile haberleşme güvenilir olmaz.",
+            "en": "Must always be joined between the two devices; with 2 and 3 alone the link is not reliable."
+          }
+        },
+        "6": {
+          "signal": "DSR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: karşı cihaz hazır olduğunu bildirir.",
+            "en": "Input: the other device says that it is ready."
+          }
+        },
+        "7": {
+          "signal": "RTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz göndermek istediğini bildirir.",
+            "en": "Output: the device asks to send."
+          }
+        },
+        "8": {
+          "signal": "CTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: karşı cihaz göndermeye izin verir.",
+            "en": "Input: the other device allows sending."
+          },
+          "tip": {
+            "tr": "Donanım el sıkışması açıksa ve bu uç boşsa cihaz hiç göndermez; yazılımda kapatın veya 7 ile köprüleyin.",
+            "en": "With hardware handshake on and this contact open the device never sends; switch the handshake off or bridge it to 7."
+          }
+        },
+        "9": {
+          "signal": "RI",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: modem telefon çaldığını bildirir; panoda genelde boştur.",
+            "en": "Input: the modem reports a call; mostly open in a cabinet."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "serialpins",
+          "where": "p. 2, EIA/TIA-574"
+        },
+        {
+          "of": "ipc227e",
+          "where": "p. 89"
+        },
+        {
+          "of": "rs232",
+          "where": "p. 3, 4"
+        }
+      ]
+    },
+    "rs232/db9_female": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "DCD",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz hatta taşıyıcı bulduğunu bilgisayara bildirir.",
+            "en": "Output: the device tells the PC that it has found a carrier."
+          }
+        },
+        "2": {
+          "signal": "RxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz veriyi buradan bilgisayara gönderir. Ad bilgisayara göre verilmiştir.",
+            "en": "Output: the device sends data to the PC here. The name is given as the PC sees it."
+          },
+          "tip": {
+            "tr": "Dişi soket modem tipi (DCE) kabul edilir: bilgisayara düz kabloyla bağlanır. Üretici soketi farklı bağladıysa onun tablosu geçerlidir.",
+            "en": "A female socket is taken as modem type (DCE): it links to a PC with a straight cable. If the maker wired it differently, the table of the maker counts."
+          }
+        },
+        "3": {
+          "signal": "TxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: cihaz bilgisayarın gönderdiği veriyi buradan alır.",
+            "en": "Input: the device receives here what the PC sends."
+          }
+        },
+        "4": {
+          "signal": "DTR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: bilgisayar açık ve hazır olduğunu bildirir.",
+            "en": "Input: the PC says that it is on and ready."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Sinyal ortağı, bütün hatların 0 V referansı.",
+            "en": "Signal ground, the 0 V reference of all lines."
+          }
+        },
+        "6": {
+          "signal": "DSR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz hazır olduğunu bildirir.",
+            "en": "Output: the device says that it is ready."
+          }
+        },
+        "7": {
+          "signal": "RTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: bilgisayar göndermek istediğini bildirir.",
+            "en": "Input: the PC asks to send."
+          }
+        },
+        "8": {
+          "signal": "CTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz bilgisayara gönderme izni verir.",
+            "en": "Output: the device allows the PC to send."
+          }
+        },
+        "9": {
+          "signal": "RI",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz gelen aramayı bildirir; panoda genelde boştur.",
+            "en": "Output: the device reports a call; mostly open in a cabinet."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "serialpins",
+          "where": "p. 2, EIA/TIA-574"
+        },
+        {
+          "of": "rs232",
+          "where": "p. 3, 4, 7"
+        }
+      ]
+    },
+    "rs232/db25_female": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        [
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "Shield",
+          "role": "shield",
+          "what": {
+            "tr": "Kablo ekranı.",
+            "en": "Shield of the cable."
+          }
+        },
+        "2": {
+          "signal": "TxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: cihaz bilgisayarın gönderdiği veriyi alır.",
+            "en": "Input: the device receives what the PC sends."
+          },
+          "tip": {
+            "tr": "25 uçlu sokette 2 ve 3, 9 uçlu soketin tersidir. Çeviriciyi buna göre seçin.",
+            "en": "On 25 contacts 2 and 3 are the other way round than on 9. Choose the adapter accordingly."
+          }
+        },
+        "3": {
+          "signal": "RxD",
+          "role": "data",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz veriyi bilgisayara gönderir.",
+            "en": "Output: the device sends data to the PC."
+          }
+        },
+        "4": {
+          "signal": "RTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: bilgisayar göndermek istediğini bildirir.",
+            "en": "Input: the PC asks to send."
+          }
+        },
+        "5": {
+          "signal": "CTS",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz gönderme izni verir.",
+            "en": "Output: the device allows sending."
+          }
+        },
+        "6": {
+          "signal": "DSR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz hazır olduğunu bildirir.",
+            "en": "Output: the device says that it is ready."
+          }
+        },
+        "7": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Sinyal ortağı, bütün hatların 0 V referansı.",
+            "en": "Signal ground, the 0 V reference of all lines."
+          }
+        },
+        "8": {
+          "signal": "DCD",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz hatta taşıyıcı bulduğunu bildirir.",
+            "en": "Output: the device says that it has found a carrier."
+          }
+        },
+        "9": {
+          "role": "unused",
+          "what": {
+            "tr": "Deneme gerilimi için ayrılmıştır (+12 V), bağlamayın.",
+            "en": "Reserved for a test voltage (+12 V), do not connect."
+          }
+        },
+        "10": {
+          "role": "unused",
+          "what": {
+            "tr": "Deneme gerilimi için ayrılmıştır (-12 V), bağlamayın.",
+            "en": "Reserved for a test voltage (-12 V), do not connect."
+          }
+        },
+        "11": {
+          "role": "unused",
+          "what": {
+            "tr": "Atanmamış, boş.",
+            "en": "Not assigned, open."
+          }
+        },
+        "12": {
+          "signal": "SDCD",
+          "role": "control",
+          "what": {
+            "tr": "İkinci kanalın taşıyıcı sinyali; bugün neredeyse hiç kullanılmaz.",
+            "en": "Carrier signal of the second channel; hardly used today."
+          }
+        },
+        "13": {
+          "signal": "SCTS",
+          "role": "control",
+          "what": {
+            "tr": "İkinci kanalın gönderme izni; neredeyse hiç kullanılmaz.",
+            "en": "Clear to send of the second channel; hardly used."
+          }
+        },
+        "14": {
+          "signal": "STxD",
+          "role": "data",
+          "what": {
+            "tr": "İkinci kanalın gönderme verisi; neredeyse hiç kullanılmaz.",
+            "en": "Transmit data of the second channel; hardly used."
+          }
+        },
+        "15": {
+          "signal": "TxC",
+          "role": "control",
+          "what": {
+            "tr": "Gönderme saati, cihazdan gelir; yalnız eşzamanlı haberleşmede.",
+            "en": "Transmit clock from the device; for synchronous links only."
+          }
+        },
+        "16": {
+          "signal": "SRxD",
+          "role": "data",
+          "what": {
+            "tr": "İkinci kanalın alma verisi; neredeyse hiç kullanılmaz.",
+            "en": "Receive data of the second channel; hardly used."
+          }
+        },
+        "17": {
+          "signal": "RxC",
+          "role": "control",
+          "what": {
+            "tr": "Alma saati, cihazdan gelir; yalnız eşzamanlı haberleşmede.",
+            "en": "Receive clock from the device; for synchronous links only."
+          }
+        },
+        "18": {
+          "signal": "LL",
+          "role": "control",
+          "what": {
+            "tr": "Yerel geri döngü testi için.",
+            "en": "For the local loopback test."
+          }
+        },
+        "19": {
+          "signal": "SRTS",
+          "role": "control",
+          "what": {
+            "tr": "İkinci kanalın gönderme isteği; neredeyse hiç kullanılmaz.",
+            "en": "Request to send of the second channel; hardly used."
+          }
+        },
+        "20": {
+          "signal": "DTR",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Giriş: bilgisayar açık ve hazır olduğunu bildirir.",
+            "en": "Input: the PC says that it is on and ready."
+          }
+        },
+        "21": {
+          "signal": "RL / SQ",
+          "role": "control",
+          "what": {
+            "tr": "Uzak geri döngü testi veya sinyal kalitesi bildirimi.",
+            "en": "Remote loopback test or report on signal quality."
+          }
+        },
+        "22": {
+          "signal": "RI",
+          "role": "control",
+          "level": {
+            "tr": "±5 ile ±15 V",
+            "en": "±5 to ±15 V"
+          },
+          "what": {
+            "tr": "Çıkış: cihaz gelen aramayı bildirir.",
+            "en": "Output: the device reports a call."
+          }
+        },
+        "23": {
+          "signal": "DRS",
+          "role": "control",
+          "what": {
+            "tr": "Hız seçme sinyali.",
+            "en": "Signal that selects the data rate."
+          }
+        },
+        "24": {
+          "signal": "ETC",
+          "role": "control",
+          "what": {
+            "tr": "Gönderme saati, bilgisayardan gelir; yalnız eşzamanlı haberleşmede.",
+            "en": "Transmit clock from the PC; for synchronous links only."
+          }
+        },
+        "25": {
+          "signal": "TM",
+          "role": "control",
+          "what": {
+            "tr": "Test modunun açık olduğunu bildirir.",
+            "en": "Says that the test mode is on."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "serialpins",
+          "where": "p. 1-2, RS-232-D"
+        },
+        {
+          "of": "rs232",
+          "where": "p. 4"
+        }
+      ]
+    },
+    "profibus/db9_female": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "Shield",
+          "role": "shield",
+          "what": {
+            "tr": "Ekran için ayrılmıştır ama kullanılması önerilmez; ekran fişin metal gövdesine bağlanır.",
+            "en": "Set aside for the shield but not recommended; the shield goes to the metal housing of the plug."
+          }
+        },
+        "2": {
+          "signal": "M24",
+          "role": "zero",
+          "what": {
+            "tr": "24 V beslemesinin 0 V ucu. Her cihazda yoktur.",
+            "en": "0 V of the 24 V supply. Not present on every device."
+          }
+        },
+        "3": {
+          "signal": "RxD/TxD-P",
+          "role": "data",
+          "level": {
+            "tr": "RS-485",
+            "en": "RS-485"
+          },
+          "what": {
+            "tr": "B hattı, artı veri ucu. Kırmızı tel buraya gider.",
+            "en": "Line B, the positive data line. The red wire goes here."
+          },
+          "tip": {
+            "tr": "PROFIBUS’ta B artı, A eksi uçtur. Başka RS-485 cihazla harfe göre değil + ve - işaretine göre bağlayın.",
+            "en": "On PROFIBUS B is plus and A is minus. With any other RS-485 device go by + and -, not by the letters."
+          }
+        },
+        "4": {
+          "signal": "CNTR-P",
+          "role": "control",
+          "what": {
+            "tr": "Tekrarlayıcı veya fiber çevirici için yön sinyali. Her cihazda yoktur.",
+            "en": "Direction signal for a repeater or fibre converter. Not present on every device."
+          }
+        },
+        "5": {
+          "signal": "DGND",
+          "role": "zero",
+          "what": {
+            "tr": "+5 V sonlandırma beslemesinin veri ortağı.",
+            "en": "Data ground, reference of the +5 V for the termination."
+          }
+        },
+        "6": {
+          "signal": "VP",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC, en az 10 mA",
+            "en": "+5 V DC, at least 10 mA"
+          },
+          "what": {
+            "tr": "Fişteki sonlandırma dirençlerini besler.",
+            "en": "Feeds the terminating resistors in the plug."
+          },
+          "tip": {
+            "tr": "Sonlandırma ON iken 6 ile 5 arasında 5 V yoksa hat sonlanmamıştır; cihazın enerjisine bakın.",
+            "en": "If there is no 5 V between 6 and 5 while the termination is ON, the line is not terminated; check the power of the device."
+          }
+        },
+        "7": {
+          "signal": "P24",
+          "role": "supply_out",
+          "level": {
+            "tr": "+24 V DC",
+            "en": "+24 V DC"
+          },
+          "what": {
+            "tr": "Çevirici veya programlama adaptörü için besleme. Her cihazda yoktur.",
+            "en": "Supply for a converter or programming adapter. Not present on every device."
+          },
+          "tip": {
+            "tr": "Bu uç 24 V taşıyabilir; RS-232 kablosu veya başka cihaz takmayın.",
+            "en": "There may be 24 V on this contact; do not plug in an RS-232 cable or another device."
+          }
+        },
+        "8": {
+          "signal": "RxD/TxD-N",
+          "role": "data",
+          "level": {
+            "tr": "RS-485",
+            "en": "RS-485"
+          },
+          "what": {
+            "tr": "A hattı, eksi veri ucu. Yeşil tel buraya gider.",
+            "en": "Line A, the negative data line. The green wire goes here."
+          }
+        },
+        "9": {
+          "signal": "CNTR-N",
+          "role": "control",
+          "what": {
+            "tr": "Tekrarlayıcı yön sinyalinin eksi ucu. Her cihazda yoktur.",
+            "en": "Negative side of the direction signal for a repeater. Not present on every device."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "pbasm",
+          "where": "p. 64, 66"
+        }
+      ]
+    },
+    "mpi/db9_female": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş.",
+            "en": "Open."
+          }
+        },
+        "2": {
+          "signal": "M24V",
+          "role": "zero",
+          "what": {
+            "tr": "7 numaradaki 24 V’un 0 V ucu. Her cihazda yoktur.",
+            "en": "0 V of the 24 V on contact 7. Not present on every device."
+          }
+        },
+        "3": {
+          "signal": "RxD/TxD-P",
+          "role": "data",
+          "level": {
+            "tr": "RS-485",
+            "en": "RS-485"
+          },
+          "what": {
+            "tr": "B hattı, artı veri ucu. Kırmızı tel.",
+            "en": "Line B, the positive data line. Red wire."
+          }
+        },
+        "4": {
+          "signal": "RTS",
+          "role": "control",
+          "what": {
+            "tr": "Gönderme isteği: takılı adaptöre yönü bildirir.",
+            "en": "Request to send: tells a plugged adapter the direction."
+          }
+        },
+        "5": {
+          "signal": "M5V2",
+          "role": "zero",
+          "what": {
+            "tr": "Veri ortağı, 6 numaradaki 5 V’un 0 V ucu.",
+            "en": "Data reference, 0 V of the 5 V on contact 6."
+          }
+        },
+        "6": {
+          "signal": "P5V2",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC",
+            "en": "+5 V DC"
+          },
+          "what": {
+            "tr": "Fişteki sonlandırma dirençlerini besler.",
+            "en": "Feeds the terminating resistors in the plug."
+          }
+        },
+        "7": {
+          "signal": "P24V",
+          "role": "supply_out",
+          "level": {
+            "tr": "+24 V DC",
+            "en": "+24 V DC"
+          },
+          "what": {
+            "tr": "Programlama adaptörü veya küçük panel için besleme. Her cihazda yoktur.",
+            "en": "Supply for a programming adapter or a small panel. Not present on every device."
+          },
+          "tip": {
+            "tr": "Bilgisayarın seri portuna doğrudan bağlamayın; 24 V portu bozar.",
+            "en": "Never join it directly to the serial port of a PC; 24 V would destroy the port."
+          }
+        },
+        "8": {
+          "signal": "RxD/TxD-N",
+          "role": "data",
+          "level": {
+            "tr": "RS-485",
+            "en": "RS-485"
+          },
+          "what": {
+            "tr": "A hattı, eksi veri ucu. Yeşil tel.",
+            "en": "Line A, the negative data line. Green wire."
+          }
+        },
+        "9": {
+          "signal": "RTS (PG)",
+          "role": "control",
+          "what": {
+            "tr": "Programlama cihazının gönderme isteği. Birçok cihazda boştur.",
+            "en": "Request to send of the programming device. Open on many devices."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "pbnet",
+          "where": "Table 4-4, p. 70"
+        },
+        {
+          "of": "pcadapter",
+          "where": "p. 4-5"
+        },
+        {
+          "of": "ipc427c",
+          "where": "p. 119"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 205"
+        }
+      ]
+    },
+    "can/db9_male": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "role": "unused",
+          "what": {
+            "tr": "Ayrılmış, boş bırakın.",
+            "en": "Reserved, leave open."
+          }
+        },
+        "2": {
+          "signal": "CAN_L",
+          "role": "data",
+          "what": {
+            "tr": "CAN hattının düşük (L) veri ucu.",
+            "en": "Low (L) data line of the CAN bus."
+          }
+        },
+        "3": {
+          "signal": "CAN_GND",
+          "role": "zero",
+          "what": {
+            "tr": "CAN hattının 0 V referansı.",
+            "en": "0 V reference of the CAN bus."
+          }
+        },
+        "4": {
+          "role": "unused",
+          "what": {
+            "tr": "Ayrılmış, boş bırakın.",
+            "en": "Reserved, leave open."
+          }
+        },
+        "5": {
+          "signal": "CAN_SHLD",
+          "role": "shield",
+          "what": {
+            "tr": "Kablo ekranı; isteğe bağlıdır.",
+            "en": "Shield of the cable; optional."
+          }
+        },
+        "6": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "İsteğe bağlı 0 V; cihaz içinde 3 ile birleşiktir.",
+            "en": "Optional 0 V; joined with 3 inside the device."
+          }
+        },
+        "7": {
+          "signal": "CAN_H",
+          "role": "data",
+          "what": {
+            "tr": "CAN hattının yüksek (H) veri ucu.",
+            "en": "High (H) data line of the CAN bus."
+          },
+          "tip": {
+            "tr": "Hattın iki ucunda 7 ile 2 arasına 120 Ω konur. 7 ile 2 yer değişirse hiçbir cihaz haberleşmez.",
+            "en": "120 Ω go between 7 and 2 at both ends of the line. With 7 and 2 swapped no device answers."
+          }
+        },
+        "8": {
+          "role": "unused",
+          "what": {
+            "tr": "Ayrılmış (hata hattı), boş bırakın.",
+            "en": "Reserved (error line), leave open."
+          }
+        },
+        "9": {
+          "signal": "CAN_V+",
+          "role": "supply_in",
+          "level": {
+            "tr": "önerilen +18 ile +30 V DC",
+            "en": "recommended +18 to +30 V DC"
+          },
+          "what": {
+            "tr": "Hat sürücüsü için isteğe bağlı dış besleme.",
+            "en": "Optional outside supply for the line driver."
+          },
+          "tip": {
+            "tr": "Her cihaz kullanmaz; bağlamadan önce üreticinin tablosuna bakın.",
+            "en": "Not every device uses it; look at the table of the maker before you connect it."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "cia303",
+          "where": "Table 4, p. 9; p. 8"
+        },
+        {
+          "of": "canphy",
+          "where": "p. 5"
+        }
+      ]
+    },
+    "can/rj45": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "CAN_H",
+          "role": "data",
+          "what": {
+            "tr": "CAN hattının yüksek (H) veri ucu.",
+            "en": "High (H) data line of the CAN bus."
+          },
+          "tip": {
+            "tr": "Hattın iki ucunda 1 ile 2 arasına 120 Ω konur. Ethernet kablosu fişe uyar ama bu soket ağ değildir; switch ile birleştirmeyin.",
+            "en": "120 Ω go between 1 and 2 at both ends of the line. An Ethernet cable fits, but this is no network socket; never join it to a switch."
+          }
+        },
+        "2": {
+          "signal": "CAN_L",
+          "role": "data",
+          "what": {
+            "tr": "CAN hattının düşük (L) veri ucu.",
+            "en": "Low (L) data line of the CAN bus."
+          }
+        },
+        "3": {
+          "signal": "CAN_GND",
+          "role": "zero",
+          "what": {
+            "tr": "CAN hattının 0 V referansı.",
+            "en": "0 V reference of the CAN bus."
+          }
+        },
+        "4": {
+          "role": "unused",
+          "what": {
+            "tr": "Ayrılmış, boş bırakın.",
+            "en": "Reserved, leave open."
+          }
+        },
+        "5": {
+          "role": "unused",
+          "what": {
+            "tr": "Ayrılmış, boş bırakın.",
+            "en": "Reserved, leave open."
+          }
+        },
+        "6": {
+          "signal": "CAN_SHLD",
+          "role": "shield",
+          "what": {
+            "tr": "Kablo ekranı; isteğe bağlıdır.",
+            "en": "Shield of the cable; optional."
+          }
+        },
+        "7": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "İsteğe bağlı 0 V.",
+            "en": "Optional 0 V."
+          }
+        },
+        "8": {
+          "signal": "CAN_V+",
+          "role": "supply_in",
+          "level": {
+            "tr": "önerilen +18 ile +30 V DC",
+            "en": "recommended +18 to +30 V DC"
+          },
+          "what": {
+            "tr": "Hat sürücüsü için isteğe bağlı dış besleme.",
+            "en": "Optional outside supply for the line driver."
+          },
+          "tip": {
+            "tr": "Her cihaz kullanmaz; bağlamadan önce üreticinin tablosuna bakın.",
+            "en": "Not every device uses it; look at the table of the maker before you connect it."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "cia303",
+          "where": "Table 7, p. 11; p. 8"
+        },
+        {
+          "of": "canphy",
+          "where": "p. 5"
+        }
+      ]
+    },
+    "usb_a/usb_a": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "VBUS",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC; USB 2.0 için en çok 500 mA",
+            "en": "+5 V DC; up to 500 mA for USB 2.0"
+          },
+          "what": {
+            "tr": "Takılan cihazı besler.",
+            "en": "Feeds the device that is plugged in."
+          },
+          "tip": {
+            "tr": "Kısa devre bazı cihazlarda bütün USB portlarını kapatır. Bu uçtan başka devre beslemeyin.",
+            "en": "A short circuit switches off all USB ports on some devices. Do not feed other circuits from here."
+          }
+        },
+        "2": {
+          "signal": "D-",
+          "role": "data",
+          "what": {
+            "tr": "Veri eksi.",
+            "en": "Data minus."
+          }
+        },
+        "3": {
+          "signal": "D+",
+          "role": "data",
+          "what": {
+            "tr": "Veri artı.",
+            "en": "Data plus."
+          }
+        },
+        "4": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Besleme ve verinin 0 V ucu.",
+            "en": "0 V of supply and data."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "ipc227e",
+          "where": "p. 90"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 207"
+        }
+      ]
+    },
+    "usb_b/usb_b": {
+      "rows": [
+        [
+          "2",
+          "1"
+        ],
+        [
+          "3",
+          "4"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "VBUS",
+          "role": "supply_in",
+          "level": {
+            "tr": "+5 V DC",
+            "en": "+5 V DC"
+          },
+          "what": {
+            "tr": "Bilgisayardan gelen besleme; cihaz bağlantıyı bundan anlayabilir. Her cihaz bununla çalışmaz.",
+            "en": "Supply from the PC, by which the device can tell that it is connected. Not every device runs on it."
+          }
+        },
+        "2": {
+          "signal": "D-",
+          "role": "data",
+          "what": {
+            "tr": "Veri eksi.",
+            "en": "Data minus."
+          }
+        },
+        "3": {
+          "signal": "D+",
+          "role": "data",
+          "what": {
+            "tr": "Veri artı.",
+            "en": "Data plus."
+          }
+        },
+        "4": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Besleme ve verinin 0 V ucu.",
+            "en": "0 V of supply and data."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "atlas",
+          "where": "p. A-4"
+        }
+      ]
+    },
+    "usb_mini/usb_mini": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "VBUS",
+          "role": "supply_in",
+          "level": {
+            "tr": "+5 V DC",
+            "en": "+5 V DC"
+          },
+          "what": {
+            "tr": "Bilgisayardan gelen besleme. Bazı paneller bu ucu kullanmaz.",
+            "en": "Supply from the PC. Some panels do not use this contact."
+          }
+        },
+        "2": {
+          "signal": "D-",
+          "role": "data",
+          "what": {
+            "tr": "Veri eksi.",
+            "en": "Data minus."
+          }
+        },
+        "3": {
+          "signal": "D+",
+          "role": "data",
+          "what": {
+            "tr": "Veri artı.",
+            "en": "Data plus."
+          }
+        },
+        "4": {
+          "signal": "ID",
+          "role": "control",
+          "what": {
+            "tr": "Kablonun hangi ucunun takıldığını gösterir; servis soketinde genelde boştur.",
+            "en": "Shows which end of a cable was plugged in; mostly open on a service socket."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Besleme ve verinin 0 V ucu.",
+            "en": "0 V of supply and data."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "usbhw",
+          "where": "pinouts of mini and micro"
+        },
+        {
+          "of": "comfort",
+          "where": "p. 207"
+        }
+      ]
+    },
+    "usb_micro/usb_micro": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "VBUS",
+          "role": "supply",
+          "level": {
+            "tr": "+5 V DC",
+            "en": "+5 V DC"
+          },
+          "what": {
+            "tr": "Besleme; bilgisayardan veya adaptörden gelir. Cihaz ana taraf olursa buradan 5 V verir.",
+            "en": "Supply from a PC or adapter. When the device acts as host it gives 5 V here."
+          }
+        },
+        "2": {
+          "signal": "D-",
+          "role": "data",
+          "what": {
+            "tr": "Veri eksi.",
+            "en": "Data minus."
+          }
+        },
+        "3": {
+          "signal": "D+",
+          "role": "data",
+          "what": {
+            "tr": "Veri artı.",
+            "en": "Data plus."
+          }
+        },
+        "4": {
+          "signal": "ID",
+          "role": "control",
+          "what": {
+            "tr": "Hem ana hem bağlı taraf olabilen (OTG) cihazda: toprağa bağlıysa cihaz ana taraf olur, boşsa bağlı taraf olur.",
+            "en": "On a device that can be either side (OTG): tied to ground it becomes the host, open it is the connected side."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Besleme ve verinin 0 V ucu.",
+            "en": "0 V of supply and data."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "microab",
+          "where": "Table 3-11"
+        },
+        {
+          "of": "usbhw",
+          "where": "pinouts of mini and micro"
+        }
+      ]
+    },
+    "usb_c/usb_c": {
+      "rows": [
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8",
+          "A9",
+          "A10",
+          "A11",
+          "A12"
+        ],
+        [
+          "B12",
+          "B11",
+          "B10",
+          "B9",
+          "B8",
+          "B7",
+          "B6",
+          "B5",
+          "B4",
+          "B3",
+          "B2",
+          "B1"
+        ]
+      ],
+      "terms": {
+        "A1": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V, besleme dönüşü.",
+            "en": "0 V, return of the supply."
+          }
+        },
+        "A2": {
+          "signal": "TX1+",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x gönderme çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for sending. Open on a socket with USB 2.0 only."
+          }
+        },
+        "A3": {
+          "signal": "TX1-",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x gönderme çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for sending. Open on a socket with USB 2.0 only."
+          }
+        },
+        "A4": {
+          "signal": "VBUS",
+          "role": "supply",
+          "level": {
+            "tr": "5 V DC; USB PD ile en çok 20 V, PD 3.1 ile 48 V",
+            "en": "5 V DC; up to 20 V with USB PD, 48 V with PD 3.1"
+          },
+          "what": {
+            "tr": "Besleme. Cihaza göre giriş veya çıkıştır.",
+            "en": "Supply. Input or output, depending on the device."
+          }
+        },
+        "A5": {
+          "signal": "CC1",
+          "role": "control",
+          "what": {
+            "tr": "Fişin yönünü ve verilebilecek akımı belirler; USB PD görüşmesi de buradan yapılır.",
+            "en": "Finds out which way the plug sits and how much current there is; USB PD talks here too."
+          },
+          "tip": {
+            "tr": "Düz C kablosu ile beslenmeyen kart A kablosu ile çalışıyorsa CC dirençleri eksik olabilir; o kartı A tipi adaptörle besleyin.",
+            "en": "If a board does not start on a C to C cable but does with an A to C cable, its CC resistors may be missing; feed it from a type A adapter."
+          }
+        },
+        "A6": {
+          "signal": "D+1",
+          "role": "data",
+          "what": {
+            "tr": "USB 2.0 veri artı.",
+            "en": "USB 2.0 data plus."
+          }
+        },
+        "A7": {
+          "signal": "D-1",
+          "role": "data",
+          "what": {
+            "tr": "USB 2.0 veri eksi.",
+            "en": "USB 2.0 data minus."
+          }
+        },
+        "A8": {
+          "signal": "SBU1",
+          "role": "control",
+          "what": {
+            "tr": "Yan kanal; görüntü çıkışı gibi ek modlarda kullanılır.",
+            "en": "Side channel; used by extra modes such as a picture output."
+          }
+        },
+        "A9": {
+          "signal": "VBUS",
+          "role": "supply",
+          "level": {
+            "tr": "5 V DC; USB PD ile en çok 20 V, PD 3.1 ile 48 V",
+            "en": "5 V DC; up to 20 V with USB PD, 48 V with PD 3.1"
+          },
+          "what": {
+            "tr": "Besleme. Cihaza göre giriş veya çıkıştır.",
+            "en": "Supply. Input or output, depending on the device."
+          }
+        },
+        "A10": {
+          "signal": "RX2-",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x alma çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for receiving. Open on a socket with USB 2.0 only."
+          }
+        },
+        "A11": {
+          "signal": "RX2+",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x alma çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for receiving. Open on a socket with USB 2.0 only."
+          }
+        },
+        "A12": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V, besleme dönüşü.",
+            "en": "0 V, return of the supply."
+          }
+        },
+        "B1": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V, besleme dönüşü.",
+            "en": "0 V, return of the supply."
+          }
+        },
+        "B2": {
+          "signal": "TX2+",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x gönderme çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for sending. Open on a socket with USB 2.0 only."
+          }
+        },
+        "B3": {
+          "signal": "TX2-",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x gönderme çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for sending. Open on a socket with USB 2.0 only."
+          }
+        },
+        "B4": {
+          "signal": "VBUS",
+          "role": "supply",
+          "level": {
+            "tr": "5 V DC; USB PD ile en çok 20 V, PD 3.1 ile 48 V",
+            "en": "5 V DC; up to 20 V with USB PD, 48 V with PD 3.1"
+          },
+          "what": {
+            "tr": "Besleme. Cihaza göre giriş veya çıkıştır.",
+            "en": "Supply. Input or output, depending on the device."
+          }
+        },
+        "B5": {
+          "signal": "CC2",
+          "role": "control",
+          "what": {
+            "tr": "Fişin yönünü ve verilebilecek akımı belirler; USB PD görüşmesi de buradan yapılır.",
+            "en": "Finds out which way the plug sits and how much current there is; USB PD talks here too."
+          }
+        },
+        "B6": {
+          "signal": "D+2",
+          "role": "data",
+          "what": {
+            "tr": "USB 2.0 veri artı.",
+            "en": "USB 2.0 data plus."
+          }
+        },
+        "B7": {
+          "signal": "D-2",
+          "role": "data",
+          "what": {
+            "tr": "USB 2.0 veri eksi.",
+            "en": "USB 2.0 data minus."
+          }
+        },
+        "B8": {
+          "signal": "SBU2",
+          "role": "control",
+          "what": {
+            "tr": "Yan kanal; görüntü çıkışı gibi ek modlarda kullanılır.",
+            "en": "Side channel; used by extra modes such as a picture output."
+          }
+        },
+        "B9": {
+          "signal": "VBUS",
+          "role": "supply",
+          "level": {
+            "tr": "5 V DC; USB PD ile en çok 20 V, PD 3.1 ile 48 V",
+            "en": "5 V DC; up to 20 V with USB PD, 48 V with PD 3.1"
+          },
+          "what": {
+            "tr": "Besleme. Cihaza göre giriş veya çıkıştır.",
+            "en": "Supply. Input or output, depending on the device."
+          }
+        },
+        "B10": {
+          "signal": "RX1-",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x alma çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for receiving. Open on a socket with USB 2.0 only."
+          }
+        },
+        "B11": {
+          "signal": "RX1+",
+          "role": "data",
+          "what": {
+            "tr": "Hızlı USB 3.x alma çifti. Yalnız USB 2.0 olan sokette boştur.",
+            "en": "Fast USB 3.x pair for receiving. Open on a socket with USB 2.0 only."
+          }
+        },
+        "B12": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V, besleme dönüşü.",
+            "en": "0 V, return of the supply."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "usbc",
+          "where": "Fig. 2-1, p. 21; Table 2-1, p. 26; Tables 3-4 and 3-5, p. 59-60"
+        },
+        {
+          "of": "usbpd",
+          "where": "whole page"
+        }
+      ]
+    },
+    "hdmi/hdmi": {
+      "rows": [
+        [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "11",
+          "13",
+          "15",
+          "17",
+          "19"
+        ],
+        [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "TMDS D2+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 2 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 2 pair."
+          }
+        },
+        "2": {
+          "signal": "D2 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 2 çiftinin ekranı.",
+            "en": "Shield of the data 2 pair."
+          }
+        },
+        "3": {
+          "signal": "TMDS D2-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 2 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 2 pair."
+          }
+        },
+        "4": {
+          "signal": "TMDS D1+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 1 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 1 pair."
+          }
+        },
+        "5": {
+          "signal": "D1 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 1 çiftinin ekranı.",
+            "en": "Shield of the data 1 pair."
+          }
+        },
+        "6": {
+          "signal": "TMDS D1-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 1 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 1 pair."
+          }
+        },
+        "7": {
+          "signal": "TMDS D0+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 0 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 0 pair."
+          }
+        },
+        "8": {
+          "signal": "D0 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 0 çiftinin ekranı.",
+            "en": "Shield of the data 0 pair."
+          }
+        },
+        "9": {
+          "signal": "TMDS D0-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 0 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 0 pair."
+          }
+        },
+        "10": {
+          "signal": "TMDS CLK+",
+          "role": "data",
+          "what": {
+            "tr": "Saat fark çiftinin artı ucu.",
+            "en": "Positive line of the clock pair."
+          }
+        },
+        "11": {
+          "signal": "CLK shield",
+          "role": "shield",
+          "what": {
+            "tr": "Saat çiftinin ekranı.",
+            "en": "Shield of the clock pair."
+          }
+        },
+        "12": {
+          "signal": "TMDS CLK-",
+          "role": "data",
+          "what": {
+            "tr": "Saat fark çiftinin eksi ucu.",
+            "en": "Negative line of the clock pair."
+          }
+        },
+        "13": {
+          "signal": "CEC",
+          "role": "control",
+          "what": {
+            "tr": "Cihazların birbirini uzaktan kumanda etmesi için tek telli hat.",
+            "en": "Single wire by which devices control each other."
+          }
+        },
+        "14": {
+          "signal": "Utility / HEAC",
+          "role": "data",
+          "what": {
+            "tr": "HDMI 1.4 ile ağ ve ses dönüş hattı; eski sürümlerde ayrılmıştır.",
+            "en": "Network and audio return line since HDMI 1.4; reserved in older versions."
+          }
+        },
+        "15": {
+          "signal": "SCL",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın saati (DDC).",
+            "en": "Clock of the line that reads the data of the display (DDC)."
+          }
+        },
+        "16": {
+          "signal": "SDA",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın verisi (DDC).",
+            "en": "Data of the line that reads the data of the display (DDC)."
+          }
+        },
+        "17": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "DDC, CEC ve HEC için 0 V.",
+            "en": "0 V for DDC, CEC and HEC."
+          }
+        },
+        "18": {
+          "signal": "+5V",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC, yaklaşık 50 mA",
+            "en": "+5 V DC, about 50 mA"
+          },
+          "what": {
+            "tr": "Ekranın kimlik belleğini besler, başka iş için değildir.",
+            "en": "Feeds the identity memory of the display, meant for nothing else."
+          }
+        },
+        "19": {
+          "signal": "HPD",
+          "role": "control",
+          "what": {
+            "tr": "Ekran takıldığını buradan bildirir.",
+            "en": "The display reports here that it is connected."
+          },
+          "tip": {
+            "tr": "Ekran bulunmuyorsa önce bu ucun temasına, yani fişin tam oturduğuna bakın.",
+            "en": "If no display is found, check the contact here first, that is whether the plug sits fully."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "hdmipins",
+          "where": "table of the type A and E contacts"
+        },
+        {
+          "of": "hdmi",
+          "where": "section on connectors, type A contacts"
+        }
+      ]
+    },
+    "video/vga": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "RED",
+          "role": "analog_out",
+          "what": {
+            "tr": "Kırmızı renk sinyali.",
+            "en": "Red colour signal."
+          },
+          "tip": {
+            "tr": "Bir renk eksikse 1, 2 veya 3 numaralı ucun iğnesi eğik ya da teli kopuktur.",
+            "en": "If one colour is missing, the pin of 1, 2 or 3 is bent or its wire broken."
+          }
+        },
+        "2": {
+          "signal": "GREEN",
+          "role": "analog_out",
+          "what": {
+            "tr": "Yeşil renk sinyali.",
+            "en": "Green colour signal."
+          }
+        },
+        "3": {
+          "signal": "BLUE",
+          "role": "analog_out",
+          "what": {
+            "tr": "Mavi renk sinyali.",
+            "en": "Blue colour signal."
+          }
+        },
+        "4": {
+          "signal": "GND / RES",
+          "role": "zero",
+          "what": {
+            "tr": "Bazı cihazlarda 0 V, bazılarında ayrılmış ve boş.",
+            "en": "0 V on some devices, reserved and open on others."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "6": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "7": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "8": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "9": {
+          "signal": "+5V",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC, varsa",
+            "en": "+5 V DC, where present"
+          },
+          "what": {
+            "tr": "Ekranın kimlik belleğini besler; bazı cihazlarda boştur. Toprağa veya başka uca bağlamayın.",
+            "en": "Feeds the identity memory of the display; open on some devices. Do not join it to ground or any other contact."
+          }
+        },
+        "10": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "11": {
+          "signal": "GND / RES",
+          "role": "zero",
+          "what": {
+            "tr": "Bazı cihazlarda 0 V, bazılarında ayrılmış ve boş.",
+            "en": "0 V on some devices, reserved and open on others."
+          }
+        },
+        "12": {
+          "signal": "SDA",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın verisi (DDC).",
+            "en": "Data of the line that reads the data of the display (DDC)."
+          }
+        },
+        "13": {
+          "signal": "HSYNC",
+          "role": "control",
+          "what": {
+            "tr": "Yatay eşzamanlama.",
+            "en": "Horizontal sync."
+          }
+        },
+        "14": {
+          "signal": "VSYNC",
+          "role": "control",
+          "what": {
+            "tr": "Dikey eşzamanlama.",
+            "en": "Vertical sync."
+          }
+        },
+        "15": {
+          "signal": "SCL",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın saati (DDC).",
+            "en": "Clock of the line that reads the data of the display (DDC)."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "atlas",
+          "where": "p. A-3"
+        },
+        {
+          "of": "vgawiki",
+          "where": "contact table"
+        }
+      ]
+    },
+    "video/dvi": {
+      "rows": [
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        [
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "TMDS D2-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 2 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 2 pair."
+          }
+        },
+        "2": {
+          "signal": "TMDS D2+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 2 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 2 pair."
+          }
+        },
+        "3": {
+          "signal": "D2/4 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 2 çiftinin ekranı.",
+            "en": "Shield of the data 2 pair."
+          }
+        },
+        "4": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "5": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "6": {
+          "signal": "DDC CLK",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın saati (DDC).",
+            "en": "Clock of the line that reads the data of the display (DDC)."
+          }
+        },
+        "7": {
+          "signal": "DDC DATA",
+          "role": "control",
+          "what": {
+            "tr": "Ekran bilgisini okuyan hattın verisi (DDC).",
+            "en": "Data of the line that reads the data of the display (DDC)."
+          }
+        },
+        "8": {
+          "signal": "VSYNC",
+          "role": "control",
+          "what": {
+            "tr": "Analog dikey eşzamanlama; yalnız DVI-I soketinde anlamlıdır.",
+            "en": "Analog vertical sync; matters on a DVI-I socket only."
+          }
+        },
+        "9": {
+          "signal": "TMDS D1-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 1 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 1 pair."
+          }
+        },
+        "10": {
+          "signal": "TMDS D1+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 1 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 1 pair."
+          }
+        },
+        "11": {
+          "signal": "D1/3 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 1 çiftinin ekranı.",
+            "en": "Shield of the data 1 pair."
+          }
+        },
+        "12": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "13": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "14": {
+          "signal": "+5V",
+          "role": "supply_out",
+          "level": {
+            "tr": "+5 V DC",
+            "en": "+5 V DC"
+          },
+          "what": {
+            "tr": "Ekranın kimlik belleğini besler.",
+            "en": "Feeds the identity memory of the display."
+          }
+        },
+        "15": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "+5 V ve eşzamanlama sinyallerinin 0 V ucu.",
+            "en": "0 V of the +5 V and of the sync signals."
+          }
+        },
+        "16": {
+          "signal": "HPD",
+          "role": "control",
+          "what": {
+            "tr": "Ekran takıldığını buradan bildirir.",
+            "en": "The display reports here that it is connected."
+          }
+        },
+        "17": {
+          "signal": "TMDS D0-",
+          "role": "data",
+          "what": {
+            "tr": "Veri 0 fark çiftinin eksi ucu.",
+            "en": "Negative line of the data 0 pair."
+          }
+        },
+        "18": {
+          "signal": "TMDS D0+",
+          "role": "data",
+          "what": {
+            "tr": "Veri 0 fark çiftinin artı ucu.",
+            "en": "Positive line of the data 0 pair."
+          }
+        },
+        "19": {
+          "signal": "D0/5 shield",
+          "role": "shield",
+          "what": {
+            "tr": "Veri 0 çiftinin ekranı.",
+            "en": "Shield of the data 0 pair."
+          }
+        },
+        "20": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "21": {
+          "role": "unused",
+          "what": {
+            "tr": "Boş (tek bağlantılı DVI).",
+            "en": "Not connected (single-link DVI)."
+          }
+        },
+        "22": {
+          "signal": "CLK shield",
+          "role": "shield",
+          "what": {
+            "tr": "Saat çiftinin ekranı.",
+            "en": "Shield of the clock pair."
+          }
+        },
+        "23": {
+          "signal": "TMDS CLK+",
+          "role": "data",
+          "what": {
+            "tr": "Saat fark çiftinin artı ucu.",
+            "en": "Positive line of the clock pair."
+          }
+        },
+        "24": {
+          "signal": "TMDS CLK-",
+          "role": "data",
+          "what": {
+            "tr": "Saat fark çiftinin eksi ucu.",
+            "en": "Negative line of the clock pair."
+          }
+        },
+        "C1": {
+          "signal": "RED",
+          "role": "analog_out",
+          "what": {
+            "tr": "Analog kırmızı renk sinyali.",
+            "en": "Analog red colour signal."
+          },
+          "tip": {
+            "tr": "Yalnız DVI-I soketinde vardır; DVI-D soketinde bu delik yoktur.",
+            "en": "Present on DVI-I only; a DVI-D socket does not have this hole."
+          }
+        },
+        "C2": {
+          "signal": "GREEN",
+          "role": "analog_out",
+          "what": {
+            "tr": "Analog yeşil renk sinyali.",
+            "en": "Analog green colour signal."
+          }
+        },
+        "C3": {
+          "signal": "BLUE",
+          "role": "analog_out",
+          "what": {
+            "tr": "Analog mavi renk sinyali.",
+            "en": "Analog blue colour signal."
+          }
+        },
+        "C4": {
+          "signal": "HSYNC",
+          "role": "control",
+          "what": {
+            "tr": "Analog yatay eşzamanlama.",
+            "en": "Analog horizontal sync."
+          }
+        },
+        "C5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "Analog sinyallerin 0 V ucu (yassı kontak).",
+            "en": "0 V of the analog signals (the flat contact)."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "ipc427c",
+          "where": "p. 117-118"
+        },
+        {
+          "of": "dvi",
+          "where": "pin table"
+        }
+      ]
+    },
+    "video/displayport": {
+      "rows": [
+        [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "11",
+          "13",
+          "15",
+          "17",
+          "19"
+        ],
+        [
+          "2",
+          "4",
+          "6",
+          "8",
+          "10",
+          "12",
+          "14",
+          "16",
+          "18",
+          "20"
+        ]
+      ],
+      "terms": {
+        "1": {
+          "signal": "Lane 0+",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 0, artı uç.",
+            "en": "Picture lane 0, positive line."
+          }
+        },
+        "2": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "3": {
+          "signal": "Lane 0-",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 0, eksi uç.",
+            "en": "Picture lane 0, negative line."
+          }
+        },
+        "4": {
+          "signal": "Lane 1+",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 1, artı uç.",
+            "en": "Picture lane 1, positive line."
+          }
+        },
+        "5": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "6": {
+          "signal": "Lane 1-",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 1, eksi uç.",
+            "en": "Picture lane 1, negative line."
+          }
+        },
+        "7": {
+          "signal": "Lane 2+",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 2, artı uç.",
+            "en": "Picture lane 2, positive line."
+          }
+        },
+        "8": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "9": {
+          "signal": "Lane 2-",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 2, eksi uç.",
+            "en": "Picture lane 2, negative line."
+          }
+        },
+        "10": {
+          "signal": "Lane 3+",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 3, artı uç.",
+            "en": "Picture lane 3, positive line."
+          }
+        },
+        "11": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "12": {
+          "signal": "Lane 3-",
+          "role": "data",
+          "what": {
+            "tr": "Görüntü hattı 3, eksi uç.",
+            "en": "Picture lane 3, negative line."
+          }
+        },
+        "13": {
+          "signal": "CONFIG1",
+          "role": "control",
+          "what": {
+            "tr": "Takılı kablo çeviricisini (örneğin DVI) tanır.",
+            "en": "Recognises a plugged cable adapter, for example to DVI."
+          }
+        },
+        "14": {
+          "signal": "CONFIG2",
+          "role": "control",
+          "what": {
+            "tr": "Cihaz içinde toprağa çekilidir.",
+            "en": "Pulled to ground inside the device."
+          }
+        },
+        "15": {
+          "signal": "AUX+",
+          "role": "control",
+          "what": {
+            "tr": "Ekranla görüşme kanalının artı ucu.",
+            "en": "Positive line of the channel that talks with the display."
+          }
+        },
+        "16": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "17": {
+          "signal": "AUX-",
+          "role": "control",
+          "what": {
+            "tr": "Ekranla görüşme kanalının eksi ucu.",
+            "en": "Negative line of the channel that talks with the display."
+          }
+        },
+        "18": {
+          "signal": "HPD",
+          "role": "control",
+          "what": {
+            "tr": "Ekran takıldığını buradan bildirir.",
+            "en": "The display reports here that it is connected."
+          }
+        },
+        "19": {
+          "signal": "GND",
+          "role": "zero",
+          "what": {
+            "tr": "0 V.",
+            "en": "0 V."
+          }
+        },
+        "20": {
+          "signal": "DP_PWR",
+          "role": "supply_out",
+          "level": {
+            "tr": "+3,3 V DC",
+            "en": "+3.3 V DC"
+          },
+          "what": {
+            "tr": "Çeviricileri besler, sigortalıdır.",
+            "en": "Feeds adapters, fused."
+          }
+        }
+      },
+      "sources": [
+        {
+          "of": "ipc227e",
+          "where": "p. 91"
+        }
+      ]
+    }
+  }
+}

@@ -115,6 +115,10 @@
         {
           "title": "MELSEC-Q manual, page listing the A series CPU groups, search excerpt only",
           "url": "https://manualslib.com/manual/2303852/Mitsubishi-Electric-Melsec-Q-Series.html?page=170"
+        },
+        {
+          "title": "Q2AS(H)CPU(S1) User's Manual SH-3599-L, sections 4.1 and 15.1",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/plc/sh3599/sh3599l.pdf"
         }
       ],
       "models": [
@@ -182,8 +186,8 @@
           "size": {
             "width": 54.5,
             "height": 130,
-            "depth": 93.6,
-            "confirmed": false
+            "depth": 110,
+            "confirmed": true
           },
           "ports": [
             {
@@ -200,8 +204,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Port listesi, kılavuzun parça adları bölümünden alındı.",
+            "en": "The port list comes from the part names in the manual."
           }
         },
         {
@@ -3767,6 +3771,10 @@
         {
           "title": "L02SCPU specifications",
           "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcl&formNm=LnSCPU_L02SCPU_3&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "MELSEC-L CPU Module User's Manual SH-080890ENG (copy), p. 64-69",
+          "url": "https://archive.org/details/manualzilla-id-5714719"
         }
       ],
       "models": [
@@ -3800,8 +3808,8 @@
             }
           },
           "note": {
-            "tr": "Eylül 2024'te üretimi durdu. 13 mm uç kapağı ölçüye dahil değildir. Port listesi belgeden okunmadı.",
-            "en": "Discontinued in September 2024. The 13 mm end cover is not included in the size. The port list was not read in a document."
+            "tr": "Eylül 2024'te üretimi durdu. 13 mm uç kapağı ölçüye dahil değildir. RS-232 soketi yuvarlaktır (6 uçlu mini DIN).",
+            "en": "Discontinued in September 2024. The 13 mm end cover is not included in the size. The RS-232 socket is round (mini DIN, 6 contacts)."
           }
         },
         {
@@ -3956,8 +3964,8 @@
             }
           },
           "note": {
-            "tr": "Yerleşik CC-Link bölümü vardır. 13 mm uç kapağı ölçüye dahil değildir. USB portu belgeden okunmadı.",
-            "en": "It has a built-in CC-Link part. The 13 mm end cover is not included in the size. The USB port was not read in a document."
+            "tr": "Yerleşik CC-Link bölümü vardır; kablosu 7 vidalı ayrı bir klemense bağlanır ve port listesinde yer almaz. 13 mm uç kapağı ölçüye dahil değildir.",
+            "en": "It has a built-in CC-Link part; its cable goes to a separate block of 7 screws, which is not in the port list. The 13 mm end cover is not included in the size."
           }
         }
       ]
@@ -4133,6 +4141,10 @@
         {
           "title": "R32MTCPU specifications",
           "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/plcr&formNm=SSC_DG_MC_CPU1_R32MTCPU_3436&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "MELSEC iQ-R Motion Controller User's Manual IB-0300235ENG-R, p. 35, 36, 86",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/ssc/ib0300235/ib0300235r.pdf"
         }
       ],
       "models": [
@@ -4979,13 +4991,18 @@
             "width": 27.8,
             "height": 106,
             "depth": 110,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
               "kind": "ethernet",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "CN1"
             },
             {
               "kind": "sd",
@@ -5002,8 +5019,8 @@
             }
           },
           "note": {
-            "tr": "Hareket CPU'su. SSCNET III/H fiber portları listede yer almaz. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document. The size is an estimate, not read in a document."
+            "tr": "Hareket CPU'sudur. Servo ağı SSCNET III/H için bir optik soketi vardır (CN1).",
+            "en": "Motion CPU. It has one optical socket for the servo network SSCNET III/H (CN1)."
           }
         },
         {
@@ -5022,6 +5039,16 @@
               "label": ""
             },
             {
+              "kind": "fiber",
+              "count": 1,
+              "label": "CN1"
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "CN2"
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -5036,8 +5063,8 @@
             }
           },
           "note": {
-            "tr": "Hareket CPU'sudur. SSCNET III/H optik portları listede yoktur. Port listesi belgeden okunmadı.",
-            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document."
+            "tr": "Hareket CPU'sudur. Servo ağı SSCNET III/H için iki optik soketi vardır (CN1 ve CN2).",
+            "en": "Motion CPU. It has two optical sockets for the servo network SSCNET III/H (CN1 and CN2)."
           }
         },
         {
@@ -5056,6 +5083,16 @@
               "label": ""
             },
             {
+              "kind": "fiber",
+              "count": 1,
+              "label": "CN1"
+            },
+            {
+              "kind": "fiber",
+              "count": 1,
+              "label": "CN2"
+            },
+            {
               "kind": "sd",
               "count": 1,
               "label": ""
@@ -5070,8 +5107,8 @@
             }
           },
           "note": {
-            "tr": "Hareket CPU'sudur. SSCNET III/H optik portları listede yoktur. Port listesi belgeden okunmadı.",
-            "en": "Motion CPU. Its SSCNET III/H optical ports are not in the list. The port list was not read in a document."
+            "tr": "Hareket CPU'sudur. Servo ağı SSCNET III/H için iki optik soketi vardır (CN1 ve CN2).",
+            "en": "Motion CPU. It has two optical sockets for the servo network SSCNET III/H (CN1 and CN2)."
           }
         }
       ]
@@ -5173,6 +5210,14 @@
         {
           "title": "Technical bulletin FA-A-0457-B: differences from iQ-R, search excerpt only",
           "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/mxc/fa-a-0457/faa0457b.pdf"
+        },
+        {
+          "title": "Technical bulletin FA-A-0457-C: differences from iQ-R",
+          "url": "https://www.mitsubishielectric.co.jp/fa/document/technews/mxc/fa-a-0457/faa0457c.pdf"
+        },
+        {
+          "title": "MX-R system configuration page with part names",
+          "url": "https://www.mitsubishielectric.com/fa/products/cnt/mxc/pmerit/mxcr/sysconfig/"
         }
       ],
       "models": [
@@ -5181,10 +5226,10 @@
           "name": "MXR300-16",
           "order_code": "MXR300-16",
           "size": {
-            "width": 83.4,
-            "height": 106,
+            "width": 84.2,
+            "height": 110,
             "depth": 131,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5213,8 +5258,8 @@
             "params": {}
           },
           "note": {
-            "tr": "16 eksen, 100 MB program belleği. 32 ve 64 eksenli türleri vardır. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "16 axes, 100 MB program memory. There are 32 and 64 axis types. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+            "tr": "16 eksen, 100 MB program belleği. 32 ve 64 eksenli türleri vardır. İki port CC-Link IE TSN veya EtherCAT içindir.",
+            "en": "16 axes, 100 MB program memory. There are 32 and 64 axis types. Two ports are for CC-Link IE TSN or EtherCAT."
           }
         },
         {
@@ -5222,10 +5267,10 @@
           "name": "MXR500-128",
           "order_code": "MXR500-128",
           "size": {
-            "width": 83.4,
-            "height": 106,
+            "width": 84.2,
+            "height": 110,
             "depth": 131,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5254,8 +5299,8 @@
             "params": {}
           },
           "note": {
-            "tr": "128 eksen, 150 MB program belleği. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "128 axes, 150 MB program memory. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+            "tr": "128 eksen, 150 MB program belleği. İki port CC-Link IE TSN veya EtherCAT içindir.",
+            "en": "128 axes, 150 MB program memory. Two ports are for CC-Link IE TSN or EtherCAT."
           }
         },
         {
@@ -5263,10 +5308,10 @@
           "name": "MXR500-256",
           "order_code": "MXR500-256",
           "size": {
-            "width": 83.4,
-            "height": 106,
+            "width": 84.2,
+            "height": 110,
             "depth": 131,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5295,8 +5340,8 @@
             "params": {}
           },
           "note": {
-            "tr": "256 eksen, 150 MB program belleği. Genişlik üç iQ-R yuvasından, derinlik iQ-R ölçüsüne 21 mm eklenerek hesaplandı. İki port CC-Link IE TSN veya EtherCAT içindir. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "256 axes, 150 MB program memory. The width is worked out from three iQ-R slots, the depth by adding 21 mm to the iQ-R depth. Two ports are for CC-Link IE TSN or EtherCAT. The size is an estimate, not read in a document."
+            "tr": "256 eksen, 150 MB program belleği. İki port CC-Link IE TSN veya EtherCAT içindir.",
+            "en": "256 axes, 150 MB program memory. Two ports are for CC-Link IE TSN or EtherCAT."
           }
         }
       ]
@@ -5402,6 +5447,18 @@
         {
           "title": "MX-F concept page, search excerpt only",
           "url": "https://www.mitsubishielectric.com/fa/products/cnt/mxc/pmerit/mxcf/concept/index.html"
+        },
+        {
+          "title": "MX-F Model Hardware Manual (MXF100) IB(NA)-0800698-C, section 1.3",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/mxc/ib0800698e/ib0800698ec.pdf"
+        },
+        {
+          "title": "MX-F Model Hardware Manual (MXF100-EC) IB(NA)-0800746-B, section 1.3",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/mxc/ib0800746e/ib0800746eb.pdf"
+        },
+        {
+          "title": "MX-F Model Hardware Manual (MXF100S) IB(NA)-0800729-A, sections 1.2 and 1.3",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/mxc/ib0800729e/ib0800729ea.pdf"
         }
       ],
       "models": [
@@ -5413,7 +5470,7 @@
             "width": 91,
             "height": 90,
             "depth": 105,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5443,8 +5500,8 @@
             }
           },
           "note": {
-            "tr": "8 eksenli türü aynıdır. N32 eksi, P32 artı anahtarlar. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The 8 axis type is the same. N32 is sink, P32 is source. The size is an estimate, not read in a document."
+            "tr": "8 eksenli türü aynıdır. N32 eksi, P32 artı anahtarlar.",
+            "en": "The 8 axis type is the same. N32 is sink, P32 is source."
           }
         },
         {
@@ -5455,7 +5512,7 @@
             "width": 91,
             "height": 90,
             "depth": 105,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5490,8 +5547,8 @@
             }
           },
           "note": {
-            "tr": "P1 EtherCAT, P2 Ethernet portudur. 91 x 90 x 105 mm yalnızca arama alıntısında görüldü. USB ve SD, N32 türünden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "P1 is the EtherCAT port, P2 the Ethernet port. 91 x 90 x 105 mm was seen only in a search excerpt. USB and SD are taken from the N32 type. The size is an estimate, not read in a document."
+            "tr": "P1 EtherCAT, P2 Ethernet portudur.",
+            "en": "P1 is the EtherCAT port, P2 the Ethernet port."
           }
         },
         {
@@ -5499,10 +5556,10 @@
           "name": "MXF100S-16-N32",
           "order_code": "MXF100S-16-N32",
           "size": {
-            "width": 91,
+            "width": 111,
             "height": 90,
             "depth": 105,
-            "confirmed": false
+            "confirmed": true
           },
           "ports": [
             {
@@ -5533,8 +5590,8 @@
             }
           },
           "note": {
-            "tr": "Güvenlik işlevli tür, 6 MB güvenlik belleği. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar. Port listesi belgeden okunmadı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "Type with safety functions, 6 MB safety memory. The safety program is not written remotely; an authorised person does it with the vendor tool. The port list was not read in a document. The size is an estimate, not read in a document."
+            "tr": "Güvenlik işlevli tür, 6 MB güvenlik belleği. Güvenlik programı uzaktan yazılmaz, bunu yetkili kişi üretici aracıyla yapar.",
+            "en": "Type with safety functions, 6 MB safety memory. The safety program is not written remotely; an authorised person does it with the vendor tool."
           }
         }
       ]
@@ -5729,7 +5786,7 @@
           "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh080871eng/sh080871engy.pdf"
         },
         {
-          "title": "GT14 User's Manual JY997D44801-N, section 11.6",
+          "title": "GT14 User's Manual JY997D44801-N, p. 3-2, 4-2, section 11.6 and Appendix 1",
           "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/jy997d44801/jy997d44801n.pdf"
         },
         {
@@ -5743,6 +5800,14 @@
         {
           "title": "Technical bulletin GOT-A-0110",
           "url": "https://www.mitsubishielectric.com/fa/document/technews/got/got-a-0110/gota0110e.pdf"
+        },
+        {
+          "title": "GT12 General Description IB-0800448ENG-I, section 2",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/ib0800448eng/ib0800448engi.pdf"
+        },
+        {
+          "title": "GT10 User's Manual JY997D24701 (copy), sections 3 and 4",
+          "url": "https://archive.org/download/manualzilla-id-5634619/5634619.pdf"
         }
       ],
       "models": [
@@ -5919,7 +5984,7 @@
             "width": 164,
             "height": 135,
             "depth": 56,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 5.7,
@@ -5939,6 +6004,11 @@
             },
             {
               "kind": "rs422",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "usb_a",
               "count": 1,
               "label": ""
             },
@@ -5963,8 +6033,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "USB-A soketi arkadadır.",
+            "en": "The USB-A socket is on the back."
           }
         },
         {
@@ -6001,6 +6071,11 @@
               "kind": "usb_mini",
               "count": 1,
               "label": ""
+            },
+            {
+              "kind": "cf",
+              "count": 1,
+              "label": ""
             }
           ],
           "supply": "100-240 V AC",
@@ -6009,12 +6084,12 @@
             "params": {
               "series": "gt12",
               "keys": 0,
-              "front_usb": true
+              "front_usb": false
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "Ölçü tahmindir, belgeden okunmadı.",
+            "en": "The size is an estimate, not read in a document."
           }
         },
         {
@@ -6104,7 +6179,7 @@
             "params": {
               "series": "gt10",
               "keys": 0,
-              "front_usb": true,
+              "front_usb": false,
               "mono": true
             }
           },
@@ -6120,7 +6195,7 @@
             "width": 145,
             "height": 76,
             "depth": 29.5,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 4.5,
@@ -6128,6 +6203,11 @@
             "px_height": 96
           },
           "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
             {
               "kind": "rs422",
               "count": 1,
@@ -6145,8 +6225,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "RS-422 klemens, RS-232 ise bilgisayar için yuvarlak sokettir (6 uçlu mini DIN); ikisi de arkadadır.",
+            "en": "RS-422 is on terminals, RS-232 is a round socket for the computer (mini DIN, 6 contacts); both are on the back."
           }
         },
         {
@@ -6156,7 +6236,7 @@
             "width": 113,
             "height": 74,
             "depth": 27,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 3.7,
@@ -6164,6 +6244,11 @@
             "px_height": 64
           },
           "ports": [
+            {
+              "kind": "rs232",
+              "count": 1,
+              "label": ""
+            },
             {
               "kind": "rs422",
               "count": 1,
@@ -6181,8 +6266,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "RS-422 klemens, RS-232 ise bilgisayar için yuvarlak sokettir (6 uçlu mini DIN); ikisi de arkadadır.",
+            "en": "RS-422 is on terminals, RS-232 is a round socket for the computer (mini DIN, 6 contacts); both are on the back."
           }
         }
       ]
@@ -6487,6 +6572,10 @@
         {
           "title": "GT2103-PMBD specifications",
           "url": "https://www.mitsubishielectric.com/fa/products/faspec/detail.page?kisyu=/got&formNm=GT2K_GT21_GT2103-PMBD_48&lang=2&category=ex&id=spec"
+        },
+        {
+          "title": "GOT2000 Series User's Manual (Hardware) SH-081194ENG (early edition, copy), p. 3-23 and 4-7",
+          "url": "https://archive.org/download/manualzilla-id-6866856/6866856.pdf"
         }
       ],
       "models": [
@@ -7560,11 +7649,6 @@
               "kind": "usb_mini",
               "count": 1,
               "label": ""
-            },
-            {
-              "kind": "sd",
-              "count": 1,
-              "label": ""
             }
           ],
           "supply": "24 V DC",
@@ -7579,8 +7663,8 @@
             }
           },
           "note": {
-            "tr": "PMBDS, PMBDS2 ve PMBLS türlerinin seri portları farklıdır. PMBLS 5 V DC ile beslenir.",
-            "en": "PMBDS, PMBDS2 and PMBLS have other serial ports. PMBLS takes 5 V DC."
+            "tr": "PMBDS, PMBDS2 ve PMBLS türlerinin seri portları farklıdır. PMBLS 5 V DC ile beslenir. SD kart yalnız isteğe bağlı GT21-03SDCD birimiyle takılır.",
+            "en": "PMBDS, PMBDS2 and PMBLS have other serial ports. PMBLS takes 5 V DC. An SD card needs the optional unit GT21-03SDCD."
           }
         }
       ]
@@ -7815,6 +7899,10 @@
         {
           "title": "Mitsubishi remote solutions page",
           "url": "https://www.mitsubishielectric.com/fa/products/hmi/got/pmerit/solutions/remote.html"
+        },
+        {
+          "title": "GOT3000 Series User's Manual (Hardware) SH-082591ENG-C, sections 6.1 and 6.2",
+          "url": "https://dl.mitsubishielectric.com/dl/fa/document/manual/got/sh082591eng/sh082591engc.pdf"
         }
       ],
       "models": [
@@ -7824,9 +7912,9 @@
           "order_code": "GT3715-FHCBD",
           "size": {
             "width": 397,
-            "height": 264,
+            "height": 276,
             "depth": 63,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 15.6,
@@ -7842,7 +7930,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -7871,10 +7959,6 @@
             "params": {
               "wide": true
             }
-          },
-          "note": {
-            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
           }
         },
         {
@@ -7901,7 +7985,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -7956,7 +8040,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -7997,9 +8081,9 @@
           "order_code": "GT3712-XRBA",
           "size": {
             "width": 316,
-            "height": 244,
+            "height": 240,
             "depth": 61,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 12.1,
@@ -8015,7 +8099,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -8044,10 +8128,6 @@
             "params": {
               "wide": false
             }
-          },
-          "note": {
-            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
           }
         },
         {
@@ -8056,9 +8136,9 @@
           "order_code": "GT3710-XRBA",
           "size": {
             "width": 303,
-            "height": 218,
+            "height": 212,
             "depth": 61,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 10.4,
@@ -8074,7 +8154,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -8103,10 +8183,6 @@
             "params": {
               "wide": false
             }
-          },
-          "note": {
-            "tr": "Portlar aynı ailenin okunan modellerinden alındı. Ölçü tahmindir, belgeden okunmadı.",
-            "en": "The ports are taken from the models of this family that were read. The size is an estimate, not read in a document."
           }
         },
         {
@@ -8133,7 +8209,7 @@
             {
               "kind": "rs232",
               "count": 1,
-              "label": ""
+              "label": "RS-232/422/485"
             },
             {
               "kind": "usb_c",
@@ -8395,7 +8471,7 @@
           "url": "https://mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/spec.html"
         },
         {
-          "title": "GOT selection guide, search excerpt only",
+          "title": "GOT selection guide, edition 23, p. 224",
           "url": "https://us.mitsubishielectric.com/fa/en/-/media/f32010988b174c60ac7a2fb8fe03cef2.pdf"
         },
         {
@@ -8429,6 +8505,10 @@
         {
           "title": "Mitsubishi PSIRT 2021-001 (CVE-2021-20590)",
           "url": "https://www.mitsubishielectric.com/en/psirt/vulnerability/pdf/2021-001_en.pdf"
+        },
+        {
+          "title": "Mitsubishi Electric ADVANCE 190: GS2512-WXTBD",
+          "url": "https://www.advance.mitsubishielectric.com/advance/pdf/2025/190_TR3.pdf"
         }
       ],
       "models": [
@@ -8548,7 +8628,7 @@
             "width": 299,
             "height": 219,
             "depth": 48,
-            "confirmed": false
+            "confirmed": true
           },
           "screen": {
             "inches": 12.1,
@@ -8558,7 +8638,7 @@
           "ports": [
             {
               "kind": "ethernet",
-              "count": 1,
+              "count": 2,
               "label": ""
             },
             {
@@ -8572,12 +8652,22 @@
               "label": ""
             },
             {
+              "kind": "usb_a",
+              "count": 1,
+              "label": ""
+            },
+            {
               "kind": "usb_mini",
               "count": 1,
               "label": ""
             },
             {
               "kind": "sd",
+              "count": 1,
+              "label": ""
+            },
+            {
+              "kind": "audio",
               "count": 1,
               "label": ""
             }
@@ -8590,8 +8680,8 @@
             }
           },
           "note": {
-            "tr": "Ölçü 2023 seçim rehberinin arama alıntısından alındı. Ölçü tahmindir, belgeden okunmadı. Port listesi belgeden okunmadı.",
-            "en": "The size comes from a search excerpt of the 2023 selection guide. The size is an estimate, not read in a document. The port list was not read in a document."
+            "tr": "USB-A soketi ve ses çıkışı arkadadır.",
+            "en": "The USB-A socket and the sound output are on the back."
           }
         }
       ]

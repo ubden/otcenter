@@ -1,0 +1,488 @@
+{
+ "vendor": "smlight",
+ "sources": {
+  "gs": {
+   "title": "SLZB-06 manual: getting started",
+   "url": "https://smlight.tech/manual/slzb-06/guide/getting-started/"
+  },
+  "pp": {
+   "title": "SLZB-06xU product page",
+   "url": "https://smlight.tech/us/slzb06"
+  },
+  "tr": {
+   "title": "SLZB-OS manual: troubleshooting",
+   "url": "https://smlight.tech/support/manuals/books/slzb-os/page/troubleshooting"
+  },
+  "s7": {
+   "title": "SLZB-07 product page",
+   "url": "https://smlight.tech/product/slzb-07"
+  },
+  "zst": {
+   "title": "Zigbee2MQTT adapters: zStack",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/zstack.html"
+  },
+  "ezs": {
+   "title": "Zigbee2MQTT adapters: EmberZNet",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+  },
+  "faq": {
+   "title": "Zigbee2MQTT FAQ",
+   "url": "https://www.zigbee2mqtt.io/guide/faq/"
+  },
+  "z2m": {
+   "title": "Zigbee2MQTT: improve range and stability",
+   "url": "https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html"
+  },
+  "p6": {
+   "title": "SLZB-06 product page",
+   "url": "https://smlight.tech/product/slzb-06"
+  },
+  "p6m": {
+   "title": "SLZB-06M product page",
+   "url": "https://smlight.tech/product/slzb-06m"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "smlight.slzb-06.*"
+   ],
+   "sources": [
+    {
+     "of": "gs",
+     "where": "powering, LED behaviour"
+    },
+    {
+     "of": "pp",
+     "where": "pictures: places of the sockets and the button (06U, same body)"
+    },
+    {
+     "of": "tr",
+     "where": "button, factory reset, access point, ports"
+    },
+    {
+     "of": "p6",
+     "where": "specifications, FAQ"
+    },
+    {
+     "of": "p6m",
+     "where": "specifications, FAQ"
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan",
+     "label": "",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "right",
+     "placed": true,
+     "purpose": {
+      "tr": "Ethernet soketi. Hem ağ bağlantısı hem PoE beslemesi buradan gelir.",
+      "en": "Ethernet socket. It carries both the network and the PoE supply."
+     },
+     "level": {
+      "tr": "PoE: IEEE 802.3af",
+      "en": "PoE: IEEE 802.3af"
+     },
+     "tips": [
+      {
+       "tr": "PoE için 802.3af veren anahtar veya enjektör kullanın. Sürekli gerilim basan pasif enjektör takmayın.",
+       "en": "For PoE use a switch or injector with 802.3af. Do not use a passive injector that puts voltage on the cable all the time."
+      }
+     ]
+    },
+    {
+     "id": "usb-c",
+     "label": "",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB-C soketi: besleme ve bilgisayar bağlantısı. 5 V alır, USB modunda veri de taşır.",
+      "en": "USB-C socket: supply and link to the computer. It takes 5 V and carries data in USB mode."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "tips": [
+      {
+       "tr": "PoE ile USB aynı anda takılı kalabilir, üretici iki besleme arasında yalıtım verir. Gereken akım belgede yazmaz.",
+       "en": "PoE and USB may be connected together; the maker isolates the two supplies. The current it needs is not in the document."
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "at": {
+      "x": 96,
+      "y": 7
+     },
+     "purpose": {
+      "tr": "Mod butonu. 2 saniyeden kısa basış ağ modu ile USB modunu değiştirir ve cihazı yeniden başlatır. Daha uzun basış, fiş takıldıktan sonraki ilk 15 saniye dışında bir şey yapmaz.",
+      "en": "Mode button. A press shorter than 2 seconds changes between network and USB mode and restarts the device. A longer press does nothing, except in the first 15 seconds after plugging in."
+     },
+     "tips": [
+      {
+       "tr": "Fabrika ayarı, SLZB-OS 3.5.0: fişi takın, 3 saniye bekleyin, sonra lambalar yanıp sönene kadar yaklaşık 5 saniye basın. 3.4.7 ve öncesinde butona basılı tutarak fişi takın ve yaklaşık 5 saniye sonra bırakın.",
+       "en": "Factory settings, SLZB-OS 3.5.0: plug it in, wait 3 seconds, then hold the button for about 5 seconds until the lamps flash. With 3.4.7 and older, hold the button while you plug it in and let go after about 5 seconds."
+      },
+      {
+       "tr": "Yanlışlıkla kısa basmak Zigbee bağlantısını koparır: cihaz USB moduna geçer.",
+       "en": "A short press by accident cuts the Zigbee link: the device goes to USB mode."
+      },
+      {
+       "tr": "Yeri, üreticinin aynı gövdeli 06U modelindeki resimlerden alındı: üst yüzde, ortaya yakın küçük yuvarlak girinti.",
+       "en": "Its place comes from the pictures of the 06U, which has the same body: the small round recess on the upper side, near the middle."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "left",
+     "placed": true,
+     "purpose": {
+      "tr": "Zigbee anteni, +5 dB. Wi-Fi anteni gövdenin içindedir.",
+      "en": "Zigbee antenna, +5 dB. The Wi-Fi antenna is inside the body."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC (USB-C) veya PoE, IEEE 802.3af",
+     "en": "5 V DC (USB-C) or PoE, IEEE 802.3af"
+    },
+    "temperature": {
+     "tr": "Ortam 5 ile 35 °C",
+     "en": "Ambient 5 to 35 °C"
+    }
+   },
+   "tips": [
+    {
+     "tr": "Zigbee2MQTT içinde adres tcp://cihazın-adresi:6638 biçimindedir. Yönlendiricide cihaza sabit adres verin, yoksa adres değişince Zigbee durur.",
+     "en": "In Zigbee2MQTT the address looks like tcp://address-of-the-device:6638. Give it a fixed address in the router, otherwise Zigbee stops when the address changes."
+    },
+    {
+     "tr": "Web sayfası http://cihaz-adı.local adresindedir, örneğin slzb-06.local. Ağa ulaşamazsa yaklaşık bir dakika sonra cihaz adıyla başlayan kendi Wi-Fi ağını açar, sayfa 192.168.1.1 olur.",
+     "en": "Its web page is at http://device-name.local, for example slzb-06.local. If it cannot reach the network it opens its own Wi-Fi, named after the device, after about a minute, with the page at 192.168.1.1."
+    },
+    {
+     "tr": "Kablolu bağlantıyı seçin ve antenini metal panonun dışında tutun. Cihaz en çok 35 °C ortam içindir, sıcak panonun içine koymayın.",
+     "en": "Choose the cable and keep the antenna outside a metal cabinet. The device is made for 35 °C at most, so do not put it into a warm cabinet."
+    },
+    {
+     "tr": "Değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip (zstack veya ember) aynı kalırsa cihazlar yeniden eşleştirilmez. İkisi arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you replace it. If the type in the settings (zstack or ember) stays the same, nothing has to be paired again. Going between the two is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Sarı lamba yanıyor",
+      "en": "Yellow lamp on"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Cihazda enerji var.",
+      "en": "The device has power."
+     },
+     "remedy": {
+      "tr": "Sönükse besleme yoktur veya lambalar web sayfasından kapatılmıştır.",
+      "en": "If it is off there is no supply, or the lamps were switched off on the web page."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Mavi lamba yanıyor",
+      "en": "Blue lamp on"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "USB modunda; Zigbee ağ üzerinden verilmez.",
+      "en": "It is in USB mode; Zigbee is not offered over the network."
+     },
+     "remedy": {
+      "tr": "Ağdan kullanacaksanız butona kısa basın veya modu web sayfasından değiştirin.",
+      "en": "To use it over the network, press the button briefly or change the mode on the web page."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yeşil lamba yanıyor",
+      "en": "Green lamp on"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Zigbee ağı yeni cihazlara açık.",
+      "en": "The Zigbee network is open for new devices."
+     },
+     "remedy": {
+      "tr": "Eşleştirme bitince Zigbee2MQTT içinde kapatın.",
+      "en": "Close it in Zigbee2MQTT when pairing is done."
+     }
+    },
+    {
+     "sign": {
+      "tr": "İki lamba birlikte 10 saniye hızlı yanıp sönüyor",
+      "en": "Two lamps flash fast together for 10 seconds"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Fabrika ayarına dönüş başarısız oldu.",
+      "en": "The return to factory settings failed."
+     },
+     "remedy": {
+      "tr": "Fişi çekip işlemi baştan yapın.",
+      "en": "Unplug it and start again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Zigbee2MQTT adaptörü açamıyor",
+      "en": "Zigbee2MQTT cannot open the adapter"
+     },
+     "meaning": {
+      "tr": "Bağlantıyı başka program tutuyor, tip veya adres yanlış.",
+      "en": "Another program holds the connection, or type or address is wrong."
+     },
+     "remedy": {
+      "tr": "Koordinatörü aynı anda yalnız bir program kullanır. ZHA veya ikinci Zigbee2MQTT açıksa kapatın, serial ayarına bakın.",
+      "en": "Only one program can use the coordinator at a time. Close ZHA or a second Zigbee2MQTT and check the serial setting."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "smlight.slzb-06.slzb-06"
+   ],
+   "sources": [
+    {
+     "of": "zst",
+     "where": "SMLIGHT SLZB-06"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "about": {
+    "tr": "Ağa Ethernet, Wi-Fi veya USB ile bağlanan Zigbee koordinatörüdür; Zigbee sensör ve rölelerini Zigbee2MQTT programına taşır. PoE ile tek kablodan beslenir, bu yüzden bilgisayardan uzağa konabilir. Zigbee2MQTT ayarında tipi zstack seçilir.",
+    "en": "A Zigbee coordinator on the network by Ethernet, Wi-Fi or USB; it brings Zigbee sensors and relays to Zigbee2MQTT. With PoE one cable is enough, so it can sit away from the computer. Its type in Zigbee2MQTT is zstack."
+   }
+  },
+  {
+   "models": [
+    "smlight.slzb-06.slzb-06m"
+   ],
+   "sources": [
+    {
+     "of": "ezs",
+     "where": "SMLIGHT SLZB-06M"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "about": {
+    "tr": "Ağa Ethernet, Wi-Fi veya USB ile bağlanan Zigbee koordinatörüdür; Zigbee sensör ve rölelerini Zigbee2MQTT programına taşır. PoE ile tek kablodan beslenir. Zigbee2MQTT ayarında tipi ember seçilir.",
+    "en": "A Zigbee coordinator on the network by Ethernet, Wi-Fi or USB; it brings Zigbee sensors and relays to Zigbee2MQTT. With PoE one cable is enough. Its type in Zigbee2MQTT is ember."
+   },
+   "tips": [
+    {
+     "tr": "Bu modeli Wi-Fi ile kullanmayın: üretici Wi-Fi sunar, ama Zigbee2MQTT sayfası bu radyoyu Wi-Fi gibi gecikmeli bağlantılar için uygun bulmaz. Kablo takın.",
+     "en": "Do not use this model over Wi-Fi: the maker offers it, but the Zigbee2MQTT page calls this radio unsuitable for links with delay such as Wi-Fi. Use the cable."
+    },
+    {
+     "tr": "Zigbee2MQTT için radyo yazılımı en az 20240510, cihaz yazılımı (Core) en az 2.2.0 olmalıdır. Radyoyu güncellemeden önce Zigbee2MQTT programını durdurun.",
+     "en": "For Zigbee2MQTT the radio firmware must be 20240510 or newer and the device firmware (Core) 2.2.0 or newer. Stop Zigbee2MQTT before you update the radio."
+    }
+   ]
+  },
+  {
+   "models": [
+    "smlight.slzb-07.slzb-07"
+   ],
+   "sources": [
+    {
+     "of": "s7",
+     "where": "specifications"
+    },
+    {
+     "of": "ezs",
+     "where": "SMLIGHT SLZB-07"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     }
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "right",
+     "placed": true,
+     "purpose": {
+      "tr": "Döner Zigbee anteni, +3 dB. Dik tutun ve metalden uzaklaştırın.",
+      "en": "Swivel Zigbee antenna, +3 dB. Keep it upright and away from metal."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB üzerinden",
+     "en": "5 V DC over USB"
+    },
+    "temperature": {
+     "tr": "Ortam 5 ile 35 °C",
+     "en": "Ambient 5 to 35 °C"
+    }
+   },
+   "about": {
+    "tr": "Bilgisayarı Zigbee koordinatörü yapan USB çubuğudur; Zigbee sensör ve rölelerini Zigbee2MQTT programına taşır. Zigbee2MQTT ayarında tipi ember seçilir ve rtscts açılır. Ağ bağlantısı ve web sayfası yoktur.",
+    "en": "A USB stick that makes a computer the Zigbee coordinator; it brings Zigbee sensors and relays to Zigbee2MQTT. Its type in Zigbee2MQTT is ember, with rtscts switched on. It has no network connection and no web page."
+   },
+   "tips": [
+    {
+     "tr": "Üretici uzatma kablosunu çoğu yerde gerekli görmez. Cihazlar kopuyorsa çubuğu en az yarım metre uzatma kablosuyla USB 2.0 portuna takın; USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+     "en": "The maker sees no need for an extension cable in most places. If devices drop out, use one of half a metre or more on a USB 2.0 port; near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+    },
+    {
+     "tr": "En çok 35 °C ortamda çalışır; sıcak panonun içine koymayın.",
+     "en": "It works up to 35 °C only, so do not put it into a warm cabinet."
+    },
+    {
+     "tr": "Değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip (zstack veya ember) aynı kalırsa cihazlar yeniden eşleştirilmez. İkisi arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you replace it. If the type in the settings (zstack or ember) stays the same, nothing has to be paired again. Going between the two is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Zigbee2MQTT adaptörü açamıyor",
+      "en": "Zigbee2MQTT cannot open the adapter"
+     },
+     "meaning": {
+      "tr": "Bağlantıyı başka program tutuyor, tip veya adres yanlış.",
+      "en": "Another program holds the connection, or type or address is wrong."
+     },
+     "remedy": {
+      "tr": "Koordinatörü aynı anda yalnız bir program kullanır. ZHA veya ikinci Zigbee2MQTT açıksa kapatın, serial ayarına bakın.",
+      "en": "Only one program can use the coordinator at a time. Close ZHA or a second Zigbee2MQTT and check the serial setting."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Cihazlar kopuyor veya zor eşleşiyor",
+      "en": "Devices drop out or join badly"
+     },
+     "meaning": {
+      "tr": "Çubuk USB 3.0, SSD veya metalin yanında.",
+      "en": "The stick sits next to USB 3.0, an SSD or metal."
+     },
+     "remedy": {
+      "tr": "USB 2.0 portuna uzatma kablosuyla takın.",
+      "en": "Use a USB 2.0 port with an extension cable."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,559 @@
+{
+ "vendor": "athom",
+ "sources": {
+  "r8": {
+   "title": "Athom 8CH relay product page",
+   "url": "https://www.athom.tech/blank-1/8ch-inching-self-lock-relay"
+  },
+  "r8t": {
+   "title": "Tasmota template, Athom 8CH relay",
+   "url": "https://templates.blakadder.com/athom_R08.html"
+  },
+  "pg": {
+   "title": "Athom EU plug V3 product page",
+   "url": "https://www.athom.tech/blank-1/tasmota-esp32-c3-eu-plug-v3"
+  },
+  "pgt": {
+   "title": "Tasmota template, Athom EU plug V3",
+   "url": "https://templates.blakadder.com/athom_PG01V3-EU16A.html"
+  },
+  "led": {
+   "title": "Tasmota: status LED",
+   "url": "https://tasmota.github.io/docs/Lights/"
+  },
+  "btn": {
+   "title": "Tasmota: buttons and switches",
+   "url": "https://tasmota.github.io/docs/Buttons-and-Switches/"
+  },
+  "rec": {
+   "title": "Tasmota: device recovery",
+   "url": "https://tasmota.github.io/docs/Device-Recovery/"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "athom.relay.r8c-tas"
+   ],
+   "sources": [
+    {
+     "of": "r8",
+     "where": "power input, relay outputs, GPIO table, warnings"
+    },
+    {
+     "of": "r8t",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "terms": {
+    "7-30V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "7–30 V DC",
+      "en": "7–30 V DC"
+     },
+     "what": {
+      "tr": "Besleme artı ucu. Eksi ucu yanındaki GND ucuna bağlanır.",
+      "en": "Plus of the supply. Its minus goes to the GND beside it."
+     },
+     "tip": {
+      "tr": "Şebeke gerilimi veya AC trafo bağlamayın. 5V ucu ve USB-C boş kalsın: aynı anda tek besleme kullanılır.",
+      "en": "No mains and no AC transformer here. Leave 5V and USB-C empty: only one supply at a time."
+     }
+    },
+    "5V": {
+     "role": "supply_in",
+     "level": {
+      "tr": "5 V DC",
+      "en": "5 V DC"
+     },
+     "what": {
+      "tr": "5 V besleme ucu; 7–30 V yerine kullanılır.",
+      "en": "Terminal for a 5 V supply, instead of 7–30 V."
+     },
+     "tip": {
+      "tr": "Bu uç yalnız 5 V içindir; 12 V veya 24 V kaynağı 7-30V ucuna bağlayın.",
+      "en": "This terminal is for 5 V only; a 12 V or 24 V supply goes to 7-30V."
+     }
+    },
+    "GND": {
+     "role": "zero",
+     "level": {
+      "tr": "0 V",
+      "en": "0 V"
+     },
+     "what": {
+      "tr": "Beslemenin eksi ucu; ikinci GND ucu IO22 ve IO23 içindir.",
+      "en": "Minus of the supply; the second GND belongs to IO22 and IO23."
+     }
+    },
+    "3.3V": {
+     "role": "supply_out",
+     "level": {
+      "tr": "3,3 V DC",
+      "en": "3.3 V DC"
+     },
+     "what": {
+      "tr": "Kartın 3,3 V ucu, IO22 ve IO23 yanındadır.",
+      "en": "3.3 V terminal of the board, beside IO22 and IO23."
+     },
+     "tip": {
+      "tr": "Üretici verilebilecek akımı yazmaz. Besleme girişi olarak kullanmayın.",
+      "en": "The maker does not state how much current it gives. Do not use it as a supply input."
+     }
+    },
+    "IO22": {
+     "role": "signal",
+     "what": {
+      "tr": "Boş işlemci ucu, görevini Tasmota içinde siz seçersiniz.",
+      "en": "Free pin of the processor; you choose its job in Tasmota."
+     },
+     "tip": {
+      "tr": "İşlemciye doğrudan gider, koruması belgelenmemiştir. 5 V, 24 V veya şebeke bağlamayın.",
+      "en": "It goes straight to the processor and no protection is documented. Do not connect 5 V, 24 V or mains."
+     }
+    },
+    "IO23": {
+     "role": "signal",
+     "what": {
+      "tr": "Boş işlemci ucu, görevini Tasmota içinde siz seçersiniz.",
+      "en": "Free pin of the processor; you choose its job in Tasmota."
+     },
+     "tip": {
+      "tr": "İşlemciye doğrudan gider, koruması belgelenmemiştir. 5 V, 24 V veya şebeke bağlamayın.",
+      "en": "It goes straight to the processor and no protection is documented. Do not connect 5 V, 24 V or mains."
+     }
+    },
+    "CM*": {
+     "role": "common",
+     "level": {
+      "tr": "Kanal başına en çok 10 A",
+      "en": "10 A per channel at most"
+     },
+     "what": {
+      "tr": "Aynı numaralı rölenin ortak ucu. Yükü besleyen gerilim buraya bağlanır.",
+      "en": "Common terminal of the relay with the same number. The voltage for the load comes here."
+     },
+     "tip": {
+      "tr": "Kontak kurudur, kart buraya gerilim vermez. Şebeke bağlanırsa klemens gerilimlidir.",
+      "en": "The contact is dry; the board puts no voltage here. With mains on it the terminal is live."
+     }
+    },
+    "NO*": {
+     "role": "output",
+     "level": {
+      "tr": "Kanal başına en çok 10 A",
+      "en": "10 A per channel at most"
+     },
+     "what": {
+      "tr": "Normalde açık kontak: röle çekince CM ucuyla birleşir.",
+      "en": "Normally open contact: joined to CM when the relay is on."
+     },
+     "tip": {
+      "tr": "Yük genelde buraya bağlanır; enerji kesilince açık kalır.",
+      "en": "The load usually goes here; without power it is off."
+     }
+    },
+    "NC*": {
+     "role": "output",
+     "level": {
+      "tr": "Kanal başına en çok 10 A",
+      "en": "10 A per channel at most"
+     },
+     "what": {
+      "tr": "Normalde kapalı kontak: röle bırakınca CM ucuyla birleşir.",
+      "en": "Normally closed contact: joined to CM when the relay is off."
+     },
+     "tip": {
+      "tr": "Kartın enerjisi kesilince bu uçtaki yük çalışır. Bunu istemiyorsanız NO ucunu kullanın.",
+      "en": "A load here runs when the board loses its power. If you do not want that, use NO."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "usb-c",
+     "label": "Type C",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB-C soketi, kartı 5 V ile besler. Klemensten besleniyorsa boş bırakın.",
+      "en": "USB-C socket that feeds the board with 5 V. Leave it empty when the terminals feed the board."
+     },
+     "level": {
+      "tr": "5 V DC giriş",
+      "en": "5 V DC input"
+     },
+     "tips": [
+      {
+       "tr": "Üretici sayfası USB üzerinden program yüklemeyi anlatmaz.",
+       "en": "The page of the maker says nothing about loading a program over USB."
+      }
+     ]
+    },
+    {
+     "id": "keys",
+     "label": "Key 1 … Key 8",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Sekiz elle kumanda butonu. Her buton aynı numaralı röleyi açıp kapatır. Sıra soldan sağa Key 8 ile başlar.",
+      "en": "Eight buttons for manual control. Each one switches the relay with its number. From left to right the row starts with Key 8."
+     },
+     "tips": [
+      {
+       "tr": "Buton Wi-Fi olmadan da röleyi çeker. Bakımda uzaktan kapalı olmasına güvenmeyin, yükün beslemesini kesin.",
+       "en": "A button switches the relay without Wi-Fi too. For service do not rely on the remote state; cut the supply of the load."
+      }
+     ]
+    },
+    {
+     "id": "rstr",
+     "label": "RSTR",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "RSTR butonu, tuşların en sağında. Üretici sayfası görevini açıklamaz.",
+      "en": "RSTR button at the right end of the row. The page of the maker does not explain it."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "7–30 V DC, 5 V DC veya USB-C; aynı anda yalnız biri",
+     "en": "7–30 V DC, 5 V DC or USB-C; only one of them at a time"
+    },
+    "output": {
+     "tr": "8 kuru değiştirme kontağı: kanal başına en çok 10 A. Kontağın gerilim sınırı, yük türü ve kartın toplam akım sınırı yazmıyor",
+     "en": "8 dry changeover contacts: 10 A per channel at most. The voltage limit of the contact, the kind of load and the total current of the board are not stated"
+    }
+   },
+   "about": {
+    "tr": "Ray kutusunda sekiz röleli bir Wi-Fi kartıdır, Tasmota yüklü satılır; OTCenter onu ağdan doğrudan okur. Kontaklar kurudur: kart yüke gerilim vermez, yalnız dışarıdan gelen gerilimi açıp kapatır. Kart DC ile beslenir, şebekeye bağlanmaz. Röleleri buton, ağ veya 433 MHz kumanda çalıştırır.",
+    "en": "A Wi-Fi board with eight relays in a housing for the DIN rail, sold with Tasmota, so OTCenter reads it straight from the network. The contacts are dry: the board feeds no load, it only switches a voltage that comes from outside. The board runs on DC and is never connected to mains. A button, the network or a 433 MHz remote works the relays."
+   },
+   "tips": [
+    {
+     "tr": "Kontaklara 230 V bağlanacaksa işi yalnız yetkili elektrikçi yapar: önüne sigorta konur, kutu kapatılır, DC tarafının kabloları ayrı tutulur.",
+     "en": "If 230 V goes to the contacts, only a qualified electrician may do it: with a breaker before it, the case closed and the DC wires kept apart."
+    },
+    {
+     "tr": "Üretici kartın toplam akımının aşılmamasını ister ama değerini yazmaz; bütün kanalları birden 10 A ile yüklemeyin. Motor, pompa ve kompresörü kontaktörle açıp kapatın, röle yalnız bobini sürsün.",
+     "en": "The maker says that the total current of the board must not be passed but gives no value; do not load all channels with 10 A at once. Switch motors, pumps and compressors with a contactor and let the relay drive only its coil."
+    },
+    {
+     "tr": "Üreticinin resminde KM1 rölesi NO5 ucunun yanında durur. Yükü bağlamadan önce her tuşa basıp hangi klemensin çalıştığını ölçü aletiyle bulun.",
+     "en": "On the picture of the maker relay KM1 sits next to NO5. Before you connect a load, press each key and find with a meter which terminals belong to it."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    },
+    {
+     "tr": "433 MHz kumandadan gelen kod, Tasmota kurallarıyla röleye bağlanır. Yakındaki başka bir kumanda da aynı kodu gönderebilir; tehlikeli bir yükü böyle açmayın.",
+     "en": "A code from a 433 MHz remote is tied to a relay by Tasmota rules. Another remote nearby may send the same code; do not switch a dangerous load this way."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Ağdan ulaşılamıyor",
+      "en": "Not reachable on the network"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına bağlı değil.",
+      "en": "Not connected to Wi-Fi."
+     },
+     "remedy": {
+      "tr": "Cihaz yalnız 2,4 GHz ağa bağlanır. Yayını, şifreyi ve sinyali kontrol edin.",
+      "en": "The device uses 2.4 GHz only. Check that it is on, the password and the signal."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Röle tıklıyor ama yük çalışmıyor",
+      "en": "Relay clicks but the load stays off"
+     },
+     "meaning": {
+      "tr": "Kontak kurudur, CM ucuna gerilim gelmemiş olabilir.",
+      "en": "The contact is dry; there may be no voltage on CM."
+     },
+     "remedy": {
+      "tr": "CM ucundaki gerilimi ölçün, sonra NO ucuna bakın.",
+      "en": "Measure the voltage on CM, then on NO."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Yanlış röleler çekiyor veya tuşlar çalışmıyor",
+      "en": "Wrong relays switch or keys do nothing"
+     },
+     "meaning": {
+      "tr": "Tasmota şablonu kartın sürümüne uymuyor; ESP8266 işlemcili eski kartların bağlantısı farklıdır.",
+      "en": "The Tasmota template does not suit the version of the board; older boards with ESP8266 are wired differently."
+     },
+     "remedy": {
+      "tr": "Kartın üstündeki işlemciye bakın ve ona ait şablonu seçin.",
+      "en": "Look which processor is on the board and choose its template."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "athom.plug.pg01v3-eu16a"
+   ],
+   "sources": [
+    {
+     "of": "pg",
+     "where": "ratings, load safety, energy monitoring"
+    },
+    {
+     "of": "pgt",
+     "where": "GPIO table"
+    },
+    {
+     "of": "led",
+     "where": "Status LED"
+    },
+    {
+     "of": "btn",
+     "where": "Button1 default functions"
+    },
+    {
+     "of": "rec",
+     "where": "Fast power cycle"
+    }
+   ],
+   "connections": [
+    {
+     "id": "outlet",
+     "label": "",
+     "is": "other",
+     "socket": "outlet",
+     "face": "front",
+     "at": {
+      "x": 25,
+      "y": 25
+     },
+     "purpose": {
+      "tr": "Topraklı priz, yükün fişi takılır. Röle takılan cihazı açıp kapatır.",
+      "en": "Earthed socket for the plug of the load. The relay switches what is plugged in."
+     },
+     "level": {
+      "tr": "100–250 V AC",
+      "en": "100–250 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "output",
+       "level": {
+        "tr": "100–250 V AC",
+        "en": "100–250 V AC"
+       },
+       "what": {
+        "tr": "Yükün faz veya nötr ucu. Schuko fiş iki yönlü takılabildiği için hangisi olduğu belli değildir.",
+        "en": "Live or neutral for the load. A Schuko plug fits both ways round, so which one it is stays open."
+       },
+       "tip": {
+        "tr": "Çıkış kapalıyken de gerilimsiz saymayın: röle iki iletkeni birden kesmeyebilir.",
+        "en": "Do not take it for dead when the output is off: the relay may cut one conductor only."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı, duvar prizinden geçer.",
+        "en": "Protective earth, passed on from the wall socket."
+       }
+      },
+      "N/L": {
+       "role": "output",
+       "level": {
+        "tr": "100–250 V AC",
+        "en": "100–250 V AC"
+       },
+       "what": {
+        "tr": "Yükün diğer ucu: nötr veya faz.",
+        "en": "The other side of the load: neutral or live."
+       }
+      }
+     },
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Aç kapa butonu, üst kenarda. Kısa basış röleyi açıp kapatır; 6 hızlı basış Wi-Fi kurulumunu açar, 40 saniye basılı tutmak her ayarı siler.",
+      "en": "Button for on and off at the upper edge. A short press switches the relay; 6 quick presses open the Wi-Fi setup, holding it for 40 seconds erases every setting."
+     }
+    },
+    {
+     "id": "plug",
+     "label": "",
+     "is": "other",
+     "socket": "mains_plug",
+     "face": "back",
+     "purpose": {
+      "tr": "Duvar prizine giren topraklı fiş. Cihaz ve yük buradan beslenir.",
+      "en": "Earthed plug for the wall socket. It feeds the device and the load."
+     },
+     "level": {
+      "tr": "100–250 V AC",
+      "en": "100–250 V AC"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "supply_in",
+       "level": {
+        "tr": "100–250 V AC",
+        "en": "100–250 V AC"
+       },
+       "what": {
+        "tr": "Faz veya nötr; fişin takılış yönüne bağlıdır.",
+        "en": "Live or neutral, depending on which way round the plug sits."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı. Topraksız prizde veya adaptörle kullanmayın.",
+        "en": "Protective earth. Do not use it in a socket without earth or with an adapter."
+       }
+      },
+      "N/L": {
+       "role": "supply_in",
+       "level": {
+        "tr": "100–250 V AC",
+        "en": "100–250 V AC"
+       },
+       "what": {
+        "tr": "Diğer iletken: nötr veya faz.",
+        "en": "The other conductor: neutral or live."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–250 V AC, 50/60 Hz, duvar prizinden",
+     "en": "100–250 V AC, 50/60 Hz, from the wall socket"
+    },
+    "output": {
+     "tr": "1 röle: en çok 16 A, 230 V ile yaklaşık 3680 W; motor için ayrı değer yok",
+     "en": "1 relay: 16 A at most, about 3680 W at 230 V; no separate value for motors"
+    },
+    "protection": {
+     "tr": "Yalnız iç mekan, kuru yer",
+     "en": "Indoors only, dry place"
+    }
+   },
+   "about": {
+    "tr": "Duvar prizine takılan, gücü ve enerjiyi ölçen Wi-Fi prizidir; elektrikçi gerekmez. Tasmota yüklü satılır, OTCenter onu ağdan doğrudan okur.",
+    "en": "A Wi-Fi plug for the wall socket that measures power and energy; no electrician is needed. It is sold with Tasmota, so OTCenter reads it straight from the network."
+   },
+   "tips": [
+    {
+     "tr": "Motor, kompresör ve pompa kalkışta çok akım çeker. Üretici bunların kalkış akımını önceden kontrol etmenizi ister; emin değilseniz bu prize takmayın.",
+     "en": "Motors, compressors and pumps draw a lot when they start. The maker asks you to check that current first; if you are not sure, do not plug them in here."
+    },
+    {
+     "tr": "Fişe takılır, elektrikçi gerekmez. Üst üste iki akıllı priz takmayın, üstünü örtmeyin, nemli yerde ve dışarıda kullanmayın.",
+     "en": "It plugs in and needs no electrician. Do not plug two of them into each other, do not cover it, and keep it out of wet places and the open air."
+    },
+    {
+     "tr": "Isıtıcı gibi büyük yük sınıra yakın uzun süre çalışırsa fiş ısınır; ara sıra elle kontrol edin.",
+     "en": "A large load such as a heater running long near the limit warms the plug; feel it now and then."
+    },
+    {
+     "tr": "Duvar prizi ve tesisat da 16 A taşımalıdır. Zayıf prizde sınır prizinkidir.",
+     "en": "The wall socket and its wiring must carry 16 A too. With a weaker one that is the limit."
+    },
+    {
+     "tr": "Doğru ölçüm için bilinen bir yükle Tasmota güç kalibrasyonunu yapın.",
+     "en": "For exact values calibrate the power in Tasmota with a load you know."
+    },
+    {
+     "tr": "Tasmota açılmıyorsa enerjiyi 30 saniye kesin, sonra yaklaşık 2 saniye arayla 6 kez açıp kapatın ve 7. açılışta açık bırakın: bütün ayarlar silinir. Şebekesi sık gidip gelen yerde bu özelliği SetOption65 1 ile kapatın.",
+     "en": "If Tasmota cannot be reached, cut the power for 30 seconds, then switch it on and off 6 times at about 2 seconds each and leave it on the 7th time: all settings are erased. Where mains often drops out, turn this off with SetOption65 1."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED yanıp sönüyor",
+      "en": "LED flashes"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına veya açıksa MQTT sunucusuna bağlı değil.",
+      "en": "Not connected to Wi-Fi or, if switched on, to the MQTT server."
+     },
+     "remedy": {
+      "tr": "2,4 GHz yayını, şifreyi ve MQTT adresini kontrol edin.",
+      "en": "Check that 2.4 GHz is on, the password and the address of the MQTT server."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Ağdan ulaşılamıyor",
+      "en": "Not reachable on the network"
+     },
+     "meaning": {
+      "tr": "Wi-Fi ağına bağlı değil.",
+      "en": "Not connected to Wi-Fi."
+     },
+     "remedy": {
+      "tr": "Cihaz yalnız 2,4 GHz ağa bağlanır. Yayını, şifreyi ve sinyali kontrol edin.",
+      "en": "The device uses 2.4 GHz only. Check that it is on, the password and the signal."
+     }
+    }
+   ]
+  }
+ ]
+}

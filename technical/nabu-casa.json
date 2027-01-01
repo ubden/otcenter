@@ -1,0 +1,468 @@
+{
+ "vendor": "nabu-casa",
+ "sources": {
+  "z1": {
+   "title": "Connect ZBT-1 datasheet v2.0",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/refs/heads/main/static/docs/connect-zbt-1/Home-Assistant-Connect-ZBT-1_Datasheet_v2_0.pdf"
+  },
+  "z2": {
+   "title": "Connect ZBT-2 product page",
+   "url": "https://www.home-assistant.io/connect/zbt-2"
+  },
+  "z2r": {
+   "title": "Connect ZBT-2 reset",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/main/src/connect-zbt-2/data-handling/zbt-2-reset.md"
+  },
+  "z2l": {
+   "title": "Connect ZBT-2 status light",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/main/src/connect-zbt-2/about-the-device/zbt-2-status-leds.md"
+  },
+  "ezs": {
+   "title": "Zigbee2MQTT adapters: EmberZNet",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+  },
+  "faq": {
+   "title": "Zigbee2MQTT FAQ",
+   "url": "https://www.zigbee2mqtt.io/guide/faq/"
+  },
+  "z2m": {
+   "title": "Zigbee2MQTT: improve range and stability",
+   "url": "https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html"
+  },
+  "z2o": {
+   "title": "Connect ZBT-2 device overview, picture",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/main/static/img/connect-zbt-2/zbt-2-device-overview.png"
+  },
+  "z2a": {
+   "title": "Connect ZBT-2 assembly",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/main/_includes/connect-zbt-2/getting-started/zbt-2-assemble-and-install.md"
+  },
+  "z1b": {
+   "title": "Connect ZBT-1 issue and replacement",
+   "url": "https://www.home-assistant.io/blog/2024/10/02/connect-zbt1-issue-and-replacement/"
+  },
+  "z1r": {
+   "title": "Connect ZBT-1 replacement program",
+   "url": "https://raw.githubusercontent.com/NabuCasa/support/main/src/connect-zbt-1/troubleshooting/faq-connect-zbt-1-replacement-program.md"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "nabu-casa.connect.zbt-2"
+   ],
+   "sources": [
+    {
+     "of": "z2",
+     "where": "technical specifications"
+    },
+    {
+     "of": "z2r",
+     "where": "whole page"
+    },
+    {
+     "of": "z2l",
+     "where": "whole page"
+    },
+    {
+     "of": "ezs",
+     "where": "Home Assistant Connect ZBT-2"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    },
+    {
+     "of": "z2o",
+     "where": "sockets, button and light"
+    },
+    {
+     "of": "z2a",
+     "where": "place and assembly"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb-c",
+     "label": "",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "front",
+     "at": {
+      "part": "usb_c",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "USB-C soketi: besleme ve bilgisayar bağlantısı. İkisi tek kablodan gelir.",
+      "en": "USB-C socket: supply and link to the computer. One cable does both."
+     },
+     "level": {
+      "tr": "5 V DC giriş, 500 mA",
+      "en": "5 V DC input, 500 mA"
+     },
+     "tips": [
+      {
+       "tr": "Kutudaki 1,5 m kabloyu bilgisayara takın. Yalnız şarj eden kablo veri taşımaz.",
+       "en": "Use the 1.5 m cable from the box to the computer. A charging cable carries no data."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Sıfırlama butonu, USB-C soketinin sağındaki küçük delikte. Sivri uçla basılı tutunca cihazdaki Zigbee ağını siler.",
+      "en": "Reset button in the small hole to the right of USB-C. Holding it with a pointed tool erases the Zigbee network in the device."
+     },
+     "tips": [
+      {
+       "tr": "Önce ağı yedekleyin: silinince bütün cihazlar yeniden eşleştirilir. Lamba 4 kez turuncu yanarken bırakırsanız silme başlamaz. Thread yazılımında buton bir şey yapmaz.",
+       "en": "Back up the network first: after erasing, every device must be paired again. Release it during the 4 orange flashes and nothing is erased. With Thread firmware the button does nothing."
+      }
+     ],
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB-C",
+     "en": "5 V DC, USB-C"
+    },
+    "current": {
+     "tr": "500 mA",
+     "en": "500 mA"
+    },
+    "temperature": {
+     "tr": "Ortam 0 ile 65 °C",
+     "en": "Ambient 0 to 65 °C"
+    },
+    "protection": {
+     "tr": "Yalnız iç mekan",
+     "en": "Indoors only"
+    }
+   },
+   "about": {
+    "tr": "Bilgisayara USB ile bağlanan, uzun antenli Zigbee veya Thread koordinatörüdür. Zigbee yazılımıyla sensör ve röleleri Zigbee2MQTT programına taşır. Ayarda tipi ember, hızı 460800, rtscts açık seçilir.",
+    "en": "A Zigbee or Thread coordinator with a long antenna, connected to the computer by USB. With its Zigbee firmware it brings sensors and relays to Zigbee2MQTT. The settings are type ember, speed 460800, rtscts on."
+   },
+   "tips": [
+    {
+     "tr": "Cihazı dik koyun, anten yukarı baksın. Anteni elle ve zorlamadan vidalayın, fazla sıkmak cihazı onarılmaz biçimde bozabilir. Metal pano, USB 3.0 ve SSD yakınına koymayın.",
+     "en": "Stand it upright with the antenna up. Screw the antenna on by hand and without force; overtightening can damage the device beyond repair. Keep it away from metal cabinets, USB 3.0 and SSDs."
+    },
+    {
+     "tr": "Cihazda aynı anda ya Zigbee ya Thread yazılımı bulunur. OTCenter yalnız Zigbee2MQTT ile okur, Zigbee yazılımı yüklü olmalıdır.",
+     "en": "The device holds either Zigbee or Thread firmware. OTCenter reads only Zigbee2MQTT, so it needs the Zigbee firmware."
+    },
+    {
+     "tr": "Değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip (zstack veya ember) aynı kalırsa cihazlar yeniden eşleştirilmez. İkisi arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you replace it. If the type in the settings (zstack or ember) stays the same, nothing has to be paired again. Going between the two is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Lamba sönük",
+      "en": "Light off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Olağan çalışma. Enerji yoksa da sönüktür.",
+      "en": "Normal operation. It is also off without power."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT günlüğüne bakın: bağlantı kuruluyorsa sorun yoktur.",
+      "en": "Look at the Zigbee2MQTT log: if it connects, all is well."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Lamba yavaşça parlayıp sönüyor",
+      "en": "Light pulses"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Cihaz bir Zigbee veya Thread ağına bağlanıyor ya da henüz ağ kurulmamış.",
+      "en": "The device is connecting to a Zigbee or Thread network, or none has been set up yet."
+     },
+     "remedy": {
+      "tr": "Zigbee2MQTT ayarını yapıp programı başlatın.",
+      "en": "Set up Zigbee2MQTT and start it."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Lamba hızlı yanıp sönüyor",
+      "en": "Light flashes fast"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Anten dik durmuyor. Yalnız ilk kurulumda görülür; ağ kurulunca lamba söner.",
+      "en": "The antenna is not upright. This shows only during the first set-up; once there is a network the light stays off."
+     },
+     "remedy": {
+      "tr": "Cihazı dik konuma getirin.",
+      "en": "Stand it upright."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Turuncu, dört kez yanıyor",
+      "en": "Orange, four flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Sıfırlama butonu basılı.",
+      "en": "The reset button is held."
+     },
+     "remedy": {
+      "tr": "Ağı silmek istemiyorsanız hemen bırakın.",
+      "en": "Let go at once if you do not want to erase the network."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Kırmızı, yanıp sönüyor",
+      "en": "Red, flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ bilgisi siliniyor.",
+      "en": "The network data are being erased."
+     },
+     "remedy": {
+      "tr": "Bitmeden kabloyu çekmeyin.",
+      "en": "Do not pull the cable before it ends."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Sıfırlamadan sonra mavi, yavaşça parlayıp sönüyor",
+      "en": "Blue, pulses after a reset"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Silme bitti, cihaz yeniden başladı ve kuruluma hazır.",
+      "en": "Erasing is done; the device has restarted and is ready to be set up."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Zigbee2MQTT adaptörü açamıyor",
+      "en": "Zigbee2MQTT cannot open the adapter"
+     },
+     "meaning": {
+      "tr": "Portu başka program tutuyor veya port, tip, hız ayarı yanlış.",
+      "en": "Another program holds the port, or port, type or speed is wrong."
+     },
+     "remedy": {
+      "tr": "Koordinatörü aynı anda yalnız bir program kullanır. ZHA açıksa kapatın, serial ayarına bakın.",
+      "en": "Only one program can use the coordinator at a time. Close ZHA and check the serial setting."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "nabu-casa.connect.zbt-1"
+   ],
+   "sources": [
+    {
+     "of": "z1",
+     "where": "p. 1–2"
+    },
+    {
+     "of": "ezs",
+     "where": "Home Assistant Connect ZBT-1"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    },
+    {
+     "of": "z1b",
+     "where": "cause, affected devices, replacement"
+    },
+    {
+     "of": "z1r",
+     "where": "whole page"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş, en çok 150 mA",
+      "en": "5 V DC input, 150 mA at most"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB üzerinden",
+     "en": "5 V DC over USB"
+    },
+    "current": {
+     "tr": "En çok 150 mA",
+     "en": "150 mA at most"
+    },
+    "protection": {
+     "tr": "Yalnız iç mekan",
+     "en": "Indoors only"
+    }
+   },
+   "about": {
+    "tr": "Bilgisayarı Zigbee veya Thread koordinatörü yapan USB çubuğudur, anteni içindedir. Eski adı SkyConnect. Zigbee yazılımıyla sensör ve röleleri Zigbee2MQTT programına taşır; ayarda tipi ember seçilir ve rtscts açılır.",
+    "en": "A USB stick with a built-in antenna that makes a computer the Zigbee or Thread coordinator. Its former name is SkyConnect. With its Zigbee firmware it brings sensors and relays to Zigbee2MQTT; the settings are type ember and rtscts on."
+   },
+   "tips": [
+    {
+     "tr": "Haziran ile Ekim 2024 arasında satılan ilk ZBT-1 partisinde gerilim regülatörü hatalıdır: bazı bilgisayarların USB-A portunda bozulur. Çalıştığı cihazda bırakın; satıcıdan ücretsiz değişim istenebilir. SkyConnect yazılı olanlar etkilenmez.",
+     "en": "The first batch of the ZBT-1, sold from June to October 2024, has a faulty voltage regulator that fails in the USB-A port of some computers. Leave it in the machine where it works; the seller replaces it free of charge. Those marked SkyConnect are not affected."
+    },
+    {
+     "tr": "Uzatma kablosu kutusundadır, onu kullanın.",
+     "en": "An extension cable comes in the box; use it."
+    },
+    {
+     "tr": "Çubuğu doğrudan bilgisayara değil, en az yarım metre uzatma kablosuyla takın ve USB 2.0 portunu seçin. USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+     "en": "Do not plug the stick straight into the computer; use an extension cable of half a metre or more and a USB 2.0 port. Near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+    },
+    {
+     "tr": "Cihazda aynı anda ya Zigbee ya Thread yazılımı bulunur. OTCenter yalnız Zigbee2MQTT ile okur, Zigbee yazılımı yüklü olmalıdır.",
+     "en": "The device holds either Zigbee or Thread firmware. OTCenter reads only Zigbee2MQTT, so it needs the Zigbee firmware."
+    },
+    {
+     "tr": "Değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip (zstack veya ember) aynı kalırsa cihazlar yeniden eşleştirilmez. İkisi arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you replace it. If the type in the settings (zstack or ember) stays the same, nothing has to be paired again. Going between the two is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Bilgisayar çubuğu hiç görmüyor",
+      "en": "The computer does not see the stick at all"
+     },
+     "meaning": {
+      "tr": "2024 partisindeki regülatör hatası olabilir. Gövdede logonun altında çukurlaşma varsa çubuk ısınıp bozulmuştur.",
+      "en": "It may be the regulator fault of the 2024 batch. A dent in the housing under the logo means the stick has overheated and failed."
+     },
+     "remedy": {
+      "tr": "Başka bir bilgisayarda deneyin. Orada da görünmüyorsa satıcıdan değişim isteyin.",
+      "en": "Try another computer. If it is not seen there either, ask the seller for a replacement."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Zigbee2MQTT adaptörü açamıyor",
+      "en": "Zigbee2MQTT cannot open the adapter"
+     },
+     "meaning": {
+      "tr": "Portu başka program tutuyor veya port, tip, hız ayarı yanlış.",
+      "en": "Another program holds the port, or port, type or speed is wrong."
+     },
+     "remedy": {
+      "tr": "Koordinatörü aynı anda yalnız bir program kullanır. ZHA açıksa kapatın, serial ayarına bakın.",
+      "en": "Only one program can use the coordinator at a time. Close ZHA and check the serial setting."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Cihazlar kopuyor veya zor eşleşiyor",
+      "en": "Devices drop out or join badly"
+     },
+     "meaning": {
+      "tr": "Çubuk USB 3.0, SSD veya metalin yanında.",
+      "en": "The stick sits next to USB 3.0, an SSD or metal."
+     },
+     "remedy": {
+      "tr": "USB 2.0 portuna uzatma kablosuyla takın.",
+      "en": "Use a USB 2.0 port with the extension cable."
+     }
+    }
+   ]
+  }
+ ]
+}

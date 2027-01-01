@@ -11,5 +11,7 @@ Central management of PLCs, HMIs and industrial PCs. Rust server with an embedde
 - Imports inside `web/src/drawings` keep their `.ts` extension; the scripts run them in Node.
 - Drawings are original: no photos, no logos, brand names as plain text only. Marks of makers (`web/src/site/logos.ts`, from Simple Icons) appear only on the project page and in the README, never in a drawing or in the program.
 - `web/src/site` and `web/src/demo` are for GitHub Pages; the program never imports them. Pictures of the README are made by `web/scripts/media`, not by hand.
-- Before a commit: `cargo test`, `cargo clippy --all-targets`, `node library/check.mjs`, and `pnpm check` plus `pnpm test` in `web`.
+- `technical/` says what every socket, terminal and fault code of a model means. A value without a document is left out, never guessed: `technical/README.md`.
+- `engineering/` holds scripts that start the makers' own software on an engineering computer. They never get around a password or a lock and never touch safety controllers.
+- Before a commit: `cargo test`, `cargo clippy --all-targets`, `node library/check.mjs`, `node technical/check.mjs`, and `pnpm check` plus `pnpm test` in `web`.
 - On Windows stop a running `otcenter.exe` before building.

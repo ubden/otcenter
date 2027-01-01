@@ -1,0 +1,4989 @@
+{
+ "vendor": "sonoff",
+ "sources": {
+  "basicr4": {
+   "title": "BASICR4 user manual V1.0",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_BASICR4_EN.pdf"
+  },
+  "basicr2": {
+   "title": "BASICR2 / RFR2 user manual V1.2",
+   "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/BASIC-R2_User_Manual.pdf"
+  },
+  "minir2": {
+   "title": "MINIR2 user manual V1.2",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_MINIR2_V1.2.pdf"
+  },
+  "minir4": {
+   "title": "MINIR4 user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/user_manual_MINIR4.pdf"
+  },
+  "ch4": {
+   "title": "4CHR3 and 4CHPROR3 user manual V1.3",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_4CHR3_4CHPROR3_V1.3.pdf"
+  },
+  "dual": {
+   "title": "DUALR3 and DUALR3 Lite user manual V1.3",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_DUALR3_DUALR3_Lite_V1.3.pdf"
+  },
+  "pow": {
+   "title": "POW Origin and Elite user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/user_manual_POW_Elite.pdf"
+  },
+  "th": {
+   "title": "TH Origin and Elite user manual V1.4",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_TH_Elite_V1.4.pdf"
+  },
+  "s26": {
+   "title": "S26R2 user manual V1.3",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_S26R2_V1.3.pdf"
+  },
+  "nsp": {
+   "title": "NSPanel user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_NSPanel_V1.1.pdf"
+  },
+  "z02d": {
+   "title": "SNZB-02D user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02D_EN_V1.1.pdf"
+  },
+  "z02p": {
+   "title": "SNZB-02P user manual V1.2",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02P_EN_V1.2.pdf"
+  },
+  "z02ld": {
+   "title": "SNZB-02LD user manual V1.0",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-02LD_EN_V1.0.pdf"
+  },
+  "z03p": {
+   "title": "SNZB-03P user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-03P_EN_V1.1.pdf"
+  },
+  "z04p": {
+   "title": "SNZB-04P user manual V1.1",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-04P_EN_V1.1.pdf"
+  },
+  "z05p": {
+   "title": "SNZB-05P user manual V1.0",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_SNZB-05P_EN_V1.0.pdf"
+  },
+  "zbr2": {
+   "title": "ZBMINIR2 user manual V1.2",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_ZBMINIR2_EN_V1.2.pdf"
+  },
+  "zb2": {
+   "title": "MINI-ZB2GS user manual V1.0",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/User_Manual_MINI-ZB2GS_EN_V1.0.pdf"
+  },
+  "dp": {
+   "title": "ZBDongle-P hardware specification",
+   "url": "https://dongle.sonoff.tech/guide/zbdongle-p/hardware_specification-2/"
+  },
+  "de": {
+   "title": "ZBDongle-E hardware specification",
+   "url": "https://dongle.sonoff.tech/guide/zbdongle-e/hardware_specification/"
+  },
+  "pmg": {
+   "title": "Dongle-PMG24 hardware specification",
+   "url": "https://dongle.sonoff.tech/guide/dongle-pmg24/hardware-specification-dongle-pmg24/"
+  },
+  "dm": {
+   "title": "Dongle-M hardware specification",
+   "url": "https://dongle.sonoff.tech/guide/dongle-m/hardware-specification-dongle-m/"
+  },
+  "dmc": {
+   "title": "Dongle-M web console",
+   "url": "https://dongle.sonoff.tech/guide/dongle-m/web_console_first_time_setup/"
+  },
+  "dmz": {
+   "title": "Dongle-M with Zigbee2MQTT",
+   "url": "https://dongle.sonoff.tech/guide/dongle-m/donglem_connecting_to_zigbee2mqtt/"
+  },
+  "dmq": {
+   "title": "Dongle-M quick guide V1.2",
+   "url": "https://cdn.shopify.com/s/files/1/0742/9963/8001/files/Quick_Guide_Dongle-M_V1.2.pdf?v=1757915142"
+  },
+  "cnx": {
+   "title": "CNX Software: SONOFF Dongle Max review",
+   "url": "https://www.cnx-software.com/2026/01/27/sonoff-dongle-max-dongle-m-review-a-zigbee-thread-poe-usb-and-wifi-adapter-tested-with-home-assistant/"
+  },
+  "rl": {
+   "title": "SONOFF RL560 sensor extension cable",
+   "url": "https://itead.cc/product/sonoff-rl560-5m-sensor-extension-cable/"
+  },
+  "zst": {
+   "title": "Zigbee2MQTT adapters: zStack",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/zstack.html"
+  },
+  "ezs": {
+   "title": "Zigbee2MQTT adapters: EmberZNet",
+   "url": "https://www.zigbee2mqtt.io/guide/adapters/emberznet.html"
+  },
+  "faq": {
+   "title": "Zigbee2MQTT FAQ",
+   "url": "https://www.zigbee2mqtt.io/guide/faq/"
+  },
+  "z2m": {
+   "title": "Zigbee2MQTT: improve network range and stability",
+   "url": "https://www.zigbee2mqtt.io/advanced/zigbee/02_improve_network_range_and_stability.html"
+  },
+  "dmp": {
+   "title": "Dongle-M power supply and connection",
+   "url": "https://dongle.sonoff.tech/guide/dongle-m/power_supply_and_connection/"
+  },
+  "thh": {
+   "title": "TH Elite help page",
+   "url": "https://help.sonoff.tech/docs/thr316-20d/"
+  }
+ },
+ "sets": [
+  {
+   "models": [
+    "sonoff.basic.*"
+   ],
+   "sources": [
+    {
+     "of": "basicr4",
+     "where": "p. 2–5, 10"
+    },
+    {
+     "of": "basicr2",
+     "where": "p. 6–10 (English)"
+    }
+   ],
+   "terms": {
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir. Cihazı ve röleyi besler.",
+      "en": "Live input from the breaker. Feeds the device and the relay."
+     }
+    },
+    "N In": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr girişi, cihazın beslemesi için şarttır.",
+      "en": "Neutral input, needed for the supply of the device."
+     }
+    },
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "N Out": {
+     "role": "zero",
+     "what": {
+      "tr": "Yükün nötrü.",
+      "en": "Neutral of the load."
+     },
+     "tip": {
+      "tr": "Giriş (Input) ve çıkış (Output) tarafını karıştırmayın; ok yönü etikette basılıdır.",
+      "en": "Do not mix up the Input and Output side; arrows on the label show the direction."
+     }
+    }
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış röleyi açıp kapatır; 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Button for on/off and pairing. A short press switches the relay; holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: 100–240 V AC, en çok 10 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 100–240 V AC, 10 A at most; no separate value for motors"
+    }
+   }
+  },
+  {
+   "models": [
+    "sonoff.basic.basicr2"
+   ],
+   "sources": [
+    {
+     "of": "basicr2",
+     "where": "p. 6–10 (English)"
+    }
+   ],
+   "about": {
+    "tr": "Kablonun arasına giren tek röleli Wi-Fi anahtarıdır. Bir taraftan faz ve nötr girer, diğer taraftan yüke çıkar; faz röleden geçer. Üzerinde duvar anahtarı girişi yoktur, butondan ve uygulamadan çalışır. OTCenter onu yalnız Tasmota veya ESPHome yüklendikten sonra okuyabilir.",
+    "en": "A Wi-Fi switch with one relay that goes into a cable. Live and neutral enter at one end and leave to the load at the other; the live passes the relay. It has no input for a wall switch and is worked by its button and the app. OTCenter can read it only after Tasmota or ESPHome has been installed."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, hızlı yanıp sönüyor",
+      "en": "Wi-Fi, flashes quickly"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Uyumlu eşleştirme modu.",
+      "en": "Compatible pairing mode."
+     }
+    },
+    {
+     "sign": {
+      "tr": "ON/OFF, kırmızı (Wi-Fi ile aynı pencerede)",
+      "en": "ON/OFF, red (in the same window as Wi-Fi)"
+     },
+     "meaning": {
+      "tr": "Rölenin durumu: yanıyorsa çıkış açık. RFR2 modelinde kumanda öğretirken de yanıp söner.",
+      "en": "State of the relay: lit means the output is on. On the RFR2 it also flashes while a remote control is taught."
+     },
+     "lamp": "ON/OFF"
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.basic.basicr4"
+   ],
+   "sources": [
+    {
+     "of": "basicr4",
+     "where": "p. 2 (lamp, button), p. 3 (specification), p. 4 (wiring), p. 8–10 (functions)"
+    }
+   ],
+   "about": {
+    "tr": "Kablonun arasına giren tek röleli Wi-Fi anahtarıdır. Bir taraftan faz ve nötr girer, diğer taraftan yüke çıkar; faz röleden geçer. İçindeki sıcaklık sensörü aşırı ısınmada yükü keser. Bu koruma sigortanın yerini tutmaz. OTCenter onu yalnız Tasmota veya ESPHome yüklendikten sonra okuyabilir.",
+    "en": "A Wi-Fi switch with one relay that goes into a cable. Live and neutral enter at one end and leave to the load at the other; the live passes the relay. A temperature sensor inside cuts the load when it gets too hot. This does not replace a breaker. OTCenter can read it only after Tasmota or ESPHome has been installed."
+   },
+   "values": {
+    "power": {
+     "tr": "Yük en çok 2400 W (240 V AC)",
+     "en": "Load of 2400 W at most (240 V AC)"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C, nem %10–95",
+     "en": "Ambient -10 to 40 °C, 10–95 % humidity"
+    },
+    "fuse": {
+     "tr": "10 A otomatik sigorta veya RCBO",
+     "en": "10 A breaker or RCBO"
+    }
+   },
+   "tips": [
+    {
+     "tr": "Önüne 10 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 10 A must sit before it."
+    },
+    {
+     "tr": "Yalnız bakır iletken, 16–18 AWG; vidalar 3,5 lb-in (yaklaşık 0,4 Nm).",
+     "en": "Copper conductor only, 16–18 AWG; screws 3.5 lb-in (about 0.4 Nm)."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 10 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 10 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Çevrimiçi, normal durum.",
+      "en": "Online, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, bir kez yanıp sönüyor",
+      "en": "Wi-Fi, flashes once"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Çevrimdışı, ağa bağlı değil.",
+      "en": "Offline, not in the network."
+     },
+     "remedy": {
+      "tr": "Şifreyi, 2,4 GHz yayını ve sinyali kontrol edin.",
+      "en": "Check the password, that 2.4 GHz is on, and the signal."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez yanıp sönüyor",
+      "en": "Wi-Fi, flashes twice"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yalnız yerel ağa bağlı, sunucuya ulaşamıyor.",
+      "en": "In the local network only, it does not reach the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin.",
+      "en": "Check the internet connection."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez yanıp sönüyor",
+      "en": "Wi-Fi, flashes three times"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, durmadan yanıp sönüyor",
+      "en": "Wi-Fi, keeps flashing"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Aşırı ısı koruması: cihaz yükü kesti.",
+      "en": "Overheating protection: the device has cut the load."
+     },
+     "remedy": {
+      "tr": "Yükün gücünü, kısa devreyi, gevşek vidayı ve kaçağı kontrol ettirin. Sebep giderildikten sonra butona basınca normale döner.",
+      "en": "Have the load, short circuits, loose screws and leakage checked. Once the cause is gone, a press on the button brings it back."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.mini.minir2"
+   ],
+   "sources": [
+    {
+     "of": "minir2",
+     "where": "p. 6 (wiring), p. 7 (pairing), p. 8 (specification, lamps)"
+    }
+   ],
+   "terms": {
+    "N In": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. İki uç vardır: biri şebekeden, diğeri yükün nötrü için. Besleme için şarttır.",
+      "en": "Neutral. There are two: one from mains, one for the neutral of the load. Needed for the supply."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir.",
+      "en": "Live input from the breaker."
+     }
+    },
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Yalnız kuru kontak; ucu gerilimli sayın",
+      "en": "Dry contact only; treat the terminal as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının bir ucu. Anahtar yalnız S1 ile S2 arasına bağlanır.",
+      "en": "One side of the wall switch. The switch goes only between S1 and S2."
+     },
+     "tip": {
+      "tr": "S1 ve S2 ucuna faz veya nötr bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect live or neutral to S1 or S2; the maker forbids it."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Yalnız kuru kontak; ucu gerilimli sayın",
+      "en": "Dry contact only; treat the terminal as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının diğer ucu.",
+      "en": "The other side of the wall switch."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button for on/off and pairing. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: 100–240 V AC, en çok 10 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 100–240 V AC, 10 A at most; no separate value for motors"
+    },
+    "fuse": {
+     "tr": "10 A otomatik sigorta veya RCBO",
+     "en": "10 A breaker or RCBO"
+    }
+   },
+   "about": {
+    "tr": "Duvar anahtarının arkasındaki buata giren tek röleli Wi-Fi modülüdür. Eski anahtar S1 ile S2 arasına bağlanır ve çalışmaya devam eder; ışık ayrıca ağdan da açılır. Fazı kendi içinden geçirir, çıkışı kuru kontak değildir. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi module with one relay for the box behind a wall switch. The old switch goes between S1 and S2 and keeps working, while the light can also be switched over the network. The live passes through it, so its output is no dry contact. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Önüne 10 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 10 A must sit before it."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, hızlı yanıp sönüyor",
+      "en": "Wi-Fi, flashes quickly"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Uyumlu eşleştirme modu.",
+      "en": "Compatible pairing mode."
+     }
+    },
+    {
+     "sign": {
+      "tr": "ON/OFF, kırmızı",
+      "en": "ON/OFF, red"
+     },
+     "lamp": "ON/OFF",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.mini.minir4"
+   ],
+   "sources": [
+    {
+     "of": "minir4",
+     "where": "p. 8 (lamp), p. 10 (wiring), p. 6 (specification)"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. İki uç vardır: biri şebekeden, diğeri yükün nötrü için. Besleme için şarttır.",
+      "en": "Neutral. There are two: one from mains, one for the neutral of the load. Needed for the supply."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir.",
+      "en": "Live input from the breaker."
+     }
+    },
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının bir ucu. Anahtar S1 ile S2 arasına bağlanır. Anahtar fazdan besleniyorsa S1 boş kalır; iki uç da boş bırakılabilir.",
+      "en": "One side of the wall switch. The switch goes between S1 and S2. If the switch is fed from live, S1 stays empty; both may also stay empty."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının diğer ucu. Üreticinin şeması iki yolu da gösterir: S1 ile S2 arası veya faz (L In) ile S2 arası.",
+      "en": "The other side of the wall switch. The drawing of the maker shows both ways: between S1 and S2, or between live (L In) and S2."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button for on/off and pairing. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "power": {
+     "tr": "Yük en çok 2400 W",
+     "en": "Load of 2400 W at most"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: 100–240 V AC, en çok 10 A; motor için ayrı değer yok",
+     "en": "1 relay, not potential-free: 100–240 V AC, 10 A at most; no separate value for motors"
+    },
+    "fuse": {
+     "tr": "10 A otomatik sigorta veya RCBO",
+     "en": "10 A breaker or RCBO"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan çok küçük tek röleli Wi-Fi modülüdür. Duvar anahtarı S1 ve S2 arasına bağlanır; anahtar olmadan da uygulamadan çalışır. Fazı kendi içinden geçirir, çıkışı kuru kontak değildir. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A very small Wi-Fi module with one relay for a wall box. The wall switch goes between S1 and S2; it also works from the app without any switch. The live passes through it, so its output is no dry contact. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Önüne 10 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 10 A must sit before it."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 10 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 10 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Çevrimiçi, normal durum.",
+      "en": "Online, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla iki kez yanıyor",
+      "en": "Wi-Fi, two flashes again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Sunucuya bağlanamıyor.",
+      "en": "It cannot reach the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını ve yönlendiricinin cihaz sınırını kontrol edin.",
+      "en": "Check the internet connection and how many devices the router allows."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.4ch.*"
+   ],
+   "sources": [
+    {
+     "of": "ch4",
+     "where": "p. 11 (breaker, rail), p. 12 (pairing), p. 13 (specification), p. 14 (lamps), p. 15–16 (reset, problems)"
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "values": {
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, hızlı yanıp sönüyor",
+      "en": "Wi-Fi, flashes quickly"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Uyumlu eşleştirme modu.",
+      "en": "Compatible pairing mode."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.4ch.4chr3"
+   ],
+   "sources": [
+    {
+     "of": "ch4",
+     "where": "p. 9 (wiring), p. 11 (breaker), p. 13 (specification, front), p. 14 (lamps)"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr uçları: biri şebekeden gelir, diğerleri dört yükün nötrü içindir. Besleme için şarttır.",
+      "en": "Neutral terminals: one comes from mains, the others are for the neutral of the four loads. Needed for the supply."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 16 A",
+      "en": "100–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Ortak faz girişi: cihazı ve dört çıkışı besler. Dört yükün toplamı 16 A değerini geçemez.",
+      "en": "Common live input for the device and all four outputs. All four loads together must stay within 16 A."
+     }
+    },
+    "L1 Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 1; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L2 Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 2; the live of the load leaves here."
+     }
+    },
+    "L3 Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "3. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 3; the live of the load leaves here."
+     }
+    },
+    "L4 Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "4. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 4; the live of the load leaves here."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button-1",
+     "label": "L1",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "1. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 1. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-2",
+     "label": "L2",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "2. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 2. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-3",
+     "label": "L3",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 2
+     },
+     "purpose": {
+      "tr": "3. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 3. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-4",
+     "label": "L4",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 3
+     },
+     "purpose": {
+      "tr": "4. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 4. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir. DC girişi yoktur",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed. No DC input"
+    },
+    "output": {
+     "tr": "4 röle, potansiyelsiz değil: kanal başına 10 A, toplam en çok 16 A, dirençli yük",
+     "en": "4 relays, not potential-free: 10 A per channel, 16 A in total at most, resistive load"
+    },
+    "fuse": {
+     "tr": "16 A otomatik sigorta veya RCBO",
+     "en": "16 A breaker or RCBO"
+    }
+   },
+   "about": {
+    "tr": "Panoya veya duvara takılan dört röleli Wi-Fi anahtarıdır. Dört yükü tek bir fazdan ayrı ayrı açıp kapatır; çıkışları şebeke gerilimi taşır. Her kanalın önde kendi butonu ve kırmızı lambası vardır. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi switch with four relays for a cabinet or a wall. It switches four loads one by one from a single live; its outputs carry mains voltage. Every channel has a button and a red lamp at the front. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Önüne 16 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 16 A must sit before it."
+    },
+    {
+     "tr": "Verilen akım yalnız dirençli yük içindir (ısıtıcı, akkor lamba). Motor, pompa ve büyük LED sürücü gibi yükleri uygun bir kontaktörle açıp kapatın.",
+     "en": "The stated current is for resistive loads only (heater, incandescent lamp). Switch motors, pumps and large LED drivers with a suitable contactor."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "L1, kırmızı",
+      "en": "L1, red"
+     },
+     "lamp": "L1",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "L2, kırmızı",
+      "en": "L2, red"
+     },
+     "lamp": "L2",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "L3, kırmızı",
+      "en": "L3, red"
+     },
+     "lamp": "L3",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "L4, kırmızı",
+      "en": "L4, red"
+     },
+     "lamp": "L4",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.4ch.4chpror3"
+   ],
+   "sources": [
+    {
+     "of": "ch4",
+     "where": "p. 9–10 (wiring, label), p. 11 (breaker), p. 13 (specification, front), p. 14–15 (lamps, remote control)"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Cihazın AC beslemesinin nötr ucu.",
+      "en": "Neutral of the AC supply of the device."
+     }
+    },
+    "L": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC",
+      "en": "100–240 V AC"
+     },
+     "what": {
+      "tr": "Cihazın AC beslemesinin faz ucu. Yalnız cihazı besler, röle kontaklarına gitmez.",
+      "en": "Live of the AC supply. It feeds only the device and does not go to the relay contacts."
+     }
+    },
+    "R1 COM": {
+     "role": "common",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. rölenin ortak ucu. Yükü besleyen gerilim buraya gelir.",
+      "en": "Common of relay 1. The voltage that feeds the load comes here."
+     },
+     "tip": {
+      "tr": "Çıkışların gerilim vermesi için her COM ucunu ayrı beslemek gerekir; cihazın beslemesi buraya bağlı değildir.",
+      "en": "Every COM has to be fed for its output to give voltage; the supply of the device is not joined to it."
+     }
+    },
+    "R1 NO": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. rölenin normalde açık ucu: röle çekince COM ile birleşir. Yük çoğunlukla buraya bağlanır.",
+      "en": "Normally open contact of relay 1: joined to COM when the relay is on. The load mostly goes here."
+     }
+    },
+    "R1 NC": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. rölenin normalde kapalı ucu: röle bırakınca, enerji yokken de COM ile birleşiktir.",
+      "en": "Normally closed contact of relay 1: joined to COM while the relay is off, also without power."
+     },
+     "tip": {
+      "tr": "Buraya bağlı yük, cihazın enerjisi kesilince çalışmaya başlar.",
+      "en": "A load connected here starts to run when the device loses its power."
+     }
+    },
+    "R2 COM": {
+     "role": "common",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. rölenin ortak ucu. Yükü besleyen gerilim buraya gelir.",
+      "en": "Common of relay 2. The voltage that feeds the load comes here."
+     }
+    },
+    "R2 NO": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. rölenin normalde açık ucu: röle çekince COM ile birleşir. Yük çoğunlukla buraya bağlanır.",
+      "en": "Normally open contact of relay 2: joined to COM when the relay is on. The load mostly goes here."
+     }
+    },
+    "R2 NC": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. rölenin normalde kapalı ucu: röle bırakınca, enerji yokken de COM ile birleşiktir.",
+      "en": "Normally closed contact of relay 2: joined to COM while the relay is off, also without power."
+     }
+    },
+    "R3 COM": {
+     "role": "common",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "3. rölenin ortak ucu. Yükü besleyen gerilim buraya gelir.",
+      "en": "Common of relay 3. The voltage that feeds the load comes here."
+     }
+    },
+    "R3 NO": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "3. rölenin normalde açık ucu: röle çekince COM ile birleşir. Yük çoğunlukla buraya bağlanır.",
+      "en": "Normally open contact of relay 3: joined to COM when the relay is on. The load mostly goes here."
+     }
+    },
+    "R3 NC": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "3. rölenin normalde kapalı ucu: röle bırakınca, enerji yokken de COM ile birleşiktir.",
+      "en": "Normally closed contact of relay 3: joined to COM while the relay is off, also without power."
+     }
+    },
+    "R4 COM": {
+     "role": "common",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "4. rölenin ortak ucu. Yükü besleyen gerilim buraya gelir.",
+      "en": "Common of relay 4. The voltage that feeds the load comes here."
+     }
+    },
+    "R4 NO": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "4. rölenin normalde açık ucu: röle çekince COM ile birleşir. Yük çoğunlukla buraya bağlanır.",
+      "en": "Normally open contact of relay 4: joined to COM when the relay is on. The load mostly goes here."
+     }
+    },
+    "R4 NC": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "4. rölenin normalde kapalı ucu: röle bırakınca, enerji yokken de COM ile birleşiktir.",
+      "en": "Normally closed contact of relay 4: joined to COM while the relay is off, also without power."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button-1",
+     "label": "R1",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "1. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 1. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-2",
+     "label": "R2",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "2. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 2. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-3",
+     "label": "R3",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 2
+     },
+     "purpose": {
+      "tr": "3. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 3. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-4",
+     "label": "R4",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 3
+     },
+     "purpose": {
+      "tr": "4. kanalın butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button of channel 4. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "dc-in",
+     "label": "Input: 9-23V DC",
+     "is": "power",
+     "socket": "dc_jack",
+     "face": "bottom",
+     "at": {
+      "x": 27,
+      "y": 17
+     },
+     "purpose": {
+      "tr": "DC besleme jakı. Cihaz şebeke yerine buradan da beslenebilir.",
+      "en": "DC supply jack. The device can run from here in place of mains."
+     },
+     "level": {
+      "tr": "9–23 V DC",
+      "en": "9–23 V DC"
+     },
+     "tips": [
+      {
+       "tr": "24 V DC pano beslemesi sınırın üstündedir, bağlamayın.",
+       "en": "A 24 V DC cabinet supply is above the limit, do not connect it."
+      },
+      {
+       "tr": "Ne kılavuz ne de içindeki etiket resmi fişin orta ucunun artı mı eksi mi olduğunu gösterir; üreticiden öğrenmeden adaptör takmayın.",
+       "en": "Neither the manual nor the label shown in it tells whether the centre of the plug is plus or minus; ask the maker before you plug an adapter in."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz veya 9–23 V DC",
+     "en": "100–240 V AC, 50/60 Hz or 9–23 V DC"
+    },
+    "output": {
+     "tr": "4 potansiyelsiz değiştirme kontağı (NO, COM, NC): dirençli yükte kanal başına 10 A, toplam en çok 40 A; motor için değer yok",
+     "en": "4 potential-free changeover contacts (NO, COM, NC): 10 A per channel with a resistive load, 40 A in total at most; no value for motors"
+    },
+    "fuse": {
+     "tr": "40 A otomatik sigorta veya RCBO; her yükün hattını ayrıca koruyun",
+     "en": "40 A breaker or RCBO; protect the line of every load as well"
+    }
+   },
+   "about": {
+    "tr": "Dört kuru kontaklı Wi-Fi rölesidir. Her rölenin NO, COM ve NC ucu ayrıdır, bu yüzden dört farklı devreyi açıp kapatabilir. Darbeli, kendini tutan ve kilitlemeli çalışma modu vardır; 433 MHz kumandayı da alır. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi switch with four dry relay contacts. NO, COM and NC of every relay are separate, so it can switch four different circuits. It knows pulse, latching and interlock modes and also takes a 433 MHz remote control. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Önüne 40 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 40 A must sit before it."
+    },
+    {
+     "tr": "Etiketteki akım yalnız dirençli yük içindir (ısıtıcı, akkor lamba). Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The current on the label is for resistive loads only (heater, incandescent lamp). Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Yazılımdaki kilitleme (interlock) motor yön değiştirmede yeterli değildir. İki kontaktörü ayrıca elektriksel olarak kilitleyin.",
+     "en": "The interlock in its software is not enough for reversing a motor. Interlock the two contactors electrically as well."
+    },
+    {
+     "tr": "433 MHz kumanda için kanal butonuna 3 saniye basınca Wi-Fi lambası kırmızı bir kez yanıp söner, kumanda öğretilir. 5 saniye basılırsa kırmızı iki kez yanıp söner ve o kanalın kumanda kaydı silinebilir.",
+     "en": "For a 433 MHz remote hold the channel button for 3 seconds: the Wi-Fi lamp flashes red once and the remote can be taught. After 5 seconds it flashes red twice and the remote of that channel can be cleared."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "R1, kırmızı",
+      "en": "R1, red"
+     },
+     "lamp": "R1",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "R2, kırmızı",
+      "en": "R2, red"
+     },
+     "lamp": "R2",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "R3, kırmızı",
+      "en": "R3, red"
+     },
+     "lamp": "R3",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "R4, kırmızı",
+      "en": "R4, red"
+     },
+     "lamp": "R4",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.dual.dualr3"
+   ],
+   "sources": [
+    {
+     "of": "dual",
+     "where": "p. 11–13 (wiring), p. 14 (pairing), p. 16 (specification, lamps), p. 17–18 (modes, problems)"
+    }
+   ],
+   "terms": {
+    "N In": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. Cihazın beslemesi ve yüklerin ortak nötrü için şarttır.",
+      "en": "Neutral. Needed for the supply and as the common neutral of the loads."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 15 A",
+      "en": "100–240 V AC, 15 A"
+     },
+     "what": {
+      "tr": "Faz girişi. İki uçtan biri şebekeden gelir, diğeri S1 ve S2 anahtarlarının ortak ucudur.",
+      "en": "Live input. One of the two comes from mains, the other is the common of the switches on S1 and S2."
+     },
+     "tip": {
+      "tr": "Anahtarları başka bir fazdan değil, yalnız buradan besleyin.",
+      "en": "Feed the switches only from here, not from another live."
+     }
+    },
+    "L Out 1": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. röle çıkışı. Motor modunda ileri yönü.",
+      "en": "Relay output 1. In motor mode the forward direction."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L Out 2": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. röle çıkışı. Motor modunda geri yönü.",
+      "en": "Relay output 2. In motor mode the reverse direction."
+     },
+     "tip": {
+      "tr": "Motoru bağlamadan önce uygulamada motor modunu seçin; yoksa iki yön birlikte enerjilenebilir.",
+      "en": "Choose the motor mode in the app before the motor is connected, or both directions could be energised together."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "100–240 V AC",
+      "en": "100–240 V AC"
+     },
+     "what": {
+      "tr": "1. duvar anahtarının girişi, cihazın L In ucundan beslenir. Boş bırakılabilir.",
+      "en": "Input for wall switch 1, fed from the L In terminal. May stay empty."
+     },
+     "tip": {
+      "tr": "Şebeke gerilimi taşır. Kontaklı sensör bağlanacaksa kontağı ve kablosu şebeke gerilimine uygun olmalıdır.",
+      "en": "It carries mains voltage. A sensor with a contact must have a contact and cable made for mains."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "100–240 V AC",
+      "en": "100–240 V AC"
+     },
+     "what": {
+      "tr": "2. duvar anahtarının girişi, S1 gibi bağlanır.",
+      "en": "Input for wall switch 2, wired like S1."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "output": {
+     "tr": "2 röle, potansiyelsiz değil. Dirençli yük: kanal başına 10 A (2400 W), toplam 15 A (3600 W), 240 V AC. Motor: 10–240 W, en çok 1 A",
+     "en": "2 relays, not potential-free. Resistive load: 10 A per channel (2400 W), 15 A in total (3600 W), 240 V AC. Motor: 10–240 W, 1 A at most"
+    },
+    "fuse": {
+     "tr": "15 A otomatik sigorta veya RCBO",
+     "en": "15 A breaker or RCBO"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Gücü ölçen iki röleli Wi-Fi modülüdür. Üç şekilde çalışır: iki ayrı anahtar, panjur motoru veya yalnız ölçüm. Motor modunda L Out 1 ileri, L Out 2 geri yöndür ve en çok 1 A çeken dört telli boru tipi motor bağlanır. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi module with two relays that measures power. It works in three ways: two switches, a shutter motor, or metering only. In motor mode L Out 1 is forward and L Out 2 reverse, for a four-wire tubular motor of 1 A at most. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Önüne 15 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 15 A must sit before it."
+    },
+    {
+     "tr": "Motorda sınır çok daha düşüktür: 10 A dirençli yük içindir, motor 1 A değerini geçemez. Motorun gövdesini topraklayın.",
+     "en": "For a motor the limit is far lower: 10 A is for resistive loads, a motor must stay within 1 A. Earth the housing of the motor."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, hızlı yanıp sönüyor",
+      "en": "Wi-Fi, flashes quickly"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Uyumlu eşleştirme modu.",
+      "en": "Compatible pairing mode."
+     }
+    },
+    {
+     "sign": {
+      "tr": "1 yanıyor",
+      "en": "1 lit"
+     },
+     "lamp": "1",
+     "meaning": {
+      "tr": "1. çıkış açık.",
+      "en": "Output 1 is on."
+     }
+    },
+    {
+     "sign": {
+      "tr": "2 yanıyor",
+      "en": "2 lit"
+     },
+     "lamp": "2",
+     "meaning": {
+      "tr": "2. çıkış açık.",
+      "en": "Output 2 is on."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.pow.powr316d"
+   ],
+   "sources": [
+    {
+     "of": "pow",
+     "where": "p. 8 (button, lamps), p. 9–10 (wiring), p. 11 (pairing), p. 14 (specification)"
+    }
+   ],
+   "terms": {
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 16 A",
+      "en": "100–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 16 A",
+      "en": "100–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir.",
+      "en": "Live input from the breaker."
+     }
+    },
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. İki uç birleşiktir: biri şebekeden gelir, diğeri yüke gider. Besleme için şarttır.",
+      "en": "Neutral. The two are joined: one comes from mains, the other goes to the load. Needed for the supply."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış röleyi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button for on/off and pairing. A short press switches the relay, 5 seconds start pairing."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "fuse": {
+     "tr": "Önüne en çok 20 A, C tipi otomatik sigorta şarttır",
+     "en": "A breaker of type C, 20 A at most, must sit before it"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: 100–240 V AC, en çok 16 A; motor için ayrı değer yok. Aşırı yükte kapanır",
+     "en": "1 relay, not potential-free: 100–240 V AC, 16 A at most; no separate value for motors. Switches off on overload"
+    }
+   },
+   "about": {
+    "tr": "Ekranlı, gücü ölçen tek röleli Wi-Fi anahtarıdır; duvara veya pano rayına takılır. Isıtıcı ve su ısıtıcısı gibi yükleri açıp kapatır; gerilim, akım ve gücü ekranda gösterir. Ayarlanan yük sınırı aşılınca çıkışı kapatır. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi switch with one relay, a display and power metering for a wall or a DIN rail. It switches loads such as heaters and water heaters and shows voltage, current and power. When the set load limit is passed it switches off. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Klemensler 1,0–4,0 mm² alır. Kablolar bağlandıktan sonra alttaki klemens kapağını yerine takın; kapaksız kullanılmaz.",
+     "en": "The terminals take 1.0–4.0 mm². Put the terminal cover at the bottom back on after wiring; it must not run without it."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Aynı gövdede 20 A tipi de vardır (kodu 320D). Buradaki değerler 16 A tipi (316D) içindir; önce etikete bakın.",
+     "en": "There is a 20 A type in the same housing (code 320D). The values here are for the 16 A type (316D); look at the label first."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "ON/OFF, kırmızı",
+      "en": "ON/OFF, red"
+     },
+     "lamp": "ON/OFF",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Çıkış kendiliğinden kapanıyor",
+      "en": "Output goes off by itself"
+     },
+     "meaning": {
+      "tr": "Aşırı yük koruması çalışmış olabilir.",
+      "en": "Overload protection may have acted."
+     },
+     "remedy": {
+      "tr": "Ekrandaki akım ve gücü ayarlanan sınırla karşılaştırın, yükü kontrol edin.",
+      "en": "Compare current and power on the display with the set limit and check the load."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.th.thr316d"
+   ],
+   "sources": [
+    {
+     "of": "th",
+     "where": "p. 11 (button, connections), p. 12 (lamps), p. 13 (wiring), p. 14 (sensors), p. 18–19 (specification, auto mode)"
+    },
+    {
+     "of": "rl",
+     "where": "product title: RJ9 4P4C; the table on the same page says RJ11"
+    },
+    {
+     "of": "thh",
+     "where": "FAQ: dry contact with NC, NO and COM"
+    }
+   ],
+   "terms": {
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 16 A",
+      "en": "100–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 16 A",
+      "en": "100–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir.",
+      "en": "Live input from the breaker."
+     }
+    },
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. İki uç birleşiktir: biri şebekeden gelir, diğeri yüke gider. Besleme için şarttır.",
+      "en": "Neutral. The two are joined: one comes from mains, the other goes to the load. Needed for the supply."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa, otomatik mod ve eşleştirme butonu. Tek basış röleyi, çift basış otomatik modu açıp kapatır; 5 saniye eşleştirme moduna alır.",
+      "en": "Button for on/off, auto mode and pairing. One press switches the relay, two presses the auto mode; 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "sensor",
+     "label": "",
+     "is": "other",
+     "socket": "rj9",
+     "face": "top",
+     "at": {
+      "x": 24.9,
+      "y": 11.9
+     },
+     "purpose": {
+      "tr": "Sıcaklık ve nem sensörü soketi. Dört kontaklıdır; üretici fişi RJ9 (4P4C), bazı sayfalarında RJ11 diye adlandırır. WTS01, MS01 veya THS01 gibi sensörleri takılır.",
+      "en": "Socket for a temperature or humidity sensor. It has four contacts; the maker calls the plug RJ9 (4P4C), on some pages RJ11. It takes WTS01, MS01 or THS01."
+     },
+     "tips": [
+      {
+       "tr": "Yalnız sensör içindir; telefon veya ağ kablosu takmayın. Eski tip sensörler (AM2301 ve Si7021 gibi) yanında gelen adaptörle takılır.",
+       "en": "For the sensor only; no telephone or network cable. Older sensors (such as AM2301 and Si7021) need the adapter that comes with them."
+      },
+      {
+       "tr": "Kablo kısaysa üreticinin RL560 uzatması kullanılır.",
+       "en": "If the cable is too short, use the extension RL560 of the maker."
+      }
+     ],
+     "placed": true
+    },
+    {
+     "id": "dry-contact",
+     "label": "",
+     "is": "relay",
+     "socket": "terminals",
+     "face": "top",
+     "at": {
+      "x": 38.5,
+      "y": 12.9
+     },
+     "purpose": {
+      "tr": "Potansiyelsiz ikinci çıkış. Kombi veya kapı gibi düşük gerilimli kumanda girişini sürer.",
+      "en": "Potential-free second output. It drives a low-voltage control input such as that of a boiler or a gate."
+     },
+     "level": {
+      "tr": "5–30 V, en çok 1 A",
+      "en": "5–30 V, 1 A at most"
+     },
+     "rows": [
+      [
+       "NC",
+       "NO",
+       "COM"
+      ]
+     ],
+     "terms": {
+      "NC": {
+       "role": "output",
+       "level": {
+        "tr": "5–30 V, 1 A",
+        "en": "5–30 V, 1 A"
+       },
+       "what": {
+        "tr": "Normalde kapalı kontak: röle çekmemişken COM ile birleşiktir, röle çekince ayrılır.",
+        "en": "Normally closed contact: joined with COM while the relay is off, open when it is on."
+       }
+      },
+      "NO": {
+       "role": "output",
+       "level": {
+        "tr": "5–30 V, 1 A",
+        "en": "5–30 V, 1 A"
+       },
+       "what": {
+        "tr": "Normalde açık kontak: röle çekince COM ile birleşir.",
+        "en": "Normally open contact: joined with COM when the relay is on."
+       }
+      },
+      "COM": {
+       "role": "common",
+       "level": {
+        "tr": "5–30 V, 1 A",
+        "en": "5–30 V, 1 A"
+       },
+       "what": {
+        "tr": "Kuru kontağın ortak ucu.",
+        "en": "Common of the dry contact."
+       },
+       "tip": {
+        "tr": "Şebeke gerilimi bağlamayın; bu kontak yalnız düşük gerilim içindir.",
+        "en": "Never connect mains; this contact is for low voltage only."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "NC, NO ve COM uçlarının fişteki sırası belgede verilmez. Bağlamadan önce cihazdaki yazıya bakın veya ohmmetreyle ölçün.",
+       "en": "The documents do not give the order of NC, NO and COM in the plug. Before wiring read the print on the device or measure with an ohmmeter."
+      },
+      {
+       "tr": "Kablo 0,13–0,5 mm², ucu 9–10 mm sıyrılır. Beyaz düğmeye basıp teli itin.",
+       "en": "Wire 0.13–0.5 mm², strip 9–10 mm. Press the white button and push the wire in."
+      }
+     ],
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "fuse": {
+     "tr": "Önüne en çok 20 A, C tipi otomatik sigorta şarttır",
+     "en": "A breaker of type C, 20 A at most, must sit before it"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    },
+    "output": {
+     "tr": "1 ana röle, potansiyelsiz değil: 100–240 V AC, 16 A, motor için ayrı değer yok. 1 kuru kontak: 5–30 V, en çok 1 A",
+     "en": "1 main relay, not potential-free: 100–240 V AC, 16 A, no separate value for motors. 1 dry contact: 5–30 V, 1 A at most"
+    }
+   },
+   "about": {
+    "tr": "Ekranlı ve sensörlü tek röleli Wi-Fi anahtarıdır. Takılan sensörün sıcaklık veya nemine göre ısıtıcı, fan veya nemlendiriciyi kendi başına açıp kapatır; eşikler uygulamadan girilir. Üstünde ayrıca düşük gerilimli kuru kontağı vardır. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi switch with one relay, a display and a sensor. It switches a heater, fan or humidifier by the temperature or humidity of the sensor plugged in; the limits are set in the app. At the top it also has a dry contact for low voltage. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Klemensler 1,0–4,0 mm² alır. Kablolar bağlandıktan sonra alttaki klemens kapağını yerine takın; kapaksız kullanılmaz.",
+     "en": "The terminals take 1.0–4.0 mm². Put the terminal cover at the bottom back on after wiring; it must not run without it."
+    },
+    {
+     "tr": "Belge motor için ayrı bir akım vermiyor; yazan değeri motor akımı saymayın. Motoru veya büyük endüktif yükü uygun bir kontaktörle açıp kapatın, cihaz yalnız kontaktör bobinini sürsün.",
+     "en": "The document gives no separate current for motors, so do not read the stated value as one. Switch a motor or a large inductive load with a suitable contactor and let the device drive only its coil."
+    },
+    {
+     "tr": "Aynı gövdede 20 A tipi de vardır (kodu 320D). Buradaki değerler 16 A tipi (316D) içindir; önce etikete bakın.",
+     "en": "There is a 20 A type in the same housing (code 320D). The values here are for the 16 A type (316D); look at the label first."
+    },
+    {
+     "tr": "Isıtma için tek başına güvenmeyin: röle yapışabilir. Isıtıcının kendi termostatı ve aşırı ısı koruması çalışır durumda kalmalı.",
+     "en": "Do not rely on it alone for heating: a relay can weld. The heater must keep its own thermostat and overheating protection."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "ON/OFF, kırmızı",
+      "en": "ON/OFF, red"
+     },
+     "lamp": "ON/OFF",
+     "meaning": {
+      "tr": "Röle açık, çıkışta gerilim var.",
+      "en": "The relay is on, there is voltage on the output."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Auto, sürekli yeşil",
+      "en": "Auto, green, steady"
+     },
+     "lamp": "Auto",
+     "meaning": {
+      "tr": "Otomatik mod açık: röleyi sensör değeri yönetir.",
+      "en": "Auto mode is on: the sensor value works the relay."
+     },
+     "remedy": {
+      "tr": "Röle beklenmedik açılıyorsa eşik ve programa bakın veya butona iki kez basın.",
+      "en": "If the relay switches when you do not expect it, look at thresholds and program or press the button twice."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.s26.s26r2tpf"
+   ],
+   "sources": [
+    {
+     "of": "s26",
+     "where": "p. 6 (specification), p. 7 (front, lamps), p. 8 (problems)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "outlet",
+     "label": "",
+     "is": "other",
+     "socket": "outlet",
+     "face": "front",
+     "at": {
+      "x": 28,
+      "y": 28.1
+     },
+     "purpose": {
+      "tr": "Topraklı priz, yükün fişi takılır. Röle takılan cihazı açıp kapatır.",
+      "en": "Earthed socket for the plug of the load. The relay switches what is plugged in."
+     },
+     "level": {
+      "tr": "250 V AC, 16 A",
+      "en": "250 V AC, 16 A"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "output",
+       "level": {
+        "tr": "250 V AC, 16 A",
+        "en": "250 V AC, 16 A"
+       },
+       "what": {
+        "tr": "Yükün faz veya nötr ucu. Schuko fiş iki yönlü takılabildiği için hangisi olduğu belli değildir.",
+        "en": "Live or neutral for the load. A Schuko plug fits both ways round, so which one it is stays open."
+       },
+       "tip": {
+        "tr": "Çıkış kapalıyken de gerilimsiz saymayın: röle iki iletkeni birden kesmeyebilir.",
+        "en": "Do not take it for dead when the output is off: the relay may cut one conductor only."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı, duvar prizinden geçer.",
+        "en": "Protective earth, passed on from the wall socket."
+       }
+      },
+      "N/L": {
+       "role": "output",
+       "level": {
+        "tr": "250 V AC, 16 A",
+        "en": "250 V AC, 16 A"
+       },
+       "what": {
+        "tr": "Yükün diğer ucu: nötr veya faz.",
+        "en": "The other side of the load: neutral or live."
+       }
+      }
+     },
+     "placed": true
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Kısa basış prizi açıp kapatır, 5 saniye eşleştirme moduna alır.",
+      "en": "Button for on/off and pairing. A short press switches the socket, 5 seconds start pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "plug",
+     "label": "",
+     "is": "other",
+     "socket": "mains_plug",
+     "face": "back",
+     "purpose": {
+      "tr": "Duvar prizine giren topraklı fiş. Cihaz ve yük buradan beslenir.",
+      "en": "Earthed plug for the wall socket. It feeds the device and the load."
+     },
+     "level": {
+      "tr": "250 V AC, 16 A",
+      "en": "250 V AC, 16 A"
+     },
+     "rows": [
+      [
+       "L/N",
+       "PE",
+       "N/L"
+      ]
+     ],
+     "terms": {
+      "L/N": {
+       "role": "supply_in",
+       "level": {
+        "tr": "250 V AC, 16 A",
+        "en": "250 V AC, 16 A"
+       },
+       "what": {
+        "tr": "Faz veya nötr; fişin takılış yönüne bağlıdır.",
+        "en": "Live or neutral, depending on which way round the plug sits."
+       }
+      },
+      "PE": {
+       "role": "earth",
+       "what": {
+        "tr": "Koruma toprağı. Topraksız prizde veya adaptörle kullanmayın.",
+        "en": "Protective earth. Do not use it in a socket without earth or with an adapter."
+       }
+      },
+      "N/L": {
+       "role": "supply_in",
+       "level": {
+        "tr": "250 V AC, 16 A",
+        "en": "250 V AC, 16 A"
+       },
+       "what": {
+        "tr": "Diğer iletken: nötr veya faz.",
+        "en": "The other conductor: neutral or live."
+       }
+      }
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "250 V AC, 50/60 Hz, duvar prizinden",
+     "en": "250 V AC, 50/60 Hz, from the wall socket"
+    },
+    "output": {
+     "tr": "1 röle: 250 V AC, en çok 16 A (4000 W); motor için ayrı değer yok",
+     "en": "1 relay: 250 V AC, 16 A at most (4000 W); no separate value for motors"
+    },
+    "fuse": {
+     "tr": "Priz hattında 16 A sigorta",
+     "en": "16 A breaker in the socket circuit"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Duvar prizine takılan Wi-Fi prizidir; elektrikçi gerekmez. Takılan cihazı uygulamadan veya üzerindeki butondan açıp kapatır. Başka ülkelerin fişleri için farklı sınırlı tipleri vardır; etikete bakın. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A Wi-Fi plug for the wall socket; no electrician is needed. It switches what is plugged in, from the app or by its button. There are types with other limits for the plugs of other countries, so look at the label. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Fişe takılır, elektrikçi gerekmez. Üst üste iki akıllı priz takmayın, üstünü örtmeyin, nemli yerde ve dışarıda kullanmayın.",
+     "en": "It plugs in and needs no electrician. Do not plug two of them into each other, do not cover it, and keep it out of wet places and the open air."
+    },
+    {
+     "tr": "Isıtıcı gibi büyük yük sınıra yakın uzun süre çalışırsa fiş ısınır; ara sıra elle kontrol edin.",
+     "en": "A large load such as a heater running long near the limit warms the plug; feel it now and then."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kısa bir uzun yanıyor",
+      "en": "Wi-Fi, two short and one long flash"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "eWeLink uygulamasıyla ekleyin; 3 dakika içinde eşleşmezse moddan çıkar.",
+      "en": "Add it with the eWeLink app; it leaves the mode after 3 minutes."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, sürekli yanıyor",
+      "en": "Wi-Fi, steady"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Bağlı, normal durum.",
+      "en": "Connected, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, aralıklarla bir kez kısa yanıyor",
+      "en": "Wi-Fi, one quick flash again and again"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciyi bulamıyor.",
+      "en": "It does not find the router."
+     },
+     "remedy": {
+      "tr": "Şifreyi, uzaklığı ve 2,4 GHz yayını kontrol edin; 5 GHz ağa bağlanmaz. MAC filtresi varsa cihazı ekleyin.",
+      "en": "Check the password, the distance and that 2.4 GHz is on; it cannot use 5 GHz. If there is a MAC filter, add the device."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, iki kez kısa yanıyor",
+      "en": "Wi-Fi, two quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yönlendiriciye bağlı ama sunucuya ulaşamıyor.",
+      "en": "It reaches the router but not the server."
+     },
+     "remedy": {
+      "tr": "İnternet bağlantısını kontrol edin. Yalnız yerel ağda kullanıyorsanız arıza değildir.",
+      "en": "Check the internet connection. If you use it in the local network only, this is no fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, üç kez kısa yanıyor",
+      "en": "Wi-Fi, three quick flashes"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Yazılım güncelleniyor.",
+      "en": "The firmware is being updated."
+     },
+     "remedy": {
+      "tr": "Enerjiyi kesmeyin.",
+      "en": "Do not cut the power."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Wi-Fi, hızlı yanıp sönüyor",
+      "en": "Wi-Fi, flashes quickly"
+     },
+     "lamp": "Wi-Fi",
+     "meaning": {
+      "tr": "Uyumlu eşleştirme modu.",
+      "en": "Compatible pairing mode."
+     }
+    },
+    {
+     "sign": {
+      "tr": "ON/OFF, kırmızı (butonun çevresindeki halka)",
+      "en": "ON/OFF, red (ring around the button)"
+     },
+     "meaning": {
+      "tr": "Priz açık, çıkışta gerilim var.",
+      "en": "The socket is on, there is voltage on the output."
+     },
+     "lamp": "ON/OFF"
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.nspanel.eu"
+   ],
+   "sources": [
+    {
+     "of": "nsp",
+     "where": "p. 8 (parts), p. 9 (wiring), p. 12–14 (thermostat, specification, pairing)"
+    }
+   ],
+   "terms": {
+    "L": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 4 A",
+      "en": "100–240 V AC, 4 A"
+     },
+     "what": {
+      "tr": "Faz girişi; paneli ve iki çıkışı besler.",
+      "en": "Live input; feeds the panel and both outputs."
+     }
+    },
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. Cihazın kendi beslemesi için şarttır; nötr yoksa çalışmaz.",
+      "en": "Neutral. The device needs it for its own supply and does not work without it."
+     }
+    },
+    "L1": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 2 A",
+      "en": "100–240 V AC, 2 A"
+     },
+     "what": {
+      "tr": "1. röle çıkışı, lambanın fazı buradan gider.",
+      "en": "Relay output 1; the live of the lamp leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L2": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 2 A",
+      "en": "100–240 V AC, 2 A"
+     },
+     "what": {
+      "tr": "2. röle çıkışı, lambanın fazı buradan gider.",
+      "en": "Relay output 2; the live of the lamp leaves here."
+     },
+     "tip": {
+      "tr": "En çok 2 A: priz, ısıtıcı veya motor bağlamayın.",
+      "en": "2 A at most: no sockets, heaters or motors."
+     }
+    },
+    "·": {
+     "role": "unused",
+     "what": {
+      "tr": "Yazısı olmayan boş klemens. Tel bağlamayın.",
+      "en": "Unused terminal without a print. Connect no wire."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button-left",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Sol buton. Kendi kanalını açıp kapatır; 5 saniye basılı tutunca eşleştirme başlar.",
+      "en": "Left button. It switches its channel; holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "button-right",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 1
+     },
+     "purpose": {
+      "tr": "Sağ buton. Kendi kanalını açıp kapatır; 5 saniye basılı tutunca eşleştirme başlar.",
+      "en": "Right button. It switches its channel; holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "reset",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "bottom",
+     "purpose": {
+      "tr": "Reset butonu, alt kenarda. Yanında oda sıcaklığını ölçen sensör bulunur. Fabrika ayarı buradan değil, uygulamadan cihaz silinerek yapılır.",
+      "en": "Reset button at the lower edge. The sensor for the room temperature sits beside it. Factory settings come back by deleting the device in the app, not from here."
+     },
+     "tips": [
+      {
+       "tr": "Alt kenardaki açıklığı kapatmayın; sıcaklık yanlış ölçülür.",
+       "en": "Do not cover the opening at the lower edge, or the temperature comes out wrong."
+      }
+     ]
+    },
+    {
+     "id": "terminals",
+     "label": "",
+     "is": "other",
+     "socket": "terminals",
+     "face": "back",
+     "at": {
+      "x": 43.35,
+      "y": 25.7
+     },
+     "placed": true,
+     "row": "terminals",
+     "pitch": 8.3,
+     "rows": [
+      [
+       "·",
+       "L2",
+       "L1",
+       "L",
+       "N"
+      ]
+     ],
+     "purpose": {
+      "tr": "Panelin terminalleri: besleme (L, N) ve iki rölenin çıkışları (L1, L2). Duvardaki kutunun içinde kalır.",
+      "en": "Terminals of the panel: supply (L, N) and the outputs of its two relays (L1, L2). They lie in the wall box."
+     },
+     "level": {
+      "tr": "100–240 V AC, 4 A",
+      "en": "100–240 V AC, 4 A"
+     },
+     "sources": [
+      {
+       "of": "nsp",
+       "where": "p. 9"
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz, en çok 4 A; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz, 4 A at most; neutral needed"
+    },
+    "output": {
+     "tr": "2 röle, potansiyelsiz değil: kanal başına 2 A, toplam 4 A. LED yük: 220 V ile kanal başına 300 W, 110 V ile 150 W. Motor değeri yok",
+     "en": "2 relays, not potential-free: 2 A per channel, 4 A in total. LED load: 300 W per channel at 220 V, 150 W at 110 V. No value for motors"
+    }
+   },
+   "about": {
+    "tr": "Duvar anahtarı yerine takılan dokunmatik paneldir. Arkasındaki iki röle iki aydınlatma devresini açıp kapatır, altındaki iki buton normal duvar anahtarı gibi çalışır. Ekrandan diğer akıllı cihazlar ve termostat yönetilir; oda sıcaklığını kendisi ölçer. OTCenter onu yalnız Tasmota veya ESPHome ile okur.",
+    "en": "A touch panel that takes the place of a wall switch. Two relays behind it switch two lighting circuits, and the two buttons below the screen work like a normal wall switch. The display runs other smart devices and a thermostat; it measures the room temperature itself. OTCenter reads it only with Tasmota or ESPHome."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Kartı şebekeden yalıtılmış saymayın. Kutu açıkken seri dönüştürücü, sensör veya bilgisayarı yalnız şebeke tamamen ayrılmışken bağlayın.",
+     "en": "Do not take the board as isolated from mains. Connect a serial adapter, a sensor or a computer to the open board only while mains is fully disconnected."
+    },
+    {
+     "tr": "Fabrika ayarına dönmek için cihazı eWeLink uygulamasından silin; bu yazılımda ayrı bir sıfırlama butonu yoktur. Tasmota veya ESPHome yüklüyse buton anlamları değişir.",
+     "en": "To set it back to factory state delete it in the eWeLink app. With Tasmota or ESPHome installed the button and the lamps mean something else."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Ekranda Bluetooth eşleştirme yazıyor",
+      "en": "Screen shows Bluetooth pairing"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu; 3 dakika içinde eşleşmezse çıkar.",
+      "en": "Pairing mode; it ends after 3 minutes without success."
+     },
+     "remedy": {
+      "tr": "Uygulamada Bluetooth ile ekleyin. Panelin bağlanacağı ağ 2,4 GHz olmalı.",
+      "en": "Add it in the app by Bluetooth. The network for the panel must be 2.4 GHz."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Oda sıcaklığı ayardan 1 °C farklı",
+      "en": "Room temperature is 1 °C beside the set value"
+     },
+     "meaning": {
+      "tr": "Olağan durum: termostat oda sıcaklığını ayar değerinin ±1 °C çevresinde tutar.",
+      "en": "Normal: the thermostat keeps the room within ±1 °C of the set value."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Ekran karanlık kalıyor",
+      "en": "Screen stays dark"
+     },
+     "meaning": {
+      "tr": "Ekran uykuda veya besleme yok. Kılavuz lamba anlatmıyor.",
+      "en": "The screen sleeps or there is no supply. The manual describes no lamps."
+     },
+     "remedy": {
+      "tr": "Ekrana dokunun, sigortaya bakın; L ve N arasını yetkili elektrikçi ölçsün.",
+      "en": "Touch the screen, look at the breaker; have an electrician measure between L and N."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-02d"
+   ],
+   "sources": [
+    {
+     "of": "z02d",
+     "where": "p. 2–3 (specification, button), p. 6–7 (mounting, battery)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer; çift basış °C ile °F arasında değiştirir. Arkadaki tabanın altındadır.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing; two presses change between °C and °F. It sits under the base at the back."
+     },
+     "covered": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2450 pil yuvası. Arkadaki taban çekilir, kapağın vidası sökülür.",
+      "en": "Holder for the CR2450 cell. Pull off the base at the back and loosen the screw of the cover."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2450, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2450, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2450",
+     "en": "1 x CR2450"
+    },
+    "input": {
+     "tr": "Sıcaklık ±0,2 °C, nem ±%2",
+     "en": "Temperature ±0.2 °C, humidity ±2 %"
+    },
+    "temperature": {
+     "tr": "-9,9 ile 60 °C, nem %5–95; yalnız iç mekan",
+     "en": "-9.9 to 60 °C, 5–95 % humidity; indoors only"
+    }
+   },
+   "about": {
+    "tr": "Ekranlı, pilli Zigbee sıcaklık ve nem sensörüdür. Değeri ekranında gösterir ve ağ geçidine gönderir. Masaya konur, mıknatısla veya yapışkanla takılır. Pil harcamamak için sürekli değil, ara ara ölçüm yollar.",
+    "en": "A Zigbee sensor for temperature and humidity with a display and a battery. It shows the values and sends them to the gateway. It stands on a table or sits on a magnet or adhesive base. To save the battery it reports now and then, not all the time."
+   },
+   "tips": [
+    {
+     "tr": "Isıtıcının, güneşin ve nemli buharın yanına koymayın; ölçüm yanıltıcı olur.",
+     "en": "Keep it away from heaters, sun and steam, or the values mislead."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Sinyal simgesi yavaş yanıp sönüyor",
+      "en": "Signal icon, flashes slowly"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu, 180 saniye sürer.",
+      "en": "Pairing mode, lasts 180 seconds."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Sinyal simgesi sürekli yanıyor",
+      "en": "Signal icon, steady"
+     },
+     "meaning": {
+      "tr": "Ağa bağlı.",
+      "en": "In the network."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Sinyal simgesi sönük",
+      "en": "Signal icon, off"
+     },
+     "meaning": {
+      "tr": "Eşleşme başarısız.",
+      "en": "Pairing failed."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-02p"
+   ],
+   "sources": [
+    {
+     "of": "z02p",
+     "where": "p. 2–3 (lamp, button, specification), p. 5 (mounting, battery)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2477 pil yuvası. İnce bir iğneyle mandala basılır, alt kapak bozuk parayla döndürülerek açılır.",
+      "en": "Holder for the CR2477 cell. Press the catch with a thin pin and turn the bottom cover with a coin."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2477, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2477, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2477",
+     "en": "1 x CR2477"
+    },
+    "temperature": {
+     "tr": "-10 ile 60 °C, nem %5–95; yalnız iç mekan",
+     "en": "-10 to 60 °C, 5–95 % humidity; indoors only"
+    }
+   },
+   "about": {
+    "tr": "Ekransız, pilli Zigbee sıcaklık ve nem sensörüdür. Metal plakaya mıknatısla tutunur. Üretici pil ömrünü 4 yıl olarak verir. Değerleri sürekli değil, ara ara gönderir.",
+    "en": "A Zigbee sensor for temperature and humidity with a battery and no display. A magnet holds it on its metal plate. The maker gives 4 years of battery life. It reports now and then, not all the time."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, 180 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 180 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 3 s yanıp sönük kalıyor",
+      "en": "LED, on for 3 s, then off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarılı.",
+      "en": "Pairing worked."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yavaş yanıp sönmeyi bırakıp sönük kalıyor",
+      "en": "LED, stops flashing slowly and stays off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarısız veya süre doldu.",
+      "en": "Pairing failed or the time ran out."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca bir kez yanıyor",
+      "en": "LED, one quick flash on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Hiçbir ağa eklenmemiş.",
+      "en": "Not added to any network."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden eşleştirin.",
+      "en": "Hold the button for 5 seconds and pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca iki kez yanıyor",
+      "en": "LED, two quick flashes on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağa bağlı ve menzil içinde.",
+      "en": "In the network and within range."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 30 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 30 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Haberleşme sorunu.",
+      "en": "Communication trouble."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinin çalıştığını kontrol edin, sensörü yaklaştırın, araya yönlendirici koyun.",
+      "en": "Check that the gateway runs, move the sensor closer or add a router in between."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Zigbee üzerinden pil zayıf bildirimi",
+      "en": "Battery low, reported over Zigbee"
+     },
+     "meaning": {
+      "tr": "Pil bitmek üzere.",
+      "en": "The battery is nearly empty."
+     },
+     "remedy": {
+      "tr": "Aynı tip yeni pil takın, artı ve eksi yönüne dikkat edin.",
+      "en": "Fit a new cell of the same type and mind plus and minus."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-02ld"
+   ],
+   "sources": [
+    {
+     "of": "z02ld",
+     "where": "p. 2–4 (parts, specification, protection), p. 7–8 (mounting, battery, reset)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer ve fabrika ayarına döner; çift basış °C ile °F arasında değiştirir.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing and sets it back to factory state; two presses change between °C and °F."
+     },
+     "covered": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2477 pil yuvası. Pil kapağı bozuk parayla döndürülerek açılır.",
+      "en": "Holder for the CR2477 cell. Turn the battery cover with a coin to open it."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    },
+    {
+     "id": "probe",
+     "label": "",
+     "is": "other",
+     "socket": "board",
+     "face": "bottom",
+     "purpose": {
+      "tr": "Sabit kablolu sıcaklık probu. Sıvının, buzdolabının veya havuzun sıcaklığını ölçer.",
+      "en": "Temperature probe on a fixed cable. It measures liquids, a fridge or a pool."
+     },
+     "level": {
+      "tr": "Prob -40 ile 115 °C, kablo 1,5 m, hata ±0,5 °C",
+      "en": "Probe -40 to 115 °C, cable 1.5 m, error ±0.5 °C"
+     },
+     "tips": [
+      {
+       "tr": "Prob sökülmez ve değiştirilmez; kabloyu keserseniz cihaz ölçmez.",
+       "en": "The probe cannot be unplugged; the device stops measuring if the cable is cut."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2477, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2477, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2477",
+     "en": "1 x CR2477"
+    },
+    "input": {
+     "tr": "Prob -40 ile 115 °C, hata ±0,5 °C; nem ölçmez",
+     "en": "Probe -40 to 115 °C, error ±0.5 °C; no humidity"
+    },
+    "temperature": {
+     "tr": "Gövde -10 ile 60 °C",
+     "en": "Body -10 to 60 °C"
+    },
+    "protection": {
+     "tr": "IP65: sıçrayan suya dayanır, suya batırılmaz",
+     "en": "IP65: stands splashing water, must not be submerged"
+    }
+   },
+   "about": {
+    "tr": "Kablolu problu, ekranlı ve pilli Zigbee termometredir. Prob soğutucuya veya suya konur, gövde dışarıda kalır. Gövde IP65 korumalıdır ama suya batırılamaz ve basınçlı suyla yıkanamaz. Nem ölçmez.",
+    "en": "A Zigbee thermometer with a display, a battery and a probe on a cable. The probe goes into a fridge or water while the body stays outside. The body is IP65 but must not be submerged or hit by a pressure washer. It does not measure humidity."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "Sinyal simgesi yavaş yanıp sönüyor",
+      "en": "Signal icon, flashes slowly"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu, 180 saniye sürer.",
+      "en": "Pairing mode, lasts 180 seconds."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Sinyal simgesi sürekli yanıyor",
+      "en": "Signal icon, steady"
+     },
+     "meaning": {
+      "tr": "Ağa bağlı.",
+      "en": "In the network."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Sinyal simgesi sönük",
+      "en": "Signal icon, off"
+     },
+     "meaning": {
+      "tr": "Eşleşme başarısız.",
+      "en": "Pairing failed."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-03p"
+   ],
+   "sources": [
+    {
+     "of": "z03p",
+     "where": "p. 2–3 (parts, lamp, specification), p. 6–7 (mounting, detection zone)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing."
+     },
+     "placed": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2477 pil yuvası. Sensör ayağından döndürülüp ayrılır, kapak bozuk parayla açılır.",
+      "en": "Holder for the CR2477 cell. Turn the sensor off its base and open the cover with a coin."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2477, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2477, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2477",
+     "en": "1 x CR2477"
+    },
+    "input": {
+     "tr": "Kızılötesi hareket algılama: 110°, yaklaşık 6 m; ayrıca ortam ışığı",
+     "en": "Infrared motion: 110°, about 6 m; also ambient light"
+    },
+    "temperature": {
+     "tr": "-10 ile 60 °C, yalnız iç mekan",
+     "en": "-10 to 60 °C, indoors only"
+    }
+   },
+   "about": {
+    "tr": "Pilli Zigbee hareket sensörüdür. İnsan vücudunun ısısını kızılötesiyle algılar, 110 derece içinde yaklaşık 6 metre görür. Işığı açmak veya uyarı göndermek için kullanılır. Hareketsiz duran kişiyi algılamaz.",
+    "en": "A Zigbee motion sensor with a battery. It sees the heat of a body by infrared, about 6 metres within 110 degrees. It is used to switch a light on or to send a message. It does not see somebody who keeps still."
+   },
+   "tips": [
+    {
+     "tr": "Isıtıcıya, klimaya ve güneşli pencereye doğrultmayın, yanlış algılar. En çok 2 m yüksekliğe takın.",
+     "en": "Do not point it at heaters, air conditioners or sunny windows, they trigger it. Mount it 2 m high at most."
+    },
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, 180 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 180 s"
+     },
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 3 s yanıp sönük kalıyor",
+      "en": "LED, on for 3 s, then off"
+     },
+     "meaning": {
+      "tr": "Eşleşme başarılı.",
+      "en": "Pairing worked."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yavaş yanıp sönmeyi bırakıp sönük kalıyor",
+      "en": "LED, stops flashing slowly and stays off"
+     },
+     "meaning": {
+      "tr": "Eşleşme başarısız veya süre doldu.",
+      "en": "Pairing failed or the time ran out."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca bir kez yanıyor",
+      "en": "LED, one quick flash on a short press"
+     },
+     "meaning": {
+      "tr": "Hiçbir ağa eklenmemiş.",
+      "en": "Not added to any network."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden eşleştirin.",
+      "en": "Hold the button for 5 seconds and pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca iki kez yanıyor",
+      "en": "LED, two quick flashes on a short press"
+     },
+     "meaning": {
+      "tr": "Ağa bağlı ve menzil içinde.",
+      "en": "In the network and within range."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 30 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 30 s"
+     },
+     "meaning": {
+      "tr": "Haberleşme sorunu.",
+      "en": "Communication trouble."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinin çalıştığını kontrol edin, sensörü yaklaştırın, araya yönlendirici koyun.",
+      "en": "Check that the gateway runs, move the sensor closer or add a router in between."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-04p"
+   ],
+   "sources": [
+    {
+     "of": "z04p",
+     "where": "p. 2–3 (parts, lamp, specification), p. 6 (mounting)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "top",
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing."
+     }
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "bottom",
+     "purpose": {
+      "tr": "CR2477 pil yuvası. Pil kapağı vericinin alt ucundadır.",
+      "en": "Holder for the CR2477 cell. The battery cover is the lower end of the transmitter."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    },
+    {
+     "id": "magnet",
+     "label": "",
+     "is": "other",
+     "socket": "board",
+     "face": "front",
+     "at": {
+      "x": 41.5,
+      "y": 26
+     },
+     "purpose": {
+      "tr": "Mıknatıs, kapının hareketli tarafına takılır. Vericiyle işaret çizgileri karşı karşıya gelir.",
+      "en": "Magnet for the moving part of the door. Its mark must face the one on the transmitter."
+     },
+     "level": {
+      "tr": "Kapalıyken aralık en çok 20 mm",
+      "en": "Gap of 20 mm at most when closed"
+     },
+     "tips": [
+      {
+       "tr": "Çelik kapıda aralık daha kısa olabilir; önce bantla deneyin, sonra yapıştırın.",
+       "en": "On a steel door the gap may be shorter; try it with tape before you stick it on."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2477, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2477, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2477",
+     "en": "1 x CR2477"
+    },
+    "input": {
+     "tr": "Mıknatıslı kontak, aralık en çok 20 mm; kurcalama uyarısı",
+     "en": "Magnetic contact, gap of 20 mm at most; tamper alarm"
+    },
+    "temperature": {
+     "tr": "-10 ile 60 °C, yalnız iç mekan",
+     "en": "-10 to 60 °C, indoors only"
+    }
+   },
+   "about": {
+    "tr": "Pilli Zigbee kapı ve pencere sensörüdür. Verici ve mıknatıs yan yana gelince kapalı, ayrılınca açık bilgisini gönderir. Söküldüğünde kurcalama uyarısı verir. Pano kapağı veya oda kapısı izlemek için kullanılır.",
+    "en": "A Zigbee door and window sensor with a battery. When transmitter and magnet meet it reports closed, when they part, open. It raises a tamper alarm when it is taken off. It is used to watch a cabinet or room door."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, 180 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 180 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 3 s yanıp sönük kalıyor",
+      "en": "LED, on for 3 s, then off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarılı.",
+      "en": "Pairing worked."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yavaş yanıp sönmeyi bırakıp sönük kalıyor",
+      "en": "LED, stops flashing slowly and stays off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarısız veya süre doldu.",
+      "en": "Pairing failed or the time ran out."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca bir kez yanıyor",
+      "en": "LED, one quick flash on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Hiçbir ağa eklenmemiş.",
+      "en": "Not added to any network."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden eşleştirin.",
+      "en": "Hold the button for 5 seconds and pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca iki kez yanıyor",
+      "en": "LED, two quick flashes on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağa bağlı ve menzil içinde.",
+      "en": "In the network and within range."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 30 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 30 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Haberleşme sorunu.",
+      "en": "Communication trouble."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinin çalıştığını kontrol edin, sensörü yaklaştırın, araya yönlendirici koyun.",
+      "en": "Check that the gateway runs, move the sensor closer or add a router in between."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Zigbee üzerinden pil zayıf bildirimi",
+      "en": "Battery low, reported over Zigbee"
+     },
+     "meaning": {
+      "tr": "Pil bitmek üzere.",
+      "en": "The battery is nearly empty."
+     },
+     "remedy": {
+      "tr": "Aynı tip yeni pil takın, artı ve eksi yönüne dikkat edin.",
+      "en": "Fit a new cell of the same type and mind plus and minus."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-sensor.snzb-05p"
+   ],
+   "sources": [
+    {
+     "of": "z05p",
+     "where": "p. 2–3 (lamp, parts, specification), p. 6 (cable, cautions, battery)"
+    }
+   ],
+   "connections": [
+    {
+     "id": "probe",
+     "label": "",
+     "is": "other",
+     "socket": "board",
+     "face": "front",
+     "at": {
+      "x": 24,
+      "y": 24
+     },
+     "placed": true,
+     "purpose": {
+      "tr": "İki altın kaplama prob ayağı, zemine bakar. Su iki ayağı birleştirince kaçak bildirilir.",
+      "en": "Two gold-plated probe feet that face the floor. When water joins them, a leak is reported."
+     },
+     "tips": [
+      {
+       "tr": "Su çekildikten sonra probları ve kabloyu iyice kurulayın, yoksa uyarı kalkmaz.",
+       "en": "Dry the probes and the cable well afterwards, or the alarm stays."
+      }
+     ]
+    },
+    {
+     "id": "cable",
+     "label": "",
+     "is": "other",
+     "socket": "board",
+     "face": "front",
+     "at": {
+      "x": 24,
+      "y": 32
+     },
+     "optional": true,
+     "purpose": {
+      "tr": "Ek su algılama kablosu, ayrı satılır. Parçası iki prob ayağının üstüne takılır, kabloların birkaçı uç uca eklenebilir.",
+      "en": "Extra water detection cable, sold separately. Its module goes over the two probe feet, and several cables can be joined."
+     },
+     "tips": [
+      {
+       "tr": "Çok nemli yerde kablo su olmadan da uyarı verebilir.",
+       "en": "In very humid places the cable can report a leak without water."
+      }
+     ]
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "back",
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye basılı tutunca eşleştirme moduna girer.",
+      "en": "Pairing button. Holding it for 5 seconds starts pairing."
+     },
+     "covered": true
+    },
+    {
+     "id": "battery",
+     "label": "",
+     "is": "other",
+     "socket": "battery",
+     "face": "back",
+     "purpose": {
+      "tr": "CR2477 pil yuvası. Alt kapak döndürülerek açılır, pil kapağı kaldırılır.",
+      "en": "Holder for the CR2477 cell. Turn the bottom cover off and lift the battery cover."
+     },
+     "level": {
+      "tr": "3 V DC",
+      "en": "3 V DC"
+     },
+     "tips": [
+      {
+       "tr": "Yalnız aynı tip pili takın, artı ve eksi yönüne dikkat edin. Pili çocuklardan uzak tutun: yutulması hayati tehlikedir.",
+       "en": "Fit only the same type and mind plus and minus. Keep the cell away from children: swallowing it can kill."
+      }
+     ],
+     "covered": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "Pil, 1 x CR2477, 3 V DC; dış besleme yok",
+     "en": "Battery, 1 x CR2477, 3 V DC; no external supply"
+    },
+    "battery": {
+     "tr": "1 x CR2477",
+     "en": "1 x CR2477"
+    },
+    "input": {
+     "tr": "İki problu su algılama, ek kabloyla uzatılabilir",
+     "en": "Water detection by two probes, can be extended with a cable"
+    },
+    "temperature": {
+     "tr": "-10 ile 60 °C, nem %0–100; yalnız iç mekan",
+     "en": "-10 to 60 °C, 0–100 % humidity; indoors only"
+    },
+    "protection": {
+     "tr": "IP67",
+     "en": "IP67"
+    }
+   },
+   "about": {
+    "tr": "Pilli Zigbee su kaçağı sensörüdür. Yere konur; su altındaki iki probu birleştirince uyarı gönderir. Üretici pil ömrünü günde 50 tetiklemeyle 5 yıl verir. Klima altı, kazan dairesi ve pano altı için uygundur.",
+    "en": "A Zigbee water leak sensor with a battery. It lies on the floor and sends an alarm when water joins the two probes underneath. The maker gives 5 years of battery life at 50 alarms a day. It suits places under air conditioners, boilers and cabinets."
+   },
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, 180 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 180 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 3 s yanıp sönük kalıyor",
+      "en": "LED, on for 3 s, then off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarılı.",
+      "en": "Pairing worked."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yavaş yanıp sönmeyi bırakıp sönük kalıyor",
+      "en": "LED, stops flashing slowly and stays off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleşme başarısız veya süre doldu.",
+      "en": "Pairing failed or the time ran out."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden deneyin, ağ geçidine yaklaştırın.",
+      "en": "Hold the button for 5 seconds, try again and move closer to the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca bir kez yanıyor",
+      "en": "LED, one quick flash on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Hiçbir ağa eklenmemiş.",
+      "en": "Not added to any network."
+     },
+     "remedy": {
+      "tr": "Butonu 5 saniye basılı tutup yeniden eşleştirin.",
+      "en": "Hold the button for 5 seconds and pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, kısa basınca iki kez yanıyor",
+      "en": "LED, two quick flashes on a short press"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağa bağlı ve menzil içinde.",
+      "en": "In the network and within range."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, 30 s boyunca yavaş yanıp sönüyor",
+      "en": "LED, flashes slowly for 30 s"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Haberleşme sorunu.",
+      "en": "Communication trouble."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinin çalıştığını kontrol edin, sensörü yaklaştırın, araya yönlendirici koyun.",
+      "en": "Check that the gateway runs, move the sensor closer or add a router in between."
+     }
+    }
+   ],
+   "tips": [
+    {
+     "tr": "Metal pano ve metal yüzey sinyali keser. Uzak sensör için araya şebekeden beslenen bir Zigbee cihazı (yönlendirici) koyun.",
+     "en": "A metal cabinet or surface blocks the signal. For a sensor far away put a mains-powered Zigbee device (router) in between."
+    },
+    {
+     "tr": "Ev tipi üründür: yangın, hırsızlık veya su baskınına karşı tek koruma olarak ve makine güvenliği için kullanmayın.",
+     "en": "This is a consumer product: do not make it the only protection against fire, burglary or flooding, and never use it for machine safety."
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-relay.zbminir2"
+   ],
+   "sources": [
+    {
+     "of": "zbr2",
+     "where": "p. 2–3 (lamp, button, specification), p. 4–6 (wiring), p. 8 (reset)"
+    }
+   ],
+   "terms": {
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. İki uç vardır: biri şebekeden, diğeri yükün nötrü için. Besleme için şarttır.",
+      "en": "Neutral. There are two: one from mains, one for the neutral of the load. Needed for the supply."
+     }
+    },
+    "L In": {
+     "role": "supply_in",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir.",
+      "en": "Live input from the breaker."
+     }
+    },
+    "L Out": {
+     "role": "output",
+     "level": {
+      "tr": "100–240 V AC, 10 A",
+      "en": "100–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "Röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının bir ucu. Anahtar S1 ile S2 arasına bağlanır. Anahtar fazdan besleniyorsa S1 boş kalır; iki uç da boş bırakılabilir.",
+      "en": "One side of the wall switch. The switch goes between S1 and S2. If the switch is fed from live, S1 stays empty; both may also stay empty."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "Duvar anahtarının diğer ucu. Üreticinin şeması iki yolu da gösterir: S1 ile S2 arası veya faz (L In) ile S2 arası.",
+      "en": "The other side of the wall switch. The drawing of the maker shows both ways: between S1 and S2, or between live (L In) and S2."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Aç kapa ve eşleştirme butonu. Tek basış röleyi açıp kapatır; 5 saniye fabrika ayarına döndürür ve eşleştirme moduna alır; art arda 3 basış anahtar tipini (kalıcı veya yaylı) değiştirir.",
+      "en": "Button for on/off and pairing. One press switches the relay; 5 seconds set it back to factory state and start pairing; 3 quick presses change the type of the wall switch (rocker or push button)."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "100–240 V AC, 50/60 Hz; nötr gerekir",
+     "en": "100–240 V AC, 50/60 Hz; neutral needed"
+    },
+    "power": {
+     "tr": "Yük en çok 2400 W (240 V AC)",
+     "en": "Load of 2400 W at most (240 V AC)"
+    },
+    "output": {
+     "tr": "1 röle, potansiyelsiz değil: en çok 10 A, yalnız dirençli yük; motor değeri yok",
+     "en": "1 relay, not potential-free: 10 A at most, resistive load only; no value for motors"
+    },
+    "fuse": {
+     "tr": "10 A otomatik sigorta veya RCBO",
+     "en": "10 A breaker or RCBO"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan tek röleli Zigbee modülüdür. Duvar anahtarı S1 ve S2 arasına bağlanır. Şebekeden beslendiği için Zigbee ağında yönlendirici olur ve uzaktaki pilli sensörlerin sinyalini taşır. Fabrika ayarında kalıcı anahtar seçilidir.",
+    "en": "A Zigbee module with one relay for a wall box. The wall switch goes between S1 and S2. As it runs on mains it is a router in the Zigbee network and carries the signal of battery sensors further away. As delivered it expects a rocker switch."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Önüne 10 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 10 A must sit before it."
+    },
+    {
+     "tr": "Verilen akım yalnız dirençli yük içindir (ısıtıcı, akkor lamba). Motor, pompa ve büyük LED sürücü gibi yükleri uygun bir kontaktörle açıp kapatın.",
+     "en": "The stated current is for resistive loads only (heater, incandescent lamp). Switch motors, pumps and large LED drivers with a suitable contactor."
+    },
+    {
+     "tr": "Yaylı buton bağladıysanız anahtar tipini değiştirin; cihaz kalıcı anahtar ayarıyla gelir. Duvar anahtarına 10 hızlı basış, anahtar tipi dışındaki ayarları fabrika ayarına döndürür.",
+     "en": "If you fitted a push button, change the switch type; the device comes set for a rocker switch. 10 quick presses on the wall switch set everything except the switch type back to factory state."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, sürekli yeşil",
+      "en": "LED, green, steady"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ geçidine bağlı, normal durum.",
+      "en": "Connected to the gateway, normal state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yeşil, yavaş yanıp sönüyor",
+      "en": "LED, green, flashes slowly"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleştirme modu.",
+      "en": "Pairing mode."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, yeşil, hızlı yanıp sönüyor",
+      "en": "LED, green, flashes fast"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ geçidiyle bağlantı bozuk.",
+      "en": "The link to the gateway is disturbed."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinin çalıştığını ve uzaklığı kontrol edin.",
+      "en": "Check that the gateway runs and how far away it is."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, üç kez kısa yanıyor",
+      "en": "LED, three quick flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Anahtar tipi değiştirildi.",
+      "en": "The type of the wall switch was changed."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zigbee-relay.mini-zb2gs"
+   ],
+   "sources": [
+    {
+     "of": "zb2",
+     "where": "p. 2–3 (lamp, button, specification), p. 4–6 (wiring), p. 9 (reset)"
+    }
+   ],
+   "terms": {
+    "L": {
+     "role": "supply_in",
+     "level": {
+      "tr": "110–240 V AC, 16 A",
+      "en": "110–240 V AC, 16 A"
+     },
+     "what": {
+      "tr": "Faz girişi, sigortadan gelir. Aynı adlı iki uç vardır; üreticinin şemasında ikisi de aynı faza bağlanır.",
+      "en": "Live input from the breaker. There are two terminals of this name; the drawing of the maker wires both to the same live."
+     },
+     "tip": {
+      "tr": "İki uca farklı faz bağlamayın: cihaz yalnız tek fazda kullanılır.",
+      "en": "Never connect two different phases: the device is for a single phase only."
+     }
+    },
+    "N": {
+     "role": "zero",
+     "what": {
+      "tr": "Nötr. Cihazın kendi beslemesi için şarttır; nötr yoksa çalışmaz.",
+      "en": "Neutral. The device needs it for its own supply and does not work without it."
+     }
+    },
+    "L1": {
+     "role": "output",
+     "level": {
+      "tr": "110–240 V AC, 10 A",
+      "en": "110–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "1. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 1; the live of the load leaves here."
+     },
+     "tip": {
+      "tr": "Potansiyelsiz değildir: röle kapanınca şebeke gerilimi verir. Kuru kontak isteyen kapı, kombi veya PLC girişine bağlamayın.",
+      "en": "Not potential-free: it gives mains when the relay closes. Do not wire it to a door, boiler or PLC input that expects a dry contact."
+     }
+    },
+    "L2": {
+     "role": "output",
+     "level": {
+      "tr": "110–240 V AC, 10 A",
+      "en": "110–240 V AC, 10 A"
+     },
+     "what": {
+      "tr": "2. röle çıkışı, yükün fazı buradan gider.",
+      "en": "Relay output 2; the live of the load leaves here."
+     }
+    },
+    "S1": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "1. duvar anahtarı veya butonunun girişi. Anahtar, cihazı besleyen faz (L) ile bu uç arasına bağlanır.",
+      "en": "Input for wall switch or button 1. The switch goes between this terminal and the live (L) that feeds the device."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    },
+    "S2": {
+     "role": "input",
+     "level": {
+      "tr": "Şebeke gerilimli sayın",
+      "en": "Treat it as live"
+     },
+     "what": {
+      "tr": "2. duvar anahtarı veya butonunun girişi. Anahtar, cihazı besleyen faz (L) ile bu uç arasına bağlanır.",
+      "en": "Input for wall switch or button 2. The switch goes between this terminal and the live (L) that feeds the device."
+     },
+     "tip": {
+      "tr": "Bu uca nötr veya toprak bağlamayın; üretici bunu yasaklar.",
+      "en": "Never connect neutral or earth here; the maker forbids it."
+     }
+    }
+   },
+   "connections": [
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Eşleştirme butonu. 5 saniye eşleştirme, 10 saniye fabrika ayarı; art arda 3 basış anahtar tipini değiştirir.",
+      "en": "Pairing button. 5 seconds start pairing, 10 seconds reset it; 3 quick presses change the type of the wall switch."
+     },
+     "placed": true
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "110–240 V AC, 50/60 Hz, tek faz; nötr gerekir",
+     "en": "110–240 V AC, 50/60 Hz, single phase; neutral needed"
+    },
+    "output": {
+     "tr": "2 röle, potansiyelsiz değil: kanal başına 10 A, toplam 16 A, yalnız dirençli yük; motor değeri yok",
+     "en": "2 relays, not potential-free: 10 A per channel, 16 A in total, resistive load only; no value for motors"
+    },
+    "fuse": {
+     "tr": "16 A otomatik sigorta veya RCBO",
+     "en": "16 A breaker or RCBO"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Buata sığan iki röleli Zigbee modülüdür. İki ışığı ayrı ayrı açıp kapatır; iki duvar anahtarı S1 ve S2 uçlarına bağlanır. Şebekeden beslendiği için Zigbee ağında yönlendirici olur. İki yükün toplamı 16 A değerini geçemez.",
+    "en": "A Zigbee module with two relays for a wall box. It switches two lights one by one; the two wall switches go to S1 and S2. As it runs on mains it is a router in the Zigbee network. Both loads together must stay within 16 A."
+   },
+   "tips": [
+    {
+     "tr": "Şebeke gerilimiyle çalışır: bağlantıyı yalnız yetkili elektrikçi yapar. Sigortayı kapatın, klemenslerde gerilim olmadığını ölçün, ancak ondan sonra kabloya dokunun.",
+     "en": "Works on mains voltage: only a qualified electrician may connect it. Switch the breaker off and measure that there is no voltage on the terminals before you touch a wire."
+    },
+    {
+     "tr": "Önüne 16 A otomatik sigorta (MCB) veya kaçak akım korumalı sigorta (RCBO) konması şarttır.",
+     "en": "A breaker (MCB) or a breaker with residual current protection (RCBO) of 16 A must sit before it."
+    },
+    {
+     "tr": "Verilen akım yalnız dirençli yük içindir (ısıtıcı, akkor lamba). Motor, pompa ve büyük LED sürücü gibi yükleri uygun bir kontaktörle açıp kapatın.",
+     "en": "The stated current is for resistive loads only (heater, incandescent lamp). Switch motors, pumps and large LED drivers with a suitable contactor."
+    },
+    {
+     "tr": "Üretici 14–16 AWG bakır iletken önerir.",
+     "en": "The maker recommends copper conductor of 14–16 AWG."
+    },
+    {
+     "tr": "Cihaz kalıcı anahtar ayarıyla gelir. Yaylı buton bağladıysanız cihazın butonuna art arda 3 kez basıp tipi değiştirin.",
+     "en": "The device comes set for a rocker switch. If you fitted a push button, press the button of the device 3 times to change the type."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, sönük",
+      "en": "LED, off"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ geçidine bağlı, normal durum. Arıza değildir.",
+      "en": "Connected to the gateway, normal state. No fault."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, mavi, yavaş yanıp sönüyor",
+      "en": "LED, blue, flashes slowly"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Eşleştirme modu, 3 dakika sürer.",
+      "en": "Pairing mode, lasts 3 minutes."
+     },
+     "remedy": {
+      "tr": "Ağ geçidinde yeni cihaz eklemeyi açın.",
+      "en": "Allow new devices to join on the gateway."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, mavi, hızlı yanıp sönüyor",
+      "en": "LED, blue, flashes fast"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ geçidiyle bağlantı bozuk veya eşleşme başarısız.",
+      "en": "The link to the gateway is disturbed or pairing failed."
+     },
+     "remedy": {
+      "tr": "Ağ geçidini ve uzaklığı kontrol edin, yeniden eşleştirin.",
+      "en": "Check gateway and distance and pair it again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, beş kez kısa yanıyor",
+      "en": "LED, five quick flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Fabrika ayarına dönüyor.",
+      "en": "It is going back to factory state."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, üç kez kısa yanıyor",
+      "en": "LED, three quick flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Anahtar tipi değiştirildi.",
+      "en": "The type of the wall switch was changed."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zbdongle.zbdongle-p"
+   ],
+   "sources": [
+    {
+     "of": "dp",
+     "where": "hardware specification table"
+    },
+    {
+     "of": "zst",
+     "where": "SONOFF Zigbee 3.0 USB Dongle Plus"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş, en çok 100 mA",
+      "en": "5 V DC input, 100 mA at most"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Çubuğu doğrudan bilgisayara değil, en az yarım metre uzatma kablosuyla takın ve USB 2.0 portunu seçin. USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+       "en": "Do not plug the stick straight into the computer; use an extension cable of half a metre or more and a USB 2.0 port. Near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "right",
+     "purpose": {
+      "tr": "Zigbee anteni (2,4 GHz).",
+      "en": "Zigbee antenna (2.4 GHz)."
+     },
+     "tips": [
+      {
+       "tr": "Antensiz çalıştırmayın. Anteni dik tutun ve metalden uzaklaştırın.",
+       "en": "Do not run it without the antenna. Keep it upright and away from metal."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB portundan",
+     "en": "5 V DC, from the USB port"
+    },
+    "current": {
+     "tr": "En çok 100 mA",
+     "en": "100 mA at most"
+    },
+    "power": {
+     "tr": "Beklemede 40 mW",
+     "en": "40 mW in standby"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Bilgisayarı Zigbee ağının merkezi yapan USB çubuktur. İçinde CC2652P radyo ve CP2102N USB seri çevirici vardır. Zigbee2MQTT ayarında tipi zstack seçilir. E modeliyle dıştan karışır; seçmeden önce etikete bakın.",
+    "en": "A USB stick that makes a computer the centre of a Zigbee network. Inside are a CC2652P radio and a CP2102N USB serial converter. Its type in Zigbee2MQTT is zstack. It is easily mixed up with the E model, so read the label before you choose."
+   },
+   "tips": [
+    {
+     "tr": "Bağlanınca bilgisayarda seri port olarak görünür; sürücü CP2102N içindir. Zigbee2MQTT ayarında adı değişmeyen by-id yolunu kullanın.",
+     "en": "It shows up as a serial port; the driver is that of the CP2102N. In Zigbee2MQTT use the by-id path, whose name does not change."
+    },
+    {
+     "tr": "Çubuğu değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip aynı kalırsa cihazlar yeniden eşleştirilmez. zstack ile ember arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you change the stick. If the type in the settings stays the same, nothing has to be paired again. Going between zstack and ember is not officially supported; pair again what stops working."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Koordinatör bulunamıyor",
+      "en": "Coordinator not found"
+     },
+     "meaning": {
+      "tr": "Zigbee2MQTT çubuğu açamıyor.",
+      "en": "Zigbee2MQTT cannot open the stick."
+     },
+     "remedy": {
+      "tr": "Çubuğu çıkarıp takın, seri portun adına bakın, portu başka programın kullanmadığını kontrol edin, sonra kabloyu değiştirin.",
+      "en": "Unplug and plug it in, look at the name of the serial port, check that no other program holds it, then change the cable."
+     }
+    },
+    {
+     "sign": {
+      "tr": "Kırmızı lamba sürekli yanıyor",
+      "en": "Red lamp, steady"
+     },
+     "meaning": {
+      "tr": "Yalnız enerjiyi gösterir; ağın durumunu göstermez.",
+      "en": "Only shows that there is power; it says nothing about the network."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.zbdongle.zbdongle-e"
+   ],
+   "sources": [
+    {
+     "of": "de",
+     "where": "hardware specification table"
+    },
+    {
+     "of": "ezs",
+     "where": "SONOFF ZBDongle-E"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş, en çok 100 mA",
+      "en": "5 V DC input, 100 mA at most"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Çubuğu doğrudan bilgisayara değil, en az yarım metre uzatma kablosuyla takın ve USB 2.0 portunu seçin. USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+       "en": "Do not plug the stick straight into the computer; use an extension cable of half a metre or more and a USB 2.0 port. Near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "right",
+     "purpose": {
+      "tr": "Zigbee anteni (2,4 GHz).",
+      "en": "Zigbee antenna (2.4 GHz)."
+     },
+     "tips": [
+      {
+       "tr": "Antensiz çalıştırmayın. Anteni dik tutun ve metalden uzaklaştırın.",
+       "en": "Do not run it without the antenna. Keep it upright and away from metal."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB portundan",
+     "en": "5 V DC, from the USB port"
+    },
+    "current": {
+     "tr": "En çok 100 mA",
+     "en": "100 mA at most"
+    },
+    "power": {
+     "tr": "Beklemede 60 mW",
+     "en": "60 mW in standby"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Bilgisayarı Zigbee ağının merkezi yapan USB çubuktur. İçinde EFR32MG21 radyo ve CP2102N USB seri çevirici vardır. Zigbee2MQTT ayarında tipi ember seçilir. P modeliyle dıştan karışır; seçmeden önce etikete bakın.",
+    "en": "A USB stick that makes a computer the centre of a Zigbee network. Inside are an EFR32MG21 radio and a CP2102N USB serial converter. Its type in Zigbee2MQTT is ember. It is easily mixed up with the P model, so read the label before you choose."
+   },
+   "tips": [
+    {
+     "tr": "Bağlanınca bilgisayarda seri port olarak görünür; sürücü CP2102N içindir. Zigbee2MQTT ayarında adı değişmeyen by-id yolunu kullanın.",
+     "en": "It shows up as a serial port; the driver is that of the CP2102N. In Zigbee2MQTT use the by-id path, whose name does not change."
+    },
+    {
+     "tr": "Çubuğu değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip aynı kalırsa cihazlar yeniden eşleştirilmez. zstack ile ember arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you change the stick. If the type in the settings stays the same, nothing has to be paired again. Going between zstack and ember is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Zigbee2MQTT ayarında donanım akış denetimini (rtscts) açmayın; bu çubukta yalnız yazılımla akış denetimi vardır.",
+     "en": "Do not switch hardware flow control (rtscts) on in Zigbee2MQTT; this stick only knows software flow control."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Koordinatör bulunamıyor",
+      "en": "Coordinator not found"
+     },
+     "meaning": {
+      "tr": "Zigbee2MQTT çubuğu açamıyor.",
+      "en": "Zigbee2MQTT cannot open the stick."
+     },
+     "remedy": {
+      "tr": "Çubuğu çıkarıp takın, seri portun adına bakın, portu başka programın kullanmadığını kontrol edin, sonra kabloyu değiştirin.",
+      "en": "Unplug and plug it in, look at the name of the serial port, check that no other program holds it, then change the cable."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.dongle-plus-mg24.dongle-pmg24"
+   ],
+   "sources": [
+    {
+     "of": "pmg",
+     "where": "hardware specification table"
+    },
+    {
+     "of": "ezs",
+     "where": "SONOFF Dongle-PMG24"
+    },
+    {
+     "of": "z2m",
+     "where": "USB extension and interference"
+    },
+    {
+     "of": "faq",
+     "where": "change of adapter"
+    }
+   ],
+   "connections": [
+    {
+     "id": "usb",
+     "label": "",
+     "is": "usb_a",
+     "socket": "usb_a",
+     "face": "front",
+     "at": {
+      "part": "usb_a",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Bilgisayara takılan USB fişi. Çubuk buradan beslenir ve sanal seri port olarak haberleşir; kendisine USB bellek gibi bir şey takılmaz.",
+      "en": "USB plug that goes into the computer. The stick is fed from here and talks as a virtual serial port; nothing is plugged into it."
+     },
+     "level": {
+      "tr": "5 V DC giriş, 500 mA",
+      "en": "5 V DC input, 500 mA"
+     },
+     "rows": [
+      [
+       "1",
+       "2",
+       "3",
+       "4"
+      ]
+     ],
+     "terms": {
+      "1": {
+       "signal": "VBUS",
+       "role": "supply_in",
+       "level": {
+        "tr": "5 V DC",
+        "en": "5 V DC"
+       },
+       "what": {
+        "tr": "Besleme, bilgisayardan gelir.",
+        "en": "Supply, comes from the computer."
+       }
+      },
+      "2": {
+       "signal": "D-",
+       "role": "data",
+       "what": {
+        "tr": "Veri eksi.",
+        "en": "Data minus."
+       }
+      },
+      "3": {
+       "signal": "D+",
+       "role": "data",
+       "what": {
+        "tr": "Veri artı.",
+        "en": "Data plus."
+       }
+      },
+      "4": {
+       "signal": "GND",
+       "role": "zero",
+       "level": {
+        "tr": "0 V",
+        "en": "0 V"
+       },
+       "what": {
+        "tr": "Beslemenin ve verinin 0 V ucu.",
+        "en": "0 V of supply and data."
+       }
+      }
+     },
+     "tips": [
+      {
+       "tr": "Çubuğu doğrudan bilgisayara değil, en az yarım metre uzatma kablosuyla takın ve USB 2.0 portunu seçin. USB 3.0, SSD ve HDMI yakınında Zigbee menzili düşer.",
+       "en": "Do not plug the stick straight into the computer; use an extension cable of half a metre or more and a USB 2.0 port. Near USB 3.0, an SSD or HDMI the Zigbee range suffers."
+      }
+     ]
+    },
+    {
+     "id": "antenna",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "right",
+     "purpose": {
+      "tr": "Zigbee anteni (2,4 GHz).",
+      "en": "Zigbee antenna (2.4 GHz)."
+     },
+     "tips": [
+      {
+       "tr": "Antensiz çalıştırmayın. Anteni dik tutun ve metalden uzaklaştırın.",
+       "en": "Do not run it without the antenna. Keep it upright and away from metal."
+      }
+     ]
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, USB portundan",
+     "en": "5 V DC, from the USB port"
+    },
+    "current": {
+     "tr": "Giriş değeri 500 mA",
+     "en": "Input rating 500 mA"
+    },
+    "power": {
+     "tr": "Beklemede 40 mW",
+     "en": "40 mW in standby"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 40 °C",
+     "en": "Ambient -10 to 40 °C"
+    }
+   },
+   "about": {
+    "tr": "Metal gövdeli yeni nesil Zigbee USB çubuğudur. İçinde EFR32MG24 radyo ve CP2102N USB seri çevirici vardır. Zigbee2MQTT ayarında tipi ember seçilir. Bilgisayara takılır, ayrıca beslenmez.",
+    "en": "The newer Zigbee USB stick with a metal body. Inside are an EFR32MG24 radio and a CP2102N USB serial converter. Its type in Zigbee2MQTT is ember. It plugs into a computer and needs no other supply."
+   },
+   "tips": [
+    {
+     "tr": "Bağlanınca bilgisayarda seri port olarak görünür; sürücü CP2102N içindir. Zigbee2MQTT ayarında adı değişmeyen by-id yolunu kullanın.",
+     "en": "It shows up as a serial port; the driver is that of the CP2102N. In Zigbee2MQTT use the by-id path, whose name does not change."
+    },
+    {
+     "tr": "Çubuğu değiştirmeden önce Zigbee2MQTT data klasörünü yedekleyin. Ayardaki tip aynı kalırsa cihazlar yeniden eşleştirilmez. zstack ile ember arasında geçiş resmen desteklenmez; çalışmayan cihazları yeniden eşleştirin.",
+     "en": "Copy the data folder of Zigbee2MQTT before you change the stick. If the type in the settings stays the same, nothing has to be paired again. Going between zstack and ember is not officially supported; pair again what stops working."
+    },
+    {
+     "tr": "Zigbee2MQTT ayarında donanım akış denetimini (rtscts) açmayın; bu çubukta yalnız yazılımla akış denetimi vardır.",
+     "en": "Do not switch hardware flow control (rtscts) on in Zigbee2MQTT; this stick only knows software flow control."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "Koordinatör bulunamıyor",
+      "en": "Coordinator not found"
+     },
+     "meaning": {
+      "tr": "Zigbee2MQTT çubuğu açamıyor.",
+      "en": "Zigbee2MQTT cannot open the stick."
+     },
+     "remedy": {
+      "tr": "Çubuğu çıkarıp takın, seri portun adına bakın, portu başka programın kullanmadığını kontrol edin, sonra kabloyu değiştirin.",
+      "en": "Unplug and plug it in, look at the name of the serial port, check that no other program holds it, then change the cable."
+     }
+    }
+   ]
+  },
+  {
+   "models": [
+    "sonoff.dongle-max.dongle-m"
+   ],
+   "sources": [
+    {
+     "of": "dm",
+     "where": "hardware specification table"
+    },
+    {
+     "of": "dmp",
+     "where": "power supply, button, indicator, USB connection"
+    },
+    {
+     "of": "dmc",
+     "where": "first setup"
+    },
+    {
+     "of": "dmz",
+     "where": "connection by USB and TCP"
+    },
+    {
+     "of": "dmq",
+     "where": "p. 5–9 (connections), p. 13 (web page)"
+    },
+    {
+     "of": "cnx",
+     "where": "hardware overview, web console"
+    }
+   ],
+   "connections": [
+    {
+     "id": "lan",
+     "label": "",
+     "is": "ethernet",
+     "socket": "rj45",
+     "face": "back",
+     "purpose": {
+      "tr": "Kablolu ağ ve PoE besleme. Zigbee2MQTT cihaza buradan TCP ile bağlanır.",
+      "en": "Wired network and PoE supply. Zigbee2MQTT reaches the device here by TCP."
+     },
+     "level": {
+      "tr": "Veri ve besleme: PoE 48 V DC, 0,25 A",
+      "en": "Data and supply: PoE 48 V DC, 0.25 A"
+     },
+     "tips": [
+      {
+       "tr": "Zigbee2MQTT adresi tcp://<IP>:6638, hız 115200, tip ember.",
+       "en": "The address in Zigbee2MQTT is tcp://<IP>:6638, speed 115200, type ember."
+      },
+      {
+       "tr": "Ağ anahtarı PoE vermiyorsa ayrı bir PoE modülü kullanın veya cihazı USB-C’den besleyin; veri yine buradan gider. Belgede PoE standardının adı yazmıyor, yalnız 48 V yazıyor; pasif 24 V enjektör kullanmayın.",
+       "en": "If the switch gives no PoE, use a separate PoE module or feed the device by USB-C; the data still goes here. The document names no PoE standard, only 48 V; do not use a passive 24 V injector."
+      }
+     ]
+    },
+    {
+     "id": "usb-c",
+     "label": "",
+     "is": "usb_c",
+     "socket": "usb_c",
+     "face": "back",
+     "purpose": {
+      "tr": "Besleme girişi veya bilgisayara USB bağlantısı. USB modunda çubuk gibi seri port olur.",
+      "en": "Supply input or USB link to a computer. In USB mode it is a serial port like a stick."
+     },
+     "level": {
+      "tr": "5 V DC giriş, 1 A",
+      "en": "5 V DC input, 1 A"
+     },
+     "tips": [
+      {
+       "tr": "Çubuk gibi USB ile kullanırken web sayfasına ulaşmak için ayrıca ağ kablosu veya Wi-Fi gerekir.",
+       "en": "When it is used like a stick by USB, its web page still needs the network cable or Wi-Fi."
+      }
+     ]
+    },
+    {
+     "id": "antenna-left",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "left",
+     "placed": true,
+     "purpose": {
+      "tr": "SMA anten konnektörü. Cihazda bir Wi-Fi, bir Zigbee anteni vardır.",
+      "en": "SMA connector for an antenna. The device has one for Wi-Fi and one for Zigbee."
+     }
+    },
+    {
+     "id": "antenna-right",
+     "label": "",
+     "is": "antenna",
+     "socket": "antenna",
+     "face": "right",
+     "placed": true,
+     "purpose": {
+      "tr": "İkinci SMA anten konnektörü.",
+      "en": "Second SMA connector for an antenna."
+     }
+    },
+    {
+     "id": "button",
+     "label": "",
+     "is": "other",
+     "socket": "button",
+     "face": "front",
+     "at": {
+      "part": "button",
+      "index": 0
+     },
+     "purpose": {
+      "tr": "Cihazın butonu. Bir kez basınca WPS ile Wi-Fi bağlantısını başlatır; kapanmış kurulum ağını (erişim noktası) da yeniden açar.",
+      "en": "Button of the device. One press starts the Wi-Fi link by WPS; it also opens the setup network (access point) again after that has closed."
+     }
+    }
+   ],
+   "values": {
+    "supply": {
+     "tr": "5 V DC, 1 A (USB-C) veya 48 V DC, 0,25 A (PoE)",
+     "en": "5 V DC, 1 A (USB-C) or 48 V DC, 0.25 A (PoE)"
+    },
+    "power": {
+     "tr": "Beklemede 0,64 W",
+     "en": "0.64 W in standby"
+    },
+    "temperature": {
+     "tr": "Ortam -10 ile 60 °C",
+     "en": "Ambient -10 to 60 °C"
+    }
+   },
+   "about": {
+    "tr": "Ağ kablosuyla, Wi-Fi ile veya USB ile bağlanan Zigbee koordinatörüdür. PoE ile tek kablodan beslenir, bu yüzden bilgisayardan uzağa, evin ortasına konabilir. Zigbee koordinatör, yönlendirici veya Thread olarak çalışır; ayarı web sayfasından yapılır. İki bağlantı da varsa kablo öncelikli olur.",
+    "en": "A Zigbee coordinator that connects by network cable, Wi-Fi or USB. With PoE one cable is enough, so it can sit in the middle of the building, away from the computer. It works as Zigbee coordinator, router or for Thread, set on its web page. When both are there, the cable goes before Wi-Fi."
+   },
+   "tips": [
+    {
+     "tr": "Kararlı ağ için Wi-Fi yerine kablo kullanın. İlk açılışta kurulum ağı şifresizdir: hemen bağlanıp web sayfasına (Dongle-M.local) en az 8 karakterli şifre koyun. Bağlanan olmazsa bu ağ 10 dakika sonra kapanır.",
+     "en": "For a stable network use the cable, not Wi-Fi. At first start the setup network is open: join it at once and set a password of at least 8 characters on the web page (Dongle-M.local). If nobody joins, that network closes after 10 minutes."
+    }
+   ],
+   "faults": [
+    {
+     "sign": {
+      "tr": "LED, sürekli turuncu",
+      "en": "LED, orange, steady"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Enerji var ama ağa bağlı değil, Zigbee ayarlanmamış veya cihaz USB ile çalışıyor.",
+      "en": "It has power but is not in the network, Zigbee is not set up yet, or it works by USB."
+     },
+     "remedy": {
+      "tr": "Ağ kablosunu veya Wi-Fi ayarını kontrol edin. USB ile çubuk gibi çalışıyorsa bu renk normaldir.",
+      "en": "Check the network cable or the Wi-Fi setting. If it works like a stick by USB, this colour is normal."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, turuncu, yanıp sönüyor",
+      "en": "LED, orange, flashes"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağ kurulum modu (erişim noktası veya WPS).",
+      "en": "Network setup mode (access point or WPS)."
+     },
+     "remedy": {
+      "tr": "WPS bağlantısı 30 saniye içinde kurulursa lamba sürekli mavi olur; olmazsa yeniden deneyin.",
+      "en": "If the WPS link comes up within 30 seconds the lamp turns steady blue; if not, try again."
+     }
+    },
+    {
+     "sign": {
+      "tr": "LED, sürekli mavi",
+      "en": "LED, blue, steady"
+     },
+     "lamp": "LED",
+     "meaning": {
+      "tr": "Ağa bağlı, normal durum.",
+      "en": "Connected to the network, normal state."
+     }
+    }
+   ]
+  }
+ ]
+}

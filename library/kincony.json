@@ -157,22 +157,22 @@
               "pins": [
                 {
                   "number": 1,
-                  "name": "B",
-                  "kind": "signal",
-                  "functions": [
-                    "RS485 B"
-                  ],
-                  "x": 102.48,
-                  "y": 4.38
-                },
-                {
-                  "number": 2,
                   "name": "A",
                   "kind": "signal",
                   "functions": [
                     "RS485 A"
                   ],
                   "x": 98.42,
+                  "y": 4.38
+                },
+                {
+                  "number": 2,
+                  "name": "B",
+                  "kind": "signal",
+                  "functions": [
+                    "RS485 B"
+                  ],
+                  "x": 102.48,
                   "y": 4.38
                 }
               ]
@@ -5934,6 +5934,14 @@
                   67.42,
                   "1",
                   1.4
+                ]
+              ],
+              "whole": [
+                [
+                  "battery",
+                  "CR1220",
+                  73,
+                  77
                 ]
               ]
             }

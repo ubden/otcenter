@@ -121,17 +121,9 @@ it('every model with factory addresses has its lamps, except the known ones', ()
   })
   expect(models.length).toBeGreaterThan(60)
   expect(without.map((m) => m.id).sort()).toEqual([
-    // Drawn without lamps for the single points.
-    'ls.xbm.xbm-dn16s',
     // Which lamp is which is not proven.
     'ls.xbm.xbm-dn32h',
-    // Drawn without lamps for the single points.
-    'ls.xbm.xbm-dn32s',
-    'ls.xbm.xbm-dr16s',
     // The numbers of its terminals have gaps, which the drawing does not show.
     'omron.cp1h.y20dt-d',
-    // Not proven either.
-    'siemens.s7-200-smart.cpu-sr20',
-    'siemens.s7-200-smart.cpu-st60',
   ])
 })
