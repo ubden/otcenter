@@ -34,6 +34,8 @@ async function until(what, seconds, ask, check) {
   throw new Error(`${what}: not within ${seconds} seconds, the last answer was ${last?.stack ?? JSON.stringify(last)}`)
 }
 
+const name = (s) => devices.find((d) => d.id === s.device_id)?.name
+
 const state = await until('the server', 180, () => api('GET', '/state'), (s) => typeof s === 'object')
 if (!state.setup_needed) throw new Error('this server is set up already')
 const page = await (await fetch(at)).text()
@@ -52,11 +54,18 @@ const devices = await api('GET', '/devices')
 if (devices.length < 10) throw new Error(`the demo plant has only ${devices.length} devices`)
 // Some of the devices show a warning or are only reachable on purpose.
 const answers = (s) => !['unknown', 'offline'].includes(s.condition)
-const all = await until(
+let all = []
+await until(
   'the virtual devices',
   120,
-  () => api('GET', '/status'),
-  (list) => list.length >= devices.length && list.every(answers),
+  async () => {
+    all = await api('GET', '/status')
+    return `${all.length} of ${devices.length}, without an answer: ${all
+      .filter((s) => !answers(s))
+      .map((s) => `${name(s)} (${s.error_text ?? s.condition})`)
+      .join(', ')}`
+  },
+  () => all.length >= devices.length && all.every(answers),
 )
-for (const s of all) console.log(`${s.condition.padEnd(10)} ${devices.find((d) => d.id === s.device_id)?.name}`)
+for (const s of all) console.log(`${s.condition.padEnd(10)} ${name(s)}`)
 console.log(`${all.length} virtual devices answer at ${at}`)

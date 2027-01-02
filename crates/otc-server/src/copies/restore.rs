@@ -575,14 +575,14 @@ fn fetch_database(r: &Restore, temp: &Path, pace: &Pace) -> Result<Db, Trouble> 
     }
 }
 
-#[cfg(test)]
+// Only Windows lets a test hold a file so that nobody else can read it.
+#[cfg(all(test, windows))]
 mod tests {
     use super::*;
     use crate::copies::{place::Folder, shelf::earlier_key};
 
     /// The file that is held stands for one that the disk cannot read any more.
     #[test]
-    #[cfg(windows)]
     fn a_recovery_file_that_cannot_be_read_hides_no_other() {
         use std::os::windows::fs::OpenOptionsExt;
         let [here, there] = [(); 2].map(|()| tempfile::tempdir().unwrap());

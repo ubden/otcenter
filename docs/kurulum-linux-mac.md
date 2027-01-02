@@ -1,6 +1,6 @@
 # Linux ve Mac'e kurulum
 
-> Paketler [sürümler sayfasındadır](https://github.com/ubden/otcenter/releases); sayfa boşsa ilk sürüm henüz çıkmamıştır. Bir kişinin kullandığı bir bilgisayarda denenmediler. GitHub'ın boş bilgisayarlarında kurulup demo fabrikanın sanal cihazlarıyla denenirler: `.deb` Ubuntu 24.04'te ve `.pkg` macOS 15'te hizmet olarak, `.rpm` AlmaLinux 9 kapsayıcısında hizmet olmadan. Öteki dağıtımlarda ve Raspberry Pi'de denenmediler. Üretimdeki bir bilgisayara kurmadan önce başka bir bilgisayarda deneyin.
+> Paketler [sürümler sayfasındadır](https://github.com/ubden/otcenter/releases); sayfa boşsa ilk sürüm henüz çıkmamıştır. Bir kişinin kullandığı bir bilgisayarda denenmediler. GitHub'ın boş bilgisayarlarında kurulup demo fabrikanın sanal cihazlarıyla denenirler: `.deb` Ubuntu 24.04'te, `.rpm` bir AlmaLinux 9 kapsayıcısında, `.pkg` macOS 15'te; üçü de hizmet olarak. Öteki dağıtımlarda ve Raspberry Pi'de denenmediler. Üretimdeki bir bilgisayara kurmadan önce başka bir bilgisayarda deneyin.
 
 Windows için: [kurulum.md](kurulum.md).
 

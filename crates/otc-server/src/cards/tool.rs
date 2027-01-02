@@ -287,6 +287,8 @@ impl From<Failure> for ApiError {
 
 /// The program and the folders of this server.
 #[derive(Debug, Clone)]
+// The service for cards, which two of the fields are about, is only there on Windows.
+#[cfg_attr(not(windows), allow(dead_code))]
 pub struct Tool {
     program: PathBuf,
     /// Not the program beside this one, so the service is not asked either.

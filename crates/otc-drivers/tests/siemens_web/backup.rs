@@ -1,7 +1,10 @@
 //! The backup file, and that the CPU gets back to RUN whatever happens.
 
 use std::{
-    sync::{Arc, Mutex},
+    sync::{
+        Arc, Mutex,
+        atomic::{AtomicU32, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -305,18 +308,23 @@ async fn a_download_that_only_trickles_is_given_up() {
     line.change(|s| s.image = vec![7; 8 << 20]);
     line.trouble(Trouble::Slow(Duration::from_millis(10)));
     let ep = line.ep.clone();
-    let job = tokio::spawn(async move { capture(&ep).await });
+    let parts = Arc::new(AtomicU32::new(0));
+    let heard = parts.clone();
+    let progress = Progress::new(move |_, _, _| _ = heard.fetch_add(1, Ordering::Relaxed));
+    let job = tokio::spawn(async move { SiemensWebDriver.capture(&ep, &progress).await });
     while !line.seen().iter().any(|s| s.path == "/api/ticket") {
         tokio::time::sleep(Duration::from_millis(5)).await;
     }
-    // Something always arrives before the silence is too long.
-    let mut steps = 0;
-    while !job.is_finished() && steps < 90 {
+    // An hour in steps of 50 s. Something always arrives before the silence is too long, however
+    // slow this computer is.
+    for _ in 0..72 {
+        let before = parts.load(Ordering::Relaxed);
+        while parts.load(Ordering::Relaxed) == before && !job.is_finished() {
+            tokio::time::sleep(Duration::from_millis(2)).await;
+        }
         tokio::time::pause();
         tokio::time::advance(Duration::from_secs(50)).await;
         tokio::time::resume();
-        tokio::time::sleep(Duration::from_millis(30)).await;
-        steps += 1;
     }
     let error = job.await.unwrap().unwrap_err();
     let fits = matches!(&error, DriverError::Precondition(why) if why.contains("an hour"));

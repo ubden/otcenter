@@ -152,15 +152,29 @@ jobs:
           node installer/try.mjs || { tail -100 plain/log; exit 1; }
           pkill -x otcenter
           sleep 3
-      - name: Install the .rpm on another distribution
+      - name: Install the .rpm as a service on another distribution, try it, remove it
         run: |
-          docker run -d --name other --network host -v "$PWD/out:/out:ro" almalinux:9 sh -c '
-            dnf install -qy /out/*.rpm util-linux &&
-            install -d -o otcenter -m 700 /var/lib/otcenter &&
-            exec runuser -u otcenter -- otcenter run'
-          node installer/try.mjs || { docker logs other | tail -100; exit 1; }
+          # With a systemd of its own, as on a real computer. Privileged, because systemd sets up
+          # the rooms of its services itself.
+          docker run -d --name other --privileged -v "$PWD/out:/out:ro" almalinux/9-init
+          for _ in $(seq 60); do
+            state=$(docker exec other systemctl is-system-running 2>/dev/null || true)
+            case $state in running | degraded) break ;; esac
+            sleep 1
+          done
+          echo "systemd: $state"
+          docker exec other sh -c 'dnf install -qy /out/*.rpm'
+          # The server listens only inside, so the try goes into the network of the container.
+          inside=$(docker inspect -f '{{.State.Pid}}' other)
+          sudo nsenter -t "$inside" -n "$(command -v node)" installer/try.mjs ||
+            { docker exec other journalctl -u otcenter --no-pager | tail -100; exit 1; }
           docker exec other sh -c '
-            dnf remove -qy otcenter && test ! -e /usr/bin/otcenter &&
+            set -e
+            systemctl is-active otcenter
+            test "$(stat -c %U:%a /var/lib/otcenter)" = otcenter:700
+            dnf remove -qy otcenter
+            test ! -e /usr/bin/otcenter
+            if systemctl is-active otcenter; then exit 1; fi
             test -f /var/lib/otcenter/otcenter.db'
           docker rm -f other
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
