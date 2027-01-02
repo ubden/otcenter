@@ -100,6 +100,8 @@ OTCenter olmadan da okunur:\r\n\
 - objects    Özgün dosyalar. Dosyanın adı, içeriğinin SHA-256 değeridir.\r\n\
 - history    Cihaz başına bir git deposu: git clone history/<cihaz>.git\r\n\
              manifest.json, hangi dosyanın hangi SHA-256 adıyla durduğunu söyler.\r\n\
+             Oradaki files/ dosyaların kendisini değil, bu adları söyleyen kısa metinleri\r\n\
+             tutar.\r\n\
 - images     Hafıza kartı imajları (.img), yanında denetim değerleri (.json).\r\n\
 - database   Veritabanının son günlük kopyaları (SQLite). Cihaz parolaları içinde şifrelidir.\r\n\
 - damaged    Bozuk bulunup yenisiyle değiştirilen dosyalar.\r\n\
@@ -121,6 +123,7 @@ It can be read without OTCenter, too:\r\n\
 - objects    Original files. The name of a file is the SHA-256 of its content.\r\n\
 - history    One git repository for each device: git clone history/<device>.git\r\n\
              manifest.json tells which file lies under which SHA-256 name.\r\n\
+             files/ in there holds short texts with these names, not the files.\r\n\
 - images     Images of memory cards (.img) with their check values beside them (.json).\r\n\
 - database   The last daily copies of the database (SQLite). Device passwords in it are encrypted.\r\n\
 - damaged    Files that were found damaged and have been replaced.\r\n";

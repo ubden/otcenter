@@ -1,5 +1,9 @@
 //! The git repository of one device: a manifest, pointers to the original files and their
 //! readable text. It can be cloned and read with any git client.
+//!
+//! A pointer is written like one of Git LFS, but nothing asks that program to put the original
+//! file in its place. During a clone it looks for the files only inside the repository, does not
+//! find them, and leaves the whole folder empty.
 
 use std::{
     io::{Read, Write},
@@ -13,7 +17,7 @@ use git2::{
 
 use crate::{StoreError, StoreResult};
 
-const ATTRIBUTES: &str = "files/** filter=lfs diff=lfs merge=lfs -text\ntext/** text eol=lf\n";
+const ATTRIBUTES: &str = "files/** -text\ntext/** text eol=lf\n";
 
 pub struct Repo(Repository);
 

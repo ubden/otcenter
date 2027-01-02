@@ -202,10 +202,13 @@ async fn what_is_lost_here_comes_back_from_the_second_copy() {
         assert_eq!(sha256(&fs::read(&f).unwrap()), name);
     }
 
-    // Ordinary git reads the history without OTCenter.
+    // Ordinary git reads the history without OTCenter, also where Git LFS is installed: it
+    // would look for the original files in the wrong place, and the clone would stay empty.
     let clone = p.disk.path().join("clone");
     let git = Command::new("git")
-        .args(["-c", "safe.directory=*", "clone", "-q"])
+        .args(["-c", "safe.directory=*"])
+        .args(["-c", "filter.lfs.process=", "-c", "filter.lfs.smudge=false"])
+        .args(["-c", "filter.lfs.required=true", "clone", "-q"])
         .arg(there.join(format!("history/{}.git", p.device)))
         .arg(&clone)
         .output();
@@ -217,6 +220,10 @@ async fn what_is_lost_here_comes_back_from_the_second_copy() {
                 String::from_utf8_lossy(&out.stderr)
             );
             assert!(clone.join("manifest.json").is_file());
+            for (path, sha) in hashes(&p.s, &p.version).await {
+                let says = fs::read_to_string(clone.join("files").join(path)).unwrap();
+                assert!(says.contains(&format!("sha256:{sha}")), "{says}");
+            }
         }
         Err(e) => eprintln!("not tried with git: {e}"),
     }

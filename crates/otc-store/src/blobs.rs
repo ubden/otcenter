@@ -17,8 +17,8 @@ pub trait Rescue: Send + Sync {
     fn history(&self, device_id: &str, to: &Repo) -> bool;
 }
 
-/// Original files, byte for byte, named by their SHA-256. The folder layout is that of
-/// Git LFS, so the pointers in the history repositories work with ordinary git tools.
+/// Original files, byte for byte, named by their SHA-256, which the pointers in the history
+/// repositories tell.
 #[derive(Clone)]
 pub struct Blobs {
     dir: PathBuf,
